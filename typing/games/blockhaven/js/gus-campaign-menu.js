@@ -59,20 +59,19 @@ export function createGusCampaignMenu(settings) {
   byId("campaignExtrasButton").addEventListener("click", () => byId("campaignExtras").showModal());
 
   return {
-    ready(source, { detail = "", complete = false, previews = [] } = {}) {
+    ready(source, { detail = "", complete = false, chapterActions = [] } = {}) {
       playLabel.textContent = complete ? source.textContent : detail ? "Continue Campaign" : "Play Campaign";
       launchStatus.textContent = detail;
       play.disabled = false;
       play.addEventListener("click", () => source.click());
-      for (const [card, chapter] of previews) {
-        if (chapter.hidden) continue;
+      for (const [card, label, action] of chapterActions) {
         const frame = byId(card);
         const status = frame.querySelector(".chapter-status");
         const button = document.createElement("button");
         button.type = "button";
         button.className = "campaign-secondary";
-        button.textContent = chapter.textContent;
-        button.addEventListener("click", () => chapter.click());
+        button.textContent = label;
+        button.addEventListener("click", action);
         status.replaceWith(button);
       }
     },

@@ -1,6 +1,6 @@
 import * as THREE from "../lib/three.module.min.js";
 import { gusSurface } from "./gus-village.js?v=3";
-import { buildGusRig } from "./gus-rig.js?v=chapters-1-2-r1";
+import { buildGusRig } from "./gus-rig.js?v=3";
 
 export const GUS_STORY_KEY = "blockhaven.gus.story";
 export const gusStoryBeats = {
@@ -32,12 +32,27 @@ export const gusStoryBeats = {
     objective: "Q · Break the practice block with the upgraded slam",
     caption: "Gus rises with reinforced arms and armor. The smiths give him space to test the new plates." },
   ready: { title: "The Reforged Guardian", spawn: [0, 0], upgraded: true },
-  return: { title: "The Return", next: "rematch", spawn: [0, 10], mark: [0, -9.7], upgraded: true,
-    objective: "Advance through the stronghold", action: "Confront Steve",
-    caption: "Gus returns to the stronghold in his new armor. Steve is waiting beyond the hall." },
+  "cliff-road": { title: "The Cliff Road", next: "return", spawn: [0, 12.2], mark: [0, -12.22], upgraded: true,
+    objective: "Reach the portal below the stronghold", action: "Enter the return portal",
+    caption: "Smith · The old portal comes out at the bridge. Stay close to the lanterns." },
+  return: { title: "The Return", next: "stronghold-defense", spawn: [0, 11.2], mark: [0, 2.95], upgraded: true,
+    objective: "Cross the stronghold bridge", action: "Signal the smiths",
+    caption: "The cavern smiths guide Gus back to the stronghold." },
+  "stronghold-defense": { title: "The Return", next: "stronghold-clear", spawn: [0, 4.15], upgraded: true,
+    caption: "The smiths take cover. Gus must clear the passage ahead." },
+  "stronghold-clear": { title: "The Return", next: "stronghold-open", spawn: [0, -2.65], mark: [0, -9.4], upgraded: true,
+    caption: "The inner gate is braced shut. A reforged slam can break it." },
+  "stronghold-open": { title: "The Return", next: "foundry", spawn: [0, -6.85], mark: [0, -12.35], upgraded: true,
+    objective: "Cross the broken gate", action: "Enter the foundry",
+    caption: "The smiths hold the passage while Gus searches the foundry." },
+  foundry: { title: "The Foundry", next: "foundry-safe", spawn: [0, 11.3], mark: [-2.75, -7.65], upgraded: true,
+    objective: "Find the shutoff wheel beside the press", action: "Turn the shutoff wheel",
+    caption: "The grates glow before each burst. Cross once the jets stop." },
+  "foundry-safe": { title: "The Foundry", next: "rematch", spawn: [-0.95, -7.65], mark: [0, -13.20], upgraded: true,
+    objective: "Walk through the lift gate", action: "Enter Steve’s hall",
+    caption: "The grates go quiet and the passage to Steve opens." },
   rematch: { title: "The Rematch", next: "river", spawn: [0, 9], upgraded: true,
-    objective: "Evade Steve’s strikes and counter during his recovery",
-    caption: "Gus faces Steve again, stronger this time. Their fight pushes toward the exit." },
+    caption: "Steve bars the way. Gus’s reforged slam can knock his shield aside." },
   river: { title: "The Riverside", next: "ending", spawn: [0, 8], upgraded: true,
     objective: "Finish the fight by the water",
     caption: "The rematch spills out of the stronghold. Gus and Steve clash again on the riverbank." },
@@ -48,7 +63,7 @@ const beats = Object.keys(gusStoryBeats);
 const isGusStoryBeat = (stage) => Object.hasOwn(gusStoryBeats, stage);
 export const gusStoryRank = (stage) => beats.indexOf(stage);
 export const gusStoryChapter = (stage) =>
-  gusStoryRank(stage) >= gusStoryRank("return") ? 3 : gusStoryRank(stage) >= gusStoryRank("duel") ? 2 : 1;
+  gusStoryRank(stage) >= gusStoryRank("cliff-road") ? 3 : gusStoryRank(stage) >= gusStoryRank("duel") ? 2 : 1;
 
 const PALETTES = {
   "day-off": [0x8d7965, 0x576b3e, 0xa7c3cb], ruins: [0x64605b, 0x4d4a35, 0x96766b],
@@ -56,6 +71,7 @@ const PALETTES = {
   escape: [0x5e3434, 0x47303a, 0x46232e], reforge: [0x777066, 0x3b3338, 0x41303a],
   river: [0x758363, 0x667950, 0xaf8f89]
 };
+const REMATCH_SKY = new THREE.Color(0x52404a);
 
 const RECOVERY = 1.22;
 const STRIKE_RANGE = 3.25;
@@ -67,14 +83,10 @@ const LEDGE = [
   { x: 1.45, z: -3.5, w: 4.2, d: 3.9 },
   { x: 0, z: -9.65, w: 5.8, d: 9.85 }
 ];
-const HALL_STAGES = new Set(["discovery", "duel", "retreat", "return", "rematch"]);
-const DUELS = {
-  duel: { counters: 3, windup: 0.75, speed: 2.65, damage: 24 },
-  rematch: { counters: 3, windup: 0.71, speed: 3, damage: 25 },
-  river: { counters: 3, windup: 0.67, speed: 3.25, damage: 27 }
-};
+const HALL_STAGES = new Set(["discovery", "duel", "retreat"]);
+const HALL_DUEL = { counters: 3, windup: 0.75, speed: 2.65, damage: 24 };
 
-export function createGusStory({ scene, box, face, makeVillager, markerPaint }) {
+export function createGusStory({ scene, box, cube, face, makeVillager, markerPaint, createRematch, createRiverside }) {
   const root = new THREE.Group();
   root.name = "Gus story route";
   scene.add(root);
@@ -270,15 +282,6 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
     return arch;
   }
   const hallPortal = portalAt(hall, -12.2);
-  const returnDoor = new THREE.Group();
-  returnDoor.position.set(0, 0, -11.8);
-  hall.add(returnDoor);
-  box(returnDoor, basalt, 0, 4.28, 0, 4.6, 0.68, 1.04);
-  for (const side of [-1, 1]) {
-    box(returnDoor, basalt, side * 2.03, 2.11, 0, 0.66, 4.22, 1.04);
-    box(returnDoor, wood, side * 0.89, 1.92, 0, 1.68, 3.84, 0.35);
-    box(returnDoor, iron, side * 0.23, 1.96, 0.25, 0.27, 0.57, 0.12);
-  }
   const cavern = realms.get("escape").group;
   portalAt(cavern, 13.1);
   const lava = new THREE.MeshStandardMaterial({ color: 0xb84123, emissive: 0xc03e16, emissiveIntensity: 1.2, roughness: 0.79 });
@@ -389,35 +392,6 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
   }
 
   const riverbank = realms.get("river").group;
-  const grass = paint(0x697950, earthTexture);
-  const earth = paint(0x655341, stoneTexture);
-  const sand = paint(0xb8a177, earthTexture);
-  const water = new THREE.MeshStandardMaterial({ color: 0x498292, roughness: 0.38, metalness: 0.13 });
-  box(riverbank, earth, -14, -1.1, 0, 40, 2.1, 68);
-  box(riverbank, grass, -15.65, -0.1, 0, 36.8, 0.20, 68);
-  box(riverbank, sand, 4.37, -0.08, 0, 3.28, 0.16, 68);
-  box(riverbank, water, 17.2, -0.53, 0, 22.5, 0.12, 68);
-  box(riverbank, earth, 30.5, -0.99, 0, 5.5, 1.86, 68);
-  box(riverbank, grass, 30.5, -0.03, 0, 5.5, 0.12, 68);
-  const ripple = paint(0x81aead);
-  for (let i = 0; i < 40; i++) {
-    box(riverbank, ripple, 6.2 + (i * 23 % 71) * 0.3, -0.465, -24 + i * 1.3, 0.6 + i % 4 * 0.24, 0.012, 0.055)
-      .castShadow = false;
-  }
-  for (let i = 0; i < 14; i++) {
-    const x = -9.4 - (i * 5 % 11) * 1.1, z = -25 + i * 3.65;
-    const rise = 2.25 + (i * 14 % 9) * 0.42;
-    box(riverbank, earth, x, rise * 0.5, z, 5.1, rise, 5.6);
-    box(riverbank, grass, x, rise + 0.08, z, 5.05, 0.16, 5.45);
-    box(riverbank, earth, x - 2.2, rise + 1.03, z - 0.36, 4.6, 2.06, 4.1);
-    box(riverbank, grass, x - 2.2, rise + 2.09, z - 0.36, 4.59, 0.10, 4.05);
-  }
-  for (let i = 0; i < 26; i++) {
-    const x = (i % 2 ? -1 : 1) * (3.5 + i % 4 * 0.55);
-    const z = -15.4 + i * 1.19;
-    box(riverbank, grass, x, 0.27, z, 0.15, 0.54, 0.17).rotation.z = i % 2 ? 0.18 : -0.13;
-    box(riverbank, grass, x + 0.17, 0.36, z + 0.21, 0.12, 0.72, 0.13).rotation.z = -0.18;
-  }
 
   const steve = new THREE.Group();
   steve.name = "Steve";
@@ -447,7 +421,8 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
   }
   const blade = box(arms[0], iron, 0, -0.56, -0.53, 0.11, 0.115, 0.92);
   box(arms[0], brass, 0, -0.56, -0.15, 0.31, 0.12, 0.12);
-  box(arms[1], iron, 0, -0.33, -0.19, 0.49, 0.61, 0.15);
+  const shield = box(arms[1], iron, 0, -0.33, -0.19, 0.49, 0.61, 0.15);
+  shield.name = "Steve’s shield";
   const warning = new THREE.Mesh(new THREE.RingGeometry(STRIKE_RANGE - 0.12, STRIKE_RANGE, 40), hot);
   warning.name = "Steve strike warning";
   warning.rotation.x = -Math.PI / 2;
@@ -455,8 +430,13 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
   const marker = new THREE.Mesh(new THREE.OctahedronGeometry(0.23), markerPaint);
   marker.name = "Gus story guide";
   root.add(marker);
+  const rematchRoom = new THREE.Group();
+  rematchRoom.name = "Stronghold stores";
+  root.add(rematchRoom);
+  const rematch = createRematch?.({ root: rematchRoom, box, face, steve, arms, legs, blade, shield });
+  const river = createRiverside?.({ root: riverbank, box, cube, face, steve, arms, legs, blade });
 
-  let mission, windup, recovery, stagger, counters, age, forgeTime;
+  let mission, windup, recovery, counters, age, forgeTime;
 
   function reset(stage) {
     mission = stage;
@@ -465,22 +445,21 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
       : stage === "trial" || stage === "ready" ? "reforge" : stage === "ending" ? "river" : stage;
     for (const [key, { group }] of realms) group.visible = key === realm;
     const outdoors = realm === "river";
-    (outdoors ? riverbank : hall).add(steve, warning);
-    steve.visible = Object.hasOwn(DUELS, stage) || stage === "retreat" || stage === "ending";
+    rematchRoom.visible = !!rematch && stage === "rematch";
+    (rematchRoom.visible ? rematchRoom : outdoors ? riverbank : hall).add(steve, warning);
+    steve.visible = rematchRoom.visible || outdoors || stage === "duel" || stage === "retreat";
     steve.position.set(0, 0, stage === "retreat" ? 9.1 : -3.4);
     steve.rotation.set(0, stage === "retreat" ? 0 : Math.PI, 0);
     for (const joint of [...arms, ...legs]) joint.rotation.set(0, 0, 0);
     blade.material = iron;
+    shield.visible = !outdoors;
+    if (rematchRoom.visible) rematch.reset();
     entranceLight.visible = stage === "discovery";
-    if (stage === "ending") {
-      steve.position.set(-2.7, 0.27, -5.5);
-      steve.rotation.set(0, 0.52, -Math.PI / 2);
-    }
+    if (outdoors) river.reset(stage === "ending");
     hallPortal.visible = stage === "retreat";
-    returnDoor.visible = stage === "return";
     trialTarget.visible = stage === "trial";
     sparks.visible = warning.visible = false;
-    windup = recovery = stagger = counters = age = 0;
+    windup = recovery = counters = age = 0;
     forgeTime = null;
     forgePress.position.y = 3.28;
     rescue.position.set(0, 0, -12.6);
@@ -494,13 +473,14 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
       marker.visible = true;
       marker.position.set(0, 1.9, trialTarget.position.z);
     }
-    return realms.get(realm)?.sky;
+    return rematchRoom.visible ? REMATCH_SKY : outdoors ? river.sky : realms.get(realm)?.sky;
   }
 
   function canMove(x, z) {
     if (mission === "escape") return LEDGE.some(span =>
       Math.abs(x - span.x) <= span.w / 2 - 0.22 && Math.abs(z - span.z) <= span.d / 2 - 0.15);
-    if (mission === "river") return x >= -6.55 && x <= 4.98;
+    if (mission === "river") return river.canMove(x, z);
+    if (rematchRoom.visible) return rematch.canMove(x, z);
     if (HALL_STAGES.has(mission)) return Math.abs(x) <= 6.55;
     if (mission === "reforge" || mission === "trial") return Math.abs(x) <= 7.2 &&
       (Math.abs(x) >= 1.8 || z >= -3.72 || z <= -6.3);
@@ -512,17 +492,10 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
   }
 
   function updateDuel(dt, player, reducedMotion) {
-    const duel = DUELS[mission];
+    const duel = HALL_DUEL;
     const dx = player.x - steve.position.x, dz = player.z - steve.position.z;
     const distance = Math.max(0.001, Math.hypot(dx, dz));
     face(steve, dx, dz, dt);
-    if (stagger > 0) {
-      stagger = Math.max(0, stagger - dt);
-      arms[0].rotation.x = 0.32;
-      arms[1].rotation.x = 0.35;
-      warning.visible = false;
-      return 0;
-    }
     let damage = 0, stride = 0;
     if (windup > 0) {
       windup = Math.max(0, windup - dt);
@@ -598,8 +571,17 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
   return {
     root, reset, canMove,
     stageDiscovery, stageRescue,
+    stageBreakout(time, gus) { rematch.stageBreakout(time, gus); },
+    stageEnding(time, gus) { river.stageEnding(time, gus); },
+    fitCamera(camera) {
+      if (rematchRoom.visible) rematch.fitCamera(camera);
+    },
     frameShot(shot, time, player, camera, target) {
-      if (shot === "ruins") {
+      if (shot === "breakout") {
+        rematch.frameBreakout(time, camera, target);
+      } else if (shot === "last-exchange") {
+        river.frameEnding(camera, target, time, innerWidth >= 900);
+      } else if (shot === "ruins") {
         const sweep = THREE.MathUtils.smoothstep(time, 0, 3.1);
         camera.position.set(6.8 - 4.5 * sweep, 8.2 - 3.28 * sweep, 16.1 + sweep * 0.3);
         target.set(-0.5 - sweep * 0.45, 1.25 + sweep * 0.3, -5.1 + sweep * 11.0);
@@ -635,7 +617,7 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
       warning.visible = false;
     },
     interact(player, reducedMotion) {
-      if (!nearMark(player) || forgeTime !== null || mission === "trial") return null;
+      if (!gusStoryBeats[mission]?.action || !nearMark(player) || forgeTime !== null) return null;
       if (mission !== "reforge" || reducedMotion) return gusStoryBeats[mission].next;
       forgeTime = 0;
       marker.visible = false;
@@ -644,23 +626,24 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
     },
     hit(action, player, facing, slamRange) {
       if (mission === "trial") return action.slam && player.distanceTo(trialTarget.position) <= slamRange;
-      const duel = DUELS[mission];
-      const interrupt = mission !== "duel" && action.slam && windup > 0;
-      if (!duel || (!interrupt && recovery <= 0) || counters >= duel.counters) return false;
+      if (rematchRoom.visible) return rematch.hit(action, player, facing, slamRange);
+      if (mission === "river") return river.hit(action, player, facing, slamRange);
+      if (mission !== "duel" || recovery <= 0 || counters >= HALL_DUEL.counters) return false;
       const dx = steve.position.x - player.x, dz = steve.position.z - player.z;
       const distance = Math.hypot(dx, dz);
       if (distance > (action.slam ? slamRange : 3) ||
           (!action.slam && -dx * Math.sin(facing) - dz * Math.cos(facing) < distance * 0.32)) return false;
-      if (interrupt) stagger = 2.1;
       windup = 0;
       recovery = 0;
       counters++;
-      return counters === duel.counters;
+      return counters === HALL_DUEL.counters;
     },
     update(dt, player, reducedMotion) {
       age += dt;
       if (marker.visible && !reducedMotion) marker.rotation.y += dt * 1.7;
-      if (DUELS[mission]) return updateDuel(dt, player, reducedMotion);
+      if (rematchRoom.visible) return rematch.update(dt, player, reducedMotion);
+      if (mission === "river") return river.update(dt, player, reducedMotion);
+      if (mission === "duel") return updateDuel(dt, player, reducedMotion);
       if (mission === "ruins") {
         const time = reducedMotion ? 0 : age;
         for (const [i, flame] of fires.entries()) {
@@ -696,16 +679,13 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
       }
       return 0;
     },
-    instruction(player, canSlam) {
+    instruction(player, canSlam, slamRange) {
+      if (rematchRoom.visible) return rematch.instruction(player, canSlam);
+      if (mission === "river") return river.instruction(player, canSlam, slamRange);
       const beat = gusStoryBeats[mission];
-      const duel = DUELS[mission];
-      if (duel) {
-        const count = `${counters}/${duel.counters} counters`;
-        if (stagger > 0) return `Steve reels from the slam · ${count}`;
-        if (windup > 0) {
-          const response = mission !== "duel" && canSlam ? "Evade or use Q to interrupt" : "Move outside the ring";
-          return `Strike incoming · ${response} · ${count}`;
-        }
+      if (mission === "duel") {
+        const count = `${counters}/${HALL_DUEL.counters} counters`;
+        if (windup > 0) return `Strike incoming · Move outside the ring · ${count}`;
         if (recovery > 0) return `${canSlam ? "F or Q" : "F"} · Counter now · ${count}`;
         return `${beat.objective} · ${count}`;
       }
@@ -719,9 +699,15 @@ export function createGusStory({ scene, box, face, makeVillager, markerPaint }) 
       }
       return beat.objective;
     },
-    get fighting() { return Object.hasOwn(DUELS, mission); },
-    get countersLeft() { return (DUELS[mission]?.counters ?? 0) - counters; },
-    get counterTarget() { return DUELS[mission]?.counters ?? 0; },
+    get fighting() { return rematchRoom.visible || mission === "duel" || mission === "river"; },
+    get countersLeft() {
+      if (rematchRoom.visible) return rematch.guard;
+      return mission === "river" ? river.resolve : HALL_DUEL.counters - counters;
+    },
+    get counterTarget() {
+      if (rematchRoom.visible) return rematch.maxGuard;
+      return mission === "river" ? river.maxResolve : HALL_DUEL.counters;
+    },
     get forging() { return forgeTime !== null; },
     get forgeProgress() { return forgeTime === null ? 0 : Math.min(1, forgeTime / FORGE_TIME); }
   };

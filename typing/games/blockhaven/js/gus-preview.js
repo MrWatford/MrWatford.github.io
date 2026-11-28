@@ -1,14 +1,14 @@
 import * as THREE from "../lib/three.module.min.js";
-import { buildGusRig } from "./gus-rig.js?v=chapters-1-2-r1";
+import { buildGusRig } from "./gus-rig.js?v=chapters-1-3-r1";
 import { dressGusVillage } from "./gus-village.js?v=3";
 import { createVillageWatch, REFUGE } from "./gus-village-watch.js?v=5";
 import { createNorthGate } from "./gus-north-gate.js?v=2";
 import { createVillagerRig } from "./villager-rig.js?v=living-kingdom-1";
 import { createRaiderRig } from "./raider-rig.js?v=living-kingdom-1";
-import { createGusAudio } from "./gus-audio.js?v=chapters-1-2-r1";
-import { createGusCampaignMenu } from "./gus-campaign-menu.js?v=1";
+import { createGusAudio } from "./gus-audio.js?v=chapters-1-3-r1";
+import { createGusCampaignMenu } from "./gus-campaign-menu.js?v=chapters-1-3-r1";
 import { readGusSettings } from "./gus-settings.js?v=1";
-import { createGusStory, GUS_STORY_KEY, gusStoryBeats, gusStoryRank, gusStoryChapter } from "./gus-story.js?v=chapters-1-2-r1";
+import { createGusStory, GUS_STORY_KEY, gusStoryBeats, gusStoryRank, gusStoryChapter } from "./gus-story.js?v=chapters-1-3-r1";
 
 const byId = (id) => document.getElementById(id);
 const play = byId("play");
@@ -18,9 +18,13 @@ const sentinelPanel = byId("sentinelPanel");
 const sentinelHealth = byId("sentinelHealth");
 const opponentLabel = byId("gusOpponentLabel");
 const credits = byId("credits");
+const storyCredits = byId("storyCredits");
+const campaignReturn = byId("campaignReturn");
+const storyEndTitle = byId("storyEndTitle");
 const chapterLabel = byId("chapterLabel");
 const overlay = byId("overlay");
 const hud = byId("hud");
+const missionReadout = byId("missionReadout");
 const objective = byId("objective");
 const storyBeat = byId("storyBeat");
 const evacStatus = byId("evacStatus");
@@ -29,9 +33,12 @@ const message = byId("message");
 const skipRaid = byId("skipRaid");
 const systemMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const params = new URLSearchParams(window.location?.search ?? "");
-const publicStory = document.documentElement?.dataset.gusRelease === "chapters-1-2";
+const release = document.documentElement?.dataset.gusRelease;
+const fullRelease = release === "chapters-1-3";
+const publicStory = fullRelease || release === "chapters-1-2";
 const storyDevelopment = !publicStory && params.get("development") === "1" && params.get("prototype") !== "1";
 const development = !publicStory && params.get("development") === "1" && params.get("prototype") === "1";
+const chapterThreeAvailable = fullRelease || storyDevelopment;
 
 const CHECKPOINT_KEY = "blockhaven.gus.preview";
 const CHECKPOINT_VERSION = 10;
@@ -49,10 +56,14 @@ const CHECKPOINT_ORDER = ["briefing", "defense", "signal", "gate-defense", "seal
   "aqueduct-unlocked", "aqueduct-crossing", "aqueduct-complete", "supply-defense", "supply-clear", "supply-complete",
   "freight-found", "chapter-two-complete", "finale-complete"];
 const REFORGE_DURATION = 1.55;
+const END_TITLE_TIME = 3.87;
+const END_TITLE_FADE = 0.44;
 const STORY_CUTS = {
   ruins: { duration: 3.1, objective: "The village is burning", skip: "Skip village reveal", cue: "ruins" },
   discovery: { duration: 3.55, objective: "The prisoners recognize Gus", skip: "Skip discovery scene", cue: "discovery" },
   setback: { duration: 1.65, objective: "Steve presses the attack", skip: "Skip duel scene", next: "retreat" },
+  breakout: { duration: 2.42, objective: "The fight spills outside", skip: "Skip the breakout", next: "river" },
+  "last-exchange": { duration: 6.05, objective: "The last exchange", skip: "Skip the ending" },
   rescue: { duration: 3.85, objective: "Help reaches Gus", skip: "Skip rescue scene", next: "reforge", cue: "rescue" }
 };
 const GUARD_STAGGER = 2.25;
@@ -66,7 +77,8 @@ const villageStory = {
   report: "Watchkeeper · We’re all at the south refuge. Come let me see that armor."
 };
 const villageFight = (stage) => stage === "defense" || stage === "gate-defense";
-const raiderFight = (stage) => villageFight(stage) || stage === "waystation-defense" || stage === "supply-defense";
+const raiderFight = (stage) => villageFight(stage) || stage === "waystation-defense" || stage === "supply-defense" ||
+  stage === "stronghold-defense";
 const waystationStory = {
   "waystation-road": "Mara · That wagon belongs to Iona, the trail courier. If it’s here, she can’t be far.",
   "waystation-defense": "Iona · Behind the bars! The guard has the keys. Slam him, then punch while he’s off balance.",
@@ -155,6 +167,11 @@ function loadStoryCheckpoint() {
 }
 
 async function startPreview(settings, campaignMenu) {
+  const [strongholdModule, rematchModule, riversideModule] = chapterThreeAvailable ? await Promise.all([
+    import("./gus-stronghold.js?v=chapters-1-3-r1"),
+    import("./gus-rematch.js?v=chapters-1-3-r1"),
+    import("./gus-riverside.js?v=chapters-1-3-r1")
+  ]) : [];
   const [sentinelModule, lanternRoadModule, waystationModule, aqueductModule, supplyRoadModule, approachModule] =
     development ? await Promise.all([
       import("./gus-sentinel.js?v=1"),
@@ -295,7 +312,13 @@ async function startPreview(settings, campaignMenu) {
   const villageWatch = createVillageWatch({ scene, box, makeVillager, face, markerPaint: eyes });
   const northGate = createNorthGate({ scene, box, markerPaint: eyes });
 
-  const story = storyDevelopment || publicStory ? createGusStory({ scene, box, face, makeVillager, markerPaint: eyes }) : null;
+  const story = storyDevelopment || publicStory ? createGusStory({
+    scene, box, cube, face, makeVillager, markerPaint: eyes,
+    createRematch: rematchModule?.createGusRematch, createRiverside: riversideModule?.createGusRiverside
+  }) : null;
+  const stronghold = strongholdModule?.createGusStronghold({
+    scene, box, cube, face, makeVillager, foundryValve: gusStoryBeats.foundry.mark
+  });
   const journey = lanternRoadModule?.createLanternRoad({ scene, cube, box, makeVillager, face, markerPaint: eyes });
   const onLanternRoad = () => journey?.root.visible === true;
   const waystation = waystationModule?.createWaystation({ scene, cube, box, makeVillager, face, markerPaint: eyes });
@@ -334,11 +357,17 @@ async function startPreview(settings, campaignMenu) {
     { x: 2.75, z: 1.1, wave: "supply-defense", name: "Convoy Outrider" },
     { x: 2.35, z: -4.85, wave: "supply-defense", name: "Convoy Escort", maxHealth: 3 }
   );
+  if (stronghold) spawns.push(
+    { x: 0, z: 0.65, wave: "stronghold-defense", name: "Stronghold vanguard", maxHealth: 3 },
+    { x: -2.5, z: -3.5, wave: "stronghold-defense", name: "West stronghold sentry" },
+    { x: 2.65, z: -4.7, wave: "stronghold-defense", name: "East stronghold sentry" }
+  );
   const enemies = spawns.map((spawn, index) => {
     const warning = new THREE.Mesh(warningGeometry, warningMaterial);
     warning.rotation.x = -Math.PI / 2;
     const arena = spawn.wave === "waystation-defense" ? waystation.root
-      : spawn.wave === "supply-defense" ? supplyRoad.root : scene;
+      : spawn.wave === "supply-defense" ? supplyRoad.root
+        : spawn.wave === "stronghold-defense" ? stronghold.root : scene;
     arena.add(warning);
     const rig = faceForward(createRaiderRig("vindicator", `gus-raider-${index}`,
       spawn.pursuesVillagers || spawn.holdsGate ? "siege" : undefined, { sceneLighting: true }));
@@ -427,6 +456,15 @@ async function startPreview(settings, campaignMenu) {
 
   function advanceStory(stage) {
     saveStory(stage);
+    if (stronghold?.root.visible && (stage.startsWith("stronghold-") || stage === "foundry-safe")) {
+      mission = stage;
+      stronghold.mark(stage, reduceMotion());
+      story.reset(stage);
+      storyBeat.textContent = gusStoryBeats[stage].caption;
+      if (stage === "stronghold-defense") deployRaiders(stage);
+      if (stage === "foundry-safe") audio.play("gate");
+      return;
+    }
     if (mission === "discovery") {
       beginStoryCut("discovery");
       return;
@@ -435,14 +473,19 @@ async function startPreview(settings, campaignMenu) {
       beginStoryCut("rescue");
       return;
     }
+    if (mission === "rematch" && stage === "river") {
+      beginStoryCut("breakout");
+      return;
+    }
+    if (mission === "river" && stage === "ending") {
+      beginStoryCut("last-exchange");
+      return;
+    }
     const immediateForge = stage === "trial" && armor < 100;
     reset(stage);
     if (stage === "ready") {
       showMenu("reforged-won", "Gus is reforged",
         "With his new armor tested, Gus prepares to face Steve again.", "Replay Chapter 2");
-    } else if (stage === "ending") {
-      showMenu("story-won", "Gus’s Revenge",
-        "At first light, the riverbank falls quiet. Neither Gus nor Steve has the strength to rise.", "Replay Chapter 3");
     } else if (stage === "ruins") {
       beginStoryCut("ruins");
     } else {
@@ -454,8 +497,8 @@ async function startPreview(settings, campaignMenu) {
   function resumeStory() {
     refreshStoryCheckpoint();
     const chapterTwoComplete = gusStoryRank(storyCheckpoint) >= gusStoryRank("ready");
-    const startAt = publicStory && chapterTwoComplete ? "duel"
-      : storyCheckpoint === "ready" || storyCheckpoint === "ending" ? "return" : storyCheckpoint ?? "day-off";
+    const startAt = !chapterThreeAvailable && chapterTwoComplete ? "duel"
+      : storyCheckpoint === "ready" || storyCheckpoint === "ending" ? "cliff-road" : storyCheckpoint ?? "day-off";
     reset(startAt);
     saveStory(mission);
     beginPlay();
@@ -599,12 +642,15 @@ async function startPreview(settings, campaignMenu) {
     drag = null;
     raidReveal = null;
     storyCut = null;
+    storyEndTitle.hidden = true;
+    missionReadout.hidden = false;
     reforgeAge = null;
     skipRaid.hidden = true;
     skipRaid.textContent = "Skip raid scene";
     mission = startAt;
     const beat = story && gusStoryBeats[mission];
     const storySky = story?.reset(mission);
+    stronghold?.reset(mission);
     journey?.reset(mission);
     waystation?.reset(mission);
     aqueduct?.reset(mission);
@@ -617,10 +663,10 @@ async function startPreview(settings, campaignMenu) {
     const atFreight = atApproach();
     const inChapterTwo = onRoad || inValley || onAqueduct || onConvoyRoad || atFreight;
     villageBackdrop.visible = !inChapterTwo && !beat;
-    scene.background = storySky ?? (atFreight ? freightSky : onConvoyRoad ? supplySky : onAqueduct ? aqueductSky
+    scene.background = stronghold?.root.visible ? stronghold.sky : storySky ?? (atFreight ? freightSky : onConvoyRoad ? supplySky : onAqueduct ? aqueductSky
       : inValley ? valleySky : onRoad ? journeySky : villageSky);
     scene.fog.color.copy(scene.background);
-    scene.fog.density = beat ? 0.028 : atFreight ? 0.0125 : inChapterTwo ? 0.016 : 0.023;
+    scene.fog.density = mission === "cliff-road" ? 0.017 : beat ? 0.028 : atFreight ? 0.0125 : inChapterTwo ? 0.016 : 0.023;
     sunlight.color.setHex(beat ? 0xffc897 : atFreight ? 0xffc9a2 : onConvoyRoad ? 0xffcf9a
       : inChapterTwo ? 0xffdfb1 : 0xffd0a0);
     sunlight.intensity = beat && mission !== "day-off" ? 2.4 : 3.35;
@@ -634,7 +680,7 @@ async function startPreview(settings, campaignMenu) {
     if (gate.visible) sentinel.reset();
     sentinelPanel.hidden = !gate.visible && !story?.fighting;
     sentinelHealth.max = story?.fighting ? story.counterTarget : 4;
-    opponentLabel.textContent = story?.fighting ? "Steve’s guard" : "Gate Sentinel";
+    opponentLabel.textContent = mission === "river" ? "Steve’s resolve" : story?.fighting ? "Steve’s guard" : "Gate Sentinel";
     watchkeeper.root.visible = watchLantern.visible = !inChapterTwo && !gate.visible && !beat;
     watchkeeper.root.position.set(1, 0, 3);
     if (mission === "report") watchkeeper.root.position.copy(refuge);
@@ -677,10 +723,7 @@ async function startPreview(settings, campaignMenu) {
     }
     gus.root.rotation.set(0, 0, 0);
     gus.reset();
-    if (mission === "ending") {
-      gus.root.rotation.set(0, -0.35, Math.PI / 2);
-      gus.root.position.y = 0.65;
-    }
+    if (mission === "ending") story.stageEnding(STORY_CUTS["last-exchange"].duration, gus);
     gus.updateWear(armor, 0, reduceMotion(), false);
     yaw = mission === "report" || mission === "trial" || mission === "ready" ? Math.PI
       : beat || inChapterTwo || gate.visible || mission === "gate-defense" || mission === "seal-road" ? 0 : -0.32;
@@ -840,7 +883,8 @@ async function startPreview(settings, campaignMenu) {
     drag = null;
     velocity.set(0, 0, 0);
     objective.textContent = cut.objective;
-    if (name === "discovery" || name === "rescue") storyBeat.hidden = true;
+    if (name === "discovery" || name === "rescue" || name === "breakout" || name === "last-exchange") storyBeat.hidden = true;
+    missionReadout.hidden = name === "last-exchange";
     byId("slam").textContent = "";
     skipRaid.textContent = cut.skip;
     skipRaid.hidden = false;
@@ -851,7 +895,9 @@ async function startPreview(settings, campaignMenu) {
   function finishStoryCut(name) {
     storyCut = null;
     skipRaid.hidden = true;
-    if (name === "discovery") {
+    if (name === "last-exchange") {
+      showStoryEnding();
+    } else if (name === "discovery") {
       story.stageDiscovery(STORY_CUTS.discovery.duration, 0, gus.root);
       showMenu("discovered", "The Discovery",
         "Gus finds the missing villagers. Steve, the one who destroyed their home, steps into the hall.",
@@ -861,6 +907,14 @@ async function startPreview(settings, campaignMenu) {
       if (next) reset(next);
       renderer.domElement.focus();
     }
+  }
+
+  function showStoryEnding() {
+    reset("ending");
+    campaignMenu.hide();
+    chapterLabel.textContent = "The End";
+    showMenu("story-won", "Gus’s Revenge",
+      "At first light, the riverbank falls quiet. Neither Gus nor Steve has the strength to rise.", "Replay Chapter 3");
   }
 
   function updateStoryCut(dt) {
@@ -873,7 +927,8 @@ async function startPreview(settings, campaignMenu) {
       finishStoryCut(cut.name);
       return;
     }
-    gus.pose(0, dt, false, cut.name === "rescue");
+    // Keep Gus stepping with the shove until both fighters reach the exit.
+    gus.pose(cut.name === "breakout" && cut.time < 2 ? 3.7 : 0, dt, false, cut.name === "rescue");
     switch (cut.name) {
       case "ruins":
         story.update(dt, player, false);
@@ -887,6 +942,26 @@ async function startPreview(settings, campaignMenu) {
         break;
       case "rescue":
         story.stageRescue(cut.time, dt, gus, cut.origin);
+        break;
+      case "breakout":
+        story.stageBreakout(cut.time, gus);
+        if (previous < 1.34 && cut.time >= 1.34) audio.play("gate");
+        break;
+      case "last-exchange":
+        story.stageEnding(cut.time, gus);
+        scene.fog.color.copy(scene.background);
+        if (previous < 0.75 && cut.time >= 0.75) audio.play("gate");
+        if (previous < 1.32 && cut.time >= 1.32) {
+          armor = Math.min(armor, 35);
+          byId("health").value = armor;
+        }
+        if (previous < 2.1 && cut.time >= 2.1) audio.play("epilogue");
+        if (cut.time >= END_TITLE_TIME) {
+          if (storyEndTitle.hidden) storyEndTitle.hidden = false;
+          if (previous < END_TITLE_TIME + END_TITLE_FADE) {
+            storyEndTitle.style.opacity = THREE.MathUtils.smoothstep(cut.time, END_TITLE_TIME, END_TITLE_TIME + END_TITLE_FADE);
+          }
+        }
         break;
       case "setback": {
         story.poseSetback(player, cut.time, dt);
@@ -908,6 +983,10 @@ async function startPreview(settings, campaignMenu) {
 
   function showMenu(mode, title, detail, action) {
     state = mode;
+    storyEndTitle.hidden = true;
+    const storyComplete = mode === "story-won";
+    overlay.classList.toggle("story-complete", storyComplete);
+    storyCredits.hidden = campaignReturn.hidden = !storyComplete;
     if (mode === "paused") audio.pause();
     keys.clear();
     drag = null;
@@ -916,12 +995,12 @@ async function startPreview(settings, campaignMenu) {
     message.textContent = detail;
     play.textContent = action;
     play.disabled = false;
-    credits.hidden = mode !== "finale-won" && mode !== "won" && mode !== "story-won";
+    credits.hidden = mode !== "finale-won" && mode !== "won";
     if (!credits.hidden) credits.textContent = mode === "won"
       ? "Gus’s journey continues in the full campaign. · BlockHaven by Mr. Watford"
       : "BlockHaven · Mr. Watford";
     byId("controlsHint").hidden = ["won", "discovered", "reforged-won", "story-won", "freight-won", "finale-won"].includes(mode);
-    finaleButton.hidden = mode !== "freight-won" && !(storyDevelopment && mode === "reforged-won");
+    finaleButton.hidden = mode !== "freight-won" && !(chapterThreeAvailable && mode === "reforged-won");
     if (!finaleButton.hidden) finaleButton.textContent = mode === "reforged-won" ? "Begin Chapter 3" : "Try the Chapter 3 prototype";
     forgeButton.hidden = !development || mode !== "won";
     if (!forgeButton.hidden) forgeButton.textContent = forgeAction();
@@ -966,11 +1045,6 @@ async function startPreview(settings, campaignMenu) {
   }
 
   forgeButton.addEventListener("click", () => {
-    if (story && state === "menu" && (storyCheckpoint || villageComplete(furthestCheckpoint))) {
-      reset();
-      beginPlay();
-      return;
-    }
     if (development && (state === "menu" || state === "won") && villageComplete(furthestCheckpoint)) {
       const replay = furthestCheckpoint === "complete" || completedJourney(furthestCheckpoint);
       reset(replay ? "damaged" : furthestCheckpoint);
@@ -979,8 +1053,8 @@ async function startPreview(settings, campaignMenu) {
   });
 
   finaleButton.addEventListener("click", () => {
-    if (storyDevelopment && state === "reforged-won") {
-      advanceStory("return");
+    if (chapterThreeAvailable && state === "reforged-won") {
+      advanceStory("cliff-road");
       beginPlay();
       return;
     }
@@ -1000,7 +1074,7 @@ async function startPreview(settings, campaignMenu) {
     } else if (state === "discovered" || state === "reforged-won") {
       reset("duel");
     } else if (state === "story-won") {
-      reset("return");
+      reset("cliff-road");
     } else if (state === "finale-lost" || state === "finale-won") {
       reset("finale");
     } else if (state === "freight-won") {
@@ -1102,6 +1176,7 @@ async function startPreview(settings, campaignMenu) {
           "The villagers made it home. Gus’s armor needs a smith, but the village forge has gone cold.", "Replay Chapter 1");
       }
     } else if (((mission === "aqueduct-locks" && code === "KeyQ") || raiderFight(mission) || mission === "reforged" ||
+        (mission === "stronghold-clear" && code === "KeyQ") ||
         story?.fighting || (mission === "trial" && code === "KeyQ") ||
         (mission === "finale" && sentinel.health > 0)) && !event.repeat && !attack &&
         (code === "KeyF" || (code === "KeyQ" && !slamCooldown))) {
@@ -1185,10 +1260,16 @@ async function startPreview(settings, campaignMenu) {
   const slamRange = () => upgraded() ? 5.4 : 4.2;
 
   function resolveAttack(action) {
-    if (story?.root.visible && story.hit(action, gus.root.position, gus.root.rotation.y, slamRange())) {
+    const player = gus.root.position;
+    const rematchGuard = mission === "rematch" ? story.countersLeft : 0;
+    if (mission === "stronghold-clear" && action.slam && stronghold.smash(player, slamRange(), reduceMotion())) {
+      action.storyNext = "stronghold-open";
+      audio.play("gate");
+    } else if (story?.root.visible && story.hit(action, player, gus.root.rotation.y, slamRange())) {
       // Complete the attack animation before handing control to the next scene.
       action.storyNext = gusStoryBeats[mission].next;
     }
+    if (rematchGuard && story.countersLeft < rematchGuard) audio.play("guard-break");
     if (raiderFight(mission)) hitEnemies(action);
     if (mission === "finale") {
       sentinel.hit(action.slam, gus.root.position, gus.root.rotation.y, slamRange());
@@ -1196,7 +1277,6 @@ async function startPreview(settings, campaignMenu) {
     }
     if (!action.slam) return;
 
-    const player = gus.root.position;
     pulse.position.set(player.x, 0.025, player.z);
     pulse.material.color.setHex(upgraded() ? 0x89ffdb : 0xffba65);
     pulseTime = 0.4;
@@ -1240,6 +1320,7 @@ async function startPreview(settings, campaignMenu) {
   }
 
   function canMoveTo(x, z) {
+    if (stronghold?.root.visible) return stronghold.canMove(x, z);
     if (story?.root.visible) return story.canMove(x, z);
     if (onLanternRoad()) return journey.canMove(x, z);
     if (atWaystation()) return waystation.canMove(x, z);
@@ -1253,6 +1334,58 @@ async function startPreview(settings, campaignMenu) {
     if ((mission === "gate-defense" || mission === "seal-road" || mission === "report") &&
         Math.abs(x - release.x) < 0.72 && Math.abs(z - release.z) < 0.7) return false;
     return gate.visible || Math.abs(x - beacon.x) >= 2.05 || Math.abs(z - beacon.z) >= 1.07;
+  }
+
+  function updateRaiders(dt, player, combatArena) {
+    for (const enemy of enemies) {
+      if (!enemy.health) continue;
+      const pos = enemy.root.position;
+      if (combatArena && combatArena === supplyRoad) supplyRoad.keepClear(pos);
+      const previousAttack = enemy.attack;
+      const playerDistance = pos.distanceTo(player);
+      if (enemy.pursuesVillagers && playerDistance <= RAIDER_INTERCEPT_RANGE) enemy.intercepted = true;
+      const resident = enemy.pursuesVillagers && !enemy.intercepted
+        ? villageWatch.nearestResident(pos) : null;
+      if (enemy.pursuesVillagers) pursuitMarker.visible = !!resident;
+      const destination = resident ?? player;
+      const dx = destination.x - pos.x, dz = destination.z - pos.z;
+      const distance = Math.max(0.001, Math.hypot(dx, dz));
+      face(enemy.root, dx, dz, dt);
+      const advancing = !enemy.holdsGate && distance > (resident ? 2.2 : 1.65) && !previousAttack && !enemy.recoil;
+      const step = enemy.recoil ? -3.5 : advancing ? (resident ? 3.35 : 2.45) : 0;
+      if (!enemy.holdsGate) {
+        const nextX = THREE.MathUtils.clamp(pos.x + dx / distance * step * dt, -12.8, 12.8);
+        const nextZ = THREE.MathUtils.clamp(pos.z + dz / distance * step * dt, -14.2, 14.2);
+        if (!combatArena || combatArena.canMove(nextX, pos.z)) pos.x = nextX;
+        if (!combatArena || combatArena.canMove(pos.x, nextZ)) pos.z = nextZ;
+      }
+      enemy.recoil = Math.max(0, enemy.recoil - dt);
+      if (enemy.stagger) {
+        enemy.stagger = Math.max(0, enemy.stagger - dt);
+        if (!enemy.stagger) storyBeat.textContent = "Iona · His guard is back up. Wait for your slam.";
+      }
+      if (!previousAttack && !enemy.recoil && !enemy.stagger && playerDistance <= 1.65) {
+        enemy.attack = RAIDER_WINDUP + RAIDER_RECOVERY;
+      } else if (previousAttack) enemy.attack = Math.max(0, previousAttack - dt);
+      const windingUp = enemy.attack > RAIDER_RECOVERY;
+      enemy.warning.visible = windingUp;
+      if (windingUp) {
+        enemy.warning.position.set(pos.x, 0.02, pos.z);
+      }
+      enemy.age += dt;
+      enemy.pose(dt, {
+        age: enemy.age,
+        speed: Math.abs(step),
+        prep: !enemy.stagger && (enemy.holdsGate || !resident && playerDistance < 3),
+        windup: windingUp ? 1 - (enemy.attack - RAIDER_RECOVERY) / RAIDER_WINDUP : 0,
+        impactAge: !windingUp && enemy.attack ? RAIDER_RECOVERY - enemy.attack : Infinity,
+        distanceSq: playerDistance ** 2,
+        reducedMotion: reduceMotion()
+      });
+      if (previousAttack > RAIDER_RECOVERY && !windingUp && playerDistance < RAIDER_REACH) armor = Math.max(0, armor - 13);
+    }
+
+    return enemies.filter((enemy) => enemy.health).length;
   }
 
   function update(dt) {
@@ -1365,7 +1498,23 @@ async function startPreview(settings, campaignMenu) {
     }
 
     if (story?.root.visible) {
-      const damage = story.update(dt, player, reduceMotion());
+      const hazardDamage = stronghold?.root.visible ? stronghold.update(dt, player, reduceMotion()) : 0;
+      if (mission === "stronghold-defense") {
+        const remaining = updateRaiders(dt, player, stronghold);
+        byId("health").value = armor;
+        byId("slam").textContent = slamCooldown ? `Slam · ${slamCooldown.toFixed(1)}s` : "Slam ready";
+        if (!armor) {
+          showMenu("lost", "Gus has fallen", "Draw the sentries together and use the upgraded slam.", "Retry the stronghold");
+        } else if (!remaining && !attack) {
+          advanceStory("stronghold-clear");
+        } else {
+          const detail = remaining === 1 ? "1 sentry left" : `${remaining} sentries left`;
+          const instruction = remaining ? `Clear the passage · ${detail}` : "Passage clear";
+          if (objective.textContent !== instruction) objective.textContent = instruction;
+        }
+        return;
+      }
+      const damage = hazardDamage + story.update(dt, player, reduceMotion());
       if (!attack?.storyNext) armor = Math.max(0, armor - damage);
       if (story.forging) {
         const progress = story.forgeProgress;
@@ -1386,13 +1535,20 @@ async function startPreview(settings, campaignMenu) {
         }
       }
       byId("health").value = armor;
-      byId("slam").textContent = story.fighting || mission === "trial"
+      byId("slam").textContent = story.fighting || mission === "trial" || mission === "stronghold-clear"
         ? slamCooldown ? `Slam · ${slamCooldown.toFixed(1)}s` : "Slam ready" : "";
       if (story.fighting) sentinelHealth.value = story.countersLeft;
-      const instruction = attack?.storyNext && mission === "duel" ? "Steve forces Gus back" : story.instruction(player, !slamCooldown);
+      const instruction = mission === "stronghold-clear" ? attack?.storyNext ? "The gate gives way"
+        : stronghold.gateInRange(player, slamRange()) ? "Q · Shatter the braced gate" : "Approach the braced gate"
+        : attack?.storyNext && mission === "duel" ? "Steve forces Gus back"
+          : stronghold?.instruction(player) ?? story.instruction(player, !slamCooldown, slamRange());
       if (objective.textContent !== instruction) objective.textContent = instruction;
-      if (!armor) showMenu("lost", "Gus has fallen",
-        "Move outside the strike ring, then counter with a punch or slam.", "Retry the fight");
+      if (!armor && mission === "foundry") {
+        showMenu("lost", "Gus has fallen", "Wait on the stone while each grate heats up, then cross when the jets stop.", "Retry the foundry");
+      } else if (!armor) showMenu("lost", "Gus has fallen", mission === "rematch"
+        ? "Use the slam to open Steve’s guard, then close in for a punch. Step sideways out of the charge lane."
+        : mission === "river" ? "Step clear of the marked arc. Wait for both swings before countering."
+        : "Move outside the strike ring, then counter with a punch or slam.", "Retry the fight");
       return;
     }
 
@@ -1560,55 +1716,7 @@ async function startPreview(settings, campaignMenu) {
       return;
     }
 
-    for (const enemy of enemies) {
-      if (!enemy.health) continue;
-      const pos = enemy.root.position;
-      if (onConvoyRoad) supplyRoad.keepClear(pos);
-      const previousAttack = enemy.attack;
-      const playerDistance = pos.distanceTo(player);
-      if (enemy.pursuesVillagers && playerDistance <= RAIDER_INTERCEPT_RANGE) enemy.intercepted = true;
-      const resident = enemy.pursuesVillagers && !enemy.intercepted
-        ? villageWatch.nearestResident(pos) : null;
-      if (enemy.pursuesVillagers) pursuitMarker.visible = !!resident;
-      const destination = resident ?? player;
-      const dx = destination.x - pos.x, dz = destination.z - pos.z;
-      const distance = Math.max(0.001, Math.hypot(dx, dz));
-      face(enemy.root, dx, dz, dt);
-      const advancing = !enemy.holdsGate && distance > (resident ? 2.2 : 1.65) && !previousAttack && !enemy.recoil;
-      const step = enemy.recoil ? -3.5 : advancing ? (resident ? 3.35 : 2.45) : 0;
-      if (!enemy.holdsGate) {
-        const nextX = THREE.MathUtils.clamp(pos.x + dx / distance * step * dt, -12.8, 12.8);
-        const nextZ = THREE.MathUtils.clamp(pos.z + dz / distance * step * dt, -14.2, 14.2);
-        if (!combatArena || combatArena.canMove(nextX, pos.z)) pos.x = nextX;
-        if (!combatArena || combatArena.canMove(pos.x, nextZ)) pos.z = nextZ;
-      }
-      enemy.recoil = Math.max(0, enemy.recoil - dt);
-      if (enemy.stagger) {
-        enemy.stagger = Math.max(0, enemy.stagger - dt);
-        if (!enemy.stagger) storyBeat.textContent = "Iona · His guard is back up. Wait for your slam.";
-      }
-      if (!previousAttack && !enemy.recoil && !enemy.stagger && playerDistance <= 1.65) {
-        enemy.attack = RAIDER_WINDUP + RAIDER_RECOVERY;
-      } else if (previousAttack) enemy.attack = Math.max(0, previousAttack - dt);
-      const windingUp = enemy.attack > RAIDER_RECOVERY;
-      enemy.warning.visible = windingUp;
-      if (windingUp) {
-        enemy.warning.position.set(pos.x, 0.02, pos.z);
-      }
-      enemy.age += dt;
-      enemy.pose(dt, {
-        age: enemy.age,
-        speed: Math.abs(step),
-        prep: !enemy.stagger && (enemy.holdsGate || !resident && playerDistance < 3),
-        windup: windingUp ? 1 - (enemy.attack - RAIDER_RECOVERY) / RAIDER_WINDUP : 0,
-        impactAge: !windingUp && enemy.attack ? RAIDER_RECOVERY - enemy.attack : Infinity,
-        distanceSq: playerDistance ** 2,
-        reducedMotion: reduceMotion()
-      });
-      if (previousAttack > RAIDER_RECOVERY && !windingUp && playerDistance < RAIDER_REACH) armor = Math.max(0, armor - 13);
-    }
-
-    const remaining = enemies.filter((enemy) => enemy.health).length;
+    const remaining = updateRaiders(dt, player, combatArena);
     byId("health").value = armor;
     if (onConvoyRoad) {
       byId("slam").textContent = slamCooldown ? `Slam · ${slamCooldown.toFixed(1)}s` : "Slam ready";
@@ -1718,36 +1826,55 @@ async function startPreview(settings, campaignMenu) {
     }
   }
   const storyAvailable = story && (storyCheckpoint || villageComplete(initialCheckpoint));
+  const chapterActions = [];
   if (story) {
+    const chapterTwoUnlocked = gusStoryRank(storyCheckpoint) >= gusStoryRank("duel");
+    const chapterTwoComplete = gusStoryRank(storyCheckpoint) >= gusStoryRank("ready");
+    const campaignComplete = chapterThreeAvailable && storyCheckpoint === "ending";
     byId("campaignChapterOneTitle").textContent = "The Guardian";
     byId("campaignChapterOneCopy").textContent = "Protect the village and discover what happened to its people.";
     byId("campaignChapterOneStatus").textContent = publicStory ? "Available" : "Story preview";
     byId("campaignChapterTwoTitle").textContent = "Reforged";
     byId("campaignChapterTwoCopy").textContent = "Face Steve, escape the stronghold and rebuild Gus’s armor.";
-    byId("campaignChapterTwoStatus").textContent = gusStoryChapter(storyCheckpoint) >= 2
+    byId("campaignChapterTwoStatus").textContent = chapterTwoUnlocked
       ? publicStory ? "Available" : "Story preview" : "Finish Chapter 1 to unlock";
     byId("campaignChapterThreeTitle").textContent = "Gus’s Revenge";
     byId("campaignChapterThreeCopy").textContent = "Return to face Steve again.";
-    byId("campaignChapterThreeStatus").textContent = publicStory ? "In development"
-      : gusStoryRank(storyCheckpoint) >= gusStoryRank("ready") ? "Story preview" : "Finish Chapter 2 to unlock";
+    byId("campaignChapterThreeStatus").textContent = !chapterThreeAvailable ? "In development"
+      : !chapterTwoComplete ? "Finish Chapter 2 to unlock" : publicStory ? "Available" : "Story preview";
+    if (publicStory) {
+      byId("campaignExtrasDetail").textContent = fullRelease
+        ? "Play all three chapters of Gus’s story." : "Play Chapters 1 and 2 of Gus’s story.";
+    }
+    byId("campaignSourceCredit").hidden = false;
+    if (storyDevelopment) campaignReturn.href = "gus.html?development=1";
     if (storyAvailable) {
-      const releasedStoryComplete = publicStory && gusStoryRank(storyCheckpoint) >= gusStoryRank("ready");
+      const releasedStoryComplete = !chapterThreeAvailable && chapterTwoComplete;
       message.textContent = releasedStoryComplete ? "Chapters 1 and 2 are complete."
-        : storyCheckpoint === "ending" ? "The story preview is complete."
+        : campaignComplete ? "Campaign complete."
         : storyCheckpoint === "ready" ? "Chapter 2 is complete."
         : `Continue from ${gusStoryBeats[storyCheckpoint ?? "day-off"].title}.`;
       play.textContent = releasedStoryComplete ? "Replay Chapter 2"
-        : storyCheckpoint === "ending" ? "Replay Chapter 3"
+        : campaignComplete ? "Replay Chapter 3"
         : storyCheckpoint === "ready" ? "Begin Chapter 3" : "Continue Campaign";
-      forgeButton.hidden = false;
-      forgeButton.textContent = "Replay Chapter 1";
+      chapterActions.push(["campaignChapterOne", "Replay Chapter 1", () => {
+        reset();
+        beginPlay();
+      }]);
+      if (chapterTwoComplete) chapterActions.push(["campaignChapterTwo", "Replay Chapter 2", () => {
+        reset("duel");
+        beginPlay();
+      }]);
+      if (campaignComplete) chapterActions.push(["campaignChapterThree", "View ending", showStoryEnding]);
     }
+  } else {
+    if (!forgeButton.hidden) chapterActions.push(["campaignChapterTwo", forgeButton.textContent, () => forgeButton.click()]);
+    if (!finaleButton.hidden) chapterActions.push(["campaignChapterThree", finaleButton.textContent, () => finaleButton.click()]);
   }
   campaignMenu.ready(play, {
     detail: initialCheckpoint === "briefing" && !storyAvailable ? "" : message.textContent,
     complete: Boolean(storyAvailable) || villageComplete(initialCheckpoint),
-    previews: story ? [["campaignChapterOne", forgeButton]]
-      : [["campaignChapterTwo", forgeButton], ["campaignChapterThree", finaleButton]]
+    chapterActions
   });
   let previous = performance.now();
   renderer.setAnimationLoop((now) => {
@@ -1776,13 +1903,7 @@ async function startPreview(settings, campaignMenu) {
     } else if (state === "discovered") {
       story.frameShot("discovery", STORY_CUTS.discovery.duration, gus.root.position, camera, target);
     } else if (state === "story-won") {
-      if (innerWidth >= 900) {
-        camera.position.set(7.05, 5.6, 5.7);
-        target.set(-2.4, 0.52, -0.77);
-      } else {
-        camera.position.set(7.9, 5.15, 1.25);
-        target.set(-0.4, -0.60, -4.35);
-      }
+      story.frameShot("last-exchange", STORY_CUTS["last-exchange"].duration, gus.root.position, camera, target);
     } else if (story?.forging) {
       const approach = THREE.MathUtils.smoothstep(story.forgeProgress, 0, 0.92);
       camera.position.set(-4.45 + approach * 1.1, 3.15 - approach * 0.42, -0.35 - approach * 0.78);
@@ -1839,6 +1960,8 @@ async function startPreview(settings, campaignMenu) {
         target.z -= lateral * sin + lead * cos;
       }
     }
+    if (stronghold?.root.visible) stronghold.fitCamera(camera, target);
+    if (story?.root.visible) story.fitCamera(camera);
     camera.lookAt(target);
     renderer.render(scene, camera);
   });
