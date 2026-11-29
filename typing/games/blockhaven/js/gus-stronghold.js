@@ -1,7 +1,7 @@
 import * as THREE from "../lib/three.module.min.js";
 import { gusSurface } from "./gus-village.js?v=3";
 import { createGusCliffRoad } from "./gus-cliff-road.js?v=chapters-1-3-r1";
-import { createGusFoundry } from "./gus-foundry.js?v=chapters-1-3-r1";
+import { createGusFoundry } from "./gus-foundry.js?v=chapters-1-3-r2";
 
 const GATE_Z = -9.4;
 const CHAMBER_Z = 5.8;
@@ -258,6 +258,7 @@ export function createGusStronghold({ scene, box, cube, face, makeVillager, foun
   const gateInRange = (player, range) => Math.hypot(player.x, player.z - GATE_Z) <= range;
   return {
     root, reset, mark, canMove, update, gateInRange,
+    onGrate(z) { return foundry.group.visible && foundry.onGrate(z); },
     get sky() { return cliff.group.visible ? cliff.sky : foundry.group.visible ? foundry.sky : sky; },
     instruction(player) {
       if (cliff.group.visible) return cliff.instruction(player);

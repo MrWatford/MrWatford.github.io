@@ -7,11 +7,18 @@ const cues = {
   ruins: [[103, 0, 1.62, .16], [139, .38, 1.33, .09], [92, .83, 1.2, .13]],
   discovery: [[164, 0.15, 1.12, .15], [220, .48, .88, .08]],
   footfall: [[78, 0, .31, .19], [101, .32, .27, .13], [76, .67, .34, .14]],
+  "step-stone": [[79, 0, .19, .18], [185, .012, .085, .08]],
+  "step-earth": [[62, 0, .16, .15], [116, .018, .09, .056]],
+  "step-wood": [[88, 0, .16, .14], [154, .013, .094, .10]],
+  "step-metal": [[78, 0, .16, .14], [302, .014, .13, .10]],
   rescue: [[147, 0, .94, .14], [196, .26, 1.05, .10], [247, .79, 1.1, .12]],
   forge: [[114, .18, .24, .22], [455, .18, .2, .14], [138, .72, .26, .2], [536, .72, .21, .13]],
   "story-forge": [[94, 1.12, .3, .23], [392, 1.14, .48, .16], [118, 2.10, .3, .24], [466, 2.12, .41, .13]],
   reforged: [[220, 0, .37, .23], [330, .12, .4, .17], [440, .26, .59, .15]],
   "guard-break": [[123, 0, .24, .22], [370, .035, .22, .2], [548, .085, .25, .13]],
+  "punch-impact": [[107, 0, .15, .22], [297, .008, .092, .13]],
+  "punch-blocked": [[344, 0, .11, .19], [612, .015, .17, .12]],
+  "slam-impact": [[63, 0, .27, .29], [106, .04, .17, .12]],
   counterweights: [[180, 0, .35, .27], [342, .04, .24, .17], [223, .17, .32, .24], [451, .21, .22, .15]],
   "wagon-stop": [[105, 0, .32, .32], [237, .06, .32, .2], [142, .12, .27, .24]],
   freight: [[131, 0, .95, .17], [196, .24, .95, .14], [262, .51, 1.08, .12], [392, .85, .86, .11]],
@@ -46,7 +53,7 @@ export function createGusAudio(settings) {
       const time = now + delay;
       const voice = context.createOscillator();
       const envelope = context.createGain();
-      voice.type = cue === "gate" ? "triangle" : "sine";
+      voice.type = cue === "gate" || cue === "punch-blocked" || cue === "step-metal" ? "triangle" : "sine";
       voice.frequency.value = frequency;
       envelope.gain.setValueAtTime(.001, time);
       envelope.gain.exponentialRampToValueAtTime(amplitude, time + .035);

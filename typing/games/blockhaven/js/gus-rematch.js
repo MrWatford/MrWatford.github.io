@@ -116,16 +116,18 @@ export function createGusRematch({ root, box, face, steve, arms, legs, blade, sh
   }
 
   function hit(action, player, facing, slamRange) {
-    if (!guard || phase === "lunge") return false;
+    if (!guard) return null;
     const dx = steve.position.x - player.x, dz = steve.position.z - player.z;
     const distance = Math.hypot(dx, dz);
+    if (distance > (action.slam ? slamRange : 3) ||
+        (!action.slam && -dx * Math.sin(facing) - dz * Math.cos(facing) < distance * 0.32)) return null;
+    if (phase === "lunge") return { kind: "block", position: steve.position };
     if (action.slam) {
-      if (distance <= slamRange && phase !== "open") open();
-      return false;
+      if (phase === "open") return null;
+      open();
+      return { kind: "open", position: steve.position };
     }
-    if (phase !== "open" || distance > 3 || -dx * Math.sin(facing) - dz * Math.cos(facing) < distance * 0.32) {
-      return false;
-    }
+    if (phase !== "open") return { kind: "block", position: steve.position };
     guard--;
     phase = "recover";
     clock = 0.93;
@@ -134,7 +136,7 @@ export function createGusRematch({ root, box, face, steve, arms, legs, blade, sh
       droppedShield.position.set(THREE.MathUtils.clamp(steve.position.x + 0.7, -5.85, 5.85), 0.11, steve.position.z - 0.58);
       droppedShield.visible = true;
     }
-    return guard === 0;
+    return { kind: "hit", position: steve.position, complete: guard === 0 };
   }
 
   function update(dt, player, reducedMotion) {

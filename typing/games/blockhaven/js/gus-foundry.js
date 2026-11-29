@@ -247,6 +247,7 @@ export function createGusFoundry(parent, box, cube, valvePosition) {
 
   return {
     group, sky, reset, shutOff, update, instruction,
+    onGrate(z) { return VENTS.some(vent => Math.abs(z - vent.z) <= vent.halfDepth); },
     canMove(x, z) {
       if (Math.abs(x - valveX) <= 1.10 && Math.abs(z - valveZ) <= 0.72) return false;
       if (x >= 2.68 && Math.abs(z - valveZ + 0.3) <= 1.17) return false;

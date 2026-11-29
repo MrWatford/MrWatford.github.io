@@ -1,14 +1,16 @@
 import * as THREE from "../lib/three.module.min.js";
-import { buildGusRig } from "./gus-rig.js?v=chapters-1-3-r1";
+import { buildGusRig } from "./gus-rig.js?v=chapters-1-3-r2";
 import { dressGusVillage } from "./gus-village.js?v=3";
 import { createVillageWatch, REFUGE } from "./gus-village-watch.js?v=5";
 import { createNorthGate } from "./gus-north-gate.js?v=2";
 import { createVillagerRig } from "./villager-rig.js?v=living-kingdom-1";
 import { createRaiderRig } from "./raider-rig.js?v=living-kingdom-1";
-import { createGusAudio } from "./gus-audio.js?v=chapters-1-3-r1";
+import { createGusAudio } from "./gus-audio.js?v=chapters-1-3-r2";
+import { createGusImpact } from "./gus-impact.js?v=chapters-1-3-r2";
+import { createGusFootfalls } from "./gus-footfalls.js?v=chapters-1-3-r2";
 import { createGusCampaignMenu } from "./gus-campaign-menu.js?v=chapters-1-3-r1";
 import { readGusSettings } from "./gus-settings.js?v=1";
-import { createGusStory, GUS_STORY_KEY, gusStoryBeats, gusStoryRank, gusStoryChapter } from "./gus-story.js?v=chapters-1-3-r1";
+import { createGusStory, GUS_STORY_KEY, gusStoryBeats, gusStoryRank, gusStoryChapter } from "./gus-story.js?v=chapters-1-3-r2";
 
 const byId = (id) => document.getElementById(id);
 const play = byId("play");
@@ -56,6 +58,11 @@ const CHECKPOINT_ORDER = ["briefing", "defense", "signal", "gate-defense", "seal
   "aqueduct-unlocked", "aqueduct-crossing", "aqueduct-complete", "supply-defense", "supply-clear", "supply-complete",
   "freight-found", "chapter-two-complete", "finale-complete"];
 const REFORGE_DURATION = 1.55;
+const ATTACK_BUFFER = 0.18;
+const WALK_SURFACE = {
+  "day-off": "earth", ruins: "earth", journey: "earth", "cliff-road": "earth", river: "earth",
+  damaged: "earth", "smith-found": "earth", "supply-defense": "earth", rematch: "wood", "aqueduct-crossing": "wood"
+};
 const END_TITLE_TIME = 3.87;
 const END_TITLE_FADE = 0.44;
 const STORY_CUTS = {
@@ -168,13 +175,13 @@ function loadStoryCheckpoint() {
 
 async function startPreview(settings, campaignMenu) {
   const [strongholdModule, rematchModule, riversideModule] = chapterThreeAvailable ? await Promise.all([
-    import("./gus-stronghold.js?v=chapters-1-3-r1"),
-    import("./gus-rematch.js?v=chapters-1-3-r1"),
-    import("./gus-riverside.js?v=chapters-1-3-r1")
+    import("./gus-stronghold.js?v=chapters-1-3-r2"),
+    import("./gus-rematch.js?v=chapters-1-3-r2"),
+    import("./gus-riverside.js?v=chapters-1-3-r2")
   ]) : [];
   const [sentinelModule, lanternRoadModule, waystationModule, aqueductModule, supplyRoadModule, approachModule] =
     development ? await Promise.all([
-      import("./gus-sentinel.js?v=1"),
+      import("./gus-sentinel.js?v=2"),
       import("./gus-lantern-road.js?v=waystation-1"),
       import("./gus-waystation.js?v=aqueduct-1"),
       import("./gus-aqueduct.js?v=supply-road-1"),
@@ -407,9 +414,13 @@ async function startPreview(settings, campaignMenu) {
   const chipPose = new THREE.Object3D();
   chips.frustumCulled = false;
   scene.add(chips);
+  const impacts = createGusImpact(scene, cube, byId("strikeStatus"), audio.play, fastGraphics);
+  const footfalls = createGusFootfalls(scene, cube, audio.play, fastGraphics);
   const keys = new Set();
   const velocity = new THREE.Vector3();
   const target = new THREE.Vector3();
+  const cameraFollow = new THREE.Vector3();
+  const stepPosition = new THREE.Vector3();
   let state = "menu";
   const initialCheckpoint = loadCheckpoint();
   let furthestCheckpoint = initialCheckpoint;
@@ -420,6 +431,7 @@ async function startPreview(settings, campaignMenu) {
   let pitch = 0.38;
   let drag = null;
   let attack = null;
+  let queuedAttack = null;
   let slamCooldown = 0;
   let pulseTime = 0;
   let nextHand = 0;
@@ -456,6 +468,7 @@ async function startPreview(settings, campaignMenu) {
 
   function advanceStory(stage) {
     saveStory(stage);
+    queuedAttack = null;
     if (stronghold?.root.visible && (stage.startsWith("stronghold-") || stage === "foundry-safe")) {
       mission = stage;
       stronghold.mark(stage, reduceMotion());
@@ -595,6 +608,7 @@ async function startPreview(settings, campaignMenu) {
   }
 
   function beginRaidReveal() {
+    footfalls.reset();
     advanceCheckpoint("defense");
     audio.play("raid");
     if (reduceMotion()) {
@@ -724,15 +738,19 @@ async function startPreview(settings, campaignMenu) {
     gus.root.rotation.set(0, 0, 0);
     gus.reset();
     if (mission === "ending") story.stageEnding(STORY_CUTS["last-exchange"].duration, gus);
+    cameraFollow.copy(gus.root.position);
     gus.updateWear(armor, 0, reduceMotion(), false);
     yaw = mission === "report" || mission === "trial" || mission === "ready" ? Math.PI
       : beat || inChapterTwo || gate.visible || mission === "gate-defense" || mission === "seal-road" ? 0 : -0.32;
     if (yaw === Math.PI) gus.root.rotation.y = Math.PI;
     pitch = onConvoyRoad || atFreight ? 0.21 : beat || inChapterTwo ? 0.24 : 0.38;
     attack = null;
+    queuedAttack = null;
     slamCooldown = 0;
     pulseTime = 0;
     pulse.visible = chips.visible = false;
+    impacts.reset();
+    footfalls.reset();
     nextHand = 0;
     villageAge = 0;
     deployRaiders(mission);
@@ -839,6 +857,7 @@ async function startPreview(settings, campaignMenu) {
     keys.clear();
     drag = null;
     velocity.set(0, 0, 0);
+    footfalls.reset();
     const player = gus.root.position;
     const seal = approach.sealPoint;
     face(gus.root, seal.x - player.x, seal.z - player.z, 1);
@@ -873,6 +892,11 @@ async function startPreview(settings, campaignMenu) {
   }
 
   function beginStoryCut(name) {
+    queuedAttack = null;
+    pulseTime = 0;
+    pulse.visible = chips.visible = false;
+    impacts.reset();
+    footfalls.reset();
     if (reduceMotion()) {
       finishStoryCut(name);
       return;
@@ -988,6 +1012,7 @@ async function startPreview(settings, campaignMenu) {
     overlay.classList.toggle("story-complete", storyComplete);
     storyCredits.hidden = campaignReturn.hidden = !storyComplete;
     if (mode === "paused") audio.pause();
+    queuedAttack = null;
     keys.clear();
     drag = null;
     watchkeeperMarker.visible = false;
@@ -1175,15 +1200,12 @@ async function startPreview(settings, campaignMenu) {
         showMenu("won", "The village is safe",
           "The villagers made it home. Gus’s armor needs a smith, but the village forge has gone cold.", "Replay Chapter 1");
       }
-    } else if (((mission === "aqueduct-locks" && code === "KeyQ") || raiderFight(mission) || mission === "reforged" ||
-        (mission === "stronghold-clear" && code === "KeyQ") ||
-        story?.fighting || (mission === "trial" && code === "KeyQ") ||
-        (mission === "finale" && sentinel.health > 0)) && !event.repeat && !attack &&
-        (code === "KeyF" || (code === "KeyQ" && !slamCooldown))) {
+    } else if ((code === "KeyF" || code === "KeyQ") && !event.repeat) {
       const slam = code === "KeyQ";
-      attack = { elapsed: 0, duration: slam ? 0.85 : 0.46, impact: slam ? 0.48 : 0.2, hit: false, slam, hand: nextHand };
-      if (slam) slamCooldown = 2.5;
-      else nextHand = 1 - nextHand;
+      if (!canAttack(slam) || attack?.storyNext) return;
+      const remaining = Math.max(attack ? attack.duration - attack.elapsed : 0, slam ? slamCooldown : 0);
+      if (!remaining) startAttack(slam);
+      else if (remaining <= ATTACK_BUFFER) queuedAttack = { slam, expiresIn: ATTACK_BUFFER };
     }
   });
   window.addEventListener("keyup", ({ code }) => keys.delete(code));
@@ -1220,7 +1242,20 @@ async function startPreview(settings, campaignMenu) {
     root.rotation.y += Math.atan2(Math.sin(angle), Math.cos(angle)) * (1 - Math.exp(-14 * dt));
   }
 
-  function hitEnemies(action) {
+  function canAttack(slam) {
+    return raiderFight(mission) || mission === "reforged" || story?.fighting ||
+      (slam && (mission === "aqueduct-locks" || mission === "stronghold-clear" || mission === "trial")) ||
+      (mission === "finale" && sentinel.health > 0);
+  }
+
+  function startAttack(slam) {
+    queuedAttack = null;
+    attack = { elapsed: 0, duration: slam ? 0.85 : 0.46, impact: slam ? 0.48 : 0.2, hit: false, slam, hand: nextHand };
+    if (slam) slamCooldown = 2.5;
+    else nextHand = 1 - nextHand;
+  }
+
+  function hitEnemies(action, contacts) {
     const facing = gus.root.rotation.y;
     const player = gus.root.position;
     for (const enemy of enemies) {
@@ -1231,21 +1266,25 @@ async function startPreview(settings, campaignMenu) {
       const distance = Math.hypot(dx, dz);
       if (distance > (action.slam ? slamRange() : 3) ||
           (!action.slam && (-dx * Math.sin(facing) - dz * Math.cos(facing)) < distance * 0.32)) continue;
+      let kind = "hit";
       if (enemy.guarded && !enemy.stagger) {
         if (!action.slam) {
           storyBeat.textContent = "Iona · Your punches won’t get through until you stagger him with a slam.";
+          contacts.push({ kind: "block", position: enemy.root.position });
           continue;
         }
         enemy.stagger = GUARD_STAGGER;
         storyBeat.textContent = "Iona · His guard is down. Now!";
-        audio.play("guard-break");
+        kind = "open";
       } else {
         if (enemy.holdsGate && !enemy.guarded && !action.slam) {
           storyBeat.textContent = "Watchkeeper · His guard is holding. Get close and use Q to slam.";
+          contacts.push({ kind: "block", position: enemy.root.position });
           continue;
         }
         enemy.health = Math.max(0, enemy.health - (action.slam ? 2 : 1));
       }
+      contacts.push({ kind, position: enemy.root.position });
       enemy.intercepted = true;
       enemy.root.visible = enemy.health > 0;
       enemy.recoil = 0.25;
@@ -1261,20 +1300,27 @@ async function startPreview(settings, campaignMenu) {
 
   function resolveAttack(action) {
     const player = gus.root.position;
-    const rematchGuard = mission === "rematch" ? story.countersLeft : 0;
-    if (mission === "stronghold-clear" && action.slam && stronghold.smash(player, slamRange(), reduceMotion())) {
+    const contacts = [];
+    const range = slamRange();
+    const facing = gus.root.rotation.y;
+    if (mission === "stronghold-clear" && action.slam && stronghold.smash(player, range, reduceMotion())) {
       action.storyNext = "stronghold-open";
       audio.play("gate");
-    } else if (story?.root.visible && story.hit(action, player, gus.root.rotation.y, slamRange())) {
-      // Complete the attack animation before handing control to the next scene.
-      action.storyNext = gusStoryBeats[mission].next;
+    } else if (story?.root.visible) {
+      const contact = story.hit(action, player, facing, range);
+      if (contact) {
+        contacts.push(contact);
+        // Finish the attack pose before starting a transition.
+        if (contact.complete) action.storyNext = gusStoryBeats[mission].next;
+      }
     }
-    if (rematchGuard && story.countersLeft < rematchGuard) audio.play("guard-break");
-    if (raiderFight(mission)) hitEnemies(action);
+    if (raiderFight(mission)) hitEnemies(action, contacts);
     if (mission === "finale") {
-      sentinel.hit(action.slam, gus.root.position, gus.root.rotation.y, slamRange());
+      const contact = sentinel.hit(action.slam, player, facing, range);
+      if (contact) contacts.push(contact);
       if (!sentinel.health) advanceCheckpoint("finale-complete");
     }
+    impacts.strike(contacts, player, action.slam, reduceMotion());
     if (!action.slam) return;
 
     pulse.position.set(player.x, 0.025, player.z);
@@ -1418,8 +1464,15 @@ async function startPreview(settings, campaignMenu) {
     if (x || z) face(gus.root, moveX, moveZ, dt);
     else if (attack) face(gus.root, -Math.sin(yaw), -Math.cos(yaw), dt);
     const moved = Math.hypot(player.x - previousX, player.z - previousZ);
-    gus.pose(moved / Math.max(dt, 0.001), dt, reduceMotion(),
+    const still = reduceMotion();
+    const planted = gus.pose(moved / Math.max(dt, 0.001), dt, still,
       story?.root.visible && gusStoryBeats[mission].damaged && armor < 100);
+    footfalls.update(dt, still);
+    if (planted) {
+      planted.getWorldPosition(stepPosition);
+      const surface = stronghold?.onGrate(stepPosition.z) ? "metal" : WALK_SURFACE[mission] ?? "stone";
+      footfalls.land(stepPosition, player.y, surface, still);
+    }
     const keeper = watchkeeper.root.position;
     if (watchkeeper.root.visible) {
       villageAge += dt;
@@ -1456,6 +1509,9 @@ async function startPreview(settings, campaignMenu) {
       } else {
         const draw = THREE.MathUtils.smoothstep(elapsed, 0, impact - 0.10) * (1 - release);
         gus.body.rotation.y += (hand === 0 ? 1 : -1) * (0.22 * draw - 0.23 * release * recovery);
+        gus.body.position.y -= 0.09 * draw + 0.05 * release * recovery;
+        gus.arms[1 - hand].rotation.x -= 0.42 * draw + 0.22 * release * recovery;
+        gus.elbows[1 - hand].rotation.x -= 0.41 * draw;
         gus.arms[hand].rotation.x = 0.35 * draw - 1.63 * release * recovery;
         gus.elbows[hand].rotation.x = -0.15 - 1.12 * draw;
       }
@@ -1475,6 +1531,7 @@ async function startPreview(settings, campaignMenu) {
         }
       }
     }
+    impacts.update(dt, reduceMotion());
     if (pulseTime > 0) {
       pulseTime = Math.max(0, pulseTime - dt);
       pulse.visible = pulseTime > 0;
@@ -1888,9 +1945,21 @@ async function startPreview(settings, campaignMenu) {
       else if (approach?.revealing) {
         gus.pose(0, dt, reduceMotion());
         if (approach.update(dt, reduceMotion())) finishFortressReveal();
-      } else update(dt);
+      } else {
+        update(dt);
+        if (queuedAttack) {
+          const { slam, expiresIn } = queuedAttack;
+          if (expiresIn < 0 || !canAttack(slam)) queuedAttack = null;
+          else if (!attack && (!slam || !slamCooldown)) startAttack(slam);
+          else queuedAttack.expiresIn -= dt;
+        }
+      }
     }
     gus.updateWear(armor, playing ? dt : 0, reduceMotion(), playing && !!attack);
+    if (playing) {
+      if (reduceMotion() || storyCut || raidReveal !== null || approach?.revealing) cameraFollow.copy(gus.root.position);
+      else cameraFollow.lerp(gus.root.position, 1 - Math.exp(-dt * 16));
+    }
     target.copy(gus.root.position);
     const convoyView = onSupplyRoad();
     const freightView = atApproach();
@@ -1941,10 +2010,14 @@ async function startPreview(settings, campaignMenu) {
         target.y -= 1.35;
       }
     } else {
+      target.x = cameraFollow.x;
+      target.z = cameraFollow.z;
+      const duelView = story?.fighting;
       const follow = gate.visible ? 8.7 : convoyView || freightView ? 8.15
-        : onLanternRoad() || atWaystation() || atAqueduct() ? 7.65 : 6.5;
+        : onLanternRoad() || atWaystation() || atAqueduct() ? 7.65 : duelView ? 6.95 : 6.5;
       const inDefense = raiderFight(mission) && camera.aspect >= 1.25;
-      const shoulder = convoyView ? -2.95 : mission === "seal-road" ? -2.9 : inDefense ? 3.2 : 2;
+      const shoulder = convoyView ? -2.95 : mission === "seal-road" ? -2.9
+        : duelView ? camera.aspect >= 1.25 ? 4.6 : 3.1 : inDefense ? 3.2 : 2;
       const distance = follow * Math.cos(pitch);
       const sin = Math.sin(yaw);
       const cos = Math.cos(yaw);
@@ -1954,14 +2027,14 @@ async function startPreview(settings, campaignMenu) {
         target.z + cos * distance - sin * shoulder
       );
       if (!gate.visible && camera.aspect >= 1.25) {
-        const lateral = convoyView ? -1.27 : inDefense ? 1.4 : 0.72;
-        const lead = inDefense ? 0.95 : 0.4;
+        const lateral = convoyView ? -1.27 : inDefense ? 1.4 : duelView ? 1.02 : 0.72;
+        const lead = inDefense ? 0.95 : duelView ? 0.62 : 0.4;
         target.x += lateral * cos - lead * sin;
         target.z -= lateral * sin + lead * cos;
       }
     }
     if (stronghold?.root.visible) stronghold.fitCamera(camera, target);
-    if (story?.root.visible) story.fitCamera(camera);
+    if (story?.root.visible) story.fitCamera(camera, target);
     camera.lookAt(target);
     renderer.render(scene, camera);
   });

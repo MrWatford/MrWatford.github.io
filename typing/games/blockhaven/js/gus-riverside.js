@@ -169,15 +169,16 @@ export function createGusRiverside({ root, box, cube, face, steve, arms, legs, b
   }
 
   function hit(action, player, facing, slamRange) {
-    if (phase !== "open" || !resolve) return false;
+    if (!resolve) return null;
     const dx = steve.position.x - player.x, dz = steve.position.z - player.z;
     const distance = Math.hypot(dx, dz);
     if (action.slam ? distance > slamRange : distance > PUNCH_RANGE ||
-      -dx * Math.sin(facing) - dz * Math.cos(facing) < distance * 0.32) return false;
+      -dx * Math.sin(facing) - dz * Math.cos(facing) < distance * 0.32) return null;
+    if (phase !== "open") return { kind: "block", position: steve.position };
     resolve--;
     phase = "recoil";
     clock = 0.81;
-    return resolve === 0;
+    return { kind: "hit", position: steve.position, complete: resolve === 0 };
   }
 
   function update(dt, player, reducedMotion) {

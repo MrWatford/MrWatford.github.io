@@ -2,6 +2,8 @@ import * as THREE from "../lib/three.module.min.js";
 import { attachIronGuardian, updateIronGuardianSurface } from "./iron-guardian-model.js?v=ancient-guardian-2";
 
 const HIP_HEIGHT = 1.64;
+const WALK_STRIDE = 2.12;
+const LIMP_STRIDE = 1.64;
 
 export function buildGusRig(scene, box, { name = "Gus", uid = "gus", watchColor = 0x923b30 } = {}) {
   const actor = { uid, pos: { x: 0, y: 0, z: 0 }, yaw: 0, hp: 100, maxHp: 100, age: 0, onGround: true };
@@ -52,7 +54,10 @@ export function buildGusRig(scene, box, { name = "Gus", uid = "gus", watchColor 
   });
   const arms = [armR, armL], elbows = [elbowR, elbowL];
   const legs = [legR, legL], knees = [kneeR, kneeL], feet = [footR, footL];
+  const thigh = -kneeR.position.y, shin = -footR.position.y;
+  const ankleHeight = HIP_HEIGHT - thigh - shin;
   let stride = 0;
+  let gaitWeight = 0;
 
   function setForm(form) {
     const repaired = form === "reforged";
@@ -68,22 +73,42 @@ export function buildGusRig(scene, box, { name = "Gus", uid = "gus", watchColor 
   }
 
   function pose(speed, dt, reducedMotion, injured = false) {
-    stride = (stride + dt * speed * 3) % (2 * Math.PI);
-    const swing = Math.sin(stride) * Math.min(0.44, speed * (reducedMotion ? 0.082 : 0.15));
-    body.position.y = HIP_HEIGHT - Math.abs(swing) * 0.055;
-    body.rotation.set(speed * 0.024, swing * 0.15, swing * 0.08);
+    const strideLength = injured ? LIMP_STRIDE : WALK_STRIDE;
+    const previousHalf = Math.floor(stride * 2);
+    const nextStride = stride + dt * speed / strideLength;
+    const nextHalf = Math.floor(nextStride * 2);
+    stride = nextStride % 1;
+    const moving = THREE.MathUtils.smoothstep(speed, 0.05, 1.85);
+    gaitWeight = THREE.MathUtils.lerp(gaitWeight, moving, 1 - Math.exp(-dt * 16));
+    const transfer = (stride * 2) % 1;
+    const sway = Math.sin(stride * Math.PI * 2) * gaitWeight;
+    // Sink on foot contact and rise over the support leg.
+    const sink = (injured ? 0.079 : 0.108) + (1 - transfer) ** 3 * 0.025;
+    const hip = HIP_HEIGHT - gaitWeight * sink;
+    body.position.y = hip + (reducedMotion ? 0 : Math.sin(transfer * Math.PI) ** 2 * 0.022 * gaitWeight);
+    body.rotation.set(speed * 0.024, sway * (reducedMotion ? 0.028 : 0.055), sway * (reducedMotion ? 0.013 : 0.041));
     head.rotation.set(-body.rotation.x * 0.65, -body.rotation.y * 0.55, 0);
     for (let i = 0; i < legs.length; i++) {
-      const step = i === 0 ? swing : -swing;
-      const bend = Math.max(0, step) * 1.35;
-      legs[i].rotation.x = -step - bend * 0.35;
+      const phase = (stride + i * 0.5) % 1;
+      const swing = phase >= 0.5;
+      const swingTime = phase * 2 - 1;
+      const travel = swing ? THREE.MathUtils.smoothstep(swingTime, 0, 1) * 2 - 1 : 1 - phase * 4;
+      const forward = travel * strideLength * 0.25 * gaitWeight;
+      const lift = swing ? Math.sin(swingTime * Math.PI) *
+        (reducedMotion ? 0.082 : injured && i === 1 ? 0.105 : 0.225) * gaitWeight : 0;
+      const down = hip - ankleHeight - lift;
+      // Solve the two leg joints against an ankle target that stays level during stance.
+      const cosine = (down ** 2 + forward ** 2 - thigh ** 2 - shin ** 2) / (2 * thigh * shin);
+      const bend = Math.acos(THREE.MathUtils.clamp(cosine, -1, 1));
+      legs[i].position.y = hip;
+      legs[i].rotation.x = -Math.atan2(forward, down) - Math.atan2(shin * Math.sin(bend), thigh + shin * Math.cos(bend));
       knees[i].rotation.x = bend;
       feet[i].rotation.x = -legs[i].rotation.x - bend;
-      arms[i].rotation.set(-step * 0.66, 0, i === 0 ? -0.09 : 0.09);
-      elbows[i].rotation.x = -0.11 - Math.max(0, step) * 0.5;
+      arms[i].rotation.set(forward * 0.48, 0, i === 0 ? -0.09 : 0.09);
+      elbows[i].rotation.x = -0.11 - Math.max(0, -forward) * 0.31;
     }
     if (injured) {
-      body.position.y -= 0.11 + Math.max(0, -swing) * 0.14;
+      body.position.y -= 0.11 + Math.max(0, -sway) * 0.048;
       body.rotation.x += 0.16;
       body.rotation.z -= 0.13;
       head.rotation.x -= 0.11;
@@ -91,10 +116,11 @@ export function buildGusRig(scene, box, { name = "Gus", uid = "gus", watchColor 
       arms[1].rotation.x -= 0.35;
       elbows[1].rotation.x -= 0.48;
     }
+    return nextHalf !== previousHalf && moving > 0.3 ? feet[nextHalf % 2] : null;
   }
 
   function reset() {
-    stride = actor.age = 0;
+    stride = gaitWeight = actor.age = 0;
     pose(0, 0, false);
   }
 
