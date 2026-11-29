@@ -1,6 +1,6 @@
 import * as THREE from "../lib/three.module.min.js";
 import { gusSurface } from "./gus-village.js?v=3";
-import { buildGusRig } from "./gus-rig.js?v=3";
+import { buildGusRig } from "./gus-rig.js?v=chapters-1-3-r2";
 
 export const GUS_STORY_KEY = "blockhaven.gus.story";
 export const gusStoryBeats = {
@@ -76,6 +76,8 @@ const REMATCH_SKY = new THREE.Color(0x52404a);
 const RECOVERY = 1.22;
 const STRIKE_RANGE = 3.25;
 const FORGE_TIME = 3.8;
+const CAVERN_PORTAL_Z = 13.1;
+const CAVERN_ENTRY_LIMIT = CAVERN_PORTAL_Z - 0.62;
 const LEDGE = [
   { x: 0, z: 10.5, w: 5.5, d: 8.8 },
   { x: 1.45, z: 5.8, w: 4.2, d: 3.4 },
@@ -283,7 +285,7 @@ export function createGusStory({ scene, box, cube, face, makeVillager, markerPai
   }
   const hallPortal = portalAt(hall, -12.2);
   const cavern = realms.get("escape").group;
-  portalAt(cavern, 13.1);
+  portalAt(cavern, CAVERN_PORTAL_Z);
   const lava = new THREE.MeshStandardMaterial({ color: 0xb84123, emissive: 0xc03e16, emissiveIntensity: 1.2, roughness: 0.79 });
   const ledgeTop = paint(0x7c5550, stoneTexture);
   const ledgeWall = paint(0x593941, stoneTexture);
@@ -477,7 +479,7 @@ export function createGusStory({ scene, box, cube, face, makeVillager, markerPai
   }
 
   function canMove(x, z) {
-    if (mission === "escape") return LEDGE.some(span =>
+    if (mission === "escape") return z <= CAVERN_ENTRY_LIMIT && LEDGE.some(span =>
       Math.abs(x - span.x) <= span.w / 2 - 0.22 && Math.abs(z - span.z) <= span.d / 2 - 0.15);
     if (mission === "river") return river.canMove(x, z);
     if (rematchRoom.visible) return rematch.canMove(x, z);
@@ -573,8 +575,15 @@ export function createGusStory({ scene, box, cube, face, makeVillager, markerPai
     stageDiscovery, stageRescue,
     stageBreakout(time, gus) { rematch.stageBreakout(time, gus); },
     stageEnding(time, gus) { river.stageEnding(time, gus); },
-    fitCamera(camera) {
+    fitCamera(camera, target) {
       if (rematchRoom.visible) rematch.fitCamera(camera);
+      else if (mission === "duel") camera.position.x = THREE.MathUtils.clamp(camera.position.x, -7.5, 7.5);
+      else if (mission === "escape" && camera.position.z > CAVERN_ENTRY_LIMIT) {
+        const overrun = camera.position.z - CAVERN_ENTRY_LIMIT;
+        const shoulder = camera.position.x - target.x;
+        camera.position.x = THREE.MathUtils.clamp(camera.position.x + shoulder * Math.min(0.9, overrun * 0.22), -5.5, 5.5);
+        camera.position.z = CAVERN_ENTRY_LIMIT;
+      }
     },
     frameShot(shot, time, player, camera, target) {
       if (shot === "breakout") {
@@ -625,18 +634,20 @@ export function createGusStory({ scene, box, cube, face, makeVillager, markerPai
       return null;
     },
     hit(action, player, facing, slamRange) {
-      if (mission === "trial") return action.slam && player.distanceTo(trialTarget.position) <= slamRange;
+      if (mission === "trial") return action.slam && player.distanceTo(trialTarget.position) <= slamRange
+        ? { kind: "hit", position: trialTarget.position, complete: true } : null;
       if (rematchRoom.visible) return rematch.hit(action, player, facing, slamRange);
       if (mission === "river") return river.hit(action, player, facing, slamRange);
-      if (mission !== "duel" || recovery <= 0 || counters >= HALL_DUEL.counters) return false;
+      if (mission !== "duel" || counters >= HALL_DUEL.counters) return null;
       const dx = steve.position.x - player.x, dz = steve.position.z - player.z;
       const distance = Math.hypot(dx, dz);
       if (distance > (action.slam ? slamRange : 3) ||
-          (!action.slam && -dx * Math.sin(facing) - dz * Math.cos(facing) < distance * 0.32)) return false;
+          (!action.slam && -dx * Math.sin(facing) - dz * Math.cos(facing) < distance * 0.32)) return null;
+      if (recovery <= 0) return { kind: "block", position: steve.position };
       windup = 0;
       recovery = 0;
       counters++;
-      return counters === HALL_DUEL.counters;
+      return { kind: "hit", position: steve.position, complete: counters === HALL_DUEL.counters };
     },
     update(dt, player, reducedMotion) {
       age += dt;
