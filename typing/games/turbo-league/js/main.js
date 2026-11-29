@@ -221,7 +221,7 @@ function newMatch(opts, mode) {
   M = new Match(Object.assign({ seed: (Math.random() * 1e9) | 0 }, opts));
   G.mode = mode; focus = Math.max(0, humanIdx()); G.overShown = false; G.lastCount = 9; G.acc = 0; G.atMenu = false; G.careerDone = false; G.track = { behind: false, aerial: 0, kph: 0 };
   buildViews(); ballQ.identity(); snapshot();
-  for (const id of ["title", "setup", "result", "pause", "local"]) $(id).hidden = true;
+  for (const id of ["title", "setup", "result", "pause", "local", "cupPreview", "cupHub"]) $(id).hidden = true;
   $("hud").hidden = false; G.screen = "game"; G.paused = false;
   $("hint").style.opacity = mode === "watch" ? 0 : 0.75;
   $("watchTag").hidden = mode !== "watch";
