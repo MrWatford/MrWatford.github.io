@@ -81,6 +81,9 @@
   progress { display: block; accent-color: #ffc679; max-width: 100%; }
   #sentinelPanel { display: block; margin-top: 10px; color: #ffddaf; }
   #evacStatus { margin: .6em 0 0; color: #cff7d3; }
+  #strikeStatus { margin: .4em 0 0; color: #ffd29a; }
+  #strikeStatus[data-kind="block"] { color: #b7e2ff; }
+  #strikeStatus[data-kind="open"] { color: #acffd8; }
   #evacStatus.blocked { color: #ffc679; }
   #skipRaid { position: fixed; top: 72px; right: 16px; }
   #storyBeat { position: fixed; inset: auto 16px 24px; width: fit-content; max-width: min(680px, calc(100% - 32px));
@@ -208,12 +211,13 @@
   <div id="missionReadout"><label for="health">Armor</label><progress id="health" max="100" value="100"></progress>
     <span id="sentinelPanel" hidden><label for="sentinelHealth" id="gusOpponentLabel">Gate Sentinel</label><progress id="sentinelHealth" max="4" value="4"></progress></span>
     <p id="objective" role="status"></p><span id="slam"></span>
+    <p id="strikeStatus" role="status" hidden></p>
     <p id="evacStatus" role="status" hidden></p></div>
   <button id="pause">Pause</button>
   <button id="skipRaid" type="button" hidden>Skip raid scene</button>
   <p id="storyBeat" role="status"></p>
 </aside>
 <p id="checkpointNotice" role="status" hidden></p>
-<script type="module" src="js/gus-preview.js?v=chapters-1-3-r1"></script>
+<script type="module" src="js/gus-preview.js?v=chapters-1-3-r2"></script>
 </body>
 </html>
