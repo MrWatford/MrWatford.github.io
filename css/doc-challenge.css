@@ -293,3 +293,4 @@
 .gd-lesson > div { flex: 1; min-width: 0; }
 .gd-lesson > .btn { flex-shrink: 0; }
 @media (max-width: 560px) { .gd-lesson { flex-wrap: wrap; } }
+.gd-lesson .gd-soon { background: #eceeed; color: var(--muted); }
