@@ -220,3 +220,76 @@
 .ck-box-demo .on .ck-box { background: #1a73e8; border-color: #1a73e8; }
 .ck-box-demo s { color: #5f6368; }
 @media (max-width: 520px) { .ck-split-cells { grid-template-columns: minmax(0, 1fr); } .ck-split-cells span { border-left: 0; border-top: 1px solid #000; } .ck-split-cells span:first-child { border-top: 0; } }
+
+/* ===== Lesson 3: Lost on Dauphin Island (typing/dauphin-island.html) — dl- styles on the shared mock doc ===== */
+.dl-mode { margin-left: auto; flex-shrink: 0; font-size: .75rem; font-weight: 700; color: #5f6368; border: 1px solid #dadce0; border-radius: 999px; padding: 1px 8px; }
+.dl-mode-new { display: none; }
+.u4 .dl-mode-old { display: none; }
+.u4 .dl-mode-new { display: inline; color: #1a73e8; }
+/* Before step 4 the doc is "Pageless": no page edges */
+.dc-window .dl-doc { margin: 0; box-shadow: none; border-radius: 0; }
+.u4 .dl-doc { margin: 12px; box-shadow: 0 1px 3px rgba(60,64,67,.3); }
+.dl-doc .dl-yourname, .dl-doc .dl-pic, .dl-doc .dl-yours, .dl-doc .dl-typo .good { display: none; }
+.dl-doc .dl-p1::after { content: ""; display: block; clear: both; }
+/* Step 2: headline */
+.u2 .dl-headline { font-size: 2.182em; font-weight: 700; text-align: center; line-height: 1.2; }
+/* Step 3: byline */
+.u3 .dl-yourname { display: inline; }
+.u3 .dl-by { font-style: italic; text-align: center; }
+/* Step 5: picture inserted in line, full size */
+.u5 .dl-pic { display: block; width: 100%; height: auto; margin: 0 0 .4em; }
+/* Step 6: about one-third wide */
+.u6 .dl-pic { width: 34%; }
+/* Step 7: Wrap text, on the right */
+.u7 .dl-pic { float: right; margin: .15em 0 .4em .9em; }
+/* Steps 8 + 9: placeholders replaced with the student's own words */
+.u8 .dl-cap .dl-ph, .u9 .dl-end .dl-ph { display: none; }
+.u8 .dl-cap .dl-yours { display: inline; font-style: italic; }
+.u9 .dl-end .dl-yours { display: inline; }
+.dl-yours { color: #1c3f73; }
+.dl-typo .bad { text-decoration: underline wavy #d93025; text-underline-offset: 2px; }
+/* Step 10: proofread */
+.u10 .dl-typo .bad { display: none; }
+.u10 .dl-typo .good { display: inline; }
+.dl-doc .dl-typo.dc-new { outline-width: 2px; outline-offset: 1px; }
+
+/* Get Ready: picture preview */
+.dl-download { margin: 0 0 10px; }
+.dl-download img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: 10px; border: 3px solid var(--white); box-shadow: var(--shadow); }
+
+/* Step 4 picture: Page setup box */
+.dl-setup { width: 230px; margin: 2px 0 12px; background: #fff; border: 1px solid #dadce0; border-radius: 10px; box-shadow: 0 2px 8px rgba(60,64,67,.25); padding: 10px 14px; font: .9rem/1.3 Arial, sans-serif; }
+.dl-setup-h { margin: 0 0 8px; font-size: 1rem; color: #202124; }
+.dl-setup-tabs { display: flex; border-bottom: 1px solid #dadce0; margin-bottom: 10px; }
+.dl-setup-tabs span { flex: 1; text-align: center; padding: 4px 0 6px; color: #5f6368; font-weight: 700; }
+.dl-setup-tabs .on { color: #1a73e8; border-bottom: 3px solid #1a73e8; }
+.dl-setup-ok { margin: 0; text-align: right; }
+.dl-setup-ok span { display: inline-block; background: #1a73e8; color: #fff; font-weight: 700; border-radius: 999px; padding: 3px 16px; }
+
+/* Step 7 picture: image buttons + mini wrap */
+.dl-wrap-demo { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 2px 0 12px; }
+.dl-wrap-btns { display: flex; background: #fff; border: 1px solid #dadce0; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(60,64,67,.2); font: 700 .85rem/1 Arial, sans-serif; }
+.dl-wrap-btns span { padding: 8px 10px; color: #5f6368; border-left: 1px solid #dadce0; }
+.dl-wrap-btns span:first-child { border-left: 0; }
+.dl-wrap-btns .on { background: #d3e3fd; color: #0b57d0; }
+.dl-wrap-mini { width: 170px; padding: 10px; background: #fff; border: 1px solid #dadce0; border-radius: 6px; }
+.dl-wrap-mini::after { content: ""; display: block; clear: both; }
+.dl-mini-pic { float: right; width: 56px; height: 40px; margin: 0 0 4px 8px; border-radius: 3px; background: linear-gradient(#e98a6b, #ffc678 55%, #e2b676 56%); }
+.dl-wrap-mini b { display: block; height: 6px; margin: 0 0 6px; border-radius: 3px; background: #c4c7c5; }
+.dl-wrap-mini b.short { width: 60%; }
+.dl-proof { margin: 0 0 10px; }
+
+/* Lesson-to-lesson links (all Google Docs lessons) */
+.dc-lessons { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin: 0 0 18px; }
+.dc-lessons a { font-weight: 800; text-decoration: none; background: var(--white); border: 2px solid var(--green-200); border-radius: 999px; padding: 8px 16px; }
+.dc-lessons a:hover { border-color: var(--green-700); }
+
+/* Google Docs Formatting section page (typing/google-docs.html) */
+.gd-skills { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
+.gd-skills li { font-size: .82rem; font-weight: 700; background: var(--green-50); color: var(--green-800); border: 1px solid var(--green-200); border-radius: 999px; padding: 1px 10px; }
+.gd-lesson .tc-tag { background: var(--green-700); color: #fff; }
+.gd-lesson .gd-new { background: var(--yellow); color: var(--green-900); }
+.gd-lesson { flex-wrap: nowrap; }
+.gd-lesson > div { flex: 1; min-width: 0; }
+.gd-lesson > .btn { flex-shrink: 0; }
+@media (max-width: 560px) { .gd-lesson { flex-wrap: wrap; } }
