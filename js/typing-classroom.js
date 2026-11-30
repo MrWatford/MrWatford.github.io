@@ -53,30 +53,21 @@
 
   /* ---------- Hub ---------- */
   if (page === "hub") {
-    var cur = LIST.filter(function (a) { return a.status === "current"; }).length;
     var c = document.getElementById("tc-assign-count");
-    if (c) c.textContent = cur ? cur + " current" : "Practice open";
+    if (c) c.textContent = LIST.length + " assignments";
     var best = readBest(), b = document.getElementById("tc-best");
     if (b && best) { b.textContent = "Your best: " + best.wpm + " WPM"; b.hidden = false; }
   }
 
-  /* ---------- Assignments list ---------- */
+  /* ---------- Assignments list: one plain list, in the order of TYPING_ASSIGNMENTS ---------- */
   if (page === "assignments") {
-    var groups = { current: "tc-current", practice: "tc-practice", past: "tc-past" };
-    Object.keys(groups).forEach(function (status) {
-      var ul = document.getElementById(groups[status]);
-      var items = LIST.filter(function (a) { return a.status === status; });
-      if (!items.length) {
-        var empty = el("li", "tc-empty", status === "current" ? "No assignments right now. Mr. Watford will post them here." : "Nothing here yet.");
-        ul.appendChild(empty);
-        if (status === "past") ul.closest("section").hidden = true;
-        return;
-      }
-      items.forEach(function (a) {
-        var li = el("li", "tc-item " + status);
+    var ul = document.getElementById("tc-all");
+    if (!LIST.length) ul.appendChild(el("li", "tc-empty", "No assignments yet. Mr. Watford will post them here."));
+    LIST.forEach(function (a) {
+        var li = el("li", "tc-item" + (a.link ? "" : " practice"));
         var info = el("div");
         var h = el("h3");
-        h.appendChild(el("span", "tc-tag " + (status === "current" ? "due" : status), status === "current" ? (a.due ? "Due " + a.due : "Current") : status === "practice" ? "Practice" : "Past"));
+        h.appendChild(el("span", "tc-tag" + (a.link ? "" : " practice"), a.link ? "Google Docs" : "Typing"));
         h.appendChild(document.createTextNode(a.title));
         info.appendChild(h);
         var bits = [];
@@ -86,11 +77,10 @@
         if (a.goal && a.goal.accuracy) bits.push("goal " + a.goal.accuracy + "% accuracy");
         info.appendChild(el("p", null, bits.join(" • ")));
         li.appendChild(info);
-        var go = el("a", "btn small", status === "past" ? "Open" : "Start →");
+        var go = el("a", "btn small", "Open →");
         go.href = a.link || ("assignment.html#" + a.id);
         li.appendChild(go);
         ul.appendChild(li);
-      });
     });
   }
 
@@ -114,8 +104,8 @@
       document.title = a.title + " | Typing Classroom | Mr. Watford";
       titleEl.textContent = a.title;
       tagEl.hidden = false;
-      tagEl.className = "tc-tag " + (a.status === "current" ? "due" : a.status);
-      tagEl.textContent = a.status === "current" ? (a.due ? "Due " + a.due : "Current") : a.status === "practice" ? "Practice" : "Past assignment";
+      tagEl.className = "tc-tag practice";
+      tagEl.textContent = "Typing";
       dirEl.textContent = a.directions || "";
       var start = function () {
         resEl.innerHTML = "";
