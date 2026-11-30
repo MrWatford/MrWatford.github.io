@@ -10,16 +10,23 @@
    kind:    optional — words shown on the card instead of the timing, e.g. "Google Docs project" */
 var TYPING_ASSIGNMENTS = [
   {
-    id: "cheeto-care-chart",
-    title: "Cheeto’s Care Chart: Google Docs Tables and Checklists",
+    id: "dauphin-island",
+    title: "Google Docs Lesson 3: Lost on Dauphin Island",
     status: "current",
+    kind: "Google Docs project • 10 steps with a walkthrough",
+    link: "dauphin-island.html"
+  },
+  {
+    id: "cheeto-care-chart",
+    title: "Google Docs Lesson 2: Cheeto’s Care Chart",
+    status: "past",
     due: "Monday, Nov. 30",
     kind: "Google Docs project • 10 steps with a walkthrough",
     link: "cheeto-care-chart.html"
   },
   {
     id: "sea-otter-formatting",
-    title: "Sea Otter Fact Sheet: Google Docs Formatting",
+    title: "Google Docs Lesson 1: Sea Otter Fact Sheet",
     status: "past",
     kind: "Google Docs project • 10 steps with a walkthrough",
     link: "sea-otter-formatting.html"

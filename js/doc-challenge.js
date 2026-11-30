@@ -35,7 +35,7 @@
     for (var i = 1; i <= n; i++) cls += " u" + i;
     paper.className = cls;
     Array.prototype.forEach.call(paper.querySelectorAll("[data-s]"), function (el) {
-      el.classList.toggle("dc-new", !!outline && n > 0 && el.getAttribute("data-s") === String(n));
+      el.classList.toggle("dc-new", !!outline && n > 0 && el.getAttribute("data-s").split(" ").indexOf(String(n)) !== -1);
     });
   }
   var slots = document.querySelectorAll(".dc-slot");
