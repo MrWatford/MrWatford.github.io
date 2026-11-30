@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apex Kart Racing | Mr. Watford Arcade</title>
+<meta name="description" content="Apex Kart Racing: a 3D arcade kart racer. Race. Drift. Dominate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --blue: #1f6bff; --blue2: #3ab8ff; --char: #11141b; --char2: #1b2130; --silver: #c9d2de; --gold: #ffc23a; --orange: #ff8a1a; --ui: "Rajdhani", system-ui, sans-serif; --logo: "Russo One", "Arial Black", system-ui, sans-serif; --hud: 1; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #070a10; color: #fff; overflow: hidden; font-family: var(--ui); user-select: none; -webkit-user-select: none; touch-action: none; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  [hidden] { display: none !important; }
+  button { font-family: var(--ui); font-weight: 700; cursor: pointer; border: 0; color: #fff; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .screen { position: fixed; inset: 0; z-index: 10; }
+
+  /* ---------- loading */
+  #loading { display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #12285e, #070a10 70%); z-index: 30; }
+  #loading .box { width: min(460px, 86vw); text-align: center; }
+  .logo { font-family: var(--logo); font-style: italic; line-height: .86; margin: 0; letter-spacing: .01em; }
+  .logo .a { display: block; font-size: clamp(54px, 9vw, 118px); background: linear-gradient(180deg, #fff 20%, #b9d4ff 55%, #5d8fe8); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 22px rgba(31,107,255,.55)); }
+  .logo .b { display: block; font-size: clamp(22px, 3.3vw, 42px); color: var(--gold); letter-spacing: .14em; margin-top: 6px; text-shadow: 0 3px 12px rgba(0,0,0,.6); }
+  .logo .chk { display: inline-block; width: .9em; height: .45em; margin-left: .3em; background: conic-gradient(#fff 25%, #111 0 50%, #fff 0 75%, #111 0) 0 0 / .225em .225em; transform: skewX(-15deg); vertical-align: middle; }
+  .bar { height: 8px; background: rgba(255,255,255,.1); margin: 28px 0 10px; transform: skewX(-20deg); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--blue2)); transition: width .25s; }
+  #loadMsg { letter-spacing: .18em; font-size: 15px; opacity: .8; text-transform: uppercase; }
+  #loadErr { color: #ff9a8a; margin-top: 14px; }
+
+  /* ---------- title menu */
+  #title { background: linear-gradient(90deg, rgba(5,8,14,.94) 0%, rgba(5,8,14,.72) 34%, rgba(5,8,14,0) 60%); display: flex; flex-direction: column; justify-content: center; padding: 0 5.5vw; }
+  .tag { font-size: 16px; letter-spacing: .42em; color: var(--silver); margin: 14px 0 26px 4px; text-transform: uppercase; }
+  .menu { display: flex; flex-direction: column; gap: 9px; width: min(370px, 88vw); }
+  .mbtn { position: relative; display: flex; align-items: center; gap: 14px; text-align: left; font-size: 23px; letter-spacing: .06em; padding: 11px 20px; background: linear-gradient(90deg, rgba(255,255,255,.12), rgba(255,255,255,.02)); border-left: 4px solid var(--blue2); clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); transition: transform .12s, background .12s; text-transform: uppercase; }
+  .mbtn:hover, .mbtn:focus-visible, .mbtn.sel { transform: translateX(8px); background: linear-gradient(90deg, rgba(31,107,255,.6), rgba(31,107,255,.05)); border-left-color: var(--gold); outline: none; }
+  .mbtn small { display: block; font-size: 14px; font-weight: 600; letter-spacing: .03em; opacity: .72; text-transform: none; }
+  .mbtn.primary { font-size: 28px; padding: 15px 22px; background: linear-gradient(90deg, var(--blue), rgba(31,107,255,.15)); border-left-color: var(--gold); }
+  .mbtn .ico { font-size: 22px; width: 28px; text-align: center; }
+  .back { margin-top: 12px; color: #cfe0ff; font-size: 17px; letter-spacing: .05em; text-decoration: none; }
+  .back:hover { color: #fff; text-decoration: underline; }
+  .ea { display: inline-block; margin-left: 10px; padding: 3px 9px; font-size: 12px; letter-spacing: .16em; color: #1a1200; background: var(--gold); border-radius: 3px; vertical-align: 2px; }
+  .soon { margin-top: 18px; font-size: 14px; opacity: .55; max-width: 30em; line-height: 1.45; }
+  #driverCard { position: fixed; right: 3vw; bottom: 3vh; z-index: 11; display: flex; gap: 12px; align-items: center; background: rgba(8,12,20,.78); padding: 10px 16px 10px 10px; border-right: 4px solid var(--gold); clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
+  #driverCard img { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(#2a3a5a, #10182a); }
+  #driverCard b { display: block; font-family: var(--logo); font-style: italic; font-size: 20px; }
+  #driverCard span { font-size: 15px; opacity: .75; }
+
+  /* ---------- panels (setup, settings, help, pause, results) */
+  .dim { background: rgba(3,6,12,.6); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: grid; place-items: center; }
+  .panel { position: relative; background: linear-gradient(180deg, rgba(20,26,40,.97), rgba(10,13,20,.97)); border-top: 4px solid var(--blue2); padding: 22px 28px 24px; width: min(980px, 95vw); max-height: 92vh; overflow: auto; box-shadow: 0 24px 70px rgba(0,0,0,.65); }
+  .panel.narrow { width: min(560px, 94vw); }
+  .panel h2 { font-family: var(--logo); font-style: italic; font-size: 34px; margin: 0 0 4px; letter-spacing: .02em; }
+  .panel h3 { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--blue2); margin: 18px 0 8px; }
+  .panel p.sub { margin: 0 0 8px; opacity: .7; font-size: 17px; }
+  .close { position: absolute; top: 14px; right: 16px; background: rgba(255,255,255,.1); width: 40px; height: 40px; font-size: 22px; border-radius: 50%; }
+  .cards { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .card { position: relative; background: rgba(255,255,255,.06); border: 2px solid transparent; padding: 8px; text-align: left; font-size: 16px; line-height: 1.2; transition: border-color .12s, background .12s; }
+  .card:hover { background: rgba(255,255,255,.12); }
+  .card.on { border-color: var(--gold); background: rgba(31,107,255,.28); }
+  .card.on::after { content: "✓"; position: absolute; top: 6px; right: 8px; color: var(--gold); font-size: 20px; }
+  .card img { width: 100%; aspect-ratio: 1.6; object-fit: cover; display: block; background: #0c1424; margin-bottom: 6px; }
+  .card.drv img { aspect-ratio: 1; object-fit: contain; background: radial-gradient(#2d4470, #0e1626); }
+  .card b { display: block; font-size: 18px; }
+  .card span { font-size: 14px; opacity: .7; font-weight: 600; }
+  .card.locked { opacity: .45; cursor: not-allowed; }
+  .card.locked::before { content: "🔒 Locked"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; background: rgba(0,0,0,.4); }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { padding: 8px 16px; background: rgba(255,255,255,.1); font-size: 17px; }
+  .seg button.on { background: var(--gold); color: #111; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 9px 0; font-size: 18px; flex-wrap: wrap; }
+  .row input[type=range] { width: min(260px, 50%); accent-color: var(--gold); }
+  .row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--gold); }
+  .hint { font-size: 15px; opacity: .7; line-height: 1.4; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .btn { padding: 12px 24px; font-size: 20px; letter-spacing: .06em; text-transform: uppercase; background: rgba(255,255,255,.12); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+  .btn.go { background: linear-gradient(90deg, var(--blue), #4a8bff); }
+  .btn:hover { filter: brightness(1.2); }
+  .stats { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: 15px; margin-top: 6px; }
+  .stats i { display: block; height: 8px; margin-top: 6px; background: rgba(255,255,255,.12); }
+  .stats i b { display: block; height: 100%; background: linear-gradient(90deg, var(--blue2), var(--blue)); }
+  .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  table.res { width: 100%; border-collapse: collapse; font-size: 18px; margin-top: 8px; }
+  table.res td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  table.res tr.me { background: rgba(31,107,255,.35); }
+  table.res td.p { font-family: var(--logo); font-style: italic; width: 44px; }
+  table.res img { width: 34px; height: 34px; vertical-align: middle; border-radius: 50%; margin-right: 8px; background: #1a2440; }
+  .keys { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; font-size: 17px; align-items: center; }
+  .keys button { min-width: 120px; padding: 6px 10px; background: rgba(255,255,255,.1); font-size: 16px; }
+  .keys button.wait { background: var(--gold); color: #111; }
+  kbd { display: inline-block; min-width: 1.8em; padding: 1px 7px; border-radius: 5px; background: rgba(255,255,255,.14); border-bottom: 2px solid rgba(255,255,255,.25); font-family: var(--ui); font-weight: 700; text-align: center; }
+
+/* ---------- garage */
+#garage { pointer-events: none; }
+#garage > * { pointer-events: auto; }
+.gTop { position: absolute; top: 14px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: center; }
+.gInfo { position: absolute; right: 20px; top: 80px; width: min(320px, 40vw); background: rgba(10,14,24,.82); border-top: 4px solid var(--gold); padding: 14px 16px; }
+.gInfo b { font-family: var(--logo); font-style: italic; font-size: 26px; display: block; } .gInfo span { opacity: .75; }
+.gBottom { position: absolute; left: 20px; right: 20px; bottom: 16px; background: rgba(10,14,24,.86); border-top: 4px solid var(--blue2); padding: 12px 16px; max-height: 38vh; overflow: auto; }
+.gBottom p { margin: 8px 0 6px; font-size: 15px; opacity: .8; }
+#gTabs { margin-bottom: 8px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { width: 38px; height: 38px; border-radius: 50%; background: var(--c); border: 3px solid rgba(255,255,255,.25); color: #fff; font-size: 16px; }
+.sw.on { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,194,58,.4); transform: scale(1.1); }
+.gcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.gcard { text-align: left; padding: 8px 10px; background: rgba(255,255,255,.07); border: 2px solid transparent; }
+.gcard.on { border-color: var(--gold); background: rgba(31,107,255,.3); } .gcard b { display: block; font-size: 16px; } .gcard span { font-size: 13px; opacity: .7; }
+.gnum { font-family: var(--logo); font-size: 28px; padding: 0 14px; }
+@media (max-width: 760px) { .gInfo { display: none; } }
+  /* ---------- HUD */
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 5; font-family: var(--ui); }
+  .hudsc { transform-origin: var(--o); transform: scale(var(--hud)); position: absolute; }
+  #hPos { --o: 0 0; left: 22px; top: 16px; display: flex; align-items: baseline; gap: 4px; filter: drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
+  #hPos b { font-family: var(--logo); font-style: italic; font-size: 84px; line-height: .9; background: linear-gradient(180deg, #fff 30%, #ffd86a 60%, #ff9a1a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #hPos sup { font-family: var(--logo); font-style: italic; font-size: 34px; color: #ffd86a; }
+  #hPos span { font-family: var(--logo); font-style: italic; font-size: 30px; opacity: .85; margin-left: 2px; }
+  #hPos.flash b { animation: posPop .5s ease-out; }
+  @keyframes posPop { from { transform: scale(1.35); } to { transform: scale(1); } }
+  #hStand { --o: 0 0; left: 22px; top: 120px; display: flex; flex-direction: column; gap: 3px; }
+  .st { display: flex; align-items: center; gap: 8px; width: 186px; padding: 2px 10px 2px 4px; background: linear-gradient(90deg, rgba(10,14,24,.85), rgba(10,14,24,.35)); font-size: 17px; font-weight: 700; clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%); transition: transform .3s; }
+  .st i { font-style: normal; font-family: var(--logo); width: 20px; text-align: right; font-size: 16px; }
+  .st img { width: 26px; height: 26px; border-radius: 50%; background: #23304a; }
+  .st.me { background: linear-gradient(90deg, var(--blue), rgba(31,107,255,.4)); }
+  .st.fin span::after { content: " ✓"; color: var(--gold); }
+  #hLap { --o: 100% 0; right: 22px; top: 16px; text-align: right; filter: drop-shadow(0 4px 12px rgba(0,0,0,.6)); }
+  #hLap .l { font-family: var(--logo); font-style: italic; font-size: 26px; }
+  #hLap .l b { font-size: 50px; }
+  #hLap .t { font-family: var(--logo); font-size: 26px; letter-spacing: .02em; background: rgba(8,12,20,.7); padding: 2px 12px; display: inline-block; margin-top: 4px; }
+  #hLap .laps { font-size: 17px; font-weight: 700; margin-top: 4px; line-height: 1.35; opacity: .9; }
+  #hLap .laps .best { color: #8df0a0; }
+  #hMap { --o: 100% 100%; right: 210px; bottom: 18px; width: 190px; height: 190px; }
+  #hMap canvas { width: 100%; height: 100%; }
+  #hSpeed { --o: 100% 100%; right: 20px; bottom: 16px; width: 180px; height: 150px; }
+  #hSpeed svg { width: 100%; height: 100%; overflow: visible; }
+  #hSpeed .n { position: absolute; right: 26px; bottom: 34px; font-family: var(--logo); font-style: italic; font-size: 50px; text-shadow: 0 3px 10px rgba(0,0,0,.6); }
+  #hSpeed .u { position: absolute; right: 30px; bottom: 16px; font-family: var(--logo); font-style: italic; font-size: 16px; letter-spacing: .1em; opacity: .85; }
+  #hBoost { --o: 0 100%; left: 22px; bottom: 18px; display: flex; align-items: flex-end; gap: 12px; }
+  .ring { position: relative; width: 104px; height: 104px; border-radius: 50%; background: radial-gradient(circle, rgba(16,22,36,.92) 58%, transparent 59%), conic-gradient(var(--dc, #39b6ff) calc(var(--dp, 0) * 1%), rgba(255,255,255,.12) 0); display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+  .ring .bolt { font-size: 40px; filter: drop-shadow(0 0 8px rgba(255,200,40,.6)); }
+  .ring .stg { position: absolute; bottom: 8px; display: flex; gap: 5px; }
+  .ring .stg i { width: 9px; height: 9px; transform: rotate(45deg); background: rgba(255,255,255,.2); }
+  .ring .stg i.on { background: var(--dc); box-shadow: 0 0 8px var(--dc); }
+  .cells { display: flex; gap: 6px; margin-bottom: 8px; }
+  .cells i { width: 24px; height: 38px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: rgba(255,255,255,.14); }
+  .cells i.on { background: linear-gradient(180deg, #bff0ff, #1aa8ff); box-shadow: 0 0 14px #1aa8ff; }
+  .cellLbl { font-size: 14px; letter-spacing: .14em; opacity: .8; margin-bottom: 8px; text-transform: uppercase; }
+  #hItem { --o: 0 0; left: 50%; top: 14px; transform: translateX(-50%) scale(var(--hud)); transform-origin: 50% 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  #hItem .slot { width: 78px; height: 78px; border-radius: 50%; background: radial-gradient(circle, rgba(20,28,46,.92) 60%, rgba(58,184,255,.35)); border: 3px solid rgba(255,255,255,.35); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+  #hItem.has .slot, #hItem .slot:has(svg) { border-color: var(--gold); }
+  #hItem .slot svg { width: 54px; height: 54px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.6)); }
+  #hItem .iname { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-shadow: 0 2px 6px #000; white-space: nowrap; }
+  #hSmoke { position: absolute; inset: 0; background: radial-gradient(circle at 50% 55%, rgba(200,205,215,.55), rgba(170,176,188,.92)); opacity: 0; transition: opacity .35s; }
+  #hCenter { position: absolute; left: 0; right: 0; top: 22%; text-align: center; }
+  .big { font-family: var(--logo); font-style: italic; font-size: clamp(70px, 13vw, 170px); line-height: 1; text-shadow: 0 8px 30px rgba(0,0,0,.55); }
+  .big.cd { animation: cdPop .9s ease-out both; }
+  .big.go { color: #6dff8a; animation: cdPop .9s ease-out both; }
+  .banner { display: inline-block; font-family: var(--logo); font-style: italic; font-size: clamp(30px, 5vw, 58px); padding: 6px 36px; background: linear-gradient(90deg, transparent, rgba(255,138,26,.92) 15%, rgba(255,194,58,.92) 85%, transparent); animation: slideIn .5s ease-out both; text-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  .banner.blue { background: linear-gradient(90deg, transparent, rgba(31,107,255,.92) 15%, rgba(58,184,255,.92) 85%, transparent); }
+  @keyframes cdPop { from { transform: scale(2); opacity: 0; } 25% { opacity: 1; } to { transform: scale(1); } }
+  @keyframes slideIn { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  #hSub { font-size: 24px; letter-spacing: .12em; margin-top: 10px; text-shadow: 0 2px 8px #000; font-weight: 700; }
+  #hWrong { position: absolute; left: 50%; top: 40%; transform: translateX(-50%); font-family: var(--logo); font-style: italic; font-size: 44px; color: #ff5a4a; text-shadow: 0 0 20px rgba(255,40,40,.6), 0 3px 10px #000; }
+  #hGuide { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); width: 64px; height: 64px; opacity: 0; transition: opacity .3s; }
+  #hToast { position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font-family: var(--logo); font-style: italic; font-size: 30px; color: #bff0ff; text-shadow: 0 0 16px rgba(58,184,255,.8), 0 3px 8px #000; white-space: nowrap; }
+  #hHelp { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font-size: 17px; background: rgba(8,12,20,.7); padding: 6px 16px; border-radius: 4px; white-space: nowrap; transition: opacity 1s; }
+  #fps { position: fixed; left: 8px; bottom: 8px; z-index: 20; font: 12px/1.3 ui-monospace, monospace; background: rgba(0,0,0,.55); padding: 3px 7px; }
+  body.intro #hud > *:not(#hCenter), body.intro #touch { visibility: hidden; }
+  body.simple #hStand, body.simple #hLap .laps { display: none; }
+  @media (max-width: 760px), (max-height: 520px) {
+    :root { --hud: .68; }
+    #hMap { display: none; }
+    #hStand { display: none; }
+  }
+
+  /* short screens (phones held sideways): smaller logo and buttons, menu can scroll */
+  @media (max-height: 560px) {
+    #title { justify-content: flex-start; overflow-y: auto; padding-top: 12px; padding-bottom: 12px; }
+    #title .logo .a { font-size: 44px; } #title .logo .b { font-size: 18px; }
+    .tag { margin: 6px 0 10px 2px; font-size: 13px; }
+    .mbtn { font-size: 18px; padding: 7px 16px; } .mbtn.primary { font-size: 21px; padding: 9px 16px; }
+    .mbtn small { font-size: 12px; } .soon { display: none; }
+    #driverCard { display: none; }
+    .panel { padding: 14px 16px; max-height: 96vh; } .panel h2 { font-size: 26px; }
+  }
+
+  /* ---------- touch controls */
+  #touch { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+  #touch > * { pointer-events: auto; position: absolute; touch-action: none; }
+  .tsteer { left: 14px; bottom: 16px; width: min(300px, 40vw); height: 120px; border-radius: 60px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.25); --k: 0; }
+  .tsteer::after { content: ""; position: absolute; top: 50%; left: calc(50% + var(--k) * 38%); width: 86px; height: 86px; transform: translate(-50%, -50%); border-radius: 50%; background: rgba(255,255,255,.3); border: 3px solid rgba(255,255,255,.55); }
+  .tsteer::before { content: "◀       ▶"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; opacity: .5; white-space: pre; }
+  .tb { width: 82px; height: 82px; border-radius: 50%; background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.35); display: grid; place-items: center; font-size: 15px; font-weight: 700; letter-spacing: .05em; color: #fff; }
+  .tb.on { background: rgba(255,194,58,.55); }
+  [data-t=drift] { right: 112px; bottom: 26px; width: 96px; height: 96px; }
+  [data-t=boost] { right: 18px; bottom: 120px; }
+  [data-t=gas] { right: 18px; bottom: 26px; }
+  [data-t=brake] { right: 220px; bottom: 26px; width: 66px; height: 66px; }
+  [data-t=pause] { right: 14px; top: 50%; width: 52px; height: 52px; font-size: 20px; }
+  [data-t=pause] { top: 108px; right: 14px; }
+  body.touch #hSpeed { bottom: 220px; } body.touch #hBoost { bottom: 150px; }
+  @media (max-height: 560px) { body.touch #hSpeed { display: none; } [data-t=boost] { bottom: 112px; width: 70px; height: 70px; } }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Apex Kart Racing 3D view"></canvas>
+
+<div id="loading" class="screen">
+  <div class="box">
+    <h1 class="logo"><span class="a">APEX</span><span class="b">KART RACING<i class="chk"></i></span></h1>
+    <div class="bar"><i id="loadBar"></i></div>
+    <div id="loadMsg">Starting engines…</div>
+    <div id="loadErr" hidden></div>
+  </div>
+</div>
+
+<!-- MAIN MENU: only features that really work are listed -->
+<div id="title" class="screen" hidden>
+  <h1 class="logo"><span class="a">APEX</span><span class="b">KART RACING<i class="chk"></i></span></h1>
+  <div class="tag">Race. Drift. Dominate. <b class="ea">Early Access</b></div>
+  <nav class="menu" id="mainMenu">
+    <button class="mbtn primary" data-act="quick"><span class="ico">⚡</span><span>Quick Play<small>Jump straight into a race at Apex Speedway</small></span></button>
+    <button class="mbtn" data-act="setup"><span class="ico">🏁</span><span>Quick Race<small>Pick your driver, kart, track and difficulty</small></span></button>
+    <button class="mbtn" data-act="garage"><span class="ico">🔧</span><span>Apex Garage<small>Choose your kart and give it your own paint job</small></span></button>
+    <button class="mbtn" data-act="free"><span class="ico">🛞</span><span>Free Drive<small>Practice on the Proving Grounds test track</small></span></button>
+    <button class="mbtn" data-act="help"><span class="ico">🎮</span><span>How to Play</span></button>
+    <button class="mbtn" data-act="settings"><span class="ico">⚙️</span><span>Settings</span></button>
+    <a class="back" href="../../../arcade/index.html">← Back to the Arcade</a>
+  </nav>
+  <p class="soon"><b>Early Access:</b> 7 tracks plus a test track, 16 karts, power-ups and weather. More tracks, championships and career mode are coming, and things may still change.</p>
+</div>
+<div id="driverCard" hidden><img id="dcImg" alt=""><div><b id="dcName">Mr. Watford</b><span id="dcKart">Apex Classic</span></div></div>
+
+<!-- APEX GARAGE (3D scene drawn behind these panels) -->
+<div id="garage" class="screen" hidden>
+  <div class="gTop"><span></span><button class="btn go" data-act="garageDone">Done ✓</button></div>
+  <div class="gInfo"><b id="gName">Apex Classic</b><span id="gClass"></span><p id="gDesc" class="hint"></p><div class="stats" id="gStats"></div><p class="hint">Drag the kart to spin it.</p></div>
+  <div class="gBottom">
+    <div class="seg" id="gTabs"><button data-tab="body">Body</button><button data-tab="paint">Paint</button><button data-tab="finish">Finish</button><button data-tab="wheels">Wheels</button><button data-tab="glow">Underglow</button><button data-tab="boost">Boost</button><button data-tab="number">Number</button><button data-tab="horn">Horn</button></div>
+    <div id="gOptions"></div>
+  </div>
+</div>
+<!-- QUICK RACE SETUP -->
+<div id="setup" class="screen dim" hidden>
+  <div class="panel">
+    <button class="close" data-act="closeSetup" aria-label="Close">✕</button>
+    <h2>Quick Race</h2>
+    <h3>Track</h3><div class="cards" id="trackCards"></div>
+    <h3>Driver</h3><div class="cards" id="driverCards"></div>
+    <div class="split">
+      <div><h3>Kart</h3><div class="cards" id="kartCards"></div></div>
+      <div><h3>Kart stats</h3><div class="stats" id="kartStats"></div><p class="hint" id="kartDesc"></p></div>
+    </div>
+    <div class="split">
+      <div>
+        <h3>Opponents</h3><div class="seg" id="diffSeg"></div>
+        <h3>Laps</h3><div class="seg" id="lapSeg"></div>
+        <h3>Power-ups</h3><div class="seg" id="itemSeg"></div>
+        <h3>Weather</h3><div class="seg" id="weatherSeg"></div>
+        <h3>Time of day</h3><div class="seg" id="timeSeg"></div>
+      </div>
+      <div><h3>Driving mode</h3><div class="seg" id="assistSeg"></div><p class="hint" id="assistDesc"></p></div>
+    </div>
+    <div class="actions"><button class="btn go" data-act="startSetup">Race! ▶</button><button class="btn" data-act="closeSetup">Back</button></div>
+  </div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settings" class="screen dim" hidden>
+  <div class="panel narrow">
+    <button class="close" data-act="closeSettings" aria-label="Close">✕</button>
+    <h2>Settings</h2>
+    <h3>Driving</h3>
+    <div class="row">Driving mode <div class="seg" id="sAssist"></div></div>
+    <p class="hint" id="sAssistDesc"></p>
+    <div class="row">Camera <div class="seg" id="sCam"></div></div>
+    <h3>Graphics</h3>
+    <div class="row">Quality <div class="seg" id="sGfx"></div></div>
+    <p class="hint">Low is best for Chromebooks. The game starts on a setting picked for this computer.</p>
+    <div class="row">Show frame rate <input type="checkbox" id="sFps"></div>
+    <div class="row">Weather effects (rain, snow) <div class="seg" id="sWeatherFx"></div></div>
+    <h3>Sound</h3>
+    <div class="row">Mute everything (classroom) <input type="checkbox" id="sMute"></div>
+    <div class="row">Master <input type="range" min="0" max="1" step="0.05" id="sMaster"></div>
+    <div class="row">Music <input type="range" min="0" max="1" step="0.05" id="sMusic"></div>
+    <div class="row">Sound effects <input type="range" min="0" max="1" step="0.05" id="sSfx"></div>
+    <div class="row">Engines <input type="range" min="0" max="1" step="0.05" id="sEngine"></div>
+    <div class="row">Crowd &amp; ambience <input type="range" min="0" max="1" step="0.05" id="sAmbient"></div>
+    <h3>Comfort &amp; display</h3>
+    <div class="row">Reduced motion (less camera movement, no speed streaks) <input type="checkbox" id="sReduced"></div>
+    <div class="row">Simple HUD <input type="checkbox" id="sSimple"></div>
+    <div class="row">HUD size <input type="range" min="0.7" max="1.3" step="0.05" id="sHud"></div>
+    <h3>Controls (click a key box, then press the new key)</h3>
+    <div class="keys" id="keyList"></div>
+    <div class="row">Gamepad dead zone <input type="range" min="0.05" max="0.4" step="0.01" id="sDead"></div>
+    <div class="row">Gamepad steering sensitivity <input type="range" min="0.6" max="1.6" step="0.05" id="sSens"></div>
+    <div class="actions"><button class="btn" data-act="resetKeys">Reset keys</button><button class="btn go" data-act="closeSettings">Done</button></div>
+    <p class="hint">Progress and settings are saved in this browser only. A different computer or browser starts fresh.</p>
+  </div>
+</div>
+
+<!-- HOW TO PLAY -->
+<div id="help" class="screen dim" hidden>
+  <div class="panel narrow">
+    <button class="close" data-act="closeHelp" aria-label="Close">✕</button>
+    <h2>How to Play</h2>
+    <p class="sub">In <b>Beginner</b> mode (the starting mode) the kart drives forward by itself. You just steer!</p>
+    <div class="keys" style="grid-template-columns: auto 1fr">
+      <span><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></span><span>Steer</span>
+      <span><kbd>W</kbd> or <kbd>↑</kbd></span><span>Accelerate (automatic in Beginner mode)</span>
+      <span><kbd>S</kbd> or <kbd>↓</kbd></span><span>Brake / reverse</span>
+      <span><kbd>Space</kbd></span><span>Drift (hold while turning)</span>
+      <span><kbd>E</kbd> or <kbd>Shift</kbd></span><span>Use a turbo cell</span>
+      <span><kbd>R</kbd></span><span>Put your kart back on the track</span>
+      <span><kbd>C</kbd></span><span>Change camera</span>
+      <span><kbd>Esc</kbd></span><span>Pause</span>
+    </div>
+    <h3>Boosts</h3>
+    <p class="hint"><b>Drift:</b> hold drift while turning. Sparks change from <b style="color:#39b6ff">blue (1)</b> to <b style="color:#ff9a1a">orange (2)</b> to <b style="color:#d04dff">purple (3)</b>; the boost ring shows 1, 2 or 3 diamonds too. Let go for a boost. In Beginner mode, holding a hard turn drifts for you.<br>
+    <b>Boost pads:</b> drive over the glowing chevrons.<br><b>Turbo cells:</b> grab the floating blue crystals (hold up to 3) and press <kbd>E</kbd>.<br><b>Power-ups:</b> drive through a glass item box. Press <kbd>E</kbd> to use your item (it is used before turbo cells). Items only slow, push or protect, and after a hit you are safe for a few seconds. You can switch power-ups off in Quick Race.<br>
+    <b>Slipstream:</b> follow right behind another kart.<br><b>Jumps:</b> land a big jump for a little boost.<br><b>Rocket start:</b> press the gas right as the last red lights come on.</p>
+    <h3>Gamepad</h3>
+    <p class="hint">Left stick steers, right trigger (or A) gas, left trigger (or X) brake, RB or B drift, LB or Y boost, Start pauses.</p>
+    <div class="actions"><button class="btn go" data-act="closeHelp">Got it</button></div>
+  </div>
+</div>
+
+<!-- PAUSE -->
+<div id="pause" class="screen dim" hidden>
+  <div class="panel narrow" style="text-align:center">
+    <h2>Paused</h2>
+    <div class="menu" style="margin: 14px auto 0">
+      <button class="mbtn" data-act="resume"><span class="ico">▶</span><span>Resume</span></button>
+      <button class="mbtn" data-act="restart"><span class="ico">↺</span><span>Restart race</span></button>
+      <button class="mbtn" data-act="settings"><span class="ico">⚙️</span><span>Settings</span></button>
+      <button class="mbtn" data-act="quit"><span class="ico">⌂</span><span>Quit to menu</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="result" class="screen dim" hidden>
+  <div class="panel narrow">
+    <h2 id="rTitle">Race Results</h2>
+    <p class="sub" id="rSub"></p>
+    <table class="res" id="rTable"></table>
+    <p class="hint" id="rRecords"></p>
+    <div class="actions"><button class="btn go" data-act="restart">Race again</button><button class="btn" data-act="setupFromResult">Change setup</button><button class="btn" data-act="quit">Main menu</button></div>
+  </div>
+</div>
+
+<div id="hud" hidden>
+  <div id="hPos" class="hudsc"><b id="hPosN">1</b><sup id="hPosS">st</sup><span id="hPosOf">/8</span></div>
+  <div id="hStand" class="hudsc"></div>
+  <div id="hLap" class="hudsc"><div class="l">LAP <b id="hLapN">1</b>/<span id="hLapOf">3</span></div><div class="t" id="hTime">0:00.000</div><div class="laps" id="hLaps"></div></div>
+  <div id="hMap" class="hudsc"><canvas id="mapCanvas" width="380" height="380"></canvas></div>
+  <div id="hSpeed" class="hudsc">
+    <svg viewBox="0 0 180 150"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#3ab8ff"/><stop offset=".55" stop-color="#7dff9a"/><stop offset=".8" stop-color="#ffc23a"/><stop offset="1" stop-color="#ff4a3a"/></linearGradient></defs>
+      <path d="M22 132 A 78 78 0 0 1 166 66" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="16" stroke-linecap="round"/>
+      <path id="spArc" d="M22 132 A 78 78 0 0 1 166 66" fill="none" stroke="url(#sg)" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/></svg>
+    <div class="n" id="hSpd">0</div><div class="u">MPH</div>
+  </div>
+  <div id="hSmoke"></div>
+  <div id="hItem" class="hudsc" hidden><div class="slot" id="hItemIco"></div><div class="iname"><kbd>E</kbd> <span id="hItemName">No item</span></div></div>
+  <div id="hBoost" class="hudsc">
+    <div class="ring" id="dRing"><span class="bolt">⚡</span><div class="stg"><i></i><i></i><i></i></div></div>
+    <div><div class="cellLbl">Turbo cells <kbd>E</kbd></div><div class="cells" id="hCells"><i></i><i></i><i></i></div></div>
+  </div>
+  <svg id="hGuide" viewBox="0 0 64 64"><path d="M32 6 L56 40 L42 40 L42 58 L22 58 L22 40 L8 40 Z" fill="rgba(255,194,58,.9)" stroke="#000" stroke-opacity=".4" stroke-width="2"/></svg>
+  <div id="hCenter"><div id="hBig"></div><div id="hSub"></div></div>
+  <div id="hWrong" hidden>⟲ WRONG WAY</div>
+  <div id="hToast"></div>
+  <div id="hHelp"></div>
+</div>
+
+<div id="touch" hidden>
+  <div class="tsteer" data-t="steer" aria-label="Steer"></div>
+  <div class="tb" data-t="brake">BRAKE</div>
+  <div class="tb" data-t="drift">DRIFT</div>
+  <div class="tb" data-t="boost">⚡</div>
+  <div class="tb" data-t="gas">GAS</div>
+  <div class="tb" data-t="pause">❚❚</div>
+</div>
+<div id="fps" hidden></div>
+
+<script src="../../../js/play-counter.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
