@@ -165,3 +165,58 @@
 
 @media (prefers-reduced-motion: reduce) { .dc-new, .h.pulse { animation: none; } .dc-bar span { transition: none; } }
 @media print { .dc-live, .dc-progress, .dc-show { display: none; } .dc-walk { grid-template-columns: 1fr; } }
+
+/* ===== Cheeto's Care Chart (typing/cheeto-care-chart.html) — ck- styles on the shared mock doc ===== */
+.ck-doc .ck-yourname, .ck-doc .ck-table, .ck-doc .ck-lab, .ck-doc .ck-a, .ck-doc .ck-b, .ck-doc .ck-gone { display: none; }
+.ck-doc .ck-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0 0 .5em; }
+.ck-doc .ck-table td { border: 1px solid #000; padding: .3em .4em; height: 1.9em; vertical-align: top; overflow-wrap: anywhere; }
+.ck-doc .ck-tasks { list-style: none; padding: 0; }
+.ck-doc .ck-tasks li { margin: 0 0 .35em; }
+/* Step 1 is the shared rename. Step 2: title 24 pt bold centered */
+.u2 .ck-title { font-size: 2.182em; font-weight: 700; text-align: center; line-height: 1.2; margin-bottom: .2em; }
+/* Step 3: name, italic, centered */
+.u3 .ck-yourname { display: inline; }
+.u3 .ck-by { font-style: italic; text-align: center; }
+/* Step 4: Heading 2 */
+.u4 .ck-h { font-size: 1.455em; line-height: 1.3; margin: .8em 0 .35em; }
+/* Step 5: table replaces the blank line */
+.u5 .ck-table { display: table; }
+.u5 .ck-blank { display: none; }
+/* Steps 6–8: fill the cells */
+.u6 .ck-lab { display: inline; }
+.u7 .ck-a, .u8 .ck-b { display: inline; }
+/* Step 9: practice notes deleted */
+.u9 .ck-notes { display: none; }
+.u9 .ck-gone.dc-new { display: block; font-style: italic; color: #2f6fc4; font-size: .9em; }
+/* Step 10: checklist */
+.u10 .ck-tasks li { display: flex; align-items: flex-start; gap: .55em; }
+.u10 .ck-tasks li::before { content: ""; flex-shrink: 0; width: .95em; height: .95em; margin-top: .12em; border: 1.5px solid #5f6368; border-radius: 2px; background: #fff; }
+.ck-doc tr.dc-new { outline: 0; animation: none; }
+.ck-doc tr.dc-new td { background: #dbe8fb; box-shadow: inset 0 0 0 2px #2f6fc4; }
+
+/* Step 5 picture: Insert > Table size grid */
+.ck-grid-demo { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 2px 0 12px; }
+.ck-grid { display: grid; grid-template-columns: repeat(5, 18px); gap: 3px; padding: 8px; background: #fff; border: 1px solid #dadce0; border-radius: 8px; box-shadow: 0 2px 6px rgba(60,64,67,.2); }
+.ck-grid i { width: 18px; height: 18px; border: 1px solid #c4c7c5; border-radius: 2px; background: #fff; }
+.ck-grid i.on { background: #d3e3fd; border-color: #4285f4; }
+.ck-grid-demo p { margin: 0; max-width: 260px; }
+.ck-grid-demo b { display: block; font-family: "Fredoka", sans-serif; font-size: 1.6rem; color: var(--blue); line-height: 1.1; }
+.ck-grid-demo small { font-weight: 700; color: var(--muted); line-height: 1.3; display: block; }
+
+/* Step 7 picture: bars become cells */
+.ck-split { margin: 2px 0 12px; padding: 10px 12px; background: var(--green-50); border: 2px solid var(--green-200); border-radius: 12px; }
+.ck-split-raw { margin: 0; font: .95rem/1.4 Arial, sans-serif; }
+.ck-split-raw b { color: var(--red); font-size: 1.1em; padding: 0 2px; }
+.ck-split-arrow { margin: 4px 0; text-align: center; font-weight: 800; color: var(--green-700); font-size: .9rem; }
+.ck-split-cells { display: grid; grid-template-columns: 1fr 1fr 1.6fr; border: 1px solid #000; background: #fff; font: .9rem/1.35 Arial, sans-serif; }
+.ck-split-cells span { padding: 6px 8px; border-left: 1px solid #000; }
+.ck-split-cells span:first-child { border-left: 0; }
+
+/* Step 10 picture: checked vs empty box */
+.ck-box-demo { margin: 2px 0 12px; padding: 10px 12px; background: #fff; border: 2px solid var(--green-200); border-radius: 12px; font: .95rem/1.4 Arial, sans-serif; }
+.ck-box-demo p { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+.ck-box-demo p:last-child { margin: 0; }
+.ck-box { display: inline-grid; place-items: center; width: 18px; height: 18px; flex-shrink: 0; border: 2px solid #5f6368; border-radius: 3px; font-size: 12px; color: #fff; }
+.ck-box-demo .on .ck-box { background: #1a73e8; border-color: #1a73e8; }
+.ck-box-demo s { color: #5f6368; }
+@media (max-width: 520px) { .ck-split-cells { grid-template-columns: minmax(0, 1fr); } .ck-split-cells span { border-left: 0; border-top: 1px solid #000; } .ck-split-cells span:first-child { border-top: 0; } }
