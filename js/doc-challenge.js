@@ -6,7 +6,8 @@
   var tpl = document.getElementById("dc-doc");
   if (!tpl) return;
   var KEY = "dc-" + (location.pathname.split("/").pop().replace(".html", "") || "doc");
-  var LABELS = [
+  // A page can set window.DC_LABELS (one line per step, step 0 first); otherwise the Sea Otter labels are used.
+  var LABELS = window.DC_LABELS || [
     "Start: the plain practice document",
     "Step 1: pasted into your own doc and renamed",
     "Step 2: title is size 26, bold, a dark color, and centered",
@@ -49,7 +50,7 @@
   var range = document.getElementById("dc-range");
   var label = document.getElementById("dc-live-label");
   function show(n) {
-    n = Math.max(0, Math.min(10, n));
+    n = Math.max(0, Math.min(LABELS.length - 1, n));
     range.value = n;
     label.textContent = LABELS[n];
     setStep(live, n, true);
@@ -107,7 +108,7 @@
       b.closest(".dc-step").classList.toggle("is-done", b.checked);
     });
     document.getElementById("dc-count").textContent = count;
-    document.getElementById("dc-bar-fill").style.width = (count * 10) + "%";
+    document.getElementById("dc-bar-fill").style.width = (boxes.length ? count / boxes.length * 100 : 0) + "%";
     document.getElementById("dc-progress").classList.toggle("all-done", count === boxes.length);
   }
   Array.prototype.forEach.call(boxes, function (b) {

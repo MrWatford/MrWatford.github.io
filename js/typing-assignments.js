@@ -10,9 +10,17 @@
    kind:    optional — words shown on the card instead of the timing, e.g. "Google Docs project" */
 var TYPING_ASSIGNMENTS = [
   {
+    id: "cheeto-care-chart",
+    title: "Cheeto’s Care Chart: Google Docs Tables and Checklists",
+    status: "current",
+    due: "Monday, Nov. 30",
+    kind: "Google Docs project • 10 steps with a walkthrough",
+    link: "cheeto-care-chart.html"
+  },
+  {
     id: "sea-otter-formatting",
     title: "Sea Otter Fact Sheet: Google Docs Formatting",
-    status: "current",
+    status: "past",
     kind: "Google Docs project • 10 steps with a walkthrough",
     link: "sea-otter-formatting.html"
   },
