@@ -38,6 +38,12 @@ var TYPING_ASSIGNMENTS = [
     link: "science-fair-program.html"
   },
   {
+    id: "breaking-news",
+    title: "Google Docs Challenge 6: Breaking News!",
+    kind: "Fix a practice school newspaper • find and replace, clear formatting, Paint format • turn in a one-page PDF",
+    link: "breaking-news.html"
+  },
+  {
     id: "home-row-warmup",
     title: "Home Row Warm-Up",
     directions: "Keep your fingers on A S D F and J K L ; the whole time. Go slowly and aim for accuracy first.",
