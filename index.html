@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=arc1">
+  <link rel="stylesheet" href="css/style.css?v=df1">
 </head>
 <body data-tips="Click any subject card to jump in!|Want the classroom back? Scroll to the top and click on me to hear more.">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -338,6 +338,28 @@
       </div>
     </section>
 
+    <!-- ===== GAME OF THE WEEK + JOKE OF THE DAY =====
+         These fill themselves in from js/discovery/games-data.js and jokes-data.js.
+         What's written here only shows if the page's scripts can't run. -->
+    <section class="daily" aria-label="This week in the classroom">
+      <div class="container df-grid">
+        <section class="panel df-card df-game-card" id="game-of-week" aria-labelledby="gotw-head">
+          <h2 class="panel-head" id="gotw-head"><span class="ic" aria-hidden="true">🎮</span> Game of the Week</h2>
+          <div class="panel-body df-body">
+            <p>Each week a different free-time game from the Arcade gets the spotlight.</p>
+            <p class="df-actions"><a class="btn" href="arcade/index.html">Browse the Arcade</a></p>
+          </div>
+        </section>
+        <section class="panel df-card df-joke-card" id="joke-of-day" aria-labelledby="jotd-head">
+          <h2 class="panel-head" id="jotd-head"><span class="ic" aria-hidden="true">😄</span> Joke of the Day</h2>
+          <div class="panel-body df-body">
+            <p class="df-joke-setup">Why did the pencil walk in with so much confidence?</p>
+            <details class="df-punch"><summary>Reveal punchline</summary><p class="df-punchline">It finally got to the point.</p></details>
+          </div>
+        </section>
+      </div>
+    </section>
+
     <!-- ===== NEW + PARENTS ===== -->
     <section class="page-body">
       <div class="container grid-2">
@@ -590,5 +612,9 @@
   </footer>
 
   <script src="js/site.js"></script>
+  <script src="js/discovery/calendar.js?v=1"></script>
+  <script src="js/discovery/games-data.js?v=1"></script>
+  <script src="js/discovery/jokes-data.js?v=1"></script>
+  <script src="js/discovery/daily-cards.js?v=1"></script>
 </body>
 </html>
