@@ -348,3 +348,62 @@
 .pl-abc small { font-size: .85rem; }
 .pl-abc b { position: absolute; right: 4px; bottom: 2px; color: #1a73e8; font-size: .8rem; }
 .pl-typo { text-decoration: underline wavy #d93025; text-underline-offset: 3px; }
+
+/* ===== Lesson 5: Lighthouse Science Fair Program (typing/science-fair-program.html) — sf- styles ===== */
+.sf-practice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 700; color: var(--muted); }
+.sf-practice span { background: #fdecc8; color: #7a4b00; border: 2px solid #e8b04a; border-radius: 999px; padding: 2px 12px; font-weight: 800; }
+
+/* mock doc: chrome badges */
+.sf-mode { margin-left: auto; flex-shrink: 0; font-size: .72rem; font-weight: 700; color: #5f6368; border: 1px solid #dadce0; border-radius: 999px; padding: 1px 8px; }
+.sf-mode-new { display: none; }
+.u2 .sf-mode-old { display: none; }
+.u2 .sf-mode-new { display: inline; color: #1a73e8; }
+.sf-mode + .pl-pages { margin-left: 0; }
+
+/* mock doc: pages. Before step 2 = Pageless (no page edges). Steps 2-4 = one page. Step 5+ = two separate pages. */
+.sf-doc { font-family: Arial, Helvetica, sans-serif; font-size: calc(var(--pt) * 11); line-height: 1.15; color: #000; text-align: left; }
+.sf-doc p { margin: 0; }
+.sf-wrap { background: #fff; padding: 5% 9%; }
+.sf-sheet { display: flex; flex-direction: column; }
+.u2 .sf-doc { padding: 12px; }
+.u2 .sf-wrap { aspect-ratio: 8.5 / 11; padding: 9.4% 11.76%; box-shadow: 0 1px 3px rgba(60,64,67,.3); }
+.u5 .sf-wrap { aspect-ratio: auto; padding: 0; background: none; box-shadow: none; display: grid; gap: 14px; }
+.u5 .sf-sheet { aspect-ratio: 8.5 / 11; background: #fff; padding: 9.4% 11.76% 5%; box-shadow: 0 1px 3px rgba(60,64,67,.3); }
+.sf-num, .sf-new { display: none; }
+.u3 .sf-cover { text-align: center; }
+.u4 .sf-title { font-size: 2.545em; font-weight: 700; line-height: 1.15; }
+.u6 .sf-h { font-size: 1.636em; font-weight: 700; line-height: 1.25; }
+.u7 .sf-ph { display: none; }
+.u7 .sf-new { display: inline; color: #1c3f73; }
+.u7 .sf-time { font-weight: 700; }
+.u8 .sf-num { display: block; margin-top: auto; padding-top: 1em; text-align: right; }
+.sf-num.dc-new { outline-offset: 2px; align-self: flex-end; padding: 0 3px; }
+.sf-time.dc-new { outline-width: 2px; outline-offset: 1px; }
+
+/* Before & After on this page: stacked, with the two finished pages side by side */
+.sf-ba { grid-template-columns: minmax(0, 1fr); }
+.sf-ba .dc-ba-arrow { transform: rotate(90deg); justify-self: center; line-height: 1; }
+.sf-ba .dc-ba-side:first-child { max-width: 620px; width: 100%; justify-self: center; }
+.sf-ba .dc-window { --pt: 1.1px; }
+.sf-ba [data-doc="10"] .sf-wrap { grid-template-columns: 1fr 1fr; }
+@media (max-width: 700px) { .sf-ba [data-doc="10"] .sf-wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* Step pictures */
+.sf-align { display: flex; align-items: center; gap: 6px; margin: 2px 0 12px; }
+.sf-align span { display: grid; gap: 3px; width: 34px; height: 30px; padding: 6px 7px; border-radius: 6px; background: #fff; border: 1px solid #dadce0; }
+.sf-align span.on { background: #d3e3fd; border-color: #8ab4f8; }
+.sf-align i { display: block; height: 2px; background: #5f6368; border-radius: 1px; }
+.sf-align i.s { width: 60%; }
+.sf-align i.s.c { justify-self: center; }
+.sf-align i.s.r { justify-self: end; }
+.sf-align b { margin-left: 6px; color: #0b57d0; font: 700 .95rem Arial, sans-serif; }
+.sf-times b { font-weight: 800; }
+.sf-pn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 2px 0 12px; }
+.sf-pn-opt { display: flex; gap: 4px; padding: 6px; border-radius: 8px; border: 2px solid #dadce0; background: #fff; }
+.sf-pn-opt.on { border-color: #1a73e8; background: #e8f0fe; }
+.sf-pn-opt i { position: relative; width: 22px; height: 28px; border: 1px solid #9aa0a6; border-radius: 2px; background: #fff; }
+.sf-pn-opt i::after { content: ""; position: absolute; right: 3px; width: 5px; height: 4px; border-radius: 1px; background: #1a73e8; }
+.sf-pn-opt i.t::after { top: 3px; }
+.sf-pn-opt i.b::after { bottom: 3px; }
+.sf-pn-opt i.skip::after { display: none; }
+.sf-pn p { margin: 0; flex-basis: 100%; font-size: .95rem; font-weight: 600; color: var(--muted); }
