@@ -1,0 +1,182 @@
+/* =========================================================
+   Virtual Science Museum — styles for science/museum/ pages only.
+   Rich museum colors stay inside .mu-hall; the header, footer,
+   and classroom panels use the normal site styles.
+   --wing is set per wing (see museum-data.js colors).
+   ========================================================= */
+:root { --wing: #8a5a2b; }
+.mu-hall {
+  --mu-ink: #2a2118;
+  --mu-paper: #fffaf0;
+  --mu-stone: #efe4cf;
+  --mu-line: #d9c7a4;
+  --mu-muted: #6a5a44;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.04) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(#f6ecd9, #efe0c2);
+  padding: 34px 0 52px;
+  color: var(--mu-ink);
+}
+.mu-hall h2 { text-align: center; }
+.mu-lead { text-align: center; max-width: 760px; margin: 0 auto 20px; color: var(--mu-muted); font-size: 1.08rem; }
+
+/* Lobby picture */
+.mu-atrium { max-width: 1000px; margin: 0 auto 10px; }
+.mu-atrium svg { display: block; width: 100%; height: auto; border-radius: 22px; border: 4px solid #b98a52; box-shadow: var(--shadow-lg); }
+.mu-atrium a:hover .mu-door, .mu-atrium a:focus .mu-door { filter: brightness(1.15) drop-shadow(0 0 6px #fff3c4); }
+.mu-atrium-note { text-align: center; font-size: 0.9rem; color: var(--mu-muted); }
+
+/* Wing list */
+.mu-wing-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.mu-wing-card { margin: 0; }
+.mu-wing-link {
+  display: flex; gap: 14px; align-items: flex-start; height: 100%; padding: 16px 18px; text-decoration: none; color: var(--mu-ink);
+  background: var(--mu-paper); border: 3px solid var(--wing); border-radius: 18px; box-shadow: var(--shadow);
+  transition: transform .15s ease;
+}
+.mu-wing-link:hover { transform: translateY(-3px); color: var(--mu-ink); }
+.mu-wing-icon { font-size: 2rem; line-height: 1; width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 14px; background: color-mix(in srgb, var(--wing) 18%, #fff); }
+.mu-wing-text { display: grid; gap: 4px; }
+.mu-wing-text strong { font: 600 1.2rem "Fredoka", sans-serif; color: var(--green-900); }
+.mu-wing-text small { color: var(--mu-muted); font-weight: 700; }
+
+/* Directory */
+.mu-dir { background: var(--mu-paper); border: 3px solid #b98a52; border-radius: 20px; padding: clamp(16px, 3vw, 26px); margin-top: 28px; }
+.mu-dir h2 { margin-bottom: 6px; }
+.mu-search { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 14px 0; }
+.mu-field { display: grid; gap: 4px; font-weight: 800; color: var(--green-900); }
+.mu-field input, .mu-field select, .mu-match-row select {
+  font: inherit; font-weight: 600; min-height: 46px; padding: 6px 12px; border-radius: 12px;
+  border: 2px solid var(--mu-line); background: #fff; color: var(--ink); max-width: 100%;
+}
+.mu-field input[type="search"] { min-width: min(320px, 80vw); }
+.mu-count { font-weight: 700; color: var(--mu-muted); }
+.mu-results { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.mu-result { margin: 0; }
+.mu-result-link { display: flex; gap: 12px; align-items: flex-start; height: 100%; padding: 10px; border-radius: 14px; border: 2px solid var(--mu-line); border-left: 6px solid var(--wing); background: #fff; color: var(--ink); text-decoration: none; }
+.mu-result-link:hover { border-color: var(--wing); color: var(--ink); }
+.mu-result-art { flex: none; width: 64px; }
+.mu-result-art svg { display: block; width: 64px; height: 64px; border-radius: 10px; }
+.mu-result-text { display: grid; gap: 2px; font-size: 0.95rem; }
+.mu-result-text strong { color: var(--green-900); font-size: 1.05rem; }
+.mu-result-text em, .mu-sci { color: var(--mu-muted); font-style: italic; }
+.mu-result-text small { color: var(--mu-muted); font-weight: 700; }
+.mu-empty { padding: 14px 16px; border-radius: 14px; background: var(--yellow-50); border: 2px dashed var(--yellow); }
+.mu-empty[hidden] { display: none; }
+
+/* Wing page */
+.mu-backbar { position: sticky; top: 88px; z-index: 5; display: flex; justify-content: center; margin: -10px 0 18px; }
+.mu-backbar a { background: var(--wing); color: #fff; font-weight: 800; text-decoration: none; padding: 8px 18px; border-radius: 999px; box-shadow: var(--shadow); min-height: 44px; display: inline-flex; align-items: center; }
+.mu-backbar a:hover { color: #fff; filter: brightness(1.1); }
+.mu-steps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0 0 24px; padding: 0; list-style: none; }
+.mu-steps li { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--mu-paper); border: 2px solid var(--mu-line); }
+.mu-steps strong { display: block; color: var(--wing); font: 600 1.1rem "Fredoka", sans-serif; }
+.mu-exhibits { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.mu-exhibit { background: var(--mu-paper); border: 3px solid var(--mu-line); border-top: 8px solid var(--wing); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); scroll-margin-top: 130px; }
+.mu-exhibit.is-target, .mu-animal.is-target { outline: 4px solid var(--yellow); outline-offset: 3px; }
+.mu-exhibit-art { background: #fff; display: flex; justify-content: center; padding: 10px; }
+.mu-exhibit-art svg { width: 100%; max-width: 240px; height: auto; }
+.mu-art-label { margin: 0; padding: 4px 14px; font-size: 0.78rem; font-weight: 700; color: var(--mu-muted); background: var(--mu-stone); }
+.mu-exhibit-body { padding: 14px 16px 16px; }
+.mu-exhibit h3 { margin-bottom: 2px; }
+.mu-summary { font-weight: 600; }
+.mu-see, .mu-explain { padding: 8px 12px; border-radius: 12px; font-size: 0.97rem; }
+.mu-see { background: #eef6ff; }
+.mu-explain { background: var(--green-50); }
+.mu-see strong, .mu-explain strong { color: var(--green-900); }
+.mu-facts { padding-left: 1.2em; margin: 0 0 12px; font-size: 0.97rem; }
+.mu-tags { list-style: none; padding: 0; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mu-tags li { margin: 0; padding: 1px 10px; border-radius: 999px; background: var(--mu-stone); font-size: 0.8rem; font-weight: 700; color: var(--mu-muted); }
+.mu-src { font-size: 0.85rem; color: var(--mu-muted); margin: 6px 0 0; }
+.mu-related { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.mu-hall .btn.small { min-height: 44px; }
+
+/* Activities */
+.mu-activity, .mu-check-box { background: var(--mu-paper); border: 3px solid var(--wing); border-radius: 20px; padding: clamp(16px, 3vw, 26px); margin-top: 28px; }
+.mu-act-title { margin-top: 18px; color: var(--green-900); }
+.mu-act-title:first-child { margin-top: 0; }
+.mu-act-intro { color: var(--mu-muted); }
+.mu-note { font-size: 0.9rem; color: var(--mu-muted); }
+.mu-note::before { content: "ⓘ "; color: var(--wing); }
+.mu-btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; align-items: flex-end; }
+.mu-chip { min-height: 44px; padding: 6px 14px; border-radius: 999px; cursor: pointer; font: 700 0.95rem "Nunito Sans", sans-serif; background: #fff; color: var(--ink); border: 2px solid var(--mu-line); }
+.mu-chip[aria-pressed="true"] { background: var(--wing); border-color: var(--wing); color: #fff; }
+.mu-chip[aria-pressed="true"]::before { content: "✓ "; }
+.mu-chip:disabled { opacity: .45; cursor: default; }
+.btn.small[aria-pressed="true"] { background: var(--green-900); box-shadow: 0 0 0 3px var(--yellow); }
+.mu-feedback { min-height: 1.4em; font-weight: 700; margin: 6px 0; }
+.mu-feedback.is-right { color: #1f6b35; }
+.mu-feedback.is-wrong { color: #a33a12; }
+.mu-match-row { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--mu-line); }
+@media (min-width: 760px) { .mu-match-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; } .mu-match-row .mu-feedback { grid-column: 1 / -1; } }
+.mu-match-row label { font-weight: 700; }
+
+/* Dig */
+.mu-dig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 480px; }
+.mu-dig-cell { min-height: 64px; border-radius: 12px; border: 2px solid #9c6b3a; cursor: pointer; font: 700 0.9rem "Nunito Sans", sans-serif;
+  background: repeating-linear-gradient(45deg, #c99a66 0 8px, #bf8f5b 8px 16px); color: #3a2410; }
+.mu-dig-cell.is-empty { background: #e9dcc6; color: var(--mu-muted); }
+.mu-dig-cell.has-find { background: #fff6dc; border-color: var(--yellow); color: var(--ink); }
+.mu-dig-cell:disabled { cursor: default; }
+.mu-dig-log li { margin: 2px 0; }
+.mu-q { border: 2px solid var(--mu-line); border-radius: 14px; padding: 12px 14px; margin: 12px 0; display: grid; gap: 8px; }
+.mu-q[hidden] { display: none; }
+.mu-q legend { font-weight: 800; padding: 0 6px; }
+.mu-choice { display: flex; gap: 10px; align-items: center; min-height: 40px; cursor: pointer; }
+.mu-choice input { width: 20px; height: 20px; }
+.mu-done { font-weight: 800; color: #1f6b35; min-height: 1.4em; }
+
+/* Animals */
+.mu-animal-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); margin-bottom: 10px; }
+.mu-animal { background: #fff; border: 2px solid var(--mu-line); border-radius: 16px; padding: 12px; scroll-margin-top: 130px; }
+.mu-animal[hidden] { display: none; }
+.mu-animal-art { display: flex; justify-content: center; }
+.mu-animal h4 { margin: 6px 0 0; font-size: 1.1rem; }
+.mu-group-tag { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--wing); color: #fff; font-weight: 800; font-size: 0.8rem; margin: 4px 0 6px; }
+.mu-mini { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 0.9rem; margin: 6px 0; }
+.mu-mini dt { font-weight: 800; color: var(--green-900); }
+.mu-mini dd { margin: 0; }
+.mu-table-wrap { overflow-x: auto; margin: 10px 0; }
+.mu-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.95rem; }
+.mu-table caption { text-align: left; font-weight: 800; padding-bottom: 6px; color: var(--green-900); }
+.mu-table th, .mu-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--mu-line); vertical-align: top; }
+.mu-table thead th { background: var(--mu-stone); }
+.mu-cmp-summary p { margin: 6px 0; font-weight: 600; }
+
+/* Geology */
+.mu-rock-now { padding: 12px 14px; border-radius: 14px; background: #fff; border: 2px solid var(--mu-line); }
+.mu-history { font-size: 0.95rem; }
+.mu-plate-art svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px 0; }
+.mu-plate-text { font-weight: 600; }
+
+/* Ocean depth explorer */
+.mu-depth { display: grid; gap: 18px; }
+@media (min-width: 760px) { .mu-depth { grid-template-columns: 220px minmax(0, 1fr); } }
+.mu-depth-col { position: relative; display: flex; flex-direction: column; min-height: 420px; border-radius: 16px; overflow: hidden; border: 3px solid #1d4f6e; }
+.mu-band { position: relative; display: flex; align-items: flex-start; padding: 6px 10px; color: #fff; font-weight: 800; font-size: 0.85rem; border-bottom: 1px dashed rgba(255,255,255,.35); }
+.mu-band-sunlight { background: linear-gradient(#7fd3f0, #2f9cc8); color: #08324a; }
+.mu-band-twilight { background: linear-gradient(#2f7fb8, #184a7a); }
+.mu-band-midnight { background: linear-gradient(#123563, #0a1d3a); }
+.mu-band-abyssal { background: linear-gradient(#0a1a33, #060f22); }
+.mu-band-hadal { background: linear-gradient(#060f22, #02050e); }
+.mu-sub { position: absolute; right: 12px; top: 0; font-size: 1.6rem; transform: translateY(-40%); transition: top .2s ease; }
+.mu-depth-ctl input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--wing); }
+.mu-readout { background: #fff; border: 2px solid var(--mu-line); border-radius: 14px; padding: 12px 14px; }
+
+/* Plants */
+.mu-label-wrap { display: grid; gap: 16px; }
+@media (min-width: 760px) { .mu-label-wrap { grid-template-columns: 320px minmax(0, 1fr); align-items: start; } }
+.mu-label-art svg { width: 100%; height: auto; max-width: 320px; }
+.mu-seq { padding-left: 1.6em; }
+.mu-seq li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--mu-line); }
+.mu-seq-text { flex: 1 1 220px; font-weight: 700; }
+
+/* Credits + glossary */
+.mu-credits { font-size: 0.92rem; }
+
+@media (prefers-reduced-motion: reduce) { .mu-sub { transition: none; } .mu-wing-link { transition: none; } }
+@media (max-width: 700px) {
+  .mu-backbar { position: static; margin-top: 0; }
+  .mu-dig-cell { min-height: 56px; font-size: 0.8rem; }
+}
+@media print { .mu-backbar { display: none; } .mu-hall { background: #fff; } }
