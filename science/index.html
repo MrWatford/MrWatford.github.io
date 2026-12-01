@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=df1">
 </head>
 <body data-tips="Pick your grade to find your chapter videos and labs.|Every lab page has a materials list and safety notes.">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,6 +76,14 @@
         </nav>
       </div>
 
+      <!-- SCIENCE FACT OF THE DAY: fills itself in from js/discovery/science-facts-data.js -->
+      <div class="container">
+        <section class="panel df-card df-fact-card" id="fact-of-day" aria-labelledby="fotd-head" hidden>
+          <h2 class="panel-head" id="fotd-head"><span class="ic" aria-hidden="true">💡</span> Science Fact of the Day</h2>
+          <div class="panel-body df-body"></div>
+        </section>
+      </div>
+
       <div class="container">
         <a class="panel subject-link grade-card project-center-link" href="project-center.html">
           <h2 class="panel-head"><span class="ic" aria-hidden="true">🧪</span> Science Project Center</h2>
@@ -131,5 +139,8 @@
   </footer>
 
   <script src="../js/site.js"></script>
+  <script src="../js/discovery/calendar.js?v=1"></script>
+  <script src="../js/discovery/science-facts-data.js?v=1"></script>
+  <script src="../js/discovery/daily-cards.js?v=1"></script>
 </body>
 </html>
