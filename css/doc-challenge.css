@@ -294,3 +294,57 @@
 .gd-lesson > .btn { flex-shrink: 0; }
 @media (max-width: 560px) { .gd-lesson { flex-wrap: wrap; } }
 .gd-lesson .gd-soon { background: #eceeed; color: var(--muted); }
+
+/* ===== Lesson 4: Write the Principal (typing/write-the-principal.html) — pl- styles on the shared mock doc ===== */
+/* Letter-sized page; margins in % of page width (1 in = 11.76%, 0.75 in = 8.82%) */
+.dc-window .pl-doc { aspect-ratio: 8.5 / 11; padding: 11.76%; overflow: hidden; }
+.u2 .pl-doc { padding: 8.82%; }
+.pl-body { line-height: 1.3; }
+.u3 .pl-body { line-height: 1.12; }
+.pl-doc p { margin: 0; }
+.pl-new, .pl-colon, .pl-comma, .pl-fix .good, .pl-pages, .pl-pdf { display: none; }
+.pl-fix .bad { text-decoration: underline wavy #d93025; text-underline-offset: 2px; }
+.u4 .pl-doc [data-s~="4"] > .pl-ph, .u6 .pl-doc [data-s~="6"] > .pl-ph, .u7 .pl-doc [data-s~="7"] > .pl-ph { display: none; }
+.u4 .pl-doc [data-s~="4"] > .pl-new, .u6 .pl-doc [data-s~="6"] > .pl-new, .u7 .pl-doc [data-s~="7"] > .pl-new { display: inline; }
+.u5 .pl-colon, .u7 .pl-comma { display: inline; }
+.u8 .pl-fix .bad { display: none; }
+.u8 .pl-fix .good { display: inline; }
+.pl-colon.dc-new, .pl-comma.dc-new { outline-width: 2px; outline-offset: 1px; padding: 0 1px; }
+/* chrome badges */
+.pl-pages, .pl-pdf { flex-shrink: 0; font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 1px 8px; }
+.pl-pages { margin-left: auto; color: #1a73e8; border: 1px solid #c3d6f2; }
+.pl-pdf { color: #fff; background: #d93025; }
+.u9 .pl-pages { display: inline; }
+.u10 .pl-pdf { display: inline; }
+.u10 .pl-pages { margin-left: auto; }
+
+/* Get Ready */
+.pl-parts { margin: 0 0 6px; padding-left: 1.3em; }
+.pl-parts li { margin-bottom: 2px; }
+.pl-small { font-size: .95rem; color: var(--muted); font-weight: 600; }
+
+/* Step pictures */
+.pl-setup { width: 260px; }
+.pl-margins-h { margin: 0 0 6px; font-weight: 700; color: #202124; }
+.pl-margins { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-bottom: 10px; }
+.pl-margins label { display: flex; justify-content: space-between; align-items: center; color: #5f6368; font-weight: 700; }
+.pl-margins b { border: 1px solid #1a73e8; border-radius: 4px; padding: 1px 8px; color: #202124; background: #e8f0fe; }
+.pl-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 2px 0 12px; font: 700 .9rem/1.2 Arial, sans-serif; }
+.pl-menu span { background: #fff; border: 1px solid #dadce0; border-radius: 6px; padding: 6px 10px; color: #3c4043; box-shadow: 0 1px 3px rgba(60,64,67,.15); }
+.pl-menu span.on { background: #d3e3fd; border-color: #8ab4f8; color: #0b57d0; }
+.pl-menu i { font-style: normal; color: #80868b; font-weight: 800; }
+.pl-compare { margin: 2px 0 12px; padding: 10px 14px; background: #fff; border: 2px solid var(--green-200); border-radius: 12px; font: 1rem/1.5 Arial, sans-serif; }
+.pl-compare p { margin: 0; }
+.pl-compare b { display: inline-block; width: 1.4em; }
+.pl-compare .good b { color: var(--green-700); }
+.pl-compare .bad { color: #80868b; text-decoration: line-through; }
+.pl-compare .bad b { color: var(--red); }
+.pl-compare mark { background: #ffef8a; padding: 0 2px; font-weight: 700; }
+.pl-sign p + p { color: var(--green-800); font-weight: 700; }
+.pl-four { margin: 0 0 10px; }
+.pl-spell { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 2px 0 12px; padding: 10px 14px; background: #fff; border: 2px solid var(--green-200); border-radius: 12px; font: 1rem/1.4 Arial, sans-serif; }
+.pl-spell p { margin: 0; }
+.pl-abc { position: relative; display: inline-grid; place-items: center; grid-auto-flow: column; width: 46px; height: 36px; border-radius: 8px; background: #f1f3f4; font: 800 .85rem/1 Arial, sans-serif; color: #3c4043; }
+.pl-abc small { font-size: .85rem; }
+.pl-abc b { position: absolute; right: 4px; bottom: 2px; color: #1a73e8; font-size: .8rem; }
+.pl-typo { text-decoration: underline wavy #d93025; text-underline-offset: 3px; }
