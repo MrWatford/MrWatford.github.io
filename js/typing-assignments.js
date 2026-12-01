@@ -32,6 +32,12 @@ var TYPING_ASSIGNMENTS = [
     link: "write-the-principal.html"
   },
   {
+    id: "science-fair-program",
+    title: "Google Docs Challenge 5: Lighthouse Science Fair Program",
+    kind: "Practice event • page breaks and page numbers • 10 steps with a walkthrough • turn in a two-page PDF",
+    link: "science-fair-program.html"
+  },
+  {
     id: "home-row-warmup",
     title: "Home Row Warm-Up",
     directions: "Keep your fingers on A S D F and J K L ; the whole time. Go slowly and aim for accuracy first.",
