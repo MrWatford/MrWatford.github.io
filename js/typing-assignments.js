@@ -26,6 +26,12 @@ var TYPING_ASSIGNMENTS = [
     link: "dauphin-island.html"
   },
   {
+    id: "write-the-principal",
+    title: "Google Docs Challenge 4: Write the Principal",
+    kind: "Google Docs business letter • 10 steps with a walkthrough • turn in as a PDF",
+    link: "write-the-principal.html"
+  },
+  {
     id: "home-row-warmup",
     title: "Home Row Warm-Up",
     directions: "Keep your fingers on A S D F and J K L ; the whole time. Go slowly and aim for accuracy first.",
