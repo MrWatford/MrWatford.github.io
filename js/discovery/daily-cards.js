@@ -30,9 +30,12 @@
     if (p.indexOf("..") !== -1 || p.indexOf("//") !== -1) return false;
     return new RegExp("\\.(" + exts + ")$", "i").test(p);
   }
-  // A page, optionally with "#section" on the end.
+  // A page, optionally with "?name=value" and/or "#section" on the end.
   const isPage = function (p) {
     if (typeof p !== "string") return false;
+    const q = p.match(/^([^?]*)\?[A-Za-z0-9_-]+=[A-Za-z0-9_-]+(#.*)?$/);
+    if (q) p = q[1] + (q[2] || "");
+    else if (p.indexOf("?") !== -1) return false;
     const parts = p.split("#");
     if (parts.length > 2 || (parts.length === 2 && !/^[A-Za-z0-9_-]+$/.test(parts[1]))) return false;
     return safePath(parts[0], "html");

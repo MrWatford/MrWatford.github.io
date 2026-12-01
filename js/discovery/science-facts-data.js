@@ -73,7 +73,7 @@ window.SCIENCE_FACTS = [
   { id: "space-venus-hot", category: "Space", title: "The hottest planet isn't the closest",
     fact: "Venus is the hottest planet in our solar system, even though Mercury is closer to the Sun. Venus's thick air, made mostly of carbon dioxide, traps heat like a blanket.",
     question: "Why would a thick blanket of gas make a planet hotter?",
-    related: LINK_PLANETS, sources: ["nasa-venus"], reviewed: "2026-12-01" },
+    related: { path: "science/solar-system.html?body=venus", label: "Interactive Solar System" }, sources: ["nasa-venus"], reviewed: "2026-12-01" },
   { id: "plants-root-first", category: "Plants", title: "Roots go first",
     fact: "When a seed sprouts, the first part to come out is usually the root. The shoot comes after it.",
     question: "Why might it help a young plant to grow a root before anything else?",
@@ -97,7 +97,7 @@ window.SCIENCE_FACTS = [
   { id: "space-moonlight", category: "Space", title: "Moonlight is borrowed light",
     fact: "The Moon does not make its own light. Moonlight is sunlight bouncing off the Moon's surface.",
     question: "If the Moon makes no light, why can we see it at night?",
-    related: LINK_PLANETS, sources: ["nasa-moonlight"], reviewed: "2026-12-01" },
+    related: { path: "science/solar-system.html?body=moon", label: "Interactive Solar System" }, sources: ["nasa-moonlight"], reviewed: "2026-12-01" },
   { id: "ocean-coral-animals", category: "Oceans", title: "Coral reefs are built by animals",
     fact: "Coral reefs are built by tiny animals called coral polyps. Many polyps living together make the large structures we call reefs.",
     question: "Corals don't move around. What evidence shows they are animals and not plants?",
@@ -117,7 +117,7 @@ window.SCIENCE_FACTS = [
   { id: "space-jupiter-wide", category: "Space", title: "A giant planet",
     fact: "Jupiter is the largest planet in our solar system. It is about 11 times wider than Earth.",
     question: "If Earth were the size of a marble, about how wide would Jupiter be?",
-    related: LINK_PLANETS, sources: ["nasa-jupiter"], reviewed: "2026-12-01" },
+    related: { path: "science/solar-system.html?body=jupiter", label: "Interactive Solar System" }, sources: ["nasa-jupiter"], reviewed: "2026-12-01" },
   { id: "cells-cell-wall", category: "Cells & microscopes", title: "Plant cells have walls",
     fact: "Plant cells have a stiff cell wall outside the cell membrane. Animal cells do not have a cell wall.",
     question: "How might a stiff wall help a plant stand up tall?",
@@ -146,7 +146,7 @@ window.SCIENCE_FACTS = [
   { id: "space-mars-red", category: "Space", title: "Why Mars is red",
     fact: "Mars looks red because the iron in its rocks, soil, and dust has rusted.",
     question: "Where else have you seen iron turn reddish brown?",
-    related: LINK_PLANETS, sources: ["nasa-mars"], reviewed: "2026-12-01" },
+    related: { path: "science/solar-system.html?body=mars", label: "Interactive Solar System" }, sources: ["nasa-mars"], reviewed: "2026-12-01" },
   { id: "cells-yeast", category: "Cells & microscopes", title: "Living bread helpers",
     fact: "The yeast that makes bread dough rise is a living fungus made of just one cell. It gives off gas bubbles that puff up the dough.",
     question: "Why does bread dough usually rise better in a warm spot?",
@@ -171,7 +171,7 @@ window.SCIENCE_FACTS = [
   { id: "space-sunlight-8min", category: "Space", title: "Light takes time to travel",
     fact: "Light from the Sun takes about 8 minutes to reach Earth.",
     question: "If the Sun's light takes 8 minutes to get here, are we seeing the Sun as it is right now?",
-    related: LINK_PLANETS, sources: ["nasa-light-day"], reviewed: "2026-12-01" },
+    related: { path: "science/solar-system.html?body=sun", label: "Interactive Solar System" }, sources: ["nasa-light-day"], reviewed: "2026-12-01" },
   { id: "cells-chloroplasts", category: "Cells & microscopes", title: "Where photosynthesis happens",
     fact: "Chloroplasts are the parts of plant cells where photosynthesis happens.",
     question: "Would you expect to find chloroplasts in a root cell? Why or why not?",
@@ -196,7 +196,7 @@ window.SCIENCE_FACTS = [
   { id: "space-saturn-rings", category: "Space", title: "What Saturn's rings are made of",
     fact: "Saturn's rings are made of countless pieces of ice and rock. Some are as small as grains of dust, and some are as big as a house.",
     question: "Why might ice make Saturn's rings look so bright?",
-    related: LINK_PLANETS, sources: ["nasa-saturn"], reviewed: "2026-12-01" },
+    related: { path: "science/solar-system.html?body=saturn", label: "Interactive Solar System" }, sources: ["nasa-saturn"], reviewed: "2026-12-01" },
   { id: "cells-total-mag", category: "Cells & microscopes", title: "Microscope math",
     fact: "To find a microscope's total magnification, multiply the eyepiece power by the objective power. A 10× eyepiece with a 40× objective magnifies 400 times.",
     question: "What is the total magnification with a 10× eyepiece and a 4× objective?",
@@ -220,7 +220,7 @@ window.SCIENCE_FACTS = [
   { id: "space-seasons", category: "Space", title: "Why we have seasons",
     fact: "Earth has seasons because its axis is tilted. Different parts of Earth get the Sun's most direct rays at different times of the year.",
     question: "When it is summer where you live, what season is it on the other side of the equator?",
-    related: LINK_PLANETS, sources: ["nasa-seasons"], reviewed: "2026-12-01" }
+    related: { path: "science/solar-system.html?body=earth", label: "Interactive Solar System" }, sources: ["nasa-seasons"], reviewed: "2026-12-01" }
 ];
 
 window.FACT_OVERRIDES = [
