@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 6: Breaking News! | Typing Classroom | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=sg2">
+  <link rel="stylesheet" href="../css/doc-challenge.css?v=7">
+</head>
+<body data-tips="Find and replace fixes every copy of a word at once.|Check off each step as you finish it.">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="index.html" aria-current="page">Typing</a></li>
+          <li><a href="../science/index.html">Science</a></li>
+          <li><a href="../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../arcade/index.html">Arcade</a></li>
+          <li><a href="../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="scene-hero wall">
+      <div class="container">
+        <div class="panel title-card">
+          <p class="panel-head"><span class="ic" aria-hidden="true">📰</span> Google Docs Challenge 6 • Fix a School Newspaper</p>
+          <div class="panel-body">
+            <p class="breadcrumb"><a href="google-docs.html">← Google Docs Formatting</a></p>
+            <h1>Breaking News!</h1>
+            <p class="lead">You're the editor of a practice newspaper. Fix the school name, fill in the missing room, and make all three headlines match. Follow the 10 steps in order and check each one off as you go.</p>
+            <p class="caption"><span class="caption-tag">Mr. Watford</span>The messy headlines and the bright paragraph are on purpose. Fixing them is your job!</p>
+          </div>
+        </div>
+      </div>
+      <div class="counter-strip"></div>
+    </section>
+
+    <div class="page-body">
+      <div class="container">
+
+        <!-- ===== Before & After ===== -->
+        <section class="panel" id="before-after">
+          <h2 class="panel-head"><span class="ic" aria-hidden="true">🔍</span> Before &amp; After</h2>
+          <div class="panel-body">
+            <p>The draft starts out looking like the <strong>Before</strong> page. When you finish all 10 steps, your newspaper should look like the <strong>After</strong> page.</p>
+            <div class="dc-ba">
+              <figure class="dc-ba-side">
+                <figcaption><span class="dc-ba-tag before">Before</span> The messy draft</figcaption>
+                <div class="dc-slot" data-doc="0"></div>
+              </figure>
+              <div class="dc-ba-arrow" aria-hidden="true">➜</div>
+              <figure class="dc-ba-side">
+                <figcaption><span class="dc-ba-tag after">After</span> A finished example</figcaption>
+                <div class="dc-slot" data-doc="10"></div>
+              </figure>
+            </div>
+            <p class="dc-note"><strong>Note:</strong> The After page is a finished example edited by a pretend student, Jordan Lee. Your byline will have <strong>your own name</strong>.</p>
+          </div>
+        </section>
+
+        <!-- ===== Get ready ===== -->
+        <section class="panel" id="get-ready">
+          <h2 class="panel-head"><span class="ic" aria-hidden="true">🎒</span> Get Ready</h2>
+          <div class="panel-body">
+            <div class="dc-ready">
+              <div>
+                <h3>Which computer are you using?</h3>
+                <p>The shortcuts on this page will change to match your keyboard.</p>
+                <div class="dc-os" role="group" aria-label="Keyboard type">
+                  <button type="button" class="btn small" data-os="pc" aria-pressed="true">Chromebook / Windows</button>
+                  <button type="button" class="btn small ghost" data-os="mac" aria-pressed="false">Mac</button>
+                </div>
+                <h3>Editor tools you'll use</h3>
+                <ul class="dc-tips">
+                  <li><strong>Find and replace</strong>: change every copy of a word at once.</li>
+                  <li><strong>Clear formatting</strong>: wipe off colors, highlights, and extra styles but keep the words.</li>
+                  <li><strong>Paint format</strong>: copy the look of one headline onto another.</li>
+                  <li><strong>Undo</strong>: take back your last change.</li>
+                </ul>
+                <p class="pl-small">The <strong>👀 Hint</strong> buttons in each step are optional. Use them if you want to see what the step should look like.</p>
+              </div>
+              <div>
+                <h3>The messy draft (Word file)</h3>
+                <p>This file has the mixed-up headlines, the bright paragraph, and the exact words you need to fix.</p>
+                <p><a class="btn" href="handouts/breaking-news-practice-document.docx" download>⬇️ Download the Breaking News Practice Document</a></p>
+                <div class="bn-warn">
+                  <p><strong>Don't copy and paste this one!</strong> Copying would lose the messy formatting you're supposed to fix. Upload the whole file to Google Drive instead (Step 1 shows you how).</p>
+                </div>
+                <p class="pl-small">If Mr. Watford shares the draft with you in class, you can use that copy instead.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Walkthrough ===== -->
+        <div class="dc-progress" id="dc-progress">
+          <div class="dc-progress-text"><strong id="dc-count">0</strong> of 10 steps done</div>
+          <div class="dc-bar" aria-hidden="true"><span id="dc-bar-fill"></span></div>
+          <button type="button" class="dc-reset" id="dc-reset">Clear checks</button>
+        </div>
+
+        <div class="dc-walk">
+          <div class="dc-steps">
+
+            <h2 class="dc-part"><span>Part A</span> Fix Repeated Text</h2>
+
+            <article class="dc-step" data-step="1">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="1"><span>Done</span></label>
+                <h3><span class="dc-num">1</span> Open the Messy Draft</h3>
+              </header>
+              <ol class="dc-do">
+                <li><a href="#get-ready">Download</a> the <strong>Breaking News Practice Document</strong>.</li>
+                <li>In <strong>Google Drive</strong>, choose <strong>New &gt; File upload</strong> and upload the file.</li>
+                <li>Open it with <strong>Google Docs</strong>.</li>
+                <li>If the file still shows <strong>.DOCX</strong> at the top, choose <strong>File &gt; Save as Google Docs</strong>.</li>
+                <li>Rename your Google Doc <strong>Breaking News by First Last</strong>, using your own name.</li>
+              </ol>
+              <div class="pl-menu" aria-hidden="true">
+                <span>File</span><i>›</i><span class="on">Save as Google Docs</span>
+              </div>
+              <p class="dc-watch"><strong>Remember:</strong> The different headline styles and the bright paragraph are part of the challenge. Don't fix them yet!</p>
+              <button type="button" class="dc-show" data-show="1">👀 Hint: see this step</button>
+            </article>
+
+            <article class="dc-step" data-step="2">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="2"><span>Done</span></label>
+                <h3><span class="dc-num">2</span> Replace the Old School Name</h3>
+              </header>
+              <ol class="dc-do">
+                <li>Go to <strong>Edit &gt; Find and replace</strong>.</li>
+                <li>Type <strong>Harborview Academy</strong> in <strong>Find</strong> and <strong>Lighthouse Baptist Academy</strong> in <strong>Replace with</strong>.</li>
+                <li>Click <strong>Replace all</strong>. The old name appears <strong>three times</strong>.</li>
+                <li>Check the title and the last sentence for the new name.</li>
+              </ol>
+              <div class="bn-fr" aria-hidden="true">
+                <p class="bn-fr-h">Find and replace</p>
+                <label>Find <b>Harborview Academy</b><small>1 of 3</small></label>
+                <label>Replace with <b>Lighthouse Baptist Academy</b></label>
+                <p class="bn-fr-btns"><span>Replace</span><span class="on">Replace all</span></p>
+              </div>
+              <p class="dc-short">Shortcut: <kbd class="dc-k"><span class="k-mod">Ctrl</span> + Shift + H</kbd> = Find and replace</p>
+              <button type="button" class="dc-show" data-show="2">👀 Hint: see this step</button>
+            </article>
+
+            <article class="dc-step" data-step="3">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="3"><span>Done</span></label>
+                <h3><span class="dc-num">3</span> Fill In the Missing Room</h3>
+              </header>
+              <ol class="dc-do">
+                <li>In <strong>Find and replace</strong>, search for <strong>ROOM TBD</strong> and replace it with <strong>the library</strong>.</li>
+                <li>Click <strong>Replace all</strong>, then close the box.</li>
+                <li>Read both sentences back. Each should now say "in the library."</li>
+              </ol>
+              <div class="bn-fr" aria-hidden="true">
+                <p class="bn-fr-h">Find and replace</p>
+                <label>Find <b>ROOM TBD</b><small>1 of 2</small></label>
+                <label>Replace with <b>the library</b></label>
+                <p class="bn-fr-btns"><span>Replace</span><span class="on">Replace all</span></p>
+              </div>
+              <p class="dc-watch"><strong>Watch out:</strong> Type "the library" in all lowercase. It goes in the middle of a sentence.</p>
+              <button type="button" class="dc-show" data-show="3">👀 Hint: see this step</button>
+            </article>
+
+            <h2 class="dc-part"><span>Part B</span> Fix the Formatting</h2>
+
+            <article class="dc-step" data-step="4">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="4"><span>Done</span></label>
+                <h3><span class="dc-num">4</span> Clear the Distracting Formatting</h3>
+              </header>
+              <ol class="dc-do">
+                <li>Select the whole bright paragraph, starting with <strong>Bring a pencil</strong> and ending with <strong>will be available</strong>.</li>
+                <li>Choose <strong>Format &gt; Clear formatting</strong>.</li>
+                <li>The words should stay. The bright color, highlight, and extra styling should disappear.</li>
+              </ol>
+              <div class="pl-menu" aria-hidden="true">
+                <span>Format</span><i>›</i><span class="on">Clear formatting</span>
+              </div>
+              <p class="dc-short">Shortcut: <kbd class="dc-k"><span class="k-mod">Ctrl</span> + \</kbd> = Clear formatting</p>
+              <button type="button" class="dc-show" data-show="4">👀 Hint: see this step</button>
+            </article>
+
+            <article class="dc-step" data-step="5">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="5"><span>Done</span></label>
+                <h3><span class="dc-num">5</span> Style the First Headline</h3>
+              </header>
+              <ol class="dc-do">
+                <li>Select <strong>Bookmark Challenge</strong>.</li>
+                <li>Set it to <strong>Arial</strong>, size <strong>18</strong>, <strong>bold</strong>, and <strong>dark blue</strong>.</li>
+              </ol>
+              <div class="bn-chips" aria-hidden="true"><span>Arial</span><span>18</span><span><b>B</b></span><span class="bn-swatch"><i></i>dark blue</span></div>
+              <p class="dc-watch"><strong>Why this one first?</strong> You'll use this headline as the model for the other two in the next step.</p>
+              <button type="button" class="dc-show" data-show="5">👀 Hint: see this step</button>
+            </article>
+
+            <article class="dc-step" data-step="6">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="6"><span>Done</span></label>
+                <h3><span class="dc-num">6</span> Copy the Style with Paint Format</h3>
+              </header>
+              <ol class="dc-do">
+                <li>Select <strong>Bookmark Challenge</strong> and click <strong>Paint format</strong>, the paint roller in the toolbar.</li>
+                <li>Drag across the words <strong>Book Swap Next Week</strong> to give them the same style.</li>
+                <li>Select <strong>Bookmark Challenge</strong> again, click <strong>Paint format</strong> again, and drag across <strong>Read of the Week</strong>.</li>
+              </ol>
+              <div class="bn-paint" aria-hidden="true">
+                <span class="bn-roller"><i></i><b></b></span>
+                <p><span class="bn-hl">Bookmark Challenge</span> ➜ <span class="bn-hl">Book Swap Next Week</span></p>
+              </div>
+              <p class="dc-watch"><strong>Watch out:</strong> Select only the headline words each time. The three headlines should match.</p>
+              <button type="button" class="dc-show" data-show="6">👀 Hint: see this step</button>
+            </article>
+
+            <h2 class="dc-part"><span>Part C</span> Proofread and Submit</h2>
+
+            <article class="dc-step" data-step="7">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="7"><span>Done</span></label>
+                <h3><span class="dc-num">7</span> Try Undo</h3>
+              </header>
+              <ol class="dc-do">
+                <li>Click after the last sentence and type a space followed by <strong>TEST</strong>.</li>
+                <li>Click <strong>Undo</strong> until the extra text disappears.</li>
+                <li>Check that the original sentence is still there.</li>
+              </ol>
+              <div class="pl-compare bn-undo" aria-hidden="true">
+                <p>…Lighthouse Baptist Academy News! <s>TEST</s></p>
+                <p class="good"><b>↶</b> …Lighthouse Baptist Academy News!</p>
+              </div>
+              <p class="dc-short">Shortcut: <kbd class="dc-k"><span class="k-mod">Ctrl</span> + Z</kbd> = Undo</p>
+              <button type="button" class="dc-show" data-show="7">👀 Hint: see this step</button>
+            </article>
+
+            <article class="dc-step" data-step="8">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="8"><span>Done</span></label>
+                <h3><span class="dc-num">8</span> Type Your Editor Byline</h3>
+              </header>
+              <ol class="dc-do">
+                <li>Find the <strong>Edited by</strong> line near the top.</li>
+                <li>Replace <strong>[YOUR NAME]</strong> with your first and last name.</li>
+              </ol>
+              <p class="dc-watch"><strong>Watch out:</strong> Delete the brackets too. It should read "Edited by Your Name."</p>
+              <button type="button" class="dc-show" data-show="8">👀 Hint: see this step</button>
+            </article>
+
+            <article class="dc-step" data-step="9">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="9"><span>Done</span></label>
+                <h3><span class="dc-num">9</span> Do a Final Editor's Check</h3>
+              </header>
+              <ol class="dc-do">
+                <li>Read the one-page newspaper.</li>
+                <li>Search for <strong>Harborview</strong> and then <strong>ROOM TBD</strong>. Both searches should come up empty.</li>
+              </ol>
+              <div class="bn-find" aria-hidden="true"><span>Harborview</span><small>0 of 0</small></div>
+              <p class="dc-short">Shortcut: <kbd class="dc-k"><span class="k-mod">Ctrl</span> + F</kbd> = Find</p>
+              <ul class="checklist pl-four">
+                <li>The school name and room are correct.</li>
+                <li>The three headlines match.</li>
+                <li>The pencil paragraph looks like the other paragraphs.</li>
+              </ul>
+              <button type="button" class="dc-show" data-show="9">👀 Hint: see this step</button>
+            </article>
+
+            <article class="dc-step" data-step="10">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="10"><span>Done</span></label>
+                <h3><span class="dc-num">10</span> Download and Turn In a PDF</h3>
+              </header>
+              <ol class="dc-do">
+                <li>Go to <strong>File &gt; Download &gt; PDF Document (.pdf)</strong>.</li>
+                <li>Attach that PDF to an email to Mr. Watford, using the address he gives you in class.</li>
+              </ol>
+              <div class="pl-menu" aria-hidden="true">
+                <span>File</span><i>›</i><span>Download</span><i>›</i><span class="on">PDF Document (.pdf)</span>
+              </div>
+              <p class="dc-watch"><strong>Email subject:</strong> Breaking News, Your Name, Period ___</p>
+              <button type="button" class="dc-show" data-show="10">👀 Hint: see this step</button>
+            </article>
+          </div>
+
+          <!-- Live preview -->
+          <aside class="dc-live" id="dc-live" aria-label="Watch the document change">
+            <div class="dc-live-inner">
+              <h2 class="dc-live-h">Watch it change</h2>
+              <p class="dc-live-label" id="dc-live-label" aria-live="polite">Start: the messy draft, still a Word file</p>
+              <div class="dc-live-ctrl">
+                <button type="button" class="dc-arrow" id="dc-prev" aria-label="Previous step">◀</button>
+                <input type="range" id="dc-range" min="0" max="10" value="0" aria-label="Step to preview">
+                <button type="button" class="dc-arrow" id="dc-next" aria-label="Next step">▶</button>
+              </div>
+              <div class="dc-slot dc-live-doc" data-doc="live"></div>
+              <p class="dc-live-key"><span class="dc-key-box"></span> = what changed in this step</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- ===== Turn it in ===== -->
+        <div class="grid-2 dc-end">
+          <section class="panel">
+            <h2 class="panel-head"><span class="ic" aria-hidden="true">📨</span> Turn In a One-Page PDF!</h2>
+            <div class="panel-body">
+              <ol class="dc-turnin">
+                <li>Check that all 10 steps have a check mark.</li>
+                <li>Go to <strong>File &gt; Download &gt; PDF Document (.pdf)</strong>.</li>
+                <li>Open the PDF and check that the whole newspaper fits on <strong>one page</strong>.</li>
+                <li>Write an email <strong>to:</strong> Mr. Watford (he will give you the address in class).</li>
+                <li><strong>Subject:</strong> Breaking News, Your Name, Period ___</li>
+                <li><strong>Attach the PDF</strong> (the paperclip button), then click <strong>Send</strong>.</li>
+              </ol>
+              <p class="dc-grade"><strong>Remember:</strong> Send the <strong>PDF</strong> file, not a link to your Google Doc.</p>
+            </div>
+          </section>
+          <section class="panel dc-bonus">
+            <h2 class="panel-head"><span class="ic" aria-hidden="true">⭐</span> Finished Early? Bonus!</h2>
+            <div class="panel-body">
+              <ul class="checklist">
+                <li>Go to <strong>File &gt; Version history &gt; Name current version</strong>.</li>
+                <li>Name it <strong>Ready to Publish</strong>.</li>
+                <li>Open <strong>See version history</strong> and show Mr. Watford your named version.</li>
+              </ul>
+              <p><small>Version history keeps a saved copy of your doc at that moment.</small></p>
+            </div>
+          </section>
+        </div>
+
+        <nav class="dc-lessons" aria-label="Other lessons">
+          <a href="science-fair-program.html">← Lesson 5: Lighthouse Science Fair Program</a>
+          <a href="google-docs.html">All Google Docs lessons</a>
+        </nav>
+
+        <p><small>Your check marks are only saved in this browser. Nothing is sent anywhere.</small></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- The mock Google Doc. Each step adds a class (u1, u2, ... u10) that turns on that step's change.
+       The finished version is the "finished newspaper at a glance" from Mr. Watford's handout (pretend editor Jordan Lee). -->
+  <template id="dc-doc">
+    <div class="dc-window">
+      <div class="dc-chrome">
+        <span class="dc-doc-ic" aria-hidden="true"></span>
+        <span class="dc-name"><span class="dc-name-old">Breaking_News_Practice_Document</span><span class="dc-name-new" data-s="1">Breaking News by Jordan Lee</span></span>
+        <span class="bn-docx">.DOCX</span>
+        <span class="pl-pages" data-s="9">1 page</span>
+        <span class="pl-pdf" data-s="10">⬇ PDF</span>
+      </div>
+      <div class="dc-paper bn-doc" data-s="9">
+        <p class="bn-title"><span class="bn-school" data-s="2"><span class="old">Harborview Academy</span><span class="new">Lighthouse Baptist Academy</span></span> News</p>
+        <p class="bn-small">Practice edition</p>
+        <p class="bn-by">Edited by <span class="bn-name" data-s="8"><span class="old">[YOUR NAME]</span><span class="new">Jordan Lee</span></span></p>
+        <p class="bn-h bn-h1" data-s="5">Bookmark Challenge</p>
+        <p><span class="bn-school" data-s="2"><span class="old">Harborview Academy</span><span class="new">Lighthouse Baptist Academy</span></span> is hosting a bookmark design challenge. Meet in <span class="bn-room" data-s="3"><span class="old">ROOM TBD</span><span class="new">the library</span></span> on Tuesday after lunch.</p>
+        <p class="bn-loud-p" data-s="4"><span class="bn-loud">Bring a pencil, a ruler, and your best bookmark idea. Extra supplies will be available.</span></p>
+        <p class="bn-h bn-h2" data-s="6">Book Swap Next Week</p>
+        <p>Bring a gently used book if you want to trade with a classmate. Drop off books in <span class="bn-room" data-s="3"><span class="old">ROOM TBD</span><span class="new">the library</span></span> by Thursday.</p>
+        <p class="bn-h bn-h3" data-s="6">Read of the Week</p>
+        <p>Ask your teacher about this week’s reading pick. Thanks for reading <span class="bn-school" data-s="2"><span class="old">Harborview Academy</span><span class="new">Lighthouse Baptist Academy</span></span> News!<span class="bn-test" data-s="7"> TEST <em>↶ Undo</em></span></p>
+      </div>
+    </div>
+  </template>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-avatar"><img src="../images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Typing Classroom</a></li>
+          <li><a href="../science/index.html">Science Experiments</a></li>
+          <li><a href="../math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="../arcade/index.html">Arcade</a></li>
+          <li><a href="../ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Questions typed into the AI Study Helper are sent to an AI service to answer them. Playing Blockhaven together or Turbo League online sends game moves through a server to the other players, and nothing is saved.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script>
+    window.DC_LABELS = [
+      "Start: the messy draft, still a Word file",
+      "Step 1: uploaded, saved as a Google Doc, and renamed",
+      "Step 2: Harborview Academy → Lighthouse Baptist Academy (3 spots)",
+      "Step 3: ROOM TBD → the library (2 spots)",
+      "Step 4: the bright paragraph is cleared back to normal",
+      "Step 5: Bookmark Challenge is Arial 18, bold, dark blue",
+      "Step 6: Paint format makes the other two headlines match",
+      "Step 7: typed TEST, then Undo took it away",
+      "Step 8: the editor byline has a name",
+      "Step 9: final check: one page, nothing left to fix",
+      "Step 10: downloaded as a one-page PDF, ready to email"
+    ];
+  </script>
+  <script src="../js/site.js"></script>
+  <script src="../js/doc-challenge.js?v=3"></script>
+</body>
+</html>
