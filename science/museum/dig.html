@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Dig Kit | Mr. Watford</title>
+  <meta name="description" content="Excavate fossils across eight sites, prepare and identify specimens, and curate your museum collection.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css?v=df1">
+  <link rel="stylesheet" href="../../css/museum.css?v=2">
+  <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
+  <link rel="stylesheet" href="../../css/dig-quest.css?v=2">
+</head>
+<body data-museum="field">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html">
+      <span class="brand-avatar"><img src="../../images/mr-watford/face.png" alt=""></span>
+      <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../typing/index.html">Typing</a></li>
+        <li><a href="../index.html" aria-current="page">Science</a></li>
+        <li><a href="../../math/index.html">Pre-Algebra</a></li>
+        <li><a href="../../arcade/index.html">Arcade</a></li>
+        <li><a href="../../ai-helper.html">AI Helper</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="museum-main dig-quest">
+  <header class="dig-intro">
+    <div class="container">
+      <nav class="museum-hero-actions" aria-label="Museum navigation">
+        <a href="index.html">Return to Museum</a><a href="fossils.html">Fossil Gallery</a>
+      </nav>
+      <h1>Virtual Dig Kit</h1>
+      <nav class="dig-nav" aria-label="Excavation activities">
+        <a href="#practice">Excavate</a><a href="#field-journal">Field journal</a><a href="#preparation">Preparation lab</a>
+        <a href="#reconstruction">Reconstruct</a><a href="#collection">My Museum Collection</a>
+      </nav>
+    </div>
+  </header>
+  <div class="container dig-container">
+    <section id="site-briefing" class="dig-site" aria-labelledby="site-name">
+      <nav class="dig-site-list" id="dig-sites" aria-label="Choose an excavation site"></nav>
+      <div class="dig-site-heading">
+        <h2 id="site-name">Dinosaur Badlands</h2>
+        <button type="button" id="dig-sound" aria-pressed="false" hidden>Excavation sound</button>
+      </div>
+      <p id="site-description">Record the layer and grid location before moving a specimen.</p>
+    </section>
+    <section id="practice" class="dig-workspace" aria-labelledby="excavation-heading">
+      <div class="dig-tray-panel">
+        <h2 id="excavation-heading" class="sr-only">Excavation tray</h2>
+        <div id="dig-board" class="dig-board" aria-describedby="dig-instruction">
+          <canvas id="dig-surface" width="900" height="500" tabindex="0" aria-label="Excavation surface. Move with arrow keys and use the active tool with Space or Enter."></canvas>
+          <img class="dig-pointer" id="dig-pointer" alt="" hidden>
+        </div>
+        <p class="dig-instruction" id="dig-instruction">Drag across the tray to work the soil. With the keyboard, use the survey locations or move with the arrow keys, then press Space.</p>
+        <div class="dig-access">
+          <label>Survey locations <select class="museum-input" id="dig-target"></select></label>
+          <button type="button" class="dig-action" id="dig-work-patch">Use tool at survey location</button>
+          <button type="button" class="dig-action" id="dig-replay" hidden>Begin another survey</button>
+        </div>
+      </div>
+      <aside class="dig-tool-panel" aria-labelledby="dig-tool-title">
+        <h2 id="dig-tool-title">Tool roll</h2>
+        <div class="dig-tools" id="dig-tools" role="group" aria-label="Excavation tools"></div>
+        <p id="dig-tool-info"></p>
+        <p class="dig-hint" id="dig-hint" role="status">Start with the brush or trowel. Switch tools as the sediment changes.</p>
+        <div id="dig-progress" aria-live="polite"></div>
+      </aside>
+      <noscript><p>Enable JavaScript to use the excavation tools and save discoveries. <a href="fossils.html">Visit the Fossil Gallery.</a></p></noscript>
+    </section>
+    <section id="field-journal" class="museum-field-notes dig-journal" aria-labelledby="field-title">
+      <div>
+        <h2 id="field-title">Field journal</h2>
+        <p id="journal-site">Dinosaur Badlands</p>
+        <form id="field-notes-form" hidden>
+          <label for="field-observation">What evidence did you notice?</label>
+          <textarea class="museum-input" id="field-observation" maxlength="900" rows="4"></textarea>
+          <button class="dig-action" type="submit">Save field note</button>
+          <p class="museum-observation" id="field-notes-status" role="status"></p>
+        </form>
+      </div>
+      <div><h3>Specimen log</h3><div id="dig-find-log"></div>
+        <details><summary>Earlier practice discoveries</summary><ul id="field-records"></ul></details>
+      </div>
+    </section>
+    <section id="preparation" class="dig-section" aria-labelledby="lab-heading">
+      <header class="dig-section-banner">
+        <h2 id="lab-heading">Fossil Preparation Lab</h2>
+        <p>Finish cleaning, compare evidence, and prepare a specimen for display.</p>
+      </header>
+      <div class="dig-lab" id="dig-lab"></div>
+    </section>
+    <section id="reconstruction" class="dig-section" aria-labelledby="assembly-heading">
+      <header class="dig-section-banner dig-reconstruction-banner">
+        <h2 id="assembly-heading">Skeleton Reconstruction</h2>
+        <p>Assemble a four-part Tyrannosaurus teaching mount from compatible reference pieces.</p>
+      </header>
+      <div id="dig-assembly"></div>
+    </section>
+    <section id="collection" class="dig-section" aria-labelledby="collection-heading">
+      <header class="dig-section-banner dig-collection-banner">
+        <h2 id="collection-heading">My Museum Collection</h2>
+        <p>Displays, field records, and achievements are stored in this browser.</p>
+      </header>
+      <div id="dig-collection"></div>
+    </section>
+    <details id="training" class="dig-section dig-legacy">
+      <summary>Original fossil identification practice</summary>
+      <section id="dig-original" class="mu-activity" aria-label="Original fossil practice"></section>
+    </details>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../../index.html">
+        <span class="brand-avatar"><img src="../../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="../../typing/index.html">Typing Games</a></li>
+        <li><a href="../index.html">Science Experiments</a></li>
+        <li><a href="../../math/index.html">Pre-Algebra Help</a></li>
+        <li><a href="../../arcade/index.html">Arcade</a></li>
+        <li><a href="../../ai-helper.html">AI Study Helper</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2>Good to know</h2>
+      <p>No logins or accounts, and no student information collected. Questions typed into the AI Study Helper are sent to an AI service to answer them. Playing Blockhaven together or Turbo League online sends game moves through a server to the other players, and nothing is saved.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+</footer>
+<script src="../../js/site.js"></script>
+<script src="../../js/museum/museum-data.js?v=2"></script>
+<script src="../../js/museum/expansion-data.js?v=2"></script>
+<script src="../../js/museum/activities.js?v=2"></script>
+<script src="../../js/museum/museum.js?v=3"></script>
+<script src="../../js/museum/grand-museum.js?v=2"></script>
+<script src="../../js/museum/dig-catalog.js?v=2"></script>
+<script src="../../js/museum/dig-state.js?v=2"></script>
+<script src="../../js/museum/dig-tray.js?v=3"></script>
+<script src="../../js/museum/dig-workshop.js?v=3"></script>
+<script src="../../js/museum/field-station.js?v=3"></script>
+</body>
+</html>
