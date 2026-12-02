@@ -698,5 +698,14 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 
-  window.WatfordAI = { _renderMarkdown: renderMarkdown, _sendableHistory: sendableHistory, open: function () { if (launcher) openPanel(); } };
+  window.WatfordAI = { _renderMarkdown: renderMarkdown, _sendableHistory: sendableHistory, open: function (options) {
+    if (!launcher) return false;
+    openPanel();
+    var prompt = options && options.prompt;
+    if (typeof prompt === "string" && !panelView.input.value.trim()) {
+      panelView.input.value = prompt.trim().slice(0, 2000);
+      panelView.autosize();
+    }
+    return true;
+  } };
 })();

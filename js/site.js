@@ -399,7 +399,7 @@ document.querySelectorAll(".practice-list").forEach(function (list) {
    add data-watford-ai="off" to that page's <body>. */
 (function () {
   const s = document.createElement("script");
-  s.src = SITE_ROOT + "js/watford-ai.js";
+  s.src = SITE_ROOT + "js/watford-ai.js?v=museum-hints";
   s.defer = true;
   document.body.appendChild(s);
 })();
