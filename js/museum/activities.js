@@ -88,6 +88,7 @@
         b.addEventListener("click", function () {
           if (id === site.answer) {
             say(gfb, true, "✓ Yes! Your clues match " + NAMES[id] + ". " + (id === "tyrannosaurus" ? "Saw-edged teeth are evidence it ate meat." : id === "triceratops" ? "A beak and shearing jaws are evidence it ate plants." : "No slicing teeth turned up here. Stegosaurus ate plants.") + " Try another dig site!");
+            box.dispatchEvent(new CustomEvent("museum-discovery", { detail: { name: NAMES[id] } }));
           } else {
             say(gfb, false, "✗ Not quite. Look at your clues again: which dinosaur had a " + got.filter(function (v, i, a) { return a.indexOf(v) === i; }).join(" and a ") + "? Brush more squares if you need more evidence.");
           }

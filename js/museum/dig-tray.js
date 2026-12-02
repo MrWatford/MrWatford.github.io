@@ -1,0 +1,512 @@
+(function () {
+  "use strict";
+  const { specimens, tools, art } = window.DigCatalog;
+  const model = window.DigState;
+  const columns = 40, rows = 24, count = columns * rows;
+  const width = 900, height = 500;
+  const clamp = (n, low = 0, high = 1) => Math.min(high, Math.max(low, n));
+
+  function image(url, ready) {
+    const asset = new Image();
+    asset.addEventListener("load", ready, { once: true });
+    asset.src = url;
+    return asset;
+  }
+
+  function gridLabel(x, y) {
+    return "Grid " + "ABCDE"[clamp(Math.floor(y * 5), 0, 4)] + (clamp(Math.floor(x * 8), 0, 7) + 1);
+  }
+
+  function makeFinds(site, run) {
+    return site.finds.map(([specimen, x, y, angle, size], index) => {
+      const offset = [0, -.08, .07, -.035][(run - 1) % 4];
+      const cx = clamp(x + offset * (index % 2 ? 1 : -1), .14, .86);
+      const cy = clamp(y + offset, .15, .83);
+      return {
+        specimen, x: cx, y: cy, angle: angle + offset, size,
+        id: site.key + "-" + run + "-" + (index + 1),
+        grid: gridLabel(cx, cy),
+        number: site.key.slice(0, 3).toUpperCase() + "-" + run + "." + (index + 1)
+      };
+    });
+  }
+
+  function sampleMask(depth, find) {
+    let sum = 0, fine = 0, samples = 0;
+    const rx = Math.max(1.3, columns * find.size * .34);
+    const ry = Math.max(1.3, columns * find.size * .22);
+    const cx = find.x * columns, cy = find.y * rows;
+    for (let y = Math.max(0, Math.floor(cy - ry)); y < Math.min(rows, cy + ry); y++) {
+      for (let x = Math.max(0, Math.floor(cx - rx)); x < Math.min(columns, cx + rx); x++) {
+        if (((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2 > 1) continue;
+        const value = depth[y * columns + x];
+        sum += clamp((value - 70) / 112);
+        fine += clamp((value - 168) / 70);
+        samples++;
+      }
+    }
+    return { exposure: samples ? sum / samples : 0, clean: samples ? fine / samples : 0 };
+  }
+
+  function mount(site, onChange) {
+    const board = document.getElementById("dig-board");
+    const canvas = document.getElementById("dig-surface");
+    const cursor = document.getElementById("dig-pointer");
+    const hint = document.getElementById("dig-hint");
+    const progress = document.getElementById("dig-progress");
+    const buttons = document.getElementById("dig-tools");
+    const toolInfo = document.getElementById("dig-tool-info");
+    const select = document.getElementById("dig-target");
+    const replay = document.getElementById("dig-replay");
+    const sound = document.getElementById("dig-sound");
+    const context = canvas.getContext("2d");
+    if (!context) { hint.textContent = "This browser cannot open the excavation canvas. Try the original fossil practice below."; return; }
+    const surface = document.createElement("canvas");
+    surface.width = width; surface.height = height;
+    const layer = surface.getContext("2d");
+    const mask = document.createElement("canvas");
+    mask.width = columns; mask.height = rows;
+    const maskContext = mask.getContext("2d");
+    const alpha = maskContext.createImageData(columns, rows);
+    const buffer = alpha.data;
+    const assetCache = {};
+    const particles = [];
+    const stored = model.boardState(site.key, count);
+    let depth = stored.depth, run = stored.run, finds = makeFinds(site, run);
+    let records = model.read().records;
+    let tool = "brush", point = { x: finds[0].x, y: finds[0].y };
+    let frame = 0, saveTimer = 0, last = 0, lastFeedback = 0, lastSound = 0;
+    let activePointer = null, mousePoint, measured, focused = false, metrics = [];
+    let audio, noise;
+    const textures = {};
+    const soil = image(site.texture, schedule);
+    const still = () => document.documentElement.hasAttribute("data-museum-static");
+    const visibleImage = (asset) => asset?.complete && asset.naturalWidth;
+
+    function setHint(message) {
+      if (hint.textContent !== message) hint.textContent = message;
+    }
+
+    function drawTexture(ctx, filter, color) {
+      if (!visibleImage(soil)) {
+        ctx.fillStyle = color;
+        ctx.fillRect(0, 0, width, height);
+        return;
+      }
+      if (!textures[filter]) {
+        const texture = document.createElement("canvas");
+        texture.width = width;
+        texture.height = height;
+        const painter = texture.getContext("2d");
+        painter.filter = filter;
+        painter.drawImage(soil, 0, 0, width, height);
+        textures[filter] = texture;
+      }
+      ctx.drawImage(textures[filter], 0, 0);
+    }
+    function sediment(filter, color, opacity) {
+      layer.globalCompositeOperation = "source-over";
+      layer.clearRect(0, 0, width, height);
+      drawTexture(layer, filter, color);
+      for (let i = 0;i < count;i++) buffer[i * 4 + 3] = Math.round(opacity(depth[i]) * 255);
+      maskContext.putImageData(alpha, 0, 0);
+      layer.globalCompositeOperation = "destination-in";
+      layer.drawImage(mask, 0, 0, width, height);
+      context.drawImage(surface, 0, 0);
+    }
+    function drawFossils() {
+      finds.forEach((find) => {
+        if (records[find.id]?.collected) return;
+        const fossil = specimens[find.specimen];
+        assetCache[find.specimen] ||= image(fossil.image, schedule);
+        const asset = assetCache[find.specimen];
+        if (!visibleImage(asset)) return;
+        const size = width * find.size;
+        context.save();
+        context.translate(width * find.x, height * find.y);
+        context.rotate(find.angle);
+        context.shadowColor = "#1c110da0";
+        context.shadowBlur = 12;
+        context.shadowOffsetY = 4;
+        const imageHeight = size * asset.naturalHeight / asset.naturalWidth;
+        context.drawImage(asset, -size / 2, -imageHeight / 2, size, imageHeight);
+        context.restore();
+      });
+    }
+    function drawGrid() {
+      context.save();
+      context.strokeStyle = "#f2d6a06b";
+      context.fillStyle = "#fff0cb";
+      context.lineWidth = 1;
+      context.setLineDash([4,7]);
+      context.beginPath();
+      for (let x = 1; x < 8; x++) { context.moveTo(x * width / 8, 0); context.lineTo(x * width / 8, height); }
+      for (let y = 1; y < 5; y++) { context.moveTo(0, y * height / 5); context.lineTo(width, y * height / 5); }
+      context.stroke();
+      context.font = "bold 13px system-ui";
+      for (let x = 0; x < 8; x++) context.fillText(String(x + 1), (x + .5) * width / 8, 19);
+      for (let y = 0; y < 5; y++) context.fillText("ABCDE"[y], 12, (y + .5) * height / 5);
+      context.restore();
+    }
+    function drawMagnifier(at) {
+      const r = 68, x = clamp(at.x * width, r, width-r), y = clamp(at.y * height, r, height-r);
+      layer.globalCompositeOperation = "source-over";
+      layer.clearRect(0, 0, width, height);
+      layer.drawImage(canvas, 0, 0);
+      context.save();
+      context.beginPath();
+      context.arc(x, y, r, 0, 2 * Math.PI);
+      context.clip();
+      context.drawImage(surface, x-r/2.1, y-r/2.1, r*2/2.1, r*2/2.1, x-r, y-r, r*2, r*2);
+      context.restore();
+      context.beginPath();
+      context.arc(x, y, r, 0, 2 * Math.PI);
+      context.strokeStyle = "#f0bd73";
+      context.lineWidth = 5;
+      context.stroke();
+    }
+    function draw(timestamp) {
+      frame = 0;
+      drawTexture(context, "brightness(.71) saturate(.78)", site.tone);
+      drawFossils();
+      sediment("brightness(.93) saturate(.81)", site.tone, (v) => clamp((184-v) / 95));
+      sediment("brightness(1.17) saturate(1.12)", site.tone, (v) => clamp((82-v) / 82));
+      sediment("brightness(1.43) saturate(.67)", site.tone, (v) => clamp((243-v) / 69) * .36);
+      drawGrid();
+      const at = mousePoint || (focused ? point : null);
+      const target = at ? closest(at, false) : measured;
+      if (tool === "measure" && target && target.exposure >= .54) drawRuler(target);
+      if (at) {
+        if (tool === "lens") drawMagnifier(at);
+        context.beginPath();
+        context.arc(at.x * width, at.y * height, focused ? 10 : 5, 0, 2 * Math.PI);
+        context.strokeStyle = "#ffe5a7";
+        context.lineWidth = 2;
+        context.stroke();
+      }
+      drawDust(timestamp);
+    }
+    function drawRuler(find) {
+      const x = width * find.x, y = height * find.y + 32, length = width * find.size * .73;
+      context.save();
+      context.fillStyle = "#f9d183";
+      context.fillRect(x-length/2, y, length, 17);
+      context.fillStyle = "#322218";
+      for (let i = 0; i <= 12; i++) context.fillRect(x-length/2+i*length/12, y, 1.5, i % 3 ? 6 : 11);
+      context.font = "bold 12px system-ui";
+      context.fillText(specimens[find.specimen].cm + " cm", x-length/2+6, y+35);
+      context.restore();
+    }
+    function drawDust(time) {
+      context.fillStyle = site.tone;
+      for (let i = particles.length-1; i >= 0; i--) {
+        const dot = particles[i], age = (time - dot.time) / 480;
+        if (age >= 1 || still()) { particles.splice(i, 1); continue; }
+        context.globalAlpha = .62 * (1-age);
+        context.beginPath();
+        context.arc(dot.x + dot.vx*age, dot.y + dot.vy*age, dot.radius, 0, Math.PI*2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame((time) => {
+        if (activePointer !== null && mousePoint) apply(mousePoint, Math.min(.035, (time - (last || time)) / 1000), time);
+        last = time;
+        draw(time);
+        if (activePointer !== null || particles.length) { frame = 0; schedule(); }
+      });
+    }
+
+    function refresh() {
+      records = model.read().records;
+      metrics = finds.map((find) => ({ ...find, ...sampleMask(depth, find), record: records[find.id] }));
+      const collected = metrics.filter((find) => find.record?.collected).length;
+      const text = collected + " of " + finds.length + " specimens collected";
+      if (progress.textContent !== text) progress.textContent = text;
+      replay.hidden = collected !== finds.length;
+      return metrics;
+    }
+    function closest(at, uncollected = true) {
+      let best = null, distance = Infinity;
+      metrics.forEach((find) => {
+        if (uncollected && find.record?.collected) return;
+        const r = Math.hypot((at.x-find.x)*1.45, at.y-find.y);
+        if (r < distance && r < Math.max(.095, find.size*.72)) { best = find; distance = r; }
+      });
+      return best;
+    }
+    function queueSave() {
+      if (!saveTimer) saveTimer = setTimeout(save, 360);
+    }
+    function save() {
+      clearTimeout(saveTimer);
+      saveTimer = 0;
+      model.saveBoard(site.key, run, depth);
+    }
+    function maxDepth(value, fragile) {
+      if (tool === "brush") return value < 78 ? 78 : value >= 174 ? 233 : value;
+      if (tool === "trowel") return value < 78 && !fragile ? 78 : value;
+      if (tool === "pick") return value >= 65 && !fragile ? 186 : value;
+      if (tool === "chisel") return value >= 57 ? 193 : value;
+      return value >= 172 ? 255 : value;
+    }
+    function play(toolName) {
+      if (sound.getAttribute("aria-pressed") !== "true" || !window.AudioContext) return;
+      const now = performance.now();
+      if (now - lastSound < 125) return;
+      lastSound = now;
+      try {
+        audio ||= new AudioContext();
+        if (audio.state === "suspended") audio.resume().catch(() => {});
+        if (!noise) {
+          noise = audio.createBuffer(1, Math.floor(audio.sampleRate*.16), audio.sampleRate);
+          const channel = noise.getChannelData(0);
+          for (let i=0;i<channel.length;i++) channel[i] = Math.random()*2-1;
+        }
+        const source = audio.createBufferSource(), filter = audio.createBiquadFilter(), level = audio.createGain();
+        source.buffer = noise;
+        filter.type = "bandpass";
+        filter.frequency.value = site.sound + ({ brush: 1000, air: 2100, pick: -100, chisel: 400, trowel: 0 }[toolName] || 300);
+        level.gain.setValueAtTime(.045, audio.currentTime);
+        level.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .14);
+        source.connect(filter); filter.connect(level); level.connect(audio.destination);
+        source.start();
+      } catch (error) { /* Excavation remains available when audio is unsupported. */ }
+    }
+
+    function saveMeasurement(find, collected) {
+      const fossil = specimens[find.specimen];
+      const known = records[find.id];
+      model.setRecord(find.id, {
+        site: site.key, specimen: find.specimen, grid: find.grid, number: find.number, exposure: Math.round(find.exposure * 100),
+        ...(tool === "measure" ? { measurement: fossil.cm } : {}),
+        ...(collected ? { collected: true, labDust: known?.labDust ?? 100 } : {})
+      });
+      refresh();
+      onChange();
+      schedule();
+    }
+
+    function special(at) {
+      const found = closest(at);
+      if (tool === "lens") {
+        setHint(found?.exposure > .16 ? specimens[found.specimen].clue : "The magnifier shows the sediment and the areas you have uncovered.");
+        schedule();
+        return;
+      }
+      if (!found || found.exposure < .55) { setHint("Expose more of the specimen first. Start with loose soil, then clear the compact layer."); return; }
+      if (tool === "measure") {
+        measured = found;
+        saveMeasurement(found, false);
+        setHint("Recorded " + specimens[found.specimen].cm + " cm at " + found.grid + ". This is a simulated measurement.");
+      } else if (found.exposure >= .70 && found.clean >= .55) {
+        saveMeasurement(found, true);
+        save();
+        setHint(found.number + " collected from " + found.grid + ". It is ready for the preparation lab.");
+        play(tool);
+      } else {
+        setHint("Expose and clean more of the specimen. Use the chisel on compact sediment and the air blower on loose dust.");
+      }
+    }
+
+    function apply(at, seconds, time, discrete = false) {
+      if (seconds <= 0) return;
+      const radius = tools[tool][2], rate = tools[tool][3];
+      if (!radius) return;
+      const cx = at.x * columns, cy = at.y * rows;
+      const nearby = closest(at);
+      const fragile = Boolean(nearby && nearby.exposure > .29);
+      let changed = false;
+      for (let y=Math.max(0, Math.floor(cy-radius)); y<Math.min(rows,cy+radius); y++) {
+        for (let x=Math.max(0, Math.floor(cx-radius)); x<Math.min(columns,cx+radius); x++) {
+          const index = y * columns + x;
+          const value = depth[index];
+          const distance = Math.hypot(x+.5-cx,y+.5-cy);
+          if (distance >= radius) continue;
+          const capped = maxDepth(value, fragile);
+          if (capped <= value) continue;
+          const taper = Math.pow(1-distance/radius,.7);
+          const add = Math.floor(taper*rate*seconds/(value >= 70 && value <= 170 ? site.hardness : 1));
+          if (!add) continue;
+          depth[index] = Math.min(capped, value + add);
+          changed = true;
+        }
+      }
+      if (!changed && (discrete || time - lastFeedback > 470)) {
+        lastFeedback = time;
+        const v = depth[clamp(Math.floor(cy),0,rows-1)*columns + clamp(Math.floor(cx),0,columns-1)];
+        setHint(v < 58 ? "Loosen the surface with the brush or trowel." :
+          v < 170 ? (fragile && tool === "pick" ? "Switch to the precision chisel near this specimen." : "Try the pick or chisel on this compact layer.") :
+          v < 243 ? "Brush gently or use the air blower to clear fine dust." : "This patch is clear. Try the measuring or collection tool near the find.");
+      }
+      if (!changed) return;
+      queueSave();
+      refresh();
+      const emerging = closest(at);
+      const exposed = Math.round((emerging?.exposure || 0) * 100);
+      if (emerging && exposed >= (emerging.record?.exposure || 0) + 23) {
+        model.setRecord(emerging.id, {
+          site: site.key, specimen: emerging.specimen, grid: emerging.grid, number: emerging.number, exposure: exposed
+        });
+        refresh();
+        onChange();
+      }
+      if (discrete || time - lastFeedback > 270) {
+        lastFeedback = time;
+        const find = closest(at);
+        if (find && find.exposure > .18) {
+          setHint(find.grid + " · " + Math.round(find.exposure*100) + "% exposed · " + Math.round(find.clean*100) + "% dust cleared.");
+        } else if (discrete) {
+          setHint(gridLabel(at.x, at.y) + " · Sediment removed.");
+        }
+      }
+      play(tool);
+      if (!still() && particles.length < 28) {
+        particles.push({ x: at.x*width, y: at.y*height, time, vx: (Math.random()-.5)*95, vy: -12-Math.random()*39, radius: 1+Math.random()*2.6 });
+      }
+      schedule();
+    }
+
+    function locate(event) {
+      const bounds = canvas.getBoundingClientRect();
+      return { x: clamp((event.clientX-bounds.left)/bounds.width), y: clamp((event.clientY-bounds.top)/bounds.height) };
+    }
+    function pointer(start) {
+      mousePoint = start;
+      cursor.hidden = tool === "lens";
+      cursor.style.left = canvas.offsetLeft + start.x * canvas.clientWidth + "px";
+      cursor.style.top = canvas.offsetTop + start.y * canvas.clientHeight + "px";
+      schedule();
+    }
+    function act(at) {
+      point = at;
+      if (!tools[tool][2]) special(at);
+      else apply(at, .25, performance.now(), true);
+      schedule();
+    }
+    function moveKeyboard(event) {
+      const offsets = { ArrowUp: [0,-1], ArrowDown: [0,1], ArrowLeft: [-1,0], ArrowRight: [1,0] };
+      if (offsets[event.key]) {
+        event.preventDefault();
+        const [dx,dy] = offsets[event.key];
+        point = { x: clamp(point.x+dx/columns), y: clamp(point.y+dy/rows) };
+        mousePoint = null;
+        setHint(gridLabel(point.x,point.y));
+        schedule();
+      } else if (event.key === " " || event.key === "Enter") {
+        event.preventDefault();
+        if (!event.repeat) act(point);
+      }
+    }
+
+    canvas.addEventListener("pointerdown", (event) => {
+      if (activePointer !== null || (event.pointerType === "mouse" && event.button !== 0)) return;
+      canvas.setPointerCapture(event.pointerId);
+      activePointer = event.pointerId;
+      pointer(locate(event));
+      act(mousePoint);
+    });
+    canvas.addEventListener("pointermove", (event) => {
+      if (activePointer !== null && event.pointerId !== activePointer) return;
+      const previous = mousePoint;
+      pointer(locate(event));
+      if (activePointer === null || !previous) return;
+      if (!tools[tool][2]) return;
+      const steps = Math.min(10, Math.ceil(Math.hypot((mousePoint.x-previous.x)*columns,(mousePoint.y-previous.y)*rows)/1.9));
+      const time = performance.now();
+      for (let i=1;i<=steps;i++) apply({
+        x: previous.x+(mousePoint.x-previous.x)*i/steps,
+        y: previous.y+(mousePoint.y-previous.y)*i/steps
+      }, .10, time);
+    });
+    function endPointer(event) {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
+      if (event.pointerType !== "mouse") {
+        mousePoint = null;
+        cursor.hidden = true;
+      }
+      save();
+      schedule();
+    }
+    canvas.addEventListener("pointerup", endPointer);
+    canvas.addEventListener("pointercancel", endPointer);
+    canvas.addEventListener("lostpointercapture", endPointer);
+    canvas.addEventListener("pointerleave", () => {
+      if (activePointer !== null) return;
+      mousePoint = null;
+      cursor.hidden = true;
+      schedule();
+    });
+    canvas.addEventListener("keydown", moveKeyboard);
+    canvas.addEventListener("focus", () => { focused = true; schedule(); });
+    canvas.addEventListener("blur", () => { focused = false; schedule(); });
+
+    function populateSurvey() {
+      select.replaceChildren(...finds.map((find, index) => new Option("Survey " + (index+1) + " · " + find.grid, index)));
+      point = {x: finds[0].x, y: finds[0].y};
+    }
+    select.addEventListener("change", () => {
+      const find = finds[Number(select.value)];
+      point = { x: find.x, y: find.y };
+      mousePoint = null;
+      setHint("Survey marker at " + find.grid + ".");
+      schedule();
+    });
+    document.getElementById("dig-work-patch").addEventListener("click", () => {
+      const find = finds[Number(select.value)];
+      act({ x: find.x, y: find.y });
+    });
+    replay.addEventListener("click", () => {
+      run++;
+      depth.fill(0);
+      measured = null;
+      finds = makeFinds(site, run);
+      populateSurvey();
+      save();
+      refresh();
+      schedule();
+      setHint("A fresh tray is ready. Your cataloged specimens remain in the journal.");
+    });
+
+    const supported = Boolean(window.AudioContext);
+    sound.hidden = !supported;
+    sound.setAttribute("aria-pressed", String(Boolean(window.MuseumProgress.read().sound)));
+    sound.addEventListener("click", () => {
+      const setting = sound.getAttribute("aria-pressed") !== "true";
+      sound.setAttribute("aria-pressed", String(setting));
+      window.MuseumProgress.save({ sound: setting });
+      if (setting) play(tool);
+    });
+    Object.entries(tools).forEach(([id,[label, description]]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.tool = id;
+      button.setAttribute("aria-pressed", String(id === tool));
+      const icon = new Image();
+      icon.src = art + "tool-" + id + ".png";
+      icon.alt = "";
+      button.append(icon, document.createTextNode(label));
+      buttons.append(button);
+      button.addEventListener("click", () => {
+        tool = id;
+        button.parentElement.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        toolInfo.textContent = description;
+        cursor.src = art + "tool-" + id + ".png";
+        setHint("Selected " + label.toLowerCase() + ".");
+        schedule();
+      });
+    });
+    cursor.src = art + "tool-brush.png";
+    toolInfo.textContent = tools.brush[1];
+    board.style.setProperty("--dig-soil", site.tone);
+    populateSurvey();
+    refresh();
+    window.addEventListener("pagehide", () => { if (saveTimer) save(); });
+    schedule();
+  }
+
+  window.DigTray = { mount };
+})();
