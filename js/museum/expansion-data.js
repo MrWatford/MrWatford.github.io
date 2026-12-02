@@ -36,11 +36,11 @@
   const exhibits = [
     ["dinosaurs", "brachiosaurus", "Brachiosaurus", "This plant eater held its shoulders high on unusually long forelimbs.", "Compare the length of the front and rear legs in the museum’s reference collection.", "How could a long neck change which foliage the dinosaur reached?", ["nhm-brachiosaurus"]],
     ["dinosaurs", "spinosaurus", "Spinosaurus", "Long spines extended above the back. Its long jaws held cone-shaped teeth.", "Compare these teeth with the serrated cutting teeth of Tyrannosaurus.", "What would a narrow jaw and cone-shaped teeth help an animal grasp?", ["nhm-spinosaurus"]],
-    ["dinosaurs", "ankylosaurus", "Ankylosaurus", "Heavy plates protected its back and a bony club capped its tail.", "Compare armor plates with the taller plates of Stegosaurus.", "How could a stiff tail transfer force to the club?", ["nhm-ankylosaurus"]],
+    ["dinosaurs", "ankylosaurus", "Ankylosaurus", "Heavy plates protected its back and a bony club capped its tail.", "Look for the rough armor and the low, wide shape of the skull cast.", "How could a stiff tail transfer force to the club?", ["nhm-ankylosaurus"]],
     ["dinosaurs", "velociraptor", "Velociraptor", "This small dinosaur had claws on its hands and a large curved claw on each second toe.", "Compare the shape of a curved claw with the broad toe of a heavier dinosaur.", "How would you distinguish a claw fossil from a pointed tooth?", ["nhm-velociraptor"]],
-    ["oceans", "whale-exhibit", "Blue whale", "Blue whales breathe air and use baleen to filter prey such as krill.", "Find the animal’s blowhole area above the head in a blue whale illustration.", "How would a blue whale’s breathing differ from a shark’s?", ["noaa-blue-whale"], "a-whale"],
+    ["oceans", "whale-exhibit", "Blue whale", "Blue whales breathe air and use baleen to filter prey such as krill.", "Look for the spray where the whale has exhaled at the surface.", "How would a blue whale’s breathing differ from a shark’s?", ["noaa-blue-whale"], "a-whale"],
     ["oceans", "shark-exhibit", "White shark", "A white shark is a fish with a cartilaginous skeleton and gills.", "Compare the gill openings behind the head with a whale’s blowholes.", "Which visible clue tells you how this animal gets oxygen?", ["noaa-white-shark"], "a-shark"],
-    ["oceans", "octopus-exhibit", "Octopus", "Octopuses are mollusks. An octopus has eight arms and can rapidly change its appearance.", "Look for suction cups on the arms.", "How might the ability to change appearance help an octopus avoid a predator?", ["noaa-octopus"], "a-octopus"],
+    ["oceans", "octopus-exhibit", "Octopus", "Octopuses are mollusks. An octopus has eight arms and can rapidly change its appearance.", "Look at how the octopus blends into the reef. The Gallery discovery below shows the suckers on a single arm.", "How might the ability to change appearance help an octopus avoid a predator?", ["noaa-octopus"], "a-octopus"],
     ["insects", "insect-body", "The insect body plan", "Insects have six legs attached to the thorax and a pair of antennae.", "Locate the head, thorax, and abdomen. Antennae attach to the head.", "Which region carries the wings on a winged insect?", ["si-insect"], "g-arthropod"],
     ["insects", "spider-body", "Spiders and scorpions", "Adult spiders and scorpions have four pairs of walking legs and lack antennae.", "Find the walking legs. A spider’s small pedipalps near the mouth are separate appendages.", "Which features would rule out a spider as an insect?", ["si-arachnid"], "a-spider"],
     ["insects", "honeybee-features", "Honey bee", "On the head, antennae sense chemicals and touch. Compound eyes detect changes in the scene.", "Compare the positions of the eyes and the antennae.", "How might two different sense organs help a bee find a flower?", ["si-insect", "ars-honey-bees"], "a-bee"],
@@ -54,19 +54,13 @@
     ["microscope", "cell-walls", "Onion epidermis", "The onion’s thin epidermis shows a repeating pattern of cell boundaries.", "Look for the edges of neighboring cells.", "What can you identify from several cells that you could miss by looking at only one?", ["bscs-onion"]],
     ["microscope", "slide-optics", "Focus and illumination", "A prepared slide holds a thin sample. Focus changes which details appear sharp, and illumination changes how easily you see them.", "Compare the same field before and after an adjustment.", "Which adjustment would you try for an image that is bright but blurred?", ["nikon-microscope"]],
     ["physical-science", "pendulum-period", "Pendulum period", "The period is the time a pendulum takes to complete one full swing and return.", "Compare the same bob on two different string lengths.", "Which length gives the longer period when everything else stays the same?", ["openstax-pendulum"]],
-    ["cheeto", "habitat-needs", "A leopard gecko’s habitat", "Leopard geckos use shelter and can move between different parts of their environment.", "Find shaded shelter, open ground, and the water dish in the habitat illustration.", "Why is it useful for an enclosure to provide choices?", ["sdz-leopard-gecko"], "a-gecko"],
+    ["cheeto", "habitat-needs", "A leopard gecko’s habitat", "Leopard geckos use shelter and can move between different parts of their environment.", "This photo shows an example of Cheeto’s species. Find shaded shelter, open ground, and the water dish in the illustrated gallery header.", "Why is it useful for an enclosure to provide choices?", ["sdz-leopard-gecko"], "a-gecko"],
     ["cheeto", "gecko-eyelids", "Leopard gecko eyelids", "Leopard geckos have movable eyelids that can close.", "Compare an eyelid with the clear covering around the eye of some other geckos.", "What observations help you describe this reptile’s eyes?", ["sdz-leopard-gecko"]]
   ];
   exhibits.forEach(([wing, id, title, summary, see, explain, sources, art]) => {
     window.MUSEUM_EXHIBITS.push({ wing, id, title, summary, see, explain, sources, art });
   });
   window.MUSEUM_EXHIBITS.find((item) => item.id === "dinosaur-tracks").alsoIn = ["fossils"];
-  [["ammonite", "ammonite"], ["trilobite", "trilobite"]].forEach(([id, asset]) => {
-    const exhibit = window.MUSEUM_EXHIBITS.find((item) => item.id === id);
-    exhibit.photo = "../../images/science/museum/specimens/" + asset + ".jpg";
-    exhibit.alt = "Gallery illustration of a fossil " + asset;
-    exhibit.credit = "Gallery illustration";
-  });
 
   window.MUSEUM_SEARCH_LINKS = [
     { title: "Virtual Dig Kit", wing: "fossils", href: "dig.html", summary: "Excavate across ten field sites using layered sediments and paleontology tools.", tags: "excavate excavation fossils paleontology" },
