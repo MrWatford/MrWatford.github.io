@@ -1,7 +1,8 @@
 # Museum artwork and image credits
 
 - `original/grand-museum.png` is the byte-for-byte supplied **Mr. Watford’s Science Museum Dig Quest.png**. The two full-composition JPEGs and the excavation and site crops derive from that master.
-- The 12 gallery headers and the ammonite and trilobite illustrations are ImageGen artwork. They depict suggested museum displays and are labeled as illustrations in the galleries.
+- The original gallery backgrounds depict illustrated museum spaces. The Animal Kingdom, Birds & Aviary, Insects & Arachnids, and Aquatic Life headers now use credited photographs.
+- The files in `photos/` are resized reference media for the galleries and collection. [The exhibit media catalog](../../../js/museum/museum-photos.js) records the subject, photographer or institution, original file, and license for each image. The anglerfish lure drawing is a historical illustration. Photographs of fossil casts and reconstructed mounts are identified on their exhibit cards.
 - The microscope controls use resized versions and digital crops of the images below. These are original micrographs made with different instruments. The simulation does not assign a particular optical magnification to an image.
 - The expansion’s separate recorded optical views, Saturn photograph, sound recordings, and artwork have [their own credits](extension/README.md).
 
@@ -14,7 +15,7 @@
 | slide-fiber.jpg | CSIRO | [Cotton fibre](https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_8114_Cotton_fibre.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | slide-wing.jpg | Josef Reischig | [Honey bee wing](https://commons.wikimedia.org/wiki/File:Insect_wing_(250_06)_Honeybee_(Apis_mellifera)_wing.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | slide-pond.jpg | Cucumberkvp | [Paramecium bursaria](https://commons.wikimedia.org/wiki/File:Paramecium_Bursaria.jpg), public domain |
-| slide-blood.jpg | Centers for Disease Control and Prevention | [Blood film](https://commons.wikimedia.org/wiki/File:Blood_film_01.jpg), public domain |
+| photos/blood-cells.jpg | Keith Chambers | [Normal adult blood smear](https://commons.wikimedia.org/wiki/File:Normal_Adult_Blood_Smear.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | slide-salt.jpg | Gustamons | [Table salt](https://commons.wikimedia.org/wiki/File:Table_salt_under_a_microscope.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | slide-sugar.jpg | Gustamons | [Sugar crystals](https://commons.wikimedia.org/wiki/File:Sugar_crystals_under_a_microscope_1.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
