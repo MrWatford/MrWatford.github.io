@@ -83,8 +83,8 @@ def head(title, desc)
     <link rel="stylesheet" href="../../css/style.css?v=df1">
     <link rel="stylesheet" href="../../css/museum.css?v=#{V}">
     <link rel="stylesheet" href="../../css/grand-museum.css?v=#{V}">
-    <link rel="stylesheet" href="../../css/museum-extension.css?v=2">
-    <link rel="stylesheet" href="../../css/museum-wings.css?v=1">
+    <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
+    <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
   </head>
   H
 end
@@ -143,21 +143,32 @@ H
 
 SCRIPTS = <<~H
   <script src="../../js/site.js?v=museum-hints"></script>
-  <script src="../../js/museum/museum-data.js?v=#{V}"></script>
-  <script src="../../js/museum/expansion-data.js?v=4"></script>
+  <script src="../../js/museum/museum-data.js?v=3"></script>
+  <script src="../../js/museum/museum-photos.js?v=1"></script>
+  <script src="../../js/museum/expansion-data.js?v=5"></script>
   <script src="../../js/museum/museum-art.js?v=#{V}"></script>
-  <script src="../../js/museum/activities.js?v=#{V}"></script>
-  <script src="../../js/museum/expansion-activities.js?v=#{V}"></script>
-  <script src="../../js/museum/museum.js?v=3"></script>
+  <script src="../../js/museum/activities.js?v=3"></script>
+  <script src="../../js/museum/expansion-activities.js?v=3"></script>
+  <script src="../../js/museum/museum.js?v=4"></script>
   <script src="../../js/museum/grand-museum.js?v=#{V}"></script>
-  <script src="../../js/museum/museum-extension.js?v=2"></script>
+  <script src="../../js/museum/museum-extension.js?v=3"></script>
 H
+
+HERO_PHOTOS = {
+  "animals" => "penguin",
+  "birds" => "bald-eagle",
+  "insects" => "garden-spider",
+  "oceans" => "ocean-header"
+}.freeze
 
 def hero(id, title, caption)
   link = EXTRAS[id]
+  photo = HERO_PHOTOS[id]
+  image = photo ? "photos/#{photo}.jpg" : "environments/#{id}.jpg"
+  photo_attribute = photo ? %( data-hero-photo="#{photo}") : ""
   <<~H
-    <section class="museum-wing-hero" aria-labelledby="wing-title">
-      <img src="../../images/science/museum/environments/#{id}.jpg" alt="" fetchpriority="high">
+    <section class="museum-wing-hero" aria-labelledby="wing-title"#{photo_attribute}>
+      <img src="../../images/science/museum/#{image}" alt="" fetchpriority="high">
       <div class="container museum-wing-heading">
         <nav class="museum-hero-actions" aria-label="Museum navigation">
           <a href="index.html">Return to Museum</a>
@@ -209,7 +220,7 @@ WINGS.each do |w|
             <div class="panel-body">
               <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
               <ul class="mu-credits" id="mu-credits"></ul>
-              <p>Gallery backgrounds are illustrations. Photographs and other specimen images carry their own credits.</p>
+              <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
               <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
             </div>
           </section>
