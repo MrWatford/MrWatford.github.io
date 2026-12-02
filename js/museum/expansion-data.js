@@ -69,10 +69,15 @@
   });
 
   window.MUSEUM_SEARCH_LINKS = [
-    { title: "Virtual Dig Kit", wing: "fossils", href: "dig.html", summary: "Excavate across eight field sites using layered sediments and paleontology tools.", tags: "excavate excavation fossils paleontology" },
+    { title: "Virtual Dig Kit", wing: "fossils", href: "dig.html", summary: "Excavate across ten field sites using layered sediments and paleontology tools.", tags: "excavate excavation fossils paleontology" },
     { title: "Field journal", wing: "fossils", href: "dig.html#field-journal", summary: "Review collected fossils, measurements, and field notes.", tags: "collection discovery notes" },
     { title: "Fossil Preparation Lab", wing: "fossils", href: "dig.html#preparation", summary: "Clean, measure, and identify a collected specimen.", tags: "laboratory paleontology evidence" },
     { title: "My Museum Collection", wing: "fossils", href: "dig.html#collection", summary: "Browse fossils you have prepared, microscope notes, and achievements.", tags: "display collection reconstruction" },
+    { title: "Ceratopsian Ridge", wing: "fossils", href: "dig.html?site=horned-ridge#site-briefing", summary: "Find four fossils for the Triceratops teaching mount.", tags: "dig frill horn beak jaw" },
+    { title: "Stegosaur Quarry", wing: "fossils", href: "dig.html?site=plate-quarry#site-briefing", summary: "Collect the back plate, tail spike, vertebra, and skull for a Stegosaurus teaching mount.", tags: "dig spike plate reconstruction" },
+    { title: "Gallery discoveries", wing: "animals", href: "animals.html#gallery-discoveries", summary: "Identify animal evidence and save discoveries to your collection.", tags: "animal bullfrog gecko evidence" },
+    { title: "Recorded optical microscope views", wing: "microscope", href: "microscope.html#microscope-reference", summary: "Compare optical images recorded at 40×, 100×, and 400× and practice calibrating a measurement scale.", tags: "optical onion crystals microscopy calibration" },
+    { title: "Cassini’s view of Saturn", wing: "space", href: "space.html#saturn-gallery", summary: "Explore features in the natural-color image of Saturn taken by Cassini.", tags: "rings clouds hexagon nasa" },
     { title: "Pea growth station", wing: "plants", href: "plants.html#mu-activity", summary: "Plant a seed and compare water and light conditions.", tags: "germination seed roots garden" },
     { title: "Prepared slide workbench", wing: "microscope", href: "microscope.html#mu-activity", summary: "Place a slide and adjust focus, light, and magnification.", tags: "onion leaf pollen hair blood insect pond crystals salt sugar" }
   ];
