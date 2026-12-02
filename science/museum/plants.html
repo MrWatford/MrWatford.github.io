@@ -9,7 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css?v=df1">
-  <link rel="stylesheet" href="../../css/museum.css?v=1">
+  <link rel="stylesheet" href="../../css/museum.css?v=2">
+  <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
 </head>
 <body data-museum="wing" data-wing="plants" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -32,39 +33,26 @@
     </nav>
   </div>
 </header>
-  <main id="main">
-<section class="scene-hero wall">
-  <div class="container scene-grid">
-    <div class="panel title-card">
-      <p class="panel-head"><span class="ic" aria-hidden="true">🏛️</span> Virtual Science Museum</p>
-      <div class="panel-body">
-        <p class="breadcrumb"><a href="../../index.html">Classroom</a> › <a href="../index.html">Science Lab</a> › <a href="index.html">Museum</a> › Plant & Botany Gallery</p>
-        <h1>🌱 Plant & Botany Gallery</h1>
-        <p class="lead">Today's question: <strong>How do different plants make new plants?</strong></p>
-        <p class="caption"><span class="caption-tag">Mr. Watford</span>Label the parts of a pea plant, compare plants that make seeds with plants that make spores, and follow a flower from pollen to seed.</p>
-      </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <svg viewBox="0 0 600 420">
-        <image class="stage-teacher" href="../../images/mr-watford/explaining.png" x="170" y="71" width="430" height="349"/>
-        <path d="M20 420V200h160v220" fill="#e9d6b0" stroke="#b98a52" stroke-width="6"/>
-        <path d="M14 200L100 150L186 200Z" fill="#d8bd8a" stroke="#b98a52" stroke-width="6"/>
-        <rect x="40" y="215" width="14" height="190" fill="#f6ead2"/><rect x="146" y="215" width="14" height="190" fill="#f6ead2"/>
-        <rect x="74" y="300" width="52" height="105" rx="26" fill="#7a5530"/>
-      </svg>
+  <main id="main" class="museum-main">
+<section class="museum-wing-hero" aria-labelledby="wing-title">
+  <img src="../../images/science/museum/environments/plants.jpg" alt="" fetchpriority="high">
+  <div class="container museum-wing-heading">
+    <nav class="museum-hero-actions" aria-label="Museum navigation">
+      <a href="index.html">Return to Museum</a>
+      <a href="index.html#directory" data-back-museum>Museum directory</a>
+    </nav>
+    <h1 id="wing-title">Botanical Garden</h1>
+    <p>Label the parts of a pea plant, compare plants that make seeds with plants that make spores, and follow a flower from pollen to seed.</p>
+    <div class="museum-hero-actions">
+      <a href="#mu-activity">Try the activity</a>
+      <a href="../plant-poster-project.html">Classroom plant project</a>
     </div>
   </div>
-  <div class="counter-strip"></div>
 </section>
   <section class="mu-hall" aria-label="Plant & Botany Gallery exhibits">
     <div class="container">
-      <p class="mu-backbar"><a href="index.html#directory" data-back-museum>← Back to museum</a></p>
-      <ol class="mu-steps">
-        <li><strong>1. See it</strong>Look closely at each exhibit and read its "See it" prompt.</li>
-        <li><strong>2. Try it</strong>Do the hands-on activity below the exhibits.</li>
-        <li><strong>3. Explain it</strong>Answer the check questions and explain your thinking.</li>
-      </ol>
       <h2>Exhibits</h2>
+      <p class="mu-lead">How do different plants make new plants?</p>
       <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Label the parts of a pea plant, compare plants that make seeds with plants that make spores, and follow a flower from pollen to seed.</p></noscript>
       <div class="mu-exhibits" id="mu-exhibits"></div>
       <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
@@ -91,8 +79,8 @@
         <div class="panel-body">
           <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>All artwork was drawn for this classroom. It is not photographic.</p>
-          <p><a href="index.html#directory" data-back-museum>← Back to the museum</a></p>
+          <p>Gallery backgrounds are illustrations. Photographs and other specimen images carry their own credits.</p>
+          <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
     </div>
@@ -127,9 +115,12 @@
 </footer>
 
 <script src="../../js/site.js"></script>
-<script src="../../js/museum/museum-data.js?v=1"></script>
-<script src="../../js/museum/museum-art.js?v=1"></script>
-<script src="../../js/museum/activities.js?v=1"></script>
-<script src="../../js/museum/museum.js?v=1"></script>
+<script src="../../js/museum/museum-data.js?v=2"></script>
+<script src="../../js/museum/expansion-data.js?v=2"></script>
+<script src="../../js/museum/museum-art.js?v=2"></script>
+<script src="../../js/museum/activities.js?v=2"></script>
+<script src="../../js/museum/expansion-activities.js?v=2"></script>
+<script src="../../js/museum/museum.js?v=3"></script>
+<script src="../../js/museum/grand-museum.js?v=2"></script>
 </body>
 </html>

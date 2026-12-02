@@ -51,6 +51,9 @@
       return { kind: "exhibit", id: x.id, title: x.title, sci: x.sciName || "", wing: x.wing, summary: x.summary, art: x.art,
         href: w.page + "#" + x.id, hay: [x.title, x.sciName, (x.tags || []).join(" "), x.summary, w.title].join(" ").toLowerCase() };
     });
+    (window.MUSEUM_SEARCH_LINKS || []).forEach(function (entry) {
+      items.push(Object.assign({ kind: "activity", hay: [entry.title, entry.summary, entry.tags].join(" ").toLowerCase() }, entry));
+    });
     ANIMALS.forEach(function (a) {
       const g = (window.MUSEUM_GROUPS || {})[a.group] || "";
       items.push({ kind: "animal", id: a.id, title: a.name, sci: a.sciName, wing: "animals", summary: a.fact, art: a.art,
@@ -64,25 +67,6 @@
      LOBBY
      ========================================================= */
   function lobby() {
-    // Wing list (the main way in)
-    const list = document.getElementById("mu-wing-list");
-    list.textContent = "";   // replace the plain no-JavaScript list with the full cards
-    WINGS.forEach(function (w) {
-      const li = el("li", "mu-wing-card");
-      li.style.setProperty("--wing", w.color);
-      const a = el("a", "mu-wing-link");
-      a.href = w.page;
-      const icon = el("span", "mu-wing-icon", w.icon);
-      icon.setAttribute("aria-hidden", "true");
-      const txt = el("span", "mu-wing-text");
-      txt.append(el("strong", "", w.title), el("span", "", w.summary));
-      const count = EXHIBITS.filter(function (x) { return x.wing === w.id; }).length + (w.id === "animals" ? ANIMALS.length : 0);
-      txt.append(el("small", "", count + " exhibits"));
-      a.append(icon, txt);
-      li.append(a);
-      list.append(li);
-    });
-
     // Directory search
     const form = document.getElementById("mu-search");
     const q = document.getElementById("mu-q");
@@ -91,6 +75,7 @@
     const count = document.getElementById("mu-count");
     WINGS.forEach(function (w) { wingSel.append(new Option(w.title, w.id)); });
     const items = searchItems();
+    let showAll = false;
 
     function run(push) {
       const text = q.value.trim().toLowerCase();
@@ -101,23 +86,22 @@
         return words.every(function (wd) { return it.hay.indexOf(wd) > -1; });
       });
       results.textContent = "";
-      hits.forEach(function (it) {
+      const browsing = Boolean(text || wing || showAll);
+      if (browsing) hits.forEach(function (it) {
         const li = el("li", "mu-result");
         li.style.setProperty("--wing", (wingById[it.wing] || {}).color);
         const a = el("a", "mu-result-link");
         a.href = it.href;
-        const pic = el("span", "mu-result-art");
-        pic.innerHTML = ART.svg(it.art, 64);
         const t = el("span", "mu-result-text");
         t.append(el("strong", "", it.title));
         if (it.sci && it.sci !== it.title) t.append(el("em", "", it.sci));
         t.append(el("span", "", it.summary), el("small", "", (wingById[it.wing] || {}).title || ""));
-        a.append(pic, t);
+        a.append(t);
         li.append(a);
         results.append(li);
       });
       const what = (text ? " for \"" + q.value.trim() + "\"" : "") + (wing ? " in " + wingById[wing].title : "");
-      count.textContent = hits.length ? hits.length + (hits.length === 1 ? " exhibit" : " exhibits") + what + "." :
+      count.textContent = !browsing ? hits.length + " exhibits in the directory. Search to narrow your results." : hits.length ? hits.length + (hits.length === 1 ? " exhibit" : " exhibits") + what + "." :
         "No exhibits found" + what + ". Try a shorter word, check the spelling, or choose \"All wings.\"";
       document.getElementById("mu-empty").hidden = hits.length > 0;
       // Keep the search in the address so Back/refresh returns to it.
@@ -134,7 +118,7 @@
     q.addEventListener("input", function () { run(false); });
     wingSel.addEventListener("change", function () { run(true); });
     document.getElementById("mu-reset").addEventListener("click", function () {
-      q.value = ""; wingSel.value = ""; run(true); q.focus();
+      q.value = ""; wingSel.value = ""; showAll = true; run(true); q.focus();
     });
     try {
       const p = new URLSearchParams(location.search);
@@ -167,7 +151,11 @@
       card.id = x.id;
       card.tabIndex = -1;
       const pic = el("div", "mu-exhibit-art");
-      pic.innerHTML = ART.svg(x.art, 220);
+      if (x.photo) {
+        const img = el("img");
+        img.src = x.photo; img.alt = x.alt || ""; img.loading = "lazy";
+        pic.append(img);
+      } else if (x.art) pic.innerHTML = ART.svg(x.art, 220);
       const label = el("p", "mu-art-label", x.interpretation ? "Reconstruction: an artist's best picture based on fossils" : "Drawing made for this museum");
       const body = el("div", "mu-exhibit-body");
       body.append(el("h3", "", x.title));
@@ -196,7 +184,8 @@
       (x.tags || []).forEach(function (t) { tags.append(el("li", "", t)); });
       body.append(tags, sourceLinks(x.sources || []));
       (x.sources || []).forEach(function (s) { allSources[s] = true; });
-      card.append(pic, label, body);
+      if (pic.childNodes.length) card.append(pic, x.photo ? el("p", "mu-art-label", x.credit || "Specimen image") : label);
+      card.append(body);
       grid.append(card);
     });
 
@@ -220,7 +209,8 @@
 
     // Jump to an exhibit from the address (#tyrannosaurus) and highlight it
     function showHash() {
-      const id = decodeURIComponent(location.hash.slice(1));
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (error) { return; }
       if (!/^[a-z0-9-]+$/.test(id)) return;
       const t = document.getElementById(id);
       if (!t) return;
@@ -263,7 +253,14 @@
         fb.textContent = (right ? "✓ Yes! " : "✗ Not quite. ") + (right ? qq.why : (qq.hint || qq.why) + " Try again.");
         if (right && !solved) {
           solved = true; done++;
-          if (done === questions.length) cue.textContent = "🎉 You finished this wing's check. Nice thinking!";
+          if (done === questions.length) {
+            cue.textContent = "🎉 You finished this wing's check. Nice thinking!";
+            const progress = window.MuseumProgress;
+            const category = document.body.dataset.wing;
+            if (progress && category) {
+              progress.save({ wingChecks: { ...progress.read().wingChecks, [category]: true } });
+            }
+          }
         }
       });
       fs.append(btn, fb);

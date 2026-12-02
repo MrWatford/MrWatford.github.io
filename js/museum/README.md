@@ -1,43 +1,29 @@
 # Virtual Science Museum
 
-Phase 3 of the Discovery & Exploration expansion (built December 1, 2026).
+The museum lobby at `science/museum/index.html` uses the supplied 1672 × 941 image. Its HTML contains the percentage positions and optional polygon shapes for each link. Keep the original scene and its aspect ratio when adding or editing links. The directory provides equivalent text navigation.
 
-| Piece | File |
+| Piece | Location |
 | --- | --- |
-| Lobby (wing list + searchable directory) | `science/museum/index.html` |
-| Wing pages | `science/museum/dinosaurs.html`, `space.html`, `animals.html`, `geology.html`, `oceans.html`, `plants.html` |
-| All words, facts, and sources | `js/museum/museum-data.js` |
-| Drawings (SVG, made for this site) | `js/museum/museum-art.js` |
-| Hands-on activities + quick checks | `js/museum/activities.js` |
-| Page logic (cards, search, links) | `js/museum/museum.js` |
-| Styles (museum pages only) | `css/museum.css` |
+| Lobby preferences, exhibit visits and transitions | `js/museum/grand-museum.js` |
+| Existing and added exhibit records | `js/museum/museum-data.js` and `expansion-data.js` |
+| Search, cards, check questions and deep links | `js/museum/museum.js` |
+| Existing and added museum activities | `js/museum/activities.js` and `expansion-activities.js` |
+| Site briefings, field notes and practice discoveries | `science/museum/dig.html` and `js/museum/field-station.js` |
+| Museum themes | `css/museum.css` and `css/grand-museum.css` |
+| Master artwork, production images and credits | `images/science/museum/` |
 
-## Links that stay the same
-- A wing: `science/museum/geology.html`
-- An exhibit: `science/museum/dinosaurs.html#triceratops` (the exhibit's `id`)
-- An animal: `science/museum/animals.html#animal-garden-spider`
-- A lobby search: `science/museum/index.html?q=spider&wing=animals`
-Never change an `id` after it's published, or old links will stop pointing at it.
+To regenerate the twelve wing shells, run `ruby -Ku templates/make-museum-pages.rb` from the site root. The lobby and Dig Kit are maintained directly. To preview the site, serve the repository root using a static HTTP server and visit `/science/museum/index.html`.
 
-## Adding an exhibit
-Copy an exhibit in `MUSEUM_EXHIBITS`, give it a new `id`, set its `wing`, and list at
-least one source id from `MUSEUM_SOURCES`. If you need a new picture, add a drawing to
-`museum-art.js` (or reuse an existing `art` name). Then bump `?v=` on the museum pages.
+Preserve published paths and IDs such as `dinosaurs.html#triceratops`, `animals.html#animal-garden-spider`, and `index.html?q=spider&wing=animals`. Add exhibit facts with a source listed in the museum data. Existing classroom content uses Answers in Genesis for its biblical perspective in the dinosaur and fossil exhibits. Label artistic extinct-animal reconstructions and keep instructional diagrams distinguishable from photographs.
 
-## Adding a wing
-Add it to `MUSEUM_WINGS`, add its activity and three check questions to `activities.js`,
-then rebuild the wing pages with the page maker (it writes the HTML files):
+Museum progress and observations use the local browser key `watford-grand-museum-v1`. The existing directory retains its tab-scoped `museum-lobby` key. The field station reuses the original three training grids.
 
-    ruby -Ku templates/make-museum-pages.rb
+## Dig Quest
 
-(Add the new wing's title, question, and glossary to the list at the top of that file first.)
+`science/museum/dig.html` now opens the interactive excavation while retaining the original identification exercise under its practice disclosure. The directory and the original image hotspots keep their existing field-site URLs and anchors.
 
-## School rules
-No "evolution," "millions/billions of years," big bang, or asteroid-extinction ideas.
-Dinosaurs and fossils use a biblical view with Answers in Genesis as a source. Pictures that
-show a guess about how an extinct animal looked are labeled "Reconstruction."
-
-## Testing
-Run `ruby -run -e httpd . -p 8000` in the website folder, then open
-`http://localhost:8000/science/museum/index.html`. In the browser console,
-`__museum.searchItems()` lists everything the search can find.
+- `dig-catalog.js` defines the sites, placements, sediment difficulty, eight tools, clues, and sources.
+- `dig-tray.js` composites the canvas and handles pointer and survey controls.
+- `dig-state.js` saves the active survey per site, specimen records, and assembly state under `watford-dig-quest-v1`.
+- `dig-workshop.js` renders the field log, preparation lab, reconstruction, and collection. Wing checks and microscope notes are read from the existing `watford-grand-museum-v1` record.
+- Raster assets are in `images/science/museum/excavation/`. The supplied atrium artwork remains byte-identical.
