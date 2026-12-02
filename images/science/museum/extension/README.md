@@ -1,6 +1,6 @@
 # Museum expansion media
 
-The reconstruction mounts, fossil fragments, dig landscapes, sediment, fish, and gallery evidence scenes are teaching illustrations generated with ImageGen. The microscopy, Cassini, and sound files are sourced media.
+The reconstruction mounts, fossil fragments, dig landscapes, sediment, and original gallery evidence scenes are teaching illustrations generated with ImageGen. The gallery evidence stations now show credited photos from `../photos/`. The microscopy, Cassini, and sound files are sourced media.
 
 ## Optical images and Saturn
 
