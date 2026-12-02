@@ -2,6 +2,8 @@
   "use strict";
   const art = "../../images/science/museum/excavation/";
   const sources = {
+    triceratops: ["Triceratops · Natural History Museum", "https://www.nhm.ac.uk/discover/dino-directory/triceratops.html"],
+    stegosaurus: ["Major Groups of Dinosaurs · National Park Service", "https://www.nps.gov/subjects/fossils/major-groups-of-dinosaurs.htm"],
     body: ["Body Fossils · National Park Service", "https://www.nps.gov/subjects/fossils/body-fossils.htm"],
     trace: ["Trace Fossils · National Park Service", "https://www.nps.gov/subjects/fossils/trace-fossils.htm"],
     tyrannosaur: ["Tyrannosaurus · Natural History Museum", "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html"],
@@ -14,6 +16,14 @@
     fish: ["Deep Time Fossil List · Smithsonian", "https://naturalhistory.si.edu/visit/virtual-tour/current-exhibits/deep-time-virtual-tour-fossil-list"]
   };
   const catalog = {
+    "tri-frill": ["Triceratops frill fragment", "Vertebrate body fossil", "The curved slab opens like a fan and has a scalloped margin.", "The frill sits at the back of the skull. It is a bony structure, distinct from the brow horns.", 47, ["Stegosaurus back plate", "Dinosaur rib fragment"], "triceratops"],
+    "tri-horn": ["Triceratops brow horn core", "Vertebrate body fossil", "A long taper rises from a thick base. Compare the base with a detached tooth.", "The brow horn cores projected from above the eyes. The fossil preserves the bony core.", 51, ["Stegosaurus tail spike", "Serrated dinosaur tooth"], "triceratops"],
+    "tri-beak": ["Triceratops beak bone", "Vertebrate body fossil", "Find the stout pointed edge at the front. The piece lacks a tooth row.", "The rostral bone supported the beak used to crop vegetation.", 16, ["Tyrannosaur lower jaw", "Mammoth molar"], "triceratops"],
+    "tri-jaw": ["Triceratops cheek-tooth jaw fragment", "Vertebrate body fossil", "Compare the closely packed cheek teeth and their worn chewing surfaces.", "Triceratops had batteries of cheek teeth for shearing plant material.", 32, ["Triceratops brow horn core", "Dinosaur vertebra"], "triceratops"],
+    "stego-plate": ["Stegosaurus back plate", "Vertebrate body fossil", "Look for a broad attachment edge and a tall, flattened blade.", "The plates were arranged along the back and were separate from the vertebrae.", 39, ["Triceratops frill fragment", "Fossilized leaf impression"], "stegosaurus"],
+    "stego-spike": ["Stegosaurus tail spike", "Vertebrate body fossil", "A long pointed shaft tapers away from a broad knobby base.", "Pairs of spikes projected from near the tail tip. Their position makes them distinct from the upright back plates.", 42, ["Triceratops brow horn core", "Mammoth tusk fragment"], "stegosaurus"],
+    "stego-skull": ["Stegosaurus skull fragment", "Vertebrate body fossil", "The low, narrow skull has a small opening for the eye and lacks large brow horns.", "A narrow skull and small teeth differ from the massive skull of a large meat-eater.", 23, ["Tyrannosaur skull fragment", "Triceratops cheek-tooth jaw fragment"], "stegosaurus"],
+    "stego-tail": ["Stegosaurus tail vertebra", "Vertebrate body fossil", "Look for a short vertebral body and a small bony arch.", "The bones of the tail formed a connected spine. Compare a tail vertebra with one positioned nearer the shoulders.", 15, ["Stegosaurus back plate", "Dinosaur femur fragment"], "stegosaurus"],
     skull: ["Tyrannosaur skull fragment", "Vertebrate body fossil", "Look for a massive upper jaw, an opening in the skull and pointed cutting teeth.", "Skull openings and tooth shapes help paleontologists compare large meat-eating dinosaurs.", 64, ["Triceratops frill fragment", "Mammoth lower jaw"], "tyrannosaur"],
     jaw: ["Tyrannosaur lower jaw", "Vertebrate body fossil", "Look for a curved row of teeth on the upper edge of a long, deep lower bone.", "The lower jaw held teeth in place and transmitted force to the bite.", 57, ["Vertebra", "Petrified wood fragment"], "tyrannosaur"],
     vertebra: ["Dinosaur vertebra", "Vertebrate body fossil", "A thick body and a bony arch leave a passage for the spinal cord.", "The shape of a vertebra can help locate it along the spine. This example represents a vertebra in the teaching mount.", 23, ["Dinosaur femur", "Eggshell fragment"], "anatomy"],
@@ -34,7 +44,8 @@
   const specimens = Object.fromEntries(Object.entries(catalog).map(([id, item], index) => {
     const [name, type, clue, significance, cm, alternatives, source] = item;
     const choices = [...alternatives];
-    choices.splice(index % 3, 0, name);
+    const previousIndex = index < 8 ? index : index - 8;
+    choices.splice(previousIndex % 3, 0, name);
     return [id, { id, name, type, clue, significance, cm, choices, source: sources[source], image: art + "fossil-" + id + ".png" }];
   }));
 
@@ -47,9 +58,13 @@
     caves: ["#675749", 1.28, 485, [["femur",.60,.44,-.40,.25],["claw",.25,.65,.43,.15]]],
     seabed: ["#6c8270", 1.15, 660, [["ammonite",.25,.46,-.3,.19],["trilobite",.54,.67,.18,.15],["fish",.76,.26,.1,.24]]],
     forest: ["#664b37", .90, 1040, [["wood",.33,.65,.24,.23],["fern",.64,.34,-.16,.21]]],
-    mountain: ["#7a7978", 1.38, 820, [["trilobite",.29,.32,.34,.16],["ammonite",.72,.62,-.18,.21]]]
+    mountain: ["#7a7978", 1.38, 820, [["trilobite",.29,.32,.34,.16],["ammonite",.72,.62,-.18,.21]]],
+    "horned-ridge": ["#aa7150", .99, 710, [["tri-frill",.24,.28,.13,.22],["tri-horn",.72,.25,-.22,.19],["tri-beak",.24,.74,.3,.17],["tri-jaw",.73,.72,.18,.22]]],
+    "plate-quarry": ["#9b8971", 1.15, 845, [["stego-skull",.22,.28,-.1,.22],["stego-plate",.72,.25,.18,.23],["stego-tail",.24,.72,.34,.16],["stego-spike",.74,.70,-.23,.21]]]
   };
   const additions = {
+    "horned-ridge": { name: "Ceratopsian Ridge", setting: "Layered lowland siltstone", prompt: "Excavate four training pieces from a Triceratops skull. Record the features that distinguish a horn, beak, frill, and jaw." },
+    "plate-quarry": { name: "Stegosaur Quarry", setting: "Sandstone quarry", prompt: "Recover four pieces for the Stegosaurus mount. Look for differences between bones positioned on the back and near the tail." },
     seabed: { name: "Ancient Seabed", setting: "Marine shale", prompt: "Split layers in the model carefully. Record which features support a marine origin." },
     forest: { name: "Fossil Forest", setting: "Buried plant deposits", prompt: "Use a soft brush near plant impressions. Record any repeated patterns that help you recognize a plant." },
     mountain: { name: "Mountain Discovery", setting: "Uplifted sedimentary rock", prompt: "Compare the exposed layers. A marine fossil in a mountain is evidence about the rock’s earlier setting." }

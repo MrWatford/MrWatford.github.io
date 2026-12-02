@@ -3,6 +3,7 @@
 - `original/grand-museum.png` is the byte-for-byte supplied **Mr. Watford’s Science Museum Dig Quest.png**. The two full-composition JPEGs and the excavation and site crops derive from that master.
 - The 12 gallery headers and the ammonite and trilobite illustrations are ImageGen artwork. They depict suggested museum displays and are labeled as illustrations in the galleries.
 - The microscope controls use resized versions and digital crops of the images below. These are original micrographs made with different instruments. The simulation does not assign a particular optical magnification to an image.
+- The expansion’s separate recorded optical views, Saturn photograph, sound recordings, and artwork have [their own credits](extension/README.md).
 
 | File | Photographer or institution | Source and license |
 | --- | --- | --- |

@@ -83,6 +83,8 @@ def head(title, desc)
     <link rel="stylesheet" href="../../css/style.css?v=df1">
     <link rel="stylesheet" href="../../css/museum.css?v=#{V}">
     <link rel="stylesheet" href="../../css/grand-museum.css?v=#{V}">
+    <link rel="stylesheet" href="../../css/museum-extension.css?v=2">
+    <link rel="stylesheet" href="../../css/museum-wings.css?v=1">
   </head>
   H
 end
@@ -140,14 +142,15 @@ FOOTER = <<~H
 H
 
 SCRIPTS = <<~H
-  <script src="../../js/site.js"></script>
+  <script src="../../js/site.js?v=museum-hints"></script>
   <script src="../../js/museum/museum-data.js?v=#{V}"></script>
-  <script src="../../js/museum/expansion-data.js?v=#{V}"></script>
+  <script src="../../js/museum/expansion-data.js?v=4"></script>
   <script src="../../js/museum/museum-art.js?v=#{V}"></script>
   <script src="../../js/museum/activities.js?v=#{V}"></script>
   <script src="../../js/museum/expansion-activities.js?v=#{V}"></script>
   <script src="../../js/museum/museum.js?v=3"></script>
   <script src="../../js/museum/grand-museum.js?v=#{V}"></script>
+  <script src="../../js/museum/museum-extension.js?v=2"></script>
 H
 
 def hero(id, title, caption)

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtual Dig Kit | Mr. Watford</title>
-  <meta name="description" content="Excavate fossils across eight sites, prepare and identify specimens, and curate your museum collection.">
+  <meta name="description" content="Excavate fossils across ten sites, prepare and identify specimens, and curate your museum collection.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../../css/museum.css?v=2">
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/dig-quest.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-extension.css?v=2">
 </head>
 <body data-museum="field">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -55,6 +56,7 @@
         <button type="button" id="dig-sound" aria-pressed="false" hidden>Excavation sound</button>
       </div>
       <p id="site-description">Record the layer and grid location before moving a specimen.</p>
+      <div id="dig-ambience"></div>
     </section>
     <section id="practice" class="dig-workspace" aria-labelledby="excavation-heading">
       <div class="dig-tray-panel">
@@ -104,7 +106,7 @@
     <section id="reconstruction" class="dig-section" aria-labelledby="assembly-heading">
       <header class="dig-section-banner dig-reconstruction-banner">
         <h2 id="assembly-heading">Skeleton Reconstruction</h2>
-        <p>Assemble a four-part Tyrannosaurus teaching mount from compatible reference pieces.</p>
+        <p>Assemble Tyrannosaurus, Triceratops, and Stegosaurus teaching mounts from compatible reference pieces.</p>
       </header>
       <div id="dig-assembly"></div>
     </section>
@@ -147,16 +149,19 @@
   </div>
   <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
 </footer>
-<script src="../../js/site.js"></script>
+<script src="../../js/site.js?v=museum-hints"></script>
 <script src="../../js/museum/museum-data.js?v=2"></script>
-<script src="../../js/museum/expansion-data.js?v=2"></script>
+<script src="../../js/museum/expansion-data.js?v=4"></script>
 <script src="../../js/museum/activities.js?v=2"></script>
 <script src="../../js/museum/museum.js?v=3"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/dig-catalog.js?v=2"></script>
+<script src="../../js/museum/museum-art.js?v=2"></script>
+<script src="../../js/museum/museum-extension.js?v=2"></script>
+<script src="../../js/museum/dig-catalog.js?v=3"></script>
 <script src="../../js/museum/dig-state.js?v=2"></script>
 <script src="../../js/museum/dig-tray.js?v=3"></script>
-<script src="../../js/museum/dig-workshop.js?v=3"></script>
+<script src="../../js/museum/dig-workshop.js?v=5"></script>
 <script src="../../js/museum/field-station.js?v=3"></script>
+<script src="../../js/museum/dig-ambience.js?v=1"></script>
 </body>
 </html>
