@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=df1">
+  <link rel="stylesheet" href="../css/style.css?v=science-doors">
 </head>
 <body data-tips="Pick your grade to find your chapter videos and labs.|Every lab page has a materials list and safety notes.">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
             <p class="breadcrumb"><a href="../index.html">← Classroom</a></p>
             <h1>Science Lab</h1>
             <p class="lead">Chapter preview videos, lab directions, safety notes, and demo videos.</p>
-            <p class="caption"><span class="caption-tag">Mr. Watford</span>Goggles on! Pick your grade below to get started.</p>
+            <p class="caption"><span class="caption-tag">Mr. Watford</span>Goggles on! Pick your grade or try a science activity below.</p>
           </div>
         </div>
         <div class="stage" aria-hidden="true">
@@ -68,66 +68,102 @@
 
     <div class="page-body">
       <div class="container">
-        <!-- Grade buttons: each one goes straight to that grade's page. -->
-        <nav class="kg-grade-tabs" aria-label="Choose your grade">
-          <a href="grade-6.html"><span class="ic" aria-hidden="true">🌱</span> 6th Grade</a>
-          <a href="grade-7.html"><span class="ic" aria-hidden="true">🦅</span> 7th Grade</a>
-          <a href="grade-8.html"><span class="ic" aria-hidden="true">🔭</span> 8th Grade</a>
+        <nav class="doors science-doors" aria-label="Science classes and resources">
+          <a class="door" href="grade-6.html" aria-labelledby="science-grade-6">
+            <div class="door-top" aria-hidden="true">
+              <div class="door-window"><img src="../images/science/classroom-cards/grade-6.webp" width="640" height="320" alt="" loading="lazy"></div>
+              <span class="door-knob"></span>
+            </div>
+            <div class="door-body">
+              <h2 id="science-grade-6">6th Grade</h2>
+              <p>Explore plants, invertebrates, Earth, space, and chemistry.</p>
+              <span class="door-btn">Open class</span>
+            </div>
+          </a>
+          <a class="door" href="grade-7.html" aria-labelledby="science-grade-7">
+            <div class="door-top" aria-hidden="true">
+              <div class="door-window"><img src="../images/science/classroom-cards/grade-7.webp" width="640" height="320" alt="" loading="lazy"></div>
+              <span class="door-knob"></span>
+            </div>
+            <div class="door-body">
+              <h2 id="science-grade-7">7th Grade</h2>
+              <p>Study the human body, animals, plants, and ecosystems.</p>
+              <span class="door-btn">Open class</span>
+            </div>
+          </a>
+          <a class="door" href="grade-8.html" aria-labelledby="science-grade-8">
+            <div class="door-top" aria-hidden="true">
+              <div class="door-window"><img src="../images/science/classroom-cards/grade-8.webp" width="640" height="320" alt="" loading="lazy"></div>
+              <span class="door-knob"></span>
+            </div>
+            <div class="door-body">
+              <h2 id="science-grade-8">8th Grade</h2>
+              <p>Discover rocks, fossils, oceans, weather, and space.</p>
+              <span class="door-btn">Open class</span>
+            </div>
+          </a>
+          <a class="door door-science" href="museum/index.html" aria-labelledby="science-museum">
+            <div class="door-top" aria-hidden="true">
+              <div class="door-window"><img src="../images/science/museum/environments/grand-museum-small.jpg" width="960" height="540" alt="" loading="lazy"></div>
+              <span class="door-knob"></span>
+            </div>
+            <div class="door-body">
+              <h2 id="science-museum">Virtual Science Museum</h2>
+              <p>Explore 12 galleries and labs, or uncover fossils in the Virtual Dig Kit.</p>
+              <span class="door-btn">Enter museum</span>
+            </div>
+          </a>
+          <a class="door door-science" href="solar-system.html" aria-labelledby="science-solar-system">
+            <div class="door-top" aria-hidden="true">
+              <div class="door-window"><img src="../images/science/classroom-cards/solar-system.webp" width="640" height="320" alt="" loading="lazy"></div>
+              <span class="door-knob"></span>
+            </div>
+            <div class="door-body">
+              <h2 id="science-solar-system">Interactive Solar System</h2>
+              <p>Watch orbits, compare planets, test gravity, and explore space missions.</p>
+              <span class="door-btn">Explore space</span>
+            </div>
+          </a>
+          <a class="door science-door-project" href="project-center.html" aria-labelledby="science-projects">
+            <div class="door-top" aria-hidden="true">
+              <div class="door-window"><img src="../images/science/classroom-cards/science-projects.webp" width="640" height="320" alt="" loading="lazy"></div>
+              <span class="door-knob"></span>
+            </div>
+            <div class="door-body">
+              <h2 id="science-projects">Science Project Center</h2>
+              <p>Find 75 science fair ideas and help with the scientific method and trifold boards.</p>
+              <span class="door-btn">See project ideas</span>
+            </div>
+          </a>
+          <a class="door science-door-project" href="stem-projects.html" aria-labelledby="science-stem">
+            <div class="door-top" aria-hidden="true">
+              <div class="door-window"><img src="../images/science/classroom-cards/stem-projects.webp" width="640" height="320" alt="" loading="lazy"></div>
+              <span class="door-knob"></span>
+            </div>
+            <div class="door-body">
+              <h2 id="science-stem">STEM Projects</h2>
+              <p>Try 25 build-and-test challenges with printable planning sheets.</p>
+              <span class="door-btn">Find a challenge</span>
+            </div>
+          </a>
+          <a class="door science-door-project" href="kit-guide.html" aria-labelledby="science-kit-guide">
+            <div class="door-top" aria-hidden="true">
+              <div class="door-window"><img src="../images/science/classroom-cards/kit-guide.webp" width="640" height="320" alt="" loading="lazy"></div>
+              <span class="door-knob"></span>
+            </div>
+            <div class="door-body">
+              <h2 id="science-kit-guide">Science Kit Guide</h2>
+              <p>Find the hands-on science kits that go with each chapter.</p>
+              <span class="door-btn">See the kits</span>
+            </div>
+          </a>
         </nav>
-      </div>
 
-      <!-- SCIENCE FACT OF THE DAY: fills itself in from js/discovery/science-facts-data.js -->
-      <div class="container">
+        <!-- SCIENCE FACT OF THE DAY: fills itself in from js/discovery/science-facts-data.js -->
         <section class="panel df-card df-fact-card" id="fact-of-day" aria-labelledby="fotd-head" hidden>
           <h2 class="panel-head" id="fotd-head"><span class="ic" aria-hidden="true">💡</span> Science Fact of the Day</h2>
           <div class="panel-body df-body"></div>
         </section>
-      </div>
-
-      <!-- DISCOVERY & EXPLORATION: interactive science experiences -->
-      <div class="container">
-        <a class="panel subject-link grade-card project-center-link" href="museum/index.html">
-          <h2 class="panel-head"><span class="ic" aria-hidden="true">🏛️</span> Virtual Science Museum</h2>
-          <div class="panel-body">
-            <p>Explore 12 galleries and labs, or enter the Virtual Dig Kit to uncover, identify, and display fossils.</p>
-            <span class="go">Enter the museum</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="container">
-        <a class="panel subject-link grade-card project-center-link" href="solar-system.html">
-          <h2 class="panel-head"><span class="ic" aria-hidden="true">🪐</span> Interactive Solar System</h2>
-          <div class="panel-body">
-            <p>Explore the Sun, planets, the Moon, and Pluto. Compare sizes and distances, watch the orbits, find your weight on other worlds, and read about space missions.</p>
-            <span class="go">Explore the solar system</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="container">
-        <a class="panel subject-link grade-card project-center-link" href="project-center.html">
-          <h2 class="panel-head"><span class="ic" aria-hidden="true">🧪</span> Science Project Center</h2>
-          <div class="panel-body">
-            <p>75 science fair project ideas, plus help with the scientific method and your trifold board.</p>
-            <span class="go">Explore science projects</span>
-          </div>
-        </a>
-
-        <a class="panel subject-link grade-card project-center-link stem-center-link" href="stem-projects.html">
-          <h2 class="panel-head"><span class="ic" aria-hidden="true">🛠️</span> STEM Projects</h2>
-          <div class="panel-body">
-            <p>25 build-and-test challenges using everyday materials, with printable planning sheets.</p>
-            <span class="go">Explore STEM projects</span>
-          </div>
-        </a>
-        <a class="panel subject-link grade-card project-center-link" href="kit-guide.html">
-          <h2 class="panel-head"><span class="ic" aria-hidden="true">🧰</span> Science Kit Guide</h2>
-          <div class="panel-body">
-            <p>The hands-on kits that go with each chapter we study.</p>
-            <span class="go">See the kits</span>
-          </div>
-        </a>
       </div>
     </div>
   </main>
