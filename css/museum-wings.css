@@ -81,6 +81,7 @@ body[data-museum="wing"] .museum-wing-hero::after {
     linear-gradient(90deg, var(--wing-shadow), color-mix(in srgb, var(--wing-shadow) 66%, transparent) 34%, transparent 86%),
     linear-gradient(0deg, var(--wing-shadow), transparent 77%);
 }
+.museum-wing-hero[data-hero-photo="penguin"] > img { object-position: center 22%; }
 
 body[data-museum="wing"] .museum-wing-heading p { color: #f2f6ff; }
 body[data-museum="wing"] .museum-main .museum-hero-actions a {
@@ -108,6 +109,27 @@ body[data-museum="wing"] .museum-main .mu-hall :is(.mu-exhibit, .mu-activity, .m
 body[data-museum="wing"] .museum-main :is(.mu-exhibit-art, .mu-animal-art, .mu-see, .museum-magnifier) {
   background: var(--wing-surface);
 }
+.museum-main .mu-specimen-photo img {
+  display: block;
+  width: 100%;
+  height: clamp(155px, 20vw, 235px);
+  object-fit: contain;
+  border-radius: .35rem;
+}
+.mu-animal .mu-specimen-photo { padding: .35rem; }
+.museum-main .mu-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .4rem;
+  align-content: start;
+}
+.mu-photo-tile { margin: 0; min-width: 0; }
+.museum-main .mu-photo-tile img { height: clamp(80px, 10vw, 120px); }
+.mu-photo-tile figcaption { padding: .3rem .25rem .45rem; overflow-wrap: anywhere; }
+.mu-photo-tile figcaption strong { display: block; font-size: .875rem; }
+.mu-photo-tile .mu-photo-credit { display: block; font-size: .75rem; }
+.mu-photo-credit a { text-decoration: underline; text-underline-offset: .12em; }
+.museum-main .mu-art-label { overflow-wrap: anywhere; }
 
 body[data-museum="wing"] .museum-main :is(.mu-field, .mu-match-row) :is(input, select),
 body[data-museum="wing"] .museum-main :is(.mu-chip, .museum-input) {
