@@ -18,7 +18,7 @@
   border: 1px solid #785437; border-radius: .45rem;
 }
 .museum-discovery-art figcaption { margin-top: .3rem; }
-.dig-display img.dig-gallery-art { object-fit: cover; }
+.museum-discovery-photo img, .dig-display img.dig-gallery-art { object-fit: contain; }
 .museum-discovery-form { display: grid; align-content: start; gap: .55rem; }
 .museum-discovery-form .btn { justify-self: start; }
 .museum-discovery-form .mu-src { margin: 0; }
@@ -67,11 +67,6 @@
 .museum-saturn-image[data-feature=north-pole]::after { display: block; width: 10%; height: 13%; left: 46%; top: 27%; }
 
 .museum-environment-layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.museum-environment-layer [loading] { position: absolute; }
-.museum-environment-oceans img {
-  width: clamp(100px, 19vw, 255px); left: 50%; top: 33%; opacity: .8;
-  animation: museum-shoal 24s ease-in-out infinite alternate;
-}
 .museum-environment-layer i { position: absolute; display: block; }
 .museum-environment-oceans i {
   inset: -6% 4% 30% 38%;
@@ -87,7 +82,6 @@
   animation: museum-dome-stars 8s alternate infinite ease-in-out;
 }
 .museum-environment-space i:last-child { left: 75%; top: 43%; animation-delay: -5s; }
-@keyframes museum-shoal { from { transform: translate(-14%,12%); } to { transform: translate(135%,-18%); } }
 @keyframes museum-tank-light { from { opacity: .13; transform: rotate(-4deg); } to { opacity: .52; transform: rotate(5deg); } }
 @keyframes museum-dome-stars { 0% { opacity: .17; transform: translateX(-11px); } 100% { opacity: .86; transform: translateX(10px); } }
 .museum-environment-layer[data-paused] * { animation-play-state: paused; }

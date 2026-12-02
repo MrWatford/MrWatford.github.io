@@ -386,7 +386,13 @@
       link.href = discovery.wing + ".html?specimen=" + encodeURIComponent(id) + "#gallery-discoveries";
       const title = el("h3");
       title.append(link);
-      card.append(art, title, el("p", "", discovery.group), el("p", "", discovery.explanation));
+      card.append(art);
+      if (discovery.photo) {
+        const caption = el("p", "mu-art-label");
+        caption.append(window.MuseumUI.photoCredit(discovery.photo));
+        card.append(caption);
+      }
+      card.append(title, el("p", "", discovery.group), el("p", "", discovery.explanation));
       if (entry.note) card.append(el("p", "", entry.note));
       exhibition.append(card);
     });

@@ -178,8 +178,18 @@
       c.id = "animal-" + a.id;
       c.tabIndex = -1;
       const pic = el("div", "mu-animal-art");
-      pic.innerHTML = UI().art.svg(a.art, 120);
-      c.append(pic, el("h4", "", a.name), el("p", "mu-sci", a.sciName));
+      const photo = UI().photos[a.id];
+      if (photo) {
+        pic.classList.add("mu-specimen-photo");
+        pic.append(UI().photoImage(photo));
+        const caption = el("p", "mu-art-label");
+        caption.append(photo.name + " · ", UI().photoCredit(photo));
+        c.append(pic, caption);
+      } else {
+        pic.innerHTML = UI().art.svg(a.art, 120);
+        c.append(pic);
+      }
+      c.append(el("h4", "", a.name), el("p", "mu-sci", a.sciName));
       c.append(el("p", "mu-group-tag", GROUPS[a.group] + (a.groupDetail ? " (" + a.groupDetail + ")" : "")));
       c.append(el("p", "", a.fact));
       const dl = el("dl", "mu-mini");

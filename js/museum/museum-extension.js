@@ -4,15 +4,15 @@
   const progress = window.MuseumProgress;
   const assets = "../../images/science/museum/extension/";
   const lesson = [
-    ["animals","frog-webbing","American bullfrog · Webbed feet","Animal discovery","An American bullfrog at a pond edge, with skin stretched between the spread hind toes",
+    ["animals","frog-webbing","American bullfrog · Webbed feet","Animal discovery","Side view of an American bullfrog with its front and hind toes visible",
       "Which feature is most direct evidence that a bullfrog can push against water efficiently?",
       ["Wide webbing between the toes","Its body color","The position of its eyes"],0,
       "Webbing increases the surface area of each kick, helping move water backward as the frog swims.","nps-bullfrog"],
-    ["animals","gecko-eye","Leopard gecko · Eyelids","Animal discovery","A leopard gecko resting on sandstone with its eyelids partly closed",
+    ["animals","gecko-eye","Leopard gecko · Eyelids","Animal discovery","Close-up of a leopard gecko’s eye and surrounding scales",
       "Which observation distinguishes leopard gecko eyes from those of many other geckos?",
       ["They have no pupils","The eyelids can close","They lack a clear surface"],1,
       "Leopard geckos have movable eyelids. This is an observation about the species.","sdz-leopard-gecko"],
-    ["plants","pea-dispersal","Garden pea · Seeds","Plant discovery","A pea shoot with a curling tendril and an open pod containing round green peas",
+    ["plants","pea-dispersal","Garden pea · Seeds","Plant discovery","An open pea pod containing round green peas",
       "Which part would you plant to grow a new pea plant?",
       ["The tendril","The pod wall","A pea seed from inside the pod"],2,
       "A pea is a seed that can germinate and grow into a new plant in suitable conditions.","umn-peas"],
@@ -28,17 +28,20 @@
       "Which evidence best supports a sample being granite?",
       ["Repeated shell shapes","A smooth glassy crust","Visible interlocking mineral grains"],2,
       "Granite has visible interlocking mineral grains, which form as magma cools below the surface.","nps-igneous"],
-    ["oceans","whale-breathing","Blue whale · Breathing air","Animal discovery","A blue whale at the ocean surface with a cloud of spray over its blowholes",
+    ["oceans","whale-breathing","Blue whale · Breathing air","Animal discovery","A blue whale exhaling at the surface with a trailing mist of spray",
       "What would distinguish a breathing blue whale from a gill-breathing shark?",
       ["It can pass water over its gills","It can breathe through blowholes at the surface","It moves under water"],1,
       "Whales breathe air at the surface. Sharks use gills to take in dissolved oxygen from water.","noaa-blue-whale"],
-    ["oceans","octopus-arms","Octopus · Suckers","Animal discovery","An octopus arm gripping a rock with two rows of round suckers",
+    ["oceans","octopus-arms","Octopus · Suckers","Animal discovery","The underside of an octopus arm showing round suckers",
       "Which feature should you compare when investigating how an octopus explores a rock?",
       ["The suckers on its arms","Its back fin","Its external shell"],0,
       "An octopus can use the suckers on its arms to grip and sense surfaces.","noaa-octopus"]
   ];
-  const specimens = Object.fromEntries(lesson.map(([wing,id,name,group,alt,question,choices,answer,explanation,source]) =>
-    [id,{wing,id,name,group,alt,question,choices,answer,explanation,source,image:assets+"evidence-"+id+".jpg"}]));
+  const specimens = Object.fromEntries(lesson.map(([wing,id,name,group,alt,question,choices,answer,explanation,source]) => {
+    const photo = window.MuseumUI.photos[id];
+    const image = photo ? "../../images/science/museum/photos/" + photo.file : assets + "evidence-" + id + ".jpg";
+    return [id,{wing,id,name,group,alt:photo ? photo.alt : alt,question,choices,answer,explanation,source,image,photo}];
+  }));
   window.MuseumExtension = { specimens };
 
   const wing = document.body.dataset.wing;
@@ -96,7 +99,10 @@
     function show() {
       const entry=specimens[control.value];
       const art=el("figure","museum-discovery-art");
-      art.append(image(entry.image,entry.alt),el("figcaption","","Teaching illustration"));
+      const caption = el("figcaption","mu-art-label");
+      caption.append(entry.photo ? window.MuseumUI.photoCredit(entry.photo) : "Teaching illustration");
+      art.append(image(entry.image,entry.alt),caption);
+      if (entry.photo) art.classList.add("museum-discovery-photo");
       const controls=el("div","museum-discovery-form");
       const evidence=select(entry.question,[["","Select evidence"],...entry.choices.map((answer,index)=>[String(index),answer])]);
       const response=status();
@@ -189,7 +195,6 @@
     if (!hero || !["oceans","space"].includes(wing)) return;
     const layer=el("div","museum-environment-layer museum-environment-"+wing);
     layer.setAttribute("aria-hidden","true");
-    if (wing==="oceans") layer.append(image(assets+"reef-school.png",""));
     layer.append(el("i"),el("i"));
     hero.prepend(layer);
     let visible = true;

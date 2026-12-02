@@ -13,6 +13,8 @@
   const WINGS = window.MUSEUM_WINGS || [], EXHIBITS = window.MUSEUM_EXHIBITS || [];
   const ANIMALS = window.MUSEUM_ANIMALS || [], SOURCES = window.MUSEUM_SOURCES || {};
   const ART = window.MuseumArt || { svg: function () { return ""; } };
+  const PHOTOS = window.MUSEUM_PHOTOS || {};
+  const EXHIBIT_PHOTOS = window.MUSEUM_EXHIBIT_PHOTOS || {};
   const mode = document.body.dataset.museum;
   const wingById = {};
   WINGS.forEach(function (w) { wingById[w.id] = w; });
@@ -22,6 +24,24 @@
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
+  }
+  function photoImage(photo) {
+    const img = el("img");
+    img.src = "../../images/science/museum/photos/" + photo.file;
+    img.alt = photo.alt;
+    img.loading = "lazy";
+    img.decoding = "async";
+    return img;
+  }
+  function photoCredit(photo) {
+    const credit = el("span", "mu-photo-credit");
+    const source = el("a", "", photo.author);
+    source.href = photo.source;
+    credit.append(source, " · ");
+    const license = el(photo.licenseUrl ? "a" : "span", "", photo.license);
+    if (photo.licenseUrl) license.href = photo.licenseUrl;
+    credit.append(license, " · " + photo.changes);
+    return credit;
   }
   function sourceLinks(ids) {
     const p = el("p", "mu-src");
@@ -42,7 +62,8 @@
   LIVE.setAttribute("aria-live", "polite");
   document.body.append(LIVE);
   function announce(t) { LIVE.textContent = ""; setTimeout(function () { LIVE.textContent = t; }, 30); }
-  window.MuseumUI = { el: el, sourceLinks: sourceLinks, announce: announce, art: ART };
+  window.MuseumUI = { el: el, sourceLinks: sourceLinks, announce: announce, art: ART,
+    photos: PHOTOS, photoImage: photoImage, photoCredit: photoCredit };
 
   /* Search text for an exhibit or animal (title, scientific name, tags, wing). */
   function searchItems() {
@@ -151,7 +172,20 @@
       card.id = x.id;
       card.tabIndex = -1;
       const pic = el("div", "mu-exhibit-art");
-      if (x.photo) {
+      const photos = (EXHIBIT_PHOTOS[x.id] || []).map(function (id) { return PHOTOS[id]; });
+      if (photos.length === 1) {
+        pic.classList.add("mu-specimen-photo");
+        pic.append(photoImage(photos[0]));
+      } else if (photos.length > 1) {
+        pic.classList.add("mu-photo-grid");
+        photos.forEach(function (photo) {
+          const fig = el("figure", "mu-photo-tile");
+          const caption = el("figcaption");
+          caption.append(el("strong", "", photo.name), photoCredit(photo));
+          fig.append(photoImage(photo), caption);
+          pic.append(fig);
+        });
+      } else if (x.photo) {
         const img = el("img");
         img.src = x.photo; img.alt = x.alt || ""; img.loading = "lazy";
         pic.append(img);
@@ -184,7 +218,17 @@
       (x.tags || []).forEach(function (t) { tags.append(el("li", "", t)); });
       body.append(tags, sourceLinks(x.sources || []));
       (x.sources || []).forEach(function (s) { allSources[s] = true; });
-      if (pic.childNodes.length) card.append(pic, x.photo ? el("p", "mu-art-label", x.credit || "Specimen image") : label);
+      if (pic.childNodes.length) {
+        card.append(pic);
+        if (photos.length === 1) {
+          const photo = photos[0];
+          const caption = el("p", "mu-art-label");
+          caption.append(photo.name + " · ", photoCredit(photo));
+          card.append(caption);
+        } else if (!photos.length) {
+          card.append(x.photo ? el("p", "mu-art-label", x.credit || "Specimen image") : label);
+        }
+      }
       card.append(body);
       grid.append(card);
     });
@@ -198,6 +242,13 @@
 
     // Credits for the whole wing
     const credits = document.getElementById("mu-credits");
+    const hero = document.querySelector("[data-hero-photo]");
+    const heroPhoto = hero && PHOTOS[hero.dataset.heroPhoto];
+    if (heroPhoto) {
+      const heroCredit = el("p", "", "Gallery header photo · " + heroPhoto.name + " · ");
+      heroCredit.append(photoCredit(heroPhoto));
+      credits.after(heroCredit);
+    }
     Object.keys(allSources).forEach(function (sid) {
       const s = SOURCES[sid];
       if (!s) return;
