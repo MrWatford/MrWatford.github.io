@@ -1,0 +1,167 @@
+/* Wing themes live outside the atrium and the Dig Kit. */
+body[data-museum="wing"] .museum-main {
+  --wing: #265d47;
+  --wing-wash: #dcefe2;
+  --wing-base: #f4faf5;
+  --wing-shadow: #102d24;
+  --wing-surface: color-mix(in srgb, var(--wing-wash) 55%, white);
+  --wing-control-border: color-mix(in srgb, var(--wing) 66%, white);
+  --museum-paper: #1e2c30;
+  --museum-panel: #fff;
+  --museum-muted: #455860;
+  --museum-night: var(--wing-base);
+  --museum-border: color-mix(in srgb, var(--wing) 28%, white);
+  --museum-gold: var(--wing);
+}
+
+body[data-wing="plants"] .museum-main {
+  --wing: #285d35;
+  --wing-wash: #d7edc9;
+  --wing-base: #f4f9ef;
+  --wing-shadow: #142d1c;
+}
+
+body[data-wing="oceans"] .museum-main {
+  --wing: #075d76;
+  --wing-wash: #cceff4;
+  --wing-base: #eef8fb;
+  --wing-shadow: #06283e;
+}
+
+body[data-wing="geology"] .museum-main,
+body[data-wing="insects"] .museum-main {
+  --wing: #5d447f;
+  --wing-wash: #e8dff3;
+  --wing-base: #f8f5fb;
+  --wing-shadow: #29233b;
+}
+
+body[data-wing="space"] .museum-main,
+body[data-wing="physical-science"] .museum-main {
+  --wing: #314e9b;
+  --wing-wash: #dce5ff;
+  --wing-base: #f2f5fd;
+  --wing-shadow: #121c45;
+}
+
+body[data-wing="dinosaurs"] .museum-main,
+body[data-wing="fossils"] .museum-main {
+  --wing: #455b70;
+  --wing-wash: #deebef;
+  --wing-base: #f1f6f8;
+  --wing-shadow: #202b3a;
+}
+
+body[data-wing="birds"] .museum-main,
+body[data-wing="microscope"] .museum-main {
+  --wing: #23635d;
+  --wing-wash: #d8f0eb;
+  --wing-base: #f0f9f7;
+  --wing-shadow: #173a36;
+}
+
+body[data-museum="wing"] .museum-main .mu-hall {
+  --mu-stone: var(--wing-surface);
+  --green-900: var(--wing);
+  --green-50: var(--wing-surface);
+  background:
+    radial-gradient(ellipse at 14% 0, var(--wing-wash), transparent 57rem),
+    linear-gradient(180deg, var(--wing-surface), var(--wing-base) 42rem);
+}
+
+body[data-museum="wing"] .museum-wing-hero {
+  --museum-paper: #fff;
+  --museum-gold: #fff;
+  background-color: var(--wing-shadow);
+  border-bottom: 4px solid var(--wing);
+}
+
+body[data-museum="wing"] .museum-wing-hero::after {
+  background:
+    linear-gradient(90deg, var(--wing-shadow), color-mix(in srgb, var(--wing-shadow) 66%, transparent) 34%, transparent 86%),
+    linear-gradient(0deg, var(--wing-shadow), transparent 77%);
+}
+
+body[data-museum="wing"] .museum-wing-heading p { color: #f2f6ff; }
+body[data-museum="wing"] .museum-main .museum-hero-actions a {
+  background: color-mix(in srgb, var(--wing-shadow) 88%, transparent);
+  border-color: #ffffff85;
+}
+body[data-museum="wing"] .museum-main .museum-hero-actions a:hover { background: var(--wing); }
+body[data-museum="wing"] .museum-main .museum-hero-actions a[href="#mu-activity"] {
+  background: var(--wing-wash);
+  border-color: var(--wing-wash);
+  color: var(--wing-shadow);
+}
+body[data-museum="wing"] .museum-main .museum-hero-actions a[href="#mu-activity"]:hover { background: #fff; }
+body[data-museum="wing"] .museum-wing-hero a:focus-visible { outline-color: #fff; }
+
+body[data-museum="wing"] .museum-main :is(.mu-hall, .page-body) :is(a, button, input, select, summary, textarea):focus-visible {
+  outline-color: var(--wing);
+}
+body[data-museum="wing"] .museum-main .mu-hall :is(.mu-exhibit, .mu-activity, .mu-check-box, .mu-animal, .mu-rock-now),
+body[data-museum="wing"] .museum-main .page-body .panel { border-radius: var(--radius); }
+body[data-museum="wing"] .museum-main .mu-hall :is(.mu-exhibit, .mu-activity, .mu-check-box) {
+  border-top: 4px solid var(--wing);
+  box-shadow: var(--shadow);
+}
+body[data-museum="wing"] .museum-main :is(.mu-exhibit-art, .mu-animal-art, .mu-see, .museum-magnifier) {
+  background: var(--wing-surface);
+}
+
+body[data-museum="wing"] .museum-main :is(.mu-field, .mu-match-row) :is(input, select),
+body[data-museum="wing"] .museum-main :is(.mu-chip, .museum-input) {
+  background: #fff;
+  border-color: var(--wing-control-border);
+  border-radius: 9px;
+}
+body[data-museum="wing"] .mu-hall :is(input[type="radio"], input[type="checkbox"], input[type="range"], meter) { accent-color: var(--wing); }
+body[data-museum="wing"] .museum-main .mu-hall .btn {
+  color: #fff;
+  background: var(--wing);
+  border-color: var(--wing);
+  border-radius: 10px;
+}
+body[data-museum="wing"] .museum-main .mu-hall .btn:hover {
+  color: #fff;
+  background: var(--wing-shadow);
+}
+body[data-museum="wing"] .museum-main .mu-hall .btn[aria-pressed="true"],
+body[data-museum="wing"] .museum-main .mu-hall .mu-chip[aria-pressed="true"] {
+  color: var(--wing-shadow);
+  background: var(--wing-wash);
+  border-color: var(--wing);
+}
+body[data-museum="wing"] .museum-main .mu-hall .btn:disabled {
+  color: var(--museum-muted);
+  background: var(--wing-surface);
+  border-color: var(--museum-border);
+}
+body[data-museum="wing"] .museum-main .mu-hall :is(.mu-feedback.is-right, .mu-done) { color: #22653c; }
+body[data-museum="wing"] .museum-main .mu-hall .mu-feedback.is-wrong { color: #9a381f; }
+body[data-museum="wing"] .museum-main .mu-table { background: #fff; }
+body[data-museum="wing"] .museum-main .mu-table thead th { background: var(--wing-surface); }
+body[data-museum="wing"] .museum-main .mu-table :is(th, td) { border-color: var(--museum-border); }
+body[data-museum="wing"] .museum-main .mu-readout { background: var(--wing-surface); }
+
+body[data-museum="wing"] .museum-main .page-body .panel-head { color: #fff; background: var(--wing); }
+body[data-museum="wing"] :is(.museum-calibration, .museum-exhibit-hint) { background: var(--wing-surface); }
+body[data-museum="wing"] :is(.museum-calibration summary, .museum-exhibit-hint summary, .museum-extension-status) { color: var(--wing); }
+body[data-museum="wing"] :is(.museum-discovery-art img, .museum-reference-image img, .museum-saturn-view img) {
+  border-color: var(--museum-border);
+}
+body[data-museum="wing"] .museum-calibration-scale {
+  background: repeating-linear-gradient(90deg, var(--wing) 0 2px, transparent 2px 10%) top left / 100% 80% no-repeat;
+  border-color: var(--wing);
+}
+body[data-museum="wing"] .museum-pendulum { border-color: var(--museum-border); }
+body[data-museum="wing"] .museum-pendulum > div { background: var(--wing); }
+body[data-museum="wing"] .museum-pendulum > div::after {
+  background: radial-gradient(circle at 30% 23%, var(--wing-wash), var(--wing));
+}
+
+@media (max-width: 600px) {
+  body[data-museum="wing"] .museum-wing-hero::after {
+    background: linear-gradient(0deg, var(--wing-shadow) 2%, color-mix(in srgb, var(--wing-shadow) 86%, transparent) 47%, transparent 99%);
+  }
+}

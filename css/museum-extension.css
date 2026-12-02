@@ -1,0 +1,110 @@
+.museum-extension-panel {
+  margin-block: 1.25rem .6rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--museum-border);
+}
+.museum-extension-panel h3 { margin-top: 0; }
+.museum-extension-panel .museum-collection-link { display: inline-block; margin-top: .5rem; }
+.museum-discovery-grid, .museum-reference-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(.8rem, 3vw, 1.6rem);
+  margin-top: .8rem;
+}
+.museum-discovery-art { width: min(100%, 295px); margin: 0; }
+.museum-discovery-art img {
+  display: block; width: 100%; aspect-ratio: 1; object-fit: cover;
+  border: 1px solid #785437; border-radius: .45rem;
+}
+.museum-discovery-art figcaption { margin-top: .3rem; }
+.dig-display img.dig-gallery-art { object-fit: cover; }
+.museum-discovery-form { display: grid; align-content: start; gap: .55rem; }
+.museum-discovery-form .btn { justify-self: start; }
+.museum-discovery-form .mu-src { margin: 0; }
+.museum-extension-field { display: grid; gap: .28rem; font-weight: 700; }
+.museum-extension-field .museum-input { width: 100%; max-width: 38rem; }
+.museum-extension-field textarea { resize: vertical; }
+.museum-extension-status { color: #f5d59c; font-weight: 700; margin: .15rem 0; }
+.museum-extension-status:empty { display: none; }
+.museum-reference-grid { grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); }
+.museum-reference-image, .museum-saturn-view { margin: 0; }
+.museum-reference-image img, .museum-saturn-view img {
+  width: 100%; max-height: 430px; display: block; object-fit: contain;
+  border: 1px solid #785437; border-radius: .5rem; background: #120d0a;
+}
+.museum-reference-grid figcaption { margin-top: .35rem; }
+.museum-calibration, .museum-exhibit-hint {
+  margin-top: .75rem;
+  padding: .7rem;
+  border: 1px solid var(--museum-border);
+  border-radius: .4rem;
+  background: #201711;
+}
+.museum-calibration summary, .museum-exhibit-hint summary { cursor: pointer; font-weight: 800; color: #f1cf98; }
+.museum-calibration p, .museum-exhibit-hint p { margin: .55rem 0; }
+.museum-calibration-scale {
+  width: min(100%, 18rem); height: 24px; margin: .6rem 0;
+  background: repeating-linear-gradient(90deg,#d5b482 0 2px,transparent 2px 10%) top left / 100% 80% no-repeat;
+  border-right: 2px solid #d5b482;
+  border-bottom: 1px solid #b18755;
+}
+.museum-calibration .btn { margin-top: .5rem; }
+.dig-tool-panel .museum-exhibit-hint p { margin-bottom: .5rem; }
+.dig-tool-panel .museum-exhibit-hint button {
+  padding: .55rem; min-height: 44px; background: #624225; color: #fae7bd;
+  border: 1px solid #a3774e; border-radius: .4rem; font: inherit; cursor: pointer;
+}
+.museum-feature-choices { display: flex; flex-wrap: wrap; gap: .35rem; }
+.museum-saturn-image { position: relative; max-width: 573px; }
+.museum-saturn-image::after {
+  content: ""; position: absolute; pointer-events: none;
+  border: 2px solid #ffdaa0; border-radius: 50%;
+  box-shadow: 0 0 .45rem #ffb859; display: none;
+}
+.museum-saturn-image[data-feature=rings]::after { display: block; width: 13%; height: 23%; left: 83%; top: 34%; }
+.museum-saturn-image[data-feature=cloud-bands]::after { display: block; width: 15%; height: 29%; left: 56%; top: 32%; }
+.museum-saturn-image[data-feature=north-pole]::after { display: block; width: 10%; height: 13%; left: 46%; top: 27%; }
+
+.museum-environment-layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.museum-environment-layer [loading] { position: absolute; }
+.museum-environment-oceans img {
+  width: clamp(100px, 19vw, 255px); left: 50%; top: 33%; opacity: .8;
+  animation: museum-shoal 24s ease-in-out infinite alternate;
+}
+.museum-environment-layer i { position: absolute; display: block; }
+.museum-environment-oceans i {
+  inset: -6% 4% 30% 38%;
+  background: repeating-linear-gradient(112deg, transparent 0 13%, #8af4ff42 15%, transparent 20% 33%);
+  filter: blur(13px); transform-origin: top right;
+  animation: museum-tank-light 12s ease-in-out infinite alternate;
+}
+.museum-environment-oceans i:last-child { opacity: .25; animation-delay: -6s; }
+.museum-environment-space i {
+  width: 3px; height: 3px; border-radius: 50%; left: 62%; top: 28%;
+  background: #fff8d6;
+  box-shadow: 55px -21px #aeeaff, 97px 39px #f7f1bb, 127px -35px #f5eed6, -81px -13px #9ee4ff, -37px 31px #ffeed4;
+  animation: museum-dome-stars 8s alternate infinite ease-in-out;
+}
+.museum-environment-space i:last-child { left: 75%; top: 43%; animation-delay: -5s; }
+@keyframes museum-shoal { from { transform: translate(-14%,12%); } to { transform: translate(135%,-18%); } }
+@keyframes museum-tank-light { from { opacity: .13; transform: rotate(-4deg); } to { opacity: .52; transform: rotate(5deg); } }
+@keyframes museum-dome-stars { 0% { opacity: .17; transform: translateX(-11px); } 100% { opacity: .86; transform: translateX(10px); } }
+.museum-environment-layer[data-paused] * { animation-play-state: paused; }
+[data-museum-static] .museum-environment-layer * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .museum-environment-layer * { animation: none; } }
+
+#dig-ambience { display: flex; gap: .35rem .65rem; align-items: center; flex-wrap: wrap; margin: .2rem 0 .75rem; }
+#dig-ambience details { min-width: 0; }
+#dig-ambience summary { cursor: pointer; color: var(--museum-muted); }
+#dig-ambience p { width: 100%; margin: 0; }
+#dig-ambience p:empty { display: none; }
+#dig-assembly > .dig-field { max-width: 27rem; margin-bottom: .65rem; }
+.dig-assembly-map [data-slot] { left: var(--slot-x); top: var(--slot-y); }
+.dig-reference-skeleton:not([data-mirror]) { transform: none; }
+.dig-site-list { grid-template-columns: repeat(10,minmax(102px,1fr)); }
+
+@media (max-width: 600px) {
+  .museum-discovery-grid,.museum-reference-grid { grid-template-columns: minmax(0,1fr); }
+  .dig-assembly-map [data-slot] { font-size: .78rem; line-height: 1.15; }
+}
