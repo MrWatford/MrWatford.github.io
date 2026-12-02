@@ -72,6 +72,16 @@
       "licenseUrl": null,
       "changes": "resized"
     },
+    "blood-cells": {
+      "file": "blood-cells.jpg",
+      "name": "Normal adult blood smear",
+      "alt": "Pink red blood cells around a few larger purple-stained white blood cells",
+      "author": "Keith Chambers",
+      "source": "https://commons.wikimedia.org/wiki/File:Normal_Adult_Blood_Smear.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "changes": "resized"
+    },
     "blue-whale": {
       "file": "blue-whale.jpg",
       "name": "Blue whale",

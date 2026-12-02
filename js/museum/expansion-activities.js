@@ -128,7 +128,7 @@
     fiber: ["Cotton fiber", "Look for twists in this scanning electron micrograph.", "CSIRO_ScienceImage_8114_Cotton_fibre.jpg", "CSIRO · CC BY 3.0"],
     wing: ["Honey bee wing", "Follow a vein until it meets another vein.", "Insect_wing_(250_06)_Honeybee_(Apis_mellifera)_wing.jpg", "Josef Reischig · CC BY-SA 3.0"],
     pond: ["Pond-water paramecium", "Look for the outline of one whole organism.", "Paramecium_Bursaria.jpg", "Cucumberkvp · Public domain"],
-    blood: ["Prepared blood film", "Compare the size and color of the small red blood cells with any larger cells in the field.", "Blood_film_01.jpg", "Centers for Disease Control and Prevention · Public domain"],
+    blood: ["Prepared blood film", "Find the many pale pink red blood cells. Compare their size with any dark-stained cells you can find."],
     salt: ["Table salt crystals", "Look for straight edges and corners.", "Table_salt_under_a_microscope.jpg", "Gustamons · CC0"],
     sugar: ["Sugar crystals", "Compare the edges and shapes with the table salt sample.", "Sugar_crystals_under_a_microscope_1.jpg", "Gustamons · CC0"]
   };
@@ -148,9 +148,7 @@
     image.hidden = true;
     scope.append(image);
     const credit = el("a");
-    credit.hidden = true;
     const caption = el("figcaption");
-    caption.append(credit);
     figure.append(scope, caption);
     bench.append(controls, figure);
     box.append(bench);
@@ -164,12 +162,20 @@
     controls.append(button("Place slide", () => {
       loaded = choice.value;
       const [name, hint, file, author] = slides[loaded];
-      image.alt = "Micrograph of " + name.toLowerCase();
-      image.src = specimens + "slide-" + loaded + ".jpg";
+      const blood = loaded === "blood" && window.MuseumUI.photos["blood-cells"];
+      if (blood) {
+        const photograph = window.MuseumUI.photoImage(blood);
+        image.alt = photograph.alt;
+        image.src = photograph.src;
+        caption.replaceChildren(window.MuseumUI.photoCredit(blood));
+      } else {
+        image.alt = "Micrograph of " + name.toLowerCase();
+        image.src = specimens + "slide-" + loaded + ".jpg";
+        credit.href = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file);
+        credit.textContent = "Image credit: " + author;
+        caption.replaceChildren(credit);
+      }
       image.hidden = false;
-      credit.href = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file);
-      credit.textContent = "Image credit: " + author;
-      credit.hidden = false;
       cue.textContent = name + " — " + hint;
       note.value = (window.MuseumProgress?.read().slideNotes || {})[loaded] || "";
       display();
