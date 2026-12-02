@@ -395,7 +395,7 @@ main { flex: 1; }
 .subjects { padding: 40px 0 24px; }
 .section-title { text-align: center; margin-bottom: 26px; }
 .section-title p { color: var(--muted); font-size: 1.1rem; margin: 0; }
-/* Home page subject cards: classroom doors. Each door sets its own color with --door. */
+/* Classroom doors. Each door sets its own color with --door. */
 .doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
 .door { --door: var(--green-700); --door-ink: var(--white); --door-soft: var(--green-100);
   position: relative; display: flex; flex-direction: column; background: var(--white);
@@ -437,6 +437,37 @@ main { flex: 1; }
 .door-btn::after { content: "→"; transition: transform 0.2s ease; }
 .door:hover .door-btn::after { transform: translateX(5px); }
 @media (max-width: 960px) { .doors { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+
+/* Science Lab uses shorter classroom doors to keep all destinations easy to scan. */
+.doors.science-doors {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  max-width: none;
+}
+.science-doors .door { text-decoration: none; color: var(--ink); }
+.science-doors .door:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
+.science-doors .door-top { padding: 12px 12px 24px; }
+.science-doors .door-window { aspect-ratio: 2 / 1; }
+.science-doors .door-knob { right: 15px; bottom: 5px; width: 14px; height: 14px; }
+.science-doors .door-body { min-width: 0; padding: 14px 15px 15px; }
+.science-doors h2 { margin: 0 0 6px; font-size: 1.35rem; }
+.science-doors .door-body p { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.45; }
+.science-doors .door-btn { min-height: 44px; padding: 6px 14px; font-size: 0.9rem; }
+.science-doors .science-door-project { --door: #d9a90f; --door-ink: #3d2e00; --door-soft: var(--yellow-50); }
+
+@media (max-width: 1050px) {
+  .doors.science-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .doors.science-doors { grid-template-columns: 1fr; max-width: 500px; gap: 14px; }
+  .science-doors .door { flex-direction: row; border-radius: var(--radius); }
+  .science-doors .door-top { display: grid; align-content: center; flex: 0 0 30%; padding: 8px; }
+  .science-doors .door-window { aspect-ratio: 1; border-radius: 10px; border-width: 3px; }
+  .science-doors .door-knob { display: none; }
+  .science-doors .door-body { border-top: 0; border-left: 5px solid var(--door); padding: 10px 12px; }
+  .science-doors h2 { font-size: 1.18rem; }
+  .science-doors .door-body p { margin-bottom: 8px; }
+}
 
 .subject-link { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .subject-link:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); color: var(--ink); }
