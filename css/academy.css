@@ -170,6 +170,8 @@
 .ls-lessons a small { color: var(--muted); font-weight: 700; }
 .ls-lessons .next { text-align: right; margin-left: auto; }
 
+.ls-tip { margin: 0; padding: 10px 14px; background: var(--ac-blue-50); border-left: 5px solid var(--ac-blue); border-radius: 10px; font-weight: 600; }
+
 /* ---------- Parts of a Computer: desk drawing ---------- */
 .pc-prompt { font-size: 1.1rem; font-weight: 700; padding: 10px 14px; background: var(--ac-blue-50); border-radius: 12px; margin-bottom: 10px; }
 .pc-wrap { border-radius: 14px; overflow: hidden; border: 2px solid var(--line); }
