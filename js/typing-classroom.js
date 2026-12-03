@@ -164,7 +164,9 @@
             try { localStorage.setItem(BEST_KEY, JSON.stringify({ wpm: st.wpm, accuracy: st.accuracy, date: new Date().toLocaleDateString() })); } catch (e) {}
           } else extra = "Your best is " + best.wpm + " WPM. Keep practicing!";
           paintBest();
-          resEl.appendChild(resultCard(st, { title: "⏱️ Time!", extra: extra, again: start, back: ["Typing Classroom", "index.html"] }));
+          // Also save this result to the Technology Academy progress (this browser only).
+          if (window.Academy) Academy.recordTyping({ wpm: st.wpm, accuracy: st.accuracy, seconds: st.seconds, errors: st.errors, exercise: "Speed test (" + (seconds / 60) + " min)" });
+          resEl.appendChild(resultCard(st, { title: "⏱️ Time!", extra: extra, again: start, back: ["Technology Academy", "index.html"] }));
           resEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       });
