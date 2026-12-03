@@ -1,0 +1,332 @@
+/* Mr. Watford's Technology Academy — shared progress, experience points (XP), and achievements.
+
+   Everything is saved in THIS browser only (localStorage key "academy-progress").
+   Nothing is sent anywhere. No names, emails, or passwords are ever stored.
+
+   Pages use it like this:
+     Academy.complete("start-01", { score: 90, xp: 50 })  -> marks a lesson done (XP is given only once)
+     Academy.recordTyping({ wpm, accuracy, seconds, errors, exercise })
+     Academy.visit("docs-01")                            -> "Recently opened" list
+     Academy.get()                                        -> a copy of the saved data
+   A page whose <body> has data-academy-lesson="<id>" is recorded as visited automatically.
+
+   Saved data shape (version 1) — see "Technology Academy Plan.md" section 5:
+     { version, created, lessons: { id: { done, best, tries, first, last } },
+       xp: { "<reason>": points }, achievements: { id: "YYYY-MM-DD" },
+       typing: { history: [ { wpm, accuracy, seconds, errors, exercise, date } ], keyMisses: {} },
+       recent: [ { id, at } ], career: {}, extra: {} }
+   "career" and "extra" are reserved for Master Prompt 2 (career ranks, pretend earnings, certificates). */
+(function () {
+  "use strict";
+  var KEY = "academy-progress";
+  var VERSION = 1;
+  var MAX_HISTORY = 60, MAX_RECENT = 8;
+  var Cat = window.AcademyCatalog;
+
+  /* ---------- small helpers ---------- */
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function isObj(v) { return v && typeof v === "object" && !Array.isArray(v); }
+  function num(v, lo, hi, dflt) {
+    v = Number(v);
+    if (!isFinite(v)) return dflt;
+    return Math.min(hi, Math.max(lo, v));
+  }
+  function str(v, max) { return typeof v === "string" ? v.slice(0, max || 40) : ""; }
+  var ID_RE = /^[a-z0-9][a-z0-9:_.-]{0,60}$/;
+
+  function fresh() {
+    return { version: VERSION, created: today(), lessons: {}, xp: {}, achievements: {},
+             typing: { history: [], keyMisses: {} }, recent: [], career: {}, extra: {} };
+  }
+
+  /* ---------- checking + upgrading saved data ----------
+     Used for what's in localStorage AND for imported files, so a broken or edited
+     file can never crash a page. Anything that doesn't look right is dropped. */
+  function clean(raw) {
+    var d = fresh();
+    if (!isObj(raw)) return d;
+    // Future versions: convert older shapes here, e.g. if (raw.version === 1) { ... raw.version = 2; }
+    d.created = str(raw.created, 10) || d.created;
+    if (isObj(raw.lessons)) Object.keys(raw.lessons).forEach(function (id) {
+      var l = raw.lessons[id];
+      if (!ID_RE.test(id) || !isObj(l)) return;
+      d.lessons[id] = { done: l.done === true, best: num(l.best, 0, 100, 0), tries: Math.round(num(l.tries, 0, 9999, 0)),
+                        first: str(l.first, 10), last: str(l.last, 10) };
+    });
+    if (isObj(raw.xp)) Object.keys(raw.xp).forEach(function (k) {
+      if (ID_RE.test(k)) d.xp[k] = Math.round(num(raw.xp[k], 0, 500, 0));
+    });
+    if (isObj(raw.achievements)) Object.keys(raw.achievements).forEach(function (k) {
+      if (ID_RE.test(k)) d.achievements[k] = str(raw.achievements[k], 10) || today();
+    });
+    if (isObj(raw.typing)) {
+      if (Array.isArray(raw.typing.history)) raw.typing.history.slice(-MAX_HISTORY).forEach(function (t) {
+        if (!isObj(t)) return;
+        d.typing.history.push({ wpm: Math.round(num(t.wpm, 0, 250, 0)), accuracy: Math.round(num(t.accuracy, 0, 100, 0)),
+          seconds: Math.round(num(t.seconds, 0, 3600, 0)), errors: Math.round(num(t.errors, 0, 9999, 0)),
+          exercise: str(t.exercise, 40) || "typing", date: str(t.date, 10), legacy: t.legacy === true || undefined });
+      });
+      if (isObj(raw.typing.keyMisses)) Object.keys(raw.typing.keyMisses).slice(0, 120).forEach(function (k) {
+        if (k.length === 1) d.typing.keyMisses[k] = Math.round(num(raw.typing.keyMisses[k], 0, 99999, 0));
+      });
+    }
+    if (Array.isArray(raw.recent)) raw.recent.slice(0, MAX_RECENT).forEach(function (r) {
+      if (isObj(r) && ID_RE.test(r.id || "")) d.recent.push({ id: r.id, at: str(r.at, 10) });
+    });
+    if (isObj(raw.career)) d.career = raw.career;
+    if (isObj(raw.extra)) d.extra = raw.extra;
+    return d;
+  }
+
+  var data = load();
+  function load() {
+    try { return clean(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) { return fresh(); }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) { /* storage full or blocked: progress just isn't kept */ }
+    listeners.forEach(function (fn) { try { fn(); } catch (e) {} });
+  }
+  var listeners = [];
+
+  /* ---------- totals ---------- */
+  function totalXp() { return Object.keys(data.xp).reduce(function (s, k) { return s + data.xp[k]; }, 0); }
+  function doneIds() { return Object.keys(data.lessons).filter(function (id) { return data.lessons[id].done; }); }
+  function countDone(prefix) { return doneIds().filter(function (id) { return id.indexOf(prefix) === 0; }).length; }
+  function bestTyping(minSeconds, minAcc) {
+    return data.typing.history.reduce(function (b, t) {
+      return t.seconds >= (minSeconds || 0) && t.accuracy >= (minAcc || 0) && t.wpm > b ? t.wpm : b;
+    }, 0);
+  }
+  function typingTests(minAcc) { return data.typing.history.filter(function (t) { return t.accuracy >= (minAcc || 0); }).length; }
+
+  /* ---------- achievements ----------
+     Each one has a clear, measurable rule. progress() returns [have, need] for the progress bar.
+     Rules only read saved completion data, so nothing is awarded that can't be checked. */
+  var ACHIEVEMENTS = [
+    { id: "first-lesson", name: "First Lesson Completed", cat: "Academy", icon: "rocket",
+      rule: "Finish any Academy lesson.", progress: function () { return [Math.min(1, doneIds().length), 1]; } },
+    { id: "keyboard-apprentice", name: "Keyboard Apprentice", cat: "Keyboarding", icon: "keyboard",
+      rule: "Finish a speed test with at least 80% accuracy.", progress: function () { return [Math.min(1, typingTests(80)), 1]; } },
+    { id: "wpm-25", name: "25 WPM Club", cat: "Keyboarding", icon: "keyboard",
+      rule: "Type 25 WPM or faster on a 1-minute (or longer) speed test with at least 90% accuracy.",
+      progress: function () { return [Math.min(25, bestTyping(55, 90)), 25]; } },
+    { id: "wpm-35", name: "35 WPM Club", cat: "Keyboarding", icon: "keyboard",
+      rule: "Type 35 WPM or faster on a 1-minute (or longer) speed test with at least 90% accuracy.",
+      progress: function () { return [Math.min(35, bestTyping(55, 90)), 35]; } },
+    { id: "accuracy-specialist", name: "Accuracy Specialist", cat: "Keyboarding", icon: "keyboard",
+      rule: "Finish a 1-minute (or longer) speed test with 98% accuracy or better.",
+      progress: function () {
+        var ok = data.typing.history.some(function (t) { return t.seconds >= 55 && t.accuracy >= 98; });
+        return [ok ? 1 : 0, 1];
+      } },
+    { id: "documents-specialist", name: "Documents Specialist", cat: "Google Workspace", icon: "doc",
+      rule: "Check off every step in all 6 Google Docs lessons.", progress: function () { return [countDone("docs-"), 6]; } },
+    { id: "coding-beginner", name: "Coding Beginner", cat: "Coding", icon: "code", soon: true,
+      rule: "Finish Coding Academy lessons 1–3.", progress: function () { return [["coding-01", "coding-02", "coding-03"].filter(isDone).length, 3]; } },
+    { id: "junior-web-developer", name: "Junior Web Developer", cat: "Coding", icon: "code", soon: true,
+      rule: "Finish the three HTML lessons (Coding lessons 7–9).",
+      progress: function () { return [["coding-07", "coding-08", "coding-09"].filter(isDone).length, 3]; } },
+    { id: "bug-hunter", name: "Bug Hunter", cat: "Coding", icon: "code", soon: true,
+      rule: "Repair the broken web page in Coding lesson 12.", progress: function () { return [isDone("coding-12") ? 1 : 0, 1]; } },
+    { id: "it-apprentice", name: "IT Apprentice", cat: "Troubleshooting", icon: "wrench", soon: true,
+      rule: "Close 3 Watford Tech Repair tickets.", progress: function () { return [Math.min(3, countDone("repair-")), 3]; } },
+    { id: "computer-troubleshooter", name: "Computer Troubleshooter", cat: "Troubleshooting", icon: "wrench", soon: true,
+      rule: "Close 10 Watford Tech Repair tickets.", progress: function () { return [Math.min(10, countDone("repair-")), 10]; } },
+    { id: "file-management-specialist", name: "File Management Specialist", cat: "File Management", icon: "desktop", soon: true,
+      rule: "Finish 6 Watford OS Learning Lab missions.", progress: function () { return [Math.min(6, countDone("desktop-")), 6]; } },
+    { id: "spreadsheet-apprentice", name: "Spreadsheet Apprentice", cat: "Google Workspace", icon: "sheet", soon: true,
+      rule: "Finish 3 Google Sheets lessons.", progress: function () { return [Math.min(3, countDone("sheets-")), 3]; } },
+    { id: "presentation-designer", name: "Presentation Designer", cat: "Google Workspace", icon: "slides", soon: true,
+      rule: "Finish 3 Google Slides lessons.", progress: function () { return [Math.min(3, countDone("slides-")), 3]; } }
+  ];
+  function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
+
+  var newlyEarned = [];
+  function checkAchievements() {
+    var earned = [];
+    ACHIEVEMENTS.forEach(function (a) {
+      if (data.achievements[a.id]) return;
+      var p = a.progress();
+      if (p[0] >= p[1]) { data.achievements[a.id] = today(); earned.push(a); }
+    });
+    if (earned.length) { newlyEarned = newlyEarned.concat(earned); toastSoon(); }
+    return earned;
+  }
+
+  /* ---------- actions ---------- */
+  function giveXp(reason, points) {
+    // XP for a reason is given only once, so replaying a lesson or refreshing never adds more.
+    if (data.xp[reason] != null) return 0;
+    data.xp[reason] = points;
+    return points;
+  }
+
+  function complete(id, opts) {
+    opts = opts || {};
+    if (!ID_RE.test(id)) return null;
+    var l = data.lessons[id] || { done: false, best: 0, tries: 0, first: "", last: "" };
+    var score = Math.round(num(opts.score, 0, 100, 100));
+    l.tries++;
+    l.last = today();
+    if (!l.first) l.first = today();
+    l.best = Math.max(l.best, score);
+    var wasDone = l.done;
+    l.done = true;
+    data.lessons[id] = l;
+    var xp = giveXp("lesson:" + id, Math.round(num(opts.xp, 0, 500, 50)));
+    var earned = checkAchievements();
+    save();
+    return { firstTime: !wasDone, xp: xp, earned: earned, best: l.best };
+  }
+
+  function attempt(id, score) {
+    // A try that didn't pass: counts the try and best score, but the lesson isn't done yet.
+    if (!ID_RE.test(id)) return;
+    var l = data.lessons[id] || { done: false, best: 0, tries: 0, first: "", last: "" };
+    l.tries++; l.last = today(); l.best = Math.max(l.best, Math.round(num(score, 0, 100, 0)));
+    data.lessons[id] = l;
+    save();
+  }
+
+  function recordTyping(r) {
+    var entry = { wpm: Math.round(num(r.wpm, 0, 250, 0)), accuracy: Math.round(num(r.accuracy, 0, 100, 0)),
+                  seconds: Math.round(num(r.seconds, 0, 3600, 0)), errors: Math.round(num(r.errors, 0, 9999, 0)),
+                  exercise: str(r.exercise, 40) || "typing", date: today() };
+    if (entry.seconds < 10) return null;         // too short to count
+    var oldBest = bestTyping(0, 80);
+    data.typing.history.push(entry);
+    if (data.typing.history.length > MAX_HISTORY) data.typing.history = data.typing.history.slice(-MAX_HISTORY);
+    if (r.keyMisses && isObj(r.keyMisses)) Object.keys(r.keyMisses).forEach(function (k) {
+      if (k.length === 1) data.typing.keyMisses[k] = (data.typing.keyMisses[k] || 0) + Math.round(num(r.keyMisses[k], 0, 999, 0));
+    });
+    var xp = 0;
+    if (entry.accuracy >= 80) {
+      xp += giveXp("typing:first", 20);
+      // 10 XP each time the personal best goes up (only once per WPM number, so it can't be farmed).
+      if (entry.wpm > oldBest && oldBest > 0) xp += giveXp("typing:best:" + entry.wpm, 10);
+    }
+    var earned = checkAchievements();
+    save();
+    return { xp: xp, earned: earned };
+  }
+
+  function visit(id) {
+    if (!ID_RE.test(id)) return;
+    data.recent = [{ id: id, at: today() }].concat(data.recent.filter(function (r) { return r.id !== id; })).slice(0, MAX_RECENT);
+    save();
+  }
+
+  /* Reads progress the site already saved before the Academy existed:
+     - Google Docs lessons: a lesson counts as done when all of its step check marks are checked.
+       (These are check marks students tick themselves, so they earn a smaller 30 XP.)
+     - Speed test personal best (typing-speedtest-best) becomes one typing record, once. */
+  function syncLegacy() {
+    if (!Cat) return;
+    var changed = false;
+    Cat.allLessons().forEach(function (l) {
+      if (!l.legacy || isDone(l.id)) return;
+      var list;
+      try { list = JSON.parse(localStorage.getItem(l.legacy + "-done") || "[]"); } catch (e) { list = []; }
+      if (Array.isArray(list) && list.length >= (l.steps || 10)) {
+        data.lessons[l.id] = { done: true, best: 100, tries: 1, first: today(), last: today() };
+        giveXp("lesson:" + l.id, 30);
+        changed = true;
+      }
+    });
+    if (!data.extra.importedSpeedBest) {
+      try {
+        var b = JSON.parse(localStorage.getItem("typing-speedtest-best") || "null");
+        if (isObj(b) && b.wpm) {
+          data.typing.history.unshift({ wpm: Math.round(num(b.wpm, 0, 250, 0)), accuracy: Math.round(num(b.accuracy, 0, 100, 0)),
+            seconds: 60, errors: 0, exercise: "speed-test (earlier best)", date: "", legacy: true });
+        }
+      } catch (e) {}
+      data.extra.importedSpeedBest = true;
+      changed = true;
+    }
+    if (checkAchievements().length) changed = true;
+    if (changed) save();
+  }
+
+  /* ---------- export / import / reset ---------- */
+  function exportFile() {
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "technology-academy-progress-" + today() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function importText(text) {
+    if (typeof text !== "string" || text.length > 500000) return { ok: false, msg: "That file is too large to be a progress file." };
+    var raw;
+    try { raw = JSON.parse(text); } catch (e) { return { ok: false, msg: "That file isn't a Technology Academy progress file (it couldn't be read)." }; }
+    if (!isObj(raw) || typeof raw.version !== "number" || !isObj(raw.lessons) || !isObj(raw.xp)) {
+      return { ok: false, msg: "That file isn't a Technology Academy progress file." };
+    }
+    if (raw.version > VERSION) return { ok: false, msg: "That file was saved by a newer version of the Academy. Refresh the page and try again." };
+    data = clean(raw);
+    checkAchievements();
+    save();
+    return { ok: true, msg: "Progress loaded: " + doneIds().length + " lessons and " + totalXp() + " XP." };
+  }
+  function reset() {
+    data = fresh();
+    data.extra.importedSpeedBest = true;   // don't re-import the old speed test best after a reset
+    save();
+  }
+
+  /* ---------- small achievement pop-up (does not block the lesson) ---------- */
+  var toastTimer = 0;
+  function toastSoon() { clearTimeout(toastTimer); toastTimer = setTimeout(showToasts, 300); }
+  function showToasts() {
+    if (!newlyEarned.length || !document.body) return;
+    var a = newlyEarned.shift();
+    var t = document.createElement("div");
+    t.setAttribute("role", "status");
+    t.className = "ac-toast";
+    t.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;max-width:320px;display:flex;gap:12px;align-items:center;" +
+      "background:#13233a;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);" +
+      "font:700 15px/1.3 'Nunito Sans',system-ui,sans-serif;border:2px solid #f5c431";
+    t.innerHTML = '<span style="font-size:28px" aria-hidden="true">🏅</span><span><small style="display:block;color:#f5c431;font-weight:800;letter-spacing:.04em">ACHIEVEMENT UNLOCKED</small></span>';
+    t.lastChild.appendChild(document.createTextNode(a.name));
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); if (newlyEarned.length) showToasts(); }, 4200);
+  }
+
+  window.Academy = {
+    VERSION: VERSION, ACHIEVEMENTS: ACHIEVEMENTS,
+    get: function () { return JSON.parse(JSON.stringify(data)); },
+    complete: complete, attempt: attempt, recordTyping: recordTyping, visit: visit,
+    isDone: isDone, totalXp: totalXp, doneIds: doneIds, bestTyping: bestTyping,
+    syncLegacy: syncLegacy, exportFile: exportFile, importText: importText, reset: reset,
+    onChange: function (fn) { listeners.push(fn); },
+    today: today, _clean: clean,
+    // "2026-12-03" -> "Dec 3, 2026" for display
+    fmtDate: function (s) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+      return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : (s || "");
+    }
+  };
+
+  // Keep in step with other tabs (e.g. a lesson finished in another tab).
+  window.addEventListener("storage", function (e) {
+    if (e.key === KEY) { data = load(); listeners.forEach(function (fn) { try { fn(); } catch (x) {} }); }
+  });
+
+  function boot() {
+    syncLegacy();
+    var id = document.body && document.body.getAttribute("data-academy-lesson");
+    if (id) visit(id);
+    // Google Docs lesson pages: re-check after each check mark so finishing the last step counts right away.
+    document.addEventListener("change", function (e) {
+      if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-done")) setTimeout(syncLegacy, 50);
+    });
+    if (newlyEarned.length) toastSoon();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();

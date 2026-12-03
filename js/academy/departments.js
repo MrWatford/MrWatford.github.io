@@ -1,0 +1,109 @@
+/* Mr. Watford's Technology Academy — department + lesson catalog.
+   One list used by the Academy homepage, the Progress Center, and "recommended next".
+
+   To add a finished lesson: add { id, title, url, level, minutes } to that department's
+   `lessons` list (url is relative to the typing/ folder). When a department's lessons work,
+   change its status from "soon" to "open" and give it a `url`.
+   Levels: 1 Beginner, 2 Apprentice, 3 Intermediate, 4 Advanced, 5 Master Challenge. */
+(function () {
+  "use strict";
+
+  // Simple line icons (24x24, drawn with stroke="currentColor").
+  var ICONS = {
+    keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/>',
+    doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>',
+    code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+    wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.3L3 18l3 3 6.4-6.3a4 4 0 0 0 5.3-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    sheet: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+    slides: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8M7 13l3-3 2 2 4-4"/>',
+    desktop: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 7h3v3H6zM6 12h3"/>',
+    brush: '<path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L11 15.8l-2.8-2.8z"/><path d="M8.2 13c-2 0-3.2 1.5-3.2 3.5 0 1.3-.8 2.3-2 2.5 1 1.4 2.8 2 4.5 2 2.5 0 4.3-1.9 4.3-4.2"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    shield: '<path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+    mail: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
+    building: '<path d="M4 21V5l8-3v19M12 8l8 3v10M2 21h20M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
+    rocket: '<path d="M5 15c-1.5 1.3-2 3.5-2 6 2.5 0 4.7-.5 6-2M9 15l-3-3c1-4 4.5-8.5 12-9 0 7.5-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/>'
+  };
+
+  var DEPARTMENTS = [
+    { id: "start", name: "Start Here", icon: "rocket", color: "#2f6fc4", status: "open",
+      url: "academy/start/parts-of-a-computer.html", levels: [1, 1], minutes: 15, hidden: true,
+      blurb: "Your first Academy lesson: the parts of a computer and what each one does.",
+      lessons: [
+        { id: "start-01", title: "Parts of a Computer", url: "academy/start/parts-of-a-computer.html", level: 1, minutes: 15 }
+      ] },
+
+    { id: "keyboarding", name: "Keyboarding Center", icon: "keyboard", color: "#1e7a4a", status: "open",
+      levels: [1, 3], minutes: 10,
+      blurb: "Typing games, the speed test, finger placement, and typing assignments.",
+      links: [
+        { label: "Typing games", url: "games.html" },
+        { label: "Speed test", url: "speed-test.html" },
+        { label: "How to type", url: "how-to-type.html" },
+        { label: "Assignments", url: "assignments.html" }
+      ],
+      plannedNote: "12 new exercises coming: accuracy, numbers, coding symbols, dictation, Scripture typing, and more.",
+      lessons: [] },
+
+    { id: "docs", name: "Google Docs Academy", icon: "doc", color: "#2f6fc4", status: "open",
+      url: "google-docs.html", levels: [1, 3], minutes: 40,
+      blurb: "Step-by-step formatting challenges with a live Before & After for each one.",
+      lessons: [
+        { id: "docs-01", title: "Sea Otter Formatting Challenge", url: "sea-otter-formatting.html", level: 1, minutes: 40, legacy: "dc-sea-otter-formatting" },
+        { id: "docs-02", title: "Cheeto's Care Chart", url: "cheeto-care-chart.html", level: 2, minutes: 40, legacy: "dc-cheeto-care-chart" },
+        { id: "docs-03", title: "Lost on Dauphin Island", url: "dauphin-island.html", level: 2, minutes: 45, legacy: "dc-dauphin-island" },
+        { id: "docs-04", title: "Write the Principal", url: "write-the-principal.html", level: 2, minutes: 45, legacy: "dc-write-the-principal" },
+        { id: "docs-05", title: "Lighthouse Science Fair Program", url: "science-fair-program.html", level: 3, minutes: 50, legacy: "dc-science-fair-program" },
+        { id: "docs-06", title: "Breaking News!", url: "breaking-news.html", level: 3, minutes: 45, legacy: "dc-breaking-news" }
+      ] },
+
+    { id: "coding", name: "Coding Academy", icon: "code", color: "#6b3fd6", status: "soon", levels: [1, 5], minutes: 30, planned: 15,
+      blurb: "Program a robot with blocks, then build real web pages with HTML, CSS, and JavaScript." },
+    { id: "repair", name: "Watford Tech Repair", icon: "wrench", color: "#c25e12", status: "soon", levels: [1, 5], minutes: 20, planned: 15,
+      blurb: "Be a junior IT technician: read service tickets and fix pretend computers." },
+    { id: "sheets", name: "Google Sheets Academy", icon: "sheet", color: "#1e8e3e", status: "soon", levels: [1, 4], minutes: 40, planned: 12,
+      blurb: "Budgets, inventories, formulas, and charts with starter spreadsheets." },
+    { id: "slides", name: "Google Slides Academy", icon: "slides", color: "#d9a90f", ink: "#3d2e00", status: "soon", levels: [1, 4], minutes: 40, planned: 12,
+      blurb: "Design clear, good-looking presentations, from first slide to final project." },
+    { id: "desktop", name: "Watford OS Learning Lab", icon: "desktop", color: "#0f6c8c", status: "soon", levels: [1, 4], minutes: 20, planned: 12,
+      blurb: "A pretend computer desktop for practicing folders, files, the recycle bin, and shortcuts." },
+    { id: "studio", name: "Creative Studio", icon: "brush", color: "#c2185b", status: "soon", levels: [1, 5], minutes: 30, planned: 15,
+      blurb: "Photo editing and graphic design: crop, adjust colors, use layers, design posters." },
+    { id: "hardware", name: "PC Building Lab", icon: "chip", color: "#455a64", status: "soon", levels: [1, 5], minutes: 30, planned: 12,
+      blurb: "Learn every computer part, then build working computers on a budget." },
+    { id: "cyber", name: "Cybersecurity Academy", icon: "shield", color: "#00796b", status: "soon", levels: [1, 4], minutes: 20, planned: 14,
+      blurb: "Spot phishing emails, fake websites, and weak passwords in safe practice cases." },
+    { id: "mail", name: "Email & Communication", icon: "mail", color: "#3949ab", status: "soon", levels: [1, 3], minutes: 20, planned: 10,
+      blurb: "Write professional emails in a pretend mail app (nothing is really sent)." },
+    { id: "research", name: "Digital Research Lab", icon: "search", color: "#5d4037", status: "soon", levels: [1, 4], minutes: 25, planned: 10,
+      blurb: "Search smart, check sources, cite your work, and fact-check AI answers." },
+    { id: "career", name: "Technology Career Simulator", icon: "building", color: "#22303f", status: "soon", levels: [2, 5], minutes: 30, planned: 8,
+      blurb: "Work at Watford Technology Corporation and try eight technology careers." },
+
+    { id: "progress", name: "Progress & Achievements", icon: "trophy", color: "#b8860b", status: "open",
+      url: "academy/progress.html", levels: null, minutes: null,
+      blurb: "Your lessons, experience points, typing records, and badges on this device.",
+      lessons: [] }
+  ];
+
+  var LEVEL_NAMES = ["", "Beginner", "Apprentice", "Intermediate", "Advanced", "Master Challenge"];
+
+  // Every finished lesson in suggested order (used for "recommended next").
+  function allLessons() {
+    var out = [];
+    DEPARTMENTS.forEach(function (d) {
+      (d.lessons || []).forEach(function (l) { out.push(Object.assign({ dept: d.id, deptName: d.name }, l)); });
+    });
+    return out;
+  }
+  function find(id) {
+    return allLessons().filter(function (l) { return l.id === id; })[0] || null;
+  }
+  function icon(name, cls) {
+    return '<svg class="' + (cls || "ac-icon") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || "") + "</svg>";
+  }
+
+  window.AcademyCatalog = { DEPARTMENTS: DEPARTMENTS, LEVEL_NAMES: LEVEL_NAMES, allLessons: allLessons, find: find, icon: icon };
+})();
