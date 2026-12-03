@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parts of a Computer | Technology Academy | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css?v=sg2">
+  <link rel="stylesheet" href="../../../css/academy.css?v=1">
+</head>
+<body data-academy-lesson="start-01" data-tips="Click a part of the computer to learn what it does.|Input goes IN to the computer. Output comes OUT.|Stuck? Use the hint, or start the activity over.">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../../index.html">Home</a></li>
+          <li><a href="../../index.html" aria-current="page">Typing</a></li>
+          <li><a href="../../../science/index.html">Science</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-body ls-page">
+    <div class="container">
+      <div id="lesson"></div>
+      <noscript><p class="panel panel-body">This lesson needs JavaScript turned on.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../../index.html">
+          <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="../../index.html">Technology Academy</a></li>
+          <li><a href="../../../science/index.html">Science Experiments</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Academy progress is saved only in this browser on this device.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <!-- The desk drawing used by the guided activity (copied into the page when it starts). -->
+  <template id="desk-art">
+    <svg class="pc-desk" viewBox="0 0 780 380" role="group" aria-label="A computer desk. Each part can be selected.">
+      <rect x="0" y="0" width="780" height="310" fill="#eef3fa"/>
+      <path d="M0 40h780" stroke="#dde6f2" stroke-width="2"/>
+      <rect x="0" y="310" width="780" height="18" fill="#c98a4b"/>
+      <rect x="0" y="328" width="780" height="52" fill="#a86f38"/>
+
+      <g class="pc-part" data-part="printer" tabindex="0" role="button" aria-label="Printer">
+        <rect x="40" y="222" width="85" height="18" fill="#fff" stroke="#9aa0a6" stroke-width="2"/>
+        <rect x="20" y="236" width="125" height="74" rx="8" fill="#e8eaed" stroke="#9aa0a6" stroke-width="2"/>
+        <rect x="35" y="268" width="95" height="6" rx="2" fill="#5f6368"/>
+        <rect x="45" y="272" width="75" height="22" fill="#fff" stroke="#c5c9ce"/>
+        <path d="M54 280h50M54 286h36" stroke="#9aa0a6" stroke-width="2"/>
+        <circle cx="128" cy="252" r="5" fill="#34a853"/>
+      </g>
+
+      <g class="pc-part" data-part="speakers" tabindex="0" role="button" aria-label="Speakers">
+        <rect x="160" y="200" width="44" height="110" rx="8" fill="#2b2f33"/>
+        <circle cx="182" cy="228" r="10" fill="#4a5056"/><circle cx="182" cy="275" r="15" fill="#4a5056"/><circle cx="182" cy="275" r="6" fill="#2b2f33"/>
+        <rect x="214" y="200" width="44" height="110" rx="8" fill="#2b2f33"/>
+        <circle cx="236" cy="228" r="10" fill="#4a5056"/><circle cx="236" cy="275" r="15" fill="#4a5056"/><circle cx="236" cy="275" r="6" fill="#2b2f33"/>
+      </g>
+
+      <g class="pc-part" data-part="monitor" tabindex="0" role="button" aria-label="Monitor">
+        <rect x="415" y="250" width="30" height="42" fill="#3b4045"/>
+        <rect x="370" y="288" width="120" height="12" rx="4" fill="#3b4045"/>
+        <rect x="280" y="62" width="300" height="190" rx="10" fill="#2b2f33"/>
+        <rect x="292" y="74" width="276" height="166" rx="3" fill="#dbe9fb"/>
+        <rect x="292" y="74" width="276" height="16" fill="#2f6fc4"/>
+        <rect x="306" y="102" width="110" height="70" rx="4" fill="#fff"/>
+        <path d="M316 116h80M316 128h90M316 140h70M316 152h84" stroke="#b8c6d9" stroke-width="5" stroke-linecap="round"/>
+        <rect x="430" y="102" width="124" height="120" rx="4" fill="#fff"/>
+        <path d="M444 200l26-34 20 22 14-14 36 26z" fill="#7cc48f"/><circle cx="520" cy="128" r="10" fill="#f5c431"/>
+      </g>
+
+      <g class="pc-part" data-part="webcam" tabindex="0" role="button" aria-label="Webcam">
+        <rect x="410" y="44" width="40" height="20" rx="9" fill="#222"/>
+        <circle cx="430" cy="54" r="5.5" fill="#3d7fd6"/><circle cx="428" cy="52" r="1.6" fill="#fff"/>
+      </g>
+
+      <g class="pc-part" data-part="keyboard" tabindex="0" role="button" aria-label="Keyboard">
+        <rect x="300" y="302" width="260" height="26" rx="5" fill="#e3e5e8" stroke="#9aa0a6" stroke-width="2"/>
+        <path d="M310 309h240M310 315h240M310 321h240" stroke="#b9bec4" stroke-width="3" stroke-dasharray="11 3"/>
+      </g>
+
+      <g class="pc-part" data-part="mouse" tabindex="0" role="button" aria-label="Mouse">
+        <path d="M604 296c10-30 20-50 46-60" fill="none" stroke="#5f6368" stroke-width="2"/>
+        <ellipse cx="600" cy="312" rx="14" ry="18" fill="#e3e5e8" stroke="#9aa0a6" stroke-width="2"/>
+        <path d="M600 294v12" stroke="#9aa0a6" stroke-width="2"/>
+      </g>
+
+      <g class="pc-part" data-part="case" tabindex="0" role="button" aria-label="Computer case">
+        <rect x="640" y="96" width="118" height="214" rx="8" fill="#3a4148"/>
+        <rect x="650" y="106" width="98" height="194" rx="4" fill="#2f353b"/>
+        <circle cx="699" cy="132" r="10" fill="none" stroke="#7fd1ff" stroke-width="3"/><path d="M699 124v8" stroke="#7fd1ff" stroke-width="3"/>
+        <rect x="676" y="156" width="14" height="6" rx="1" fill="#1b1f23"/><rect x="708" y="156" width="14" height="6" rx="1" fill="#1b1f23"/>
+        <path d="M662 210h74M662 222h74M662 234h74M662 246h74M662 258h74M662 270h74" stroke="#454c54" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <g class="pc-labels" aria-hidden="true"></g>
+    </svg>
+  </template>
+
+  <script src="../../../js/site.js"></script>
+  <script src="../../../js/academy/departments.js?v=1"></script>
+  <script src="../../../js/academy/progress.js?v=1"></script>
+  <script src="../../../js/academy/lesson.js?v=1"></script>
+  <script>
+  (function () {
+    "use strict";
+    // Each part: name, plain-words job, and where its label goes on the drawing.
+    var PARTS = {
+      monitor:  { name: "Monitor",       job: "the screen that shows you words, pictures, and videos", x: 430, y: 270, type: "Output" },
+      keyboard: { name: "Keyboard",      job: "the keys you press to type letters, numbers, and commands", x: 430, y: 348, type: "Input" },
+      mouse:    { name: "Mouse",         job: "moves the pointer on the screen and clicks things", x: 600, y: 348, type: "Input" },
+      "case":   { name: "Computer case", job: "the box that holds the CPU, memory, and storage — the real \"computer\"", x: 699, y: 86, type: "Holds the processing parts" },
+      speakers: { name: "Speakers",      job: "play sounds, music, and voices", x: 209, y: 190, type: "Output" },
+      printer:  { name: "Printer",       job: "puts your document onto paper", x: 82, y: 212, type: "Output" },
+      webcam:   { name: "Webcam",        job: "a small camera that sends video into the computer", x: 430, y: 34, type: "Input" }
+    };
+    var ORDER = ["monitor", "keyboard", "mouse", "case", "speakers", "printer", "webcam"];
+
+    function addLabel(svg, key) {
+      var p = PARTS[key], g = svg.querySelector(".pc-labels");
+      var NS = "http://www.w3.org/2000/svg";
+      var w = p.name.length * 8.6 + 18;
+      var r = document.createElementNS(NS, "rect");
+      r.setAttribute("x", p.x - w / 2); r.setAttribute("y", p.y - 14); r.setAttribute("width", w); r.setAttribute("height", 24);
+      r.setAttribute("rx", 12); r.setAttribute("class", "pc-tag");
+      var t = document.createElementNS(NS, "text");
+      t.setAttribute("x", p.x); t.setAttribute("y", p.y + 3); t.setAttribute("text-anchor", "middle"); t.setAttribute("class", "pc-tag-t");
+      t.textContent = p.name;
+      g.appendChild(r); g.appendChild(t);
+    }
+
+    /* ---------- Guided practice: find each part on the desk ---------- */
+    function findParts(el, api) {
+      el.innerHTML = '<div class="pc-prompt" aria-live="polite"></div><div class="pc-wrap"></div><p class="pc-count"></p>';
+      var svg = document.getElementById("desk-art").content.firstElementChild.cloneNode(true);
+      el.querySelector(".pc-wrap").appendChild(svg);
+      var promptEl = el.querySelector(".pc-prompt"), countEl = el.querySelector(".pc-count");
+      var i = 0, misses = 0, firstTry = 0;
+      function ask() {
+        if (i >= ORDER.length) {
+          promptEl.innerHTML = "🎉 You found all " + ORDER.length + " parts!";
+          countEl.textContent = "Found on the first try: " + firstTry + " of " + ORDER.length + ". Click any part to read about it again.";
+          api.feedback(true, "Every part is labeled. Notice that the keyboard, mouse, and webcam send information <em>into</em> the computer, and the monitor, speakers, and printer send it <em>out</em>.");
+          api.done(firstTry / ORDER.length * 100);
+          return;
+        }
+        var p = PARTS[ORDER[i]];
+        misses = 0;
+        promptEl.innerHTML = "<b>Step " + (i + 1) + " of " + ORDER.length + ":</b> Find the <b>" + p.name.toLowerCase() + "</b> — " + p.job + ".";
+        countEl.textContent = "Click it, or press Tab to move between parts and Enter to choose.";
+      }
+      function pick(key) {
+        var p = PARTS[key];
+        if (i >= ORDER.length) { api.feedback(true, "<b>" + p.name + "</b>: " + p.job + "."); return; }
+        var want = ORDER[i];
+        if (key === want) {
+          if (misses === 0) firstTry++;
+          svg.querySelector('[data-part="' + key + '"]').classList.add("found");
+          svg.querySelectorAll(".pc-part.hinted").forEach(function (x) { x.classList.remove("hinted"); });
+          addLabel(svg, key);
+          api.hint(null);
+          api.feedback(true, "Yes! That's the <b>" + p.name.toLowerCase() + "</b>. It " + (p.type === "Input" ? "is an <b>input</b> device." : p.type === "Output" ? "is an <b>output</b> device." : "holds the parts that do the thinking."));
+          i++;
+          ask();
+        } else if (svg.querySelector('[data-part="' + key + '"]').classList.contains("found")) {
+          api.feedback(false, "You already found the " + p.name.toLowerCase() + ". Look for the <b>" + PARTS[want].name.toLowerCase() + "</b>.");
+        } else {
+          misses++;
+          api.feedback(false, "That's the <b>" + p.name.toLowerCase() + "</b> — " + p.job + ". Keep looking for the <b>" + PARTS[want].name.toLowerCase() + "</b>.");
+          if (misses >= 2) {
+            svg.querySelector('[data-part="' + want + '"]').classList.add("hinted");
+            api.hint("The " + PARTS[want].name.toLowerCase() + " is glowing now.");
+          }
+        }
+      }
+      svg.querySelectorAll(".pc-part").forEach(function (g) {
+        g.addEventListener("click", function () { pick(g.getAttribute("data-part")); });
+        g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(g.getAttribute("data-part")); } });
+      });
+      ask();
+    }
+
+    /* ---------- Challenge: sort devices into Input / Output / Both ---------- */
+    var DEVICES = [
+      { name: "Keyboard", ic: "⌨️", type: "Input", why: "You press keys to send letters INTO the computer." },
+      { name: "Monitor", ic: "🖥️", type: "Output", why: "It shows you what the computer made. Information comes OUT." },
+      { name: "Microphone", ic: "🎙️", type: "Input", why: "It sends your voice INTO the computer." },
+      { name: "Printer", ic: "🖨️", type: "Output", why: "It puts the computer's work OUT onto paper." },
+      { name: "Mouse", ic: "🖱️", type: "Input", why: "Moving and clicking sends directions INTO the computer." },
+      { name: "Headphones", ic: "🎧", type: "Output", why: "Sound comes OUT of the computer to your ears." },
+      { name: "Webcam", ic: "📷", type: "Input", why: "It sends video INTO the computer." },
+      { name: "Speakers", ic: "🔊", type: "Output", why: "Sound comes OUT of the computer." },
+      { name: "Touchscreen", ic: "📱", type: "Both", why: "You touch it to give input, and it shows output on the same screen." }
+    ];
+    function sortDevices(el, api) {
+      var picks = {}, checks = 0, firstScore = null;
+      el.innerHTML = '<div class="io-legend"><span><b>Input</b> = information goes INTO the computer</span><span><b>Output</b> = information comes OUT of the computer</span><span><b>Both</b> = does both jobs</span></div><ul class="io-list"></ul><div class="ls-row"><button type="button" class="btn io-check">Check my sorting</button></div>';
+      var list = el.querySelector(".io-list");
+      DEVICES.forEach(function (d, di) {
+        var li = document.createElement("li");
+        li.className = "io-item";
+        li.innerHTML = '<span class="io-name"><span aria-hidden="true">' + d.ic + "</span> " + d.name + '</span><span class="io-btns" role="group" aria-label="Sort the ' + d.name.toLowerCase() + '"></span><span class="io-why"></span>';
+        ["Input", "Output", "Both"].forEach(function (t) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "io-btn"; b.textContent = t; b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () {
+            picks[di] = t;
+            li.querySelectorAll(".io-btn").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            li.classList.remove("right", "wrong"); li.querySelector(".io-why").textContent = "";
+          });
+          li.querySelector(".io-btns").appendChild(b);
+        });
+        list.appendChild(li);
+      });
+      el.querySelector(".io-check").addEventListener("click", function () {
+        var missing = DEVICES.filter(function (d, di) { return !picks[di]; }).length;
+        if (missing) { api.feedback(false, "Sort every device first. " + missing + " still need an answer."); return; }
+        checks++;
+        var right = 0;
+        list.querySelectorAll(".io-item").forEach(function (li, di) {
+          var ok = picks[di] === DEVICES[di].type;
+          if (ok) right++;
+          li.classList.toggle("right", ok); li.classList.toggle("wrong", !ok);
+          li.querySelector(".io-why").textContent = ok ? "✓" : DEVICES[di].why;
+        });
+        if (firstScore === null) firstScore = right / DEVICES.length * 100;
+        if (right === DEVICES.length) {
+          api.feedback(true, "All " + DEVICES.length + " sorted correctly" + (checks === 1 ? " on the first try!" : "!") + " The touchscreen is the tricky one: it is input AND output.");
+          api.done(firstScore);
+        } else {
+          api.feedback(false, right + " of " + DEVICES.length + " are right. Read the red notes, fix those, and check again.");
+          if (checks >= 2) api.hint("Ask yourself: does this device send something INTO the computer, or does the computer send something OUT to it?");
+        }
+      });
+    }
+
+    AcademyLesson.start({
+      id: "start-01", dept: "Start Here", title: "Parts of a Computer",
+      level: 1, minutes: 15, xp: 50, passCheck: 70,
+      back: { title: "Technology Academy", url: "../../index.html" },
+      progressUrl: "../progress.html",
+      objectives: [
+        "Name the main parts of a desktop computer.",
+        "Explain the difference between input and output devices.",
+        "Tell the difference between memory (RAM) and storage."
+      ],
+      vocab: [
+        ["Hardware", "The parts of a computer you can touch."],
+        ["Software", "The programs and apps that tell the hardware what to do."],
+        ["Input device", "Sends information into the computer (keyboard, mouse)."],
+        ["Output device", "Shows or plays what the computer made (monitor, speakers)."],
+        ["CPU", "The processor: the chip that follows instructions. Often called the computer's \"brain.\""],
+        ["RAM (memory)", "Short-term space for what you're working on right now. It empties when the power goes off."],
+        ["Storage", "Long-term space (an SSD or hard drive) that keeps your files even when the computer is off."],
+        ["Peripheral", "A device plugged into the computer, like a printer or webcam."]
+      ],
+      intro:
+        "<h3>Every computer does four jobs</h3>" +
+        "<p>A computer might be a desktop, a laptop, a Chromebook, or a tablet, but they all work the same basic way. " +
+        "You give it <b>input</b>, the <b>CPU</b> processes it, the computer gives you <b>output</b>, and anything you save goes into <b>storage</b>.</p>" +
+        "<p>On a desktop computer, the CPU, memory, and storage live inside the <b>computer case</b> (the tall box). The monitor is just the screen! " +
+        "On a laptop or Chromebook, all of those parts are packed inside the body under the keyboard.</p>",
+      example:
+        '<figure class="ls-figure"><svg viewBox="0 0 720 170" role="img" aria-label="Diagram: You press the K key (input), the CPU decides what to do (processing), the letter K appears on the monitor (output), and saving puts the file on the storage drive.">' +
+        '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fc4"/></marker></defs>' +
+        '<g font-family="Nunito Sans, sans-serif" text-anchor="middle">' +
+        '<rect x="10" y="20" width="170" height="90" rx="14" fill="#e3edfa" stroke="#2f6fc4" stroke-width="2"/><text x="95" y="50" font-weight="800" font-size="17" fill="#163d24">1. INPUT</text><text x="95" y="76" font-size="14" fill="#222a24">You press the</text><text x="95" y="96" font-size="14" fill="#222a24">K key</text>' +
+        '<rect x="275" y="20" width="170" height="90" rx="14" fill="#fff8e1" stroke="#d9a90f" stroke-width="2"/><text x="360" y="50" font-weight="800" font-size="17" fill="#163d24">2. PROCESSING</text><text x="360" y="76" font-size="14" fill="#222a24">The CPU decides</text><text x="360" y="96" font-size="14" fill="#222a24">what to do</text>' +
+        '<rect x="540" y="20" width="170" height="90" rx="14" fill="#e6f2e9" stroke="#2e7d4a" stroke-width="2"/><text x="625" y="50" font-weight="800" font-size="17" fill="#163d24">3. OUTPUT</text><text x="625" y="76" font-size="14" fill="#222a24">The letter K shows</text><text x="625" y="96" font-size="14" fill="#222a24">on the monitor</text>' +
+        '<path d="M184 65h86M449 65h86" stroke="#2f6fc4" stroke-width="3" marker-end="url(#arr)"/>' +
+        '<path d="M360 112v26" stroke="#2f6fc4" stroke-width="3" marker-end="url(#arr)"/>' +
+        '<text x="360" y="162" font-weight="800" font-size="15" fill="#163d24">4. STORAGE: click Save, and the file is kept on the drive</text>' +
+        "</g></svg><figcaption>Typing one letter uses input, processing, and output. Saving uses storage.</figcaption></figure>",
+      practice: [
+        { kind: "guided", title: "Find the parts", intro: "Mr. Watford's desk has seven computer parts. Find each one he asks for. If you pick the wrong part, you'll learn what it is.", mount: findParts },
+        { kind: "challenge", title: "Input or output?", intro: "Sort each device. No pictures to help this time, so think about which way the information travels.", mount: sortDevices }
+      ],
+      check: [
+        { q: "Which part is often called the computer's \"brain\" because it follows instructions?", choices: ["The monitor", "The CPU", "The mouse", "The speakers"], answer: 1,
+          why: "The CPU (processor) follows the instructions. On a desktop it is inside the computer case." },
+        { q: "Which of these is an OUTPUT device?", choices: ["Keyboard", "Microphone", "Printer", "Mouse"], answer: 2,
+          why: "A printer takes what the computer made and puts it out onto paper." },
+        { q: "Which of these is an INPUT device?", choices: ["Speakers", "Webcam", "Monitor", "Headphones"], answer: 1,
+          why: "A webcam sends video into the computer." },
+        { q: "You save an essay and turn the computer off. Where is the essay kept?", choices: ["In RAM (memory)", "On the monitor", "On the storage drive", "In the mouse"], answer: 2,
+          why: "Storage (an SSD or hard drive) keeps files when the power is off. RAM empties when the computer shuts down." },
+        { q: "Why is a touchscreen called BOTH input and output?", choices: ["It is very expensive", "You touch it to give directions, and it shows you pictures", "It has speakers inside", "It only works with a mouse"], answer: 1,
+          why: "Touching sends input; the screen shows output. One device does both jobs." },
+        { q: "A friend points at the monitor and says, \"That's the computer.\" What's a better answer?", choices: ["They're right. The monitor does all the work.", "The monitor only shows the picture. The processing parts are inside the computer case.", "The keyboard is the real computer.", "The printer is the real computer."], answer: 1,
+          why: "On a desktop, the CPU, memory, and storage are inside the case. The monitor is an output device." }
+      ]
+    });
+  })();
+  </script>
+</body>
+</html>
