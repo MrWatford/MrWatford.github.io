@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watford OS Learning Lab | Technology Academy | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css?v=sg2">
+  <link rel="stylesheet" href="../../../css/academy.css?v=2">
+  <link rel="stylesheet" href="../../../css/watford-os.css?v=1">
+</head>
+<body data-tips="Right-click anything to see what you can do with it.|Ctrl+Z undoes your last change.|Deleted files wait in the Recycle Bin until it is emptied.">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../../index.html">Home</a></li>
+          <li><a href="../../index.html" aria-current="page">Typing</a></li>
+          <li><a href="../../../science/index.html">Science</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-body ls-page">
+    <div class="container">
+      <div class="panel ls-head">
+        <p class="panel-head"><span class="ic" aria-hidden="true">🖥️</span> Technology Academy</p>
+        <div class="panel-body">
+          <p class="breadcrumb"><a href="../../index.html">← Technology Academy</a></p>
+          <h1>Watford OS Learning Lab</h1>
+          <p class="lead">Practice on a pretend computer: folders, files, the Recycle Bin, ZIP folders, and keyboard shortcuts. Twelve missions take you from your first click to organizing a whole office computer.</p>
+          <p class="ls-meta"><span class="ls-chip">12 missions</span><span class="ls-chip">Levels 1–5</span><span class="ls-chip" id="om-progress">0 of 12 done</span></p>
+        </div>
+      </div>
+
+      <section class="panel" aria-labelledby="om-how">
+        <h2 class="panel-head" id="om-how"><span class="ic" aria-hidden="true">🧭</span> How the lab works</h2>
+        <div class="panel-body">
+          <ul class="ls-goals">
+            <li>Each mission gives you a job and a checklist. Goals tick off the moment you finish them.</li>
+            <li>Everything happens on a <b>pretend computer</b> inside this page. It can't see or change the files on your real computer.</li>
+            <li>Mistakes are OK! Use <b>Ctrl+Z</b> to undo, or <b>Reset computer</b> to start the mission over. Your pretend computer is saved in this browser if you leave and come back.</li>
+            <li>Finish the mission, then pass a quick 3-question skills check to complete it.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="ac-section-h"><h2>Missions</h2><p><a href="sandbox.html">Or just explore in the free-play sandbox →</a></p></div>
+      <div class="om-list" id="om-list"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../../index.html">
+          <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="../../index.html">Technology Academy</a></li>
+          <li><a href="../../../science/index.html">Science Experiments</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Academy progress is saved only in this browser on this device.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script src="../../../js/site.js"></script>
+  <script src="../../../js/academy/departments.js?v=2"></script>
+  <script src="../../../js/academy/progress.js?v=2"></script>
+  <script src="../../../js/academy/watford-os/fs.js?v=1"></script>
+  <script src="../../../js/academy/watford-os/missions.js?v=1"></script>
+  <script>
+  (function () {
+    var LV = ["", "Beginner", "Apprentice", "Intermediate", "Advanced", "Master Challenge"];
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function render() {
+      var done = 0;
+      document.getElementById("om-list").innerHTML = WatfordMissions.list.map(function (m) {
+        var ok = window.Academy && Academy.isDone(m.id); if (ok) done++;
+        return '<a class="om-card' + (ok ? " done" : "") + '" href="mission.html?m=' + m.n + '">' + (ok ? '<span class="badge">✓ Done</span>' : "") +
+          '<span class="n">MISSION ' + m.n + "</span><h3>" + esc(m.title) + "</h3><p>" + esc(m.task) + '</p><span class="ac-meta"><span class="ac-chip">Level ' + m.level + ": " + LV[m.level] + '</span><span class="ac-chip">⏱ ~' + m.minutes + ' min</span><span class="ac-chip">⭐ ' + m.xp + " XP</span></span></a>";
+      }).join("");
+      document.getElementById("om-progress").textContent = done + " of " + WatfordMissions.list.length + " done";
+    }
+    render();
+    if (window.Academy) Academy.onChange(render);
+  })();
+  </script>
+</body>
+</html>
