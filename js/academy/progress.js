@@ -137,9 +137,9 @@
       rule: "Close 10 Watford Tech Repair tickets.", progress: function () { return [Math.min(10, countDone("repair-")), 10]; } },
     { id: "file-management-specialist", name: "File Management Specialist", cat: "File Management", icon: "desktop",
       rule: "Finish 6 Watford OS Learning Lab missions.", progress: function () { return [Math.min(6, countDone("desktop-")), 6]; } },
-    { id: "spreadsheet-apprentice", name: "Spreadsheet Apprentice", cat: "Google Workspace", icon: "sheet", soon: true,
+    { id: "spreadsheet-apprentice", name: "Spreadsheet Apprentice", cat: "Google Workspace", icon: "sheet",
       rule: "Finish 3 Google Sheets lessons.", progress: function () { return [Math.min(3, countDone("sheets-")), 3]; } },
-    { id: "presentation-designer", name: "Presentation Designer", cat: "Google Workspace", icon: "slides", soon: true,
+    { id: "presentation-designer", name: "Presentation Designer", cat: "Google Workspace", icon: "slides",
       rule: "Finish 3 Google Slides lessons.", progress: function () { return [Math.min(3, countDone("slides-")), 3]; } }
   ];
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
