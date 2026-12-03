@@ -16,7 +16,7 @@
      back: { title, url }, prev: { title, url }, next: { title, url }
    });
 
-   Inside mount(el, api):
+   Inside mount(el, api, ctx):   (ctx.restart is true when the student chose "Start this activity over")
      api.done(score)          activity finished (score 0–100); unlocks the next stage
      api.feedback(ok, text)   green/red message explaining why
      api.hint(text)           shows a hint box (api.hint(null) hides it)
@@ -174,13 +174,13 @@
           fb.innerHTML = (ok ? "✅ " : "💡 ") + text;
         },
         hint: function (text) { hint.hidden = !text; hint.innerHTML = text ? "<strong>Hint:</strong> " + text : ""; },   // api.hint(null) hides it
-        restart: function () { build(); }
+        restart: function () { build(true); }
       };
-      function build() {
+      function build(isRestart) {
         actEl.innerHTML = ""; fb.className = "ls-feedback"; fb.textContent = ""; hint.hidden = true;
-        s.p.mount(actEl, api);
+        s.p.mount(actEl, api, { restart: !!isRestart });
       }
-      restartBtn.addEventListener("click", build);
+      restartBtn.addEventListener("click", function () { build(true); });
       build();
     }
 
