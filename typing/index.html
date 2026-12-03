@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Typing Classroom | Mr. Watford</title>
+  <title>Technology Academy | Mr. Watford</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=sg2">
+  <link rel="stylesheet" href="../css/academy.css?v=1">
 </head>
 <body data-tc="hub" data-tips="Keep your eyes on the screen, not your hands!|Sit up straight with your feet flat on the floor.|Accuracy first. Speed comes with practice!">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,11 +36,12 @@
     <section class="scene-hero wall">
       <div class="container scene-grid">
         <div class="panel title-card">
-          <p class="panel-head"><span class="ic" aria-hidden="true">⌨️</span> 7th Grade Typing</p>
+          <p class="panel-head"><span class="ic" aria-hidden="true">⌨️</span> 7th Grade Typing &amp; Technology</p>
           <div class="panel-body">
             <p class="breadcrumb"><a href="../index.html">← Classroom</a></p>
-            <h1>Typing Classroom</h1>
-            <p class="lead">Study guides, typing assignments, a speed test, and games, all in one place.</p>
+            <h1>Mr. Watford's Technology Academy</h1>
+            <ul class="ac-slogan" aria-label="Academy motto"><li>Learn.</li><li>Practice.</li><li>Create.</li><li>Problem-Solve.</li></ul>
+            <p class="lead">Typing, Google Docs, and hands-on computer skills you'll use for the rest of your life, all in one place.</p>
             <p class="caption"><span class="caption-tag">Mr. Watford</span>Fingers on the home row? Let's see how fast you can type!</p>
           </div>
         </div>
@@ -67,8 +69,6 @@
     </section>
 
     <div class="page-body">
-
-    <div class="page-body">
       <div class="container">
         <!-- ===== THIS WEEK board: edit the sticky notes (<li>) below. 1 to 3 notes looks best. ===== -->
         <section class="tc-board" aria-labelledby="tc-week-h">
@@ -79,7 +79,12 @@
           </ul>
         </section>
 
+        <!-- ===== YOUR PROGRESS (filled in by js/academy/home.js) ===== -->
+        <section class="ac-summary" id="ac-summary" aria-labelledby="ac-sum-h" hidden></section>
+        <a class="ac-start" id="ac-start" href="academy/start/parts-of-a-computer.html" hidden></a>
+
         <!-- ===== THE ROOMS ===== -->
+        <div class="ac-section-h"><h2>Today's classroom</h2><p>Assignments, study guides, and games</p></div>
         <div class="tc-rooms">
           <a class="tc-room study" href="study-guides.html">
             <div class="tc-room-top" aria-hidden="true">📚</div>
@@ -125,6 +130,12 @@
           </a>
         </div>
 
+        <!-- ===== ACADEMY DEPARTMENTS (cards come from js/academy/departments.js) ===== -->
+        <div class="ac-section-h"><h2 id="ac-depts-h">Academy departments</h2><p id="ac-depts-sub">More departments open as they are finished</p></div>
+        <div class="ac-depts" id="ac-depts" aria-labelledby="ac-depts-h"></div>
+
+        <div class="ac-section-h"><h2 id="ac-badges-h">Achievements</h2><p><a href="academy/progress.html#achievements">See all achievements →</a></p></div>
+        <div class="ac-badges" id="ac-badges" aria-labelledby="ac-badges-h"></div>
       </div>
     </div>
   </main>
@@ -141,7 +152,7 @@
       <nav aria-label="Footer">
         <h2>Explore</h2>
         <ul>
-          <li><a href="index.html">Typing Classroom</a></li>
+          <li><a href="index.html">Technology Academy</a></li>
           <li><a href="../science/index.html">Science Experiments</a></li>
           <li><a href="../math/index.html">Pre-Algebra Help</a></li>
           <li><a href="../arcade/index.html">Arcade</a></li>
@@ -159,6 +170,9 @@
   <script src="../js/site.js"></script>
   <script src="../js/typing-box.js?v=2"></script>
   <script src="../js/typing-assignments.js?v=9"></script>
-  <script src="../js/typing-classroom.js?v=4"></script>
+  <script src="../js/typing-classroom.js?v=5"></script>
+  <script src="../js/academy/departments.js?v=1"></script>
+  <script src="../js/academy/progress.js?v=1"></script>
+  <script src="../js/academy/home.js?v=1"></script>
 </body>
 </html>
