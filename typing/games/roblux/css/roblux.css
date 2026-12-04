@@ -147,6 +147,8 @@ kbd { display: inline-block; min-width: 30px; padding: 3px 8px; border-radius: 8
 .xpbar i { display: block; height: 100%; background: var(--teal); width: 0; transition: width .4s; }
 .hud-obj { position: absolute; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); max-width: min(560px, 60vw); background: rgba(13, 22, 48, .78); padding: 9px 18px; border-radius: 16px; font-size: 16px; text-align: center; border-left: 4px solid var(--orange); }
 .hud-obj:empty { display: none; }
+.hud-obj { white-space: pre-line; }
+.hud-obj.multi { text-align: left; line-height: 1.45; }
 .hud-tr { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; display: flex; gap: 8px; }
 .round { width: 52px; height: 52px; border-radius: 16px; background: rgba(13, 22, 48, .8); font-size: 20px; display: grid; place-items: center; line-height: 1; }
 .round span { font-size: 10px; display: block; margin-top: -8px; color: var(--muted); }
