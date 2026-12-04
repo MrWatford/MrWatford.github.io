@@ -209,3 +209,11 @@ html.big-text { font-size: 118%; }
 html.big-text .hud-obj, html.big-text .toast, html.big-text .prompt, html.big-text .panel p, html.big-text .mbtn, html.big-text .btn { font-size: 1.15em; }
 html.big-text .set-row label { font-size: 18px; }
 @media (max-width: 1100px) { .hud-obj { top: 76px; max-width: 70vw; } .hud-run { top: 130px; } }
+.course-row { background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 255, 255, .08); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+.course-row .cr-top { display: flex; gap: 10px; align-items: center; font-size: 20px; }
+.course-row p { margin: 6px 0; }
+.course-row .stats { margin: 8px 0; }
+.course-row.locked { opacity: .65; }
+.course-row .lock { color: var(--gold); font-size: 15px; }
+@media (max-width: 1100px) { #hud.running .hud-obj { display: none; } #hud.running .hud-run { top: 78px; } }
+.who b { display: inline-block; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
