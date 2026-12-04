@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roblux | Mr. Watford Arcade</title>
+<meta name="description" content="Roblux: an original single-player 3D universe of worlds to explore. Build your avatar, explore Aurora Junction, and take on Skybreak Trails.">
+<meta name="theme-color" content="#0d1630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/roblux.css">
+</head>
+<body>
+<canvas id="game" aria-label="Game view"></canvas>
+<div id="fade" class="fade"></div>
+
+<!-- Loading -->
+<section id="loading" class="screen">
+  <div class="load-box">
+    <svg class="emblem big" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#emblem"/></svg>
+    <h1 class="logo"><span data-brand>Roblux</span></h1>
+    <div class="bar"><i id="loadBar"></i></div>
+    <p id="loadMsg">Starting up…</p>
+    <p id="loadErr" class="err" hidden></p>
+  </div>
+</section>
+
+<!-- Title -->
+<section id="title" class="screen" hidden>
+  <div class="title-panel">
+    <div class="logo-row"><svg class="emblem" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#emblem"/></svg><h1 class="logo"><span data-brand>Roblux</span></h1></div>
+    <p class="tagline" id="tagline">A universe of worlds to explore</p>
+    <div class="menu" role="menu">
+      <button class="mbtn primary" id="btnContinue" role="menuitem"><span class="ico">▶</span><span>Continue<small id="continueInfo"></small></span></button>
+      <button class="mbtn primary" id="btnPlayNew" role="menuitem" hidden><span class="ico">▶</span><span>Play<small>Create your explorer and start</small></span></button>
+      <button class="mbtn" id="btnProfiles" role="menuitem"><span class="ico">👤</span><span>Profiles<small>Switch or start a new profile</small></span></button>
+      <button class="mbtn" id="btnSettings" role="menuitem"><span class="ico">⚙</span><span>Settings</span></button>
+      <button class="mbtn" id="btnHelp" role="menuitem"><span class="ico">?</span><span>How to Play</span></button>
+      <a class="mbtn ghost" id="btnBack" href="../../../arcade/index.html"><span class="ico">←</span><span data-backlabel>Back to the Arcade</span></a>
+    </div>
+    <p class="fine">Single-player. No accounts, no chat, no real money. Progress saves only in this browser on this device — use <b>Save Backup</b> in the pause menu to keep a copy.</p>
+    <p class="fine ver" id="verTag"></p>
+  </div>
+</section>
+
+<!-- Avatar creator / wardrobe -->
+<section id="creator" class="screen" hidden>
+  <div class="cr-panel">
+    <header class="cr-head">
+      <h2 id="crTitle">Create your explorer</h2>
+      <div class="nick-row" id="nickRow">
+        <label for="nickInput">Nickname</label>
+        <input id="nickInput" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Nickname">
+        <button class="chip" id="nickRandom" title="Pick a random nickname">🎲 Random</button>
+      </div>
+      <p class="hint" id="nickHint">No real names, please — pick a fun explorer name.</p>
+    </header>
+    <nav class="tabs" id="crTabs" role="tablist"></nav>
+    <div class="cr-body">
+      <div id="crColors" class="swatches" aria-label="Colours"></div>
+      <div id="crGrid" class="item-grid" role="listbox"></div>
+    </div>
+    <footer class="cr-foot">
+      <span class="tokens-pill" id="crTokens">◆ 0</span>
+      <button class="btn ghost" id="crReset">Restore defaults</button>
+      <button class="btn ghost" id="crUndo">Undo changes</button>
+      <button class="btn primary" id="crDone">Looks great!</button>
+    </footer>
+  </div>
+  <div class="cr-stage-hint">Drag to spin · <button class="chip" id="crWave">Wave 👋</button></div>
+</section>
+
+<!-- HUD -->
+<section id="hud" hidden>
+  <div class="hud-tl">
+    <div class="who"><div class="lvl" id="hudLevel">1</div><div><b id="hudName">Explorer</b><div class="xpbar"><i id="hudXp"></i></div></div></div>
+    <div class="tokens-pill" id="hudTokens" title="Lux Tokens">◆ 0</div>
+  </div>
+  <div class="hud-obj" id="hudObj" aria-live="polite"></div>
+  <div class="hud-tr">
+    <button class="round wide" id="btnAction" hidden></button>
+    <button class="round" id="btnMap" title="Map (M)">🗺<span>Map</span></button>
+    <button class="round" id="btnPause" title="Pause (Esc)">⏸<span>Pause</span></button>
+  </div>
+  <div class="hud-run" id="hudRun" hidden>
+    <div class="run-time" id="runTime">0:00.0</div>
+    <div class="run-meta"><span id="runCp">Checkpoint 0/0</span><span id="runMed">Medallions 0/3</span></div>
+    <div class="run-goal" id="runGoal"></div>
+  </div>
+  <div class="prompt" id="prompt" hidden><kbd id="promptKey">E</kbd><span id="promptText">Interact</span></div>
+  <div class="banner" id="banner" hidden></div>
+  <div class="fps" id="fps" hidden></div>
+</section>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<!-- Touch controls -->
+<div id="touch" class="touch" hidden>
+  <div class="tc-look"></div>
+  <div class="tc-stick"><div class="tc-knob"></div></div>
+  <button class="tc-btn tc-act" aria-label="Interact">E</button>
+  <button class="tc-btn tc-jump" aria-label="Jump">⤒</button>
+</div>
+
+<!-- Generic panel layer (pause, settings, help, achievements, map, portal, results, profiles, saves, dialog) -->
+<section id="panel" class="screen dim" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <button class="close" id="panelClose" aria-label="Close">✕</button>
+    <h2 id="panelTitle"></h2>
+    <div id="panelBody"></div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a3a"/></linearGradient>
+    <linearGradient id="eg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ff2e6"/><stop offset="1" stop-color="#1fb3b0"/></linearGradient>
+    <g id="emblem">
+      <g fill="url(#eg)">
+        <path d="M-4 -46 L0 -58 L4 -46Z"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(22.5)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(45)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(67.5)"/>
+        <path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(90)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(112.5)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(135)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(157.5)"/>
+        <path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(180)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(202.5)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(225)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(247.5)"/>
+        <path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(270)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(292.5)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(315)"/><path d="M-4 -46 L0 -58 L4 -46Z" transform="rotate(337.5)"/>
+      </g>
+      <circle r="38" fill="none" stroke="url(#eg)" stroke-width="7"/>
+      <circle r="31" fill="#13214a"/>
+      <path d="M0 -26 L7 -7 L26 0 L7 7 L0 26 L-7 7 L-26 0 L-7 -7Z" fill="url(#eg2)"/>
+      <circle r="5" fill="#fff4dc"/>
+    </g>
+  </defs>
+</svg>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
