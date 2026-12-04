@@ -72,6 +72,7 @@ export class Controller {
     // gravity + outside forces (wind)
     if (!this.grounded) v.y -= (v.y < 0 ? M.fallGravity : M.gravity) * dt;
     else if (v.y <= 0) v.y = -1.5; // small press into the floor keeps contact every step
+    if (this.grounded && this.extForce.y > 0) { this.grounded = false; this.ground = null; if (v.y < 0) v.y = 0; } // updrafts lift you off the floor
     v.addScaledVector(this.extForce, dt);
     if (v.y < -M.maxFall) v.y = -M.maxFall;
 

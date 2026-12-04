@@ -75,7 +75,7 @@ export class Post {
     this.mUp = pass(UP, { src: { value: null }, base: { value: null }, texel: { value: new THREE.Vector2() }, radius: { value: 1 } });
     this.mComp = pass(COMPOSITE, { scene: { value: null }, bloom: { value: null }, bloomStr: { value: 0.09 }, exposure: { value: 1.05 }, time: { value: 0 }, vignette: { value: 0.55 }, res: { value: new THREE.Vector2() }, flash: { value: 0 }, sat: { value: 1.0 }, contrast: { value: 1.0 } });
     this.mFx = pass(FXAA, { src: { value: null }, texel: { value: new THREE.Vector2() } });
-    this.w = 0; this.h = 0; this.before = [];
+    this.w = -1; this.h = -1; this.before = [];
   }
   rt(w, h, o = {}) { return new THREE.WebGLRenderTarget(Math.max(1, w), Math.max(1, h), Object.assign({ type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false }, o)); }
   size(w, h) {
