@@ -7,7 +7,7 @@ export const BRAND = {
   storagePrefix: "roblux",          // IndexedDB name + localStorage keys (keep stable so saves survive a rename)
   backUrl: "../../../arcade/index.html",
   backLabel: "Back to the Arcade",
-  version: "0.4.0-m3b",
+  version: "0.5.0-m3c",
 };
 
 // Graphics presets. "auto" picks one from the device on first launch.
@@ -48,6 +48,14 @@ export const ECONOMY = {
     "meadow-run": { finish: { tokens: 30, xp: 50 }, bronze: { tokens: 10, xp: 10 }, silver: { tokens: 15, xp: 15 }, gold: { tokens: 25, xp: 25 }, medals: { tokens: 5, xp: 5 }, allMedals: { tokens: 20, xp: 20 }, pbBonus: { tokens: 10, xp: 10 }, repeat: { tokens: 8, xp: 12 } },
     "canyon-crossing": { finish: { tokens: 45, xp: 70 }, bronze: { tokens: 12, xp: 12 }, silver: { tokens: 18, xp: 18 }, gold: { tokens: 30, xp: 30 }, medals: { tokens: 6, xp: 6 }, allMedals: { tokens: 25, xp: 25 }, pbBonus: { tokens: 12, xp: 12 }, repeat: { tokens: 10, xp: 15 } },
     "stormspire-summit": { finish: { tokens: 60, xp: 90 }, bronze: { tokens: 15, xp: 15 }, silver: { tokens: 22, xp: 22 }, gold: { tokens: 40, xp: 40 }, medals: { tokens: 8, xp: 8 }, allMedals: { tokens: 30, xp: 30 }, pbBonus: { tokens: 15, xp: 15 }, repeat: { tokens: 12, xp: 18 } },
+  },
+  // Cove Life: each finished job pays (repeatable — every job is a fresh run with new addresses/litter);
+  // the first time you finish each job type adds a one-time bonus.
+  cove: {
+    jobs: { parcel: { tokens: 20, xp: 30 }, park: { tokens: 25, xp: 35 }, cafe: { tokens: 20, xp: 30 }, cafeBig: { tokens: 30, xp: 45 } },
+    firstBonus: { tokens: 10, xp: 15 },
+    shell: { tokens: 5, xp: 5 }, allShells: { tokens: 30, xp: 40 },
+    quest: { tokens: 20, xp: 30 },
   },
   xpPerLevel: (lvl) => 100 + (lvl - 1) * 60,
   maxTokens: 999999,

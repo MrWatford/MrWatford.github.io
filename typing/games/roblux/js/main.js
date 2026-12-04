@@ -104,7 +104,7 @@ function onStateChange(kind, d) {
 const ctx = {
   get root() { return root; }, get physics() { return physics; }, get controller() { return controller; }, get avatar() { return avatar; }, get particles() { return particles; },
   get audio() { return audio; }, get ui() { return ui; }, get state() { return G.state; }, get input() { return input; }, get quality() { return renderer.q; }, get settings() { return settings; },
-  get time() { return G.time; }, params: {},
+  get time() { return G.time; }, params: {}, get renderer() { return renderer; },
   addInteract(o) { G.interacts.push(o); return o; },
   travel: (id, spawn, p) => travel(id, spawn, p),
   openPortal, openWardrobe: () => openCreator("wardrobe"), openAchievements: () => ui.openPanel("Trophy Gallery", ui.achievementsBody(G.state), { onClose: resume }) || pause(true, true),
@@ -271,6 +271,7 @@ function savesPanel() {
   ui.openPanel("Save Backup", body, { onClose: pauseMenu });
 }
 function mapPanel() {
+  if (G.world && G.world.mapPanel) { G.world.mapPanel(); return; }
   if (G.worldId !== "hub") {
     const W = G.world, wd = worldById(G.worldId) || {}; const SECTIONS = { "meadow-run": ["Stepping stones", "Balance beams", "Moving platforms", "Bounce pad to the high meadow", "Crumbly bridge", "Sweeper log + updraft fan", "Spiral climb to the Summit Bell"], "canyon-crossing": ["Glow bridge (panels vanish in a wave)", "Spinning stones", "Swing bridge", "Windy steps", "Cross sweeper + lift", "Crumbling stairs to the Sunset Bell"], "stormspire-summit": ["Gusty beams", "Vanishing panels + slider", "Storm wheel", "Swing bridge", "Updraft ladder", "Crumbling stairs + lift to the Storm Bell"] };
     const body = el("div", {}, el("p", {}, `${wd.short || "This course"}: follow the glowing arrows. Each flag is a checkpoint — fall off and you'll pop back at the last one.`),
@@ -298,6 +299,15 @@ function openPortal(entry) {
   const P = G.state.p, medalName = (m) => (m && m !== "none" ? { gold: "🥇 Gold", silver: "🥈 Silver", bronze: "🥉 Bronze" }[m] : "—");
   const body = el("div", { class: "portal-card" }, el("p", {}, entry.worlds.length > 1 ? "Pick a course. Each one unlocks after you finish the one before it." : entry.lead.objective));
   let first = true;
+  if (entry.lead.kind === "life") {
+    const cv = P.progress.cove || { jobs: {}, shells: [], quests: [] }, jobs = Object.values(cv.jobs || {}).reduce((a, b) => a + b, 0);
+    body.append(el("div", { class: "course-row" }, el("div", { class: "cr-top" }, el("b", {}, "Cove Life"), el("span", { class: "tag" }, "Relaxed")),
+      el("p", {}, "Three jobs (parcels, park, café) pay ◆ 20–30 each time. Help two neighbours, find 8 sea shells, and shop for seaside decor for your home."),
+      el("div", { class: "stats" }, el("div", { class: "stat" }, el("small", {}, "Jobs done"), String(jobs)), el("div", { class: "stat" }, el("small", {}, "Sea shells"), `${(cv.shells || []).length}/8`), el("div", { class: "stat" }, el("small", {}, "Favours"), `${(cv.quests || []).length}/2`)),
+      el("div", { class: "row" }, el("button", { class: "btn warm", autofocus: true, onclick: () => { ui.closePanel(true); travel("cove-life", "start"); } }, "▶ Visit Cove Life"))));
+    body.append(el("div", { class: "row end" }, el("button", { class: "btn ghost", onclick: () => ui.closePanel() }, "Close")));
+    ui.openPanel(entry.title, body, { onClose: resume }); return;
+  }
   const racing = entry.lead.kind === "racing";
   if (racing) { body.firstChild.textContent = "Pick a track. Race 4 computer drivers, or do a time trial on your own. Each track unlocks after you finish the one before it."; body.append(el("div", { class: "row" }, el("button", { class: "btn", onclick: () => garagePanel(entry) }, "🔧 Garage — car, paint & wheels"))); }
   for (const w of entry.worlds) {
