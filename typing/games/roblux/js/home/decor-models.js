@@ -52,6 +52,35 @@ const BUILD = {
   "crystal-lamp"(g) { mesh(g, K.lathe([[0.001, 0], [0.32, 0], [0.28, 0.12], [0.12, 0.2], [0.1, 0.5], [0.2, 0.6], [0.001, 0.62]], 16), MAT.gold(), 0, 0, 0); const c = K.crystalCluster(0.32, 4); c.position.y = 0.58; g.add(c); g.userData.light = { y: 1.1, color: 0x8fb4ff }; },
   telescope(g) { for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; const leg = mesh(g, new THREE.CylinderGeometry(0.025, 0.03, 1.2, 6), MAT.woodDark(), Math.cos(a) * 0.25, 0.58, Math.sin(a) * 0.25); leg.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25); } const tube = mesh(g, new THREE.CylinderGeometry(0.09, 0.13, 1.05, 16), MAT.gold(), 0, 1.3, 0.05); tube.rotation.x = -0.9; mesh(g, new THREE.CircleGeometry(0.085, 16), MAT.glass(), 0, 1.62, 0.5, 0, false).rotation.x = -0.9 + Math.PI / 2; },
   aquarium(g) { mesh(g, box(1.9, 0.62, 0.9, 0.03), MAT.woodDark(), 0, 0.31, 0); mesh(g, box(1.84, 0.62, 0.84, 0.02), MAT.water(), 0, 0.94, 0, 0, false); mesh(g, box(1.9, 0.64, 0.9, 0.02), MAT.glass(), 0, 0.94, 0, 0, false); mesh(g, box(1.92, 0.06, 0.92, 0.02), MAT.woodDark(), 0, 1.28, 0); mesh(g, box(1.7, 0.08, 0.7, 0.03), K.mat("sand"), 0, 0.67, 0, 0, false); const fish = new THREE.Group(); g.add(fish); for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(K.blob(0.07, 1, 0.05, i, 0.6).scale(1.6, 1, 0.5), m("fish" + i, () => S([0xff8a3a, 0xffd25a, 0x37d6c6, 0xff6fa8][i], { emissive: [0xff8a3a, 0xffd25a, 0x37d6c6, 0xff6fa8][i], emissiveIntensity: 0.3 }))); f.position.set(-0.6 + i * 0.4, 0.85 + (i % 2) * 0.2, -0.1 + (i % 3) * 0.12); fish.add(f); } g.userData.tick = (t) => fish.children.forEach((f, i) => { f.position.x = Math.sin(t * 0.6 + i * 1.7) * 0.7; f.rotation.y = Math.cos(t * 0.6 + i * 1.7) > 0 ? 0 : Math.PI; }); for (let i = 0; i < 3; i++) { const w = K.blob(0.05, 0, 0.1, i, 4).scale(1, 1, 1); K.paintGeo(w, 0x3f9a4a, 0x2f6a2a, 0, 0.3); mesh(g, w, K.mat("foliage"), -0.6 + i * 0.6, 0.85, 0.2, 0, false); } },
+  "ship-bottle"(g) {
+    mesh(g, K.lathe([[0.001, 0], [0.3, 0], [0.26, 0.08], [0.08, 0.14], [0.07, 0.66], [0.001, 0.66]], 14), MAT.woodDark(), 0, 0, 0);
+    const b = new THREE.Group(); b.position.y = 0.86; b.rotation.z = Math.PI / 2; g.add(b);
+    mesh(b, K.lathe([[0.001, -0.36], [0.17, -0.34], [0.19, -0.2], [0.19, 0.2], [0.12, 0.3], [0.06, 0.34], [0.06, 0.44], [0.001, 0.44]], 18), MAT.glass(), 0, 0, 0, 0, false);
+    mesh(b, new THREE.CylinderGeometry(0.065, 0.06, 0.06, 10), MAT.wood(), 0, 0.46, 0);
+    const ship = new THREE.Group(); ship.rotation.z = -Math.PI / 2; ship.position.set(0.0, 0, 0); b.add(ship);
+    mesh(ship, box(0.08, 0.05, 0.4, 0.02), MAT.woodDark(), 0, -0.1, 0); mesh(ship, new THREE.CylinderGeometry(0.008, 0.008, 0.22, 5), MAT.woodDark(), 0, 0.01, 0);
+    mesh(ship, new THREE.PlaneGeometry(0.16, 0.14), m("sail", () => S(0xfff8ee, { side: THREE.DoubleSide, roughness: 0.9 })), 0, 0.03, 0.02, Math.PI / 2, false);
+  },
+  "shell-lamp"(g) {
+    mesh(g, K.lathe([[0.001, 0], [0.26, 0], [0.24, 0.06], [0.06, 0.12], [0.05, 0.85], [0.001, 0.85]], 14), MAT.wood(), 0, 0, 0);
+    const shell = new THREE.SphereGeometry(0.34, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.55); shell.scale(1, 0.85, 0.9);
+    const pos = shell.attributes.position; for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), a = Math.atan2(x, z); const r = 1 + Math.abs(Math.sin(a * 6)) * 0.07; pos.setXYZ(i, x * r, pos.getY(i), z * r); } shell.computeVertexNormals();
+    mesh(g, shell, m("shellpink", () => S(0xffd2c4, { emissive: 0xff9a7a, emissiveIntensity: 0.35, roughness: 0.6, side: THREE.DoubleSide })), 0, 0.88, 0);
+    mesh(g, new THREE.SphereGeometry(0.12, 12, 8), MAT.glow(), 0, 1.0, 0, 0, false);
+  },
+  surfboard(g) {
+    for (const x of [-0.85, 0.85]) mesh(g, box(0.08, 1.9, 0.3, 0.03), MAT.woodDark(), x, 0.95, -0.05);
+    for (const y of [0.5, 1.4]) mesh(g, box(1.8, 0.06, 0.32, 0.02), MAT.wood(), 0, y, -0.05);
+    const board = (col, x, h) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(0.24, 0.15, 0.22, h * 0.55); s.quadraticCurveTo(0.16, h * 0.92, 0, h); s.quadraticCurveTo(-0.16, h * 0.92, -0.22, h * 0.55); s.quadraticCurveTo(-0.24, 0.15, 0, 0); const gg = new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2, curveSegments: 10 }); const o = mesh(g, gg, m("surf" + col, () => S(col, { roughness: 0.35 })), x, 0.12, 0.08); o.rotation.x = -0.12; mesh(g, box(0.05, h * 0.8, 0.012, 0.005), MAT.white(), x, 0.12 + h * 0.45, 0.14).rotation.x = -0.12; };
+    board(0x1fb3b0, -0.45, 1.75); board(0xff8a3a, 0.45, 1.6);
+  },
+  hammock(g) {
+    for (const x of [-1.35, 1.35]) { mesh(g, new THREE.CylinderGeometry(0.06, 0.07, 1.3, 8), MAT.woodDark(), x, 0.65, 0); mesh(g, box(0.5, 0.06, 0.6, 0.03), MAT.woodDark(), x, 0.03, 0); }
+    const sag = new THREE.PlaneGeometry(2.4, 0.8, 16, 4); const p = sag.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setXYZ(i, x, 0.95 - Math.cos(x / 1.2 * Math.PI / 2) * 0.42, y); } sag.computeVertexNormals();
+    mesh(g, sag, m("hammock", () => S(0xf2b632, { side: THREE.DoubleSide, roughness: 0.9, map: null })), 0, 0, 0, 0, true);
+    const stripes = sag.clone(); stripes.scale(1, 1, 0.3); mesh(g, stripes, MAT.teal(), 0, 0.005, 0, 0, false);
+    mesh(g, K.blob(0.18, 1, 0.08, 9, 0.5).scale(1.4, 1, 0.9), MAT.pillow(), -0.8, 0.7, 0);
+  },
   piano(g) { mesh(g, box(1.9, 1.25, 0.6, 0.04), MAT.black(), 0, 0.63, -0.15); mesh(g, box(1.8, 0.1, 0.4, 0.02), MAT.black(), 0, 0.74, 0.3); mesh(g, box(1.7, 0.04, 0.22, 0.01), MAT.white(), 0, 0.8, 0.35); for (let i = 0; i < 24; i++) if (i % 7 !== 2 && i % 7 !== 6) mesh(g, box(0.035, 0.03, 0.12, 0.005), MAT.black(), -0.8 + i * 0.07 + 0.035, 0.83, 0.3, 0, false); for (const x of [-0.85, 0.85]) mesh(g, box(0.1, 0.7, 0.1, 0.02), MAT.black(), x, 0.35, 0.35); mesh(g, box(0.5, 0.36, 0.02, 0.01), MAT.cream(), 0, 1.05, 0.16, 0, false); for (const x of [-0.7, 0.7]) mesh(g, new THREE.CylinderGeometry(0.03, 0.04, 0.12, 8), MAT.gold(), x, 1.32, 0); },
 };
 export function buildDecor(id) { const g = new THREE.Group(); g.name = "decor-" + id; (BUILD[id] || BUILD.table)(g); return g; }

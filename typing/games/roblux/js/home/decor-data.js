@@ -26,6 +26,11 @@ export const DECOR = [
   { id: "telescope", name: "Star Telescope", price: 160, w: 2, d: 2, h: 1.6, solid: true, icon: "🔭" },
   { id: "aquarium", name: "Aquarium", price: 180, w: 4, d: 2, h: 1.3, solid: true, icon: "🐠" },
   { id: "piano", name: "Upright Piano", price: 250, w: 4, d: 2, h: 1.3, solid: true, icon: "🎹" },
+  // sold only at Harbor Home Goods in Cove Life (cove: true)
+  { id: "ship-bottle", name: "Ship in a Bottle", price: 70, w: 2, d: 2, h: 1.2, solid: true, icon: "⛵", cove: true },
+  { id: "shell-lamp", name: "Seashell Lamp", price: 90, w: 2, d: 2, h: 1.4, solid: true, icon: "🐚", cove: true },
+  { id: "surfboard", name: "Surfboard Rack", price: 110, w: 4, d: 1, h: 2.0, solid: true, icon: "🏄", cove: true },
+  { id: "hammock", name: "Beach Hammock", price: 200, w: 6, d: 2, h: 1.3, solid: true, icon: "🌴", cove: true },
 ];
 export const decorById = (id) => DECOR.find((d) => d.id === id);
 
