@@ -96,6 +96,10 @@ export class UI {
       isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Move (push all the way to run)"), ...k(["Drag right side"], "Turn the camera"), ...k(["⤒"], "Jump"), ...k(["E"], "Interact / use portal"))
         : el("div", { class: "keys" }, ...k(["W", "A", "S", "D"], "Move (arrow keys work too)"), ...k([keyLabel(keys.jump)], "Jump — hold for a higher jump"), ...k([keyLabel(keys.run)], "Run"), ...k(["Drag mouse"], "Turn the camera (scroll wheel zooms)"), ...k([keyLabel(keys.interact)], "Interact / use a portal"), ...k(["R"], "Back to last checkpoint (courses)"), ...k([keyLabel(keys.map)], "Map"), ...k(["Esc"], "Pause menu")),
       isTouch ? null : el("p", {}, "Gamepad: left stick move · right stick camera · A jump · B interact · RT run · Start pause · Back map."),
+      el("h3", {}, "Volt Circuit racing"),
+      isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Steer (the gas is automatic; pull down to brake)"), ...k(["⤒"], "Hold while turning to drift"))
+        : el("div", { class: "keys" }, ...k(["W", "S"], "Gas and brake / reverse (arrow keys work too)"), ...k(["A", "D"], "Steer"), ...k([keyLabel(keys.jump)], "Hold while turning to drift"), ...k(["R"], "Put the car back on the road")),
+      el("p", {}, "Drift around corners to fill the boost bar, then let go for a burst of speed. Glowing arrow pads on the road give a free boost."),
       el("h3", {}, "Tips"), el("p", {}, "Jumping is forgiving: you can still jump a moment after running off an edge, and a jump pressed just before landing still counts. Fall off a course? You pop back at the last checkpoint — no long restart."),
       el("h3", {}, "Your progress"), el("p", {}, "Roblux saves automatically in this browser on this device only. Clearing site data or using another computer starts fresh, so use Save Backup in the pause menu to download a copy you can load later."));
     return body;
