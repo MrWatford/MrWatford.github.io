@@ -1,0 +1,52 @@
+// Roblux — all tunable numbers and brand text in one place.
+// Rename the game here (BRAND) before any public release; nothing else hardcodes the name.
+
+export const BRAND = {
+  name: "Roblux",
+  tagline: "A universe of worlds to explore",
+  storagePrefix: "roblux",          // IndexedDB name + localStorage keys (keep stable so saves survive a rename)
+  backUrl: "../../../arcade/index.html",
+  backLabel: "Back to the Arcade",
+  version: "0.2.0-m2",
+};
+
+// Graphics presets. "auto" picks one from the device on first launch.
+export const QUALITY = {
+  low:    { label: "Low",    pixelRatio: 1.0,  shadows: false, shadowMap: 0,    bloom: false, bloomMips: 0, msaa: 0, foliage: 0.45, particles: 0.35, drawFar: 150, water: "simple", npc: 0.5 },
+  medium: { label: "Medium", pixelRatio: 1.25, shadows: true,  shadowMap: 1024, bloom: true,  bloomMips: 4, msaa: 0, foliage: 0.75, particles: 0.7,  drawFar: 260, water: "full",   npc: 1 },
+  high:   { label: "High",   pixelRatio: 2.0,  shadows: true,  shadowMap: 2048, bloom: true,  bloomMips: 5, msaa: 4, foliage: 1.0,  particles: 1.0,  drawFar: 380, water: "full",   npc: 1 },
+};
+
+// Character movement (meters, seconds). Avatar is ~1.75 m tall.
+export const MOVE = {
+  walk: 4.6, run: 7.4,              // max ground speeds
+  accel: 38, decel: 30,             // ground acceleration / braking
+  airAccel: 14, airDrag: 0.6,       // air control
+  jump: 8.4, gravity: 24, fallGravity: 31, maxFall: 40,
+  jumpCut: 0.55,                    // releasing jump early shortens the jump
+  coyote: 0.12, buffer: 0.14,       // forgiving jump timing
+  turnRate: 14,                     // how fast the body turns to face movement
+  stepHeight: 0.42, maxSlope: 0.66, // cos of max walkable slope angle (~49°)
+  radius: 0.34, height: 1.75,
+  bounce: 15.5,                     // bounce pad launch speed
+  killY: -40,                       // below this => respawn at checkpoint
+};
+
+export const CAMERA = {
+  distance: 6.2, minDist: 2.6, maxDist: 11, height: 1.55,
+  pitch: 0.32, minPitch: -0.45, maxPitch: 1.15,
+  follow: 12, sensitivity: 0.0042,
+};
+
+// Economy — all reward numbers live here (spec §10). Lux Tokens are the only currency.
+export const ECONOMY = {
+  startTokens: 40,
+  tutorial: { tokens: 25, xp: 40 },
+  hubCollectible: { tokens: 5, xp: 5 },
+  hubAllCollectibles: { tokens: 40, xp: 60 },
+  parkour: {
+    "meadow-run": { finish: { tokens: 30, xp: 50 }, bronze: { tokens: 10, xp: 10 }, silver: { tokens: 15, xp: 15 }, gold: { tokens: 25, xp: 25 }, medals: { tokens: 5, xp: 5 }, allMedals: { tokens: 20, xp: 20 }, pbBonus: { tokens: 10, xp: 10 } },
+  },
+  xpPerLevel: (lvl) => 100 + (lvl - 1) * 60,
+  maxTokens: 999999,
+};
