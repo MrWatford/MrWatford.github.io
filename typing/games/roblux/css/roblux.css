@@ -217,3 +217,25 @@ html.big-text .set-row label { font-size: 18px; }
 .course-row .lock { color: var(--gold); font-size: 15px; }
 @media (max-width: 1100px) { #hud.running .hud-obj { display: none; } #hud.running .hud-run { top: 78px; } }
 .who b { display: inline-block; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+/* ---------- Volt Circuit ---------- */
+.race-hud { position: absolute; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translateX(-50%); display: flex; gap: 10px; align-items: stretch; }
+.race-hud > div { background: rgba(13, 22, 48, .82); border-radius: 14px; padding: 6px 14px; text-align: center; }
+.race-hud .rh-pos { font-family: var(--head); font-size: 30px; color: var(--gold); line-height: 1.1; }
+.race-hud .rh-lap { font-size: 15px; }
+.race-hud .rh-time { font-family: var(--head); font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.race-hud small { display: block; color: var(--muted); font-size: 12px; }
+.speedo { position: absolute; right: 18px; bottom: 20px; background: rgba(13, 22, 48, .82); border-radius: 18px; padding: 10px 16px; text-align: right; min-width: 150px; }
+.speedo b { font-family: var(--head); font-size: 40px; line-height: 1; } .speedo span { color: var(--muted); font-size: 13px; }
+.speedo .charge { height: 8px; border-radius: 9px; background: rgba(255, 255, 255, .15); margin-top: 6px; overflow: hidden; }
+.speedo .charge i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .1s; }
+.speedo .charge i.hot { background: linear-gradient(90deg, var(--teal), var(--orange)); }
+#raceHud.boost .speedo { box-shadow: 0 0 0 3px #7ff2ff, 0 0 30px rgba(127, 242, 255, .6); }
+.wrong-way { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); background: #b8323f; color: #fff; padding: 10px 22px; border-radius: 14px; font-family: var(--head); font-size: 28px; }
+.race-standings { padding-left: 22px; margin: 10px 0; } .race-standings li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,.1); } .race-standings li.me { color: var(--gold); }
+.garage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.garage-item { text-align: left; display: flex; flex-direction: column; gap: 3px; background: rgba(255, 255, 255, .06); border: 2px solid transparent; border-radius: 14px; padding: 10px; font-size: 15px; }
+.garage-item.on { border-color: var(--teal); background: rgba(55, 214, 198, .14); } .garage-item.locked { opacity: .7; }
+.garage-item small { color: var(--muted); font-weight: 600; font-size: 12px; } .garage-item .swatch { width: 34px; height: 20px; border-radius: 6px; border: 2px solid rgba(255,255,255,.4); } .garage-item .gicon { font-size: 20px; }
+@media (max-width: 700px) { .race-hud { top: 70px; } .race-hud .rh-pos { font-size: 24px; } .speedo { bottom: auto; top: 150px; right: 10px; min-width: 110px; } .speedo b { font-size: 28px; } }
+@media (max-width: 700px) { .race-hud { left: 10px; transform: none; top: 74px; flex-direction: column; gap: 6px; } .race-hud > div { padding: 4px 10px; } .race-hud .rh-time { font-size: 20px; } .speedo { top: auto; bottom: 150px; right: 10px; } #hud.running .hud-tl .tokens-pill { display: none; } }
+#hud.running .hud-obj { display: none; }
