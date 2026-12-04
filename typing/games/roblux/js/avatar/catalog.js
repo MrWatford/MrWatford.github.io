@@ -57,11 +57,13 @@ export const ITEMS = [
   { id: "glasses-round", cat: "glasses", name: "Round Specs", price: 0 },
   { id: "glasses-shades", cat: "glasses", name: "Sunglasses", price: 45 },
   { id: "glasses-goggles", cat: "glasses", name: "Sky Goggles", price: 120 },
+  { id: "glasses-canyon", cat: "glasses", name: "Sunset Goggles", price: 0, unlock: "canyon-gold" },
   // back
   { id: "back-none", cat: "back", name: "Nothing", price: 0 },
   { id: "back-pack", cat: "back", name: "School Pack", price: 0 },
   { id: "back-explorer", cat: "back", name: "Explorer Pack", price: 100 },
   { id: "back-glow", cat: "back", name: "Glow Pack", price: 220 },
+  { id: "back-glider", cat: "back", name: "Glider Wings", price: 0, unlock: "stormspire-gold" },
   // neck
   { id: "neck-none", cat: "neck", name: "Nothing", price: 0 },
   { id: "neck-scarf", cat: "neck", name: "Cozy Scarf", price: 30 },

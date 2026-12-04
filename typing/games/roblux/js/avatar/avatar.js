@@ -203,8 +203,9 @@ export class Avatar {
   }
   buildGlasses(id, head, M) {
     if (id === "glasses-none") return;
-    const frame = std(id === "glasses-goggles" ? 0x5a3a22 : 0x22252e, { roughness: 0.4 });
-    if (id === "glasses-goggles") { M(new THREE.TorusGeometry(0.205, 0.022, 6, 24).rotateX(Math.PI / 2).rotateZ(0.12).translate(0, 0.08, 0), frame, head); for (const s of [-1, 1]) { M(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 14).rotateX(Math.PI / 2).translate(s * 0.075, 0.12, 0.18), std(0xc89a5a, { metalness: 0.7, roughness: 0.3 }), head); M(new THREE.CircleGeometry(0.05, 14).translate(s * 0.075, 0.12, 0.206), std(0x5ad6ff, { emissive: 0x2a8ac8, emissiveIntensity: 0.5, roughness: 0.1, metalness: 0.3 }), head, false); } return; }
+    const sunset = id === "glasses-canyon";
+    const frame = std(id === "glasses-goggles" ? 0x5a3a22 : sunset ? 0x1fb3b0 : 0x22252e, { roughness: 0.4 });
+    if (id === "glasses-goggles" || sunset) { M(new THREE.TorusGeometry(0.205, 0.022, 6, 24).rotateX(Math.PI / 2).rotateZ(0.12).translate(0, 0.08, 0), frame, head); for (const s of [-1, 1]) { M(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 14).rotateX(Math.PI / 2).translate(s * 0.075, 0.12, 0.18), std(sunset ? 0xf2f4f8 : 0xc89a5a, { metalness: 0.7, roughness: 0.3 }), head); M(new THREE.CircleGeometry(0.05, 14).translate(s * 0.075, 0.12, 0.206), std(sunset ? 0xff9a3a : 0x5ad6ff, { emissive: sunset ? 0xff6a1a : 0x2a8ac8, emissiveIntensity: 0.6, roughness: 0.1, metalness: 0.3 }), head, false); } return; }
     const lens = id === "glasses-shades" ? std(0x111522, { roughness: 0.1, metalness: 0.5 }) : null;
     for (const s of [-1, 1]) {
       M(new THREE.TorusGeometry(0.048, 0.008, 6, 18).translate(s * 0.072, 0.0, 0.2), frame, head, false);
@@ -220,6 +221,16 @@ export class Avatar {
   buildBack(id, spine, m, M) {
     if (id === "back-none") return;
     const strap = std(0x22252e, { roughness: 0.6 });
+    if (id === "back-glider") { // folded glider wings on a small harness
+      const harness = std(0x343a4a, { roughness: 0.6 }), sail = std(0x8a7dff, { roughness: 0.5, side: THREE.DoubleSide }), spar = std(0xf2c14e, { metalness: 0.8, roughness: 0.3 });
+      M(place(roundBox(0.22, 0.3, 0.1, 0.04, 1, 1), 0, 0.3, -0.19), harness, spine);
+      for (const s of [-1, 1]) {
+        const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.quadraticCurveTo(0.35, 0.22, 0.62, 0.1); sh.lineTo(0.55, -0.05); sh.quadraticCurveTo(0.42, -0.02, 0.36, -0.18); sh.quadraticCurveTo(0.22, -0.05, 0.12, -0.22); sh.quadraticCurveTo(0.05, -0.08, 0, -0.1); sh.closePath();
+        const g = new THREE.ShapeGeometry(sh, 8); if (s < 0) g.scale(-1, 1, 1); g.rotateY(s * 0.35); g.translate(s * 0.06, 0.4, -0.25); M(g, sail, spine);
+        M(new THREE.CylinderGeometry(0.012, 0.012, 0.66, 5).rotateZ(Math.PI / 2 - s * 0.35).translate(s * 0.33, 0.45, -0.25 - 0.1), spar, spine, false);
+      }
+      return;
+    }
     if (id === "back-pack" || id === "back-glow") {
       M(place(roundBox(0.32, 0.38, 0.16, 0.07, 2, 1), 0, 0.27, -0.21), m, spine);
       M(place(roundBox(0.24, 0.14, 0.06, 0.04, 1, 1), 0, 0.17, -0.3), m, spine);
