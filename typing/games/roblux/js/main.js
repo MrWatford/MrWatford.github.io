@@ -158,11 +158,15 @@ function showTitle() {
   setTimeout(() => (last ? $("#btnContinue") : $("#btnPlayNew")).focus({ preventScroll: true }), 50);
 }
 function startAudio() { audio.unlock(); }
+// The site's shared play counter (js/play-counter.js): one "+1 for Roblux" per visit when someone starts playing.
+// Nothing about the player is sent. Counted at most once per page load.
+let playCounted = false;
+function countPlay() { if (playCounted) return; playCounted = true; try { if (window.PlayCount) window.PlayCount.hit("roblux"); } catch (e) { /* offline is fine */ } }
 async function continueGame(slot) {
   const info = G.slotInfo[slot]; if (!info?.profile) return;
   G.slot = slot; settings.lastSlot = slot; saveSettings(BRAND.storagePrefix, settings);
   await store.backup(slot, info.profile); // keep a safety copy each session
-  G.state = new GameState(info.profile, stateHooks()); G.profileActive = true; avatar.build(G.state.p.look);
+  G.state = new GameState(info.profile, stateHooks()); G.profileActive = true; avatar.build(G.state.p.look); countPlay();
   $("#title").hidden = true; avatar.root.visible = true; blob.visible = true;
   const last = G.state.p.world.last, w = worldById(last);
   await travel(w && w.status === "playable" ? last : "hub", w && w.id !== "hub" ? "start" : "arrival");
@@ -181,7 +185,7 @@ function openCreator(mode) {
 }
 async function creatorDone(look, nickname) {
   if (G.creatorMode === "new") {
-    const p = newProfile(nickname, look); G.state = new GameState(p, stateHooks()); G.profileActive = true; G.pendingNew = false;
+    const p = newProfile(nickname, look); G.state = new GameState(p, stateHooks()); G.profileActive = true; G.pendingNew = false; countPlay();
     settings.lastSlot = G.slot; saveSettings(BRAND.storagePrefix, settings);
     await store.save(G.slot, p); G.slotInfo[G.slot] = { profile: p };
     await travel("hub", "arrival"); ui.hud(G.state); return;
