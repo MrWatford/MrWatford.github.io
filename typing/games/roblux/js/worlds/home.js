@@ -30,7 +30,7 @@ function windowView() {
 }
 
 export function create(ctx) {
-  const root = ctx.root, phys = ctx.physics, state = ctx.state;
+  const root = ctx.root, phys = ctx.physics, state = ctx.state, fromCove = ctx.params?.from === "cove";
   const own = []; // world-owned materials/textures to dispose
   const keep = (x) => (own.push(x), x);
   const add = (o, cast = false) => { o.traverse && o.traverse((q) => { if (q.isMesh) { q.castShadow = cast; q.receiveShadow = true; } }); root.add(o); return o; };
@@ -107,7 +107,7 @@ export function create(ctx) {
   rebuild();
 
   // ---------- interactions ----------
-  ctx.addInteract({ pos: new V(0, 0, ROOM.maxZ - 0.6), radius: 1.2, label: "Go outside", act: () => ctx.travel("hub", "home") });
+  ctx.addInteract({ pos: new V(0, 0, ROOM.maxZ - 0.6), radius: 1.2, label: "Go outside", act: () => (fromCove ? ctx.travel("cove-life", "cottage") : ctx.travel("hub", "home")) });
   ctx.addInteract({ pos: catalogPos, radius: 1.5, label: "Open the Decor Catalog", act: () => openCatalog() });
   ctx.addInteract({ pos: boardPos, radius: 1.5, label: "Decorate your room", act: () => startDecorate() });
 
@@ -116,9 +116,9 @@ export function create(ctx) {
   function openCatalog(msg) {
     const body = el("div", {}, el("p", {}, msg || `Permanent decor for your home — fixed prices, no surprises. You have ◆ ${state.tokens}. Extra copies you aren't using can be sold back for half price.`));
     const grid = el("div", { class: "item-grid decor-grid" });
-    for (const d of DECOR) {
+    for (const d of DECOR.filter((q) => !q.cove || state.decorOwned(q.id) > 0)) {
       const owned = state.decorOwned(d.id), free = state.decorFree(d.id);
-      const buy = el("button", { class: "btn warm", disabled: d.price <= 0 || owned >= 9, onclick: () => { const r = state.buyDecor(d.id); if (r.ok) { ctx.audio.play("purchase"); openCatalog(`Bought ${d.name}! It's waiting in your storage tray — press Decorate to place it.`); } else { ctx.audio.play("error"); openCatalog(r.why === "funds" ? `${d.name} costs ◆ ${d.price}. You need ${r.need} more Lux Tokens — finish courses and find shards to earn them.` : `You can't buy more ${d.name}.`); } } }, d.price <= 0 ? "Starter" : `Buy ◆ ${d.price}`);
+      const buy = d.cove ? el("button", { class: "btn", disabled: true }, "Sold in Cove") : el("button", { class: "btn warm", disabled: d.price <= 0 || owned >= 9, onclick: () => { const r = state.buyDecor(d.id); if (r.ok) { ctx.audio.play("purchase"); openCatalog(`Bought ${d.name}! It's waiting in your storage tray — press Decorate to place it.`); } else { ctx.audio.play("error"); openCatalog(r.why === "funds" ? `${d.name} costs ◆ ${d.price}. You need ${r.need} more Lux Tokens — finish courses and find shards to earn them.` : `You can't buy more ${d.name}.`); } } }, d.price <= 0 ? "Starter" : `Buy ◆ ${d.price}`);
       const sell = d.price > 0 && free > 0 ? el("button", { class: "btn ghost", onclick: async () => { if (!(await ctx.ui.confirm(`Sell a ${d.name}?`, `You'll get ◆ ${Math.floor(d.price * SELL_RATE)} back (half price). Only unplaced copies can be sold.`, "Sell", "Keep it"))) return openCatalog(); const r = state.sellDecor(d.id); if (r.ok) ctx.audio.play("token"); openCatalog(r.ok ? `Sold for ◆ ${r.refund}.` : "Couldn't sell that."); } }, "Sell") : null;
       grid.append(el("div", { class: "item decor-card" }, el("img", { src: thumb(d.id), alt: "" }), el("b", {}, d.name), el("small", {}, `Owned ${owned}${owned ? ` · in storage ${free}` : ""}`), el("div", { class: "row" }, buy, sell)));
     }
