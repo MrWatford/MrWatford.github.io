@@ -44,7 +44,7 @@ export class UI {
     $("#hudLevel").textContent = li.level; $("#hudXp").style.width = (li.into / li.need * 100).toFixed(1) + "%";
     $("#hudName").textContent = state.p.nickname; $("#hudTokens").textContent = "◆ " + state.p.wallet.tokens;
   }
-  objective(text) { $("#hudObj").textContent = text || ""; }
+  objective(text) { const o = $("#hudObj"); o.textContent = text || ""; o.classList.toggle("multi", /\n/.test(text || "")); }
   prompt(text, key = "E") { const p = $("#prompt"); if (!text) { p.hidden = true; return; } $("#promptText").textContent = text; $("#promptKey").textContent = key; p.hidden = false; }
   banner(text, sub, ms = 1800) { const b = $("#banner"); b.innerHTML = ""; b.append(text); if (sub) b.append(el("small", {}, sub)); b.hidden = false; b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; clearTimeout(this._bt); this._bt = setTimeout(() => (b.hidden = true), ms); }
   say(name, text, ms = 4200) {
@@ -100,6 +100,8 @@ export class UI {
       isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Steer (the gas is automatic; pull down to brake)"), ...k(["⤒"], "Hold while turning to drift"))
         : el("div", { class: "keys" }, ...k(["W", "S"], "Gas and brake / reverse (arrow keys work too)"), ...k(["A", "D"], "Steer"), ...k([keyLabel(keys.jump)], "Hold while turning to drift"), ...k(["R"], "Put the car back on the road")),
       el("p", {}, "Drift around corners to fill the boost bar, then let go for a burst of speed. Glowing arrow pads on the road give a free boost."),
+      el("h3", {}, "Cove Life"),
+      el("p", {}, `Walk up to anyone with a ! above their head and press ${isTouch ? "E" : keyLabel(keys.interact)} to talk. Pick a job: deliver parcels, tidy the park or stock the café. Your to-do list shows at the top of the screen and glowing markers point the way. One job at a time; leaving Cove Life cancels an unfinished job. Shells, favours and the decor shop are there too.`),
       el("h3", {}, "Tips"), el("p", {}, "Jumping is forgiving: you can still jump a moment after running off an edge, and a jump pressed just before landing still counts. Fall off a course? You pop back at the last checkpoint — no long restart."),
       el("h3", {}, "Your progress"), el("p", {}, "Roblux saves automatically in this browser on this device only. Clearing site data or using another computer starts fresh, so use Save Backup in the pause menu to download a copy you can load later."));
     return body;
