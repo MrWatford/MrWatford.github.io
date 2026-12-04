@@ -39,7 +39,7 @@
 
   function fresh() {
     return { version: VERSION, created: today(), lessons: {}, xp: {}, achievements: {},
-             typing: { history: [], keyMisses: {} }, recent: [], career: {}, extra: {} };
+             typing: { history: [], keyMisses: {}, confusions: {} }, recent: [], career: {}, extra: {} };
   }
 
   /* ---------- checking + upgrading saved data ----------
@@ -67,10 +67,15 @@
         if (!isObj(t)) return;
         d.typing.history.push({ wpm: Math.round(num(t.wpm, 0, 250, 0)), accuracy: Math.round(num(t.accuracy, 0, 100, 0)),
           seconds: Math.round(num(t.seconds, 0, 3600, 0)), errors: Math.round(num(t.errors, 0, 9999, 0)),
-          exercise: str(t.exercise, 40) || "typing", date: str(t.date, 10), legacy: t.legacy === true || undefined });
+          exercise: str(t.exercise, 40) || "typing", date: str(t.date, 10), legacy: t.legacy === true || undefined,
+          gross: t.gross != null ? Math.round(num(t.gross, 0, 300, 0)) : undefined, net: t.net != null ? Math.round(num(t.net, 0, 300, 0)) : undefined,
+          correct: t.correct != null ? Math.round(num(t.correct, 0, 99999, 0)) : undefined, incorrect: t.incorrect != null ? Math.round(num(t.incorrect, 0, 99999, 0)) : undefined });
       });
       if (isObj(raw.typing.keyMisses)) Object.keys(raw.typing.keyMisses).slice(0, 120).forEach(function (k) {
-        if (k.length === 1) d.typing.keyMisses[k] = Math.round(num(raw.typing.keyMisses[k], 0, 99999, 0));
+        if (k.length <= 6) d.typing.keyMisses[k] = Math.round(num(raw.typing.keyMisses[k], 0, 99999, 0));
+      });
+      if (isObj(raw.typing.confusions)) Object.keys(raw.typing.confusions).slice(0, 200).forEach(function (k) {
+        if (k.length <= 14) d.typing.confusions[k] = Math.round(num(raw.typing.confusions[k], 0, 99999, 0));
       });
     }
     if (Array.isArray(raw.recent)) raw.recent.slice(0, MAX_RECENT).forEach(function (r) {
@@ -195,12 +200,19 @@
     var entry = { wpm: Math.round(num(r.wpm, 0, 250, 0)), accuracy: Math.round(num(r.accuracy, 0, 100, 0)),
                   seconds: Math.round(num(r.seconds, 0, 3600, 0)), errors: Math.round(num(r.errors, 0, 9999, 0)),
                   exercise: str(r.exercise, 40) || "typing", date: today() };
+    if (r.gross != null) entry.gross = Math.round(num(r.gross, 0, 300, 0));
+    if (r.net != null) entry.net = Math.round(num(r.net, 0, 300, 0));
+    if (r.correct != null) entry.correct = Math.round(num(r.correct, 0, 99999, 0));
+    if (r.incorrect != null) entry.incorrect = Math.round(num(r.incorrect, 0, 99999, 0));
     if (entry.seconds < 10) return null;         // too short to count
     var oldBest = bestTyping(0, 80);
     data.typing.history.push(entry);
     if (data.typing.history.length > MAX_HISTORY) data.typing.history = data.typing.history.slice(-MAX_HISTORY);
     if (r.keyMisses && isObj(r.keyMisses)) Object.keys(r.keyMisses).forEach(function (k) {
-      if (k.length === 1) data.typing.keyMisses[k] = (data.typing.keyMisses[k] || 0) + Math.round(num(r.keyMisses[k], 0, 999, 0));
+      if (k.length <= 6) data.typing.keyMisses[k] = (data.typing.keyMisses[k] || 0) + Math.round(num(r.keyMisses[k], 0, 999, 0));
+    });
+    if (r.confusions && isObj(r.confusions)) Object.keys(r.confusions).forEach(function (k) {
+      if (k.length <= 14) data.typing.confusions[k] = (data.typing.confusions[k] || 0) + Math.round(num(r.confusions[k], 0, 999, 0));
     });
     var xp = 0;
     if (entry.accuracy >= 80) {

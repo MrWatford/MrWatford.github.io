@@ -36,16 +36,29 @@
       ] },
 
     { id: "keyboarding", name: "Keyboarding Center", icon: "keyboard", color: "#1e7a4a", status: "open",
-      levels: [1, 3], minutes: 10,
-      blurb: "Typing games, the speed test, finger placement, and typing assignments.",
+      url: "academy/keyboarding/index.html", levels: [1, 4], minutes: 10,
+      blurb: "Real-world typing practice, your typing stats and key heatmap, plus the typing games and speed test.",
       links: [
+        { label: "Exercises", url: "academy/keyboarding/index.html" },
         { label: "Typing games", url: "games.html" },
         { label: "Speed test", url: "speed-test.html" },
         { label: "How to type", url: "how-to-type.html" },
         { label: "Assignments", url: "assignments.html" }
       ],
-      plannedNote: "12 new exercises coming: accuracy, numbers, coding symbols, dictation, Scripture typing, and more.",
-      lessons: [] },
+      lessons: [
+        { id: "key-01", title: "Accuracy Training", url: "academy/keyboarding/exercise.html?e=key-01", level: 1, minutes: 10 },
+        { id: "key-02", title: "Numerical Entry", url: "academy/keyboarding/exercise.html?e=key-02", level: 2, minutes: 10 },
+        { id: "key-03", title: "Coding Symbols", url: "academy/keyboarding/exercise.html?e=key-03", level: 3, minutes: 12 },
+        { id: "key-04", title: "Business Letter Typing", url: "academy/keyboarding/exercise.html?e=key-04", level: 3, minutes: 15 },
+        { id: "key-05", title: "Audio Dictation", url: "academy/keyboarding/exercise.html?e=key-05", level: 3, minutes: 12 },
+        { id: "key-06", title: "Timed Transcription", url: "academy/keyboarding/exercise.html?e=key-06", level: 3, minutes: 5 },
+        { id: "key-07", title: "Copy Editing", url: "academy/keyboarding/exercise.html?e=key-07", level: 3, minutes: 15 },
+        { id: "key-08", title: "Scripture Typing", url: "academy/keyboarding/exercise.html?e=key-08", level: 2, minutes: 12 },
+        { id: "key-09", title: "Keyboard Shortcuts", url: "academy/keyboarding/exercise.html?e=key-09", level: 2, minutes: 8 },
+        { id: "key-10", title: "Data Entry Challenge", url: "academy/keyboarding/exercise.html?e=key-10", level: 3, minutes: 15 },
+        { id: "key-11", title: "Customer Service Typing", url: "academy/keyboarding/exercise.html?e=key-11", level: 4, minutes: 20 },
+        { id: "key-12", title: "Typing Championship", url: "academy/keyboarding/exercise.html?e=key-12", level: 4, minutes: 6 }
+      ] },
 
     { id: "docs", name: "Google Docs Academy", icon: "doc", color: "#2f6fc4", status: "open",
       url: "google-docs.html", levels: [1, 3], minutes: 40,
