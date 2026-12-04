@@ -4,7 +4,7 @@
 // Also hosts the welcome tour (tutorial), 8 hidden Lumen Shards and a guide NPC.
 import * as THREE from "../../lib/three.module.min.js";
 import * as K from "../engine/kit.js";
-import { WORLDS } from "../game/worlds.js";
+import { portalEntries } from "../game/worlds.js";
 import { Avatar } from "../avatar/avatar.js";
 import { NPC } from "../engine/npc.js";
 import { ECONOMY } from "../config.js";
@@ -156,16 +156,17 @@ export function create(ctx) {
     // back hedge wall + trees behind the portals
     for (let i = 0; i <= 14; i++) { const a = arcA0 - 0.05 + (arcA1 - arcA0 + 0.1) * i / 14; scatter.add(i % 2 ? "tree-oak2" : "tree-blossom3", () => K.treeParts(i % 2 ? "oak" : "blossom", i % 2 ? 2 : 3), Math.cos(a) * (PORTAL_R + 8), groundHeight(Math.cos(a) * (PORTAL_R + 8), Math.sin(a) * (PORTAL_R + 8)), Math.sin(a) * (PORTAL_R + 8), a * 5, 0.9 + (i % 3) * 0.12); cylC(Math.cos(a) * (PORTAL_R + 8), 0, Math.sin(a) * (PORTAL_R + 8), 0.45, 5); }
     // four themed portals
-    const list = WORLDS.filter((w) => w.kind !== "hub" && w.kind !== "home").slice(0, 4);
-    list.forEach((w, i) => {
+    const list = portalEntries().slice(0, 4);
+    list.forEach((e, i) => {
+      const w = e.lead;
       const a = arcA0 + (arcA1 - arcA0) * (i + 0.5) / list.length, x = Math.cos(a) * PORTAL_R, z = Math.sin(a) * PORTAL_R, ry = -a - Math.PI / 2;
       const g = new THREE.Group(); g.position.set(x, platY, z); g.rotation.y = ry; root.add(g);
-      const arch = K.archFrame(3.6, 5.2, 1.0, { gem: w.gem, stone: w.status === "playable" ? "ashlar" : "ashlarGrey", thick: 0.75 }); g.add(arch);
-      const playable = w.status === "playable";
+      const playable = e.playable;
+      const arch = K.archFrame(3.6, 5.2, 1.0, { gem: w.gem, stone: playable ? "ashlar" : "ashlarGrey", thick: 0.75 }); g.add(arch);
       const pm = portalMaterial(w.color, playable); const inner = new THREE.Mesh(portalShape(3.6, 5.2), pm); inner.position.z = 0.02; g.add(inner);
       if (playable) { const back = inner.clone(); back.rotation.y = Math.PI; g.add(back); }
       // plinth + name plaque
-      const plaque = K.signpost([w.short || w.name, playable ? w.difficulty + " · Press E" : "Coming Later", playable ? (w.objective || "").slice(0, 42) : "Not playable yet"], { w: 3.0, h: 1.1, postH: 1.15, bg: playable ? "#183056" : "#2a2f45", trim: playable ? w.color : "#8a90a8", sizes: [44, 26, 20] });
+      const plaque = K.signpost([e.short, playable ? (e.worlds.length > 1 ? `${e.worlds.filter((q) => q.status === "playable").length} courses · Press E` : w.difficulty + " · Press E") : "Coming Later", playable ? (e.worlds.length > 1 ? "Beginner to Advanced" : (w.objective || "").slice(0, 42)) : "Not playable yet"], { w: 3.0, h: 1.1, postH: 1.15, bg: playable ? "#183056" : "#2a2f45", trim: playable ? w.color : "#8a90a8", sizes: [44, 26, 20] });
       plaque.position.set(2.7, 0, 2.1); plaque.rotation.y = -0.35; g.add(plaque);
       if (!playable) { const bar = new THREE.Mesh(K.roundBox(3.8, 0.25, 0.25, 0.08, 1, 1), K.mat("woodDark")); bar.position.set(0, 1.6, 0.5); bar.rotation.z = 0.18; g.add(bar); const bar2 = bar.clone(); bar2.rotation.z = -0.18; bar2.position.y = 2.4; g.add(bar2); }
       // colliders for the arch legs + plaque
@@ -174,7 +175,7 @@ export function create(ctx) {
       const pl = wp(2.7, 2.1); boxC(pl.x, platY + 0.6, pl.z, 3.0, 1.2, 0.25, ry - 0.35);
       if (!playable) { const pb = wp(0, 0.3); boxC(pb.x, platY + 2.5, pb.z, 3.6, 5, 0.4, ry); }
       const front = wp(0, 1.4);
-      portals.push({ world: w, group: g, mat: pm, gem: arch.userData.gem, pos: front, center: wp(0, 0).setY(platY + 2.2), playable, ry });
+      portals.push({ entry: e, world: w, group: g, mat: pm, gem: arch.userData.gem, pos: front, center: wp(0, 0).setY(platY + 2.2), playable, ry });
       // little glow on the floor in front of playable portals
       if (playable) { const halo = new THREE.Mesh(new THREE.CircleGeometry(1.8, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(w.color), transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending })); halo.position.set(front.x, platY + 0.03, front.z); root.add(halo); }
       for (const [lx2, lz2] of [[-3.3, 1.0], [3.9, -0.3]]) { const lp = wp(lx2, lz2); scatter.add("lamp", K.lampParts, lp.x, platY, lp.z); cylC(lp.x, platY, lp.z, 0.22, 3.5); }
@@ -394,13 +395,12 @@ export function create(ctx) {
   const NPC_DEFS = [
     { name: "Pria", speed: 3.4, look: { body: "slim", skin: 6, face: "determined", hairColor: 6, hair: "hair-ponytail", top: "top-tee", topColor: 9, bottom: "bottom-shorts", bottomColor: 8, shoes: "shoes-sneakers", shoesColor: 6, hat: "hat-cap", hatColor: 6, glasses: "glasses-none", back: "back-none", backColor: 0, neck: "neck-headphones" }, route: ring(12.6, 0, 1.92, 16, { 0: [3, "look"] }), lines: ["Morning! I jog three laps around the fountain before every Meadow Run.", "Tip: hold Shift (or push the stick all the way) to run.", "The updraft fan near the end of Meadow Run? Jump right into the middle of it!"] },
     { name: "Milo", speed: 1.4, look: { body: "sturdy", skin: 1, face: "smile", hairColor: 7, hair: "hair-short", top: "top-flannel", topColor: 2, bottom: "bottom-cargo", bottomColor: 10, shoes: "shoes-boots", shoesColor: 10, hat: "hat-sun", hatColor: 3, glasses: "glasses-round", back: "back-none", backColor: 0, neck: "neck-none" }, route: southArc.concat(southArc.slice(1, -1).reverse()), lines: ["These lawns don't water themselves! Well… I water them.", "I've spotted glowing Lumen Shards in odd places — even up on stepping stones.", "Your home is past the pink-gem gate in the south-east. Have you decorated yet?"] },
-    { name: "Otto", speed: 1.2, look: { body: "standard", skin: 3, face: "curious", hairColor: 3, hair: "hair-curly", top: "top-sweater", topColor: 4, bottom: "bottom-jeans", bottomColor: 0, shoes: "shoes-hightops", shoesColor: 1, hat: "hat-none", hatColor: 0, glasses: "glasses-none", back: "back-explorer", backColor: 10, neck: "neck-scarf" }, route: [[0, -13.6, 6, "look"], [-6.5, -11.2, 4, "look"], [-2, -12.4, 0], [6.5, -11.2, 5, "look"], [2, -12.6, 0]], lines: ["I'm waiting for the other portals to open. Canyon Crossing sounds exciting!", "Did you know Meadow Run has three hidden medallions? One floats high above the bounce pad.", "Gold time on Meadow Run is under 1:15. I'm still working on it!"] },
+    { name: "Otto", speed: 1.2, look: { body: "standard", skin: 3, face: "curious", hairColor: 3, hair: "hair-curly", top: "top-sweater", topColor: 4, bottom: "bottom-jeans", bottomColor: 0, shoes: "shoes-hightops", shoesColor: 1, hat: "hat-none", hatColor: 0, glasses: "glasses-none", back: "back-explorer", backColor: 10, neck: "neck-scarf" }, route: [[0, -13.6, 6, "look"], [-6.5, -11.2, 4, "look"], [-2, -12.4, 0], [6.5, -11.2, 5, "look"], [2, -12.6, 0]], lines: ["The Skybreak portal has three courses now. Canyon Crossing opens after you finish Meadow Run!", "Did you know Meadow Run has three hidden medallions? One floats high above the bounce pad.", "Gold time on Meadow Run is under 1:15. I'm still working on it!"] },
     { name: "Sol", speed: 1.1, look: { body: "slim", skin: 5, face: "joy", hairColor: 5, hair: "hair-bob", top: "top-jacket", topColor: 5, bottom: "bottom-joggers", bottomColor: 7, shoes: "shoes-sneakers", shoesColor: 7, hat: "hat-beanie", hatColor: 5, glasses: "glasses-shades", back: "back-none", backColor: 0, neck: "neck-none" }, route: [[-17.4, 3.2, 4, "wave"], [-17.6, -2.4, 5, "look"]], lines: ["Welcome to the Wardrobe Pavilion! Step inside and press E to try new looks.", "Some outfits are earned, not bought — like the Skybreak Runner Top for a gold time.", "Everything here is just for looks. Pick what makes you smile!"] },
   ];
   const npcs = NPC_DEFS.slice(0, Math.max(2, Math.round(NPC_DEFS.length * (Q.npc ?? 1)))).map((d) => new NPC(ctx, Object.assign({ ground: groundHeight }, d)));
   // ---------- interactables ----------
-  const portalCard = (p) => ctx.openPortal(p.world, () => ctx.travel(p.world.id, "start"));
-  for (const p of portals) ctx.addInteract({ pos: p.pos, radius: 3.0, label: p.playable ? `Enter ${p.world.short || p.world.name}` : `${p.world.short} — Coming Later`, act: () => { if (p.playable) portalCard(p); else ctx.ui.toast("🚧", p.world.short + " is coming later", "This world isn't playable yet. Meadow Run is open now!"); } });
+  for (const p of portals) ctx.addInteract({ pos: p.pos, radius: 3.0, label: p.playable ? `Enter ${p.entry.short}` : `${p.entry.short} — Coming Later`, act: () => { if (p.playable) ctx.openPortal(p.entry); else ctx.ui.toast("🚧", p.entry.short + " is coming later", "This world isn't playable yet. Skybreak Trails is open now!"); } });
   ctx.addInteract({ pos: new V(WX - 0.5, 0.6, WZ), radius: 3.6, label: "Open the Wardrobe", act: () => ctx.openWardrobe() });
   ctx.addInteract({ pos: new V(GX - 6.6, 0.6, GZ), radius: 2.0, label: "Open the achievements list", act: () => ctx.openAchievements() });
   ctx.addInteract({ pos: new V(guidePos.x, guidePos.y, guidePos.z), radius: 2.6, label: "Talk to " + guideName, act: () => talk() });
