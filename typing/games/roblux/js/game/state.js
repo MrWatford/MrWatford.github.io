@@ -5,6 +5,7 @@ import { ECONOMY } from "../config.js";
 import { itemById, sanitizeLook } from "../avatar/catalog.js";
 import { decorById, MAX_COPIES, SELL_RATE } from "../home/decor-data.js";
 import { check, placedCount, snap } from "../home/placement.js";
+import { garageById, sanitizeGarage, RACE_FIRST, RACE_REPEAT } from "../race/garage-data.js";
 
 export const ACHIEVEMENTS = [
   { id: "first-steps", name: "First Steps", desc: "Finish the welcome tour in Aurora Junction.", tokens: 0, icon: "👟" },
@@ -22,10 +23,14 @@ export const ACHIEVEMENTS = [
   { id: "stormspire-finish", name: "Storm Chaser", desc: "Finish Stormspire Summit, the hardest Skybreak course.", tokens: 20, icon: "⛈️" },
   { id: "stormspire-gold", name: "Lightning Legs", desc: "Beat the gold time on Stormspire Summit. Unlocks the Glider Wings.", tokens: 35, icon: "⚡" },
   { id: "skybreak-trailblazer", name: "Trailblazer", desc: "Finish all three Skybreak Trails courses.", tokens: 30, icon: "🗺️" },
+  { id: "volt-first-race", name: "Green Flag", desc: "Finish a race in Volt Circuit.", tokens: 10, icon: "🏁" },
+  { id: "volt-winner", name: "Victory Lap", desc: "Win a race in Volt Circuit. Unlocks the Victory Gold paint.", tokens: 20, icon: "🏆" },
+  { id: "volt-champion", name: "Circuit Champion", desc: "Win a race on all three Volt Circuit tracks. Unlocks the Neon Ice paint.", tokens: 40, icon: "👑" },
+  { id: "volt-time-gold", name: "Clockwork", desc: "Beat a gold time in a Volt Circuit time trial. Unlocks Neon Rims.", tokens: 25, icon: "⏱️" },
   { id: "home-decorator", name: "Home Decorator", desc: "Place or move a piece of furniture in your home.", tokens: 10, icon: "🏠" },
   { id: "first-decor", name: "Making It Mine", desc: "Buy a new piece of furniture from the Decor Catalog.", tokens: 5, icon: "🛋️" },
 ];
-const UNLOCKS = { "meadow-gold": "top-sky", "hub-collector": "hat-crown", "canyon-gold": "glasses-canyon", "stormspire-gold": "back-glider" };
+const UNLOCKS = { "meadow-gold": "top-sky", "hub-collector": "hat-crown", "canyon-gold": "glasses-canyon", "stormspire-gold": "back-glider", "volt-winner": "paint-10", "volt-champion": "paint-11", "volt-time-gold": "wheels-neon" };
 
 export function levelInfo(total) { let lvl = 1, left = total; while (left >= ECONOMY.xpPerLevel(lvl) && lvl < 99) { left -= ECONOMY.xpPerLevel(lvl); lvl++; } return { level: lvl, into: left, need: ECONOMY.xpPerLevel(lvl) }; }
 
@@ -54,7 +59,9 @@ export class GameState {
   achieve(id) {
     const a = ACHIEVEMENTS.find((q) => q.id === id); if (!a || this.p.achievements[id]) return false;
     this.p.achievements[id] = Date.now();
-    if (UNLOCKS[id] && !this.p.inventory.owned.includes(UNLOCKS[id])) this.p.inventory.owned.push(UNLOCKS[id]);
+    const un = UNLOCKS[id];
+    if (un && garageById(un)) { if (!this.p.garage.owned.includes(un)) this.p.garage.owned.push(un); }
+    else if (un && !this.p.inventory.owned.includes(un)) this.p.inventory.owned.push(un);
     this._changed("achievement", a);
     if (a.tokens) this.grant("ach:" + id, { tokens: a.tokens, xp: 10 }, a.name);
     this.hooks.save && this.hooks.save("now");
@@ -139,6 +146,39 @@ export class GameState {
     const [e] = this.p.home.layout.splice(index, 1); this.p.home.edited = true;
     this._changed("home", e); this.hooks.save && this.hooks.save();
     return { ok: true, entry: e };
+  }
+  // ---------- Volt Circuit ----------
+  ownsGarage(id) { return this.p.garage.owned.includes(id); }
+  buyGarage(id) {
+    const it = garageById(id); if (!it) return { ok: false, why: "unknown" };
+    if (this.ownsGarage(id)) return { ok: false, why: "owned" }; if (it.unlock) return { ok: false, why: "locked" };
+    if (this.p.wallet.tokens < it.price) return { ok: false, why: "funds", need: it.price - this.p.wallet.tokens };
+    this.p.wallet.tokens -= it.price; this.p.garage.owned.push(id); this._changed("purchase", it); this.achieve("first-purchase"); this.hooks.save && this.hooks.save("now"); return { ok: true };
+  }
+  setGarage(sel) { this.p.garage.sel = sanitizeGarage(Object.assign({}, this.p.garage.sel, sel), this.p.garage.owned); this._changed("garage"); this.hooks.save && this.hooks.save(); return this.p.garage.sel; }
+  // r: {mode: "race"|"trial", place (1-based, race), time (total s), bestLap, trial: {gold,silver,bronze}}
+  finishRace(trackId, runId, r) {
+    if (typeof runId !== "string" || this.has(`race:${trackId}:run:${runId}`)) return null;
+    const rec = this.p.progress.races[trackId] || (this.p.progress.races[trackId] = { finishes: 0, wins: 0, bestPlace: 0, bestLap: null, trialBest: null, trialMedal: "none", pbClaims: 0 });
+    const out = { rewards: [], newBestLap: false, medal: "none", newBest: false }; const add = (x) => x && out.rewards.push(x);
+    if (r.bestLap && (rec.bestLap == null || r.bestLap < rec.bestLap)) { out.newBestLap = rec.bestLap != null; rec.bestLap = r.bestLap; }
+    if (r.mode === "race") {
+      const first = rec.finishes === 0, place = Math.max(1, Math.min(5, r.place | 0)); rec.finishes++;
+      add(this.grant(`race:${trackId}:run:${runId}`, first ? { tokens: RACE_FIRST[place - 1], xp: 60 } : { tokens: RACE_REPEAT[place - 1], xp: 15 }, first ? `First race · ${["1st", "2nd", "3rd", "4th", "5th"][place - 1]} place` : `Race · ${["1st", "2nd", "3rd", "4th", "5th"][place - 1]} place`));
+      if (!rec.bestPlace || place < rec.bestPlace) rec.bestPlace = place;
+      if (place === 1) { rec.wins++; add(this.grant(`race:${trackId}:first-win`, { tokens: 20, xp: 30 }, "First win here")); this.achieve("volt-winner"); }
+      this.achieve("volt-first-race");
+      if (["harbor", "pine", "dunes"].every((t) => (this.p.progress.races[t]?.wins || 0) > 0)) this.achieve("volt-champion");
+    } else {
+      const T = r.trial || {}; let medal = "none"; for (const m of ["bronze", "silver", "gold"]) if (r.time <= T[m]) medal = m; out.medal = medal;
+      const first = !this.has(`race:${trackId}:trial-done`); this.grant(`race:${trackId}:trial-done`, {}, "");
+      add(this.grant(`race:${trackId}:run:${runId}`, first ? { tokens: 20, xp: 30 } : { tokens: 6, xp: 10 }, first ? "First time trial" : "Time trial"));
+      for (const m of ["bronze", "silver", "gold"]) if (["none", "bronze", "silver", "gold"].indexOf(m) <= ["none", "bronze", "silver", "gold"].indexOf(medal)) add(this.grant(`race:${trackId}:trial-${m}`, { tokens: { bronze: 10, silver: 15, gold: 25 }[m], xp: 15 }, m[0].toUpperCase() + m.slice(1) + " time"));
+      if (["none", "bronze", "silver", "gold"].indexOf(medal) > ["none", "bronze", "silver", "gold"].indexOf(rec.trialMedal)) rec.trialMedal = medal;
+      if (rec.trialBest == null || r.time < rec.trialBest) { if (rec.trialBest != null && rec.trialBest - r.time >= 1 && rec.pbClaims < 5) { rec.pbClaims++; add(this.grant(`race:${trackId}:pb:${rec.pbClaims}`, { tokens: 12, xp: 12 }, "Personal record")); this.achieve("personal-record"); } out.newBest = rec.trialBest != null; rec.trialBest = r.time; }
+      if (medal === "gold") this.achieve("volt-time-gold");
+    }
+    this._changed("race", out); this.hooks.save && this.hooks.save("now"); return out;
   }
   collectMedallion(courseId, id) {
     const E = ECONOMY.parkour[courseId];

@@ -26,12 +26,19 @@ export const WORLDS = [
     rewards: "60 tokens first finish · medals up to 40 · 3 hidden medallions",
     medals: { gold: 120, silver: 165, bronze: 220 }, load: () => import("../worlds/stormspire-summit.js"),
   },
-  { id: "volt-circuit", name: "Volt Circuit", short: "Volt Circuit", kind: "racing", status: "soon", difficulty: "All levels", color: "#ffd23a", gem: 0xffc23a, objective: "Coming later: arcade racing on three tracks." },
+  { id: "volt-harbor", track: "harbor", name: "Volt Circuit: Harbor Sprint", short: "Harbor Sprint", kind: "racing", status: "playable", group: "Volt Circuit", difficulty: "Easy", color: "#ffd23a", gem: 0xffc23a, objective: "A seaside dash past the harbour, the lighthouse and the market street.", load: () => import("../worlds/volt-circuit.js") },
+  { id: "volt-pine", track: "pine", name: "Volt Circuit: Pine Ridge Loop", short: "Pine Ridge Loop", kind: "racing", status: "playable", group: "Volt Circuit", difficulty: "Medium", requires: "volt-harbor", color: "#2fa86a", gem: 0x2fa86a, objective: "Rolling forest hills, a log bridge and a lookout hairpin.", load: () => import("../worlds/volt-circuit.js") },
+  { id: "volt-dunes", track: "dunes", name: "Volt Circuit: Neon Dunes", short: "Neon Dunes", kind: "racing", status: "playable", group: "Volt Circuit", difficulty: "Hard", requires: "volt-pine", color: "#ff4fd8", gem: 0xff4fd8, objective: "Twilight desert sweepers lit by glowing barriers.", load: () => import("../worlds/volt-circuit.js") },
   { id: "cove-life", name: "Cove Life", short: "Cove Life", kind: "life", status: "soon", difficulty: "Relaxed", color: "#ff7fb0", gem: 0xff6fa8, objective: "Coming later: a seaside town with jobs and a home." },
   { id: "wildshore", name: "Wildshore", short: "Wildshore", kind: "explore", status: "soon", difficulty: "Relaxed", color: "#6fd06a", gem: 0x5fc05a, objective: "Coming later: explore a wild coast and build a shelter." },
 ];
 export const worldById = (id) => WORLDS.find((w) => w.id === id);
 // A course is unlocked when the course it "requires" has been finished at least once.
-export function isUnlocked(world, progress) { if (!world || world.status !== "playable") return false; if (!world.requires) return true; return (progress?.parkour?.[world.requires]?.finishes || 0) > 0; }
+export function isUnlocked(world, progress) {
+  if (!world || world.status !== "playable") return false; if (!world.requires) return true;
+  const req = WORLDS.find((w) => w.id === world.requires); if (!req) return false;
+  if (req.kind === "racing") { const r = progress?.races?.[req.track]; return !!r && ((r.finishes || 0) > 0 || r.trialBest != null); }
+  return (progress?.parkour?.[world.requires]?.finishes || 0) > 0;
+}
 // One hub portal per group (all Skybreak Trails courses share one portal), in registry order.
 export function portalEntries() { const out = [], seen = new Set(); for (const w of WORLDS) { if (w.kind === "hub" || w.kind === "home") continue; const key = w.group || w.id; if (seen.has(key)) continue; seen.add(key); out.push({ key, title: w.group || w.name, short: w.group || w.short, worlds: WORLDS.filter((q) => (q.group || q.id) === key), lead: w, playable: WORLDS.some((q) => (q.group || q.id) === key && q.status === "playable") }); } return out; }

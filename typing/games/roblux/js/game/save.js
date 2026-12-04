@@ -4,8 +4,9 @@
 import { DEFAULT_LOOK, FREE_ITEMS, ITEMS, sanitizeLook } from "../avatar/catalog.js";
 import { DECOR, MAX_COPIES, STARTER_LAYOUT, starterCounts } from "../home/decor-data.js";
 import { cleanLayout } from "../home/placement.js";
+import { GARAGE, GARAGE_FREE, DEFAULT_GARAGE, sanitizeGarage } from "../race/garage-data.js";
 
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 export const MAX_IMPORT_BYTES = 256 * 1024;
 export const SLOTS = ["slot1", "slot2", "slot3"];
 const KNOWN_ITEMS = new Set(ITEMS.map((i) => i.id));
@@ -22,10 +23,11 @@ export function newProfile(nickname, look, now = Date.now()) {
     xp: { total: 0 },
     inventory: { owned: FREE_ITEMS.slice(), decor: starterCounts() },
     world: { last: "hub", spawn: "arrival" },
-    progress: { tutorial: "pending", hubShards: [], visited: [], discovered: ["arrival"], parkour: {} },
+    progress: { tutorial: "pending", hubShards: [], visited: [], discovered: ["arrival"], parkour: {}, races: {} },
     achievements: {},
     events: [],
     home: { layout: STARTER_LAYOUT.map((e) => Object.assign({}, e)), edited: false },
+    garage: { sel: Object.assign({}, DEFAULT_GARAGE), owned: GARAGE_FREE.slice() },
   };
 }
 export function cleanNick(n) { if (typeof n !== "string") return ""; const t = n.replace(/[^A-Za-z0-9 _-]/g, "").trim().slice(0, 16); return NICK_RE.test(t) ? t : ""; }
@@ -51,6 +53,8 @@ const MIGRATIONS = {
     p.home = p.home || {}; if (!Array.isArray(p.home.layout) || !p.home.layout.length) p.home.layout = STARTER_LAYOUT.map((e) => Object.assign({}, e));
     p.home.edited = false; p.schemaVersion = 3; return p;
   },
+  // v3 had no racing: add the garage and empty race records
+  3: (p) => { p.garage = { sel: Object.assign({}, DEFAULT_GARAGE), owned: GARAGE_FREE.slice() }; p.progress = p.progress || {}; p.progress.races = {}; p.schemaVersion = 4; return p; },
 };
 export function migrate(p) {
   if (!p || typeof p !== "object") throw new Error("Save is not an object");
@@ -87,6 +91,13 @@ export function validate(raw) {
   }
   out.achievements = {}; for (const [k, v] of Object.entries(p.achievements || {})) if (/^[a-z0-9-]{2,40}$/.test(k)) out.achievements[k] = num(v, 0, 4e12, 0);
   out.events = strArr(p.events, 5000);
+  const known = new Set(GARAGE.map((g) => g.id)), gOwned = strArr(p.garage?.owned, 100, (x) => known.has(x)); for (const f of GARAGE_FREE) if (!gOwned.includes(f)) gOwned.push(f);
+  out.garage = { sel: sanitizeGarage(p.garage?.sel, gOwned), owned: gOwned };
+  out.progress.races = {};
+  for (const [k, v] of Object.entries(pr.races || {})) {
+    if (!/^[a-z0-9-]{2,30}$/.test(k) || !v || typeof v !== "object") continue;
+    out.progress.races[k] = { finishes: Math.floor(num(v.finishes, 0, 1e6, 0)), wins: Math.floor(num(v.wins, 0, 1e6, 0)), bestPlace: Math.floor(num(v.bestPlace, 0, 9, 0)), bestLap: v.bestLap == null ? null : num(v.bestLap, 1, 3600, null), trialBest: v.trialBest == null ? null : num(v.trialBest, 1, 36000, null), trialMedal: ["none", "bronze", "silver", "gold"].includes(v.trialMedal) ? v.trialMedal : "none", pbClaims: Math.floor(num(v.pbClaims, 0, 100, 0)) };
+  }
   out.home = { layout: cleanLayout(Array.isArray(p.home?.layout) ? p.home.layout.slice(0, 200) : [], counts), edited: !!p.home?.edited };
   return out;
 }
