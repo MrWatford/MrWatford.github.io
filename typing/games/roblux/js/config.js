@@ -7,7 +7,7 @@ export const BRAND = {
   storagePrefix: "roblux",          // IndexedDB name + localStorage keys (keep stable so saves survive a rename)
   backUrl: "../../../arcade/index.html",
   backLabel: "Back to the Arcade",
-  version: "0.3.0-m3a",
+  version: "0.4.0-m3b",
 };
 
 // Graphics presets. "auto" picks one from the device on first launch.

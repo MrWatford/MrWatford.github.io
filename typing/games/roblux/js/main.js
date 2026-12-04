@@ -16,7 +16,10 @@ import { Avatar } from "./avatar/avatar.js";
 import { DEFAULT_LOOK } from "./avatar/catalog.js";
 import { SaveStore, SLOTS, newProfile, loadSettings, saveSettings, exportText, importText } from "./game/save.js";
 import { GameState, levelInfo } from "./game/state.js";
-import { WORLDS, worldById, isUnlocked } from "./game/worlds.js";
+import { WORLDS, worldById, isUnlocked, portalEntries } from "./game/worlds.js";
+import { TRACKS } from "./race/tracks.js";
+import { GARAGE, garageById } from "./race/garage-data.js";
+import { CAR_BODIES } from "./race/car-physics.js";
 import { UI, $, el, fmtTime } from "./ui/ui.js";
 import { Creator } from "./ui/creator.js";
 
@@ -107,6 +110,9 @@ const ctx = {
   openPortal, openWardrobe: () => openCreator("wardrobe"), openAchievements: () => ui.openPanel("Trophy Gallery", ui.achievementsBody(G.state), { onClose: resume }) || pause(true, true),
   save, snapCamera: () => cam.snap(controller.pos, controller.yaw), runHud, showResults, flash,
   get camera() { return renderer.camera; },
+  raceHud: (d) => raceHud(d),
+  pauseFor(on) { G.paused = !!on; audio.setPaused(!!on); },
+  openPortalById(key) { const e = portalEntries().find((q) => q.key === key); if (e) { G.paused = false; openPortal(e); } },
   setMode(m) { G.mode = m; input.reset(); showHud(m === "play"); if (m === "play") { G.paused = false; audio.setPaused(false); } },
   hudAction(label, fn) { const b = $("#btnAction"); if (!label) { b.hidden = true; b.onclick = null; return; } b.textContent = label; b.hidden = false; b.onclick = fn; },
 };
@@ -118,7 +124,7 @@ async function loadWorld(id, spawn, p = {}, progress) {
   renderer.resetScene(); root = new THREE.Group(); root.name = "world"; renderer.scene.add(root, avatar.root, particles.pts, blob);
   progress && progress(0.1);
   const mod = await worldById(id).load(); progress && progress(0.4);
-  ctx.params = p;
+  ctx.params = Object.assign({}, p, { def: worldById(id) });
   G.world = mod.create(ctx); G.worldId = id; progress && progress(0.9);
   try { G.batch = K.batchStatic(root); } catch (e) { console.warn("batching skipped", e); }
   renderer.setAtmosphere(G.world.atmosphere);
@@ -292,8 +298,19 @@ function openPortal(entry) {
   const P = G.state.p, medalName = (m) => (m && m !== "none" ? { gold: "🥇 Gold", silver: "🥈 Silver", bronze: "🥉 Bronze" }[m] : "—");
   const body = el("div", { class: "portal-card" }, el("p", {}, entry.worlds.length > 1 ? "Pick a course. Each one unlocks after you finish the one before it." : entry.lead.objective));
   let first = true;
+  const racing = entry.lead.kind === "racing";
+  if (racing) { body.firstChild.textContent = "Pick a track. Race 4 computer drivers, or do a time trial on your own. Each track unlocks after you finish the one before it."; body.append(el("div", { class: "row" }, el("button", { class: "btn", onclick: () => garagePanel(entry) }, "🔧 Garage — car, paint & wheels"))); }
   for (const w of entry.worlds) {
     if (w.status !== "playable") continue;
+    if (racing) {
+      const tr = TRACKS[w.track], rr = P.progress.races[w.track] || {}, open = isUnlocked(w, P.progress), req = w.requires ? worldById(w.requires) : null;
+      const btns = open ? el("div", { class: "row" }, el("button", { class: "btn", onclick: () => { ui.closePanel(true); travel(w.id, "start", { mode: "trial" }); } }, "⏱ Time trial"), el("button", { class: "btn warm", autofocus: first, onclick: () => { ui.closePanel(true); travel(w.id, "start", { mode: "race" }); } }, "🏁 Race")) : el("div", { class: "lock" }, `🔒 Finish a race or time trial on ${req ? req.short : "the track before"} to unlock`);
+      if (open) first = false;
+      body.append(el("div", { class: "course-row" + (open ? "" : " locked") }, el("div", { class: "cr-top" }, el("b", {}, w.short), el("span", { class: "tag" }, w.difficulty)), el("p", {}, w.objective),
+        el("div", { class: "stats" }, el("div", { class: "stat" }, el("small", {}, "Best finish"), rr.bestPlace ? ["🥇 1st", "🥈 2nd", "🥉 3rd", "4th", "5th"][rr.bestPlace - 1] : "—"), el("div", { class: "stat" }, el("small", {}, "Best lap"), rr.bestLap != null ? fmtTime(rr.bestLap) : "—"), el("div", { class: "stat" }, el("small", {}, "Time trial"), rr.trialBest != null ? `${fmtTime(rr.trialBest)} ${medalName(rr.trialMedal)}` : "—"), el("div", { class: "stat" }, el("small", {}, "Trial goals"), `🥇 ${fmtTime(tr.trial.gold)} · 🥈 ${fmtTime(tr.trial.silver)} · 🥉 ${fmtTime(tr.trial.bronze)}`)),
+        el("p", { class: "fine" }, `${tr.laps} laps · first race pays 30–60 tokens by place · first win +20`), btns));
+      continue;
+    }
     const rec = P.progress.parkour[w.id] || {}, open = isUnlocked(w, P.progress), M = w.medals || {};
     const req = w.requires ? worldById(w.requires) : null;
     const btns = open ? el("div", { class: "row" }, el("button", { class: "btn", onclick: () => { ui.closePanel(true); travel(w.id, "start", { practice: true }); } }, "Practice"), el("button", { class: "btn warm", autofocus: first, onclick: () => { ui.closePanel(true); travel(w.id, "start"); } }, "▶ Play")) : el("div", { class: "lock" }, `🔒 Finish ${req ? req.short : "the course before"} to unlock`);
@@ -311,6 +328,27 @@ function openPortal(entry) {
   body.append(el("div", { class: "row end" }, el("button", { class: "btn ghost", onclick: () => ui.closePanel() }, "Not now")));
   ui.openPanel(entry.title, body, { onClose: () => { G.paused = false; audio.setPaused(false); } });
 }
+// Garage: pick a car body, paint and wheels (cosmetic only; the three cars are balanced). Buying uses GameState.
+function garagePanel(entry) {
+  const P = G.state.p, sel = P.garage.sel, body = el("div", {});
+  body.append(el("p", {}, `Cars handle a little differently but are balanced overall. Paint and wheels only change looks. You have ◆ ${P.wallet.tokens}.`));
+  for (const kind of ["car", "paint", "wheels"]) {
+    body.append(el("h3", {}, { car: "Car", paint: "Paint", wheels: "Wheels" }[kind]));
+    const grid = el("div", { class: "garage-grid" });
+    for (const it of GARAGE.filter((g) => g.kind === kind)) {
+      const owned = G.state.ownsGarage(it.id), on = sel[kind] === it.id;
+      const sw = kind === "paint" ? el("span", { class: "swatch", style: `background:${["#2f6fe0", "#e2453c", "#2fa86a", "#f2b632", "#8a5ad8", "#ef7fae", "#1fb3b0", "#f4f1ea", "#343a4a", "#e9853a", "#c9a227", "#5ad6ff"][it.value]}` }) : el("span", { class: "gicon" }, kind === "car" ? "🏎️" : "⚙️");
+      const sub = kind === "car" ? `${CAR_BODIES[it.value].name}: ${it.desc}` : (owned ? (on ? "Equipped" : "Owned") : it.unlock ? "🔒 " + (({ "volt-winner": "Win a race", "volt-champion": "Win on all 3 tracks", "volt-time-gold": "Gold time trial" })[it.unlock] || "Achievement") : `◆ ${it.price}`);
+      grid.append(el("button", { class: "garage-item" + (on ? " on" : "") + (owned ? "" : " locked"), onclick: async () => {
+        if (!owned) { if (it.unlock) { ui.toast("🔒", it.name, sub.replace("🔒 ", "Unlock: ")); return; } const ok = await ui.confirm(`Buy ${it.name}?`, `This costs ◆ ${it.price} Lux Tokens (you have ${P.wallet.tokens}).`, "Buy it", "Not now"); if (!ok) return garagePanel(entry); const r = G.state.buyGarage(it.id); if (!r.ok) { ui.toast("◆", "Not enough Lux Tokens", `${it.name} costs ${it.price}.`); return garagePanel(entry); } audio.play("purchase"); }
+        G.state.setGarage({ [kind]: it.id }); audio.play("equip"); garagePanel(entry);
+      } }, sw, el("b", {}, it.name), el("small", {}, sub)));
+    }
+    body.append(grid);
+  }
+  body.append(el("div", { class: "row end" }, el("button", { class: "btn primary", onclick: () => openPortal(entry) }, "← Back to tracks")));
+  ui.openPanel("Volt Garage", body, { onClose: () => { G.paused = false; audio.setPaused(false); } });
+}
 function showResults(r, actions) {
   G.paused = true; runHud(null);
   const medal = r.medal || "none";
@@ -323,6 +361,12 @@ function showResults(r, actions) {
   if (r.practice) body.querySelector(".btn.warm").onclick = () => { ui.closePanel(true); G.paused = false; if (G.world.practice) G.world.togglePractice(); else actions.retry(); };
   ui.openPanel(`${r.courseName} complete!`, body, { closable: false });
   audio.play(medal !== "none" ? "medal" : "token");
+}
+function raceHud(d) {
+  const h = $("#raceHud"); $("#hud").classList.toggle("running", !!d); if (!d) { h.hidden = true; return; } h.hidden = false;
+  $("#rhPos").textContent = d.pos; $("#rhLap").textContent = d.lap; $("#rhTime").textContent = d.time; $("#rhBest").textContent = "Best lap " + d.best;
+  $("#rhSpeed").textContent = d.speed; $("#rhCharge").style.width = Math.round(Math.min(1, d.charge) * 100) + "%"; $("#rhCharge").classList.toggle("hot", d.charge > 0.32); h.classList.toggle("boost", d.boosting);
+  $("#rhWrong").hidden = !d.wrong;
 }
 function runHud(d) {
   G.runData = d; $("#hudRun").hidden = !d; $("#hud").classList.toggle("running", !!d); if (!d) return;
@@ -403,9 +447,9 @@ function loop(now) {
       acc += dt; let steps = 0;
       while (acc >= STEP && steps < 5) {
         const inp = input.sample(settings);
-        if (inp.reset && W.isCourse) W.respawn();
+        if (inp.reset && W.isCourse && !W.isRace) W.respawn();
         controller.step(STEP, inp, cam.yaw);
-        W.update(STEP);
+        W.update(STEP, inp);
         if (W.killY != null && controller.pos.y < W.killY && !controller.frozen) onPlayerEvent("fell");
         if (inp.interact && G.near) { audio.play("interact"); G.near.act(); }
         acc -= STEP; steps++;
@@ -414,6 +458,9 @@ function loop(now) {
       const d = input.takeCamera(); cam.input(d, settings); if (W.cameraMoved && (d.dx || d.dy)) W.cameraMoved(Math.hypot(d.dx, d.dy) * 0.004);
       findInteract();
     } else { input.takeCamera(); acc = 0; }
+    if (W.drivesCamera) { // racing: the world places the avatar (in its car) and runs a chase camera
+      blob.visible = false; W.frame(dt, G.time); W.cameraFrame(dt, renderer.camera); renderer.followShadow(W.shadowTarget()); particles.update(dt); renderer.render(dt); return;
+    }
     const alpha = Math.min(1, acc / STEP);
     avatar.root.position.lerpVectors(controller.prev, controller.pos, alpha);
     let dy = controller.yaw - controller.prevYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); avatar.root.rotation.y = controller.prevYaw + dy * alpha;
@@ -442,7 +489,7 @@ function autoQuality(fps, span) {
 // test hooks (used by tests/ and manual QA; harmless in normal play)
 // Deterministic simulation for automated tests: runs n fixed steps right now with scripted input.
 function simSteps(n, inputFn) {
-  const W = G.world; for (let i = 0; i < n; i++) { const inp = Object.assign({ x: 0, y: 0, jump: false, jumpPressed: false, sprint: false, interact: false, reset: false }, inputFn ? inputFn(i, controller) : {}); controller.step(STEP, inp, cam.yaw); W.update(STEP); if (W.killY != null && controller.pos.y < W.killY) onPlayerEvent("fell"); G.time += STEP; }
+  const W = G.world; for (let i = 0; i < n; i++) { const inp = Object.assign({ x: 0, y: 0, jump: false, jumpPressed: false, sprint: false, interact: false, reset: false }, inputFn ? inputFn(i, controller) : {}); controller.step(STEP, inp, cam.yaw); W.update(STEP, inp); if (W.killY != null && controller.pos.y < W.killY) onPlayerEvent("fell"); G.time += STEP; }
 }
 window.__rx = { G, sim: simSteps, get renderer() { return renderer; }, get ctx() { return ctx; }, get controller() { return controller; }, get state() { return G.state; }, travel, continueGame, newProfileFlow, pause, get input() { return input; }, get physics() { return physics; }, get cam() { return cam; }, MOVE };
 boot();
