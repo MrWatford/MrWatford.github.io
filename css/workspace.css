@@ -85,7 +85,7 @@
 .ws-small { color: var(--muted, #5c6a60); font-size: .9rem; }
 .ws-printsheet { display: none; }
 .ws-card { border-left-color: #1e8e3e !important; }
-.ws-card .n { color: #1e8e3e !important; }
+.ws-card .n { color: #18733a !important; }
 .ws-slides-dept .ws-card { border-left-color: #e37400 !important; }
 .ws-slides-dept .ws-card .n { color: #b45309 !important; }
 .ws-card.done { border-left-color: var(--green-700, #2e7d4a) !important; }

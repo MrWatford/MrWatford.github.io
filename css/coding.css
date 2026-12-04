@@ -16,7 +16,7 @@
 .rb-b { border: 2px solid #c9d3e0; background: #fff; border-radius: 9px; padding: 6px 12px; font: 800 .92rem "Nunito Sans", sans-serif; cursor: pointer; color: #1f2933; }
 .rb-b:hover:not(:disabled) { background: #eef3fb; }
 .rb-b:disabled { opacity: .45; cursor: not-allowed; }
-.rb-b.rb-go { background: #2e9d5b; border-color: #2e9d5b; color: #fff; }
+.rb-b.rb-go { background: #1f7a45; border-color: #1f7a45; color: #fff; }
 .rb-b.rb-go:hover:not(:disabled) { background: #257f49; }
 .rb-b.stop { border-color: #d93025; color: #b3261e; }
 .rb-small { font-size: .88rem; font-weight: 600; color: var(--muted, #5c6a60); }
@@ -45,7 +45,7 @@
 .st-b { border: 1px solid #3b4a5e; background: #243041; color: #fff; border-radius: 8px; padding: 6px 12px; font: 700 .88rem "Nunito Sans", sans-serif; cursor: pointer; list-style: none; }
 .st-b::-webkit-details-marker { display: none; }
 .st-b:hover { background: #2d3c52; }
-.st-run { background: #2e9d5b; border-color: #2e9d5b; }
+.st-run { background: #1f7a45; border-color: #1f7a45; }
 .st-run:hover { background: #257f49; }
 .st-menu { position: relative; }
 .st-pop { position: absolute; right: 0; top: 110%; z-index: 30; background: #243041; border: 1px solid #3b4a5e; border-radius: 10px; padding: 6px; display: grid; gap: 4px; min-width: 240px; box-shadow: 0 12px 30px -8px rgba(0,0,0,.5); }
@@ -105,4 +105,4 @@
 .cd-card .n { color: #6b3fd6 !important; }
 .cd-card.done { border-left-color: var(--green-700, #2e7d4a) !important; }
 .cd-bug { border-left-color: #c25e12 !important; }
-.cd-bug .n { color: #c25e12 !important; }
+.cd-bug .n { color: #a34d0c !important; }
