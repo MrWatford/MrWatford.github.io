@@ -17,10 +17,15 @@ export const ACHIEVEMENTS = [
   { id: "new-look", name: "Fresh Look", desc: "Change your outfit at the Wardrobe Pavilion.", tokens: 5, icon: "👕" },
   { id: "first-purchase", name: "Smart Shopper", desc: "Buy your first item with Lux Tokens.", tokens: 5, icon: "🛍️" },
   { id: "level-5", name: "Rising Star", desc: "Reach player level 5.", tokens: 25, icon: "⭐" },
+  { id: "canyon-finish", name: "Canyon Crosser", desc: "Finish Canyon Crossing in Skybreak Trails.", tokens: 15, icon: "🏜️" },
+  { id: "canyon-gold", name: "Sunset Sprinter", desc: "Beat the gold time on Canyon Crossing. Unlocks the Sunset Goggles.", tokens: 25, icon: "🌅" },
+  { id: "stormspire-finish", name: "Storm Chaser", desc: "Finish Stormspire Summit, the hardest Skybreak course.", tokens: 20, icon: "⛈️" },
+  { id: "stormspire-gold", name: "Lightning Legs", desc: "Beat the gold time on Stormspire Summit. Unlocks the Glider Wings.", tokens: 35, icon: "⚡" },
+  { id: "skybreak-trailblazer", name: "Trailblazer", desc: "Finish all three Skybreak Trails courses.", tokens: 30, icon: "🗺️" },
   { id: "home-decorator", name: "Home Decorator", desc: "Place or move a piece of furniture in your home.", tokens: 10, icon: "🏠" },
   { id: "first-decor", name: "Making It Mine", desc: "Buy a new piece of furniture from the Decor Catalog.", tokens: 5, icon: "🛋️" },
 ];
-const UNLOCKS = { "meadow-gold": "top-sky", "hub-collector": "hat-crown" };
+const UNLOCKS = { "meadow-gold": "top-sky", "hub-collector": "hat-crown", "canyon-gold": "glasses-canyon", "stormspire-gold": "back-glider" };
 
 export function levelInfo(total) { let lvl = 1, left = total; while (left >= ECONOMY.xpPerLevel(lvl) && lvl < 99) { left -= ECONOMY.xpPerLevel(lvl); lvl++; } return { level: lvl, into: left, need: ECONOMY.xpPerLevel(lvl) }; }
 
@@ -82,7 +87,7 @@ export class GameState {
     const out = { time, prevBest: rec.best, newBest: false, medal: "none", rewards: [] };
     const add = (r) => r && out.rewards.push(r);
     rec.finishes++;
-    add(this.grant(`${courseId}:run:${runId}`, rec.finishes === 1 ? E.finish : { tokens: 8, xp: 12 }, rec.finishes === 1 ? "First finish" : "Course complete"));
+    add(this.grant(`${courseId}:run:${runId}`, rec.finishes === 1 ? E.finish : (E.repeat || { tokens: 8, xp: 12 }), rec.finishes === 1 ? "First finish" : "Course complete"));
     const tiers = ["bronze", "silver", "gold"]; const rank = (m) => tiers.indexOf(m);
     for (const m of tiers) if (time <= medalTimes[m]) out.medal = m;
     for (const m of tiers) if (rank(m) <= rank(out.medal)) add(this.grant(`${courseId}:medal:${m}`, E[m], m[0].toUpperCase() + m.slice(1) + " time"));
