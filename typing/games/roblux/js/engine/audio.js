@@ -247,6 +247,17 @@ const THEMES = {
     pluckVol: 0.07, bassPos: [0, 3, 4, 7], bassLen: 1.2, bassVol: 0.09,
     perc: 'sky',
   },
+  // breezy seaside stroll: G - Em - C - D, gentle and bouncy
+  cove: {
+    bpm: 88,
+    chords: [[55, 59, 62, 67], [52, 55, 59, 64], [48, 52, 55, 60], [50, 54, 57, 62]],
+    roots: [43, 40, 36, 38],
+    scale: [67, 69, 71, 74, 76, 79, 81, 83],
+    mel: 0.4, lens: [1, 2, 2, 3],
+    padType: 'triangle', padCut: 1200, padVol: 0.035,
+    pluckVol: 0.08, bassPos: [0, 3, 4], bassLen: 1.8, bassVol: 0.09,
+    perc: 'hub',
+  },
   // driving, upbeat racing theme: E minor - C - G - D, quicker bass
   volt: {
     bpm: 132,
@@ -604,7 +615,7 @@ export class Audio {
 
   // ---------- ambience ----------
   setAmbience(kind) {
-    kind = kind === 'hub' || kind === 'sky' ? kind : null;
+    kind = kind === 'hub' || kind === 'sky' || kind === 'shore' ? kind : null;
     if (kind === this._ambName) return;
     this._ambName = kind;
     if (!this._unlocked || !this.ctx) return;
@@ -651,7 +662,22 @@ export class Audio {
       inst.timers.push(setTimeout(go, rnd(min, max) * 1000));
     };
 
-    if (kind === 'hub') {
+    if (kind === 'shore') {
+      // waves: low surf that swells in and out + a soft hiss, occasional gull calls
+      const surf = layer('lowpass', 420, 0.6, 0.16);
+      lfo(0.09, 0.09, surf.gain.gain);
+      lfo(0.09, 180, surf.filter.frequency);
+      const hiss = layer('bandpass', 2200, 0.8, 0.025);
+      lfo(0.09, 0.02, hiss.gain.gain);
+      every(5, 12, () => {
+        const t = c.currentTime + 0.05;
+        let dest = gain, pan = null;
+        if (c.createStereoPanner) { pan = c.createStereoPanner(); pan.pan.value = rnd(-0.9, 0.9); pan.connect(gain); dest = pan; }
+        const base = rnd(1300, 1700); let end = t;
+        for (let i = 0; i < 2 + Math.floor(Math.random() * 2); i++) end = this._osc(dest, t + i * rnd(0.22, 0.3), 0.18, { f: base * vary(0.05), f2: base * 0.72, glide: 0.16, vol: 0.02, a: 0.01 });
+        if (pan) setTimeout(() => { try { pan.disconnect(); } catch (e) { /* ignore */ } }, (end - c.currentTime) * 1000 + 200);
+      });
+    } else if (kind === 'hub') {
       // crystal fountain: bright splashy band + softer low rumble
       const fount = layer('bandpass', 1400, 0.6, 0.1);
       lfo(0.3, 0.02, fount.gain.gain);

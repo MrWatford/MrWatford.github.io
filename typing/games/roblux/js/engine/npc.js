@@ -14,11 +14,12 @@ export class NPC {
     this.yaw = 0; this.wp = 1; this.state = "walk"; this.t = 0; this.speed = 0; this.line = 0; this.talkT = 0;
     this.avatar.root.position.copy(this.pos); ctx.root.add(this.avatar.root);
     this.collider = ctx.physics.add({ type: "cyl", pos: this.pos.clone(), radius: 0.36, height: 1.7, moving: true, tag: "npc" });
-    this.interact = ctx.addInteract({ pos: this.pos, radius: 2.2, label: "Talk to " + def.name, act: () => this.talk() });
+    this.interact = ctx.addInteract({ pos: this.pos, radius: def.talkRadius || 2.2, label: "Talk to " + def.name, act: () => this.talk() });
   }
   talk() {
-    const L = this.def.lines; this.ctx.ui.say(this.name, L[this.line++ % L.length]);
     this.state = "talk"; this.talkT = 4; this.avatar.wave = 1.4; this.ctx.audio.play("interact");
+    if (this.def.onTalk) { this.def.onTalk(this); return; } // custom conversations (jobs, favours)
+    const L = this.def.lines; this.ctx.ui.say(this.name, L[this.line++ % L.length]);
   }
   update(dt, player) {
     const d2 = this.pos.distanceToSquared(player);
