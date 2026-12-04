@@ -16,7 +16,7 @@ import { Avatar } from "./avatar/avatar.js";
 import { DEFAULT_LOOK } from "./avatar/catalog.js";
 import { SaveStore, SLOTS, newProfile, loadSettings, saveSettings, exportText, importText } from "./game/save.js";
 import { GameState, levelInfo } from "./game/state.js";
-import { WORLDS, worldById } from "./game/worlds.js";
+import { WORLDS, worldById, isUnlocked } from "./game/worlds.js";
 import { UI, $, el, fmtTime } from "./ui/ui.js";
 import { Creator } from "./ui/creator.js";
 
@@ -266,8 +266,9 @@ function savesPanel() {
 }
 function mapPanel() {
   if (G.worldId !== "hub") {
-    const W = G.world; const body = el("div", {}, el("p", {}, "Meadow Run: follow the glowing arrows from island to island. Each flag is a checkpoint — fall off and you'll pop back at the last one."),
-      el("ol", {}, ...["Stepping stones", "Balance beams", "Moving platforms", "Bounce pad to the high meadow", "Crumbly bridge", "Sweeper log + updraft fan", "Spiral climb to the Summit Bell"].map((s) => el("li", {}, s))),
+    const W = G.world, wd = worldById(G.worldId) || {}; const SECTIONS = { "meadow-run": ["Stepping stones", "Balance beams", "Moving platforms", "Bounce pad to the high meadow", "Crumbly bridge", "Sweeper log + updraft fan", "Spiral climb to the Summit Bell"], "canyon-crossing": ["Glow bridge (panels vanish in a wave)", "Spinning stones", "Swing bridge", "Windy steps", "Cross sweeper + lift", "Crumbling stairs to the Sunset Bell"], "stormspire-summit": ["Gusty beams", "Vanishing panels + slider", "Storm wheel", "Swing bridge", "Updraft ladder", "Crumbling stairs + lift to the Storm Bell"] };
+    const body = el("div", {}, el("p", {}, `${wd.short || "This course"}: follow the glowing arrows. Each flag is a checkpoint — fall off and you'll pop back at the last one.`),
+      el("ol", {}, ...(SECTIONS[G.worldId] || []).map((s) => el("li", {}, s))),
       el("div", { class: "row end" }, el("button", { class: "btn", onclick: () => travel("hub", "portal") }, "Return to Aurora Junction"), el("button", { class: "btn primary", onclick: () => pause(false) }, "Back to the run")));
     void W; ui.openPanel("Course map", body, { onClose: () => pause(false) }); G.paused = true; return;
   }
@@ -285,19 +286,30 @@ function mapPanel() {
   ui.openPanel("Aurora Junction map", el("div", {}, c, el("h3", {}, "Fast travel (places you've discovered)"), travelBtns, el("p", {}, `Lumen Shards found: ${P.progress.hubShards.length}/8`)), { onClose: () => pause(false) });
   G.paused = true;
 }
-function openPortal(world, play) {
-  const rec = G.state.p.progress.parkour[world.id] || {}; G.paused = true; audio.setPaused(true);
-  const body = el("div", { class: "portal-card" },
-    el("div", {}, el("span", { class: "tag" }, world.group || ""), el("span", { class: "tag" }, world.difficulty)),
-    el("p", {}, world.objective),
-    el("div", { class: "stats" },
-      el("div", { class: "stat" }, el("small", {}, "Your best"), rec.best != null ? fmtTime(rec.best) : "Not finished yet"),
-      el("div", { class: "stat" }, el("small", {}, "Best medal"), (rec.bestMedal && rec.bestMedal !== "none") ? rec.bestMedal[0].toUpperCase() + rec.bestMedal.slice(1) : "—"),
-      el("div", { class: "stat" }, el("small", {}, "Medallions"), `${(rec.medallions || []).length}/3`),
-      el("div", { class: "stat" }, el("small", {}, "Rewards"), world.rewards || "")),
-    el("p", {}, "Goal times — Gold 1:15 · Silver 1:40 · Bronze 2:20"),
-    el("div", { class: "row end" }, el("button", { class: "btn ghost", onclick: () => { ui.closePanel(); } }, "Not now"), el("button", { class: "btn", onclick: () => { ui.closePanel(true); travel(world.id, "start", { practice: true }); } }, "Practice (no timer)"), el("button", { class: "btn warm", autofocus: true, onclick: () => { ui.closePanel(true); play(); } }, "▶ Play")));
-  ui.openPanel(world.name, body, { onClose: () => { G.paused = false; audio.setPaused(false); } });
+// Portal card: one row per course in the portal's group (locked courses say how to unlock them).
+function openPortal(entry) {
+  G.paused = true; audio.setPaused(true);
+  const P = G.state.p, medalName = (m) => (m && m !== "none" ? { gold: "🥇 Gold", silver: "🥈 Silver", bronze: "🥉 Bronze" }[m] : "—");
+  const body = el("div", { class: "portal-card" }, el("p", {}, entry.worlds.length > 1 ? "Pick a course. Each one unlocks after you finish the one before it." : entry.lead.objective));
+  let first = true;
+  for (const w of entry.worlds) {
+    if (w.status !== "playable") continue;
+    const rec = P.progress.parkour[w.id] || {}, open = isUnlocked(w, P.progress), M = w.medals || {};
+    const req = w.requires ? worldById(w.requires) : null;
+    const btns = open ? el("div", { class: "row" }, el("button", { class: "btn", onclick: () => { ui.closePanel(true); travel(w.id, "start", { practice: true }); } }, "Practice"), el("button", { class: "btn warm", autofocus: first, onclick: () => { ui.closePanel(true); travel(w.id, "start"); } }, "▶ Play")) : el("div", { class: "lock" }, `🔒 Finish ${req ? req.short : "the course before"} to unlock`);
+    if (open) first = false;
+    body.append(el("div", { class: "course-row" + (open ? "" : " locked") },
+      el("div", { class: "cr-top" }, el("b", {}, w.short), el("span", { class: "tag" }, w.difficulty)),
+      el("p", {}, w.objective),
+      el("div", { class: "stats" },
+        el("div", { class: "stat" }, el("small", {}, "Your best"), rec.best != null ? fmtTime(rec.best) : "—"),
+        el("div", { class: "stat" }, el("small", {}, "Best medal"), medalName(rec.bestMedal)),
+        el("div", { class: "stat" }, el("small", {}, "Medallions"), `${(rec.medallions || []).length}/3`),
+        el("div", { class: "stat" }, el("small", {}, "Goals"), M.gold ? `🥇 ${fmtTime(M.gold)} · 🥈 ${fmtTime(M.silver)} · 🥉 ${fmtTime(M.bronze)}` : "")),
+      el("p", { class: "fine" }, w.rewards || ""), btns));
+  }
+  body.append(el("div", { class: "row end" }, el("button", { class: "btn ghost", onclick: () => ui.closePanel() }, "Not now")));
+  ui.openPanel(entry.title, body, { onClose: () => { G.paused = false; audio.setPaused(false); } });
 }
 function showResults(r, actions) {
   G.paused = true; runHud(null);
@@ -313,7 +325,7 @@ function showResults(r, actions) {
   audio.play(medal !== "none" ? "medal" : "token");
 }
 function runHud(d) {
-  G.runData = d; $("#hudRun").hidden = !d; if (!d) return;
+  G.runData = d; $("#hudRun").hidden = !d; $("#hud").classList.toggle("running", !!d); if (!d) return;
   $("#runTime").textContent = d.practice ? "Practice" : fmtTime(d.time); $("#runCp").textContent = `Checkpoint ${d.cp}/${d.cps}`; $("#runMed").textContent = `Medallions ${d.medals}/3`; $("#runGoal").textContent = d.goal;
 }
 function flash() { const f = $("#fade"); f.style.transition = "opacity .12s"; f.classList.add("on"); setTimeout(() => { f.classList.remove("on"); setTimeout(() => (f.style.transition = ""), 300); }, 140); }
