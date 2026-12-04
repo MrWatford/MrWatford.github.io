@@ -247,6 +247,17 @@ const THEMES = {
     pluckVol: 0.07, bassPos: [0, 3, 4, 7], bassLen: 1.2, bassVol: 0.09,
     perc: 'sky',
   },
+  // driving, upbeat racing theme: E minor - C - G - D, quicker bass
+  volt: {
+    bpm: 132,
+    chords: [[52, 55, 59, 64], [48, 55, 60, 64], [43, 50, 55, 59], [50, 54, 57, 62]],
+    roots: [40, 36, 31, 38],
+    scale: [76, 79, 81, 83, 86, 88, 91, 93],
+    mel: 0.55, lens: [1, 1, 1, 2, 2],
+    padType: 'sawtooth', padCut: 1300, padVol: 0.022,
+    pluckVol: 0.065, bassPos: [0, 2, 4, 6, 7], bassLen: 0.8, bassVol: 0.1,
+    perc: 'sky',
+  },
 };
 const STEPS_PER_BAR = 8;
 
@@ -704,6 +715,34 @@ export class Audio {
       this.musicDuck.gain.setTargetAtTime(this._paused ? 0.35 : 1, t, 0.15);
       this.ambDuck.gain.setTargetAtTime(this._paused ? 0 : 1, t, 0.15);
     } catch (e) { /* ignore */ }
+  }
+
+  // ---------- car engine (continuous) ----------
+  // A warm two-oscillator engine hum whose pitch follows speed; boost adds a brighter layer.
+  startEngine() {
+    if (!this.ctx || this._engine) return;
+    try {
+      const c = this.ctx, t = c.currentTime, g = c.createGain(); g.gain.value = 0; g.gain.setTargetAtTime(0.11, t, 0.3);
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; lp.Q.value = 2;
+      const o1 = c.createOscillator(), o2 = c.createOscillator(), o3 = c.createOscillator(); o1.type = 'sawtooth'; o2.type = 'square'; o3.type = 'triangle';
+      o1.frequency.value = 55; o2.frequency.value = 27.5; o3.frequency.value = 110;
+      const g3 = c.createGain(); g3.gain.value = 0;
+      o1.connect(lp); o2.connect(lp); o3.connect(g3); g3.connect(lp); lp.connect(g); g.connect(this.sfxBus);
+      o1.start(); o2.start(); o3.start();
+      this._engine = { g, lp, o1, o2, o3, g3 };
+    } catch (e) { this._engine = null; }
+  }
+  setEngine(speed01, boost = false, throttle = 1) {
+    const e = this._engine; if (!e || !this.ctx) return;
+    const t = this.ctx.currentTime, s = Math.max(0, Math.min(1.3, speed01)), f = 48 + s * 130;
+    e.o1.frequency.setTargetAtTime(f, t, 0.06); e.o2.frequency.setTargetAtTime(f * 0.5, t, 0.06); e.o3.frequency.setTargetAtTime(f * 2.01, t, 0.06);
+    e.lp.frequency.setTargetAtTime(500 + s * 1400 + (boost ? 900 : 0), t, 0.08);
+    e.g3.gain.setTargetAtTime(boost ? 0.5 : 0.08 + 0.15 * throttle, t, 0.1);
+    e.g.gain.setTargetAtTime(this._paused ? 0 : 0.07 + 0.06 * Math.min(1, s), t, 0.1);
+  }
+  stopEngine() {
+    const e = this._engine; if (!e) return; this._engine = null;
+    try { const t = this.ctx.currentTime; e.g.gain.setTargetAtTime(0, t, 0.08); setTimeout(() => { try { e.o1.stop(); e.o2.stop(); e.o3.stop(); e.g.disconnect(); } catch (er) { /* gone */ } }, 400); } catch (er) { /* ignore */ }
   }
 
   // ---------- teardown ----------
