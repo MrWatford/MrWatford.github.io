@@ -6,7 +6,7 @@ import { DECOR, MAX_COPIES, STARTER_LAYOUT, starterCounts } from "../home/decor-
 import { cleanLayout } from "../home/placement.js";
 import { GARAGE, GARAGE_FREE, DEFAULT_GARAGE, sanitizeGarage } from "../race/garage-data.js";
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 export const MAX_IMPORT_BYTES = 256 * 1024;
 export const SLOTS = ["slot1", "slot2", "slot3"];
 const KNOWN_ITEMS = new Set(ITEMS.map((i) => i.id));
@@ -23,7 +23,7 @@ export function newProfile(nickname, look, now = Date.now()) {
     xp: { total: 0 },
     inventory: { owned: FREE_ITEMS.slice(), decor: starterCounts() },
     world: { last: "hub", spawn: "arrival" },
-    progress: { tutorial: "pending", hubShards: [], visited: [], discovered: ["arrival"], parkour: {}, races: {} },
+    progress: { tutorial: "pending", hubShards: [], visited: [], discovered: ["arrival"], parkour: {}, races: {}, cove: { jobs: { parcel: 0, park: 0, cafe: 0 }, shells: [], quests: [] } },
     achievements: {},
     events: [],
     home: { layout: STARTER_LAYOUT.map((e) => Object.assign({}, e)), edited: false },
@@ -55,6 +55,7 @@ const MIGRATIONS = {
   },
   // v3 had no racing: add the garage and empty race records
   3: (p) => { p.garage = { sel: Object.assign({}, DEFAULT_GARAGE), owned: GARAGE_FREE.slice() }; p.progress = p.progress || {}; p.progress.races = {}; p.schemaVersion = 4; return p; },
+  4: (p) => { p.progress = p.progress || {}; p.progress.cove = { jobs: { parcel: 0, park: 0, cafe: 0 }, shells: [], quests: [] }; p.schemaVersion = 5; return p; },
 };
 export function migrate(p) {
   if (!p || typeof p !== "object") throw new Error("Save is not an object");
@@ -98,6 +99,8 @@ export function validate(raw) {
     if (!/^[a-z0-9-]{2,30}$/.test(k) || !v || typeof v !== "object") continue;
     out.progress.races[k] = { finishes: Math.floor(num(v.finishes, 0, 1e6, 0)), wins: Math.floor(num(v.wins, 0, 1e6, 0)), bestPlace: Math.floor(num(v.bestPlace, 0, 9, 0)), bestLap: v.bestLap == null ? null : num(v.bestLap, 1, 3600, null), trialBest: v.trialBest == null ? null : num(v.trialBest, 1, 36000, null), trialMedal: ["none", "bronze", "silver", "gold"].includes(v.trialMedal) ? v.trialMedal : "none", pbClaims: Math.floor(num(v.pbClaims, 0, 100, 0)) };
   }
+  const cv = pr.cove || {}, cj = cv.jobs || {};
+  out.progress.cove = { jobs: { parcel: Math.floor(num(cj.parcel, 0, 1e6, 0)), park: Math.floor(num(cj.park, 0, 1e6, 0)), cafe: Math.floor(num(cj.cafe, 0, 1e6, 0)) }, shells: strArr(cv.shells, 20), quests: strArr(cv.quests, 20) };
   out.home = { layout: cleanLayout(Array.isArray(p.home?.layout) ? p.home.layout.slice(0, 200) : [], counts), edited: !!p.home?.edited };
   return out;
 }

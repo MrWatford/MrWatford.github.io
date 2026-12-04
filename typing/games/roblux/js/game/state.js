@@ -6,6 +6,7 @@ import { itemById, sanitizeLook } from "../avatar/catalog.js";
 import { decorById, MAX_COPIES, SELL_RATE } from "../home/decor-data.js";
 import { check, placedCount, snap } from "../home/placement.js";
 import { garageById, sanitizeGarage, RACE_FIRST, RACE_REPEAT } from "../race/garage-data.js";
+import { isComplete, jobRewardKey } from "../cove/jobs.js";
 
 export const ACHIEVEMENTS = [
   { id: "first-steps", name: "First Steps", desc: "Finish the welcome tour in Aurora Junction.", tokens: 0, icon: "👟" },
@@ -29,8 +30,12 @@ export const ACHIEVEMENTS = [
   { id: "volt-time-gold", name: "Clockwork", desc: "Beat a gold time in a Volt Circuit time trial. Unlocks Neon Rims.", tokens: 25, icon: "⏱️" },
   { id: "home-decorator", name: "Home Decorator", desc: "Place or move a piece of furniture in your home.", tokens: 10, icon: "🏠" },
   { id: "first-decor", name: "Making It Mine", desc: "Buy a new piece of furniture from the Decor Catalog.", tokens: 5, icon: "🛋️" },
+  { id: "cove-first-job", name: "Helping Hand", desc: "Finish your first job in Cove Life.", tokens: 10, icon: "🤝" },
+  { id: "cove-regular", name: "Cove Regular", desc: "Finish all three Cove Life jobs: parcels, park and café. Unlocks the Sailor Cap.", tokens: 25, icon: "⚓" },
+  { id: "cove-shells", name: "Beachcomber", desc: "Find all 8 sea shells hidden around Cove Life.", tokens: 20, icon: "🐚" },
+  { id: "cove-neighbor", name: "Good Neighbour", desc: "Help Wren find the kite and help Marina light the lighthouse.", tokens: 15, icon: "🏮" },
 ];
-const UNLOCKS = { "meadow-gold": "top-sky", "hub-collector": "hat-crown", "canyon-gold": "glasses-canyon", "stormspire-gold": "back-glider", "volt-winner": "paint-10", "volt-champion": "paint-11", "volt-time-gold": "wheels-neon" };
+const UNLOCKS = { "cove-regular": "hat-sailor", "meadow-gold": "top-sky", "hub-collector": "hat-crown", "canyon-gold": "glasses-canyon", "stormspire-gold": "back-glider", "volt-winner": "paint-10", "volt-champion": "paint-11", "volt-time-gold": "wheels-neon" };
 
 export function levelInfo(total) { let lvl = 1, left = total; while (left >= ECONOMY.xpPerLevel(lvl) && lvl < 99) { left -= ECONOMY.xpPerLevel(lvl); lvl++; } return { level: lvl, into: left, need: ECONOMY.xpPerLevel(lvl) }; }
 
@@ -179,6 +184,31 @@ export class GameState {
       if (medal === "gold") this.achieve("volt-time-gold");
     }
     this._changed("race", out); this.hooks.save && this.hooks.save("now"); return out;
+  }
+  // ----- Cove Life. The world passes the finished job object; isComplete() re-checks it before paying.
+  get cove() { const pr = this.p.progress; if (!pr.cove) pr.cove = { jobs: { parcel: 0, park: 0, cafe: 0 }, shells: [], quests: [] }; return pr.cove; }
+  finishJob(runId, job) {
+    if (!isComplete(job) || typeof runId !== "string" || !runId) return null;
+    const C = this.cove, E = ECONOMY.cove, kind = job.kind, out = []; const add = (r) => r && out.push(r);
+    const paid = this.grant(`cove:job:${kind}:run:${runId}`, E.jobs[jobRewardKey(job)], { parcel: "Parcels delivered", park: "Park tidied", cafe: "Café stocked" }[kind]);
+    if (!paid) return null; // this run was already paid
+    add(paid); C.jobs[kind] = (C.jobs[kind] || 0) + 1;
+    add(this.grant(`cove:job:${kind}:first`, E.firstBonus, "First time bonus"));
+    this.achieve("cove-first-job"); if (C.jobs.parcel > 0 && C.jobs.park > 0 && C.jobs.cafe > 0) this.achieve("cove-regular");
+    this._changed("cove", { kind }); this.hooks.save && this.hooks.save("now");
+    return out;
+  }
+  collectShell(id) {
+    const C = this.cove; if (C.shells.includes(id)) return null;
+    C.shells.push(id); const r = this.grant("cove:shell:" + id, ECONOMY.cove.shell, "Sea shell");
+    if (C.shells.length >= 8) { this.grant("cove:all-shells", ECONOMY.cove.allShells, "All sea shells"); this.achieve("cove-shells"); }
+    this.hooks.save && this.hooks.save(); return r;
+  }
+  finishQuest(id) {
+    const C = this.cove; if (C.quests.includes(id)) return null;
+    C.quests.push(id); const r = this.grant("cove:quest:" + id, ECONOMY.cove.quest, "Favour done");
+    if (C.quests.includes("kite") && C.quests.includes("lighthouse")) this.achieve("cove-neighbor");
+    this.hooks.save && this.hooks.save("now"); return r;
   }
   collectMedallion(courseId, id) {
     const E = ECONOMY.parkour[courseId];
