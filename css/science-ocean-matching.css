@@ -1,0 +1,198 @@
+.ocean-match {
+  --ocean-ink: #112f43;
+  --ocean-muted: #466171;
+  --ocean-blue: #135d77;
+  --ocean-line: #c5d8df;
+  --ocean-pale: #e7f2f5;
+  background: linear-gradient(#e0edf0 0, #f3f8f8 300px, #f3f8f8 100%);
+  color: var(--ocean-ink);
+  padding-block: 30px 64px;
+}
+
+.ocean-match [hidden] { display: none; }
+.ocean-match h1, .ocean-match h2, .ocean-match h3 { color: inherit; }
+.ocean-match h2 { font-size: 1.4rem; }
+.ocean-intro { margin-bottom: 23px; }
+.ocean-intro h1 { font-size: clamp(2.4rem, 5.6vw, 3.7rem); margin: 2px 0 5px; }
+.ocean-intro p:last-child { max-width: 65ch; margin: 0; color: var(--ocean-muted); }
+.ocean-back { color: var(--ocean-blue); font-size: .95rem; font-weight: 800; }
+.ocean-context {
+  margin: 16px 0 0;
+  color: var(--ocean-blue);
+  font-size: .84rem;
+  font-weight: 800;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+
+.ocean-progress, .ocean-picture, .ocean-bank, .ocean-results-header, .ocean-review li {
+  border: 1px solid var(--ocean-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 28px -28px #113747;
+}
+
+.ocean-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.ocean-count { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 14px; }
+.ocean-count strong { font-size: .92rem; }
+.ocean-count progress { width: 108px; accent-color: var(--ocean-blue); }
+.ocean-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.ocean-match button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.ocean-match button:disabled { opacity: .63; cursor: default; }
+.ocean-jump button {
+  color: var(--ocean-ink);
+  background: #fff;
+  border: 1px solid var(--ocean-line);
+  border-radius: 9px;
+  padding: 0 4px;
+  min-width: 36px;
+  min-height: 40px;
+  font-size: .9rem;
+  font-weight: 800;
+}
+.ocean-jump button[data-matched] { background: var(--ocean-pale); }
+.ocean-jump button[aria-current="true"] {
+  color: #fff;
+  background: var(--ocean-blue);
+  border-color: var(--ocean-blue);
+}
+
+.ocean-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.ocean-picture, .ocean-bank { padding: clamp(14px, 2.2vw, 23px); }
+.ocean-picture { display: flex; flex-direction: column; }
+.ocean-art {
+  display: grid;
+  place-items: center;
+  background: #f6fafb;
+  border: 1px solid var(--ocean-line);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 186px;
+  flex: 1;
+  margin: 2px 0 14px;
+}
+.ocean-art img { display: block; width: 100%; height: auto; }
+.ocean-current, .ocean-paging, .ocean-submit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.ocean-current { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--ocean-line); }
+.ocean-current p, .ocean-submit p { margin: 0; color: var(--ocean-muted); font-size: .94rem; }
+.ocean-current strong { color: var(--ocean-ink); }
+.ocean-submit { padding-top: 15px; }
+
+.ocean-match .ocean-button {
+  min-height: 44px;
+  color: #fff;
+  background: var(--ocean-blue);
+  border: 1px solid var(--ocean-blue);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.ocean-match .ocean-button:hover:enabled { background: #0e4459; }
+.ocean-match .ocean-secondary { color: var(--ocean-blue); background: #fff; border-color: var(--ocean-line); }
+.ocean-match .ocean-secondary:hover:enabled { background: var(--ocean-pale); }
+
+.ocean-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.ocean-match .ocean-choice {
+  color: var(--ocean-ink);
+  background: #f8fbfc;
+  border: 1px solid var(--ocean-line);
+  border-radius: 9px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  padding: 6px 8px;
+  font-size: .89rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.ocean-choice:hover { background: var(--ocean-pale); border-color: var(--ocean-blue); }
+.ocean-choice[aria-pressed="true"] { background: var(--ocean-pale); border-color: var(--ocean-blue); }
+.ocean-letter {
+  width: 1.65rem;
+  height: 1.65rem;
+  flex: 0 0 1.65rem;
+  display: grid;
+  place-items: center;
+  color: var(--ocean-blue);
+  background: #e1edf0;
+  border-radius: 5px;
+}
+.ocean-choice[aria-pressed="true"] .ocean-letter { background: var(--ocean-blue); color: #fff; }
+.ocean-choice small { display: block; color: var(--ocean-muted); font-size: .77rem; margin-top: 3px; }
+
+.ocean-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.ocean-results-header p { margin: 0; }
+#ocean-score { font-weight: 800; font-size: 1.15rem; }
+#ocean-unused { color: var(--ocean-muted); }
+.ocean-review {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ocean-review li { padding: 14px; margin: 0; }
+.ocean-review img {
+  display: block;
+  width: min(100%, 340px);
+  height: auto;
+  margin: 6px 0;
+  border-radius: 7px;
+  background: #f6fafb;
+}
+.ocean-review h3 { font-size: 1.14rem; margin: 6px 0; }
+.ocean-review p { margin: 0; font-size: .95rem; }
+.ocean-review .ocean-verdict { color: #25583f; font-weight: 800; }
+.ocean-review .ocean-verdict[data-incorrect] { color: #87380d; }
+.ocean-review .ocean-reviewed-choice { color: var(--ocean-muted); margin-bottom: 4px; }
+
+@media (max-width: 820px) {
+  .ocean-workspace { grid-template-columns: 1fr; }
+  .ocean-art img { width: min(100%, 650px); }
+}
+@media (max-width: 520px) {
+  .ocean-match { padding-block: 20px 36px; }
+  .ocean-match .container { padding-inline: 12px; }
+  .ocean-progress { padding-inline: 10px; }
+  .ocean-jump { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ocean-jump button { min-width: 0; min-height: 44px; }
+  .ocean-art { min-height: 120px; }
+  .ocean-review { grid-template-columns: 1fr; }
+}
