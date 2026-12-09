@@ -59,5 +59,24 @@ const scienceTheaterFilms = [
     grade: "Grades 6–8",
     description: "Follow ocean currents, seasonal rains, and migrating wildlife to see how oceans, grasslands, forests, and polar regions are connected.",
     previewNote: "Around 1:38, the narrator places the first human settlements about 10,000 years ago. The film includes animal hunts, flamingo chicks in distress, and discussion of climate change."
+  },
+  {
+    id: "high-seas",
+    title: "Our Planet: High Seas",
+    url: "https://www.youtube.com/watch?v=9FqwhW0B3tY",
+    poster: "https://i.ytimg.com/vi/9FqwhW0B3tY/maxresdefault.jpg",
+    topic: "Open-ocean and deep-sea ecosystems",
+    runtime: "49 min",
+    rating: "TV-PG",
+    grade: "Grades 6–8",
+    description: "Follow blue whales, spinner dolphins, and deep-sea fish to see how food webs connect sunlit surface waters to the ocean depths.",
+    chapter: { label: "8th Grade · Chapter 6: A Survey of the Seas", url: "grade-8.html#chapter-6" },
+    previewNote: "Includes a dolphin chase, seabirds feeding on a carcass (30:29), and discussion of shark finning (around 38:00). At 24:07, the narrator describes the chimaera as an ancient relative of sharks. At 28:36, he says some deep-sea reefs may be 40,000 years old.",
+    scene: {
+      title: "Life in the Deep Ocean",
+      url: "https://www.youtube.com/watch?v=9FqwhW0B3tY&t=1084s",
+      time: "18:04–24:05",
+      question: "How do deep-sea animals find food where little or no sunlight reaches?"
+    }
   }
 ];
