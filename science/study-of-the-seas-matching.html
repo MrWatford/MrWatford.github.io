@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Match ten illustrated ocean research tools to their names in this 8th-grade science activity for Section 6.4.">
+  <title>Study of the Seas | Picture Matching | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/science-ocean-matching.css">
+  <script src="../js/science-ocean-matching.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../typing/index.html">Typing</a></li>
+          <li><a href="index.html" aria-current="true">Science</a></li>
+          <li><a href="../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../arcade/index.html">Arcade</a></li>
+          <li><a href="../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ocean-match" id="main">
+    <div class="container">
+      <header class="ocean-intro">
+        <a class="ocean-back" href="grade-8.html#chapter-6">← Back to Chapter 6</a>
+        <p class="ocean-context">8th Grade Science <span aria-hidden="true">·</span> Section 6.4</p>
+        <h1>Study of the Seas</h1>
+        <p>Match each picture to the ocean research tool it shows. Use each term at most once. One term will be left over.</p>
+      </header>
+
+      <noscript><p>Turn on JavaScript in your browser to use this activity.</p></noscript>
+
+      <section class="ocean-activity" aria-label="Picture matching" hidden>
+        <div class="ocean-progress">
+          <div class="ocean-count">
+            <strong id="ocean-progress-label">0 of 10 matched</strong>
+            <progress id="ocean-meter" max="10" value="0" aria-labelledby="ocean-progress-label"></progress>
+          </div>
+          <nav class="ocean-jump" aria-label="Jump to a picture"></nav>
+        </div>
+
+        <div class="ocean-workspace">
+          <section class="ocean-picture" aria-labelledby="ocean-picture-number">
+            <h2 id="ocean-picture-number" tabindex="-1">Picture 1 of 10</h2>
+            <figure class="ocean-art"><img id="ocean-image" width="310" height="103" alt=""></figure>
+            <div class="ocean-current">
+              <p id="ocean-selection"></p>
+              <button type="button" class="ocean-button ocean-secondary" id="ocean-clear">Clear match</button>
+            </div>
+            <div class="ocean-paging">
+              <button type="button" class="ocean-button ocean-secondary" id="ocean-previous">← Previous</button>
+              <button type="button" class="ocean-button" id="ocean-next">Next picture →</button>
+            </div>
+          </section>
+
+          <section class="ocean-bank" aria-labelledby="ocean-bank-title">
+            <h2 id="ocean-bank-title">Word bank</h2>
+            <div class="ocean-choices" role="group" aria-labelledby="ocean-bank-title"></div>
+          </section>
+        </div>
+
+        <div class="ocean-submit">
+          <p id="ocean-submit-help">Match all 10 pictures to check your answers.</p>
+          <button type="button" class="ocean-button" id="ocean-check" aria-describedby="ocean-submit-help" disabled>Check answers</button>
+        </div>
+        <p class="sr-only" id="ocean-announcement" role="status"></p>
+      </section>
+
+      <section class="ocean-results" aria-labelledby="ocean-results-title" hidden>
+        <div class="ocean-results-header">
+          <div>
+            <h2 id="ocean-results-title" tabindex="-1">Your results</h2>
+            <p id="ocean-score"></p>
+            <p id="ocean-unused"></p>
+          </div>
+          <button type="button" class="ocean-button" id="ocean-retry">Try again</button>
+        </div>
+        <ol class="ocean-review" aria-label="Picture-by-picture review"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>
