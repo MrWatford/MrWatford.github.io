@@ -453,6 +453,8 @@ main { flex: 1; }
 .science-doors h2 { margin: 0 0 6px; font-size: 1.35rem; }
 .science-doors .door-body p { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.45; }
 .science-doors .door-btn { min-height: 44px; padding: 6px 14px; font-size: 0.9rem; }
+.science-doors .science-door-theater { --door: #293951; --door-soft: #e7edf7; }
+.science-door-theater .door-window img { object-position: 73% center; }
 .science-doors .science-door-project { --door: #d9a90f; --door-ink: #3d2e00; --door-soft: var(--yellow-50); }
 
 @media (max-width: 1050px) {
