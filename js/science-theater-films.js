@@ -47,5 +47,17 @@ const scienceTheaterFilms = [
       time: "20:47–28:20",
       question: "What happens to the kelp forest when fewer sea otters are around to eat sea urchins?"
     }
+  },
+  {
+    id: "one-planet",
+    title: "Our Planet: One Planet",
+    url: "https://www.youtube.com/watch?v=GfO-3Oir-qM",
+    poster: "https://i.ytimg.com/vi/GfO-3Oir-qM/maxresdefault.jpg",
+    topic: "Ecosystems and biodiversity",
+    runtime: "50 min",
+    rating: "TV-PG",
+    grade: "Grades 6–8",
+    description: "Follow ocean currents, seasonal rains, and migrating wildlife to see how oceans, grasslands, forests, and polar regions are connected.",
+    previewNote: "Around 1:38, the narrator places the first human settlements about 10,000 years ago. The film includes animal hunts, flamingo chicks in distress, and discussion of climate change."
   }
 ];
