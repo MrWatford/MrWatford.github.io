@@ -40,7 +40,7 @@ const scienceTheaterFilms = [
     grade: "Grades 6–8",
     description: "Join David Attenborough in seagrass meadows, coral reefs, and kelp forests to see how dolphins, sharks, and sea otters shape life near the coast.",
     chapter: { label: "8th Grade · Chapter 6: A Survey of the Seas", url: "grade-8.html#chapter-6" },
-    previewNote: "Includes a nighttime shark hunt and discussion of ocean warming and conservation.",
+    previewNote: "Reef sharks hunt fish at night (11:47–16:00). The film also discusses ocean warming, ocean acidification, coral bleaching, and marine conservation.",
     scene: {
       title: "Sea Otters and the Kelp Forest",
       url: "https://www.youtube.com/watch?v=r9PeYPHdpNo&t=1247s",
