@@ -28,4 +28,24 @@
      }
    },
 */
-const scienceTheaterFilms = [];
+const scienceTheaterFilms = [
+  {
+    id: "coastal-seas",
+    title: "Our Planet: Coastal Seas",
+    url: "https://www.youtube.com/watch?v=r9PeYPHdpNo",
+    poster: "https://i.ytimg.com/vi/r9PeYPHdpNo/maxresdefault.jpg",
+    topic: "Marine ecosystems",
+    runtime: "50 min",
+    rating: "TV-PG",
+    grade: "Grades 6–8",
+    description: "Join David Attenborough in seagrass meadows, coral reefs, and kelp forests to see how dolphins, sharks, and sea otters shape life near the coast.",
+    chapter: { label: "8th Grade · Chapter 6: A Survey of the Seas", url: "grade-8.html#chapter-6" },
+    previewNote: "Includes a nighttime shark hunt and discussion of ocean warming and conservation.",
+    scene: {
+      title: "Sea Otters and the Kelp Forest",
+      url: "https://www.youtube.com/watch?v=r9PeYPHdpNo&t=1247s",
+      time: "20:47–28:20",
+      question: "What happens to the kelp forest when fewer sea otters are around to eat sea urchins?"
+    }
+  }
+];
