@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="103" viewBox="0 0 310 103">
+  <style>
+    .water {fill:#deeff6;} .surface {fill:none;stroke:#80adbf;stroke-width:1.1;}
+    .navy {fill:#21465d;} .gold {fill:#efba54;} .blue {fill:#9bcbdc;} .white {fill:#fff;}
+    .edge,.line,.thin,.accent,.warm-line,.guide,.pale-line,.sediment,.bubble,.probe,.broad,.arm,.arrow {stroke-linecap:round;stroke-linejoin:round;}
+    .edge,.line,.thin {stroke:#1d4158;stroke-width:1.5;}
+    .line,.thin,.accent,.warm-line,.guide,.pale-line,.sediment,.bubble,.probe,.arrow {fill:none;}
+    .thin {stroke-width:1;} .accent {stroke:#236383;stroke-width:1.7;} .warm-line {stroke:#9c4b24;stroke-width:1.5;}
+    .guide {stroke:#648499;stroke-width:1;} .guide.faint {opacity:.45;} .pale-line {stroke:#eff8fb;stroke-width:1.35;}
+    .sand {fill:#dcc8a7;stroke:#967a50;stroke-width:1;} .sediment {stroke:#b29467;stroke-width:.85;}
+    .dash {stroke-dasharray:3 3;} .bubble {stroke:#337797;stroke-width:1.3;}
+    .probe {stroke:#446578;stroke-width:3.8;} .broad,.arm {fill:none;stroke:#21465d;stroke-width:12;} .arm {stroke-width:7;}
+    .arrow {stroke:#236383;stroke-width:1.5;marker-end:url(#arrow-i);} .arrow.warm {stroke:#9c4b24;marker-end:url(#arrow-w);}
+    .label {font: 600 9px Arial, sans-serif; fill:#26495f;} .center {text-anchor:middle;} .end {text-anchor:end;}
+  </style>
+  <defs>
+    <clipPath id="art-frame"><rect width="310" height="103"/></clipPath>
+    <marker id="arrow-i" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#236383"/></marker>
+    <marker id="arrow-w" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#9c4b24"/></marker>
+  </defs>
+  <view id="picture-1" viewBox="0 0 310 103"/>
+  <view id="picture-2" viewBox="0 103 310 103"/>
+  <view id="picture-3" viewBox="0 206 310 103"/>
+  <view id="picture-4" viewBox="0 309 310 103"/>
+  <view id="picture-5" viewBox="0 412 310 103"/>
+  <view id="picture-6" viewBox="0 515 310 103"/>
+  <view id="picture-7" viewBox="0 618 310 103"/>
+  <view id="picture-8" viewBox="0 721 310 103"/>
+  <view id="picture-9" viewBox="0 824 310 103"/>
+  <view id="picture-10" viewBox="0 927 310 103"/>
+  <g transform="translate(0 0)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 36 Q10 33 20 36 T40 36 T60 36 T80 36 T100 36 T120 36 T140 36 T160 36 T180 36 T200 36 T220 36 T240 36 T260 36 T280 36 T300 36 L310 36V103H0Z" class="water"/>
+      <path d="M0 36Q10 33 20 36T40 36T60 36T80 36T100 36T120 36T140 36T160 36T180 36T200 36T220 36T240 36T260 36T280 36T300 36L310 36" class="surface"/>
+      <path d="M0 83Q26 78 53 83T108 83T163 83T218 83T274 83T330 83V103H0Z" class="sand"/>
+      <path d="M0 92Q25 89 56 92T112 92T168 92T224 92T280 92T336 92M0 99Q25 96 56 99T112 99T168 99T224 99T280 99T336 99" class="sediment"/>
+      <g transform="translate(103 8) scale(0.82)">
+      <path d="M0 20h102L87 35H15Z" class="navy edge"/>
+      <path d="M22 19V11h16V1h28l8 10v8Z" class="white edge"/>
+      <path d="M45 7h7m5 0h7m-27 8h33M57 1v-9h12" class="line"/>
+      <path d="M30 28h46" class="pale-line"/>
+      </g>
+      <rect x="141" y="34" width="11" height="9" rx="2" class="navy"/>
+      <path d="M144 44v32" class="arrow"/>
+      <path d="M153 80l29-37" class="arrow warm"/>
+      <path d="M123 52q12 7 24 0m-23 11q11 7 22 0m-20 11q10 6 20 0" class="accent"/>
+      <path d="M160 65q7 2 9 8m-2-18q7 2 9 8m-2-18q8 2 10 8" class="warm-line"/>
+      <text x="113" y="57" class="label end">Outgoing pulse</text>
+      <text x="204" y="56" class="label">Returning echo</text>
+    </g>
+  </g>
+  <g transform="translate(0 103)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 48 Q10 45 20 48 T40 48 T60 48 T80 48 T100 48 T120 48 T140 48 T160 48 T180 48 T200 48 T220 48 T240 48 T260 48 T280 48 T300 48 L310 48V103H0Z" class="water"/>
+      <path d="M0 48Q10 45 20 48T40 48T60 48T80 48T100 48T120 48T140 48T160 48T180 48T200 48T220 48T240 48T260 48T280 48T300 48L310 48" class="surface"/>
+      <path d="M0 83Q26 78 53 83T108 83T163 83T218 83T274 83T330 83V103H0Z" class="sand"/>
+      <path d="M0 92Q25 89 56 92T112 92T168 92T224 92T280 92T336 92M0 99Q25 96 56 99T112 99T168 99T224 99T280 99T336 99" class="sediment"/>
+      <path d="M139 53q8 18-3 37" class="thin dash"/>
+      <path d="M126 92h20l3 4h-26Z" class="navy edge"/>
+      <path d="M104 44h70v10q-35 12-70 0Z" class="gold edge"/>
+      <ellipse cx="139" cy="44" rx="35" ry="6" class="gold edge"/>
+      <path d="M120 43l8-25h22l8 25m-33-4l28-16m-28 1l27 15m-13-21V7m-9 3h19" class="line"/>
+      <circle cx="130" cy="10" r="2.3" class="navy"/>
+      <circle cx="149" cy="10" r="2.3" class="navy"/>
+      <path d="M162 13q9 5 0 11m7-16q14 10 0 21m8-25q17 13 0 30" class="accent"/>
+      <text x="199" y="26" class="label">Sends readings</text>
+      <text x="88" y="85" class="label end">Anchor line</text>
+      <path d="M94 82h34" class="guide"/>
+    </g>
+  </g>
+  <g transform="translate(0 206)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 8 Q10 5 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 T140 8 T160 8 T180 8 T200 8 T220 8 T240 8 T260 8 T280 8 T300 8 L310 8V103H0Z" class="water"/>
+      <path d="M0 8Q10 5 20 8T40 8T60 8T80 8T100 8T120 8T140 8T160 8T180 8T200 8T220 8T240 8T260 8T280 8T300 8L310 8" class="surface"/>
+      <g transform="translate(105 25)">
+      <path d="M-24-26v91m0-49h10m-10 21h10" class="line"/>
+      <path d="M-29 62h10l3 6-8 5-8-5Z" class="navy edge"/>
+      <rect x="-14" width="28" height="48" rx="3" class="blue edge"/>
+      <path d="M-8 7v33" class="pale-line"/>
+      <ellipse cx="0" cy="0" rx="14" ry="4" class="navy edge"/>
+      <ellipse cx="0" cy="0" rx="8" ry="2" class="water"/>
+      <path d="M13 0l11-8m-11 56l12 7" class="line"/>
+      <rect x="22" y="-14" width="6" height="17" rx="2" transform="rotate(27 25 -6)" class="navy edge"/>
+      <rect x="22" y="46" width="6" height="17" rx="2" transform="rotate(-29 25 54)" class="navy edge"/>
+      <path d="M14 28h5v6" class="line"/>
+      </g>
+      <g transform="translate(216 25)">
+      <path d="M-24-26v91m0-49h10m-10 21h10" class="line"/>
+      <path d="M-29 62h10l3 6-8 5-8-5Z" class="navy edge"/>
+      <rect x="-14" width="28" height="48" rx="3" class="blue edge"/>
+      <path d="M-8 7v33" class="pale-line"/>
+      <ellipse cx="0" cy="0" rx="15" ry="5" class="navy edge"/>
+      <ellipse cx="0" cy="48" rx="15" ry="5" class="navy edge"/>
+      <path d="M14 28h5v6" class="line"/>
+      </g>
+      <path d="M140 47h41" class="arrow"/>
+      <text x="120" y="93" class="label center">Ends open</text>
+      <text x="237" y="93" class="label center">Ends sealed</text>
+    </g>
+  </g>
+  <g transform="translate(0 309)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 10 Q10 7 20 10 T40 10 T60 10 T80 10 T100 10 T120 10 T140 10 T160 10 T180 10 T200 10 T220 10 T240 10 T260 10 T280 10 T300 10 L310 10V103H0Z" class="water"/>
+      <path d="M0 10Q10 7 20 10T40 10T60 10T80 10T100 10T120 10T140 10T160 10T180 10T200 10T220 10T240 10T260 10T280 10T300 10L310 10" class="surface"/>
+      <path d="M140 55l39 4 35 12m-35-12l35-11" class="navy broad"/>
+      <path d="M211 66l12 4 13 8-24-1zm0-23l11-2 15-5-19 13Z" class="gold edge"/>
+      <path d="M108 47q9-12 24-10l30 9 12 14-18 8-40-11Z" class="blue edge"/>
+      <path d="M130 55l-15 14-22-8m35-18l-14 9-18-9" class="navy arm"/>
+      <rect x="119" y="25" width="47" height="13" rx="6" transform="rotate(13 119 25)" class="gold edge"/>
+      <path d="M132 29l-4 13m25-9l-4 15" class="line"/>
+      <circle cx="101" cy="44" r="14" class="navy edge"/>
+      <path d="M89 38h15l-2 9H89Z" class="white edge"/>
+      <path d="M121 30q-14-8-26 19" class="line"/>
+      <circle cx="95" cy="50" r="4" class="gold edge"/>
+      <circle cx="84" cy="35" r="3.5" class="bubble"/>
+      <circle cx="78" cy="25" r="4.4" class="bubble"/>
+      <circle cx="88" cy="20" r="3" class="bubble"/>
+      <path d="M171 32h28" class="guide"/>
+      <text x="204" y="35" class="label">Air cylinder</text>
+      <path d="M63 54h27" class="guide"/>
+      <text x="60" y="57" class="label end">Mouthpiece</text>
+    </g>
+  </g>
+  <g transform="translate(0 412)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 8 Q10 5 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 T140 8 T160 8 T180 8 T200 8 T220 8 T240 8 T260 8 T280 8 T300 8 L310 8V103H0Z" class="water"/>
+      <path d="M0 8Q10 5 20 8T40 8T60 8T80 8T100 8T120 8T140 8T160 8T180 8T200 8T220 8T240 8T260 8T280 8T300 8L310 8" class="surface"/>
+      <path d="M93 0v24" class="line"/>
+      <rect x="61" y="24" width="63" height="61" rx="10" class="white edge"/>
+      <rect x="73" y="34" width="34" height="25" rx="5" class="navy edge"/>
+      <path d="M84 40h10m-10 5h12m-12 5h10" class="pale-line"/>
+      <path d="M81 63v15m9-15v20m9-20v15" class="probe"/>
+      <path d="M126 55h37" class="arrow"/>
+      <rect x="169" y="22" width="118" height="66" rx="6" class="white edge"/>
+      <path d="M179 43h97m-97 20h97" class="guide faint"/>
+      <path d="M179 35l4-4 4 5 4-6m-10 24h9m-4-4v8m-5 17h11m-11 4h11" class="accent"/>
+      <text x="199" y="37" class="label">Electrical reading</text>
+      <text x="199" y="57" class="label">Water temperature</text>
+      <text x="199" y="78" class="label">Water pressure</text>
+    </g>
+  </g>
+  <g transform="translate(0 515)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 58 Q10 55 20 58 T40 58 T60 58 T80 58 T100 58 T120 58 T140 58 T160 58 T180 58 T200 58 T220 58 T240 58 T260 58 T280 58 T300 58 L310 58V103H0Z" class="water"/>
+      <path d="M0 58Q10 55 20 58T40 58T60 58T80 58T100 58T120 58T140 58T160 58T180 58T200 58T220 58T240 58T260 58T280 58T300 58L310 58" class="surface"/>
+      <g transform="translate(114 52) rotate(20)">
+      <path d="M-17-23h34q8 0 8 8v34q0 10-10 10h-30q-10 0-10-10v-34q0-8 8-8Z" class="white edge"/>
+      <path d="M-17-23l8-9h18l8 9" class="white edge"/>
+      <rect x="-10" y="-37" width="20" height="7" rx="2" class="gold edge"/>
+      <rect x="-12" y="-12" width="24" height="25" rx="2" class="gold edge"/>
+      <path d="M-7-6H7m-14 5H7m-14 5h10" class="thin"/>
+      <path d="M-12 20h24v6h-24Z" class="navy"/>
+      </g>
+      <path d="M147 54h95" class="arrow"/>
+      <text x="192" y="47" class="label center">Surface current</text>
+      <path d="M64 44l28 10m-33 35l37-11" class="guide"/>
+      <text x="59" y="43" class="label end">Note</text>
+      <text x="54" y="93" class="label end">Weight</text>
+    </g>
+  </g>
+  <g transform="translate(0 618)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 5 Q10 2 20 5 T40 5 T60 5 T80 5 T100 5 T120 5 T140 5 T160 5 T180 5 T200 5 T220 5 T240 5 T260 5 T280 5 T300 5 L310 5V103H0Z" class="water"/>
+      <path d="M0 5Q10 2 20 5T40 5T60 5T80 5T100 5T120 5T140 5T160 5T180 5T200 5T220 5T240 5T260 5T280 5T300 5L310 5" class="surface"/>
+      <path d="M0 83Q26 78 53 83T108 83T163 83T218 83T274 83T330 83V103H0Z" class="sand"/>
+      <path d="M0 92Q25 89 56 92T112 92T168 92T224 92T280 92T336 92M0 99Q25 96 56 99T112 99T168 99T224 99T280 99T336 99" class="sediment"/>
+      <path d="M139 0v18" class="line"/>
+      <rect x="123" y="17" width="32" height="18" rx="4" class="navy edge"/>
+      <rect x="132" y="35" width="14" height="66" class="white edge"/>
+      <path d="M134 87h10v13h-10z" class="sand"/>
+      <path d="M134 91h10m-10 5h10" class="sediment"/>
+      <path d="M132 101v-11m14 0v11" class="line"/>
+      <path d="M185 30v43" class="arrow"/>
+      <text x="197" y="55" class="label">Drops</text>
+      <path d="M83 24h36m-23 61l31 10" class="guide"/>
+      <text x="78" y="27" class="label end">Weight</text>
+      <text x="93" y="79" class="label end">Open tube</text>
+    </g>
+  </g>
+  <g transform="translate(0 721)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 43 Q10 40 20 43 T40 43 T60 43 T80 43 T100 43 T120 43 T140 43 T160 43 T180 43 T200 43 T220 43 T240 43 T260 43 T280 43 T300 43 L310 43V103H0Z" class="water"/>
+      <path d="M0 43Q10 40 20 43T40 43T60 43T80 43T100 43T120 43T140 43T160 43T180 43T200 43T220 43T240 43T260 43T280 43T300 43L310 43" class="surface"/>
+      <g transform="translate(88 46) scale(0.61)">
+      <path d="M0 0v19" class="line"/>
+      <rect x="-5" y="15" width="10" height="12" rx="2" class="white edge"/>
+      <path d="M-14 31q0-9 14-9t14 9" class="navy edge"/>
+      <rect x="-13" y="30" width="26" height="52" rx="6" class="gold edge"/>
+      <ellipse cx="0" cy="37" rx="21" ry="5" class="gold edge"/>
+      <path d="M-7 47v24" class="pale-line"/>
+      <rect x="-15" y="77" width="30" height="7" rx="3" class="navy edge"/>
+      </g>
+      <g transform="translate(214 17) scale(0.71)">
+      <path d="M0 0v19" class="line"/>
+      <rect x="-5" y="15" width="10" height="12" rx="2" class="white edge"/>
+      <path d="M-14 31q0-9 14-9t14 9" class="navy edge"/>
+      <rect x="-13" y="30" width="26" height="52" rx="6" class="gold edge"/>
+      <ellipse cx="0" cy="37" rx="21" ry="5" class="gold edge"/>
+      <path d="M-7 47v24" class="pale-line"/>
+      <rect x="-15" y="77" width="30" height="7" rx="3" class="navy edge"/>
+      </g>
+      <g transform="translate(265 13) rotate(-13)">
+      <rect x="-10" y="-7" width="20" height="14" rx="3" class="gold edge"/>
+      <path d="M-10 0h-5M10 0h5" class="line"/>
+      <path d="M-34-7h19v14h-19zm49 0h19v14H15z" class="blue edge"/>
+      <path d="M-24-7V7M24-7V7M-34 0h19m30 0h19" class="thin"/>
+      <path d="M-4 8q4 11 8 0" class="line"/>
+      </g>
+      <path d="M105 83h45q21 0 21-22V46" class="arrow dash"/>
+      <path d="M219 21q9-6 15-2m-15-6q9-6 16-3" class="accent"/>
+      <text x="68" y="73" class="label end">Drifts</text>
+      <text x="175" y="93" class="label">Rises and reports</text>
+    </g>
+  </g>
+  <g transform="translate(0 824)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 8 Q10 5 20 8 T40 8 T60 8 T80 8 T100 8 T120 8 T140 8 T160 8 T180 8 T200 8 T220 8 T240 8 T260 8 T280 8 T300 8 L310 8V103H0Z" class="water"/>
+      <path d="M0 8Q10 5 20 8T40 8T60 8T80 8T100 8T120 8T140 8T160 8T180 8T200 8T220 8T240 8T260 8T280 8T300 8L310 8" class="surface"/>
+      <path d="M154 0v14l-39 19m39-19l39 19m-39-19v14" class="line"/>
+      <ellipse cx="154" cy="76" rx="49" ry="14" class="blue edge"/>
+      <ellipse cx="154" cy="38" rx="49" ry="14" class="blue edge"/>
+      <path d="M105 38v39m98-39v39" class="line"/>
+      <g class="gold edge">
+      <rect x="116" y="28" width="12" height="43" rx="4"/>
+      <rect x="134" y="23" width="12" height="45" rx="4"/>
+      <rect x="152" y="22" width="12" height="45" rx="4"/>
+      <rect x="171" y="25" width="12" height="45" rx="4"/>
+      <rect x="185" y="32" width="12" height="44" rx="4"/>
+      <rect x="107" y="42" width="13" height="39" rx="4"/>
+      <rect x="124" y="48" width="13" height="39" rx="4"/>
+      <rect x="145" y="50" width="13" height="40" rx="4"/>
+      <rect x="166" y="48" width="13" height="39" rx="4"/>
+      <rect x="184" y="42" width="13" height="40" rx="4"/>
+      </g>
+      <path d="M106 43q49 25 97 0M106 76q48 25 97 0" class="line"/>
+      <text x="219" y="59" class="label">Sampling tubes</text>
+      <path d="M199 61h16" class="guide"/>
+    </g>
+  </g>
+  <g transform="translate(0 927)">
+    <g clip-path="url(#art-frame)">
+      <rect width="310" height="103" fill="#f6fafb"/>
+      <path d="M0 36 Q10 33 20 36 T40 36 T60 36 T80 36 T100 36 T120 36 T140 36 T160 36 T180 36 T200 36 T220 36 T240 36 T260 36 T280 36 T300 36 L310 36V103H0Z" class="water"/>
+      <path d="M0 36Q10 33 20 36T40 36T60 36T80 36T100 36T120 36T140 36T160 36T180 36T200 36T220 36T240 36T260 36T280 36T300 36L310 36" class="surface"/>
+      <g transform="translate(25 8) scale(0.8)">
+      <path d="M0 20h102L87 35H15Z" class="navy edge"/>
+      <path d="M22 19V11h16V1h28l8 10v8Z" class="white edge"/>
+      <path d="M45 7h7m5 0h7m-27 8h33M57 1v-9h12" class="line"/>
+      <path d="M30 28h46" class="pale-line"/>
+      </g>
+      <path d="M102 25c32 12-5 37 27 46l12 3" class="line"/>
+      <g transform="translate(142 68)">
+      <path d="M-6 0h12v15l-6 9-6-9Z" class="gold edge"/>
+      <path d="M-6 6l-5-4v11l5 2m12-9l5-4v11l-5 2" class="navy edge"/>
+      </g>
+      <path d="M164 62v28" class="arrow"/>
+      <text x="96" y="64" class="label end">Thin wire</text>
+      <path d="M101 61h14" class="guide"/>
+      <rect x="186" y="46" width="118" height="47" rx="6" class="white edge"/>
+      <text x="198" y="59" class="label">Temperature readings</text>
+      <path d="M212 65v20h75" class="guide"/>
+      <path d="M217 67l15 2 10 4 12 4 27 4" class="accent"/>
+    </g>
+  </g>
+
+</svg>
