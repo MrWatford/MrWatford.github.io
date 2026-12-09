@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Science documentaries and classroom scenes for Mr. Watford's middle school Science Lab.">
+  <title>Science Movie Theater | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/science-theater.css">
+  <script src="../js/science-theater-films.js" defer></script>
+  <script src="../js/science-theater.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../typing/index.html">Typing</a></li>
+          <li><a href="index.html">Science</a></li>
+          <li><a href="../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../arcade/index.html">Arcade</a></li>
+          <li><a href="../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="science-theater">
+    <div class="container theater-lobby">
+      <nav class="theater-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html#science-movie-theater">← Science Lab</a>
+      </nav>
+      <section class="theater-hero" aria-labelledby="theater-title">
+        <img src="../images/science/classroom-cards/science-movie-theater.jpg" width="1600" height="900" alt="" fetchpriority="high">
+        <div class="theater-intro">
+          <h1 id="theater-title">Science Movie <span>Theater</span></h1>
+          <p>Full-length science documentaries and short scenes for class.</p>
+        </div>
+      </section>
+
+      <section class="theater-collection" aria-labelledby="theater-lineup">
+        <h2 id="theater-lineup">Epic Science Films</h2>
+        <p class="theater-empty" id="theater-empty">The first films are coming soon.</p>
+        <div class="theater-feature" id="theater-feature" hidden></div>
+        <div class="theater-films" id="theater-films" hidden></div>
+      </section>
+    </div>
+
+    <template id="theater-film-template">
+      <article class="theater-film">
+        <div class="theater-poster" hidden><img alt="" loading="lazy"></div>
+        <div class="theater-film-body">
+          <p class="theater-feature-label" hidden>Featured film</p>
+          <h3></h3>
+          <p class="theater-meta" hidden></p>
+          <p class="theater-description" hidden></p>
+          <p class="theater-chapter" hidden><a></a></p>
+          <p class="theater-preview" hidden><strong>Viewing note</strong> <span></span></p>
+          <a class="theater-watch">Watch full film <span aria-hidden="true">↗</span></a>
+          <div class="theater-scene" hidden>
+            <h4>Classroom scene</h4>
+            <a class="theater-scene-link"></a>
+            <p class="theater-scene-time" hidden></p>
+            <p class="theater-question" hidden><strong>As you watch</strong> <span></span></p>
+          </div>
+        </div>
+      </article>
+    </template>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+  <script src="../js/site.js"></script>
+</body>
+</html>
