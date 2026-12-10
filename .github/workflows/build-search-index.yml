@@ -1,0 +1,45 @@
+# Rebuilds search-index.json (the list the website search bar reads) whenever
+# pages or content catalogs change. No secrets or accounts are needed.
+# It only saves a new commit when the search list actually changed.
+# How it works and how to add new things: tools/search-index/README.md
+name: Build search index
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "js/**"
+      - "tools/search-index/**"
+      - ".github/workflows/build-search-index.yml"
+      - "!search-index.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: search-index
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the search list
+        run: node tools/search-index/build.js .
+      - name: Check the result looks right
+        run: |
+          head -c 11 search-index.json | grep -q '{"format":1' || { echo "search-index.json looks wrong"; exit 1; }
+      - name: Save it if it changed
+        run: |
+          if git diff --quiet -- search-index.json; then
+            echo "Search list unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add search-index.json
+          git commit -m "Update search index"
+          git pull --rebase --autostash origin main
+          git push
