@@ -77,7 +77,10 @@
     let tool = "brush", point = { x: finds[0].x, y: finds[0].y };
     let frame = 0, saveTimer = 0, last = 0, lastFeedback = 0, lastSound = 0;
     let activePointer = null, mousePoint, measured, focused = false, metrics = [];
-    let audio, noise;
+    const fx = window.DigFX;
+    const glows = [];
+    const milestones = {};
+    let visible = true, wasComplete = false;
     const textures = {};
     const soil = image(site.texture, schedule);
     const still = () => document.documentElement.hasAttribute("data-museum-static");
@@ -173,6 +176,7 @@
       sediment("brightness(1.17) saturate(1.12)", site.tone, (v) => clamp((82-v) / 82));
       sediment("brightness(1.43) saturate(.67)", site.tone, (v) => clamp((243-v) / 69) * .36);
       drawGrid();
+      drawGlows(timestamp);
       const at = mousePoint || (focused ? point : null);
       const target = at ? closest(at, false) : measured;
       if (tool === "measure" && target && target.exposure >= .54) drawRuler(target);
@@ -186,6 +190,71 @@
       }
       drawDust(timestamp);
     }
+    function drawGlows(time) {
+      const pulse = still() ? .6 : .5 + .5 * Math.sin((time || 0) / 260);
+      metrics.forEach((find) => {
+        if (find.record?.collected || find.exposure < .55) return;
+        const ready = find.exposure >= .70 && find.clean >= .55;
+        const rx = width * find.size * .62, ry = height * find.size * .78;
+        context.save();
+        context.translate(width * find.x, height * find.y);
+        context.rotate(find.angle);
+        context.shadowColor = ready ? "#ffe9a0" : "#f5c46a";
+        context.shadowBlur = ready ? 22 + 10 * pulse : 10 + 6 * pulse;
+        context.strokeStyle = ready ? "rgba(255,236,160," + (.55 + .4 * pulse) + ")" : "rgba(245,196,106," + (.25 + .3 * pulse) + ")";
+        context.lineWidth = ready ? 3 : 2;
+        context.setLineDash(ready ? [] : [7, 6]);
+        context.beginPath();
+        context.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        context.stroke();
+        context.restore();
+        if (ready && !still()) {
+          context.fillStyle = "rgba(255,248,214," + pulse + ")";
+          for (let i = 0; i < 3; i++) {
+            const t = (time || 0) / 700 + i * 2.1;
+            const sx = width * find.x + Math.cos(t) * rx * .8, sy = height * find.y + Math.sin(t * 1.3) * ry * .7;
+            context.beginPath(); context.arc(sx, sy, 2.4, 0, Math.PI * 2); context.fill();
+          }
+        }
+      });
+      for (let i = glows.length - 1; i >= 0; i--) {
+        const g = glows[i], age = ((time || 0) - g.time) / 900;
+        if (age >= 1 || age < 0 || still()) { glows.splice(i, 1); continue; }
+        const r = 20 + age * 120;
+        const grad = context.createRadialGradient(g.x, g.y, 0, g.x, g.y, r);
+        grad.addColorStop(0, "rgba(255,240,180," + (.7 * (1 - age)) + ")");
+        grad.addColorStop(1, "rgba(255,240,180,0)");
+        context.fillStyle = grad;
+        context.beginPath(); context.arc(g.x, g.y, r, 0, Math.PI * 2); context.fill();
+      }
+    }
+    function glowAt(find) {
+      glows.push({ x: width * find.x, y: height * find.y, time: performance.now() });
+    }
+    function animating() {
+      return visible && !document.hidden && !still() && (glows.length || metrics.some((f) => !f.record?.collected && f.exposure >= .55));
+    }
+    function milestone(find) {
+      const level = find.record?.collected ? 4 : find.exposure >= .70 && find.clean >= .55 ? 3 : find.exposure >= .55 ? 2 : find.exposure >= .18 ? 1 : 0;
+      const before = milestones[find.id] || 0;
+      if (level <= before) return;
+      milestones[find.id] = level;
+      if (level === 1) {
+        fx.beep("reveal");
+        fx.say(board, ["Whoa, something's poking out of the dirt! Easy now, use a gentle tool near it.",
+          "I see an edge! Slow down around it so we don't scratch it.",
+          "There's something under there! Clear the soil around it, not on top of it."][Object.keys(milestones).length % 3], 4200);
+      } else if (level === 2) {
+        glowAt(find);
+        fx.beep("reveal");
+        const fossil = specimens[find.specimen];
+        fx.say(board, "Look at that! It's a " + fossil.type.toLowerCase() + ". The glow marks the specimen. Brush or blow off the last dust.", 4800);
+      } else if (level === 3) {
+        glowAt(find);
+        fx.beep("ready");
+        fx.toast(board, { kicker: find.grid, title: "Ready to lift!", text: "Grab the collection tool and tap the glowing specimen." }, 3200);
+      }
+    }
     function drawRuler(find) {
       const x = width * find.x, y = height * find.y + 32, length = width * find.size * .73;
       context.save();
@@ -197,12 +266,21 @@
       context.fillText(specimens[find.specimen].cm + " cm", x-length/2+6, y+35);
       context.restore();
     }
+    function burst(find, n, color) {
+      if (still()) return;
+      const time = performance.now();
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 140;
+        particles.push({ x: width * find.x, y: height * find.y, time, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, radius: 1.5 + Math.random() * 2.5, color });
+      }
+      schedule();
+    }
     function drawDust(time) {
-      context.fillStyle = site.tone;
       for (let i = particles.length-1; i >= 0; i--) {
         const dot = particles[i], age = (time - dot.time) / 480;
         if (age >= 1 || still()) { particles.splice(i, 1); continue; }
-        context.globalAlpha = .62 * (1-age);
+        context.globalAlpha = .7 * (1-age);
+        context.fillStyle = dot.color || (dot.light ? "#f3dcae" : site.tone);
         context.beginPath();
         context.arc(dot.x + dot.vx*age, dot.y + dot.vy*age, dot.radius, 0, Math.PI*2);
         context.fill();
@@ -215,7 +293,7 @@
         if (activePointer !== null && mousePoint) apply(mousePoint, Math.min(.035, (time - (last || time)) / 1000), time);
         last = time;
         draw(time);
-        if (activePointer !== null || particles.length) { frame = 0; schedule(); }
+        if (activePointer !== null || particles.length || animating()) { frame = 0; schedule(); }
       });
     }
 
@@ -226,6 +304,17 @@
       const text = collected + " of " + finds.length + " specimens collected";
       if (progress.textContent !== text) progress.textContent = text;
       replay.hidden = collected !== finds.length;
+      metrics.forEach((find) => { if (milestones[find.id] === undefined) milestones[find.id] = find.record?.collected ? 4 : find.exposure >= .70 && find.clean >= .55 ? 3 : find.exposure >= .55 ? 2 : find.exposure >= .18 ? 1 : 0; });
+      const complete = collected === finds.length;
+      if (complete && !wasComplete && refresh.ready) {
+        setTimeout(() => {
+          fx.beep("finish");
+          fx.toast(board, { kicker: site.name, title: "Site cleared!", text: "Every specimen is cataloged. Take them to the preparation lab.", stamp: true }, 4600);
+          fx.say(board, "Great dig! Scroll down to the prep lab to clean, measure, and match each one.", 5600);
+        }, 2600);
+      }
+      wasComplete = complete;
+      refresh.ready = true;
       return metrics;
     }
     function closest(at, uncollected = true) {
@@ -252,29 +341,7 @@
       if (tool === "chisel") return value >= 57 ? 193 : value;
       return value >= 172 ? 255 : value;
     }
-    function play(toolName) {
-      if (sound.getAttribute("aria-pressed") !== "true" || !window.AudioContext) return;
-      const now = performance.now();
-      if (now - lastSound < 125) return;
-      lastSound = now;
-      try {
-        audio ||= new AudioContext();
-        if (audio.state === "suspended") audio.resume().catch(() => {});
-        if (!noise) {
-          noise = audio.createBuffer(1, Math.floor(audio.sampleRate*.16), audio.sampleRate);
-          const channel = noise.getChannelData(0);
-          for (let i=0;i<channel.length;i++) channel[i] = Math.random()*2-1;
-        }
-        const source = audio.createBufferSource(), filter = audio.createBiquadFilter(), level = audio.createGain();
-        source.buffer = noise;
-        filter.type = "bandpass";
-        filter.frequency.value = site.sound + ({ brush: 1000, air: 2100, pick: -100, chisel: 400, trowel: 0 }[toolName] || 300);
-        level.gain.setValueAtTime(.045, audio.currentTime);
-        level.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .14);
-        source.connect(filter); filter.connect(level); level.connect(audio.destination);
-        source.start();
-      } catch (error) { /* Excavation remains available when audio is unsupported. */ }
-    }
+    function play(toolName) { fx.scrape(site.sound, toolName); }
 
     function saveMeasurement(find, collected) {
       const fossil = specimens[find.specimen];
@@ -296,18 +363,25 @@
         schedule();
         return;
       }
-      if (!found || found.exposure < .55) { setHint("Expose more of the specimen first. Start with loose soil, then clear the compact layer."); return; }
+      if (!found || found.exposure < .55) { setHint("Expose more of the specimen first. Start with loose soil, then clear the compact layer."); if (tool === "collect") fx.say(board, "Nothing to lift there yet. Dig until a specimen glows gold.", 3200); return; }
       if (tool === "measure") {
         measured = found;
         saveMeasurement(found, false);
         setHint("Recorded " + specimens[found.specimen].cm + " cm at " + found.grid + ". This is a simulated measurement.");
+        fx.beep("measure");
       } else if (found.exposure >= .70 && found.clean >= .55) {
         saveMeasurement(found, true);
         save();
         setHint(found.number + " collected from " + found.grid + ". It is ready for the preparation lab.");
-        play(tool);
+        fx.flash(board);
+        fx.beep("collect");
+        burst(found, 26, "#ffe6a6");
+        fx.toast(board, { image: specimens[found.specimen].image, kicker: "Cataloged · " + found.grid, title: "Specimen " + found.number, text: specimens[found.specimen].type + ". Bagged, tagged, and off to the prep lab." }, 3600);
+        milestone({ ...found, record: { collected: true } });
       } else {
         setHint("Expose and clean more of the specimen. Use the chisel on compact sediment and the air blower on loose dust.");
+        fx.beep("nope");
+        fx.say(board, "Not yet! If we pull it now it could crack. Clear more dust until the glow turns bright.", 3600);
       }
     }
 
@@ -344,6 +418,7 @@
       if (!changed) return;
       queueSave();
       refresh();
+      metrics.forEach(milestone);
       const emerging = closest(at);
       const exposed = Math.round((emerging?.exposure || 0) * 100);
       if (emerging && exposed >= (emerging.record?.exposure || 0) + 23) {
@@ -363,8 +438,9 @@
         }
       }
       play(tool);
-      if (!still() && particles.length < 28) {
-        particles.push({ x: at.x*width, y: at.y*height, time, vx: (Math.random()-.5)*95, vy: -12-Math.random()*39, radius: 1+Math.random()*2.6 });
+      if (!still() && particles.length < 70) {
+        const n = tool === "air" ? 4 : tool === "pick" || tool === "chisel" ? 3 : 2;
+        for (let i = 0; i < n; i++) particles.push({ x: at.x*width + (Math.random()-.5)*18, y: at.y*height + (Math.random()-.5)*12, time, vx: (Math.random()-.5)*(tool === "air" ? 220 : 110), vy: -14-Math.random()*(tool === "pick" ? 70 : 42), radius: tool === "pick" || tool === "chisel" ? 1.6+Math.random()*3.2 : 1+Math.random()*2.4, light: Math.random() < .4 });
       }
       schedule();
     }
@@ -473,12 +549,12 @@
 
     const supported = Boolean(window.AudioContext);
     sound.hidden = !supported;
-    sound.setAttribute("aria-pressed", String(Boolean(window.MuseumProgress.read().sound)));
+    const paintSound = () => { const on = fx.soundOn(); sound.setAttribute("aria-pressed", String(on)); sound.textContent = on ? "🔊 Sound on" : "🔇 Sound off"; };
+    paintSound();
+    document.addEventListener("dig-sound", paintSound);
     sound.addEventListener("click", () => {
-      const setting = sound.getAttribute("aria-pressed") !== "true";
-      sound.setAttribute("aria-pressed", String(setting));
-      window.MuseumProgress.save({ sound: setting });
-      if (setting) play(tool);
+      fx.setSound(!fx.soundOn());
+      if (fx.soundOn()) fx.beep("reveal");
     });
     Object.entries(tools).forEach(([id,[label, description]]) => {
       const button = document.createElement("button");
@@ -505,7 +581,25 @@
     populateSurvey();
     refresh();
     window.addEventListener("pagehide", () => { if (saveTimer) save(); });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; if (visible) schedule(); }).observe(canvas);
+    }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
     schedule();
+    setTimeout(() => {
+      const anyRecord = Object.values(model.read().records).length;
+      fx.say(board, anyRecord ? "Welcome back to " + site.name + "! Pick a tool and keep digging." :
+        "Welcome to " + site.name + "! Start with the brush or trowel, then switch tools when the dirt gets hard.", 5200);
+    }, 700);
+    /* test hook: window.__dig.work(x, y, tool, seconds) digs without animation frames */
+    window.__dig = {
+      site: site.key,
+      finds: () => refresh().map((f) => ({ id: f.id, specimen: f.specimen, x: f.x, y: f.y, exposure: f.exposure, clean: f.clean, collected: Boolean(f.record?.collected) })),
+      setTool(id) { buttons.querySelector('[data-tool="' + id + '"]')?.click(); return tool; },
+      work(x, y, id, seconds) { if (id) this.setTool(id); apply({ x, y }, seconds || .5, performance.now() + Math.random() * 1000, true); return refresh().map((f) => [f.exposure, f.clean]); },
+      act(x, y, id) { if (id) this.setTool(id); act({ x, y }); return refresh().map((f) => Boolean(f.record?.collected)); },
+      draw(t) { draw(t || performance.now()); }
+    };
   }
 
   window.DigTray = { mount };

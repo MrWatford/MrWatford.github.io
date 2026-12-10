@@ -27,3 +27,24 @@ Museum progress and observations use the local browser key `watford-grand-museum
 - `dig-state.js` saves the active survey per site, specimen records, and assembly state under `watford-dig-quest-v1`.
 - `dig-workshop.js` renders the field log, preparation lab, reconstruction, and collection. Wing checks and microscope notes are read from the existing `watford-grand-museum-v1` record.
 - Raster assets are in `images/science/museum/excavation/`. The supplied atrium artwork remains byte-identical.
+
+## Revamped wings (December 2026)
+
+Wings are being rebuilt one at a time as a big hands-on activity plus a real-photo gallery, with no quiz questions. Revamped wings are hand-built pages listed in `REVAMPED` in `templates/make-museum-pages.rb`, so the generator skips them.
+
+- Shared: `css/museum-revamp.css`, `js/museum/revamp/wing-gallery.js` (photo cards, zoom view, credits).
+- Aquatic Life (`oceans.html`): `js/museum/revamp/oceans-data.js` (zones, 21 dive creatures with facts/sources/photo credits, gallery list) and `js/museum/revamp/ocean-dive.js` (Deep Dive Expedition canvas game; test hook `window.__dive`). Dive progress is saved as `oceanDive` in `watford-grand-museum-v1`; finishing the dive log sets `wingChecks.oceans` for the Ocean Explorer award.
+- Every other wing follows the same pattern: `science/museum/<wing>.html`, `js/museum/revamp/<wing>-data.js` (photos, sources, gallery), one activity file, and `css/revamp-<wing>.css`. Activities and test hooks:
+  - Space: `space-lander.js` (`__space`)
+  - Geology: `geology-rock-lab.js` (`__geology`)
+  - Insects: `insects-bug-hunt.js` (`__bugs`)
+  - Animals: `animals-trail-cam.js`; keeps `#gallery-discoveries`, `#group-*`, and `#animal-*` ids
+  - Birds: `birds-beaks-wings.js` (`__birds`)
+  - Plants: `plants-grow-lab.js` (`__plants`)
+  - Microscope: `microscope-workbench.js` (`__microscope`); still writes `slideNotes` ids for the Microscope Master award
+  - Dinosaurs: `dinosaurs-flashlight.js` (`__dinos`)
+  - Fossils: `fossils-*.js` (`__fossils`)
+  - Physical Science: `physical-science-*.js` (`__physics`)
+- Each finished activity sets `wingChecks.<wing>`, and dig-workshop.js turns these into wing awards.
+- Dig Kit: polished, not rebuilt. The quiz identification became a bench checklist (brush, ruler, field-guide card). The "From Real Digs" gallery is in `js/museum/revamp/dig-data.js`. `dig-ambience.js` also holds `window.DigFX` (co-pilot, toast, sound).
+- Testing tip: the preview tab throttles `requestAnimationFrame`, so stub it and drive each activity through its test hook.

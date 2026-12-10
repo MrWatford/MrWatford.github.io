@@ -1,11 +1,11 @@
 (function () {
   "use strict";
   const newWings = [
-    ["insects", "Insects & Arachnids", "#926635", "Read the evidence on wings, legs, antennae, and body regions."],
-    ["birds", "Birds & Aviary", "#657c4c", "Compare birds by the shape of their wings, beaks, and feet."],
-    ["fossils", "Fossil Gallery", "#ac743c", "Read clues in shells, footprints, and other remains."],
-    ["microscope", "Microscope Lab", "#35777d", "Choose prepared slides, adjust the virtual microscope, and record what you see."],
-    ["physical-science", "Physical Science Laboratory", "#695c96", "Change variables and compare the motion of a pendulum."],
+    ["insects", "Insects & Arachnids", "#926635", "Hunt for bugs in the backyard with a net, a jar, and a magnifier."],
+    ["birds", "Birds & Aviary", "#657c4c", "Use beak tools at seven feeding stations, then fly five birds through Flight School."],
+    ["fossils", "Fossil Gallery", "#ac743c", "Bury creatures fast with mud and floods to see how fossils form."],
+    ["microscope", "Microscope Lab", "#35777d", "Run a real lab microscope: clip slides, focus the knobs, and capture 21 hidden finds."],
+    ["physical-science", "Physical Science Laboratory", "#695c96", "Build chain-reaction machines with ramps, dominoes, levers, pulleys, and pendulums."],
     ["cheeto", "Cheeto’s Reptile Habitat", "#8a6545", "Explore the habitat features a classroom leopard gecko depends on."]
   ];
   newWings.forEach(([id, title, color, summary]) => {
@@ -69,7 +69,7 @@
     { title: "My Museum Collection", wing: "fossils", href: "dig.html#collection", summary: "Browse fossils you have prepared, microscope notes, and achievements.", tags: "display collection reconstruction" },
     { title: "Ceratopsian Ridge", wing: "fossils", href: "dig.html?site=horned-ridge#site-briefing", summary: "Find four fossils for the Triceratops teaching mount.", tags: "dig frill horn beak jaw" },
     { title: "Stegosaur Quarry", wing: "fossils", href: "dig.html?site=plate-quarry#site-briefing", summary: "Collect the back plate, tail spike, vertebra, and skull for a Stegosaurus teaching mount.", tags: "dig spike plate reconstruction" },
-    { title: "Gallery discoveries", wing: "animals", href: "animals.html#gallery-discoveries", summary: "Identify animal evidence and save discoveries to your collection.", tags: "animal bullfrog gecko evidence" },
+    { title: "Gallery discoveries", wing: "animals", href: "animals.html#gallery-discoveries", summary: "Read animal signs, place trail cameras, and catch animals on camera for your field guide.", tags: "animal bullfrog gecko evidence" },
     { title: "Recorded optical microscope views", wing: "microscope", href: "microscope.html#microscope-reference", summary: "Compare optical images recorded at 40×, 100×, and 400× and practice calibrating a measurement scale.", tags: "optical onion crystals microscopy calibration" },
     { title: "Cassini’s view of Saturn", wing: "space", href: "space.html#saturn-gallery", summary: "Explore features in the natural-color image of Saturn taken by Cassini.", tags: "rings clouds hexagon nasa" },
     { title: "Pea growth station", wing: "plants", href: "plants.html#mu-activity", summary: "Plant a seed and compare water and light conditions.", tags: "germination seed roots garden" },

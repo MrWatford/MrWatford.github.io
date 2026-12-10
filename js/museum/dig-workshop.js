@@ -63,6 +63,22 @@
       ]
     }
   };
+  /* where each gallery discovery lives now on the rebuilt wing pages (gallery card ids) */
+  const galleryLinks = {
+    "frog-webbing": "animals.html#animal-frog",
+    "gecko-eye": "animals.html#animal-leopard-gecko",
+    "pea-dispersal": "plants.html#garden-pea",
+    "fern-sori": "plants.html#fern",
+    "pumice-bubbles": "geology.html#pumice",
+    "granite-grains": "geology.html#granite",
+    "whale-breathing": "oceans.html#whale-exhibit",
+    "octopus-arms": "oceans.html#octopus-exhibit"
+  };
+  const wingTitles = {
+    oceans: "Aquatic Life", animals: "Animal Kingdom", insects: "Insects", plants: "Plants", geology: "Geology",
+    space: "Space", microscope: "Microscope", birds: "Birds", dinosaurs: "Dinosaurs", fossils: "Fossils",
+    "physical-science": "Physical Science"
+  };
   let selectedMount = "tyrannosaurus";
   let selectedLab;
   let selectedPiece;
@@ -100,43 +116,130 @@
 
   function renderLab(key) {
     const lab = document.getElementById("dig-lab");
+    const fx = window.DigFX;
     const entries = Object.entries(state.read().records).filter(([, record]) => record.collected);
     if (!entries.length) {
-      lab.replaceChildren(note("Collect a specimen at a field site to unlock work at this bench."));
+      lab.replaceChildren(note("Collect a specimen at a field site to unlock work at this bench. Dig until a find glows gold, then lift it with the collection tool."));
       return;
     }
-    if (!entries.some(([id]) => id === selectedLab)) selectedLab = entries[0][0];
-    const options = el("select", "museum-input");
-    entries.forEach(([id, record]) => options.append(new Option(record.number + " · " +
-      (record.identified ? specimens[record.specimen].name : sites[record.site].name), id)));
-    options.value = selectedLab;
-    options.addEventListener("change", () => {
-      selectedLab = options.value;
-      renderLab(key);
-      document.getElementById("dig-lab-pick").focus();
-    });
-    options.id = "dig-lab-pick";
+    if (!entries.some(([id]) => id === selectedLab)) {
+      const unfinished = entries.find(([, r]) => !r.prepared);
+      selectedLab = (unfinished || entries[0])[0];
+    }
     const recordId = selectedLab;
     let record = state.read().records[recordId];
     const fossil = specimens[record.specimen];
-    const controls = el("div", "dig-lab-controls");
-    controls.append(labeled("Specimen on the bench", options));
-    const tools = el("div", "dig-lab-tools");
+
+    /* specimen tray: every collected find, tap to put it on the bench */
+    const tray = el("div", "dig-lab-tray");
+    tray.setAttribute("role", "group");
+    tray.setAttribute("aria-label", "Specimens waiting at the bench");
+    tray.id = "dig-lab-pick";
+    entries.forEach(([id, r]) => {
+      const b = el("button", "dig-lab-slot");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(id === recordId));
+      const im = el("img"); im.src = specimens[r.specimen].image; im.alt = ""; im.loading = "lazy";
+      const label = el("span", "", r.identified ? specimens[r.specimen].name : r.number);
+      const badge = el("em", "", r.prepared ? "On display" : r.identified ? "Matched" : (r.labDust ?? 100) === 0 ? "Clean" : "Dusty");
+      b.dataset.state = r.prepared ? "done" : "work";
+      b.append(im, label, badge);
+      b.addEventListener("click", () => {
+        selectedLab = id;
+        renderLab(key);
+        document.querySelector('#dig-lab-pick [aria-pressed="true"]')?.focus();
+      });
+      tray.append(b);
+    });
+
     const bench = el("figure", "dig-specimen-bench");
+    const specimenStage = el("div", "dig-specimen-stage");
     const picture = fossilImage(fossil, record.identified);
-    const caption = el("figcaption");
     const dust = el("div", "dig-lab-dust");
     dust.setAttribute("aria-hidden", "true");
-    const specimenStage = el("div", "dig-specimen-stage");
-    specimenStage.append(picture, dust);
+    const rulerPlaced = el("div", "dig-ruler-placed");
+    rulerPlaced.setAttribute("aria-hidden", "true");
+    for (let i = 0; i <= 10; i++) rulerPlaced.append(el("i"));
+    const rulerLabel = el("b", "", fossil.cm + " cm");
+    rulerPlaced.append(rulerLabel);
+    const cardPlaced = el("div", "dig-card-placed");
+    specimenStage.append(picture, dust, rulerPlaced, cardPlaced);
+    const caption = el("figcaption");
     bench.append(specimenStage, caption);
-    const message = status();
-    const clue = el("p", "dig-clue", fossil.clue);
-    const result = el("p", "dig-significance");
-    const dustMeter = el("progress", "dig-lab-progress");
-    dustMeter.max = 100;
-    dustMeter.setAttribute("aria-label", "Lab cleaning progress");
 
+    const dustMeter = el("div", "dig-meter");
+    const dustFill = el("span");
+    dustMeter.append(dustFill);
+    dustMeter.setAttribute("role", "progressbar");
+    dustMeter.setAttribute("aria-label", "Cleaning progress");
+    dustMeter.setAttribute("aria-valuemin", "0");
+    dustMeter.setAttribute("aria-valuemax", "100");
+
+    /* hands-on tools: brush (drag on the specimen), ruler and field-guide card (drag onto the specimen) */
+    const toolRow = el("div", "dig-lab-tools");
+    const brush = el("button", "dig-tool-chip", "🖌️ Brush");
+    brush.type = "button";
+    brush.title = "Drag across the specimen to brush it, or press to brush once.";
+    const ruler = el("button", "dig-tool-chip dig-drag", "📏 Ruler");
+    ruler.type = "button";
+    ruler.title = "Drag the ruler onto the specimen (or press it) to measure.";
+    const card = el("button", "dig-tool-chip dig-drag dig-guide-card");
+    card.type = "button";
+    const cardImg = el("img"); cardImg.src = fossil.image; cardImg.alt = "";
+    card.append(cardImg, el("span", "", "🗂️ Field guide card"));
+    card.title = "Drag the reference card beside the specimen (or press it) to compare.";
+    const magnify = el("button", "dig-tool-chip", "🔍 Magnify");
+    magnify.type = "button";
+    magnify.setAttribute("aria-pressed", "false");
+    toolRow.append(brush, ruler, card, magnify);
+
+    const steps = el("ol", "dive-goals dig-steps");
+    const stepItems = [
+      ["clean", "Brush away the lab dust"],
+      ["measure", "Lay the ruler along the specimen"],
+      ["match", "Line it up with the field guide card"],
+      ["display", "Put it on display"]
+    ].map(([id, text]) => {
+      const li = el("li");
+      li.dataset.step = id;
+      li.append(el("span", "dive-goal-mark"), el("span", "", text));
+      steps.append(li);
+      return li;
+    });
+    const clue = el("p", "dig-clue");
+    clue.append(el("strong", "", "Look for: "), fossil.clue);
+    const result = el("p", "dig-significance");
+    const message = status();
+    const display = action("🏛️ Put it on display", () => {
+      if (record.prepared) return;
+      if ((record.labDust ?? 100) > 0 || !record.identified || !record.measurement) {
+        fx.say(specimenStage, "Almost! Finish cleaning, measuring, and matching first.", 3000);
+        return;
+      }
+      save({ prepared: true });
+      fx.flash(specimenStage);
+      fx.beep("finish");
+      fx.toast(specimenStage, { image: fossil.image, kicker: "New display", title: fossil.name, text: "Labeled and placed in My Museum Collection.", stamp: true }, 4200);
+      fx.say(specimenStage, nextLine(), 5200);
+      message.textContent = fossil.name + " is on display in My Museum Collection.";
+      setTimeout(() => renderLab(key), 1800);
+    });
+    display.classList.add("dig-display-btn");
+    const observation = el("textarea", "museum-input");
+    observation.rows = 2;
+    observation.maxLength = 500;
+    observation.value = record.observation || "";
+    const saveNote = action("Save my notes", () => {
+      save({ observation: observation.value.trim() });
+      message.textContent = state.usesTemporaryStorage() ? "Notes kept for this visit." : "Notes saved with the specimen.";
+    });
+    saveNote.classList.add("dig-small");
+
+    function nextLine() {
+      const left = Object.values(state.read().records).filter((r) => r.collected && !r.prepared).length;
+      return left ? "Beautiful work! " + left + " more specimen" + (left > 1 ? "s are" : " is") + " waiting in the tray." :
+        "Every specimen is on display! Check the teaching mounts and your collection below.";
+    }
     function save(changes) {
       record = state.setRecord(recordId, changes);
       paint();
@@ -144,89 +247,127 @@
       renderAssembly();
       renderCollection();
     }
-    let inspecting = false;
-    const brush = action("Brush the specimen", () => clean(25));
-    const magnify = action("Magnify specimen", () => {
-      inspecting = !inspecting;
-      specImageZoom();
-      message.textContent = inspecting ? "Magnified view. " + fossil.clue : "Full specimen view.";
-    });
-    magnify.setAttribute("aria-pressed", "false");
-    function specImageZoom() {
-      specimenStage.classList.toggle("is-magnified", inspecting);
-      magnify.setAttribute("aria-pressed", String(inspecting));
-    }
-    const ruler = action("Measure specimen", () => {
-      if (record.labDust > 50) { message.textContent = "Clean more dust so you can see both ends."; return; }
-      save({ measurement: fossil.cm });
-      message.textContent = "Recorded " + fossil.cm + " cm. This measurement belongs to the simulation.";
-    });
-    tools.append(brush, magnify, ruler);
-    const identify = el("select", "museum-input");
-    identify.append(new Option("Choose an identification", ""), ...fossil.choices.map((choice) => new Option(choice)));
-    identify.value = record.identified ? fossil.name : "";
-    const check = action("Check identification", () => {
-      if (record.labDust > 50) { message.textContent = "Clear more dust, then compare with the reference."; return; }
-      if (!identify.value) { message.textContent = "Choose the identification that best fits the evidence."; return; }
-      if (identify.value !== fossil.name) { message.textContent = "Look again at this clue. " + fossil.clue; return; }
-      save({ identified: true });
-      message.textContent = "Identification confirmed. " + fossil.significance;
-    });
-    const display = action("Add to My Museum Collection", () => {
-      if (record.labDust > 0 || !record.identified || !record.measurement) {
-        message.textContent = "Finish cleaning, record a measurement, and confirm the identification first.";
-        return;
-      }
-      save({ prepared: true });
-      message.textContent = fossil.name + " is on display in My Museum Collection.";
-    });
-    const observation = el("textarea", "museum-input");
-    observation.rows = 2;
-    observation.maxLength = 500;
-    observation.value = record.observation || "";
-    const saveNote = action("Save specimen observation", () => {
-      save({ observation: observation.value.trim() });
-      message.textContent = state.usesTemporaryStorage() ? "Note recorded for this visit." : "Specimen observation saved.";
-    });
-
-    function clean(amount) {
-      const remaining = Math.max(0, (record.labDust ?? 100) - amount);
-      if (remaining === record.labDust) return;
+    function clean(amount, at) {
+      const before = record.labDust ?? 100;
+      const remaining = Math.max(0, before - amount);
+      if (remaining === before) return;
+      if (at) fx.puff(specimenStage, at.x, at.y, "#d8b98a", 4);
+      fx.scrape(900, "brush");
       save({ labDust: remaining });
-      message.textContent = remaining ? remaining + "% lab dust remains." : "The specimen is clean and ready for measurement and identification.";
+      if (!remaining) {
+        fx.beep("ready");
+        specimenStage.classList.remove("is-shine"); void specimenStage.offsetWidth; specimenStage.classList.add("is-shine");
+        fx.say(specimenStage, "Squeaky clean! Now lay the ruler along it.", 3600);
+        message.textContent = "The specimen is clean.";
+      } else if (before > 50 && remaining <= 50) {
+        fx.say(specimenStage, "Halfway there. I can see the surface texture now!", 2600);
+      }
     }
-    let lastX;
+    function measure() {
+      if (record.measurement) { fx.say(specimenStage, "Already measured: " + fossil.cm + " cm.", 2200); return; }
+      if ((record.labDust ?? 100) > 50) { fx.beep("nope"); fx.say(specimenStage, "Too much dust to see both ends. Brush some more first.", 3000); return; }
+      save({ measurement: fossil.cm });
+      fx.beep("measure");
+      rulerPlaced.classList.add("is-new");
+      message.textContent = "Measured " + fossil.cm + " cm from end to end (a simulated measurement).";
+      fx.say(specimenStage, fossil.cm + " centimeters long! Write that on the label. Next, line it up with the field guide card.", 4200);
+    }
+    function match() {
+      if (record.identified) { fx.say(specimenStage, "This one is already matched: " + fossil.name + ".", 2200); return; }
+      if ((record.labDust ?? 100) > 50) { fx.beep("nope"); fx.say(specimenStage, "Clean off more dust so you can compare the shapes.", 3000); return; }
+      save({ identified: true });
+      fx.beep("match");
+      fx.flash(specimenStage);
+      cardPlaced.classList.add("is-new");
+      message.textContent = "It's a match. This is a " + fossil.name.toLowerCase() + ".";
+      fx.toast(specimenStage, { image: fossil.image, kicker: "It's a match", title: fossil.name, text: fossil.type + "." }, 3600);
+      fx.say(specimenStage, "The shapes line up! " + fossil.significance, 6000);
+    }
+
+    /* brushing by dragging across the specimen */
+    let last = null;
+    function local(e) { const r = specimenStage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     specimenStage.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
-      lastX = event.clientX;
+      event.preventDefault();
+      last = { x: event.clientX, y: event.clientY };
       specimenStage.setPointerCapture(event.pointerId);
-      clean(10);
+      clean(4, local(event));
     });
     specimenStage.addEventListener("pointermove", (event) => {
-      if (lastX === undefined || Math.abs(event.clientX-lastX) < 22) return;
-      lastX = event.clientX;
-      clean(10);
+      if (!last || Math.hypot(event.clientX - last.x, event.clientY - last.y) < 12) return;
+      last = { x: event.clientX, y: event.clientY };
+      clean(5, local(event));
     });
-    ["pointerup","pointercancel","lostpointercapture"].forEach((type) => specimenStage.addEventListener(type, () => { lastX = undefined; }));
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) => specimenStage.addEventListener(type, () => { last = null; }));
+    brush.addEventListener("click", () => {
+      const r = specimenStage.getBoundingClientRect();
+      clean(20, { x: r.width * (.35 + Math.random() * .3), y: r.height * (.35 + Math.random() * .3) });
+    });
+    function overStage(rect) {
+      const s = specimenStage.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+      return cx > s.left && cx < s.right && cy > s.top && cy < s.bottom;
+    }
+    function dropTool(node, run, missText) {
+      fx.draggable(node, (rect) => {
+        node.dataset.dragged = "1";
+        if (overStage(rect)) run();
+        else fx.say(specimenStage, missText, 2400);
+      });
+      node.addEventListener("click", () => {
+        if (node.dataset.dragged) { delete node.dataset.dragged; return; }
+        run();
+      });
+    }
+    dropTool(ruler, measure, "Drop the ruler right on the specimen.");
+    dropTool(card, match, "Drop the card on the specimen to compare them side by side.");
+    let inspecting = false;
+    magnify.addEventListener("click", () => {
+      inspecting = !inspecting;
+      specimenStage.classList.toggle("is-magnified", inspecting);
+      magnify.setAttribute("aria-pressed", String(inspecting));
+      message.textContent = inspecting ? "Magnified view. " + fossil.clue : "Full specimen view.";
+    });
 
     function paint() {
       const remaining = record.labDust ?? 100;
-      dust.style.opacity = String(remaining/100*.83);
+      dust.style.opacity = String(remaining / 100 * .86);
+      dustFill.style.width = (100 - remaining) + "%";
+      dustMeter.setAttribute("aria-valuenow", String(100 - remaining));
+      specimenStage.classList.toggle("is-clean", remaining === 0);
       brush.disabled = remaining === 0;
-      check.disabled = Boolean(record.identified);
+      rulerPlaced.hidden = !record.measurement;
+      cardPlaced.hidden = !record.identified;
+      cardPlaced.textContent = record.identified ? "✓ " + fossil.name : "";
+      ruler.classList.toggle("is-used", Boolean(record.measurement));
+      card.classList.toggle("is-used", Boolean(record.identified));
       display.disabled = Boolean(record.prepared);
-      dustMeter.value = 100-remaining;
-      result.textContent = record.identified ? fossil.significance : "";
-      picture.alt = record.identified ? "Teaching illustration of " + fossil.name.toLowerCase() : "Teaching illustration of the unidentified specimen";
-      caption.textContent = record.number + " · " + record.grid + " · " +
-        (record.measurement ? record.measurement + " cm simulated" : "Measurement pending");
+      display.textContent = record.prepared ? "✓ On display" : "🏛️ Put it on display";
+      const done = { clean: remaining === 0, measure: Boolean(record.measurement), match: Boolean(record.identified), display: Boolean(record.prepared) };
+      stepItems.forEach((li) => {
+        const ok = done[li.dataset.step];
+        li.classList.toggle("is-done", ok);
+        li.querySelector(".dive-goal-mark").textContent = ok ? "✓" : "";
+      });
+      display.classList.toggle("is-ready", done.clean && done.measure && done.match && !done.display);
+      result.textContent = record.identified ? fossil.name + ". " + fossil.significance : "";
+      picture.alt = record.identified ? "Teaching illustration of " + fossil.name.toLowerCase() : "Teaching illustration of the specimen on the bench";
+      caption.textContent = record.number + " · " + record.grid + " · " + sites[record.site].name + " · " +
+        (record.measurement ? record.measurement + " cm (simulated)" : "not measured yet");
     }
-    const method = el("a", "", "How museums prepare fossils");
+    const method = el("a", "", "How museums prepare fossils (Smithsonian)");
     method.href = "https://naturalhistory.si.edu/education/teaching-resources/paleontology/fossil-preparation-field-museum";
-    controls.append(tools, dustMeter, clue, reference(fossil), method, labeled("Identification", identify), check, result,
-      labeled("Specimen observation", observation), saveNote, display, message);
-    lab.replaceChildren(bench, controls);
+    const refs = el("p", "dig-refs");
+    refs.append(reference(fossil), " · ", method);
+    const notes = labeled("My notes (optional)", observation);
+    const left = el("div", "dig-lab-left");
+    left.append(tray, bench, dustMeter, toolRow);
+    const controls = el("div", "dig-lab-controls");
+    controls.append(el("h3", "", "Bench checklist"), steps, clue, result, display, message, notes, saveNote, refs);
+    lab.replaceChildren(left, controls);
     paint();
+    window.__digLab = { measure, match, clean: (n) => clean(n || 100), display: () => display.click(), record: () => state.read().records[recordId] };
   }
 
   function renderAssembly(feedback = "", focusSelector) {
@@ -317,11 +458,22 @@
     mount.pieces.forEach(([id, name, clue, rotation, x, y]) => {
       function place() {
         if (placed[id]) return;
-        if (selectedPiece !== id) { selectionStatus.textContent = "Choose the piece that matches " + name.toLowerCase() + ". " + clue; return; }
-        if (angle !== rotation) { selectionStatus.textContent = "Adjust the angle to " + rotation + "°. " + clue; return; }
+        if (selectedPiece !== id) { selectionStatus.textContent = "That spot is for the " + name.toLowerCase() + ". " + clue; window.DigFX.beep("nope"); return; }
+        if (angle !== rotation) { selectionStatus.textContent = "Turn the piece to " + rotation + "° to fit. " + clue; window.DigFX.beep("nope"); return; }
         state.update((data) => { data.assembly[mountId] = { ...data.assembly[mountId], [id]: true }; });
         renderAssembly(name + " mounted.", "[data-slot]:not([disabled])");
         renderCollection();
+        const fx = window.DigFX;
+        const doneFigure = root.querySelector(".dig-mounted");
+        if (doneFigure) {
+          fx.beep("finish");
+          fx.flash(doneFigure);
+          fx.toast(doneFigure, { kicker: "Teaching mount complete", title: mount.name, text: "All four pieces are in place.", stamp: true }, 4600);
+          fx.say(doneFigure, "Look at that! Our " + mount.name + " teaching mount is standing tall in the museum.", 5600);
+        } else {
+          fx.beep("place");
+          fx.say(root.querySelector(".dig-assembly-map"), name + " is in place! " + (3 - arranged) + " more to go.", 3000);
+        }
       }
       const slot = action(placed[id] ? name + " mounted" : "Place at " + name.toLowerCase(), place);
       slot.dataset.slot = id;
@@ -383,7 +535,7 @@
       art.alt = "";
       art.loading = "lazy";
       const link = el("a", "", discovery.name);
-      link.href = discovery.wing + ".html?specimen=" + encodeURIComponent(id) + "#gallery-discoveries";
+      link.href = galleryLinks[id] || discovery.wing + ".html#gallery";
       const title = el("h3");
       title.append(link);
       card.append(art);
@@ -396,7 +548,7 @@
       if (entry.note) card.append(el("p", "", entry.note));
       exhibition.append(card);
     });
-    if (!exhibition.children.length) exhibition.append(note("Complete a gallery evidence check or prepare a fossil to fill your collection."));
+    if (!exhibition.children.length) exhibition.append(note("Prepare a fossil in the lab, or finish an activity in another museum wing, to start filling your collection."));
     const notes = Object.entries(progress.slideNotes || {}).filter(([, text]) => text);
     const observed = el("details", "dig-collection-notes");
     observed.append(el("summary", "", "Microscope observations (" + notes.length + ")"));
@@ -405,19 +557,24 @@
     const checks = progress.wingChecks || {};
     const awardWings = [
       ["Ocean Explorer", "oceans"], ["Wildlife Researcher", "animals"], ["Insect Investigator", "insects"],
-      ["Junior Botanist", "plants"], ["Geology Specialist", "geology"], ["Space Explorer", "space"]
+      ["Junior Botanist", "plants"], ["Geology Specialist", "geology"], ["Space Explorer", "space"],
+      ["Microscope Specialist", "microscope"], ["Master Birder", "birds"], ["Dinosaur Tour Guide", "dinosaurs"],
+      ["Fossil Maker", "fossils"], ["Physics Engineer", "physical-science"]
     ];
+    const wingName = (wing) => (window.MUSEUM_WINGS || []).find((item) => item.id === wing)?.title || wingTitles[wing] || wing;
+    const galleryWing = (wing) => Boolean(checks[wing]) || Object.keys(progress.galleryFinds || {}).some((id) => window.MuseumExtension?.specimens[id]?.wing === wing);
+
     const achievementList = [
       ["First Fossil Discovery", records.some((entry) => entry.collected), "Lift and catalog your first specimen."],
-      ["Careful Excavator", prepared.length > 0, "Clean, measure, and identify one fossil."],
+      ["Careful Excavator", prepared.length > 0, "Clean, measure, and match one fossil, then put it on display."],
       ["Fossil Investigator", distinct.size >= 5, "Prepare five different kinds of specimen."],
       ["Master Excavator", ["badlands","tundra","desert","riverbank","caves","seabed","forest","mountain"].every(site => visitedSites.has(site)), "Prepare specimens from the original eight field sites."],
       ["Field Expedition Curator", Object.keys(sites).every(site => visitedSites.has(site)), "Prepare specimens from all ten field sites."],
       ["Skeleton Architect", completed.length > 0, "Assemble a complete dinosaur teaching mount."],
       ["Mount Curator", completed.length === Object.keys(mounts).length, "Assemble all three teaching mounts."],
-      ["Gallery Naturalist", ["animals","plants","geology"].every(wing => Object.keys(progress.galleryFinds || {}).some(id => window.MuseumExtension?.specimens[id]?.wing === wing)), "Record a discovery in Animals, Plants, and Geology."],
-      ["Microscope Master", notes.length >= 3, "Record observations on three different slides."],
-      ...awardWings.map(([title, wing]) => [title, Boolean(checks[wing]), "Complete the " + window.MUSEUM_WINGS.find((item) => item.id === wing).title + " check."])
+      ["Gallery Naturalist", ["animals","plants","geology"].every(galleryWing), "Finish the activities in the Animals, Plants, and Geology wings."],
+      ["Microscope Master", notes.length >= 3, "Capture observations on three different microscope slides."],
+      ...awardWings.map(([title, wing]) => [title, Boolean(checks[wing]), "Finish the " + wingName(wing) + " activity."])
     ];
     const achievements = el("ul", "dig-achievements");
     achievementList.forEach(([title, earned, description]) => {

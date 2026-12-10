@@ -275,7 +275,7 @@
     if (hints[wing]) addHint(activity,"exhibit-hint",hints[wing]);
   } else if (document.body.dataset.museum === "field") {
     addHint(document.querySelector(".dig-tool-panel"),"dig-exhibit-hint",[
-      "Try each tool on the material it was designed for. Record the grid location and evidence before you identify a find.",
+      "Try each tool on the material it was designed for. Record where you found it, then brush, measure, and match it in the prep lab.",
       "Give me a hint for the Virtual Dig Kit. Explain which tool to use for loose sediment or compact material without identifying my fossil."
     ]);
   }
