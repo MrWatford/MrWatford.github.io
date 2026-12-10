@@ -457,7 +457,7 @@
     <section class="page-body">
       <div class="container grid-2">
         <div class="panel">
-          <h2 class="panel-head"><span class="ic" aria-hidden="true">✨</span> Recently added</h2>
+          <h2 id="recently-added" class="panel-head"><span class="ic" aria-hidden="true">✨</span> Recently added</h2>
           <div class="panel-body">
             <!-- Add newest pages at the top of this list -->
             <ul class="updates">
@@ -726,7 +726,8 @@
       <div>
         <h2>Good to know</h2>
         <p>No logins or accounts, and no student information collected. Questions typed into the AI Study Helper are sent to an AI service to answer them. Playing Blockhaven together or Turbo League online sends game moves through a server to the other players, and nothing is saved.</p>
-        <p>Last updated: October 27, 2026</p>
+        <p id="homepage-published" hidden>Homepage last published: <time></time></p>
+        <p><a href="#recently-added">See what’s new</a></p>
       </div>
     </div>
     <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
@@ -739,5 +740,24 @@
   <script src="js/discovery/daily-cards.js?v=2"></script>
   <script src="js/cheeto/cheeto-art.js?v=1"></script>
   <script src="js/cheeto/cheeto-home.js?v=1"></script>
+  <script>
+    // GitHub Pages supplies the deployed homepage's date. Never substitute today's date.
+    (() => {
+      const line = document.getElementById('homepage-published');
+      if (!line || location.protocol !== 'https:') return;
+      fetch(location.pathname, { method: 'HEAD', cache: 'no-cache' })
+        .then(response => {
+          const header = response.ok && response.headers.get('Last-Modified');
+          const timestamp = header ? Date.parse(header) : NaN;
+          if (!Number.isFinite(timestamp) || timestamp > Date.now()) return;
+          const time = line.querySelector('time');
+          time.dateTime = new Date(timestamp).toISOString();
+          time.textContent = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/Chicago', year: 'numeric', month: 'long', day: 'numeric'
+          }).format(timestamp);
+          line.hidden = false;
+        }).catch(() => {});
+    })();
+  </script>
 </body>
 </html>
