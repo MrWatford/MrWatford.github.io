@@ -5,8 +5,7 @@
     ["birds", "Birds & Aviary", "#657c4c", "Use beak tools at seven feeding stations, then fly five birds through Flight School."],
     ["fossils", "Fossil Gallery", "#ac743c", "Bury creatures fast with mud and floods to see how fossils form."],
     ["microscope", "Microscope Lab", "#35777d", "Run a real lab microscope: clip slides, focus the knobs, and capture 21 hidden finds."],
-    ["physical-science", "Physical Science Laboratory", "#695c96", "Build chain-reaction machines with ramps, dominoes, levers, pulleys, and pendulums."],
-    ["cheeto", "Cheeto’s Reptile Habitat", "#8a6545", "Explore the habitat features a classroom leopard gecko depends on."]
+    ["physical-science", "Physical Science Laboratory", "#695c96", "Build chain-reaction machines with ramps, dominoes, levers, pulleys, and pendulums."]
   ];
   newWings.forEach(([id, title, color, summary]) => {
     window.MUSEUM_WINGS.push({ id, title, page: id + ".html", color, summary, status: "open" });
@@ -54,8 +53,6 @@
     ["microscope", "cell-walls", "Onion epidermis", "The onion’s thin epidermis shows a repeating pattern of cell boundaries.", "Look for the edges of neighboring cells.", "What can you identify from several cells that you could miss by looking at only one?", ["bscs-onion"]],
     ["microscope", "slide-optics", "Focus and illumination", "A prepared slide holds a thin sample. Focus changes which details appear sharp, and illumination changes how easily you see them.", "Compare the same field before and after an adjustment.", "Which adjustment would you try for an image that is bright but blurred?", ["nikon-microscope"]],
     ["physical-science", "pendulum-period", "Pendulum period", "The period is the time a pendulum takes to complete one full swing and return.", "Compare the same bob on two different string lengths.", "Which length gives the longer period when everything else stays the same?", ["openstax-pendulum"]],
-    ["cheeto", "habitat-needs", "A leopard gecko’s habitat", "Leopard geckos use shelter and can move between different parts of their environment.", "This photo shows an example of Cheeto’s species. Find shaded shelter, open ground, and the water dish in the illustrated gallery header.", "Why is it useful for an enclosure to provide choices?", ["sdz-leopard-gecko"], "a-gecko"],
-    ["cheeto", "gecko-eyelids", "Leopard gecko eyelids", "Leopard geckos have movable eyelids that can close.", "Compare an eyelid with the clear covering around the eye of some other geckos.", "What observations help you describe this reptile’s eyes?", ["sdz-leopard-gecko"]]
   ];
   exhibits.forEach(([wing, id, title, summary, see, explain, sources, art]) => {
     window.MUSEUM_EXHIBITS.push({ wing, id, title, summary, see, explain, sources, art });

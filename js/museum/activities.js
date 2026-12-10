@@ -197,7 +197,7 @@
         dl.append(el("dt", "", r[0]), el("dd", "", r[1]));
       });
       c.append(dl);
-      if (a.link === "cheeto") c.append(el("p", "mu-note", "Our class has a living leopard gecko named Cheeto! This card describes the species in general, not Cheeto himself."));
+      if (a.id === "leopard-gecko") c.append(el("p", "mu-note", "Our class has a living leopard gecko named Cheeto! This card describes the species in general, not Cheeto himself."));
       c.append(UI().sourceLinks(a.sources || []));
       c.dataset.tags = (a.habitats || []).concat(a.adaptations || []).join("|");
       grid.append(c);

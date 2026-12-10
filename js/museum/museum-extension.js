@@ -250,7 +250,6 @@
     microscope:["Start with the wider view, then compare the visible structures and capture settings.","Give me one hint for comparing different magnifications in the museum microscope. Help me read the scale without giving away the check."],
     fossils:["A fossil can record part of an organism or a trace of what it did.","Give me one hint for distinguishing a body fossil from a trace fossil at the museum. Ask what evidence I can see."],
     "physical-science":["Change one variable at a time and compare the period across trials.","Give me one hint for testing a pendulum fairly. Ask which variable I would hold constant."],
-    cheeto:["Look for shelter, water, and temperature choices in the exhibit.","Give me one hint about an observable leopard gecko habitat feature. Keep this to the virtual museum exhibit."]
   };
   function addHint(parent,id,data) {
     if (!parent) return;

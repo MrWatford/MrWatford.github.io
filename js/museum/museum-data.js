@@ -397,7 +397,7 @@ window.MUSEUM_ANIMALS = [
   { id: "leopard-gecko", name: "Leopard gecko", sciName: "Eublepharis macularius", group: "reptile", art: "a-gecko",
     backbone: true, covering: "Dry, scaly skin", breathing: "Lungs", young: "Hatch from eggs",
     habitats: ["desert", "dry grassland"], adaptations: ["desert"], food: "Insects",
-    fact: "Unlike many geckos, leopard geckos have eyelids they can close.", sources: ["sdz-leopard-gecko", "ox-reptiles"], link: "cheeto" },
+    fact: "Unlike many geckos, leopard geckos have eyelids they can close.", sources: ["sdz-leopard-gecko", "ox-reptiles"] },
   { id: "frog", name: "American bullfrog", sciName: "Lithobates catesbeianus", group: "amphibian", art: "a-frog",
     backbone: true, covering: "Smooth, moist skin", breathing: "Lungs and skin (tadpoles use gills)", young: "Lays eggs in water that hatch into tadpoles",
     habitats: ["ponds", "wetlands"], adaptations: ["metamorphosis"], food: "Insects, crayfish, snails, small fish, and other small animals",

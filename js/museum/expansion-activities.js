@@ -307,20 +307,6 @@
     source(box, "openstax-pendulum");
   };
 
-  activities.cheeto = (box) => {
-    intro(box, "Habitat observation", "Explore how a classroom habitat gives a leopard gecko choices. An adult manages care and feeding.");
-    const options = {
-      hide: ["Shelter", "A gecko can move into a hide when it needs cover."],
-      warm: ["Warm and cool areas", "Access to different temperatures lets a gecko move to an area that suits it."],
-      water: ["Water dish", "Water is a habitat resource to check during classroom care observations."],
-      food: ["Feeding observation", "Leopard geckos are insect eaters. Observe feeding from outside the enclosure when the adult caretaker leads the activity."]
-    };
-    const row = el("div", "mu-btn-row");
-    box.append(row);
-    const message = output(box);
-    Object.values(options).forEach(([label, description]) => row.append(button(label, () => { message.textContent = description; })));
-    source(box, "sdz-leopard-gecko");
-  };
 
   Object.assign(checks, {
     insects: [{ q: "Which feature belongs to an adult insect?", choices: ["Eight walking legs", "Six legs attached to the thorax"], answer: 1, why: "The three pairs of legs attach to the thorax.", hint: "Think of the middle body region." }],
@@ -328,6 +314,5 @@
     fossils: [{ q: "Which item records an activity?", choices: ["A fossil shell", "A fossil footprint"], answer: 1, why: "A footprint records movement and is a trace fossil.", hint: "Think about evidence of movement." }],
     microscope: [{ q: "Which adjustment helps when a bright image is blurry?", choices: ["Focus", "Illumination"], answer: 0, why: "Focus changes the sharpness of the view.", hint: "The image already has enough light." }],
     "physical-science": [{ q: "What happens to the period when the pendulum string is made longer?", choices: ["It increases", "It decreases"], answer: 0, why: "A longer string produces a slower swing.", hint: "Test two lengths with the same mass." }],
-    cheeto: [{ q: "Which habitat feature gives a gecko somewhere to retreat?", choices: ["A hide", "An open viewing window"], answer: 0, why: "A hide gives the gecko cover.", hint: "Look for shelter." }]
   });
 })();
