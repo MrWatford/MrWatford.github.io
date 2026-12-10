@@ -44,6 +44,18 @@ var TYPING_ASSIGNMENTS = [
     link: "breaking-news.html"
   },
   {
+    "id": "mobile-museum-mystery",
+    "title": "Google Docs Challenge 7: Mystery at the Mobile Museum",
+    "kind": "Google Docs project • 10 steps and optional hints",
+    "link": "mobile-museum-mystery.html"
+  },
+  {
+    "id": "seventh-grade-survival-guide",
+    "title": "Google Docs Challenge 8: Seventh-Grade Survival Guide",
+    "kind": "Google Docs project • 10 steps and optional hints",
+    "link": "seventh-grade-survival-guide.html"
+  },
+  {
     id: "home-row-warmup",
     title: "Home Row Warm-Up",
     directions: "Keep your fingers on A S D F and J K L ; the whole time. Go slowly and aim for accuracy first.",
