@@ -186,8 +186,11 @@ def hero(id, title, caption)
 end
 
 # ---------- wing pages ----------
+# Revamped wings are hand-built pages (activity + real-photo gallery) and must not be overwritten.
+REVAMPED = %w[oceans space geology insects animals birds plants microscope dinosaurs fossils physical-science]
 WINGS.each do |w|
   id, title, icon, q, summary, gloss = w
+  next if REVAMPED.include?(id)
   page = head(title, summary) +
     %(<body data-museum="wing" data-wing="#{id}" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">\n) + HEADER +
     %(  <main id="main" class="museum-main">\n) +
