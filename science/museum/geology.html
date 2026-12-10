@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Geology & Earth Science Hall | Mr. Watford</title>
-  <meta name="description" content="Explore the three kinds of rock, follow a rock through the rock cycle, test mineral hardness, and see how Earth's plates meet.">
+  <meta name="description" content="Identify mystery rocks and minerals with real geologist tests, then turn rocks into other rocks with the Rock Cycle Machine. Real photos of every rock in the gallery.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-geology.css?v=2">
 </head>
-<body data-museum="wing" data-wing="geology" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="geology" data-tips="Drag the hand lens onto a sample to see its real grains and crystals up close.|Every test crosses off suspects. When only one is left, the sample reveals itself.|Try the Rock Cycle Machine: melt, cool, weather, pack, and squeeze rocks into new ones.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,45 +46,57 @@
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Geology &amp; Earth Science</h1>
-    <p>Explore the three kinds of rock, follow a rock through the rock cycle, test mineral hardness, and see how Earth's plates meet.</p>
+    <p>Crack the case of twelve mystery rocks and minerals using real geologist tests. Then fire up the Rock Cycle Machine and turn one rock into another.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
+      <a href="#mu-activity">Open the Rock Detective Lab</a>
+      <a href="#gallery">Photo gallery</a>
       <a href="../volcano-eruption.html">Volcano experiment</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Geology & Earth Science Hall exhibits">
+  <section class="rv-section rv-activity" id="mu-activity" aria-labelledby="lab-title">
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="lab-title">Rock Detective Lab</h2>
+        <p>Scratch, streak, fizz, float, and magnify your way through twelve mystery samples. The evidence tells you what each one is.</p>
+      </header>
+      <div id="rock-lab" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The Rock Detective Lab needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">How can one kind of rock become another?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Explore the three kinds of rock, follow a rock through the rock cycle, test mineral hardness, and see how Earth's plates meet.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Rock &amp; Mineral Gallery</h2>
+        <p>Real photographs of every rock and mineral from the lab and the Rock Cycle Machine. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Rock words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
           <dt><strong>Igneous rock</strong></dt><dd>Rock formed when melted rock cools and hardens.</dd>
-          <dt><strong>Sedimentary rock</strong></dt><dd>Rock formed from bits of other rock pressed and cemented together.</dd>
-          <dt><strong>Metamorphic rock</strong></dt><dd>Rock changed by heat and pressure.</dd>
+          <dt><strong>Sedimentary rock</strong></dt><dd>Rock formed from bits of rock, shell, or mud that are pressed and cemented together.</dd>
+          <dt><strong>Metamorphic rock</strong></dt><dd>Rock changed by heat and pressure without melting.</dd>
           <dt><strong>Mineral</strong></dt><dd>A natural, solid building block of rocks.</dd>
-          <dt><strong>Plate</strong></dt><dd>A huge piece of Earth's outer layer.</dd>
+          <dt><strong>Mohs scale</strong></dt><dd>A 1 to 10 hardness scale. A harder mineral scratches a softer one.</dd>
+          <dt><strong>Streak</strong></dt><dd>The color of a mineral's powder, made by rubbing it on a streak plate.</dd>
+          <dt><strong>Sediment</strong></dt><dd>Loose bits of rock, mud, or shell carried by water, wind, or ice.</dd>
+          <dt><strong>Magma and lava</strong></dt><dd>Melted rock. It is called magma underground and lava once it erupts.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 5, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every photo shows its own credit and license. The lab tools and the machine are drawings; the sample surfaces, the hand lens view, the collection, and the gallery use real photos. Scale weights are typical values for a same-size sample, and real samples vary.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -118,14 +132,28 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/geology-data.js?v=1"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/geology-rock-lab.js?v=5"></script>
+<script>
+(function () {
+  var D = window.ROCK_LAB, G = window.WingGallery;
+  if (!D || !G) return;
+  var items = D.gallery.map(function (g) {
+    if (!g.rock) return g;
+    var r = D.rocks[g.rock], f = D.families[r.family];
+    return { id: g.id, title: r.name, tag: f.name, tagColor: f.color, photo: r.photo, extra: g.extra, facts: r.facts, sources: r.sources };
+  });
+  items.forEach(function (it) { if (!it.tagColor) it.tagColor = D.families.mineral.color; });
+  G.render(document.getElementById("wing-gallery"), items);
+  var ids = [];
+  items.forEach(function (it) { ids = ids.concat(it.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids.concat(D.extraSources), null);
+}());
+</script>
 </body>
 </html>

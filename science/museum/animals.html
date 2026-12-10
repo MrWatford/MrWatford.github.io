@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Animal Kingdom Gateway | Mr. Watford</title>
-  <meta name="description" content="Sort animals into groups using real evidence, browse by habitat or adaptation, and compare any two animals side by side.">
+  <meta name="description" content="Be a wildlife biologist: read animal signs in five habitats, set and aim trail cameras, let night fall, and fill a field guide with real photos of animals from all seven groups.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-animals.css?v=1">
 </head>
-<body data-museum="wing" data-wing="animals" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="animals" data-tips="Walk past the white ! markers to read animal signs, then set a camera near each sign.|Small animals need a camera close by, aimed low. Perching animals need a camera aimed up.|A camera dropped into the pond becomes an underwater camera.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,45 +46,59 @@
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Animal Kingdom</h1>
-    <p>Sort animals into groups using real evidence, browse by habitat or adaptation, and compare any two animals side by side.</p>
+    <p>Be a wildlife biologist. Read animal signs in five habitats, set your trail cameras, and find out who comes out at night.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
-      <a href="cheeto.html">Meet Cheeto</a>
+      <a href="#trail-cam-section">Start the expedition</a>
+      <a href="#gallery">Photo gallery</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Animal Kingdom Gateway exhibits">
-    <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">What clues do scientists use to sort animals into groups?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Sort animals into groups using real evidence, browse by habitat or adaptation, and compare any two animals side by side.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+  <section class="rv-section rv-activity" id="trail-cam-section" aria-labelledby="trail-cam-title">
+    <span id="mu-activity" aria-hidden="true"></span>
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="trail-cam-title">Trail Cam Expedition</h2>
+        <p>Twenty animals from all seven animal groups live in the forest, pond, grassland, desert, and Arctic. Read their signs, aim your six cameras, and fill your field guide.</p>
+      </header>
+      <div id="trail-cam" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The Trail Cam Expedition needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="container" id="gallery-discoveries">
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Animal Photo Gallery</h2>
+        <p>Real photographs of the animals from the expedition and from the rest of the museum, sorted into the seven animal groups. Tap a photo to zoom in.</p>
+      </header>
+      <nav class="an-jump" aria-label="Jump to an animal group" id="an-jump"></nav>
+      <div id="an-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Animal words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
-          <dt><strong>Vertebrate</strong></dt><dd>An animal with a backbone.</dd>
-          <dt><strong>Invertebrate</strong></dt><dd>An animal without a backbone.</dd>
-          <dt><strong>Exoskeleton</strong></dt><dd>A hard skeleton on the outside of the body.</dd>
-          <dt><strong>Adaptation</strong></dt><dd>A feature that helps a living thing survive where it lives.</dd>
+          <dt><strong>Vertebrate</strong></dt><dd>An animal with a backbone. Mammals, birds, reptiles, amphibians, and fish are vertebrates.</dd>
+          <dt><strong>Invertebrate</strong></dt><dd>An animal without a backbone, like an insect, spider, slug, or earthworm.</dd>
+          <dt><strong>Exoskeleton</strong></dt><dd>A hard skeleton on the outside of the body. Arthropods have one.</dd>
+          <dt><strong>Adaptation</strong></dt><dd>A feature or behavior that helps a living thing survive where it lives.</dd>
+          <dt><strong>Nocturnal</strong></dt><dd>Active at night and resting during the day.</dd>
+          <dt><strong>Camouflage</strong></dt><dd>Colors or patterns that help an animal blend in with its surroundings.</dd>
+          <dt><strong>Animal sign</strong></dt><dd>A clue an animal leaves behind, such as tracks, feathers, a burrow, chewed wood, or a web.</dd>
+          <dt><strong>Trail camera</strong></dt><dd>A camera that takes pictures or video by itself when something moves in front of it. Biologists use them to study shy animals.</dd>
           <dt><strong>Metamorphosis</strong></dt><dd>A big change in body form as an animal grows, like a tadpole becoming a frog.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 6, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every photo shows its own credit and license. The habitats, animals, and camera footage in the Trail Cam Expedition are drawings; the field guide and the gallery use real photos.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -118,14 +134,74 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/animals-data.js?v=1"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/animals-trail-cam.js?v=5"></script>
+<script>
+(function () {
+  var D = window.TRAIL_CAM, G = window.WingGallery;
+  if (!D || !G) return;
+  var box = document.getElementById("an-gallery"), jump = document.getElementById("an-jump");
+  var EXHIBITS = {}; (window.MUSEUM_EXHIBITS || []).forEach(function (e) { EXHIBITS[e.id] = e; });
+  var RECORDS = {}; (window.MUSEUM_ANIMALS || []).forEach(function (a) { RECORDS[a.id] = a; });
+  var HABS = {}; D.habitats.forEach(function (h) { HABS[h.id] = h; });
+  var recGroup = { mammal: "mammal", bird: "bird", reptile: "reptile", amphibian: "amphibian", fish: "fish", arthropod: "arthropod", invertebrate: "invertebrate" };
+  var ids = [];
+  D.groups.forEach(function (g) {
+    var sec = document.createElement("section");
+    sec.className = "an-group"; sec.id = g.exhibit; sec.tabIndex = -1;
+    sec.style.setProperty("--grp", g.color);
+    var head = document.createElement("header"); head.className = "an-group-head";
+    var h3 = document.createElement("h3"); h3.textContent = g.name;
+    head.appendChild(h3);
+    var ex = EXHIBITS[g.exhibit];
+    if (ex) {
+      var p = document.createElement("p"); p.textContent = ex.summary; head.appendChild(p);
+      var ul = document.createElement("ul");
+      (ex.facts || []).forEach(function (f) { var li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
+      head.appendChild(ul);
+      ids = ids.concat(ex.sources || []);
+    }
+    sec.appendChild(head);
+    var grid = document.createElement("div"); grid.className = "wg-grid";
+    sec.appendChild(grid);
+    box.appendChild(sec);
+    var a = document.createElement("a"); a.href = "#" + g.exhibit; a.textContent = g.name; a.style.setProperty("--grp", g.color);
+    jump.appendChild(a);
+    var items = D.animals.filter(function (x) { return x.group === g.id; }).map(function (x) {
+      return { id: "animal-" + x.id, title: x.name, sci: x.sci, tag: g.one + " · " + HABS[x.hab].name, tagColor: g.color,
+        photo: x.photo, extra: x.extra, facts: x.facts, sources: x.sources };
+    });
+    D.alsoInGallery.forEach(function (rid) {
+      var r = RECORDS[rid];
+      if (!r || recGroup[r.group] !== g.id) return;
+      var facts = [r.fact];
+      if (r.covering) facts.push("Body covering: " + r.covering + ".");
+      if (r.breathing) facts.push("Breathes with: " + r.breathing + ".");
+      items.push({ id: "animal-" + r.id, title: r.name, sci: r.sciName, tag: g.one + " · Ocean", tagColor: g.color,
+        photo: r.id, facts: facts, sources: r.sources });
+      ids = ids.concat(r.sources || []);
+    });
+    G.render(grid, items);
+  });
+  D.animals.forEach(function (x) { ids = ids.concat(x.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids.concat(D.extraSources), "penguin");
+  // jump to a group or to the gallery from the address (animals.html#group-birds, #gallery-discoveries)
+  function showHash() {
+    var id; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (!/^(group-[a-z-]+|gallery-discoveries)$/.test(id)) return;
+    var t = document.getElementById(id); if (!t) return;
+    t.scrollIntoView({ block: "start" });
+    if (t.classList.contains("an-group")) { t.classList.remove("is-target"); void t.offsetWidth; t.classList.add("is-target"); t.focus({ preventScroll: true }); }
+  }
+  window.addEventListener("hashchange", showHash);
+  setTimeout(showHash, 0);
+  if (document.readyState !== "complete") window.addEventListener("load", function () { setTimeout(showHash, 60); }, { once: true });
+}());
+</script>
 </body>
 </html>

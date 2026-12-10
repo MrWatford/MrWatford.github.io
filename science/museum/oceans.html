@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ocean Discovery Center | Mr. Watford</title>
-  <meta name="description" content="Ride a virtual submersible from the sunny surface to the deepest trench and meet the life of reefs, kelp forests, and deep-sea vents.">
+  <meta name="description" content="Pilot a submersible from the sunny surface to the bottom of the Challenger Deep, photograph sea life, and fill your dive log with real photos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
 </head>
-<body data-museum="wing" data-wing="oceans" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="oceans" data-tips="Hold the down arrow to dive, then snap a photo of every animal you meet.|Turn your lights off in the deep and watch for animals that glow.|Stuck? Send a sonar ping to find animals nearby.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -38,50 +39,62 @@
   <main id="main" class="museum-main">
 <section class="museum-wing-hero" aria-labelledby="wing-title" data-hero-photo="ocean-header">
   <img src="../../images/science/museum/photos/ocean-header.jpg" alt="" fetchpriority="high">
+  <div class="museum-environment-layer museum-environment-oceans" aria-hidden="true"><i></i><i></i></div>
   <div class="container museum-wing-heading">
     <nav class="museum-hero-actions" aria-label="Museum navigation">
       <a href="index.html">Return to Museum</a>
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Aquatic Life</h1>
-    <p>Ride a virtual submersible from the sunny surface to the deepest trench and meet the life of reefs, kelp forests, and deep-sea vents.</p>
+    <p>Pilot a submersible from the sunny surface to the bottom of the deepest trench. Photograph the animals you meet and fill your dive log.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
+      <a href="#dive">Start the dive</a>
+      <a href="#gallery">Photo gallery</a>
       <a href="../ocean-floor-in-a-box.html">Ocean-floor project</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Ocean Discovery Center exhibits">
+  <section class="rv-section rv-activity" id="dive" aria-labelledby="dive-title">
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="dive-title">Deep Dive Expedition</h2>
+        <p>Your submersible is ready on the research ship. Dive through all five ocean zones, use your lights and sonar, and photograph 21 kinds of sea life.</p>
+      </header>
+      <div id="ocean-dive" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The Deep Dive needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">How does life change as you go deeper into the ocean?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Ride a virtual submersible from the sunny surface to the deepest trench and meet the life of reefs, kelp forests, and deep-sea vents.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Ocean Photo Gallery</h2>
+        <p>Real photographs of the animals and places from the dive, from the sunny reef to the deep trench. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Ocean words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
           <dt><strong>Submersible</strong></dt><dd>A small underwater vehicle for exploring the deep ocean.</dd>
           <dt><strong>Bioluminescence</strong></dt><dd>Light made by living things.</dd>
           <dt><strong>Algae</strong></dt><dd>Simple living things that make food from sunlight, like kelp.</dd>
           <dt><strong>Hydrothermal vent</strong></dt><dd>A hot spring on the sea floor.</dd>
+          <dt><strong>Marine snow</strong></dt><dd>Tiny bits of food and waste that drift down from the water above.</dd>
+          <dt><strong>Water pressure</strong></dt><dd>The push of the water above you. It adds about one more "sea-level air pressure" for every 10 meters you dive.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 5, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every photo shows its own credit and license. The animals in the Deep Dive game are drawings; the dive log and gallery use real photos. Depths in the game are approximate.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -117,14 +130,29 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/oceans-data.js?v=2"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/ocean-dive.js?v=2"></script>
+<script>
+(function () {
+  var D = window.OCEAN_DIVE, G = window.WingGallery;
+  if (!D || !G) return;
+  var byId = {}; D.creatures.forEach(function (c) { byId[c.id] = c; });
+  var zones = {}; D.zones.forEach(function (z) { zones[z.id] = z; });
+  var items = D.gallery.map(function (g) {
+    var c = byId[g.creature], z = zones[c.zone];
+    return { id: g.id, title: c.name, sci: c.sci, tag: z.name + " · " + c.range, tagColor: z.color,
+      photo: c.photo, extra: g.extra, facts: c.facts, sources: c.sources };
+  });
+  G.render(document.getElementById("wing-gallery"), items);
+  var ids = [];
+  D.creatures.forEach(function (c) { ids = ids.concat(c.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids.concat(D.extraSources), "ocean-header");
+}());
+</script>
 </body>
 </html>

@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="../../css/style.css?v=df1">
   <link rel="stylesheet" href="../../css/museum.css?v=2">
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
-  <link rel="stylesheet" href="../../css/dig-quest.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/dig-quest.css?v=8">
 </head>
 <body data-museum="field">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -42,85 +43,129 @@
         <a href="index.html">Return to Museum</a><a href="fossils.html">Fossil Gallery</a>
       </nav>
       <h1>Virtual Dig Kit</h1>
+      <p class="dig-intro-text">Pick a field site, dig with real paleontology tools, and lift your finds. Then clean, measure, and match them in the prep lab, build dinosaur teaching mounts, and fill your own museum collection.</p>
       <nav class="dig-nav" aria-label="Excavation activities">
-        <a href="#practice">Excavate</a><a href="#field-journal">Field journal</a><a href="#preparation">Preparation lab</a>
-        <a href="#reconstruction">Reconstruct</a><a href="#collection">My Museum Collection</a>
+        <a href="#practice">⛏️ Excavate</a><a href="#field-journal">📓 Field journal</a><a href="#preparation">🔬 Preparation lab</a>
+        <a href="#reconstruction">🦴 Reconstruct</a><a href="#collection">🏛️ My Museum Collection</a><a href="#gallery">📷 From real digs</a>
       </nav>
     </div>
   </header>
-  <div class="container dig-container">
-    <section id="site-briefing" class="dig-site" aria-labelledby="site-name">
-      <nav class="dig-site-list" id="dig-sites" aria-label="Choose an excavation site"></nav>
-      <div class="dig-site-heading">
-        <h2 id="site-name">Dinosaur Badlands</h2>
-        <button type="button" id="dig-sound" aria-pressed="false" hidden>Excavation sound</button>
-      </div>
-      <p id="site-description">Record the layer and grid location before moving a specimen.</p>
-      <div id="dig-ambience"></div>
-    </section>
-    <section id="practice" class="dig-workspace" aria-labelledby="excavation-heading">
-      <div class="dig-tray-panel">
-        <h2 id="excavation-heading" class="sr-only">Excavation tray</h2>
-        <div id="dig-board" class="dig-board" aria-describedby="dig-instruction">
-          <canvas id="dig-surface" width="900" height="500" tabindex="0" aria-label="Excavation surface. Move with arrow keys and use the active tool with Space or Enter."></canvas>
-          <img class="dig-pointer" id="dig-pointer" alt="" hidden>
+  <section class="dig-camp" aria-label="Excavation">
+    <div class="container dig-container">
+      <section id="site-briefing" class="dig-site" aria-labelledby="site-name">
+        <header class="rv-head dig-head">
+          <p class="rv-kicker">Hands-on activity</p>
+          <h2 id="site-name">Dinosaur Badlands</h2>
+          <p id="site-description">Record the layer and grid location before moving a specimen.</p>
+          <p class="dig-meta"><span class="dig-chip-static" id="site-setting"></span><span class="dig-chip-static" id="site-finds"></span></p>
+        </header>
+        <nav class="dig-site-list" id="dig-sites" aria-label="Choose an excavation site"></nav>
+        <div id="dig-ambience" class="dig-ambience"></div>
+      </section>
+      <section id="practice" class="dig-workspace" aria-labelledby="excavation-heading">
+        <div class="dig-tray-panel">
+          <h2 id="excavation-heading" class="sr-only">Excavation tray</h2>
+          <div id="dig-board" class="dig-board" aria-describedby="dig-instruction">
+            <canvas id="dig-surface" width="900" height="500" tabindex="0" aria-label="Excavation surface. Move with arrow keys and use the active tool with Space or Enter."></canvas>
+            <img class="dig-pointer" id="dig-pointer" alt="" hidden>
+          </div>
+          <p class="dig-instruction" id="dig-instruction">Drag across the tray to work the soil. Loose soil comes first, then the hard layer, then the fine dust. When a find glows bright gold, lift it with the collection tool. Keyboard: arrow keys to move, Space to use the tool.</p>
+          <div class="dig-access">
+            <label>Survey marker <select class="museum-input" id="dig-target"></select></label>
+            <button type="button" class="dig-action" id="dig-work-patch">Use tool at the marker</button>
+            <button type="button" class="dig-action dig-go" id="dig-replay" hidden>Start a fresh tray</button>
+          </div>
         </div>
-        <p class="dig-instruction" id="dig-instruction">Drag across the tray to work the soil. With the keyboard, use the survey locations or move with the arrow keys, then press Space.</p>
-        <div class="dig-access">
-          <label>Survey locations <select class="museum-input" id="dig-target"></select></label>
-          <button type="button" class="dig-action" id="dig-work-patch">Use tool at survey location</button>
-          <button type="button" class="dig-action" id="dig-replay" hidden>Begin another survey</button>
+        <aside class="dig-tool-panel" aria-labelledby="dig-tool-title">
+          <div class="dig-panel-top">
+            <h2 id="dig-tool-title">Tool roll</h2>
+            <button type="button" id="dig-sound" aria-pressed="false" hidden>🔇 Sound off</button>
+          </div>
+          <div class="dig-tools" id="dig-tools" role="group" aria-label="Excavation tools"></div>
+          <p id="dig-tool-info"></p>
+          <p class="dig-hint" id="dig-hint" role="status">Start with the brush or trowel. Switch tools as the sediment changes.</p>
+          <div id="dig-progress" aria-live="polite"></div>
+        </aside>
+        <noscript><p>Enable JavaScript to use the excavation tools and save discoveries. <a href="fossils.html">Visit the Fossil Gallery.</a></p></noscript>
+      </section>
+      <section id="field-journal" class="dig-journal" aria-labelledby="field-title">
+        <div class="dig-journal-notes">
+          <h2 id="field-title">📓 Field journal</h2>
+          <p id="journal-site" class="dig-journal-site">Dinosaur Badlands</p>
+          <form id="field-notes-form" hidden>
+            <label for="field-observation">My field notes for this site (optional)</label>
+            <textarea class="museum-input" id="field-observation" maxlength="900" rows="4"></textarea>
+            <button class="dig-action" type="submit">Save field notes</button>
+            <p class="museum-observation" id="field-notes-status" role="status"></p>
+          </form>
         </div>
-      </div>
-      <aside class="dig-tool-panel" aria-labelledby="dig-tool-title">
-        <h2 id="dig-tool-title">Tool roll</h2>
-        <div class="dig-tools" id="dig-tools" role="group" aria-label="Excavation tools"></div>
-        <p id="dig-tool-info"></p>
-        <p class="dig-hint" id="dig-hint" role="status">Start with the brush or trowel. Switch tools as the sediment changes.</p>
-        <div id="dig-progress" aria-live="polite"></div>
-      </aside>
-      <noscript><p>Enable JavaScript to use the excavation tools and save discoveries. <a href="fossils.html">Visit the Fossil Gallery.</a></p></noscript>
-    </section>
-    <section id="field-journal" class="museum-field-notes dig-journal" aria-labelledby="field-title">
-      <div>
-        <h2 id="field-title">Field journal</h2>
-        <p id="journal-site">Dinosaur Badlands</p>
-        <form id="field-notes-form" hidden>
-          <label for="field-observation">What evidence did you notice?</label>
-          <textarea class="museum-input" id="field-observation" maxlength="900" rows="4"></textarea>
-          <button class="dig-action" type="submit">Save field note</button>
-          <p class="museum-observation" id="field-notes-status" role="status"></p>
-        </form>
-      </div>
-      <div><h3>Specimen log</h3><div id="dig-find-log"></div>
-        <details><summary>Earlier practice discoveries</summary><ul id="field-records"></ul></details>
-      </div>
-    </section>
-    <section id="preparation" class="dig-section" aria-labelledby="lab-heading">
-      <header class="dig-section-banner">
+        <div><h3>Specimen log</h3><div id="dig-find-log"></div></div>
+      </section>
+    </div>
+  </section>
+  <section id="preparation" class="rv-section dig-section" aria-labelledby="lab-heading">
+    <div class="container dig-container">
+      <header class="rv-head">
+        <p class="rv-kicker">Step 2</p>
         <h2 id="lab-heading">Fossil Preparation Lab</h2>
-        <p>Finish cleaning, compare evidence, and prepare a specimen for display.</p>
+        <p>Pick a specimen from the tray. Brush it clean, lay the ruler along it, and line it up with the field guide card. Then put it on display.</p>
       </header>
       <div class="dig-lab" id="dig-lab"></div>
-    </section>
-    <section id="reconstruction" class="dig-section" aria-labelledby="assembly-heading">
-      <header class="dig-section-banner dig-reconstruction-banner">
+    </div>
+  </section>
+  <section id="reconstruction" class="rv-section dig-section dig-section-alt" aria-labelledby="assembly-heading">
+    <div class="container dig-container">
+      <header class="rv-head">
+        <p class="rv-kicker">Step 3</p>
         <h2 id="assembly-heading">Skeleton Reconstruction</h2>
-        <p>Assemble Tyrannosaurus, Triceratops, and Stegosaurus teaching mounts from compatible reference pieces.</p>
+        <p>Build Tyrannosaurus, Triceratops, and Stegosaurus teaching mounts. Each prepared fossil unlocks a piece. Turn it to the right angle and drag it onto its spot.</p>
       </header>
       <div id="dig-assembly"></div>
-    </section>
-    <section id="collection" class="dig-section" aria-labelledby="collection-heading">
-      <header class="dig-section-banner dig-collection-banner">
+    </div>
+  </section>
+  <section id="collection" class="rv-section dig-section" aria-labelledby="collection-heading">
+    <div class="container dig-container">
+      <header class="rv-head">
+        <p class="rv-kicker">Your museum</p>
         <h2 id="collection-heading">My Museum Collection</h2>
-        <p>Displays, field records, and achievements are stored in this browser.</p>
+        <p>Your displays, teaching mounts, microscope notes, and achievements. They are saved in this browser only.</p>
       </header>
       <div id="dig-collection"></div>
-    </section>
-    <details id="training" class="dig-section dig-legacy">
-      <summary>Original fossil identification practice</summary>
-      <section id="dig-original" class="mu-activity" aria-label="Original fossil practice"></section>
-    </details>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">From Real Digs</h2>
+        <p>Real photographs of digs, plaster jackets, and prep labs, where paleontologists do for real what you just did in the tray. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
+    </div>
+  </section>
+  <div class="page-body">
+    <div class="container grid-2">
+      <section class="panel">
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Dig words</h2>
+        <div class="panel-body"><dl class="ss-glossary mu-gloss">
+          <dt><strong>Matrix</strong></dt><dd>The rock or dirt around a fossil.</dd>
+          <dt><strong>Field jacket</strong></dt><dd>A plaster wrap that protects a fossil on its way to the lab.</dd>
+          <dt><strong>Preparator</strong></dt><dd>A person who carefully frees fossils from rock in a lab.</dd>
+          <dt><strong>Air scribe</strong></dt><dd>A pen-sized, air-powered tool that chips rock like a tiny jackhammer.</dd>
+          <dt><strong>Body fossil</strong></dt><dd>The preserved remains of a living thing, such as a bone, tooth, or shell.</dd>
+          <dt><strong>Trace fossil</strong></dt><dd>A sign that something was alive, such as a footprint.</dd>
+        </dl></div>
+      </section>
+      <section class="panel">
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
+        <div class="panel-body">
+          <p>Facts in the photo gallery come from these sources (checked December 9, 2026):</p>
+          <ul class="mu-credits" id="mu-credits"></ul>
+          <p>Every photo shows its own credit and license. The fossils in the dig tray, lab, and teaching mounts are illustrations; the gallery uses real photos. Measurements in the game are simulated.</p>
+          <p><a href="index.html#directory">Museum directory</a></p>
+        </div>
+      </section>
+    </div>
   </div>
 </main>
 <footer class="site-footer">
@@ -150,19 +195,30 @@
   <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
 </footer>
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/activities.js?v=2"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/museum.js?v=4"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
 <script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
-<script src="../../js/museum/dig-catalog.js?v=3"></script>
+<script src="../../js/museum/museum-extension.js?v=7"></script>
+<script src="../../js/museum/revamp/dig-data.js?v=1"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/dig-catalog.js?v=4"></script>
 <script src="../../js/museum/dig-state.js?v=2"></script>
-<script src="../../js/museum/dig-tray.js?v=3"></script>
-<script src="../../js/museum/dig-workshop.js?v=6"></script>
-<script src="../../js/museum/field-station.js?v=3"></script>
-<script src="../../js/museum/dig-ambience.js?v=1"></script>
+<script src="../../js/museum/dig-ambience.js?v=2"></script>
+<script src="../../js/museum/dig-tray.js?v=5"></script>
+<script src="../../js/museum/dig-workshop.js?v=9"></script>
+<script src="../../js/museum/field-station.js?v=4"></script>
+<script>
+(function () {
+  var D = window.DIG_GALLERY, G = window.WingGallery;
+  if (!D || !G) return;
+  G.render(document.getElementById("wing-gallery"), D.gallery);
+  var ids = [];
+  D.gallery.forEach(function (g) { ids = ids.concat(g.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids, D.heroPhoto);
+}());
+</script>
 </body>
 </html>

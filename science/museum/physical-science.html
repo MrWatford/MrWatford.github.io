@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Physical Science Laboratory | Mr. Watford</title>
-  <meta name="description" content="Test length and mass in a model pendulum. Explore classroom experiments on matter and energy.">
+  <meta name="description" content="Build machines in the Physics Playground: ramps, crashes, levers, pulleys, pendulums, and magnets. Solve eight puzzle rooms and fill your lab log with real photos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-physical-science.css?v=2">
 </head>
-<body data-museum="wing" data-wing="physical-science" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="physical-science" data-tips="Drag the parts into place, then press Run to test your machine.|Stuck? Every failed run gives you a new tip from Mr. Watford.|Solve all eight rooms to open the Free Build sandbox.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,42 +46,58 @@
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Physical Science Laboratory</h1>
-    <p>Test length and mass in a model pendulum. Explore classroom experiments on matter and energy.</p>
+    <p>Build machines that make physics happen. Roll, crash, lift, swing, and sort your way through eight puzzle rooms and fill your lab log.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
+      <a href="#mu-activity">Start building</a>
+      <a href="#gallery">Photo gallery</a>
       <a href="../density-column.html">Density column experiment</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Physical Science Laboratory exhibits">
+  <section class="rv-section rv-activity" id="mu-activity" aria-labelledby="playground-title">
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="playground-title">Physics Playground</h2>
+        <p>Drag ramps, tiles, weights, pulleys, and magnets into place, then press Run to watch your machine work. Each room teaches one big idea: gravity, friction, energy, momentum, levers, pulleys, pendulums, and magnets.</p>
+      </header>
+      <div id="physics-playground" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The Physics Playground needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">What changes how long a pendulum takes to swing?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Test length and mass in a model pendulum. Explore classroom experiments on matter and energy.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Physics in the Real World</h2>
+        <p>Real photographs of the ideas from the Playground: strobe-lit bounces, tire treads, roller coasters, a Newton's cradle, a seesaw, pulleys, a Foucault pendulum, and iron filings around a magnet. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Physics words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
-          <dt><strong>Period</strong></dt><dd>Time for one complete back-and-forth swing.</dd>
-          <dt><strong>Variable</strong></dt><dd>A quantity you can change during an experiment.</dd>
+          <dt><strong>Gravity</strong></dt><dd>The pull that draws things toward the center of a planet.</dd>
+          <dt><strong>Friction</strong></dt><dd>A force that pushes back against sliding when two surfaces touch.</dd>
+          <dt><strong>Potential energy</strong></dt><dd>Stored energy, like the energy a ball has from being high up.</dd>
+          <dt><strong>Kinetic energy</strong></dt><dd>The energy of motion.</dd>
+          <dt><strong>Momentum</strong></dt><dd>Mass times velocity. Heavy or fast things carry a lot of it.</dd>
+          <dt><strong>Fulcrum</strong></dt><dd>The fixed point a lever turns on.</dd>
+          <dt><strong>Mechanical advantage</strong></dt><dd>How many times a machine multiplies your force.</dd>
+          <dt><strong>Period</strong></dt><dd>The time a pendulum takes for one full swing over and back.</dd>
+          <dt><strong>Magnetic pole</strong></dt><dd>The north or south end of a magnet. Like poles push apart; opposite poles pull together.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 9, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every photo shows its own credit and license. The parts and rooms in the Physics Playground are drawings, and the game's physics is simplified; the lab log and gallery use real photos. The header picture is an illustration of the museum hall.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -115,14 +133,28 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/physical-science-data.js?v=2"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/physical-science-playground.js?v=10"></script>
+<script>
+(function () {
+  var D = window.PHYSICS_PLAYGROUND, G = window.WingGallery;
+  if (!D || !G) return;
+  var byId = {}; D.rooms.forEach(function (r) { byId[r.id] = r; });
+  var items = D.gallery.map(function (g) {
+    var r = byId[g.room];
+    return { id: g.id, title: r.logTitle, tag: "Room " + r.num + " · " + r.name, tagColor: r.color,
+      photo: r.photo, facts: r.facts, sources: r.sources };
+  });
+  G.render(document.getElementById("wing-gallery"), items);
+  var ids = [];
+  D.rooms.forEach(function (r) { ids = ids.concat(r.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids, null);
+}());
+</script>
 </body>
 </html>

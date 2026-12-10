@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Insects &amp; Arachnids | Mr. Watford</title>
-  <meta name="description" content="Compare body plans and investigate a specimen before you classify it.">
+  <meta name="description" content="Explore a backyard with a magnifying glass. Flip rocks, rustle grass, switch to night with a flashlight, and fill a field journal with real photos of insects and their relatives.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-insects.css?v=2">
 </head>
-<body data-museum="wing" data-wing="insects" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="insects" data-tips="Move the magnifying glass slowly, then hold it still over a bug to inspect it.|Flip rocks and roll the log to find animals hiding underneath.|Switch to night to meet fireflies, moths, crickets, and a spider with shining eyes.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,42 +46,57 @@
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Insects &amp; Arachnids</h1>
-    <p>Compare body plans and investigate a specimen before you classify it.</p>
+    <p>Grab a magnifying glass and explore my backyard. Flip rocks, rustle the grass, and wait by the flowers. Then switch to night and bring a flashlight!</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
-      
+      <a href="#bug-hunt">Start the bug hunt</a>
+      <a href="#gallery">Photo gallery</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Insects &amp; Arachnids exhibits">
+  <section class="rv-section rv-activity" id="bug-hunt" aria-labelledby="bug-hunt-title">
+    <span id="mu-activity" aria-hidden="true"></span>
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="bug-hunt-title">Backyard Bug Hunt</h2>
+        <p>Fourteen animals are hiding in the yard, day and night. Find them, inspect them up close, and see which ones are insects (6 legs, 3 body parts) and which are not.</p>
+      </header>
+      <div id="bug-hunt-game" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The Bug Hunt needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">What can legs and antennae tell you about an animal?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Compare body plans and investigate a specimen before you classify it.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Bug Photo Gallery</h2>
+        <p>Real close-up photographs of every animal from the bug hunt. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Bug words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
-          <dt><strong>Thorax</strong></dt><dd>The middle region of an insect.</dd>
-          <dt><strong>Arachnid</strong></dt><dd>A group that includes spiders and scorpions.</dd>
+          <dt><strong>Arthropod</strong></dt><dd>An animal with no backbone, a hard outer skeleton, and jointed legs. Insects, spiders, pill bugs, and centipedes are all arthropods.</dd>
+          <dt><strong>Insect</strong></dt><dd>An arthropod with 6 legs, 3 body parts (head, thorax, abdomen), and 2 antennae.</dd>
+          <dt><strong>Thorax</strong></dt><dd>The middle body part of an insect. The legs and wings attach here.</dd>
+          <dt><strong>Arachnid</strong></dt><dd>A group that includes spiders, scorpions, mites, and ticks. Arachnids have 8 legs, 2 body parts, and no antennae.</dd>
+          <dt><strong>Cephalothorax</strong></dt><dd>The front body part of a spider. It is the head and chest joined together.</dd>
+          <dt><strong>Antennae</strong></dt><dd>A pair of feelers on the head used to smell and touch.</dd>
+          <dt><strong>Crustacean</strong></dt><dd>A group that includes crabs, shrimp, crayfish, and pill bugs. Most breathe with gills.</dd>
+          <dt><strong>Exoskeleton</strong></dt><dd>A hard covering on the outside of the body that supports and protects it.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 5, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every photo shows its own credit and license. The animals and the backyard in the Bug Hunt game are drawings; the field journal and gallery use real photos.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -115,14 +132,28 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/insects-data.js?v=1"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/insects-bug-hunt.js?v=3"></script>
+<script>
+(function () {
+  var D = window.BUG_HUNT, G = window.WingGallery;
+  if (!D || !G) return;
+  var byId = {}; D.bugs.forEach(function (b) { byId[b.id] = b; });
+  var items = D.gallery.map(function (g) {
+    var b = byId[g.bug], grp = D.groups[b.group];
+    return { id: g.id, title: b.name, sci: b.sci, tag: grp.name + " · " + grp.legs, tagColor: grp.color,
+      photo: b.photo, extra: g.extra, facts: b.facts, sources: b.sources };
+  });
+  G.render(document.getElementById("wing-gallery"), items);
+  var ids = [];
+  D.bugs.forEach(function (b) { ids = ids.concat(b.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids.concat(D.extraSources), "garden-spider");
+}());
+</script>
 </body>
 </html>

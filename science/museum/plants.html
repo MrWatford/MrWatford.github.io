@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plant & Botany Gallery | Mr. Watford</title>
-  <meta name="description" content="Label the parts of a pea plant, compare plants that make seeds with plants that make spores, and follow a flower from pollen to seed.">
+  <title>Plant &amp; Botany Gallery | Mr. Watford</title>
+  <meta name="description" content="Grow a pea, a bean, sunflowers, a fern, and a pine in a greenhouse with glass pots. Water them, steer the light, fly a bee, and fill a plant journal with real photos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-plants.css?v=5">
 </head>
-<body data-museum="wing" data-wing="plants" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="plants" data-tips="Lower the watering can over a pot to tip it and pour.|Move the grow lamp to one side and watch the plants lean toward it.|Pea flowers pollinate themselves, but the sunflowers need the bee.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -43,45 +45,62 @@
       <a href="index.html">Return to Museum</a>
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
-    <h1 id="wing-title">Botanical Garden</h1>
-    <p>Label the parts of a pea plant, compare plants that make seeds with plants that make spores, and follow a flower from pollen to seed.</p>
+    <h1 id="wing-title">Plant &amp; Botany Gallery</h1>
+    <p>Step into my greenhouse. Plant seeds in glass pots so you can watch the roots grow, then water, light, and pollinate your plants all the way to new seeds.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
+      <a href="#mu-activity">Start growing</a>
+      <a href="#gallery">Photo gallery</a>
       <a href="../plant-poster-project.html">Classroom plant project</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Plant & Botany Gallery exhibits">
+  <section class="rv-section rv-activity" id="mu-activity" aria-labelledby="grow-lab-title">
+    <span id="grow-lab-anchor" aria-hidden="true"></span>
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="grow-lab-title">Greenhouse Grow Lab</h2>
+        <p>Grow a pea, a bean, two sunflowers, a fern, and a pine. Keep the water just right, steer the light, spin the time dial, and help the bee carry pollen.</p>
+      </header>
+      <div id="grow-lab" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The Grow Lab needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">How do different plants make new plants?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Label the parts of a pea plant, compare plants that make seeds with plants that make spores, and follow a flower from pollen to seed.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Plant Photo Gallery</h2>
+        <p>Real photographs of the plants and plant parts from the Grow Lab. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Plant words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
-          <dt><strong>Seed</strong></dt><dd>A baby plant with stored food inside a protective coat.</dd>
-          <dt><strong>Spore</strong></dt><dd>A tiny cell that can grow into a new plant, like a fern.</dd>
-          <dt><strong>Pollination</strong></dt><dd>Moving pollen to a flower so seeds can form.</dd>
-          <dt><strong>Tendril</strong></dt><dd>A thin, curling part that helps a climbing plant hold on.</dd>
+          <dt><strong>Seed</strong></dt><dd>A baby plant with stored food, wrapped in a protective seed coat.</dd>
+          <dt><strong>Cotyledon</strong></dt><dd>A seed leaf. It holds stored food for the sprout.</dd>
+          <dt><strong>Radicle</strong></dt><dd>The baby root. It is the first part to come out of a sprouting seed.</dd>
+          <dt><strong>Root hairs</strong></dt><dd>Tiny hairs on a root that take in most of a plant's water and minerals.</dd>
+          <dt><strong>Tendril</strong></dt><dd>A thin, curling part that holds onto a support so a vine can climb.</dd>
+          <dt><strong>Phototropism</strong></dt><dd>A plant bending toward light.</dd>
+          <dt><strong>Pollination</strong></dt><dd>Moving pollen to the stigma of a flower so seeds can form.</dd>
+          <dt><strong>Spore</strong></dt><dd>A tiny cell that can grow into a new plant. Ferns make spores instead of seeds.</dd>
+          <dt><strong>Sori</strong></dt><dd>Clusters of spore cases, seen as brown dots under fern fronds.</dd>
+          <dt><strong>Cone</strong></dt><dd>The part of a pine or other conifer where seeds or pollen are made.</dd>
+          <dt><strong>Root nodule</strong></dt><dd>A small bump on the roots of peas and beans where helpful bacteria live.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 6, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every photo shows its own credit and license. The greenhouse, plants, and X-ray diagrams in the Grow Lab are drawings; the plant journal and gallery use real photos.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -117,14 +136,23 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/plants-data.js?v=2"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/plants-grow-lab.js?v=7"></script>
+<script>
+(function () {
+  var D = window.GROW_LAB, G = window.WingGallery;
+  if (!D || !G) return;
+  G.render(document.getElementById("wing-gallery"), D.gallery);
+  var ids = [];
+  D.pages.forEach(function (p) { ids = ids.concat(p.sources || []); });
+  D.gallery.forEach(function (g) { ids = ids.concat(g.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids.concat(D.extraSources), null);
+}());
+</script>
 </body>
 </html>

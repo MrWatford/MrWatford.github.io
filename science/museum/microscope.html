@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Microscope Lab | Mr. Watford</title>
-  <meta name="description" content="Choose from ten prepared specimens and practice using light, focus, and magnification.">
+  <meta name="description" content="Run a lab microscope: drag slides onto the stage, switch on the lamp, turn the objectives, and focus on real micrographs of onion cells, pollen, blood, pond life, and more.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-microscope.css?v=2">
 </head>
-<body data-museum="wing" data-wing="microscope" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="microscope" data-tips="Start with the 4× objective and the coarse knob, then switch up and use only the fine knob.|The view moves the opposite way from the slide. That is how real microscopes work!|Pond swimmers move fast. Keep them under the pointer with the stage knobs or by dragging the view.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,42 +46,62 @@
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Microscope Lab</h1>
-    <p>Choose from ten prepared specimens and practice using light, focus, and magnification.</p>
+    <p>Pull up a stool at my lab bench. Clip a slide onto the stage, switch on the lamp, and focus on real onion cells, pollen, blood, and living pond creatures.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
+      <a href="#mu-activity">Start the workbench</a>
+      <a href="#gallery">Micrograph gallery</a>
       <a href="../grade-7.html#chapter-11">Classroom microscope lesson</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Microscope Lab exhibits">
+  <section class="rv-section rv-activity" id="mu-activity" aria-labelledby="workbench-title">
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="workbench-title">Microscope Workbench</h2>
+        <p>Eleven prepared slides, three objectives, and 21 hidden things to find. Line each one up under the pointer, sharp and bright, and capture it for your Lab Notebook.</p>
+      </header>
+      <div id="microscope-workbench" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The Microscope Workbench needs JavaScript turned on. You can still explore the micrograph gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">What becomes visible when you change the field of view?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Choose from ten prepared specimens and practice using light, focus, and magnification.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real micrographs</p>
+        <h2 id="gallery-title">Micrograph Gallery</h2>
+        <p>Real photos taken through microscopes, the same ones you focus on in the workbench. Tap a photo to zoom in.</p>
+      </header>
+      <div id="microscope-reference">
+        <h3 class="mw-ref-head">Recorded optical microscope views at 40×, 100×, 400×</h3>
+        <p class="mw-ref-note">Three onion specimens photographed through light microscopes at the three standard school powers. The samples, stains, and cameras differ, so compare what each power shows rather than the sizes on your screen.</p>
+        <div class="wg-grid" id="wing-reference"></div>
+      </div>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Microscope words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
-          <dt><strong>Field of view</strong></dt><dd>The area visible through the microscope at one time.</dd>
-          <dt><strong>Objective</strong></dt><dd>The lens closest to the specimen.</dd>
+          <dt><strong>Eyepiece</strong></dt><dd>The lens you look into at the top of the microscope. Most school eyepieces magnify 10×.</dd>
+          <dt><strong>Objective</strong></dt><dd>The lens closest to the slide. School microscopes usually have 4×, 10×, and 40× objectives on a turning nosepiece.</dd>
+          <dt><strong>Total magnification</strong></dt><dd>The objective's power times the eyepiece's power. A 40× objective with a 10× eyepiece makes 400×.</dd>
+          <dt><strong>Coarse and fine focus</strong></dt><dd>Knobs that move the stage up and down. Coarse makes big moves for low power. Fine makes tiny moves and is the only one to use at high power.</dd>
+          <dt><strong>Iris diaphragm</strong></dt><dd>An adjustable opening under the stage that controls how much light passes through the slide.</dd>
+          <dt><strong>Stage</strong></dt><dd>The flat platform that holds the slide. Stage clips or a mechanical stage keep the slide in place, and stage knobs slide it around.</dd>
+          <dt><strong>Field of view</strong></dt><dd>The circle of the slide you can see at one time. It gets smaller as the magnification goes up.</dd>
+          <dt><strong>Micrograph</strong></dt><dd>A photograph taken through a microscope.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 6, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every micrograph shows its own credit and license. The microscope, the slide box, and the swimming pond creatures in the workbench are drawings; the eyepiece view, the Lab Notebook, and the gallery use real photos.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -115,14 +137,29 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/microscope-data.js?v=1"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/microscope-workbench.js?v=3"></script>
+<script>
+(function () {
+  var D = window.MICROSCOPE_LAB, G = window.WingGallery;
+  if (!D || !G) return;
+  function items(list) {
+    return list.map(function (g) {
+      return { id: g.id, title: g.title, sci: g.sci, tag: g.tag, tagColor: D.tagColors[g.tag], photo: g.photo, facts: g.facts, sources: g.sources };
+    });
+  }
+  G.render(document.getElementById("wing-reference"), items(D.reference));
+  G.render(document.getElementById("wing-gallery"), items(D.gallery));
+  var ids = [];
+  D.reference.concat(D.gallery).forEach(function (g) { ids = ids.concat(g.sources || []); });
+  D.slides.forEach(function (s) { s.finds.forEach(function (f) { ids = ids.concat(f.sources || []); }); });
+  G.credits(document.getElementById("mu-credits"), ids, null);
+}());
+</script>
 </body>
 </html>

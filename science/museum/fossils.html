@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fossil Gallery | Mr. Watford</title>
-  <meta name="description" content="Read evidence preserved in shells, footprints, and other remains.">
+  <meta name="description" content="Make your own fossils! Pour mudflows and flood surges to bury creatures fast, then fill your Fossil Log with real fossil photos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-fossils.css?v=3">
 </head>
-<body data-museum="wing" data-wing="fossils" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="fossils" data-tips="Drag on the scene to aim the mudflow and pour. Bury creatures fast for the most detail.|Drop mud right on a scavenger to chase it off.|Footprints need a gentle pour. A flood surge smears them.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,43 +46,59 @@
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Fossil Gallery</h1>
-    <p>Read evidence preserved in shells, footprints, and other remains.</p>
+    <p>A fossil only forms when something is buried fast. Pour mudflows and flood surges to make your own fossils, then see the real ones in the photo gallery.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
+      <a href="#mu-activity">Start Fossil Maker</a>
+      <a href="#gallery">Photo gallery</a>
       <a href="dig.html">Virtual Dig Kit</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Fossil Gallery exhibits">
+  <section class="rv-section rv-activity" id="mu-activity" aria-labelledby="maker-title">
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="maker-title">Fossil Maker</h2>
+        <p>Visit a sea floor, a lakeshore, and a riverbank. Bury shells, fish, leaves, insects, footprints, and giant bones before scavengers, waves, and decay get to them, and fill your Fossil Log.</p>
+      </header>
+      <div id="fossil-maker" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">Fossil Maker needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">How do you tell a body fossil from a trace fossil?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Read evidence preserved in shells, footprints, and other remains.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Fossil Photo Gallery</h2>
+        <p>Real photographs of the kinds of fossils you make in Fossil Maker, from tiny insects to a wall of dinosaur bones. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Fossil words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
-          <dt><strong>Body fossil</strong></dt><dd>A preserved part of an organism, such as a bone or shell.</dd>
-          <dt><strong>Trace fossil</strong></dt><dd>Evidence of an organism’s activity, such as a track.</dd>
+          <dt><strong>Fossil</strong></dt><dd>The preserved remains or traces of a living thing, usually found in rock.</dd>
+          <dt><strong>Rapid burial</strong></dt><dd>Being covered quickly by mud or sand. It keeps scavengers, oxygen, and decay away so a fossil can form.</dd>
+          <dt><strong>Sediment</strong></dt><dd>Loose mud, sand, or ash carried and dropped by water or wind. It hardens into rock layers.</dd>
+          <dt><strong>Body fossil</strong></dt><dd>A preserved part of a living thing, such as a bone, shell, or leaf.</dd>
+          <dt><strong>Trace fossil</strong></dt><dd>Evidence of what a creature did, such as a footprint or burrow.</dd>
+          <dt><strong>Trackway</strong></dt><dd>A row of footprints made by one animal.</dd>
+          <dt><strong>Petrified</strong></dt><dd>Turned to stone. Minerals from water fill in and replace the original material.</dd>
+          <dt><strong>Scavenger</strong></dt><dd>An animal that eats dead plants or animals it finds.</dd>
+          <dt><strong>Lagerstätte</strong></dt><dd>A German word paleontologists use for a fossil bed with extra-detailed fossils.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 9, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
-          <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
+          <p>Every photo shows its own credit and license. The creatures and scenes in Fossil Maker are drawings, and the burial in the game is sped up and simplified; the Fossil Log and gallery use real photos. The illustrated header room is part of the virtual museum.</p>
+          <p><a href="index.html#directory" data-back-museum>Museum directory</a> · <a href="dig.html">Virtual Dig Kit</a></p>
         </div>
       </section>
     </div>
@@ -115,14 +133,30 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/fossils-data.js?v=1"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/fossils-fossil-maker.js?v=12"></script>
+<script>
+(function () {
+  var D = window.FOSSIL_MAKER, G = window.WingGallery;
+  if (!D || !G) return;
+  var types = {}; D.types.forEach(function (t) { types[t.id] = t; });
+  var sites = {}; D.sites.forEach(function (s) { sites[s.id] = s; });
+  var items = D.gallery.map(function (g) {
+    var t = types[g.type], s = sites[t.site];
+    return { id: g.id, title: g.title || t.name, tag: g.tag || t.kind, tagColor: s.color,
+      photo: g.photo || t.photo, extra: g.photo ? null : t.extra, facts: g.facts || t.facts, sources: g.sources || t.sources };
+  });
+  G.render(document.getElementById("wing-gallery"), items);
+  var ids = [];
+  D.types.forEach(function (t) { ids = ids.concat(t.sources || []); });
+  D.gallery.forEach(function (g) { ids = ids.concat(g.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids.concat(D.extraSources), null);
+}());
+</script>
 </body>
 </html>

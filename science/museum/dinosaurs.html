@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dinosaur Discovery Center | Mr. Watford</title>
-  <meta name="description" content="Dig for fossils, read the clues in bones and teeth, and learn which ancient reptiles were dinosaurs and which were not.">
+  <meta name="description" content="Sneak through the dark Dinosaur Hall after closing with a flashlight, wake the skeletons, and fill your field guide with real fossil photos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-dinosaurs.css?v=3">
 </head>
-<body data-museum="wing" data-wing="dinosaurs" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="dinosaurs" data-tips="Hold your flashlight on a skeleton&#39;s key bones to wake it up.|Hear footsteps? Turn your flashlight off and stand still until the guard passes.|Some key bones are way up high. Tilt your light up!">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,44 +46,56 @@
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Dinosaur Hall</h1>
-    <p>Dig for fossils, read the clues in bones and teeth, and learn which ancient reptiles were dinosaurs and which were not.</p>
+    <p>The museum is closed and the lights are out. Take a flashlight through the hall, wake up the skeletons, and fill your field guide.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
+      <a href="#mu-activity">Start the night tour</a>
+      <a href="#gallery">Photo gallery</a>
       <a href="dig.html">Virtual Dig Kit</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Dinosaur Discovery Center exhibits">
+  <section class="rv-section rv-activity" id="mu-activity" aria-labelledby="tour-title">
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="tour-title">After-Hours Dinosaur Tour</h2>
+        <p>Walk the dark Dinosaur Hall with a flashlight. Hold your light on each skeleton&rsquo;s key bones to wake it up, follow a fossil trackway, and stay out of sight of the night guard.</p>
+      </header>
+      <div id="night-tour" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The night tour needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">What can fossil bones tell us about animals no one has ever seen alive?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Dig for fossils, read the clues in bones and teeth, and learn which ancient reptiles were dinosaurs and which were not.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Fossil Photo Gallery</h2>
+        <p>Real photographs of fossil skeletons, skulls, teeth, and footprints in museums and parks. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Dinosaur words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
           <dt><strong>Fossil</strong></dt><dd>The remains or traces of a plant or animal preserved in rock.</dd>
-          <dt><strong>Trace fossil</strong></dt><dd>A fossil that shows what a creature did, like a footprint or burrow.</dd>
-          <dt><strong>Reconstruction</strong></dt><dd>A scientist's or artist's best picture of a creature, based on its bones.</dd>
+          <dt><strong>Trace fossil</strong></dt><dd>A fossil that shows what a creature did, like a footprint or a burrow.</dd>
+          <dt><strong>Mount</strong></dt><dd>A skeleton set up in a standing pose for a museum. Many mounts use casts (copies) of the real bones.</dd>
+          <dt><strong>Cast</strong></dt><dd>A copy of a fossil made from a mold.</dd>
+          <dt><strong>Theropod</strong></dt><dd>A two-legged, meat-eating dinosaur, like Tyrannosaurus or Allosaurus.</dd>
+          <dt><strong>Sauropod</strong></dt><dd>A huge, long-necked, plant-eating dinosaur, like Brachiosaurus.</dd>
           <dt><strong>Pterosaur</strong></dt><dd>A flying reptile. Pterosaurs were not dinosaurs.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 9, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every photo shows its own credit and license. The skeletons in the night tour are drawings, and the small ones are drawn larger so they are easy to see. The field guide and gallery use real photos. Sizes are museum estimates.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -117,14 +131,29 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/dinosaurs-data.js?v=2"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/dinosaurs-flashlight.js?v=6"></script>
+<script>
+(function () {
+  var D = window.DINO_TOUR, G = window.WingGallery;
+  if (!D || !G) return;
+  var byId = {}; D.exhibits.forEach(function (e) { byId[e.id] = e; });
+  var groups = {}; D.groups.forEach(function (g) { groups[g.id] = g; });
+  var items = D.gallery.map(function (g) {
+    var e = byId[g.ex], gr = groups[e.group];
+    return { id: g.id, title: e.name, sci: e.sci, tag: gr.name + " · " + e.tag, tagColor: gr.color,
+      photo: e.photo, extra: e.extra, facts: e.facts, sources: e.sources };
+  });
+  G.render(document.getElementById("wing-gallery"), items);
+  var ids = [];
+  D.exhibits.forEach(function (e) { ids = ids.concat(e.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids.concat(D.extraSources), "");
+}());
+</script>
 </body>
 </html>

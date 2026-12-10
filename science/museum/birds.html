@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Birds &amp; Aviary | Mr. Watford</title>
-  <meta name="description" content="Compare birds by wingspan, beak shape, and how they move.">
+  <meta name="description" content="Match beak tools to bird foods at the Beak Buffet, then fly as an eagle, hummingbird, penguin, snowy owl, and chimney swift in Flight School. Fill an aviary log with real bird photos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -13,8 +13,10 @@
   <link rel="stylesheet" href="../../css/grand-museum.css?v=2">
   <link rel="stylesheet" href="../../css/museum-extension.css?v=3">
   <link rel="stylesheet" href="../../css/museum-wings.css?v=2">
+  <link rel="stylesheet" href="../../css/museum-revamp.css?v=2">
+  <link rel="stylesheet" href="../../css/revamp-birds.css?v=4">
 </head>
-<body data-museum="wing" data-wing="birds" data-tips="Read the exhibits first, then try the activity.|The check at the bottom lets you try again as many times as you need.">
+<body data-museum="wing" data-wing="birds" data-tips="At each feeding station, try the beak tools. The right one works great, and the wrong one fumbles!|Beat the clock at a station to earn a golden feather.|In Flight School, eagles ride the shimmering thermals instead of flapping.">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -44,42 +46,56 @@
       <a href="index.html#directory" data-back-museum>Museum directory</a>
     </nav>
     <h1 id="wing-title">Birds &amp; Aviary</h1>
-    <p>Compare birds by wingspan, beak shape, and how they move.</p>
+    <p>Step into my aviary. Match beak tools to bird foods at the Beak Buffet, then take to the sky in Flight School as five birds with very different wings.</p>
     <div class="museum-hero-actions">
-      <a href="#mu-activity">Try the activity</a>
-      
+      <a href="#beaks-wings-section">Start the challenge</a>
+      <a href="#gallery">Photo gallery</a>
     </div>
   </div>
 </section>
-  <section class="mu-hall" aria-label="Birds &amp; Aviary exhibits">
+  <section class="rv-section rv-activity" id="beaks-wings-section" aria-labelledby="bw-title">
+    <span id="mu-activity" aria-hidden="true"></span>
+    <div class="container rv-wide">
+      <header class="rv-head">
+        <p class="rv-kicker">Hands-on activity</p>
+        <h2 id="bw-title">Beaks &amp; Wings Challenge</h2>
+        <p>Use seven beak tools at seven feeding stations to discover which bird eats each food. Then fly an eagle, a hummingbird, a penguin, a snowy owl, and a chimney swift, and fill all 10 pages of your aviary log.</p>
+      </header>
+      <div id="beaks-wings" class="rv-stage-host" data-face="../../images/mr-watford/face.png">
+        <noscript><p class="rv-note">The Beaks &amp; Wings Challenge needs JavaScript turned on. You can still explore the photo gallery below.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <section class="rv-section rv-gallery" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
-      <h2>Exhibits</h2>
-      <p class="mu-lead">How do wings, feet, and beaks help birds live in different places?</p>
-      <noscript><p class="mu-lead">The exhibits and activities need JavaScript. Compare birds by wingspan, beak shape, and how they move.</p></noscript>
-      <div class="mu-exhibits" id="mu-exhibits"></div>
-      <section class="mu-activity" id="mu-activity" aria-label="Try it: activity"></section>
-      <section class="mu-check-box" aria-labelledby="mu-check-h">
-        <h2 id="mu-check-h">Explain it: quick check</h2>
-        <p class="mu-act-intro">Pick an answer and press Check. Wrong answers get a hint, and you can try again.</p>
-        <div id="mu-check"></div>
-      </section>
+      <header class="rv-head">
+        <p class="rv-kicker">Real photos</p>
+        <h2 id="gallery-title">Aviary Photo Gallery</h2>
+        <p>Real photographs of the ten birds from the challenge, with facts about their beaks and wings. Tap a photo to zoom in.</p>
+      </header>
+      <div class="wg-grid" id="wing-gallery"></div>
     </div>
   </section>
   <div class="page-body">
     <div class="container grid-2">
       <section class="panel">
-        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Glossary</h2>
+        <h2 class="panel-head"><span class="ic" aria-hidden="true">📖</span> Bird words</h2>
         <div class="panel-body"><dl class="ss-glossary mu-gloss">
+          <dt><strong>Bill (beak)</strong></dt><dd>The hard mouthparts of a bird. Its shape matches the food the bird eats.</dd>
           <dt><strong>Wingspan</strong></dt><dd>The distance from one wingtip to the other when the wings are spread.</dd>
+          <dt><strong>Thermal</strong></dt><dd>A rising column of warm air. Soaring birds ride thermals to gain height without flapping.</dd>
+          <dt><strong>Hover</strong></dt><dd>To stay in one spot in the air, as a hummingbird does at a flower.</dd>
           <dt><strong>Talon</strong></dt><dd>A curved claw used by a bird of prey.</dd>
+          <dt><strong>Nectar</strong></dt><dd>Sweet liquid made inside flowers.</dd>
+          <dt><strong>Lamellae</strong></dt><dd>Comb-like edges inside a flamingo's bill that strain tiny food out of water.</dd>
         </dl></div>
       </section>
       <section class="panel">
         <h2 class="panel-head"><span class="ic" aria-hidden="true">📚</span> Sources &amp; credits</h2>
         <div class="panel-body">
-          <p>Facts in this wing come from these sources (checked December 1, 2026):</p>
+          <p>Facts in this wing come from these sources (checked December 6, 2026):</p>
           <ul class="mu-credits" id="mu-credits"></ul>
-          <p>Specimen images carry their own credits. Illustrated rooms and practice models are part of the virtual museum.</p>
+          <p>Every photo shows its own credit and license. The birds, tools, and scenery inside the game are drawings; the aviary log and gallery use real photos. The game speeds up time, so dives and flights are much shorter than real ones.</p>
           <p><a href="index.html#directory" data-back-museum>Museum directory</a></p>
         </div>
       </section>
@@ -115,14 +131,28 @@
 </footer>
 
 <script src="../../js/site.js?v=museum-hints"></script>
-<script src="../../js/museum/museum-data.js?v=3"></script>
+<script src="../../js/museum/museum-data.js?v=7"></script>
 <script src="../../js/museum/museum-photos.js?v=1"></script>
-<script src="../../js/museum/expansion-data.js?v=5"></script>
-<script src="../../js/museum/museum-art.js?v=2"></script>
-<script src="../../js/museum/activities.js?v=3"></script>
-<script src="../../js/museum/expansion-activities.js?v=3"></script>
-<script src="../../js/museum/museum.js?v=4"></script>
+<script src="../../js/museum/expansion-data.js?v=7"></script>
 <script src="../../js/museum/grand-museum.js?v=2"></script>
-<script src="../../js/museum/museum-extension.js?v=3"></script>
+<script src="../../js/museum/revamp/birds-data.js?v=1"></script>
+<script src="../../js/museum/revamp/wing-gallery.js?v=1"></script>
+<script src="../../js/museum/revamp/birds-beaks-wings.js?v=6"></script>
+<script>
+(function () {
+  var D = window.BIRD_AVIARY, G = window.WingGallery;
+  if (!D || !G) return;
+  var byId = {}; D.birds.forEach(function (b) { byId[b.id] = b; });
+  var items = D.gallery.map(function (g) {
+    var b = byId[g.bird];
+    return { id: g.id, title: b.name, sci: b.sci, tag: b.tag, tagColor: b.from === "beak" ? "#a8501f" : "#1565c0",
+      photo: b.photo, facts: b.facts, sources: b.sources };
+  });
+  G.render(document.getElementById("wing-gallery"), items);
+  var ids = [];
+  D.birds.forEach(function (b) { ids = ids.concat(b.sources || []); });
+  G.credits(document.getElementById("mu-credits"), ids.concat(D.extraSources), "bald-eagle");
+}());
+</script>
 </body>
 </html>
