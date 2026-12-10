@@ -1,0 +1,82 @@
+/* Fossil Gallery wing only: Fossil Maker.
+   Loaded after museum-revamp.css (reuses the dive-* layout pieces). */
+
+.fm .dive-stage { background: #2d4f5e; box-shadow: 0 0 0 4px #3b2a19, 0 22px 50px -18px rgba(40, 24, 10, .7); }
+.fm .dive-canvas { cursor: crosshair; }
+.fm .dive-btn { background: #8a5a2b; box-shadow: 0 3px 0 #4a2f14; }
+.fm .dive-btn[aria-pressed="true"] { background: #e3a813; color: #2b2205; box-shadow: 0 3px 0 #8a6400; }
+.fm .dive-btn-snap { background: #2a7da3; box-shadow: 0 3px 0 #164761; }
+.fm .dive-btn-go { background: #2e7d4a; box-shadow: 0 4px 0 #163d24; }
+.fm .fm-btn-pour { touch-action: none; -webkit-user-select: none; user-select: none; }
+.fm .dive-kicker { color: #8a5a2b; }
+
+/* dig-site tabs */
+.fm-sites { display: flex; gap: 8px; margin: 0 0 10px; flex-wrap: wrap; }
+.fm-site-btn {
+  appearance: none; flex: 1 1 160px; display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+  border: 2px solid var(--site); border-left-width: 8px; border-radius: 14px; padding: 8px 12px; cursor: pointer;
+  background: #fff; color: #2d2014; text-align: left; transition: transform .08s, background .15s;
+}
+.fm-site-btn .fm-site-name { font: 800 1rem "Nunito Sans", sans-serif; }
+.fm-site-btn small { font-size: .78rem; font-weight: 700; color: #6a5a48; }
+.fm-site-btn:hover:not(:disabled) { background: #faf4ea; }
+.fm-site-btn:focus-visible { outline: 3px solid var(--yellow, #f5c431); outline-offset: 2px; }
+.fm-site-btn[aria-pressed="true"] { background: var(--site); color: #fff; box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+.fm-site-btn[aria-pressed="true"] small { color: rgba(255, 255, 255, .85); }
+.fm-site-btn:disabled { cursor: not-allowed; opacity: .6; border-style: dashed; }
+
+/* HUD */
+.fm-hud { gap: 6px; }
+.fm-site {
+  display: grid; padding: 6px 12px 7px; border-radius: 12px; background: rgba(36, 24, 12, .74); border: 2px solid rgba(255, 255, 255, .25);
+}
+.fm-site small { font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #f6d9a8; }
+.fm-site strong { font-family: "Fredoka", sans-serif; font-size: 1.25rem; line-height: 1.1; }
+.fm-site span { font-size: .78rem; color: #f3e6d0; }
+.fm-meter { display: grid; grid-template-columns: 52px 130px; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 10px; background: rgba(36, 24, 12, .66); font-size: .75rem; font-weight: 800; }
+.fm-meter i { position: relative; display: block; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.fm-tank b { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #8a6a40, #c9a168); border-radius: 6px; }
+.fm-tank.is-low b { background: #c6362c; }
+.fm-surge .fm-sweet { position: absolute; top: 0; bottom: 0; left: 84%; right: 0; background: #f5c431; }
+.fm-surge .fm-needle { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px #000; border-radius: 2px; }
+.fm-surge.is-hot { box-shadow: 0 0 0 2px #f5c431; }
+.fm-count { right: 12px; background: rgba(245, 196, 49, .95); }
+
+.fm-burial {
+  position: absolute; top: 50px; right: 12px; width: 190px; display: grid; grid-template-columns: 50px 1fr; gap: 4px 8px; align-items: center;
+  padding: 8px 12px 9px; border-radius: 12px; background: rgba(36, 24, 12, .76); color: #fff; pointer-events: none;
+  font-size: .74rem; font-weight: 800; border: 2px solid rgba(255, 255, 255, .25);
+}
+.fm-burial[hidden] { display: none; }
+.fm-burial strong { grid-column: 1 / -1; font-family: "Fredoka", sans-serif; font-size: 1rem; line-height: 1.1; }
+.fm-burial small { grid-column: 1 / -1; font-size: .74rem; color: #f6d9a8; }
+.fm-bar { position: relative; display: block; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.fm-bar b { display: block; height: 100%; width: 0; border-radius: 5px; transition: width .15s; }
+.fm-bar-bury b { background: #c9a168; }
+.fm-bar-bury.is-full b { background: #3fbf6b; }
+.fm-bar-detail b { background: #7fc6e8; }
+.fm-bar-detail.is-low b { background: #e2603f; }
+
+.fm-banner { background: linear-gradient(180deg, color-mix(in srgb, var(--zone, #5a4632) 88%, black), rgba(24, 14, 6, .9)); }
+.fm .dive-copilot { bottom: 12px; }
+.fm .dive-start { background: linear-gradient(180deg, rgba(50, 34, 16, .3), rgba(28, 18, 8, .85)); }
+.fm .dive-log-row { grid-template-columns: repeat(3, 1fr); }
+.fm-dig-link { display: block; margin-top: 14px; font-weight: 800; color: #8a5a2b; }
+
+@media (max-width: 1080px) {
+  .fm .dive-log-row { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+}
+@media (max-width: 700px) {
+  .fm-site { padding: 4px 9px; }
+  .fm-site strong { font-size: 1rem; }
+  .fm-site span { display: none; }
+  .fm-meter { grid-template-columns: 40px 80px; font-size: .68rem; padding: 4px 8px; }
+  .fm-burial { width: 150px; top: auto; bottom: 12px; padding: 6px 9px; grid-template-columns: 42px 1fr; }
+  .fm-burial strong { font-size: .85rem; }
+  .fm-stage:has(.fm-burial:not([hidden])) .dive-copilot { max-width: calc(100% - 186px); }
+  .fm .dive-copilot p { font-size: .82rem; }
+  .fm-count { font-size: .8rem; }
+  .fm-site-btn { flex-basis: 30%; padding: 6px 8px; }
+  .fm-site-btn .fm-site-name { font-size: .85rem; }
+  .fm-site-btn small { font-size: .68rem; }
+}

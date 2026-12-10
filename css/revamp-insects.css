@@ -1,0 +1,57 @@
+/* Insects & Arachnids wing: Backyard Bug Hunt styles.
+   Loaded after museum-revamp.css, which supplies the shared dive-* layout. */
+
+body[data-wing="insects"] .museum-main {
+  --wing: #3f7d20;
+  --wing-wash: #e1efcf;
+  --wing-base: #f5f9ee;
+  --wing-shadow: #1f3a10;
+  --museum-border: #cfe0bb;
+}
+.bh .dive-stage { background: #86c55c; box-shadow: 0 0 0 4px #24421a, 0 22px 50px -18px rgba(20, 40, 10, .7); }
+.bh .dive-canvas { cursor: none; }
+.bh .dive-start { background: linear-gradient(180deg, rgba(30, 60, 20, .25), rgba(16, 34, 10, .78)); }
+.bh .dive-start-card h3 { color: #1f3a10; }
+.bh .dive-side h3 { color: #1f3a10; }
+.bh .dive-card h3 { color: #1f3a10; }
+.bh .dive-hud-count { right: 12px; background: rgba(255, 210, 63, .96); }
+
+/* HUD: time of day + moves meter */
+.bh-hud {
+  position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+  font-family: "Nunito Sans", sans-serif; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+.bh-time {
+  align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: .85rem;
+  background: #e3a813; color: #2b2205; text-shadow: none; border: 2px solid rgba(255, 255, 255, .6);
+}
+.bh-stage.is-night .bh-time { background: #24305e; color: #fff; }
+.bh-moves {
+  display: grid; grid-template-columns: auto 92px auto; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 12px; background: rgba(16, 30, 10, .66); font-size: .78rem;
+}
+.bh-moves-label { font-weight: 800; color: #cfeab0; text-transform: uppercase; letter-spacing: .06em; font-size: .68rem; }
+.bh-moves-bar { display: block; height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+.bh-moves-bar b { display: block; height: 100%; width: 100%; transform-origin: left; background: #7ee081; transition: background .2s; }
+.bh-moves strong { min-width: 66px; font-size: .86rem; }
+.bh-moves[data-level="careful"] .bh-moves-bar b { background: #ffd23f; }
+.bh-moves[data-level="fast"] .bh-moves-bar b { background: #ff5a4f; }
+.bh-moves[data-level="fast"] strong { color: #ffb0a8; }
+
+.bh .dive-page.is-found .dive-page-pic { background: #fff; }
+.bh .dive-card-photo img { max-height: 360px; }
+
+@media (max-width: 700px) {
+  .bh .dive-stage { aspect-ratio: 3 / 4; }
+  .bh-moves { grid-template-columns: 64px auto; padding: 5px 9px; }
+  .bh-moves-label { display: none; }
+  .bh-time { font-size: .74rem; padding: 3px 9px; }
+  .bh .dive-copilot { bottom: 46px; }
+  .bh .dive-start { overflow: auto; padding: 10px; }
+  .bh .dive-start-card { padding: 16px 16px; }
+  .bh .dive-start-card p { font-size: .9rem; line-height: 1.35; }
+  .bh .dive-keys { display: none; }
+}
+@media (hover: none) {
+  .bh .dive-canvas { cursor: default; }
+}

@@ -1,0 +1,42 @@
+/* Plant & Botany Gallery wing: Greenhouse Grow Lab styles.
+   Loaded after museum-revamp.css, which supplies the shared dive-* layout. */
+
+body[data-wing="plants"] .museum-main {
+  --wing: #3f8a2a;
+  --wing-wash: #e3f1d6;
+  --wing-base: #f3f9ec;
+  --wing-shadow: #1d3d12;
+  --museum-border: #cde3bd;
+}
+.gl .dive-stage { background: #bfe3f5; box-shadow: 0 0 0 4px #24421a, 0 22px 50px -18px rgba(20, 40, 10, .7); }
+.gl .dive-canvas { cursor: default; }
+.gl .dive-start { background: linear-gradient(180deg, rgba(30, 70, 20, .25), rgba(16, 34, 10, .8)); }
+.gl .dive-start-card h3, .gl .dive-side h3, .gl .dive-card h3 { color: #1d3d12; }
+
+/* HUD placement: journal count top right, Mr. Watford top left, toasts top right,
+   so the tool tray and time dial along the bottom stay clear. */
+.gl .gl-count { right: 12px; background: rgba(255, 210, 63, .96); }
+.gl .gl-copilot { top: 12px; bottom: auto; align-items: flex-start; max-width: min(400px, 46%); }
+.gl .gl-copilot p { margin: 10px 0 0; border-radius: 4px 14px 14px 14px; }
+.gl .gl-toast { left: auto; right: 104px; top: 12px; bottom: auto; width: min(420px, 46%); max-width: none; transform: translateY(-160%); }
+.gl .gl-toast.is-on { transform: none; }
+.gl .dive-card-photo img { max-height: 360px; }
+.gl .dive-page.is-found .dive-page-pic { background: #fff; }
+
+@media (max-width: 1180px) and (min-width: 701px) {
+  .gl .gl-copilot { max-width: 46%; }
+  .gl .gl-copilot p { font-size: .84rem; }
+  .gl .gl-toast { width: 40%; }
+}
+@media (max-width: 700px) {
+  .gl .dive-stage { aspect-ratio: 3 / 4; }
+  .gl .gl-copilot { max-width: 94%; top: 46px; left: 8px; }
+  .gl .gl-copilot p { font-size: .84rem; }
+  .gl .gl-toast { width: auto; left: 8px; right: 8px; top: auto; bottom: 8px; transform: translateY(260%); }
+  .gl .gl-toast.is-on { transform: none; }
+  .gl .gl-count { font-size: .82rem; padding: 4px 10px; }
+  .gl .dive-start { overflow: auto; padding: 10px; }
+  .gl .dive-start-card { padding: 16px; }
+  .gl .dive-start-card p { font-size: .9rem; line-height: 1.35; }
+  .gl .dive-keys { display: none; }
+}

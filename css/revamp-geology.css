@@ -1,0 +1,61 @@
+/* Geology wing only: Rock Detective Lab + Rock Cycle Machine.
+   Loaded after museum-revamp.css (reuses the dive-* layout pieces). */
+
+.geo .dive-stage { background: #2c2333; box-shadow: 0 0 0 4px #29233b, 0 22px 50px -18px rgba(30, 20, 40, .7); }
+.geo .dive-canvas { cursor: default; }
+.geo-start { background: linear-gradient(180deg, rgba(40, 28, 50, .35), rgba(20, 12, 26, .85)); }
+
+/* mode tabs */
+.geo-tabs { display: flex; gap: 8px; margin: 0 0 10px; flex-wrap: wrap; }
+.geo-tab {
+  appearance: none; flex: 1 1 200px; border: 2px solid #29233b; border-radius: 14px; padding: 10px 14px; cursor: pointer;
+  font: 800 1rem "Nunito Sans", sans-serif; background: #fff; color: #29233b; transition: background .15s, transform .08s;
+}
+.geo-tab:hover { background: #f1ebf8; }
+.geo-tab:focus-visible { outline: 3px solid var(--yellow, #f5c431); outline-offset: 2px; }
+.geo-tab[aria-pressed="true"] { background: #5d447f; color: #fff; box-shadow: 0 3px 0 #29233b; }
+
+/* co-pilot sits top-right so it never covers the tool rack */
+.geo-copilot { left: auto; right: 12px; bottom: auto; top: 52px; flex-direction: row-reverse; max-width: min(400px, 54%); }
+.geo-copilot p { border-radius: 14px 14px 4px 14px; margin: 0 0 6px; }
+.geo-count { right: 12px; background: rgba(245, 196, 49, .96); }
+
+/* case file */
+.geo-case { margin: 0 0 14px; }
+.geo-case[hidden] { display: none; }
+.geo-sub { margin: 8px 0 6px; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #5d447f; }
+.geo-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.geo-chip {
+  padding: 5px 10px; border-radius: 999px; background: #f1ebf8; border: 2px solid #cbbbe0; color: #29233b;
+  font-size: .82rem; line-height: 1.25;
+}
+.geo-chip b { font-weight: 800; }
+.geo-chip.is-hot { background: #fff4cc; border-color: #e3a813; }
+.geo-chip.is-new { animation: geo-chip-in .6s cubic-bezier(.2, 1.5, .4, 1); }
+.geo-chip-empty { background: #fff; border-style: dashed; color: #6c6474; }
+@keyframes geo-chip-in { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.geo-chips-card { margin: 0 20px 6px; }
+.geo-suspects { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.geo-suspects li { position: relative; padding-left: 14px; font-size: .86rem; font-weight: 700; color: #22343d; transition: color .3s, opacity .3s; }
+.geo-suspects li::before { content: ""; position: absolute; left: 0; top: .42em; width: 8px; height: 8px; border-radius: 50%; background: var(--fam); }
+.geo-suspects li.is-out { color: #9a93a3; text-decoration: line-through; opacity: .7; }
+
+/* collection drawer + machine log */
+.geo-drawer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 4px; }
+.geo-drawer .dive-page:disabled { cursor: default; }
+.geo-drawer .dive-page-pic { background: color-mix(in srgb, var(--zone) 55%, #222); }
+.geo-fam { font-size: .62rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--zone); filter: brightness(.85); }
+
+@media (max-width: 1080px) {
+  .geo-drawer { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+}
+@media (max-width: 700px) {
+  .geo-copilot { top: 6px; bottom: auto; right: 6px; max-width: 92%; }
+  .geo-copilot img { width: 40px; height: 40px; }
+  .geo-copilot p { font-size: .84rem; }
+  .geo-count { display: none; }
+  .geo-tab { font-size: .9rem; padding: 8px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .geo-chip.is-new { animation: none; }
+}

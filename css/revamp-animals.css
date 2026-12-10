@@ -1,0 +1,113 @@
+/* Animal Kingdom wing: Trail Cam Expedition + grouped photo gallery.
+   Loaded after museum-revamp.css, which supplies the shared dive-* layout. */
+
+body[data-wing="animals"] .museum-main {
+  --wing: #8a5a1e;
+  --wing-wash: #f3e6d0;
+  --wing-base: #faf4ea;
+  --wing-shadow: #3d2a10;
+  --museum-border: #e2cfae;
+}
+.tc .dive-stage { background: #6fae4f; box-shadow: 0 0 0 4px #3d2a10, 0 22px 50px -18px rgba(40, 25, 5, .7); }
+.tc .dive-canvas { cursor: pointer; }
+.tc .dive-start { background: linear-gradient(180deg, rgba(40, 30, 10, .2), rgba(20, 14, 4, .78)); }
+.tc .dive-start-card h3, .tc .dive-side h3, .tc .dive-card h3 { color: #3d2a10; }
+.tc .dive-hud-count { right: 12px; }
+.tc .dive-page.is-found .dive-page-pic { background: #fff; }
+.tc .dive-card-photo img { max-height: 360px; }
+.tc .dive-btn:disabled { opacity: .45; cursor: default; filter: none; transform: none; }
+
+/* HUD: habitat + clock */
+.tc-hud { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.tc-hab, .tc-clock {
+  align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-weight: 800; font-size: .85rem; color: #fff;
+  background: #2e6b34; border: 2px solid rgba(255, 255, 255, .6); text-shadow: 0 1px 2px rgba(0, 0, 0, .4); transition: background .5s;
+}
+.tc-clock { background: rgba(20, 24, 44, .78); font-variant-numeric: tabular-nums; }
+
+/* camera bag */
+.tc-bag {
+  position: absolute; top: 50px; right: 12px; display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px;
+  border: 2px dashed #ffd23f; border-radius: 14px; background: rgba(30, 22, 6, .78); color: #fff; cursor: grab; touch-action: none;
+  font: 800 .88rem "Nunito Sans", sans-serif; box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
+.tc-bag:active { cursor: grabbing; }
+.tc-bag:disabled { opacity: .5; cursor: default; }
+.tc-bag:focus-visible { outline: 3px solid var(--yellow, #f5c431); outline-offset: 2px; }
+.tc-bag-icon { font-size: 1.35rem; line-height: 1; }
+.tc-bag:not(:disabled) .tc-bag-icon { animation: tc-wiggle 2.4s ease-in-out infinite; }
+@keyframes tc-wiggle { 0%, 80%, 100% { transform: none; } 85% { transform: rotate(-12deg); } 90% { transform: rotate(10deg); } 95% { transform: rotate(-6deg); } }
+.tc-ghost {
+  position: fixed; z-index: 9999; left: 0; top: 0; transform: translate(-50%, -60%); pointer-events: none;
+  font-size: 2.2rem; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .45));
+}
+
+/* footage review bar */
+.tc-review {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+  padding: 6px; border-radius: 14px; background: rgba(0, 0, 0, .7); border: 2px solid rgba(255, 255, 255, .3); white-space: nowrap; z-index: 2;
+}
+.tc-review .dive-btn { padding: 7px 12px; font-size: .88rem; }
+.tc-review-label { color: #fff; font-weight: 800; font-size: .85rem; }
+.tc-stage:has(.tc-review:not([hidden])) .tc-hud, .tc-stage:has(.tc-review:not([hidden])) .tc-bag, .tc-stage:has(.tc-review:not([hidden])) .dive-hud-count { visibility: hidden; }
+
+/* habitat travel strip */
+.tc-strip { position: relative; display: flex; gap: 4px; margin-top: 10px; padding-top: 10px; }
+.tc-strip-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border: 0; border-radius: 10px; cursor: pointer;
+  background: var(--hab); color: #fff; font: 800 .82rem "Nunito Sans", sans-serif; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+.tc-strip-btn:disabled { opacity: .55; cursor: default; }
+.tc-strip-btn:focus-visible { outline: 3px solid var(--yellow, #f5c431); outline-offset: 2px; }
+.tc-strip-cams { min-height: 1em; font-size: .62rem; letter-spacing: -.1em; }
+.tc-strip-pin {
+  position: absolute; top: -2px; width: 0; height: 0; margin-left: -8px; pointer-events: none;
+  border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 11px solid #c6362c; transition: left .1s linear;
+}
+
+/* goal chips */
+.tc-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: -6px 0 16px; }
+.tc-chip { padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 800; border: 2px solid var(--grp); color: var(--grp); background: #fff; }
+.tc-chip.is-got { background: var(--grp); color: #fff; }
+.tc-toast-sign { border-color: #2e7d4a !important; text-align: left !important; }
+.tc-toast-sign small { color: #2e7d4a !important; }
+.tc-toast-sign strong { font-size: 1.02rem !important; font-family: "Nunito Sans", sans-serif !important; font-weight: 700; }
+.tc-card-sign { font-size: .92rem; padding: 10px 12px; border-radius: 12px; background: #f6efe1; border: 1px dashed #c9a86a; }
+
+/* gallery groups */
+.an-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 26px; }
+.an-jump a {
+  padding: 6px 14px; border-radius: 999px; background: var(--grp); color: #fff; font-weight: 800; font-size: .88rem; text-decoration: none;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, .25);
+}
+.an-jump a:hover { filter: brightness(1.1); }
+.an-group { margin: 0 0 38px; scroll-margin-top: 90px; border-radius: 22px; outline: none; }
+.an-group.is-target { animation: an-glow 1.8s ease-out; }
+@keyframes an-glow { from { box-shadow: 0 0 0 6px var(--grp); } to { box-shadow: 0 0 0 6px transparent; } }
+.an-group-head {
+  margin: 0 0 16px; padding: 14px 20px; border-radius: 18px; background: color-mix(in srgb, var(--grp) 10%, white);
+  border-left: 8px solid var(--grp);
+}
+.an-group-head h3 { font-family: "Fredoka", sans-serif; font-size: 1.6rem; margin: 0 0 4px; color: var(--grp); }
+.an-group-head p { margin: 0 0 6px; font-weight: 700; color: #33302a; }
+.an-group-head ul { margin: 0; padding-left: 1.2em; color: #4a443a; font-size: .95rem; }
+.wg-card { scroll-margin-top: 90px; }
+
+@media (max-width: 700px) {
+  .tc .dive-stage { aspect-ratio: 3 / 4; }
+  .tc-hab, .tc-clock { font-size: .74rem; padding: 3px 9px; }
+  .tc-bag { top: 44px; padding: 5px 9px 5px 6px; font-size: .8rem; }
+  .tc .dive-copilot { bottom: 10px; }
+  .tc .dive-start { overflow: auto; padding: 10px; }
+  .tc .dive-start-card { padding: 16px; }
+  .tc .dive-start-card p { font-size: .9rem; line-height: 1.35; }
+  .tc .dive-keys { display: none; }
+  .tc-review { top: auto; bottom: 8px; gap: 6px; padding: 4px; }
+  .tc-review-label { display: none; }
+  .tc-stage:has(.tc-review:not([hidden])) .dive-copilot { bottom: 60px; }
+  .tc-strip-btn { font-size: .68rem; padding: 5px 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-bag-icon { animation: none !important; }
+  .an-group.is-target { animation: none; outline: 4px solid var(--grp); }
+}

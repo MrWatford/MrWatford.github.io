@@ -1,0 +1,51 @@
+/* Dinosaur Hall wing: After-Hours Dinosaur Tour flashlight tour.
+   Loaded after museum-revamp.css (shared dive-*, rv-*, wg-* styles). */
+
+body[data-wing="dinosaurs"] .museum-main {
+  --wing: #8a4b22;
+  --wing-wash: #f3e3d2;
+  --wing-base: #f8f1e8;
+  --wing-shadow: #3d2210;
+}
+.nm-stage { background: #07080f; box-shadow: 0 0 0 4px #2a1a0e, 0 22px 50px -18px rgba(20, 10, 2, .75); }
+.nm-canvas { cursor: crosshair; }
+.nm-start { background: linear-gradient(180deg, rgba(8, 8, 18, .45), rgba(4, 4, 10, .88)); }
+.nm .dive-start-card h3 { color: #3d2210; }
+.nm-count { right: 12px; background: rgba(239, 228, 200, .95); color: #2b1d0e; }
+.nm-alert {
+  position: absolute; top: 12px; left: 12px; max-width: min(360px, 60%); padding: 7px 14px; border-radius: 999px; pointer-events: none;
+  background: rgba(198, 54, 44, .95); color: #fff; font-weight: 800; font-size: .92rem; box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+  animation: nm-pulse 1s ease-in-out infinite;
+}
+@keyframes nm-pulse { 50% { transform: scale(1.05); } }
+.nm .dive-toast { right: 14px; }
+.nm-card-extra { margin-top: 12px !important; }
+.nm-card-extra img { max-height: 260px; }
+.nm-card-extra figcaption { padding: 6px 12px; color: #e8dcc6; font-size: .82rem; font-weight: 700; }
+.nm .dive-side { border-color: #e2cdb5; }
+.nm .dive-side h3, .nm .dive-card h3 { color: #3d2210; }
+
+@media (max-width: 700px) {
+  .nm .dive-toast { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nm-alert { animation: none; }
+}
+
+/* co-pilot sits at the top so it never hides the explorer walking along the floor */
+.nm .dive-copilot { top: 12px; bottom: auto; align-items: flex-start; }
+.nm .dive-copilot p { margin: 8px 0 0; border-radius: 4px 14px 14px 14px; }
+.nm-alert { top: auto; bottom: 14px; max-width: 44%; transform-origin: left center; }
+@media (max-width: 700px) {
+  .nm-alert { max-width: 80%; font-size: .82rem; }
+}
+@media (max-width: 700px) {
+  .nm-start { padding: 8px; overflow: auto; }
+  .nm-start .dive-start-card { padding: 14px 14px 16px; }
+  .nm-start .dive-start-card h3 { font-size: 1.15rem; margin-bottom: 4px; }
+  .nm-start .dive-start-card p { font-size: .86rem; margin-bottom: 8px; }
+  .nm-start .dive-keys { grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: .74rem; margin-bottom: 10px; }
+  .nm-start .dive-keys li { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .nm-start .dive-keys kbd { min-width: 0; }
+  .nm-start .dive-btn-go { font-size: 1rem; padding: 11px 18px; }
+}
