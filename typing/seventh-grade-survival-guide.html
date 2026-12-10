@@ -142,8 +142,8 @@
   </g>
   <path d="M511 69v23m-11-11h22M122 59v19m-9-9h18m364 30v13m-6-6h12" fill="none" stroke="#268074" stroke-width="3" stroke-linecap="round"/>
 </svg></figure>
-            <div class="sg-banner"><a class="btn small" href="seventh-grade-survival-guide-starter.docx" download>⬇️ Download the Word starter</a><a class="btn small ghost" href="seventh-grade-survival-guide-handout.pdf">Print the directions (PDF)</a></div>
-            <details class="dc-practice"><summary>Or copy the practice text from here</summary>
+            <div class="sg-banner"><button type="button" class="btn small" id="copy-native-starter">Copy the starter</button> <a class="btn small" href="https://docs.google.com/document/u/0/create" target="_blank" rel="noopener noreferrer">Open Google Docs ↗</a> <span role="status" id="native-copy-status"></span><a class="btn small ghost" href="seventh-grade-survival-guide-handout.pdf">Print the directions (PDF)</a></div>
+            <details class="dc-practice"><summary>Show the starter text</summary>
               <p>Click the box, press <kbd class="dc-k"><span class="k-mod">Ctrl</span> + A</kbd> to select all, then <kbd class="dc-k"><span class="k-mod">Ctrl</span> + C</kbd> to copy.</p>
               <textarea id="dc-practice-text" readonly rows="10" aria-label="Seventh-Grade Survival Guide practice text">Seventh-Grade Survival Guide
 By [your name]
@@ -173,7 +173,7 @@ One Last Piece of Advice
         <h2 class="dc-part"><span>Part A</span> Set Up Your Guide</h2>
         <article class="dc-step" data-step="1">
           <header><label class="dc-check"><input type="checkbox" data-done="1"><span>Done</span></label><h3><span class="dc-num">1</span> Start in Pages format</h3></header>
-          <ol class="dc-do"><li>Open a blank Google Doc in your school account.</li><li>Copy the starter text from the Word file or box above. Paste it into your blank document.</li><li>Rename the file <strong>Seventh-Grade Survival Guide – First Last</strong>. Use your own name.</li><li>Choose <strong>File → Page setup → Pages</strong>, then click <strong>OK</strong>.</li></ol>
+          <ol class="dc-do"><li>In <strong>Get Ready</strong>, choose <strong>Copy the starter</strong> and then <strong>Open Google Docs</strong>.</li><li>Use your school account and paste the starter into the blank document.</li><li>Rename the file <strong>Seventh-Grade Survival Guide – First Last</strong>. Use your own name.</li><li>Choose <strong>File → Page setup → Pages</strong>, then click <strong>OK</strong>.</li></ol>
           <p class="dc-short">Shortcuts: <kbd class="dc-k"><span class="k-mod">Ctrl</span> + A</kbd> = Select all, <kbd class="dc-k"><span class="k-mod">Ctrl</span> + C</kbd> = Copy, <kbd class="dc-k"><span class="k-mod">Ctrl</span> + V</kbd> = Paste</p>
           <p class="dc-watch"><strong>Tip:</strong> Use Pages, not Pageless. You’ll need page breaks, footers, and a two-page PDF.</p>
           <button type="button" class="dc-show" data-show="1">👀 See this step</button>
@@ -405,6 +405,23 @@ One Last Piece of Advice
         status.textContent = 'Text selected. Use Ctrl+C or Cmd+C to copy it.';
       }
     });
+  </script>
+  <script>
+    (function () {
+      var b = document.getElementById('copy-native-starter');
+      var f = document.getElementById('dc-practice-text');
+      var info = document.getElementById('native-copy-status');
+      b.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(f.value);
+          info.textContent = 'Copied. Open Google Docs and paste into your blank document.';
+        } catch (_) {
+          f.closest('details').open = true;
+          f.focus(); f.select();
+          info.textContent = 'Text selected. Press Ctrl+C or Command+C, then open Google Docs.';
+        }
+      });
+    })();
   </script>
   <script src="../js/site.js"></script>
   <script src="../js/doc-challenge.js?v=3"></script>

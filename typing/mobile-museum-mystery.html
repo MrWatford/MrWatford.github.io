@@ -157,11 +157,11 @@
 </figure>
                 <p>Open the starter in Google Docs or copy its text into a blank Doc. You don’t need to insert the compass illustration.</p>
                 <div class="mm-downloads">
-                  <a class="btn small" href="mobile-museum-mystery-starter.docx" download>⬇️ Download the Word starter</a>
+                  <button type="button" class="btn small" id="copy-native-starter">Copy the starter</button> <a class="btn small" href="https://docs.google.com/document/u/0/create" target="_blank" rel="noopener noreferrer">Open Google Docs ↗</a> <span role="status" id="native-copy-status"></span>
                   <a class="btn small ghost" href="mobile-museum-mystery-handout.pdf">Print directions (PDF)</a>
                 </div>
                 <details class="dc-practice">
-                  <summary>Or copy the case file from here</summary>
+                  <summary>Show the starter text</summary>
                   <p>Click Copy, or select and copy the text using <kbd class="dc-k"><span class="k-mod">Ctrl</span> + A</kbd> and <kbd class="dc-k"><span class="k-mod">Ctrl</span> + C</kbd>.</p>
                   <textarea id="dc-practice-text" readonly rows="10" aria-label="Mystery at the Mobile Museum starter text">Mystery at the Mobile Museum
 By [your name]
@@ -208,7 +208,7 @@ Two clues that support my answer are [explain both clues in your own words].</te
                 <label class="dc-check"><input type="checkbox" data-done="1"><span>Done</span></label>
                 <h3><span class="dc-num">1</span> Set Up Your Google Doc</h3>
               </header>
-              <ol class="dc-do"><li>Open a blank Google Doc. Paste the case file from <strong>Get Ready</strong>, or open the downloaded Word starter in Google Docs.</li><li>Name your file <strong>Mobile Museum – First Last</strong>. Use your own first and last name, then replace <strong>[your name]</strong> in the byline.</li><li>Choose <strong>File → Page setup → Pages</strong>, then choose <strong>OK</strong>.</li></ol>
+              <ol class="dc-do"><li>In <strong>Get Ready</strong>, choose <strong>Copy the starter</strong> and then <strong>Open Google Docs</strong>. Sign in to your school account and paste the case file into your blank document.</li><li>Name your file <strong>Mobile Museum – First Last</strong>. Use your own first and last name, then replace <strong>[your name]</strong> in the byline.</li><li>Choose <strong>File → Page setup → Pages</strong>, then choose <strong>OK</strong>.</li></ol>
               <p class="dc-watch"><strong>Shortcut:</strong> <kbd class="dc-k"><span class="k-mod">Ctrl</span> + Shift + V</kbd> pastes without carrying over formatting if you copy the case file.</p>
               <button type="button" class="dc-show" data-show="1">👀 See this step</button>
             </article>
@@ -475,6 +475,23 @@ Two clues that support my answer are [explain both clues in your own words].</te
       target.focus({preventScroll: true});
       target.scrollIntoView({block: "nearest"});
     });
+  </script>
+  <script>
+    (function () {
+      var b = document.getElementById('copy-native-starter');
+      var f = document.getElementById('dc-practice-text');
+      var info = document.getElementById('native-copy-status');
+      b.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(f.value);
+          info.textContent = 'Copied. Open Google Docs and paste into your blank document.';
+        } catch (_) {
+          f.closest('details').open = true;
+          f.focus(); f.select();
+          info.textContent = 'Text selected. Press Ctrl+C or Command+C, then open Google Docs.';
+        }
+      });
+    })();
   </script>
   <script src="../js/site.js"></script>
   <script src="../js/doc-challenge.js?v=3"></script>
