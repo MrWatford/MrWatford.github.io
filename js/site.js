@@ -15,8 +15,10 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 /* ---------- 0. Holiday & season decorations ----------
    Loads the holiday settings, then js/holidays.js, which decorates
-   every page for the holiday or season (see holidays.html). */
-["js/holiday-settings.js?v=1", "js/holidays.js?v=3"].forEach(function (src) {
+   every page for the holiday or season (see holidays.html).
+   Then js/cheeto/cheeto-visits.js, which sometimes sends Cheeto the
+   gecko across a page (switch it off on holidays.html). */
+["js/holiday-settings.js?v=2", "js/holidays.js?v=4", "js/cheeto/cheeto-visits.js?v=1"].forEach(function (src) {
   const s = document.createElement("script");
   s.src = SITE_ROOT + src;
   s.async = false;            // run in this order
@@ -65,7 +67,7 @@ if (classroom) {
 
   // Things Mr. Watford says when you click him. Add or change lines here!
   const lines = [
-    "Welcome to my classroom! Click the whiteboard, the computer, or the volcano to get started.",
+    "Welcome to my classroom! Click the whiteboard, the computer, the volcano, or Cheeto's tank to get started.",
     "“Whatsoever ye do, do it heartily, as to the Lord.” That's Colossians 3:23!",
     "Typing tip: keep your pointer fingers on the bumps on F and J.",
     "In science, safety comes first. Goggles on!",

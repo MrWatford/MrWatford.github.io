@@ -117,7 +117,7 @@
   HOLIDAYS.concat(SEASONS).forEach((h) => { BY_ID[h.id] = h; });
 
   /* ---------- 3. Settings ---------- */
-  const DEFAULTS = { auto: true, seasonal: true, animations: true, disabled: [], adjust: {}, force: "" };
+  const DEFAULTS = { auto: true, seasonal: true, animations: true, cheeto: true, disabled: [], adjust: {}, force: "" };
   const DEVICE_KEY = "holiday-device-settings";
   const PREVIEW_KEY = "holiday-preview";
   const VISITOR_KEY = "holiday-visitor";
@@ -125,7 +125,7 @@
   function writeJSON(store, key, val) { try { if (val == null) store.removeItem(key); else store.setItem(key, JSON.stringify(val)); } catch (e) { /* storage blocked */ } }
   function mergeSettings(base, extra) {
     if (!extra || typeof extra !== "object") return base;
-    ["auto", "seasonal", "animations"].forEach((k) => { if (typeof extra[k] === "boolean") base[k] = extra[k]; });
+    ["auto", "seasonal", "animations", "cheeto"].forEach((k) => { if (typeof extra[k] === "boolean") base[k] = extra[k]; });
     if (Array.isArray(extra.disabled)) base.disabled = extra.disabled.filter((id) => BY_ID[id]);
     if (extra.adjust && typeof extra.adjust === "object") {
       base.adjust = {};

@@ -46,6 +46,7 @@
       $("ha-auto").checked = form.auto;
       $("ha-seasonal").checked = form.seasonal;
       $("ha-animations").checked = form.animations;
+      $("ha-cheeto").checked = form.cheeto !== false;
       $("ha-force").value = form.force || "";
       rows();
       status();
@@ -72,7 +73,7 @@
 
     /* ----- read the form back ----- */
     function read() {
-      const s = { auto: $("ha-auto").checked, seasonal: $("ha-seasonal").checked, animations: $("ha-animations").checked, disabled: [], adjust: {}, force: $("ha-force").value };
+      const s = { auto: $("ha-auto").checked, seasonal: $("ha-seasonal").checked, animations: $("ha-animations").checked, cheeto: $("ha-cheeto").checked, disabled: [], adjust: {}, force: $("ha-force").value };
       document.querySelectorAll("#ha-rows tr").forEach((tr) => {
         const id = tr.getAttribute("data-id");
         if (!tr.querySelector(".ha-on").checked) s.disabled.push(id);
@@ -91,7 +92,7 @@
       rows();
       msg("Not saved yet. Pick “Save on this computer” or “Download settings file.”");
     });
-    ["ha-auto", "ha-seasonal", "ha-animations", "ha-force"].forEach((id) => $(id).addEventListener("change", () => { form = read(); msg("Not saved yet. Pick “Save on this computer” or “Download settings file.”"); }));
+    ["ha-auto", "ha-seasonal", "ha-animations", "ha-cheeto", "ha-force"].forEach((id) => $(id).addEventListener("change", () => { form = read(); msg("Not saved yet. Pick “Save on this computer” or “Download settings file.”"); }));
     $("ha-year").addEventListener("change", rows);
 
     /* ----- previews ----- */
@@ -142,7 +143,8 @@
         "   Made on the Holiday Theme Settings page (holidays.html) on " + HT.fmt(today, { month: "long", day: "numeric", year: "numeric" }) + ".\n" +
         "   Upload this file into the js folder to use it.\n" +
         "   auto = holidays switch by themselves; seasonal = season touches;\n" +
-        "   animations = moving decorations; disabled = holidays to skip;\n" +
+        "   animations = moving decorations; cheeto = Cheeto the gecko visits pages;\n" +
+        "   disabled = holidays to skip;\n" +
         "   adjust = { id: { before: days earlier, after: days later } };\n" +
         "   force = \"\" automatic, \"none\" standard look, or a holiday id.\n" +
         "   ========================================================= */\n" +

@@ -7,6 +7,7 @@
    auto       true  = holidays switch on and off by themselves
    seasonal   true  = spring/summer/fall/winter touches when no holiday is on
    animations true  = snow, leaves, fireworks, etc. move
+   cheeto     true  = Cheeto the gecko sometimes visits a page
    disabled   list of holidays to skip, like ["halloween"]
    adjust     move a holiday's start/end, like
               { christmas: { before: 3, after: 0 } }
@@ -20,6 +21,7 @@ window.HOLIDAY_SETTINGS = {
   auto: true,
   seasonal: true,
   animations: true,
+  cheeto: true,
   disabled: [],
   adjust: {},
   force: ""
