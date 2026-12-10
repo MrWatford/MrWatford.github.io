@@ -40,10 +40,7 @@ WINGS.concat([
    [["Field of view", "The area visible through the microscope at one time."], ["Objective", "The lens closest to the specimen."]]],
   ["physical-science", "Physical Science Laboratory", "", "What changes how long a pendulum takes to swing?",
    "Test length and mass in a model pendulum. Explore classroom experiments on matter and energy.",
-   [["Period", "Time for one complete back-and-forth swing."], ["Variable", "A quantity you can change during an experiment."]]],
-  ["cheeto", "Cheeto’s Reptile Habitat", "", "What should a classroom reptile be able to do in its habitat?",
-   "Meet Cheeto, our classroom leopard gecko since September 11, 2025.",
-   [["Shelter", "A place an animal can retreat to."], ["Ectotherm", "An animal whose body temperature depends strongly on its surroundings."]]]
+   [["Period", "Time for one complete back-and-forth swing."], ["Variable", "A quantity you can change during an experiment."]]]
 ])
 
 GALLERY_TITLES = {
@@ -58,14 +55,13 @@ GALLERY_TITLES = {
 EXTRAS = {
   "dinosaurs" => ["dig.html", "Virtual Dig Kit"],
   "space" => ["../solar-system.html", "Interactive Solar System"],
-  "animals" => ["cheeto.html", "Meet Cheeto"],
+  "animals" => ["../../cheeto/index.html", "Meet Cheeto, our class leopard gecko"],
   "geology" => ["../volcano-eruption.html", "Volcano experiment"],
   "oceans" => ["../ocean-floor-in-a-box.html", "Ocean-floor project"],
   "plants" => ["../plant-poster-project.html", "Classroom plant project"],
   "fossils" => ["dig.html", "Virtual Dig Kit"],
   "microscope" => ["../grade-7.html#chapter-11", "Classroom microscope lesson"],
-  "physical-science" => ["../density-column.html", "Density column experiment"],
-  "cheeto" => ["../../typing/cheeto-care-chart.html", "Cheeto’s classroom care chart"]
+  "physical-science" => ["../density-column.html", "Density column experiment"]
 }.freeze
 
 def head(title, desc)
