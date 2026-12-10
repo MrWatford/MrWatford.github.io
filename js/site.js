@@ -25,6 +25,24 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
   document.head.appendChild(s);
 });
 
+/* ---------- 0b. Website search ----------
+   Adds the search bar to the header of every page (one shared component):
+   css/search.css + js/search/search-engine.js + js/search/search-ui.js.
+   The list it searches (search-index.json) is only downloaded when someone
+   uses search. How to keep it up to date: tools/search-index/README.md */
+if (document.querySelector(".site-header .header-inner")) {
+  const searchCss = document.createElement("link");
+  searchCss.rel = "stylesheet";
+  searchCss.href = SITE_ROOT + "css/search.css?v=1";
+  document.head.appendChild(searchCss);
+  ["js/search/search-engine.js?v=1", "js/search/search-ui.js?v=1"].forEach(function (src) {
+    const s = document.createElement("script");
+    s.src = SITE_ROOT + src;
+    s.async = false;
+    document.head.appendChild(s);
+  });
+}
+
 /* ---------- 1. Header shadow ---------- */
 const header = document.querySelector(".site-header");
 if (header) {
