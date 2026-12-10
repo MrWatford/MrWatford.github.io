@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grade 7 Exam Prep | Mr. Watford’s Typing Academy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/academy.css"><style>
+
+:root{--exam-forest:#163d24;--exam-brand:#2e7d4a;--exam-yellow:#f5c431;--exam-line:#cfddd2;--exam-muted:#435349;--exam-white:#fff}
+[hidden]{display:none!important}
+body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito Sans",system-ui,sans-serif;min-width:0}
+.exam-header{background:#fff;border-bottom:1px solid var(--exam-line)}
+.exam-header .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
+.exam-brand{display:flex;align-items:center;gap:.6rem;color:var(--exam-forest);line-height:1.2}
+.exam-brand svg{flex:none;color:var(--exam-brand)}
+.exam-brand strong,.exam-brand small{display:block}.exam-brand small{margin-top:.25rem;color:var(--exam-muted)}
+.exam-status-tag,.exam-eyebrow{font-size:.77rem;font-weight:800;letter-spacing:.085em;text-transform:uppercase}
+.exam-status-tag{border:1px solid var(--exam-line);background:#f3f8f4;border-radius:999px;padding:.25rem .75rem;color:var(--exam-forest);text-align:center}
+.exam-hero{color:var(--exam-forest);padding:clamp(1.5rem,6vw,3.3rem) 0 clamp(1.25rem,4vw,2.35rem);border-bottom:5px solid #2e7d4a;background:repeating-linear-gradient(90deg,#f8eed6 0 45px,#f1e3c3 45px 48px)}
+.exam-hero h1{margin:.4rem 0}.exam-hero p{margin:0}
+.exam-eyebrow span,.exam-tabs button span{background:var(--exam-yellow);color:#273015;padding:.16rem .38rem;border-radius:.35rem;margin-right:.35rem}
+.exam-main{padding-top:clamp(1rem,3vw,2rem);padding-bottom:3rem}
+.exam-card{border:1px solid var(--exam-line);border-radius:1rem;background:var(--exam-white);box-shadow:0 10px 25px -20px #12301e;overflow:hidden}
+.exam-card .panel-head{padding:.85rem clamp(.8rem,3vw,1.3rem);background:#22623a;color:#fff;margin:0;font-size:1.35rem;text-transform:none;letter-spacing:normal}
+.exam-card-body{padding:clamp(.85rem,3vw,1.4rem)}
+.access-card{max-width:690px;margin:auto}
+.exam-message{border:2px solid #9d2724;border-radius:.65rem;color:#651914;background:#fff2ef;padding:.65rem .9rem;font-weight:700}
+.exam-message:focus{outline-offset:3px}
+.exam-plan{list-style:none;padding:0;margin:0 0 1.15rem;border-top:1px solid var(--exam-line)}
+.exam-plan li{display:flex;justify-content:space-between;gap:.5rem;padding:.45rem 0;margin:0;border-bottom:1px solid var(--exam-line)}
+.exam-plan span,.version-label,.exam-meta{font-weight:750;color:var(--exam-muted)}
+.form-field{display:grid;gap:.22rem;margin:.75rem 0 1.1rem}
+.form-field label,.typing-label{font-weight:750;display:block}
+.form-field input,.exam-page textarea{font:inherit;border:1px solid #7f9786;border-radius:.5rem;padding:.55rem .65rem;background:#fff;color:#222a24}
+.form-field input{max-width:12rem;width:100%}
+.version-choices,.question{border:1px solid var(--exam-line);border-radius:.65rem;padding:.65rem;margin:0 0 1rem;min-inline-size:0}
+.version-choices legend,.question legend{padding:0 .3rem;font-weight:800;max-width:100%;overflow-wrap:anywhere}
+.version-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.option{display:flex;align-items:baseline;gap:.55rem;padding:.38rem .55rem;border:1px solid var(--exam-line);border-radius:.45rem;background:#f8fbf8;cursor:pointer;overflow-wrap:anywhere}
+.option:has(input:checked){border-color:var(--exam-brand);background:#e6f2e9}
+.option input{accent-color:#22623a;flex:none}
+.option + .option{margin-top:.4rem}.version-grid .option+.option{margin:0}
+.exam-page .exam-btn{font:inherit;font-weight:800;display:inline-flex;gap:.4rem;align-items:center;min-height:44px;border-radius:.6rem;padding:.45rem .9rem;color:#fff;background:#22623a;border:1px solid #22623a;text-decoration:none;cursor:pointer}
+.exam-page .exam-btn:hover{background:var(--exam-forest);color:white}
+.exam-page .exam-btn:disabled{cursor:not-allowed;opacity:.55}.exam-page .exam-secondary{background:#fff;color:#22623a}
+.exam-clock{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.75rem;background:#163d24;color:#fff;border-radius:.8rem;padding:.65rem .85rem}
+.exam-clock p{margin:0;line-height:1.2}
+.exam-clock-label,.exam-save-status{font-size:.78rem;color:#e6f2e9}
+.exam-clock-time,.typing-time strong{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.exam-attempt-label{font-size:.88rem;font-weight:800;overflow-wrap:anywhere}
+.exam-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;margin-bottom:.75rem}
+.exam-tabs button{background:white;color:#17422a;border:1px solid var(--exam-line);border-radius:.55rem;padding:.5rem .35rem;min-height:44px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer}
+.exam-tabs button[aria-pressed=true]{background:#e6f2e9;border-color:#22623a;box-shadow:inset 0 -3px #22623a}
+.exam-note{border-left:4px solid var(--exam-yellow);border-radius:.35rem;padding:.6rem .85rem;background:#fff8e1}
+.practical-steps{margin-bottom:1rem}.practical-steps li{padding:.4rem .2rem}.practical-steps li strong{display:block;color:var(--exam-forest)}
+.typing-passage,.exam-page textarea{display:block;width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
+.typing-passage{max-height:16rem;overflow:auto;white-space:pre-wrap;background:#f3f8f4;border:1px solid var(--exam-line);border-radius:.5rem;padding:.65rem .8rem;margin-bottom:.7rem}
+.typing-time{color:var(--exam-forest);margin:.5rem 0}.fine-print{font-size:.88rem;color:var(--exam-muted)}
+.question figure{margin:.25rem 0 .65rem}.question img{display:block;width:auto;max-width:min(100%,25rem);max-height:14rem;object-fit:contain;border-radius:.45rem}
+.attempt-id{font-weight:700;overflow-wrap:anywhere}.receipt{display:inline-block;font-size:1.3rem;padding:.4rem .7rem;border-radius:.35rem;background:#e6f2e9}
+.exam-footer{background:var(--exam-forest);color:#fff;padding:1.2rem 0;font-size:.87rem}
+.exam-footer span{margin-inline:.25rem}
+@media(max-width:660px){.exam-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.exam-brand small{font-size:.68rem}.exam-status-tag{font-size:.64rem}.exam-plan li{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.exam-avatar{width:44px;height:44px;display:block;flex:none;object-fit:cover;border:2px solid #22623a;border-radius:50%;background:#f1e3c3}
+
+.docs-start{padding-inline-start:1.35rem}.docs-start li{padding-block:.2rem}
+.exam-actions{display:flex;flex-wrap:wrap;gap:.55rem}.docs-starter-preview{font-family:Arial,sans-serif;background:#fff;padding:1rem;margin:.65rem 0;border:1px solid #bacbbb;color:#111;overflow-wrap:anywhere;border-radius:.5rem}
+#starter-details summary{cursor:pointer;font-weight:700}
+
+.docs-start-box{background:#f0f7ef;border:1px solid #bfd6c1;border-radius:.75rem;padding:1rem;margin:1rem 0 1.35rem}
+.docs-start-box h4{font-size:1.05rem;margin:0}.docs-start-box .docs-start{margin:.45rem 0 .85rem}
+#starter-copy-status{color:#174b29;font-weight:700;margin:.65rem 0 0}#starter-copy-status:empty{margin:0}
+.docs-copy-tip{font-size:.875rem;margin:.65rem 0 0;color:#3e5343}
+.docs-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:1rem 0 1.4rem}
+.docs-example{margin:0;min-width:0;display:flex;flex-direction:column;border:1px solid #bfcfc1;border-radius:.7rem;overflow:hidden;background:#e8ede9}
+.docs-example figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .65rem;padding:.6rem .85rem;background:#edf2ed;color:#273b30;font-size:.875rem}
+.docs-example figcaption strong{font-size:1rem}.docs-example-after figcaption{background:#e2f1e4;color:#204a31}
+.docs-sheet{font:11pt/1.24 Arial,sans-serif;background:white;color:#000;border:1px solid #cdd5cd;border-radius:0;box-shadow:0 1px 4px #233d2420;padding:clamp(.8rem,2vw,1.5rem);margin:.75rem;flex:1;overflow-wrap:break-word;min-width:0}
+.docs-target-preview .docs-target-title{font:400 26pt/1.08 Arial,sans-serif;margin:0 0 .65rem}
+.docs-target-preview .docs-target-heading{font:400 20pt/1.12 Arial,sans-serif;margin:.85rem 0 .38rem}
+.docs-target-preview .docs-target-body{font:400 11pt/1.24 Arial,sans-serif;margin:0 0 .42rem}
+.docs-target-table{border-collapse:collapse;width:100%;font:400 11pt/1.2 Arial,sans-serif}
+.docs-target-table td,.docs-target-table th{text-align:left;border:1px solid #686868;padding:.28rem .38rem}
+.docs-target-table td:first-child{white-space:nowrap;width:37%}
+.docs-target-preview .docs-target-link{color:#1155cc;text-decoration:underline;margin:.75rem 0 .15rem}
+@media(max-width:680px){.docs-compare{grid-template-columns:minmax(0,1fr)}}
+
+#pdf-form,#retake-form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#pdf-form label,#retake-form label{width:100%;font-weight:800}
+#pdf-form input{max-width:100%;min-width:0}
+#retake-code{max-width:8rem}.grade-summary{padding:1rem 1.2rem;background:#edf6ee;border:1px solid #bad5c1;border-radius:.8rem;margin:1rem 0}
+.grade-summary .grade-kicker{margin:0;font-weight:800}.grade-summary .grade-number{font-size:clamp(1.8rem,6vw,3rem);margin:0;font-weight:900;color:#184626}
+.grade-summary dl{display:grid;grid-template-columns:1fr auto;gap:.3rem .75rem}.grade-summary dd{margin:0;font-weight:800}
+#grade-details summary{cursor:pointer;font-weight:800}
+
+.docs-static-target{display:flex;flex-direction:column;justify-content:flex-start;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.docs-static-target img{display:block;width:100%;max-width:100%;height:auto;pointer-events:none}
+.docs-static-target img[hidden]{display:none}.docs-static-target p{margin:1rem}
+.exam-review{margin-block:.95rem;padding:.8rem 1rem;border:1px solid #bed0c0;border-radius:.65rem;background:#f3f8f3}
+.exam-review summary{cursor:pointer;font-weight:800}.exam-review h3{font-size:1rem;margin:.95rem 0 .25rem}
+.exam-review p{margin:.25rem 0 .6rem}.exam-review ol{padding-inline-start:0;list-style:none}
+.exam-review li{border-top:1px solid #c8d8c9;padding:.65rem 0}.exam-review li img{display:block;max-width:100%;width:18rem;height:auto;margin:.5rem 0}
+
+.prep-jumps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem}
+.prep-jumps a{display:block;padding:.85rem;background:#fff;color:#1e4d2e;border:1px solid #bfd3c0;border-radius:.7rem;font-weight:800;text-decoration:none}
+.prep-jumps a:hover,.prep-jumps a:focus-visible{background:#e5f1e4;text-decoration:underline}.prep-jumps b{margin-right:.35rem;color:#416548}
+.prep-jumps small{display:block;margin-top:.2rem;font-size:.875rem;color:#485b4d}.prep-plan{margin:1rem 0 1.4rem}
+.prep-checks{padding-inline-start:1.3rem}.prep-checks li{padding:.33rem 0}.prep-checks label{display:flex;align-items:flex-start;gap:.55rem}
+.prep-checks input{margin-top:.3rem;accent-color:#256238;width:1.08rem;height:1.08rem;flex:none}.prep-checks code{overflow-wrap:anywhere}
+.prep-detail{padding:.7rem 1rem;background:#eef5ee;border:1px solid #c4d4c5;border-radius:.65rem}.prep-detail summary{cursor:pointer;font-weight:800}
+.prep-feedback{margin:.55rem 0 .15rem;padding:.5rem .7rem;border-left:3px solid #256238;background:#eef5ee}.prep-feedback[data-result="missed"]{border-color:#a25c23;background:#fff4e6}
+.prep-end{margin-block:1.25rem}.exam-prep-link{display:inline-block;margin:.8rem 0 0;color:#245832;font-weight:800}
+@media(max-width:900px){.prep-jumps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.prep-jumps{grid-template-columns:1fr}.prep-jumps small{display:inline;margin-left:.35rem}}
+
+.parts-banner{border-radius:.9rem;background:linear-gradient(115deg,#173d2d,#245645);color:#fff;padding:1.05rem 1.25rem;margin-bottom:1rem}
+.parts-banner h3{font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.1;margin:.18rem 0 .55rem;color:#fff}
+.parts-banner p{margin:.2rem 0}.parts-banner .parts-tag{font-weight:800;font-size:.875rem;color:#ffd88a;letter-spacing:.07em;text-transform:uppercase}
+.parts-progress{display:grid;grid-template-columns:auto minmax(90px,1fr);gap:.5rem .9rem;margin:.85rem 0;align-items:center}
+.parts-progress progress{width:100%;accent-color:#2d734b;height:.9rem}
+#parts-jump{grid-column:1/-1;display:flex;gap:.35rem;flex-wrap:wrap}
+#parts-jump button{min-width:2.35rem;min-height:2.35rem;border:1px solid #b1c8ba;border-radius:.55rem;font:inherit;font-weight:800;background:white;color:#234835;cursor:pointer}
+#parts-jump button[data-matched="true"]{background:#dff0e1}#parts-jump button[aria-current="step"]{background:#286344;color:#fff;border-color:#286344}
+.parts-workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:1rem}
+.parts-card,.parts-words{min-width:0;border:1px solid #bdcec2;border-radius:.75rem;background:#fff;padding:.9rem}
+.parts-card h4,.parts-words h4{font-size:1.12rem;margin:0 0 .5rem}
+.parts-card img{display:block;width:100%;height:auto;border-radius:.65rem}
+.parts-selection{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:space-between;align-items:center;min-height:3rem}
+.parts-selection p{margin:.4rem 0}.parts-controls,.parts-finish{display:flex;flex-wrap:wrap;gap:.45rem .65rem;align-items:center}
+.parts-finish{margin-top:.85rem}.parts-finish p{margin:.25rem 0;color:#3d5142}
+.parts-words p{font-size:.9rem;color:#3c5246;margin:.25rem 0 .65rem}
+#parts-bank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#parts-bank button{min-height:2.7rem;font:inherit;font-weight:760;border-radius:.5rem;line-height:1.2;text-align:left;padding:.45rem .55rem;border:1px solid #aac3b7;background:#eff7ef;color:#203c30;cursor:pointer;overflow-wrap:break-word}
+#parts-bank button[aria-pressed="true"]{background:#246444;color:white;border-color:#246444}
+#parts-bank button:disabled{opacity:.74;cursor:default;background:#eee;padding-right:.3rem}
+#parts-bank small{display:block;font-size:.76rem;font-weight:600;margin-top:.16rem}
+.parts-bonus{margin-top:1.2rem}.parts-bonus figure{margin:.65rem 0}.parts-bonus figure img{display:block;max-width:100%;width:20rem;height:auto;border-radius:.65rem}
+.parts-results{border:1px solid #b5cabd;border-radius:.8rem;padding:.9rem}
+.parts-result-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}.parts-result-top h4{font-size:1.3rem;margin:0}
+#parts-score{font-weight:800;color:#265a3d;margin:.35rem 0}#parts-extra{font-size:.9rem;margin:.35rem 0}
+#parts-review{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+#parts-review li{border:1px solid #c4d5c8;border-radius:.6rem;padding:.65rem;min-width:0}
+#parts-review li[data-ok="false"]{background:#fff4e4;border-color:#e2c195}
+#parts-review li img{width:100%;height:auto;display:block;border-radius:.5rem;margin-bottom:.45rem}
+#parts-review li p{margin:.24rem 0;font-size:.9rem}
+@media(max-width:690px){.parts-workspace{grid-template-columns:1fr}}
+@media(max-width:470px){#parts-review{grid-template-columns:1fr}.parts-controls button{flex:1}}
+
+#digital-questions .prep-quiz-group+ .prep-quiz-group{margin-top:1.25rem}
+#digital-questions .prep-quiz-group h3{border-bottom:2px solid #c5d6c9;padding-bottom:.35rem}
+
+</style></head>
+<body class="exam-page">
+<a class="skip-link" href="#main">Skip to practice</a>
+<header class="exam-header"><div class="container header-inner"><div class="exam-brand"><img class="exam-avatar" src="../images/mr-watford/face.png" width="44" height="44" alt=""><span><strong>Mr. Watford’s Typing Academy</strong><small>Lighthouse Baptist Academy</small></span></div><span class="exam-status-tag">Grade 7 · Practice</span></div></header>
+<main id="main">
+<section class="exam-hero"><div class="container"><p class="exam-eyebrow"><span>G7</span> Practical review</p><h1>Exam Prep</h1><p>Practice the same skills with a different draft, typing passage, and questions. No code, no grade, and no submission.</p></div></section>
+<div class="container exam-main">
+<nav class="prep-jumps" aria-label="Practice sections"><a href="#docs"><b>01</b> Google Docs <small>17 min</small></a><a href="#typing"><b>02</b> Speed &amp; accuracy <small>5 min</small></a><a href="#parts"><b>03</b> Computer parts <small>5 min</small></a><a href="#shortcuts"><b>04</b> Keyboard shortcuts <small>3 min</small></a><a href="#digital-citizenship"><b>05</b> AI &amp; online choices <small>3 min</small></a></nav>
+<p class="prep-plan">For a <strong>35-minute rehearsal</strong>, follow the times above and save the last 2 minutes to check your PDF and review mistakes. Or practice one section at a time.</p>
+<section class="exam-card" id="docs" aria-labelledby="docs-title"><h2 class="panel-head" id="docs-title">01 · Google Docs fix-up</h2><div class="exam-card-body">
+<p class="exam-meta">Practice document · Campus Garden Club</p>
+<div class="docs-start-box"><h3>Start your own copy</h3><p>Copy the draft, open a blank Doc in your school account, and paste normally using <kbd>Ctrl</kbd> + <kbd>V</kbd> (or <kbd>⌘</kbd> + <kbd>V</kbd>). Keep the messy formatting so you can practice fixing it.</p>
+<div class="exam-actions"><button type="button" id="copy" class="btn exam-btn">Copy the practice starter</button> <a class="btn exam-btn exam-secondary" href="https://docs.google.com/document/u/0/create" target="_blank" rel="noopener noreferrer">Open blank Google Doc</a></div>
+<p id="starter-copy-status" role="status"></p><p class="docs-copy-tip">If copying is blocked, select the text in Before and copy it yourself. Don’t use “paste without formatting.”</p></div>
+<div class="docs-compare" aria-label="Practice document previews">
+<figure class="docs-example"><figcaption id="before"><strong>Before</strong><span>Messy draft to copy</span></figcaption><div id="starter" class="docs-sheet docs-starter-preview" aria-labelledby="before" tabindex="0">
+<p style="font:11pt Arial;margin:0 0 6pt">Campus Garden Club</p>
+<p style="font:11pt Arial;margin:0 0 6pt">What to Bring</p>
+<p style="text-align:center;margin:0 0 6pt"><span style="font-family:Georgia;font-size:15pt;color:#9b3926;font-style:italic">Bring a pencil, a water bottle, and a notebook. Wear shoes that can get a little muddy.</span></p>
+<p style="margin:0 0 6pt"><span style="font-family:Courier New;font-size:9pt;color:#24508c;font-weight:bold">Work with a partner. At the end of the meeting, record one change you noticed in the garden.</span></p>
+<p style="font:11pt Arial;margin:0 0 6pt">Meeting Plan</p>
+<p style="font:11pt Arial;margin:0 0 6pt">2:40 p.m. — Check the seedlings</p>
+<p style="font:11pt Arial;margin:0 0 6pt">2:50 p.m. — Measure plant height</p>
+<p style="font:11pt Arial;margin:0 0 6pt">3:05 p.m. — Record observations</p>
+<p style="font:11pt Arial;margin:0 0 6pt">School website link goes here</p>
+</div></figure>
+<figure class="docs-example docs-example-after"><figcaption id="after"><strong>After</strong><span>Finished look to match</span></figcaption><div class="docs-sheet docs-target-preview" aria-labelledby="after">
+<p class="docs-target-title">Campus Garden Club</p><p class="docs-target-heading">What to Bring</p><p class="docs-target-body">Bring a pencil, a water bottle, and a notebook. Wear shoes that can get a little muddy.</p><p class="docs-target-body">Work with a partner. At the end of the meeting, record one change you noticed in the garden.</p>
+<p class="docs-target-heading">Meeting Plan</p><table class="docs-target-table"><thead><tr><th scope="col">Time</th><th scope="col">Activity</th></tr></thead><tbody><tr><td>2:40 p.m.</td><td>Check the seedlings</td></tr><tr><td>2:50 p.m.</td><td>Measure plant height</td></tr><tr><td>3:05 p.m.</td><td>Record observations</td></tr></tbody></table><p class="docs-target-link">Visit Mr. Watford’s website</p>
+</div></figure></div>
+<h3>Five fixes to check off</h3><p id="progress" class="exam-meta" role="status">0 of 5 checked</p>
+<ol class="prep-checks" id="checklist">
+<li><label><input type="checkbox"><span><strong>Apply paragraph styles.</strong> Set “Campus Garden Club” to the built-in <b>Title</b> style. Set “What to Bring” and “Meeting Plan” to <b>Heading 1</b>.</span></label></li>
+<li><label><input type="checkbox"><span><strong>Match the two body paragraphs.</strong> Use Normal text, Arial 11 pt, black, left-aligned, with no bold, italic, or underline. Keep the wording.</span></label></li>
+<li><label><input type="checkbox"><span><strong>Make the schedule a table.</strong> Use two columns and four rows, including the <b>Time</b> and <b>Activity</b> header row. Keep the events in order.</span></label></li>
+<li><label><input type="checkbox"><span><strong>Add a hyperlink.</strong> Replace the last line with “Visit Mr. Watford’s website” and link those words to <code>https://mrwatford.github.io/index.html</code>.</span></label></li>
+<li><label><input type="checkbox"><span><strong>Export a one-page PDF.</strong> Save it as <code>Garden_Club_Practice.pdf</code>. Open it and check the layout. Do not submit it.</span></label></li>
+</ol>
+<details class="prep-detail"><summary>Stuck? Show a few Google Docs hints</summary><ul><li>Use the paragraph-style dropdown, not just font size, for Title and Heading 1.</li><li>Use <b>Insert → Table</b> for a 2 × 4 table. Delete the old schedule lines after moving the contents.</li><li>Select the link text and press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>). For the PDF, choose <b>File → Download → PDF Document</b>.</li></ul></details>
+</div></section>
+<section class="exam-card" id="typing" aria-labelledby="typing-title"><h2 class="panel-head" id="typing-title">02 · Three-minute typing practice</h2><div class="exam-card-body">
+<p>Type the words, punctuation, and capitals exactly as shown. Backspace is allowed. Pasting is off. You can try again with another passage.</p>
+<div class="exam-actions"><button class="btn exam-btn" id="start-typing" type="button">Start 3-minute drill</button><button class="btn exam-btn exam-secondary" id="stop-typing" type="button" hidden>Finish early</button></div>
+<div id="typing-area" hidden><p class="typing-time">Time left: <strong id="clock" role="timer" aria-live="off">3:00</strong></p><p class="typing-passage" id="passage"></p><label class="typing-label" for="typed">Type the passage here</label><textarea id="typed" rows="6" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"></textarea></div>
+<p class="exam-note" id="typing-result" role="status" hidden></p>
+</div></section>
+<section class="exam-card" id="parts" aria-labelledby="parts-title"><h2 class="panel-head" id="parts-title">03 · Computer parts review</h2><div class="exam-card-body">
+<div class="parts-banner"><p class="parts-tag">Illustrated mini-game</p><h3>Computer Parts Picture Match</h3><p>Match 10 pictures to the word bank. Use each term only once. One term will be left over.</p></div>
+<div id="parts-play">
+  <div class="parts-progress">
+    <strong id="parts-count">0 of 10 matched</strong>
+    <progress id="parts-meter" max="10" value="0" aria-labelledby="parts-count"></progress>
+    <nav id="parts-jump" aria-label="Jump to a picture"></nav>
+  </div>
+  <div class="parts-workspace">
+    <div class="parts-card">
+      <h4 id="parts-number" tabindex="-1">Picture 1 of 10</h4>
+      <img id="parts-image" width="384" height="164" alt="">
+      <div class="parts-selection"><p id="parts-selected"></p><button class="btn exam-btn exam-secondary" type="button" id="parts-clear">Clear match</button></div>
+      <div class="parts-controls"><button class="btn exam-btn exam-secondary" type="button" id="parts-prev">Previous picture</button><button class="btn exam-btn" type="button" id="parts-next">Next picture</button></div>
+    </div>
+    <div class="parts-words"><h4 id="parts-bank-title">Word bank</h4><p>Already-used terms show the picture they’re matched to.</p><div id="parts-bank" role="group" aria-labelledby="parts-bank-title"></div></div>
+  </div>
+  <div class="parts-finish"><button class="btn exam-btn" type="button" id="parts-check" disabled>Check matches</button><p id="parts-finish-note">Match all 10 pictures to check your answers.</p></div>
+  <p id="parts-announcement" class="sr-only" role="status"></p>
+</div>
+<section id="parts-results" class="parts-results" aria-labelledby="parts-result-title" hidden>
+  <div class="parts-result-top"><div><h4 id="parts-result-title" tabindex="-1">Picture match results</h4><p id="parts-score"></p><p id="parts-extra"></p></div><button class="btn exam-btn" type="button" id="parts-replay">Play again</button></div>
+  <ol id="parts-review" aria-label="Picture-by-picture review"></ol>
+</section>
+<details class="prep-detail parts-bonus">
+<summary>Bonus: 10 illustrated scenario questions</summary>
+<p>Pick an answer for each scenario, then check your work. Read the explanation for any answer you missed.</p>
+<div id="questions"></div>
+<div class="exam-actions"><button class="btn exam-btn" type="button" id="grade">Check my answers</button><button class="btn exam-btn exam-secondary" type="button" id="retry">Retry quiz</button></div>
+<p id="quiz-result" role="status" tabindex="-1"></p>
+</details>
+</div></section>
+<section class="exam-card" id="shortcuts" aria-labelledby="shortcuts-title"><h2 class="panel-head" id="shortcuts-title">04 · Keyboard shortcuts practice</h2><div class="exam-card-body">
+<div class="parts-banner"><p class="parts-tag">Shortcut lab</p><h3>Choose the keys you’d use</h3><p>Try eight short scenarios from Google Docs and Chrome on a Chromebook or Windows computer. Select the shortcut you’d use, then check your work.</p></div>
+<div id="shortcut-questions"></div>
+<div class="exam-actions"><button class="btn exam-btn" type="button" id="shortcut-grade">Check shortcut answers</button><button class="btn exam-btn exam-secondary" type="button" id="shortcut-retry">Retry shortcuts</button></div>
+<p id="shortcut-result" role="status" tabindex="-1"></p>
+</div></section>
+<section class="exam-card" id="digital-citizenship" aria-labelledby="digital-title"><h2 class="panel-head" id="digital-title">05 · AI &amp; online choices practice</h2><div class="exam-card-body">
+<div class="parts-banner"><p class="parts-tag">Digital citizenship</p><h3>What would you do online?</h3><p>Try four questions about using AI for school and four about social media and your online presence. Choose one answer for each scenario, then check your work. You don’t need to open an AI tool or a social media account.</p></div>
+<div id="digital-questions"></div>
+<div class="exam-actions"><button class="btn exam-btn" type="button" id="digital-grade">Check online choices</button><button class="btn exam-btn exam-secondary" type="button" id="digital-retry">Retry AI &amp; online choices</button></div>
+<p id="digital-result" role="status" tabindex="-1"></p>
+<p class="digital-guide">Want a refresher? <a href="https://mrwatford.github.io/typing/review/living-wisely-online.html" target="_blank" rel="noopener noreferrer">Review Living Wisely Online</a> (opens in a new tab).</p>
+</div></section>
+<p class="prep-end"><strong>Ready?</strong> Explain why you missed a question, repeat the skill, then <a href="index.html">return to the Typing Academy</a> when your teacher directs you.</p>
+</div></main>
+<footer class="exam-footer"><div class="container">Mr. Watford’s Typing Academy · Practice only</div></footer>
+<script>
+'use strict';
+(() => {
+  const pictureAssets={"board":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI5NCIgeT0iMjEiIHdpZHRoPSIyMDIiIGhlaWdodD0iMTIwIiByeD0iOSIgZmlsbD0iIzNkOTQ3NiIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxjaXJjbGUgY3g9IjEwMyIgY3k9IjMxIiByPSIzLjEiIGZpbGw9IiNmNWVlY2MiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyODciIGN5PSIzMSIgcj0iMy4xIiBmaWxsPSIjZjVlZWNjIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iMTAzIiBjeT0iMTMyIiByPSIzLjEiIGZpbGw9IiNmNWVlY2MiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyODciIGN5PSIxMzIiIHI9IjMuMSIgZmlsbD0iI2Y1ZWVjYyIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0xMjYgMzkgdjQwIGgzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTJkYmM4IiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTEzNCAzOSB2NDUgaDM3IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMmRiYzgiIHN0cm9rZS13aWR0aD0iMS43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTQyIDM5IHY1MCBoNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EyZGJjOCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTAgMzkgdjU1IGg1MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTJkYmM4IiBzdHJva2Utd2lkdGg9IjEuNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMTQ1IiB5PSI0MiIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQzIiByeD0iNCIgZmlsbD0iI2IwYzhjOSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjE1NCIgeT0iNTAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIyOCIgcng9IjQiIGZpbGw9IiMzMTRlNjEiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyMTUiIHk9IjM2IiB3aWR0aD0iNyIgaGVpZ2h0PSI2NyIgcng9IjEiIGZpbGw9IiMyMzQ5NWIiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyMjgiIHk9IjM2IiB3aWR0aD0iNyIgaGVpZ2h0PSI2NyIgcng9IjEiIGZpbGw9IiNmMGI5NjMiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyNDEiIHk9IjM2IiB3aWR0aD0iNyIgaGVpZ2h0PSI2NyIgcng9IjEiIGZpbGw9IiMyMzQ5NWIiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIxMjMiIHk9IjEwMCIgd2lkdGg9Ijk3IiBoZWlnaHQ9IjUiIHJ4PSIxIiBmaWxsPSIjZTdlOGI3IiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMTIzIiB5PSIxMDkiIHdpZHRoPSI4OCIgaGVpZ2h0PSI1IiByeD0iMSIgZmlsbD0iI2U3ZThiNyIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEyMyIgeT0iMTE4IiB3aWR0aD0iNzkiIGhlaWdodD0iNSIgcng9IjEiIGZpbGw9IiNlN2U4YjciIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSI4NSIgeT0iNDIiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IiM4NmE4YmMiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSI4NSIgeT0iNjYiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IiM4NmE4YmMiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSI4NSIgeT0iOTAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IiM4NmE4YmMiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyNTMiIHk9IjEwNiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjE5IiByeD0iNCIgZmlsbD0iI2Q0YTg2YSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjwvc3ZnPgo=","cooler":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSIxMDgiIHk9Ijg4IiB3aWR0aD0iMTY3IiBoZWlnaHQ9IjM4IiByeD0iNSIgZmlsbD0iI2ExYjhiZiIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjExMyIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEyNyIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjE0MSIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjE1NSIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjE2OSIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjE4MyIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjE5NyIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjIxMSIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjIyNSIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjIzOSIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjI1MyIgeT0iODkiIHdpZHRoPSI4IiBoZWlnaHQ9IjQ2IiByeD0iMiIgZmlsbD0iI2Q2ZTVlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjE0NyIgeT0iMjMiIHdpZHRoPSI5MSIgaGVpZ2h0PSI4NCIgcng9IjEwIiBmaWxsPSIjMmU1ODZhIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iMTkyIiBjeT0iNjUiIHI9IjM2IiBmaWxsPSIjZjNmN2Y5IiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iMTkyIiBjeT0iNjUiIHI9IjMyIiBmaWxsPSIjNjM3ZjkxIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMCAxOTIgNjUpIj48cGF0aCBkPSJNMTkyIDY1IHEtMTcuMjggLTkuNzIgLTcuNTYgLTIzLjA0IHEyMy4wNCAtNC4zMiAxNC40IDEzLjY4IFoiIGZpbGw9IiNjMWQ1ZGUiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoNzIgMTkyIDY1KSI+PHBhdGggZD0iTTE5MiA2NSBxLTE3LjI4IC05LjcyIC03LjU2IC0yMy4wNCBxMjMuMDQgLTQuMzIgMTQuNCAxMy42OCBaIiBmaWxsPSIjYzFkNWRlIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDE0NCAxOTIgNjUpIj48cGF0aCBkPSJNMTkyIDY1IHEtMTcuMjggLTkuNzIgLTcuNTYgLTIzLjA0IHEyMy4wNCAtNC4zMiAxNC40IDEzLjY4IFoiIGZpbGw9IiNjMWQ1ZGUiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjE2IDE5MiA2NSkiPjxwYXRoIGQ9Ik0xOTIgNjUgcS0xNy4yOCAtOS43MiAtNy41NiAtMjMuMDQgcTIzLjA0IC00LjMyIDE0LjQgMTMuNjggWiIgZmlsbD0iI2MxZDVkZSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgyODggMTkyIDY1KSI+PHBhdGggZD0iTTE5MiA2NSBxLTE3LjI4IC05LjcyIC03LjU2IC0yMy4wNCBxMjMuMDQgLTQuMzIgMTQuNCAxMy42OCBaIiBmaWxsPSIjYzFkNWRlIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxjaXJjbGUgY3g9IjE5MiIgY3k9IjY1IiByPSI2LjEyIiBmaWxsPSIjMzdhOWI4IiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTTEzNyAxMjUgcTAgMTMgMTMgMTMgaDg1IHExMyAwIDEzIC0xMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjY4NDRlIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=","drive":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSIxMTciIHk9IjMyIiB3aWR0aD0iMTUyIiBoZWlnaHQ9IjEwMSIgcng9IjEyIiBmaWxsPSIjNjM3ZThiIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMTI0IiB5PSIzOCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI4OCIgcng9IjciIGZpbGw9IiNkYWU3ZWIiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIxMzYiIHk9IjQ4IiB3aWR0aD0iMTEzIiBoZWlnaHQ9IjYwIiByeD0iNyIgZmlsbD0iIzI4NGQ2MiIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjE0OSIgeT0iNjAiIHdpZHRoPSI1NCIgaGVpZ2h0PSIyMCIgcng9IjQiIGZpbGw9IiNlNGVmZjAiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNMTUyIDg4IGg2NSBNMTUyIDk1IGg0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGViOGMwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTEgMTEzIHYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWJiODY3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTggMTEzIHYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWJiODY3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMjUgMTEzIHYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWJiODY3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMzIgMTEzIHYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWJiODY3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMzkgMTEzIHYxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWJiODY3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEzMiIgY3k9IjQ2IiByPSIyLjQiIGZpbGw9IiNmNmY3ZTgiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyNTUiIGN5PSIxMTgiIHI9IjIuNCIgZmlsbD0iI2Y2ZjdlOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjwvc3ZnPgo=","headphones":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cGF0aCBkPSJNMTI5IDk3IFY3NyBhNjMgNjEgMCAwIDEgMTI2IDAgdjIwIE0xMzcgNzcgdi0zIGE1NSA1MiAwIDAgMSAxMTAgMCB2NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjg0ZDYyIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjExNyIgeT0iNzQiIHdpZHRoPSIyNSIgaGVpZ2h0PSI0NyIgcng9IjEwIiBmaWxsPSIjMzdhOWI4IiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMTM5IiB5PSI3NiIgd2lkdGg9IjE3IiBoZWlnaHQ9IjQyIiByeD0iNiIgZmlsbD0iIzRjNjg3OSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjI0MyIgeT0iNzQiIHdpZHRoPSIyNSIgaGVpZ2h0PSI0NyIgcng9IjEwIiBmaWxsPSIjMzdhOWI4IiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMjI5IiB5PSI3NiIgd2lkdGg9IjE3IiBoZWlnaHQ9IjQyIiByeD0iNiIgZmlsbD0iIzRjNjg3OSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0yNTggMTE4IHE0IDE4IDI2IDE4IGgyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjMwOSIgeT0iMTMyIiB3aWR0aD0iMTQiIGhlaWdodD0iOCIgcng9IjIiIGZpbGw9IiNlYmI4NjciIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48L3N2Zz4K","power":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI5NyIgeT0iMzUiIHdpZHRoPSIxODYiIGhlaWdodD0iMTAyIiByeD0iOSIgZmlsbD0iIzY4ODQ5MCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0xMDAgNDAgbDI3IC0xMyBoMTQzIGwxNiAxNSIgZmlsbD0iIzlmYjRiYyIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjEwOSIgeT0iNDUiIHdpZHRoPSIxMjEiIGhlaWdodD0iODAiIHJ4PSI4IiBmaWxsPSIjNDU2Mzc0IiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iMTY5IiBjeT0iODYiIHI9IjM0IiBmaWxsPSIjZjNmN2Y5IiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGNpcmNsZSBjeD0iMTY5IiBjeT0iODYiIHI9IjMwIiBmaWxsPSIjNjM3ZjkxIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMCAxNjkgODYpIj48cGF0aCBkPSJNMTY5IDg2IHEtMTYuMzIgLTkuMTggLTcuMTQgLTIxLjc2IHEyMS43NiAtNC4wOCAxMy42MDAwMDAwMDAwMDAwMDEgMTIuOTIgWiIgZmlsbD0iI2MxZDVkZSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSg3MiAxNjkgODYpIj48cGF0aCBkPSJNMTY5IDg2IHEtMTYuMzIgLTkuMTggLTcuMTQgLTIxLjc2IHEyMS43NiAtNC4wOCAxMy42MDAwMDAwMDAwMDAwMDEgMTIuOTIgWiIgZmlsbD0iI2MxZDVkZSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgxNDQgMTY5IDg2KSI+PHBhdGggZD0iTTE2OSA4NiBxLTE2LjMyIC05LjE4IC03LjE0IC0yMS43NiBxMjEuNzYgLTQuMDggMTMuNjAwMDAwMDAwMDAwMDAxIDEyLjkyIFoiIGZpbGw9IiNjMWQ1ZGUiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjE2IDE2OSA4NikiPjxwYXRoIGQ9Ik0xNjkgODYgcS0xNi4zMiAtOS4xOCAtNy4xNCAtMjEuNzYgcTIxLjc2IC00LjA4IDEzLjYwMDAwMDAwMDAwMDAwMSAxMi45MiBaIiBmaWxsPSIjYzFkNWRlIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjxnIHRyYW5zZm9ybT0icm90YXRlKDI4OCAxNjkgODYpIj48cGF0aCBkPSJNMTY5IDg2IHEtMTYuMzIgLTkuMTggLTcuMTQgLTIxLjc2IHEyMS43NiAtNC4wOCAxMy42MDAwMDAwMDAwMDAwMDEgMTIuOTIgWiIgZmlsbD0iI2MxZDVkZSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48Y2lyY2xlIGN4PSIxNjkiIGN5PSI4NiIgcj0iNS43OCIgZmlsbD0iIzM3YTliOCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjI0MiIgeT0iNTMiIHdpZHRoPSIzMSIgaGVpZ2h0PSIyMyIgcng9IjQiIGZpbGw9IiMyZDRkNjIiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyNDciIHk9IjU5IiB3aWR0aD0iMjAiIGhlaWdodD0iMTAiIHJ4PSIzIiBmaWxsPSIjYzBkMWQ0IiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMjQ2IiB5PSI5NSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjE2IiByeD0iMyIgZmlsbD0iIzIzM2U0YiIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0yNzggMTAwIHEzMiAxIDM5IDIxIGw4IDYgTTI3OCAxMDUgcTIzIDIgMzAgMjMgbDE0IDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2IxNzU0OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K","processor":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cGF0aCBkPSJNMTQxIDQ2IHYtNyBNMTQxIDExOSB2NyBNMTMyIDQ4IGgtOCBNMjUyIDQ4IGg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMjdkM2IiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE1MSA0NiB2LTcgTTE1MSAxMTkgdjcgTTEzMiA1NC43IGgtOCBNMjUyIDU0LjcgaDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EyN2QzYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTYxIDQ2IHYtNyBNMTYxIDExOSB2NyBNMTMyIDYxLjQgaC04IE0yNTIgNjEuNCBoOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTI3ZDNiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzEgNDYgdi03IE0xNzEgMTE5IHY3IE0xMzIgNjguMSBoLTggTTI1MiA2OC4xIGg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMjdkM2IiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE4MSA0NiB2LTcgTTE4MSAxMTkgdjcgTTEzMiA3NC44IGgtOCBNMjUyIDc0LjggaDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EyN2QzYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTkxIDQ2IHYtNyBNMTkxIDExOSB2NyBNMTMyIDgxLjUgaC04IE0yNTIgODEuNSBoOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTI3ZDNiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDEgNDYgdi03IE0yMDEgMTE5IHY3IE0xMzIgODguMiBoLTggTTI1MiA4OC4yIGg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMjdkM2IiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIxMSA0NiB2LTcgTTIxMSAxMTkgdjcgTTEzMiA5NC45IGgtOCBNMjUyIDk0LjkgaDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EyN2QzYiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjIxIDQ2IHYtNyBNMjIxIDExOSB2NyBNMTMyIDEwMS42IGgtOCBNMjUyIDEwMS42IGg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMjdkM2IiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIzMSA0NiB2LTcgTTIzMSAxMTkgdjcgTTEzMiAxMDguMzAwMDAwMDAwMDAwMDEgaC04IE0yNTIgMTA4LjMwMDAwMDAwMDAwMDAxIGg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMjdkM2IiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI0MSA0NiB2LTcgTTI0MSAxMTkgdjcgTTEzMiAxMTUgaC04IE0yNTIgMTE1IGg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhMjdkM2IiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMTMxIiB5PSI0NSIgd2lkdGg9IjEyMiIgaGVpZ2h0PSI3NCIgcng9IjYiIGZpbGw9IiM0ZGE4N2IiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIxNDMiIHk9IjUzIiB3aWR0aD0iOTciIGhlaWdodD0iNTciIHJ4PSI1IiBmaWxsPSIjYzRkOWRlIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMTU1IiB5PSI2MSIgd2lkdGg9IjczIiBoZWlnaHQ9IjQxIiByeD0iMyIgZmlsbD0iI2U2ZWVmMiIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0xNTcgOTQgSDIyNSBNMTY3IDcyIGgzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWNiOGM1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNDAgMTA2IGw5IDAgbC05IC04IFoiIGZpbGw9IiNlYmI4NjciIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K","ram":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI1MiIgeT0iNTciIHdpZHRoPSIyODIiIGhlaWdodD0iNTIiIHJ4PSI2IiBmaWxsPSIjNGRhODdiIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNTYiIHk9IjEwMCIgd2lkdGg9IjI3NCIgaGVpZ2h0PSIxMiIgcng9IjMiIGZpbGw9IiNlYmI4NjciIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNNjUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNNzUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNODUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNOTUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTA1IDEwMiB2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVhMDYxIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExNSAxMDIgdjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JlYTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTM1IDEwMiB2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVhMDYxIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE0NSAxMDIgdjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JlYTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTY1IDEwMiB2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVhMDYxIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3NSAxMDIgdjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JlYTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xODUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTk1IDEwMiB2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVhMDYxIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIwNSAxMDIgdjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JlYTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjI1IDEwMiB2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVhMDYxIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIzNSAxMDIgdjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JlYTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNDUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjU1IDEwMiB2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVhMDYxIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI2NSAxMDIgdjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JlYTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNzUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjg1IDEwMiB2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYmVhMDYxIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI5NSAxMDIgdjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2JlYTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0zMDUgMTAyIHY5IiBmaWxsPSJub25lIiBzdHJva2U9IiNiZWEwNjEiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIxOTkiIHk9IjEwMyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjkiIHJ4PSIyIiBmaWxsPSIjZThmMmVkIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iNjciIHk9IjY2IiB3aWR0aD0iMjciIGhlaWdodD0iMjgiIHJ4PSIzIiBmaWxsPSIjMjg0ZDYyIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMTAzIiB5PSI2NiIgd2lkdGg9IjI3IiBoZWlnaHQ9IjI4IiByeD0iMyIgZmlsbD0iIzI4NGQ2MiIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEzOSIgeT0iNjYiIHdpZHRoPSIyNyIgaGVpZ2h0PSIyOCIgcng9IjMiIGZpbGw9IiMyODRkNjIiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIxNzUiIHk9IjY2IiB3aWR0aD0iMjciIGhlaWdodD0iMjgiIHJ4PSIzIiBmaWxsPSIjMjg0ZDYyIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMjExIiB5PSI2NiIgd2lkdGg9IjI3IiBoZWlnaHQ9IjI4IiByeD0iMyIgZmlsbD0iIzI4NGQ2MiIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjI0NyIgeT0iNjYiIHdpZHRoPSIyNyIgaGVpZ2h0PSIyOCIgcng9IjMiIGZpbGw9IiMyODRkNjIiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyODMiIHk9IjY2IiB3aWR0aD0iMjciIGhlaWdodD0iMjgiIHJ4PSIzIiBmaWxsPSIjMjg0ZDYyIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTTczIDcxIGgxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODViMWJhIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTEwOSA3MSBoMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg1YjFiYSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNDUgNzEgaDE1IiBmaWxsPSJub25lIiBzdHJva2U9IiM4NWIxYmEiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTgxIDcxIGgxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODViMWJhIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIxNyA3MSBoMTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg1YjFiYSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNTMgNzEgaDE1IiBmaWxsPSJub25lIiBzdHJva2U9IiM4NWIxYmEiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjg5IDcxIGgxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODViMWJhIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==","scanner":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI4OSIgeT0iOTEiIHdpZHRoPSIyMDciIGhlaWdodD0iMzUiIHJ4PSI5IiBmaWxsPSIjODM5ZWFhIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHBhdGggZD0iTTk1IDg4IEwxNDEgNjMgSDI4NCBsMTMgMjkgWiIgZmlsbD0iI2NhZGJlMSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMTQgODggbDM0IC0xOSBoMTI0IGw5IDE5IFoiIGZpbGw9IiM3OGM0Y2EiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTE1IDc0IGwzMSAtNDUgaDEyOCBsMTAgMzQgSDE0NSBaIiBmaWxsPSIjZTRlYmVlIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE1NSA3MiBoNzUgbDE2IDEzIGgtMTA2IFoiIGZpbGw9IiNmZmZlZjgiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTYzIDc4IGg0NyBNMTQ2IDgzIGg2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRiNmJmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjgwIiBjeT0iMTA1IiByPSI0IiBmaWxsPSIjNGRhODdiIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PC9zdmc+Cg==","touchscreen":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI5NiIgeT0iMjYiIHdpZHRoPSIxNzciIGhlaWdodD0iMTExIiByeD0iMTIiIGZpbGw9IiMyODRkNjIiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIxMDYiIHk9IjM1IiB3aWR0aD0iMTU2IiBoZWlnaHQ9IjkyIiByeD0iOCIgZmlsbD0iI2E1ZDVkMyIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEyNyIgeT0iNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxOSIgcng9IjQiIGZpbGw9IiM2MWE5YmQiIHN0cm9rZT0iI2VhZjhmMSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIxNjAiIHk9IjUwIiB3aWR0aD0iMjIiIGhlaWdodD0iMTkiIHJ4PSI0IiBmaWxsPSIjZTliODcwIiBzdHJva2U9IiNlYWY4ZjEiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMTkzIiB5PSI1MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjE5IiByeD0iNCIgZmlsbD0iIzc0YWY4NiIgc3Ryb2tlPSIjZWFmOGYxIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEyNyIgeT0iNzkiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxOSIgcng9IjQiIGZpbGw9IiM2MWE5YmQiIHN0cm9rZT0iI2VhZjhmMSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIxNjAiIHk9Ijc5IiB3aWR0aD0iMjIiIGhlaWdodD0iMTkiIHJ4PSI0IiBmaWxsPSIjZTliODcwIiBzdHJva2U9IiNlYWY4ZjEiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMTkzIiB5PSI3OSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjE5IiByeD0iNCIgZmlsbD0iIzc0YWY4NiIgc3Ryb2tlPSIjZWFmOGYxIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0yNjkgMTI3IGwtMjIgLTE4IHEtNyAtNSAtMyAtMTEgcTUgLTUgMTEgMCBsNSA0IGwtMjMgLTI3IHEtNCAtNiAxIC05IHE1IC00IDkgMSBsMjYgMjcgbDcgLTIgcTEwIC0xIDE4IDggbDExIDE1IGwtMjIgMjMgWiIgZmlsbD0iI2YxY2I5YSIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIyNyA2MyBsLTcgLTcgTTIzNCA1NyB2LTkgTTIyMCA3NCBoLTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmY4ZGYiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K","usb":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODQgMTY0IiB3aWR0aD0iMzg0IiBoZWlnaHQ9IjE2NCI+CiA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Indhc2giIHgyPSIxIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ViZjRlZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y3ZWNkOCIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdHRlcm4gaWQ9ImRvdHMiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMyIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9Ii44NSIgZmlsbD0iIzc5OTg5MiIgb3BhY2l0eT0iLjMyIi8+PC9wYXR0ZXJuPjwvZGVmcz4KIDxyZWN0IHdpZHRoPSIzODQiIGhlaWdodD0iMTY0IiByeD0iMTUiIGZpbGw9InVybCgjd2FzaCkiLz48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMzcyIiBoZWlnaHQ9IjE1MiIgcng9IjExIiBmaWxsPSJ1cmwoI2RvdHMpIiBzdHJva2U9IiNiMGNhQzIiLz4KIDxlbGxpcHNlIGN4PSIxOTIiIGN5PSIxNDQiIHJ4PSIxMzIiIHJ5PSI4IiBmaWxsPSIjMzQ1ODZhIiBvcGFjaXR5PSIuMTIiLz48cmVjdCB4PSI3NCIgeT0iNDIiIHdpZHRoPSIyMzYiIGhlaWdodD0iODAiIHJ4PSIxNCIgZmlsbD0iIzdjOTZhNCIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjEwMyIgeT0iNjAiIHdpZHRoPSIxNzgiIGhlaWdodD0iNDUiIHJ4PSI3IiBmaWxsPSIjMjUzYjRkIiBzdHJva2U9IiMyMTQwNGIiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMTE2IiB5PSI3MiIgd2lkdGg9IjE1MiIgaGVpZ2h0PSIyMCIgcng9IjQiIGZpbGw9IiMzN2E5YjgiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cGF0aCBkPSJNMTMxIDc1IHYxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGFlN2UxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTEgNzUgdjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkYWU3ZTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3MSA3NSB2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RhZTdlMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTkxIDc1IHYxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGFlN2UxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMTEgNzUgdjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkYWU3ZTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTIzMSA3NSB2MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RhZTdlMSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjUxIDc1IHYxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGFlN2UxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9Ijg4IiBjeT0iODIiIHI9IjMiIGZpbGw9IiNlYWYzZWIiIHN0cm9rZT0iIzIxNDA0YiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48Y2lyY2xlIGN4PSIyOTYiIGN5PSI4MiIgcj0iMyIgZmlsbD0iI2VhZjNlYiIgc3Ryb2tlPSIjMjE0MDRiIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxwYXRoIGQ9Ik0xMzAgNTEgaDEyNSBNMTE1IDExMiBoMTUyIiBmaWxsPSJub25lIiBzdHJva2U9IiNhY2QwZDgiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K"};
+  const $=id=>document.getElementById(id);
+  const element=(tag,text='')=>Object.assign(document.createElement(tag),{textContent:text});
+  $('copy').addEventListener('click',async()=>{
+    const source=$('starter'), status=$('starter-copy-status');
+    const copied='Copied. Open the blank Google Doc and paste normally.';
+    try{
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html':new Blob(['<html><body>'+source.innerHTML+'</body></html>'],{type:'text/html'}),
+        'text/plain':new Blob([[...source.querySelectorAll('p')].map(p=>p.textContent).join('\n')],{type:'text/plain'})
+      })]);
+      status.textContent=copied;
+    }catch{
+      const selection=window.getSelection();
+      if(!selection){status.textContent='Select the Before text, then copy it manually.';return;}
+      const range=document.createRange();range.selectNodeContents(source);
+      source.focus();selection.removeAllRanges();selection.addRange(range);
+      try{if(document.execCommand('copy')){status.textContent=copied;return;}}catch{}
+      status.textContent='Starter selected. Press Ctrl+C or Command+C to copy, then paste into the blank Doc.';
+    }
+  });
+  $('checklist').addEventListener('change',()=>{
+    $('progress').textContent=$('checklist').querySelectorAll('input:checked').length+' of 5 checked';
+  });
+  const passages=[
+    'Our school set up a weather station beside the garden. Every morning, a different team recorded the temperature, checked the rain gauge, and wrote a short note about the sky. The first week was dry, but on Friday a steady rain moved in during lunch. By Monday, the soil was damp and the bean plants stood taller. Maya noticed that the plants near the fence had grown less than the plants in the middle of the garden. She asked whether the fence blocked some of the afternoon sunlight. To find out, her group decided to keep a separate chart. They would check each part of the garden at the same time, use the same ruler, and measure from the soil to the tallest leaf. Each student had a job. One held the ruler straight, one read the number, and one wrote it down. At the end of the month, they planned to make a graph and explain what the measurements could show. They also listed things they could not know for sure, such as how much water soaked into each patch of ground. Their teacher reminded them that careful notes matter most when the results are not what you expect. Instead of changing the numbers to match a guess, a good team keeps the numbers and asks a better question.',
+    'The school art club planned a small exhibit in the library. Students measured the tables on Monday and made a map so visitors could walk through without bumping into the displays. Jordan offered to prepare the signs. He used the same font on every card, but made the titles larger than the descriptions. A second group checked that each piece had the correct name beside it. Before opening the exhibit, everyone took one slow walk around the room. They looked for gaps, crooked cards, and cords that might get in the way. One shelf looked crowded, so the class moved three drawings to a quieter corner by the window. This made it easier to see the details in each picture. On Thursday, younger students came to visit. They pointed out colors, patterns, and shapes that the art club had not noticed. A few visitors asked why one drawing was unfinished. The artist explained that the pencil lines showed how the picture was planned before the color went on. After the visit, the team wrote down what worked well and what they would move next time. When the exhibit closed, each student took home a piece of art and one note from a visitor. The students decided that the notes were the best part of the whole project.'
+  ];
+  const duration=180000;
+  let running=false, began=0, interval=0, index=-1;
+  function updateClock(){
+    const remaining=Math.max(0,Math.ceil((began+duration-performance.now())/1000));
+    $('clock').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
+    if(!remaining)finishTyping();
+  }
+  function errorsForPrefix(actual,reference){
+    let prev=Array.from({length:reference.length+1},(_,i)=>i);
+    for(let i=1;i<=actual.length;i++){
+      const row=[i];
+      for(let j=1;j<=reference.length;j++) row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+Number(actual[i-1]!==reference[j-1]));
+      prev=row;
+    }
+    return Math.min(...prev);
+  }
+  function finishTyping(){
+    if(!running)return;
+    running=false;clearInterval(interval);
+    const minutes=Math.max(1000,Math.min(duration,performance.now()-began))/60000;
+    const written=$('typed').value.trimEnd(), errors=errorsForPrefix(written,passages[index]), correct=written.length-errors;
+    const wpm=Math.round(correct/5/minutes);
+    const accuracy=written.length?Math.round(100*correct/written.length):0;
+    $('typed').readOnly=true;$('stop-typing').hidden=true;
+    $('start-typing').hidden=false;$('start-typing').textContent='Try the next passage';
+    $('typing-result').textContent=written.length?wpm+' corrected WPM · '+accuracy+'% accuracy. '+(accuracy<95?'Try slowing down for punctuation and capitals.':'Try again and aim for the same accuracy at a steady pace.'):'No text entered. Start another drill when you’re ready.';
+    $('typing-result').hidden=false;
+  }
+  $('start-typing').addEventListener('click',()=>{
+    if(running)return;
+    index=(index+1)%passages.length;
+    $('passage').textContent=passages[index];$('typed').maxLength=passages[index].length+200;
+    $('typed').value='';$('typed').readOnly=false;
+    $('typing-area').hidden=false;$('typing-result').hidden=true;
+    $('start-typing').hidden=true;$('stop-typing').hidden=false;
+    running=true;began=performance.now();updateClock();interval=setInterval(updateClock,200);
+    $('typed').focus();
+  });
+  $('stop-typing').addEventListener('click',finishTyping);
+  for(const type of ['paste','drop']) $('typed').addEventListener(type,e=>e.preventDefault());
+  $('typed').addEventListener('beforeinput',e=>{
+    if(['insertFromPaste','insertFromDrop'].includes(e.inputType)||!running||performance.now()-began>=duration)e.preventDefault();
+  });
+  const quiz=[
+    ['Several parts attach to one large board inside the computer, so they can communicate. What is that board called?','Motherboard',['Power supply','Graphics card','Solid-state drive'],'The motherboard connects the processor, memory, storage, and other components.'],
+    ['A sensor collects numbers. Which part follows the instructions to calculate their average?','CPU',['RAM','Monitor','Keyboard'],'The CPU runs instructions, including calculations. Storage and memory hold data, but they do not run the instructions.'],
+    ['Which component normally loses the information it holds when a computer completely loses power?','RAM',['Solid-state drive','Hard drive','USB flash drive'],'RAM is temporary working memory. Files saved to a drive normally stay there without power.'],
+    ['Which upgrade gives you more room for videos you want to keep after shutting the computer down?','A larger SSD',['More RAM','A faster CPU','A larger monitor'],'An SSD stores files even when power is off. RAM is for work in progress.'],
+    ['Which component supplies the electrical power a desktop computer’s internal parts need?','Power supply',['CPU cooler','Solid-state drive','Network card'],'The power supply converts electricity from the outlet into power the computer parts can use.'],
+    ['A student uses a scanner to bring a paper drawing into a computer. Is the scanner providing input or output?','Input',['Output','Both in this example','Neither'],'The drawing is going into the computer, so this use of the scanner is input.'],
+    ['A student listens to an online lesson through headphones. What are the headphones doing?','Sending output to the student',['Sending input to the computer','Storing audio permanently','Running the lesson’s instructions'],'Sound is leaving the computer for the listener. That is output.'],
+    ['A student wants to plug in a wired USB keyboard. Which place should they check first?','A matching USB port',['An Ethernet port','An HDMI port','A headphone jack'],'USB keyboards need a matching USB connection. HDMI is for digital display signals and can also carry sound.'],
+    ['Which component helps move heat away from a processor so it can keep working safely?','A heat sink and fan',['A flash drive','A network cable','A speaker'],'A heat sink spreads heat away from the processor; a fan helps move warm air away.'],
+    ['On a touchscreen, which pair shows both directions of information?','Displaying a menu and receiving a tap',['Displaying two pictures','Storing two files','Receiving two taps'],'Displaying a menu is output. Reading a tap is input. A touchscreen can do both.']
+  ];
+  function shuffled(items){
+    const a=[...items];
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+    return a;
+  }
+  const parts=[
+    ['board','Motherboard','Broad green board with multiple long slots, one square socket, and connectors along its side.'],
+    ['processor','CPU','Small square chip with a metal top and contacts around its edges.'],
+    ['ram','RAM','Long thin circuit board with a row of chips and a notched gold contact edge.'],
+    ['drive','Solid-state drive','Slim rectangular storage enclosure with a flat front and a row of contacts at one edge.'],
+    ['power','Power supply','Metal box with a large fan grille, a three-prong socket, and wires coming from its side.'],
+    ['scanner','Scanner','Wide device with a hinged lid, a glass bed, and a sheet of paper lying flat.'],
+    ['headphones','Headphones','Two padded earcups connected by an arch over the top, with an audio cable.'],
+    ['usb','USB port','Wide rectangular socket with a blue insert and a row of metal contacts.'],
+    ['cooler','Heat sink and fan','Fan above stacked metal fins and looped heat pipes.'],
+    ['touchscreen','Touchscreen','Panel displaying a grid of icons with a fingertip touching one of them.']
+  ].map(([id,name,alt],i)=>({id,name,alt,lesson:quiz[i][3]}));
+  function partImage(part){
+    const img=element('img');img.src=pictureAssets[part.id];img.alt=part.alt;img.width=384;img.height=164;img.loading='lazy';return img;
+  }
+  const extra='Webcam';
+  let rounds=[], bank=[], picks=new Map(), position=0;
+  const currentPart=()=>rounds[position];
+  function selectPicture(pos,focus=true){
+    position=Math.max(0,Math.min(rounds.length-1,pos));paintMatch();
+    if(focus)$('parts-number').focus();
+  }
+  function paintMatch(){
+    const item=currentPart(), selected=picks.get(item.id);
+    $('parts-count').textContent=picks.size+' of '+rounds.length+' matched';
+    $('parts-meter').value=picks.size;
+    $('parts-number').textContent='Picture '+(position+1)+' of '+rounds.length;
+    $('parts-image').alt=item.alt;$('parts-image').src=pictureAssets[item.id];
+    $('parts-selected').textContent=selected?'Your match: '+selected:'No match selected.';
+    $('parts-clear').disabled=!selected;
+    $('parts-prev').disabled=position===0;$('parts-next').disabled=position===rounds.length-1;
+    $('parts-check').disabled=picks.size!==rounds.length;
+    $('parts-finish-note').textContent=picks.size===rounds.length?'All pictures matched. Ready to see your score?':'Match all '+rounds.length+' pictures to check your answers.';
+    const jumps=$('parts-jump');jumps.replaceChildren();
+    rounds.forEach((part,i)=>{
+      const b=element('button',String(i+1));b.type='button';
+      const used=picks.has(part.id);b.dataset.matched=String(used);
+      b.setAttribute('aria-label','Picture '+(i+1)+(used?', matched':', not matched'));
+      if(i===position)b.setAttribute('aria-current','step');
+      b.addEventListener('click',()=>selectPicture(i));jumps.append(b);
+    });
+    const list=$('parts-bank');list.replaceChildren();
+    bank.forEach(term=>{
+      const usedBy=rounds.findIndex(part=>picks.get(part.id)===term);
+      const b=element('button',term);b.type='button';
+      b.setAttribute('aria-pressed',String(selected===term));
+      b.disabled=usedBy!==-1 && usedBy!==position;
+      if(b.disabled)b.append(element('small','Picture '+(usedBy+1)));
+      b.addEventListener('click',()=>{
+        picks.set(item.id,term);paintMatch();
+        $('parts-announcement').textContent=term+' matched to picture '+(position+1)+'.';
+        [...$('parts-bank').children].find(choice=>choice.getAttribute('aria-pressed')==='true')?.focus();
+      });
+      list.append(b);
+    });
+  }
+  function newMatch(focus=false){
+    rounds=shuffled(parts);bank=shuffled([...parts.map(p=>p.name),extra]);picks=new Map();
+    $('parts-play').hidden=false;$('parts-results').hidden=true;selectPicture(0,focus);
+  }
+  $('parts-prev').addEventListener('click',()=>selectPicture(position-1));
+  $('parts-next').addEventListener('click',()=>selectPicture(position+1));
+  $('parts-clear').addEventListener('click',()=>{
+    picks.delete(currentPart().id);paintMatch();$('parts-number').focus();
+    $('parts-announcement').textContent='Match cleared.';
+  });
+  $('parts-check').addEventListener('click',()=>{
+    if(picks.size!==rounds.length)return;
+    const correct=rounds.filter(part=>picks.get(part.id)===part.name).length;
+    $('parts-score').textContent=correct===rounds.length?'Perfect match! '+correct+' out of '+rounds.length+'.':correct+' out of '+rounds.length+' matched correctly.';
+    $('parts-extra').textContent='The extra term was '+extra+'.';
+    const review=$('parts-review');review.replaceChildren();
+    for(const [i,part] of rounds.entries()){
+      const li=element('li'), got=picks.get(part.id), ok=got===part.name; li.dataset.ok=String(ok);
+      li.append(partImage(part),element('strong',(i+1)+'. '+part.name+(ok?' ✓':'')));
+      if(!ok)li.append(element('p','Your match: '+got));
+      li.append(element('p',part.lesson));review.append(li);
+    }
+    $('parts-play').hidden=true;$('parts-results').hidden=false;$('parts-result-title').focus();
+  });
+  $('parts-replay').addEventListener('click',()=>newMatch(true));
+  newMatch();
+  const shortcutPractice=[
+    ['You highlighted a URL in Chrome’s address bar. You want to use the same URL somewhere else without changing this tab. Which shortcut copies it?', 'Ctrl+C',['Ctrl+X','Ctrl+V','Ctrl+F'],'Copy puts a duplicate of the selected text on the clipboard without removing it.'],
+    ['Your cursor is in an editable text box with an old event description. You want to highlight all the text in that box at once. Which shortcut should you use?', 'Ctrl+A',['Ctrl+C','Ctrl+Z','Ctrl+B'],'Select all highlights the contents of the focused text box so you can replace them.'],
+    ['A short quote is already on your clipboard. You opened a Google Doc and put the cursor after a colon. Which shortcut puts the quote there?', 'Ctrl+V',['Ctrl+C','Ctrl+A','Ctrl+X'],'Paste inserts the clipboard contents at the cursor.'],
+    ['A highlighted paragraph is in the wrong section. You want to remove it from that spot and keep it ready to paste. Which shortcut should you use first?', 'Ctrl+X',['Ctrl+C','Ctrl+Z','Ctrl+F'],'Cut removes the highlighted text and places it on the clipboard so you can move it.'],
+    ['You accidentally pasted an extra line in Google Docs. Which shortcut immediately removes the effect of that last edit?', 'Ctrl+Z',['Ctrl+A','Ctrl+X','Ctrl+P'],'Undo reverses your last editing action.'],
+    ['The student handbook is open in Chrome. Which shortcut brings up a search box to locate the word “schedule” on this page?', 'Ctrl+F',['Ctrl+P','Ctrl+B','Ctrl+Z'],'Find searches for matching text on your current Chrome page.'],
+    ['A due date is selected in Google Docs. You want its letters to look thicker without changing the font or wording. Which shortcut should you use?', 'Ctrl+B',['Ctrl+F','Ctrl+C','Ctrl+A'],'Bold toggles a heavier type weight for the selected text.'],
+    ['A class calendar is open in Chrome. Which shortcut opens the options to print the page?', 'Ctrl+P',['Ctrl+Z','Ctrl+V','Ctrl+F'],'Print opens the browser’s print dialog.']
+  ];
+  const digitalPractice=[
+    {label:'Using AI for school',items:[
+      ['Your teacher allows AI to quiz you on vocabulary but says you must answer the worksheet yourself. Which choice follows those directions?', 'Practice with an AI quiz, then answer the worksheet in your own words.', ['Copy AI’s worksheet answers.','Let AI complete the first half of the worksheet.','Use AI answers but write your name under them.'],'Use AI only in the way your teacher allows. A practice quiz helps you learn; copying replaces your work.'],
+      ['AI tells you that a certain animal is native to Alabama. How can you check before putting that claim on a poster?', 'Look it up in a trustworthy source such as a wildlife agency’s guide.', ['Use the claim because AI wrote a long explanation.','Trust it if a second chat gives the same reply.','Pick the answer that sounds most interesting.'],'A reliable reference can confirm whether the claim is true. AI can make mistakes or repeat them.'],
+      ['You want help writing directions for a party invitation. What should you leave out of an AI prompt?', 'Your home address and phone number.', ['The kind of tone you want.','The number of sentences you need.','Whether the wording should be formal or casual.'],'Keep personal information private. Use a placeholder such as “the event location” when you ask for help.'],
+      ['You don’t understand a word problem. Your teacher permits AI help but wants you to solve it. What should you ask AI to do?', 'Show a similar example, then work out your own problem.', ['Answer your exact problem so you can copy it.','Write down a made-up result that looks right.','Complete the whole assignment without explaining it.'],'A similar example can teach you a method. The work you turn in should still show your own thinking.']
+    ]},
+    {label:'Social media & online presence',items:[
+      ['A friend deleted an embarrassing public post. Why might someone still be able to see it later?', 'Someone may have saved or shared a copy.', ['A deleted post becomes your profile picture.','Every platform keeps all deleted posts visible forever.','People can only see it if your friend writes the same post again.'],'A digital footprint is the trace your activity can leave. Deleting the original doesn’t erase copies other people made.'],
+      ['You want to share a group selfie from a field trip. What is a respectful first step?', 'Ask the people in the picture if they’re okay with it being shared.', ['Post it first and see if anyone complains.','Tag everyone so they know after it’s posted.','Assume everyone who smiled gave permission to post it.'],'Agreeing to be in a picture is not the same as agreeing to share it online. Ask before posting.'],
+      ['A new app asks to show your exact location on a public profile. What is the safer choice?', 'Keep exact location off and review who can see your profile.', ['Turn it on whenever you leave home.','Share it if the app says many people use that setting.','Turn it on but don’t write your address in your profile.'],'Check who can see your information. A location setting can show where you are even if you never type an address.'],
+      ['An account you don’t recognize messages you a prize link and asks for your password. How should you handle it?', 'Don’t click or reply. Report or block it, and tell a trusted adult.', ['Enter your password if the message uses your first name.','Open the link to see if the prize looks real.','Forward it to friends to see who wins.'],'Unexpected links and requests for passwords are warning signs. A trusted adult can help you report the message safely.']
+    ]}
+  ];
+  function wireQuiz({questionId,gradeId,retryId,resultId,prefix,items,groups}){
+    const questions=$(questionId), result=$(resultId);
+    let rows=[];
+    function buildQuiz(){
+      questions.replaceChildren();
+      let i=0;
+      rows=(groups||[{items}]).flatMap(({label,items:bank})=>{
+        const region=label?element('section'):questions;
+        if(label){region.className='prep-quiz-group';region.append(element('h3',label));questions.append(region);}
+        return shuffled(bank).map(([prompt,answer,choices,explanation,illustration])=>{
+          const number=i++;
+          const group=element('fieldset');group.className='question';
+          group.append(element('legend',(number+1)+'. '+prompt));
+          if(illustration){const picture=element('figure');picture.append(partImage(illustration));group.append(picture);}
+          for(const option of shuffled([answer,...choices])){
+            const label=element('label');label.className='option';
+            const input=element('input');input.type='radio';input.name=prefix+number;input.value=option;
+            label.append(input,element('span',option));group.append(label);
+          }
+          const feedback=element('p');feedback.className='prep-feedback';feedback.hidden=true;group.append(feedback);
+          region.append(group);return {group,feedback,answer,explanation};
+        });
+      });
+      result.textContent='';
+    }
+    $(gradeId).addEventListener('click',()=>{
+      let correct=0, unanswered=0;
+      for(const row of rows){
+        const chosen=row.group.querySelector('input:checked');
+        if(!chosen){unanswered++;row.feedback.textContent='Not answered yet.';row.feedback.dataset.result='missed';}
+        else if(chosen.value===row.answer){correct++;row.feedback.textContent='Correct. '+row.explanation;row.feedback.dataset.result='correct';}
+        else{row.feedback.textContent='Review: '+row.answer+'. '+row.explanation;row.feedback.dataset.result='missed';}
+        row.feedback.hidden=false;
+      }
+      result.textContent=correct+' of '+rows.length+' correct.'+(unanswered?' '+unanswered+' unanswered.':'')+' Check the feedback below each question.';
+      result.focus();
+    });
+    $(retryId).addEventListener('click',()=>{
+      buildQuiz();questions.querySelector('input')?.focus();
+    });
+    buildQuiz();
+  }
+  wireQuiz({questionId:'questions',gradeId:'grade',retryId:'retry',resultId:'quiz-result',prefix:'q',items:quiz.map((q,i)=>[...q,parts[i]])});
+  wireQuiz({questionId:'shortcut-questions',gradeId:'shortcut-grade',retryId:'shortcut-retry',resultId:'shortcut-result',prefix:'shortcut-',items:shortcutPractice});
+  wireQuiz({questionId:'digital-questions',gradeId:'digital-grade',retryId:'digital-retry',resultId:'digital-result',prefix:'digital-',groups:digitalPractice});
+})();
+
+</script>
+</body></html>
