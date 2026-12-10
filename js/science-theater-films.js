@@ -71,7 +71,7 @@ const scienceTheaterFilms = [
     grade: "Grades 6–8",
     description: "Follow blue whales, spinner dolphins, and deep-sea fish to see how food webs connect sunlit surface waters to the ocean depths.",
     chapter: { label: "8th Grade · Chapter 6: A Survey of the Seas", url: "grade-8.html#chapter-6" },
-    previewNote: "Includes a dolphin chase, seabirds feeding on a carcass (30:29), and discussion of shark finning (around 38:00). At 24:07, the narrator describes the chimaera as an ancient relative of sharks. At 28:36, he says some deep-sea reefs may be 40,000 years old.",
+    previewNote: "Includes a dolphin chase, seabirds feeding on a carcass (30:29), and discussion of shark finning (around 38:00). At 24:07, the narrator describes the chimaera as an ancient relative of sharks. Discernment at 28:36: The narrator says some deep-sea reefs may be 40,000 years old. In this classroom, we take a young-earth Christian view: based on our reading of the Bible’s account, we believe Earth is no more than 10,000 years old.",
     scene: {
       title: "Life in the Deep Ocean",
       url: "https://www.youtube.com/watch?v=9FqwhW0B3tY&t=1084s",
