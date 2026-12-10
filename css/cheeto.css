@@ -1,0 +1,117 @@
+/* =========================================================
+   Cheeto the leopard gecko — shared look
+   Used by: the homepage Cheeto card, Cheeto's page,
+   and the little visits on other pages (js/cheeto/cheeto-visits.js).
+   ========================================================= */
+
+/* ---------- The drawing (js/cheeto/cheeto-art.js) ---------- */
+.ch-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ch-svg * { vector-effect: non-scaling-stroke; }
+.ch-shadow { fill: rgba(40, 28, 10, 0.22); }
+.ch-body, .ch-headshape, .ch-tail-shape { fill: #f2c14e; stroke: #6b4513; stroke-width: 2; stroke-linejoin: round; }
+.ch-belly { fill: #f8ecd0; }
+.ch-spots circle { fill: #3b2a17; }
+.ch-band { fill: none; stroke: #3b2a17; stroke-width: 4; stroke-linecap: round; opacity: 0.85; }
+.ch-leg path { fill: none; stroke: #e2ab38; stroke-width: 7; stroke-linecap: round; }
+.ch-leg .ch-toes { stroke: #c98d24; stroke-width: 2.2; }
+.ch-far .ch-leg path { stroke: #c99530; }
+.ch-near .ch-leg path:first-child { stroke: #f0bd48; }
+.ch-jaw { fill: none; stroke: #e7b03f; stroke-width: 2; }
+.ch-mouth { fill: none; stroke: #6b4513; stroke-width: 2; stroke-linecap: round; }
+.ch-nostril { fill: #6b4513; }
+.ch-eye { fill: #6d736d; stroke: #3b2a17; stroke-width: 1.5; }
+.ch-pupil { fill: #111; }
+.ch-glint { fill: #fff; }
+.ch-lid { fill: #e7b03f; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); }
+.ch-tongue { fill: #e5707b; opacity: 0; }
+.ch-yawn path { fill: #e5707b; stroke: #6b4513; stroke-width: 1.5; }
+.ch-yawn { opacity: 0; }
+.ch-chirp path { stroke: #2e7d4a; stroke-width: 3; stroke-linecap: round; }
+.ch-chirp { opacity: 0; }
+
+/* Parts that move. SVG parts turn around fixed points on the drawing. */
+.ch-tail { transform-box: fill-box; transform-origin: 100% 35%; }
+.ch-head { transform-box: fill-box; transform-origin: 0% 85%; }
+.ch-leg  { transform-box: fill-box; transform-origin: 50% 0; }
+.ch-chirp { transform-box: fill-box; transform-origin: 0 50%; }
+
+/* Moves (CheetoArt.play adds ch-do-NAME for a moment) */
+.ch-do-blink .ch-lid { animation: ch-blink 0.3s ease-in-out; }
+@keyframes ch-blink { 0%, 100% { transform: scaleY(0); } 45%, 60% { transform: scaleY(1); } }
+
+.ch-do-lick .ch-tongue { animation: ch-lick 0.8s ease-in-out; }
+@keyframes ch-lick { 0%, 100% { opacity: 0; transform: translateX(-6px); } 20%, 40%, 70% { opacity: 1; transform: translateX(0); } 30%, 60% { opacity: 1; transform: translateX(-3px) translateY(1px); } }
+
+.ch-do-wag .ch-tail { animation: ch-wag 1.3s ease-in-out; }
+@keyframes ch-wag { 0%, 100% { transform: rotate(0); } 10%, 30%, 50%, 70% { transform: rotate(7deg); } 20%, 40%, 60%, 80% { transform: rotate(-7deg); } }
+
+.ch-do-look .ch-head { animation: ch-look 1.8s ease-in-out; }
+@keyframes ch-look { 0%, 100% { transform: rotate(0); } 25%, 45% { transform: rotate(-9deg); } 60%, 80% { transform: rotate(6deg); } }
+
+.ch-do-yawn .ch-head { animation: ch-yawn-head 1.5s ease-in-out; }
+.ch-do-yawn .ch-yawn { animation: ch-yawn 1.5s ease-in-out; }
+.ch-do-yawn .ch-lid { animation: ch-yawn-lid 1.5s ease-in-out; }
+@keyframes ch-yawn-head { 0%, 100% { transform: rotate(0); } 30%, 70% { transform: rotate(-12deg); } }
+@keyframes ch-yawn { 0%, 15%, 85%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+@keyframes ch-yawn-lid { 0%, 15%, 85%, 100% { transform: scaleY(0); } 30%, 70% { transform: scaleY(0.8); } }
+
+.ch-do-bob .ch-head { animation: ch-bob 0.9s ease-in-out; }
+@keyframes ch-bob { 0%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(4px); } 50% { transform: translateY(-2px); } }
+
+.ch-do-chirp .ch-chirp { animation: ch-chirp 0.9s ease-out; }
+@keyframes ch-chirp { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.3); } }
+
+/* Walking: legs step in pairs, body sways a little */
+.ch-walking .ch-leg-a { animation: ch-step 0.42s ease-in-out infinite; }
+.ch-walking .ch-leg-b { animation: ch-step 0.42s ease-in-out infinite reverse; }
+.ch-walking .ch-tail { animation: ch-sway 0.84s ease-in-out infinite; }
+.ch-running .ch-leg-a { animation-duration: 0.22s; }
+.ch-running .ch-leg-b { animation-duration: 0.22s; }
+.ch-running .ch-tail { animation-duration: 0.44s; }
+@keyframes ch-step { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+@keyframes ch-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-svg *, .ch-svg { animation-duration: 0.01s !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---------- Homepage card ---------- */
+.cheeto-home { padding: 8px 0 26px; }
+.cheeto-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; align-items: stretch;
+  background: var(--white, #fff); border: 3px solid #b5772b; border-radius: var(--radius, 18px); box-shadow: var(--shadow); overflow: hidden; }
+.cheeto-card-tank { position: relative; min-height: 230px; background: #2d332e; cursor: pointer; border: 0; padding: 0; display: block; width: 100%; font: inherit; color: inherit; text-align: left; }
+.cheeto-card-tank:focus-visible { outline: 4px solid var(--yellow, #f5c431); outline-offset: -4px; }
+.cheeto-card-tank .ck-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cheeto-card-tank .ck-gecko { position: absolute; left: 26%; bottom: 3%; width: 40%; transition: left 1.6s ease-in-out; }
+.cheeto-card-tank .ck-gecko.ck-flip .ch-svg { transform: scaleX(-1); }
+.cheeto-card-tank .ck-tap { position: absolute; left: 12px; top: 10px; background: rgba(0, 0, 0, 0.55); color: #fff; font-weight: 800; font-size: 0.82rem; padding: 3px 10px; border-radius: 999px; }
+.cheeto-card-body { padding: clamp(18px, 3vw, 30px); display: flex; flex-direction: column; gap: 10px; background: linear-gradient(180deg, #fff8e8, #fff); }
+.cheeto-card-body h2 { margin: 0; color: #7a4a12; }
+.cheeto-card-body p { margin: 0; }
+.cheeto-days { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; background: #f5c431; color: #3b2a07; font-weight: 800; border-radius: 999px; padding: 4px 14px; font-size: 0.95rem; }
+.cheeto-say { min-height: 3.2em; font-style: italic; color: var(--muted, #5c6a60); }
+.cheeto-card-body .btn { align-self: flex-start; margin-top: auto; background: #b5772b; border-color: #b5772b; }
+.cheeto-card-body .btn:hover { background: #7a4a12; border-color: #7a4a12; }
+@media (max-width: 760px) {
+  .cheeto-card { grid-template-columns: 1fr; }
+  .cheeto-card-tank { min-height: 200px; }
+}
+
+/* ---------- Visits on other pages ---------- */
+.cheeto-visit { position: fixed; z-index: 60; width: 150px; pointer-events: auto; cursor: pointer; border: 0; padding: 0; background: none; }
+.cheeto-visit:focus-visible { outline: 3px solid var(--yellow, #f5c431); border-radius: 12px; }
+.cheeto-visit .ch-svg { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25)); }
+.cheeto-visit.cv-flip .ch-svg { transform: scaleX(-1); }
+.cheeto-visit-say { position: fixed; z-index: 61; background: #fff; color: #222a24; border: 2px solid #b5772b; border-radius: 14px; padding: 6px 12px; font-weight: 700; font-size: 0.92rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18); max-width: 240px; pointer-events: none; }
+@media (max-width: 600px) { .cheeto-visit { width: 110px; } }
+@media print { .cheeto-visit, .cheeto-visit-say { display: none !important; } }
+
+/* ---------- Cheeto's tank in the drawn classroom (index.html .classroom) ---------- */
+/* Homepage classroom layout: Cheeto's tank sits by the left wall, and the
+   volcano moves onto the counter in front of Mr. Watford. (Only index.html
+   loads this file, so other pages are not affected.) */
+.hotspot.terrarium { left: 2%; top: 54.5%; width: 20%; z-index: 4; }
+.hotspot.terrarium .badge { top: -12%; }
+.classroom .hotspot.volcano { left: 38%; top: 53%; width: 18%; z-index: 6; }
+.hotspot.terrarium .ch-svg, .hotspot.terrarium .tr-gecko svg { overflow: visible; }

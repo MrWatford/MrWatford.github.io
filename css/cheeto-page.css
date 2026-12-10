@@ -1,0 +1,79 @@
+/* =========================================================
+   Cheeto's Corner page (cheeto/index.html)
+   ========================================================= */
+.cp-hero { padding: 34px 0 14px; text-align: center;
+  background: radial-gradient(ellipse at 50% 0, #fff1cc 0, rgba(255, 241, 204, 0) 70%); }
+.cp-hero h1 { margin: 2px 0 6px; color: #7a4a12; font-size: clamp(2.2rem, 6vw, 3.4rem); }
+.cp-kicker { margin: 0; font-weight: 800; color: #b5772b; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.9rem; }
+.cp-lead { margin: 0 auto 12px; max-width: 620px; font-size: 1.15rem; }
+.cp-hero .cheeto-days { margin: 0 auto; }
+
+.cp-tank-wrap { margin-top: 14px; }
+.cp-tank-panel { border-color: #b5772b; }
+.cp-tank-panel .panel-head { background: #8a5a26; }
+.cp-tip { margin-top: 0; }
+
+/* The tank */
+.tk-stage { position: relative; border-radius: 14px; overflow: hidden; background: #f3ead6;
+  box-shadow: inset 0 -18px 0 #e8dcc0; padding: 6px 6px 18px; }
+.tk-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.tk-hit { cursor: pointer; outline: none; }
+.tk-hit:focus-visible { filter: drop-shadow(0 0 4px #f5c431) drop-shadow(0 0 4px #f5c431); }
+.tk-gecko { -webkit-tap-highlight-color: transparent; }
+
+/* Lamps and night */
+.tk-light { transition: opacity 0.6s ease; }
+.tk-bulb { transition: opacity 0.4s ease; }
+.tk-lamp1-off .tk-light-1, .tk-lamp1-off #tk-lamp-1 .tk-bulb { opacity: 0; }
+.tk-lamp2-off .tk-light-2, .tk-lamp2-off #tk-lamp-2 .tk-bulb { opacity: 0; }
+.tk-night { opacity: 0; pointer-events: none; transition: opacity 0.9s ease; }
+.tk-is-night .tk-night { opacity: 0.5; }
+.tk-lamp { transition: transform 0.2s ease; }
+
+/* Little touches */
+.tk-plant { transform-box: fill-box; transform-origin: 50% 100%; }
+.tk-rustle { animation: tk-rustle 0.9s ease-in-out; }
+@keyframes tk-rustle { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(6deg); } 40%, 80% { transform: rotate(-6deg); } }
+.tk-ripple { opacity: 0; }
+.tk-drinking .tk-ripple { animation: tk-ripple 0.85s ease-out 2; }
+@keyframes tk-ripple { 0% { opacity: 1; transform: scale(0.6); } 100% { opacity: 0; transform: scale(1.6); } }
+.tk-ripple { transform-box: fill-box; transform-origin: center; }
+.tk-needle { transform-box: view-box; transform-origin: 890px 190px; transform: rotate(38deg); transition: transform 0.6s ease; }
+.tk-lamp1-off.tk-lamp2-off .tk-needle { transform: rotate(-30deg); }
+.tk-thermo-go .tk-needle { animation: tk-needle 1.2s ease-in-out; }
+@keyframes tk-needle { 0% { transform: rotate(-60deg); } 60% { transform: rotate(50deg); } }
+.tk-wiggle path { transform-box: fill-box; transform-origin: center; animation: tk-wiggle 0.35s ease-in-out infinite alternate; }
+@keyframes tk-wiggle { from { transform: scaleX(0.85) rotate(-6deg); } to { transform: scaleX(1.05) rotate(6deg); } }
+
+.tk-say { min-height: 3.4em; margin: 14px 0 10px; padding: 10px 16px; border-radius: 12px; background: var(--caption, rgba(34,36,38,0.9)); color: #fff; font-weight: 700; }
+.tk-say-pop { animation: tk-pop 0.35s ease-out; }
+@keyframes tk-pop { from { transform: translateY(4px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+.tk-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.tk-buttons .btn:first-child { background: #b5772b; border-color: #b5772b; }
+.tk-buttons .btn:first-child:hover { background: #7a4a12; border-color: #7a4a12; }
+
+/* Sections */
+.cp-section { margin-top: 34px; }
+.cp-h2 { text-align: center; color: #7a4a12; margin-bottom: 8px; }
+.cp-h3 { font-size: 1.1rem; color: var(--green-900); }
+.cp-sub { text-align: center; color: var(--muted); margin-top: 0; }
+.cp-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.cp-part { background: #fff; border: 2px solid #ecd9b8; border-radius: 16px; padding: 14px 16px; box-shadow: var(--shadow); }
+.cp-part > span { font-size: 1.8rem; }
+.cp-part h3 { margin: 4px 0; font-size: 1.1rem; color: #7a4a12; }
+.cp-part p { margin: 0; font-size: 0.98rem; }
+
+.cp-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.cp-fact { margin: 0; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.cp-fact img { width: 100%; height: 220px; object-fit: cover; display: block; background: #eee; }
+.cp-fact figcaption { padding: 12px 16px 16px; }
+.cp-fact h3 { margin: 0 0 4px; color: #7a4a12; font-size: 1.15rem; }
+.cp-fact p { margin: 0; }
+
+.cp-credits { font-size: 0.88rem; color: var(--muted); margin-bottom: 30px; }
+.cp-credits ul { padding-left: 1.2em; margin: 6px 0; }
+
+@media (max-width: 600px) {
+  .tk-stage { padding: 3px 3px 10px; border-radius: 10px; }
+  .tk-buttons .btn { flex: 1 1 100%; }
+}
