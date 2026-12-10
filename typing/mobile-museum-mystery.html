@@ -8,21 +8,49 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=sg2">
-  <link rel="stylesheet" href="../css/doc-challenge.css?v=7">
-  <style>
-  .final-content{display:grid;gap:1.15rem;padding-block:1.4rem}
-  .final-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
-  .final-preview{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-height:26rem;overflow:auto;padding:1rem;border:1px solid #c6d6e8;border-radius:.65rem;background:#fff;color:#162f4b;font:inherit;width:100%;box-sizing:border-box}
-  textarea.final-preview{min-height:12rem}
-  .final-preview p{margin:.25rem 0 1rem}.final-preview p:last-child{margin:0}
-  .final-steps{margin:0;padding:0;list-style:none;display:grid;gap:.8rem}
-  .final-steps li{padding:1rem}.final-steps label{display:flex;gap:.6rem;align-items:flex-start;font-weight:800}
-  .final-steps input{flex:none;width:1.1rem;height:1.1rem;margin-top:.25rem;accent-color:#085b87}
-  .final-steps details{margin-top:.5rem}.final-steps summary{cursor:pointer;font-weight:700}
-  .final-actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.final-content h2{margin-top:0}
+  <link rel="stylesheet" href="../css/doc-challenge.css?v=5">
+<style>
+    .mm-emblem { margin: 0 0 .7rem; overflow: hidden; border-radius: 12px; border: 1px solid #c9d7cf; background: #123731; max-width: 33rem; }
+    .mm-emblem svg { display: block; width: 100%; height: auto; }
+    .mm-downloads { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0; }
+    .mm-copy-status { display: inline; padding-left: .4em; font-size: .9rem; }
+    .mm-pills { display: flex; flex-wrap: wrap; gap: .35em; margin: .65em 0 .1em; padding: 0; list-style: none; }
+    .mm-pills li { border: 1px solid #bad0c6; border-radius: 20px; background: #edf5ef; padding: .2em .7em; font-size: .82rem; font-weight: 800; color: #254d42; }
+    .mm-doc-shell { display: grid; grid-template-columns: minmax(0,1fr); }
+    .mm-doc-shell .mm-paper { margin: 0; box-shadow: none; min-height: 100%; padding: 6% 7%; line-height: 1.31; min-width: 0; overflow-wrap: anywhere; }
+    .mm-doc-shell .mm-paper p { margin: 0 0 .65em; }
+    .mm-doc-shell .mm-paper .mm-h1, .mm-doc-shell .mm-paper .mm-h2 { margin-bottom: .3em; }
+    .mm-doc-shell .mm-title { margin-bottom: .33em; }
+    .mm-doc-shell .mm-by { margin-bottom: .7em; }
+    .mm-tool { display: flex; align-items: center; justify-content: space-between; gap: .4em; background: #f7f9fd; border-bottom: 1px solid #dee4ee; padding: .33em .7em; font: 600 .68rem Arial,sans-serif; color: #424a58; flex-wrap: wrap; }
+    .mm-mode { margin-left: auto; font-weight: 700; }
+    .mm-mode-new, .u1 .mm-mode-old, .mm-name-new, .u1 .mm-name-old, .mm-toc, .u6 .mm-toc-placeholder,
+    .mm-outline, .mm-solution-final, .u7 .mm-solution-prompt, .mm-bookmark,
+    .mm-go-link, .u9 .mm-go-plain, .mm-checked { display: none; }
+    .u1 .mm-mode-new, .u1 .mm-name-new, .u8 .mm-bookmark, .u9 .mm-go-link, .u10 .mm-checked { display: inline; }
+    .u5 .mm-outline, .u6 .mm-toc, .u7 .mm-solution-final { display: block; }
+    .u2 .mm-title { font-size: 2em; line-height: 1.01; font-weight: 700; letter-spacing: -.035em; color: #202124; }
+    .u3 .mm-h1 { margin-top: .7em; font-size: 1.43em; font-weight: 700; color: #202124; }
+    .u4 .mm-h2 { margin-top: .48em; font-size: 1.15em; font-weight: 700; color: #345747; }
+    .u5 .mm-doc-shell { grid-template-columns: minmax(5.2em,27%) minmax(0,1fr); align-items: stretch; }
+    .mm-outline { border-right: 1px solid #e0e4eb; background: #f7f9fd; font-family: Arial,sans-serif; font-size: .64rem; color: #414853; padding: .65em .5em; min-width: 0; overflow-wrap: anywhere; }
+    .mm-outline > strong { display: block; margin-bottom: .5em; }
+    .mm-outline button, .mm-toc button, .mm-go-link { color: #195baa; font: inherit; border: 0; background: transparent; padding: .24em .2em; text-decoration: underline; text-underline-offset: .12em; text-align: left; cursor: pointer; }
+    .mm-outline button, .mm-toc button { display: block; width: 100%; }
+    .mm-outline button.sub, .mm-toc button.sub { padding-left: .9em; }
+    .mm-outline .is-here { background: #e0ebfd; border-radius: .3em; font-weight: 700; }
+    .mm-toc { border-left: 2px solid #c6d7f2; margin: .7em 0 1em; padding: .25em .5em; color: #243647; }
+    .mm-toc strong { display: block; margin-bottom: .14em; }
+    .mm-toc-placeholder, .mm-solution-prompt { color: #686263; }
+    .mm-solution-final { background: #f3f8f4; border-left: 2px solid #b5cbbd; padding: .35em .55em 0; }
+    .mm-link-target { box-shadow: 0 0 0 2px #87aef0; background: #e8f1ff; }
+    .mm-bookmark { color: #195baa; margin-right: .28em; }
+    .mm-checked { color: #256b3d; }
+    .mm-outline button:focus-visible, .mm-toc button:focus-visible, .mm-go-link:focus-visible { outline: 2px solid #2265be; outline-offset: 2px; }
+    @media(max-width: 420px) { .mm-outline { font-size: .57rem; } .mm-doc-shell .mm-paper { padding: 6%; } }
   </style>
 </head>
-<body>
+<body data-tips="Use Heading 1 for main sections and Heading 2 for smaller ones.|Test the bookmark in Google Docs before turning it in.">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -44,20 +72,98 @@
     </div>
   </header>
 
-
   <main id="main">
-    <section class="scene-hero wall"><div class="container"><div class="panel title-card">
-      <p class="panel-head"><span class="ic" aria-hidden="true">🏛️</span> Google Docs Challenge 7</p>
-      <div class="panel-body"><p class="breadcrumb"><a href="google-docs.html">← Google Docs Formatting</a></p>
-      <h1>Mystery at the Mobile Museum</h1><p class="lead">The brass compass has vanished from its display at a fictional museum in Mobile. Turn the curator’s notes into a guide that visitors can click through, then solve the mystery using evidence from the clue trail.</p>
-      <ul class="gd-skills" aria-label="Skills"><li>Title and heading styles</li><li>Document outline</li><li>Linked table of contents</li><li>Bookmarks and internal links</li></ul></div>
-    </div></div></section>
-    <div class="container final-content">
-      <section class="panel"><div class="panel-body"><h2>Start here</h2>
-        <p>Use the starter below in Google Docs. The examples on this page are models; make your changes in your own document.</p>
-        <div class="final-actions"><a class="btn" href="mobile-museum-mystery-starter.docx" download>Download the Word starter</a><a class="btn ghost" href="mobile-museum-mystery-handout.pdf">Print the student directions (PDF)</a></div>
-        <div class="final-grid">
-          <div><h3><label for="starter-text">Before: starter text</label></h3><textarea readonly class="final-preview" id="starter-text">Mystery at the Mobile Museum
+    <section class="scene-hero wall">
+      <div class="container">
+        <div class="panel title-card">
+          <p class="panel-head"><span class="ic" aria-hidden="true">🧭</span> Google Docs Formatting • Lesson 7</p>
+          <div class="panel-body">
+            <p class="breadcrumb"><a href="google-docs.html">← Google Docs Formatting</a></p>
+            <h1>Mystery at the Mobile Museum</h1>
+            <p class="lead">The brass compass has vanished from its display at a fictional museum in Mobile. Turn the curator’s notes into a guide that visitors can click through, then solve the mystery using evidence from the clue trail.</p>
+            <p class="caption"><span class="caption-tag">Mr. Watford</span>Use real heading styles, not just bold words. Google Docs uses those styles to build your outline and table of contents.</p>
+            <ul class="mm-pills" aria-label="Skills"><li>Heading styles</li><li>Document outline</li><li>Linked contents</li><li>Bookmarks</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="counter-strip"></div>
+    </section>
+
+    <div class="page-body">
+      <div class="container">
+
+        <!-- ===== Before & After ===== -->
+        <section class="panel" id="before-after">
+          <h2 class="panel-head"><span class="ic" aria-hidden="true">🔍</span> Before &amp; After</h2>
+          <div class="panel-body">
+            <p>Start with the plain case file. By Step 10, your guide should have an outline, a linked table of contents, and a bookmark that takes readers straight to your solution.</p>
+            <div class="dc-ba">
+              <figure class="dc-ba-side">
+                <figcaption><span class="dc-ba-tag before">Before</span> What you start with</figcaption>
+                <div class="dc-slot" data-doc="0"></div>
+              </figure>
+              <div class="dc-ba-arrow" aria-hidden="true">➜</div>
+              <figure class="dc-ba-side">
+                <figcaption><span class="dc-ba-tag after">After</span> What yours should look like</figcaption>
+                <div class="dc-slot" data-doc="10"></div>
+              </figure>
+            </div>
+            <p class="dc-note"><strong>Note:</strong> The <strong>After</strong> preview keeps the solution hidden. Try its example links, then write your own solution and evidence in Google Docs.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="get-ready">
+          <h2 class="panel-head"><span class="ic" aria-hidden="true">🎒</span> Get Ready</h2>
+          <div class="panel-body">
+            <div class="dc-ready">
+              <div>
+                <h3>Which computer are you using?</h3>
+                <p>Choose your keyboard to see the matching shortcuts.</p>
+                <div class="dc-os" role="group" aria-label="Keyboard type">
+                  <button type="button" class="btn small" data-os="pc" aria-pressed="true">Chromebook / Windows</button>
+                  <button type="button" class="btn small ghost" data-os="mac" aria-pressed="false">Mac</button>
+                </div>
+                <h3>Navigation words to know</h3>
+                <ul class="dc-tips">
+                  <li><strong>Heading 1</strong> marks a whole section, like a gallery sign.</li>
+                  <li><strong>Heading 2</strong> marks a smaller stop inside that section.</li>
+                  <li><strong>Outline</strong> is the jump list in Docs’ sidebar. It isn’t printed on the page.</li>
+                  <li><strong>Table of contents</strong> is a jump list placed inside the document.</li>
+                  <li><strong>Bookmark</strong> is a landing spot for a link to one exact line.</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Your case file</h3>
+                <figure class="mm-emblem">
+  <svg viewBox="0 0 840 300" width="840" height="300" role="img" aria-label="Illustrated museum case-file card with a brass compass mounted above a nautical chart">
+    <defs>
+      <linearGradient id="mm-bg" x1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#153d38"/><stop offset="1" stop-color="#1e524b"/></linearGradient>
+      <linearGradient id="mm-brass" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffdf91"/><stop offset=".42" stop-color="#bc8646"/><stop offset=".57" stop-color="#f0bd6c"/><stop offset="1" stop-color="#845538"/></linearGradient>
+      <pattern id="mm-grid" width="31" height="31" patternUnits="userSpaceOnUse"><path d="M31 0H0V31" fill="none" stroke="#d1e1ce" stroke-opacity=".2"/></pattern>
+    </defs>
+    <path fill="url(#mm-bg)" d="M0 0h840v300H0z"/><path fill="url(#mm-grid)" d="M0 0h840v300H0z"/>
+    <path d="M0 190Q70 155 105 177T198 141 299 160 383 108 496 118M0 224Q70 189 108 209T185 184 261 201 334 153 424 150 514 137M0 264Q92 229 131 248T232 220 334 227 408 186 494 191 568 156" fill="none" stroke="#b3cfbe" opacity=".27" stroke-width="2"/>
+    <rect x="21" y="20" width="798" height="260" rx="14" fill="none" stroke="#97b5a2" stroke-opacity=".65" stroke-width="2"/><path d="M47 72h338" stroke="#dfb47d" opacity=".7"/>
+    <g font-family="Georgia, serif" fill="#f5e9c9"><text x="51" y="59" font-size="20" font-weight="bold" letter-spacing="4">MOBILE MUSEUM OF THE BAY</text><text x="49" y="139" font-size="57" font-weight="bold">The Missing</text><text x="49" y="200" font-size="57" font-weight="bold">Compass</text></g>
+    <text x="53" y="244" fill="#dcbd84" font-family="Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="4">CASE FILE 07  /  FICTIONAL EXHIBIT</text>
+    <g transform="translate(655 150) rotate(13)">
+      <circle cx="4" cy="6" r="106" fill="#081d1b" opacity=".45"/><circle r="103" fill="url(#mm-brass)" stroke="#3d3628" stroke-width="4"/>
+      <circle r="92" fill="#efe2bd" stroke="#785938" stroke-width="3"/><circle r="83" fill="none" stroke="#967c50" stroke-width="4" stroke-dasharray="2 6"/>
+      <circle r="62" fill="none" stroke="#816b49" opacity=".68"/><path d="M0-59L11-12 58 0 12 12 0 59-12 12-58 0-11-12Z" fill="#ded0a7" stroke="#6a6047"/>
+      <path d="M0-65 12 2 0 9-12 2Z" fill="#a83232"/><path d="M0 65 12-2 0-9-12-2Z" fill="#244c49"/><circle r="7" fill="#f0c779" stroke="#795934" stroke-width="2"/>
+      <g fill="#4a4d3a" font-family="Georgia, serif" font-size="14" font-weight="bold" text-anchor="middle"><text y="-67">N</text><text y="79">S</text><text x="73" y="5">E</text><text x="-73" y="5">W</text></g>
+    </g>
+  </svg>
+</figure>
+                <p>Open the starter in Google Docs or copy its text into a blank Doc. You don’t need to insert the compass illustration.</p>
+                <div class="mm-downloads">
+                  <a class="btn small" href="mobile-museum-mystery-starter.docx" download>⬇️ Download the Word starter</a>
+                  <a class="btn small ghost" href="mobile-museum-mystery-handout.pdf">Print directions (PDF)</a>
+                </div>
+                <details class="dc-practice">
+                  <summary>Or copy the case file from here</summary>
+                  <p>Click Copy, or select and copy the text using <kbd class="dc-k"><span class="k-mod">Ctrl</span> + A</kbd> and <kbd class="dc-k"><span class="k-mod">Ctrl</span> + C</kbd>.</p>
+                  <textarea id="dc-practice-text" readonly rows="10" aria-label="Mystery at the Mobile Museum starter text">Mystery at the Mobile Museum
 By [your name]
 [Insert your table of contents here.]
 
@@ -79,42 +185,236 @@ The curator wrote, “I locked the compass in the cabinet listed on the moving c
 Answer Key
 The compass is in [gallery and cabinet].
 Two clues that support my answer are [explain both clues in your own words].</textarea>
-          <p><button type="button" class="btn small" id="copy-starter">Copy starter text</button> <span role="status" id="copy-result"></span></p></div>
-          <div><h3>After: example structure</h3><div class="final-preview" aria-label="Example structure"><p>MYSTERY AT THE MOBILE MUSEUM<br>By Jamie Rivera</p><p>Table of contents (automatically generated in Docs)<br>Exhibit Overview<br>Clue Trail<br>    Clue 1: The Cart Ticket<br>    Clue 2: The Gallery Map<br>    Clue 3: The Curator’s Note<br>Answer Key</p><p>Clue Trail<br>Go to the solution [working link in the Google Doc]</p><p>Answer Key<br>Your solution names the gallery and cabinet and explains two clues. The bookmark takes readers right to that sentence.</p></div></div>
-        </div></div></section>
-      <section aria-labelledby="checklist"><h2 id="checklist">Your 10-step checklist</h2>
+                  <p><button class="btn small ghost" id="mm-copy" type="button">Copy starter text</button><span class="mm-copy-status" id="mm-copy-status" role="status"></span></p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== Walkthrough ===== -->
         <div class="dc-progress" id="dc-progress">
-          <div class="dc-progress-text" role="status"><strong id="dc-count">0</strong> of 10 steps done</div>
+          <div class="dc-progress-text"><strong id="dc-count">0</strong> of 10 steps done</div>
           <div class="dc-bar" aria-hidden="true"><span id="dc-bar-fill"></span></div>
           <button type="button" class="dc-reset" id="dc-reset">Clear checks</button>
-        </div><ol class="final-steps"><li class="panel dc-step" data-step="1">
-<label><input type="checkbox" data-done="1"> <span>1. Set up your Google Doc</span></label>
-<p>Create a blank Google Doc and name it Mobile Museum – First Last, using your name. In File → Page setup, choose Pages. Paste in the starter text and replace [your name].</p><details><summary>See a hint</summary><p>To paste without carrying over formatting, press Ctrl+Shift+V on Windows or Chromebook, or Command+Shift+V on Mac.</p></details></li><li class="panel dc-step" data-step="2">
-<label><input type="checkbox" data-done="2"> <span>2. Style the title</span></label>
-<p>Click anywhere on the first line and choose the Title paragraph style. Leave the byline as Normal text.</p><details><summary>See a hint</summary><p>The paragraph style menu usually says Normal text. Using bold or a bigger font does not apply a paragraph style.</p></details></li><li class="panel dc-step" data-step="3">
-<label><input type="checkbox" data-done="3"> <span>3. Mark the three main sections</span></label>
-<p>Apply Heading 1 to Exhibit Overview, Clue Trail, and Answer Key. Leave the text below each heading as Normal text.</p><details><summary>See a hint</summary><p>Click on the heading line itself, then use the paragraph style menu.</p></details></li><li class="panel dc-step" data-step="4">
-<label><input type="checkbox" data-done="4"> <span>4. Nest the clues</span></label>
-<p>Apply Heading 2 to each numbered clue title, so the clues appear underneath Clue Trail in the outline.</p><details><summary>See a hint</summary><p>Only the lines starting with Clue 1, Clue 2, and Clue 3 get Heading 2.</p></details></li><li class="panel dc-step" data-step="5">
-<label><input type="checkbox" data-done="5"> <span>5. Test the document outline</span></label>
-<p>Choose View → Show outline and click Clue 2: The Gallery Map. Make sure Docs takes you to that section and that the clues sit underneath Clue Trail.</p><details><summary>See a hint</summary><p>If you see a tabs-and-outlines button on the left, you can open it to find your headings. Missing headings usually mean those lines still use Normal text.</p></details></li><li class="panel dc-step" data-step="6">
-<label><input type="checkbox" data-done="6"> <span>6. Insert a linked table of contents</span></label>
-<p>Delete the table-of-contents placeholder. With the cursor on the empty line under the byline, choose Insert → Page elements → Table of contents and pick a style. Test the Clue Trail entry by clicking it and following its link.</p><details><summary>See a hint</summary><p>Use the built-in table of contents instead of typing a list. After fixing a missing heading, click the table and choose Refresh.</p></details></li><li class="panel dc-step" data-step="7">
-<label><input type="checkbox" data-done="7"> <span>7. Write your solution</span></label>
-<p>Replace the two prompts in Answer Key with your own words. Name the gallery and cabinet, then explain how two clues led you there.</p><details><summary>See a hint</summary><p>Match the delivery ticket to the gallery map. Explain the connection rather than just listing the clue numbers.</p></details></li><li class="panel dc-step" data-step="8">
-<label><input type="checkbox" data-done="8"> <span>8. Bookmark the solution</span></label>
-<p>Put the cursor at the start of the solution sentence you just filled in, then choose Insert → Bookmark.</p><details><summary>See a hint</summary><p>Look for the small bookmark icon next to your solution sentence.</p></details></li><li class="panel dc-step" data-step="9">
-<label><input type="checkbox" data-done="9"> <span>9. Make and test a shortcut</span></label>
-<p>Select Go to the solution under Clue Trail. Choose Insert → Link, select your bookmark under Bookmarks or Headings and bookmarks, then apply it. Follow the new link to test that it lands on your solution sentence.</p><details><summary>See a hint</summary><p>Choose the bookmark instead of the Answer Key heading so it goes straight to the sentence.</p></details></li><li class="panel dc-step" data-step="10">
-<label><input type="checkbox" data-done="10"> <span>10. Proofread and turn it in</span></label>
-<p>Remove any leftover prompts. Make sure the outline, table of contents, and solution link work in Google Docs. Turn in the Google Doc link as Mr. Watford directs, keeping general access Restricted.</p><details><summary>See a hint</summary><p>If Mr. Watford asks you to share, add only his school account. A PDF does not replace the Google Doc for the navigation check.</p></details></li></ol>
-      </section>
-      <section class="panel"><div class="panel-body"><h2>Turn it in</h2><p>Submit the Google Doc link as Mr. Watford directs. Keep general access Restricted. Navigation is checked in Google Docs, not in the PDF.</p>
-      <p><small>Check marks stay in this browser. They do not submit your work.</small></p>
-      <p><a href="google-docs.html">Back to all Google Docs lessons</a> · <a href="seventh-grade-survival-guide.html">Next: Seventh-Grade Survival Guide</a></p>
-      </div></section>
+        </div>
+
+        <div class="dc-walk">
+          <div class="dc-steps">
+
+<h2 class="dc-part"><span>Part A</span> Build the Document Structure</h2>
+            <article class="dc-step" data-step="1">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="1"><span>Done</span></label>
+                <h3><span class="dc-num">1</span> Set Up Your Google Doc</h3>
+              </header>
+              <ol class="dc-do"><li>Open a blank Google Doc. Paste the case file from <strong>Get Ready</strong>, or open the downloaded Word starter in Google Docs.</li><li>Name your file <strong>Mobile Museum – First Last</strong>. Use your own first and last name, then replace <strong>[your name]</strong> in the byline.</li><li>Choose <strong>File → Page setup → Pages</strong>, then choose <strong>OK</strong>.</li></ol>
+              <p class="dc-watch"><strong>Shortcut:</strong> <kbd class="dc-k"><span class="k-mod">Ctrl</span> + Shift + V</kbd> pastes without carrying over formatting if you copy the case file.</p>
+              <button type="button" class="dc-show" data-show="1">👀 See this step</button>
+            </article>
+
+            <article class="dc-step" data-step="2">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="2"><span>Done</span></label>
+                <h3><span class="dc-num">2</span> Style Your Title</h3>
+              </header>
+              <ol class="dc-do"><li>Place the cursor in the top line, <strong>Mystery at the Mobile Museum</strong>.</li><li>Open the toolbar menu that normally says <strong>Normal text</strong>, then choose <strong>Title</strong>.</li><li>Leave the byline below it as <strong>Normal text</strong>.</li></ol>
+              <p class="dc-watch"><strong>Watch out:</strong> Changing only the font size does not apply the Title style.</p>
+              <button type="button" class="dc-show" data-show="2">👀 See this step</button>
+            </article>
+
+            <article class="dc-step" data-step="3">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="3"><span>Done</span></label>
+                <h3><span class="dc-num">3</span> Mark the Main Sections</h3>
+              </header>
+              <ol class="dc-do"><li>Click the line <strong>Exhibit Overview</strong>. Choose <strong>Heading 1</strong> in the paragraph-style menu.</li><li>Repeat for <strong>Clue Trail</strong> and <strong>Answer Key</strong>.</li><li>Keep the paragraphs beneath them as <strong>Normal text</strong>.</li></ol>
+              <p class="dc-watch"><strong>Why?</strong> A Heading 1 is like a sign for an entire room in the museum.</p>
+              <button type="button" class="dc-show" data-show="3">👀 See this step</button>
+            </article>
+
+            <article class="dc-step" data-step="4">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="4"><span>Done</span></label>
+                <h3><span class="dc-num">4</span> Nest the Three Clues</h3>
+              </header>
+              <ol class="dc-do"><li>Click <strong>Clue 1: The Cart Ticket</strong> and apply <strong>Heading 2</strong>.</li><li>Apply <strong>Heading 2</strong> to the titles for Clue 2 and Clue 3 as well.</li><li>Check that the text of each clue is still <strong>Normal text</strong>.</li></ol>
+              <p class="dc-watch"><strong>Why?</strong> A Heading 2 is a sign for one stop inside the Clue Trail room.</p>
+              <button type="button" class="dc-show" data-show="4">👀 See this step</button>
+            </article>
+<h2 class="dc-part"><span>Part B</span> Add the Navigation</h2>
+            <article class="dc-step" data-step="5">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="5"><span>Done</span></label>
+                <h3><span class="dc-num">5</span> Test the Document Outline</h3>
+              </header>
+              <ol class="dc-do"><li>Choose <strong>View → Show outline</strong>. If your screen shows a tabs-and-outlines button, open it to find the outline.</li><li>Look for all three clue titles indented under <strong>Clue Trail</strong>.</li><li>Click <strong>Clue 2: The Gallery Map</strong> in that sidebar. Docs should take you to that line.</li></ol>
+              <p class="dc-watch"><strong>Watch out:</strong> If a clue sits beside Clue Trail instead of under it, check that it uses Heading 2, not Heading 1.</p>
+              <button type="button" class="dc-show" data-show="5">👀 See this step</button>
+            </article>
+
+            <article class="dc-step" data-step="6">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="6"><span>Done</span></label>
+                <h3><span class="dc-num">6</span> Insert a Linked Table of Contents</h3>
+              </header>
+              <ol class="dc-do"><li>Delete <strong>[Insert your table of contents here.]</strong>, but leave the cursor on that line.</li><li>Choose <strong>Insert → Page elements → Table of contents</strong>, then choose a style.</li><li>Click <strong>Clue Trail</strong> in the table and follow its link to test it.</li></ol>
+              <p class="dc-watch"><strong>Tip:</strong> If you fix a heading later, click the table of contents and choose <strong>Refresh</strong>.</p>
+              <button type="button" class="dc-show" data-show="6">👀 See this step</button>
+            </article>
+
+            <article class="dc-step" data-step="7">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="7"><span>Done</span></label>
+                <h3><span class="dc-num">7</span> Write Your Solution</h3>
+              </header>
+              <ol class="dc-do"><li>Read the cart ticket, the gallery map, and the curator’s note.</li><li>Under <strong>Answer Key</strong>, replace the first prompt with the gallery and cabinet.</li><li>Replace the second prompt with your explanation. Use evidence from <strong>two clues</strong> in your own words.</li></ol>
+              <p class="dc-watch"><strong>Evidence check:</strong> Explain how two pieces of information fit together, not just which clue numbers you used.</p>
+              <button type="button" class="dc-show" data-show="7">👀 See this step</button>
+            </article>
+<h2 class="dc-part"><span>Part C</span> Link, Test, and Turn It In</h2>
+            <article class="dc-step" data-step="8">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="8"><span>Done</span></label>
+                <h3><span class="dc-num">8</span> Bookmark the Solution Sentence</h3>
+              </header>
+              <ol class="dc-do"><li>Put your cursor at the <strong>start of the sentence that names the gallery and cabinet</strong>, below Answer Key.</li><li>Choose <strong>Insert → Bookmark</strong>. Look for the small bookmark icon beside the sentence.</li></ol>
+              <p class="dc-watch"><strong>Why?</strong> A heading takes readers to a section. A bookmark can take them to one exact line.</p>
+              <button type="button" class="dc-show" data-show="8">👀 See this step</button>
+            </article>
+
+            <article class="dc-step" data-step="9">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="9"><span>Done</span></label>
+                <h3><span class="dc-num">9</span> Make and Test a Shortcut</h3>
+              </header>
+              <ol class="dc-do"><li>Select <strong>Go to the solution</strong> under Clue Trail.</li><li>Choose <strong>Insert → Link</strong>, then select your bookmark under <strong>Bookmarks</strong> or <strong>Headings and bookmarks</strong>. Apply the link.</li><li>Click your new link and follow it. Make sure it takes you to the bookmarked sentence.</li></ol>
+              <p class="dc-watch"><strong>Shortcut:</strong> <kbd class="dc-k"><span class="k-mod">Ctrl</span> + K</kbd> opens the link box. Choose the bookmark, not the Answer Key heading.</p>
+              <button type="button" class="dc-show" data-show="9">👀 See this step</button>
+            </article>
+
+            <article class="dc-step" data-step="10">
+              <header>
+                <label class="dc-check"><input type="checkbox" data-done="10"><span>Done</span></label>
+                <h3><span class="dc-num">10</span> Proofread and Turn It In</h3>
+              </header>
+              <ol class="dc-do"><li>Check that no unfinished brackets remain and reread your evidence.</li><li>In the Google Doc, test one outline entry, one table-of-contents link, and the solution shortcut.</li><li>Turn in the Google Doc link as Mr. Watford directs. Keep general access <strong>Restricted</strong>.</li></ol>
+              <p class="dc-watch"><strong>Remember:</strong> A printed copy or PDF does not replace the Google Doc for the navigation check.</p>
+              <button type="button" class="dc-show" data-show="10">👀 See this step</button>
+            </article>
+          </div>
+
+          <!-- Live preview -->
+          <aside class="dc-live" id="dc-live" aria-label="Watch the document change">
+            <div class="dc-live-inner">
+              <h2 class="dc-live-h">Watch it change</h2>
+              <p class="dc-live-label" id="dc-live-label" aria-live="polite">Start: the plain practice document</p>
+              <div class="dc-live-ctrl">
+                <button type="button" class="dc-arrow" id="dc-prev" aria-label="Previous step">◀</button>
+                <input type="range" id="dc-range" min="0" max="10" value="0" aria-label="Step to preview">
+                <button type="button" class="dc-arrow" id="dc-next" aria-label="Next step">▶</button>
+              </div>
+              <div class="dc-slot dc-live-doc" data-doc="live"></div>
+              <p class="dc-live-key"><span class="dc-key-box"></span> = what changed in this step</p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="grid-2 dc-end">
+          <section class="panel">
+            <h2 class="panel-head"><span class="ic" aria-hidden="true">📨</span> Turn It In!</h2>
+            <div class="panel-body">
+              <ol class="dc-turnin">
+                <li>Check that all 10 steps are finished, and open the original in Google Docs.</li>
+                <li>Keep general access <strong>Restricted</strong>. If asked to share, add only Mr. Watford’s school account.</li>
+                <li>Turn in your Google Doc link the way Mr. Watford directs. Use <strong>Mobile Museum, Your Name, Period ___</strong> if he asks for an email subject.</li>
+              </ol>
+              <p class="dc-grade"><strong>How it’s graded:</strong> 1 point for each step, 10 points total. Navigation is checked in Docs, not in a PDF.</p>
+            </div>
+          </section>
+          <section class="panel">
+            <h2 class="panel-head"><span class="ic" aria-hidden="true">🧭</span> Final Navigation Check</h2>
+            <div class="panel-body">
+              <ul class="checklist">
+                <li>The outline jumps to the gallery map.</li>
+                <li>The table of contents jumps to Clue Trail.</li>
+                <li>Go to the solution takes readers to the sentence you bookmarked.</li>
+                <li>You explain how two clues support your answer.</li>
+              </ul>
+              <p><small>Check marks don’t submit your work.</small></p>
+            </div>
+          </section>
+        </div>
+        <nav class="dc-lessons" aria-label="Other lessons">
+          <a href="breaking-news.html">← Lesson 6: Breaking News!</a>
+          <a href="google-docs.html">All Google Docs lessons</a>
+          <a href="seventh-grade-survival-guide.html">Lesson 8: Seventh-Grade Survival Guide →</a>
+        </nav>
+        <p><small>Your check marks are only saved in this browser. Nothing is sent anywhere.</small></p>
+      </div>
     </div>
   </main>
+
+  <!-- The shared walkthrough script applies u1 through u10 and highlights data-s. -->
+  <template id="dc-doc">
+    <div class="dc-window">
+      <div class="dc-chrome">
+        <span class="dc-doc-ic" aria-hidden="true"></span>
+        <span class="dc-name"><span class="dc-name-old">Untitled document</span><span class="dc-name-new" data-s="1">Mobile Museum – Jamie Rivera</span></span>
+      </div>
+      <div class="mm-tool">
+        <span aria-hidden="true">File &nbsp; Edit &nbsp; View &nbsp; Insert &nbsp; Format</span>
+        <span class="mm-mode"><span class="mm-mode-old">Format not checked</span><span class="mm-mode-new" data-s="1">Pages</span></span>
+        <span class="mm-checked" data-s="10">✓ Navigation checked</span>
+      </div>
+      <div class="mm-doc-shell">
+        <div class="mm-outline" aria-label="Example document outline">
+          <strong>Document outline</strong>
+          <button type="button" data-mm-jump="Overview">Exhibit Overview</button>
+<button type="button" data-mm-jump="Trail">Clue Trail</button>
+<button type="button" class="sub" data-mm-jump="Cart">Clue 1: The Cart Ticket</button>
+<button type="button" class="sub is-here" data-mm-jump="Map" data-s="5">Clue 2: The Gallery Map</button>
+<button type="button" class="sub" data-mm-jump="Note">Clue 3: The Curator’s Note</button>
+<button type="button" data-mm-jump="Answer">Answer Key</button>
+        </div>
+        <div class="dc-paper mm-paper">
+          <p class="mm-title" data-s="2">Mystery at the Mobile Museum</p>
+          <p class="mm-by"><span class="mm-name-old">By [your name]</span><span class="mm-name-new">By Jamie Rivera</span></p>
+          <p class="mm-toc-placeholder">[Insert your table of contents here.]</p>
+          <div class="mm-toc" aria-label="Example table of contents"><strong>Table of contents</strong><button type="button" data-mm-jump="Overview">Exhibit Overview</button>
+<button type="button" data-mm-jump="Trail" data-s="6">Clue Trail</button>
+<button type="button" class="sub" data-mm-jump="Cart">Clue 1: The Cart Ticket</button>
+<button type="button" class="sub" data-mm-jump="Map">Clue 2: The Gallery Map</button>
+<button type="button" class="sub" data-mm-jump="Note">Clue 3: The Curator’s Note</button>
+<button type="button" data-mm-jump="Answer">Answer Key</button></div>
+
+          <p class="mm-h1" data-s="3" data-mm-target="Overview">Exhibit Overview</p>
+          <p>The fictional Mobile Museum of the Bay has three galleries. Its featured artifact is a brass ship’s compass. At opening time, the compass case is empty. The curator says nobody stole it: a staff member moved it to another gallery for safekeeping.</p>
+
+          <p class="mm-h1" data-s="3" data-mm-target="Trail">Clue Trail</p>
+          <p><span class="mm-go-plain">Go to the solution</span><button type="button" class="mm-go-link" data-s="9" data-mm-jump="Solution">Go to the solution</button></p>
+
+          <p class="mm-h2" data-s="4" data-mm-target="Cart">Clue 1: The Cart Ticket</p>
+          <p>The moving cart ticket says, “Deliver to Cabinet B.”</p>
+          <p class="mm-h2" data-s="4" data-mm-target="Map">Clue 2: The Gallery Map</p>
+          <p>The Shipbuilding Gallery has Cabinet A. The Harbor Navigation Gallery has Cabinet B. The Weather Gallery has Cabinet C.</p>
+          <p class="mm-h2" data-s="4" data-mm-target="Note">Clue 3: The Curator’s Note</p>
+          <p>The curator wrote, “I locked the compass in the cabinet listed on the moving cart ticket.”</p>
+
+          <p class="mm-h1" data-s="3" data-mm-target="Answer">Answer Key</p>
+          <div class="mm-solution-prompt">
+            <p>The compass is in [gallery and cabinet].</p>
+            <p>Two clues that support my answer are [explain both clues in your own words].</p>
+          </div>
+          <div class="mm-solution-final" data-s="7">
+            <p data-mm-target="Solution"><span class="mm-bookmark" data-s="8" aria-label="Bookmark">🔖</span><em>Your sentence naming the gallery and cabinet goes here.</em></p>
+            <p><em>Your own explanation of two clues goes here.</em></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -142,14 +442,44 @@ Two clues that support my answer are [explain both clues in your own words].</te
     <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
   </footer>
 
-
-  <template id="dc-doc"></template>
-  <script src="../js/site.js"></script><script src="../js/doc-challenge.js?v=3"></script>
   <script>
-  document.getElementById('copy-starter').addEventListener('click', async function () {
-    const area = document.getElementById('starter-text'), status = document.getElementById('copy-result');
-    try { await navigator.clipboard.writeText(area.value); status.textContent = 'Copied.'; }
-    catch (_) { area.focus(); area.select(); status.textContent = 'Text selected. Use Ctrl+C or Cmd+C to copy it.'; }
-  });
+    window.DC_LABELS = [
+  "Start: the plain museum case file",
+  "Step 1: your file has a name, a byline, and Pages format",
+  "Step 2: the museum headline uses the Title style",
+  "Step 3: the three main sections use Heading 1",
+  "Step 4: the three clues use Heading 2",
+  "Step 5: the outline can jump to the gallery map",
+  "Step 6: the table of contents links to Clue Trail",
+  "Step 7: your solution and evidence replace the prompts",
+  "Step 8: a bookmark marks the exact solution sentence",
+  "Step 9: Go to the solution links to your bookmark",
+  "Step 10: the three navigation tools are ready to turn in"
+];
+    document.getElementById("mm-copy").addEventListener("click", async function () {
+      const area = document.getElementById("dc-practice-text");
+      const status = document.getElementById("mm-copy-status");
+      try { await navigator.clipboard.writeText(area.value); status.textContent = "Copied."; }
+      catch (_) { area.focus(); area.select(); status.textContent = "Text selected. Use your copy shortcut."; }
+    });
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-mm-jump]");
+      if (!button) return;
+      const pane = button.closest(".dc-window");
+      const target = Array.from(pane.querySelectorAll("[data-mm-target]"))
+        .find(el => el.dataset.mmTarget === button.dataset.mmJump);
+      if (!target) return;
+      pane.querySelectorAll(".mm-link-target").forEach(el => el.classList.remove("mm-link-target"));
+      target.classList.add("mm-link-target");
+      target.setAttribute("tabindex", "-1");
+      target.focus({preventScroll: true});
+      target.scrollIntoView({block: "nearest"});
+    });
   </script>
-</body></html>
+  <script src="../js/site.js"></script>
+  <script src="../js/doc-challenge.js?v=3"></script>
+  <script src="../js/academy/departments.js?v=6"></script>
+  <script src="../js/academy/progress.js?v=6"></script>
+</body>
+</html>
+
