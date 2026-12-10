@@ -2465,3 +2465,12 @@ button.kbx-key.blank:hover { background-color: var(--yellow-50); }
 
 @media (max-width: 860px) { .df-grid { grid-template-columns: 1fr; } }
 @media print { .daily, .df-fact-card { display: none; } }
+
+/* Home page: Room 5 (Virtual Science Museum) and Room 6 (Science Movie Theater).
+   Six doors sit in two neat rows of three on big screens. */
+.door-museum { --door: #8a5a2b; --door-soft: #f6ead9; }
+.door-theater { --door: #293951; --door-soft: #e7edf7; }
+.door-theater .door-window { background: #111a28; }
+.door-theater .door-window img { object-position: 73% center; }
+@media (min-width: 961px) { .doors-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .doors-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
