@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheeto’s Corner | Mr. Watford</title>
+  <meta name="description" content="Meet Cheeto, our class leopard gecko. Visit his animated tank and learn about leopard geckos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=df1">
+  <link rel="stylesheet" href="../css/cheeto.css?v=1">
+  <link rel="stylesheet" href="../css/cheeto-page.css?v=1">
+</head>
+<body data-cheeto-page data-tips="Click anything in Cheeto’s tank to see what he does.|Turn the lamps off to see what Cheeto does at night.|In class, look at Cheeto from outside the tank. No tapping on the glass!">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../typing/index.html">Typing</a></li>
+          <li><a href="../science/index.html">Science</a></li>
+          <li><a href="../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../arcade/index.html">Arcade</a></li>
+          <li><a href="../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Title ===== -->
+    <section class="cp-hero">
+      <div class="container">
+        <p class="cp-kicker">🦎 Our class pet</p>
+        <h1>Cheeto’s Corner</h1>
+        <p class="cp-lead">Cheeto is our classroom leopard gecko. He moved into our room on September 11, 2026.</p>
+        <p class="cheeto-days" id="cp-days">🗓️ Part of our class</p>
+      </div>
+    </section>
+
+    <!-- ===== The tank ===== -->
+    <section class="container cp-tank-wrap" aria-labelledby="cp-tank-head">
+      <div class="panel cp-tank-panel">
+        <h2 class="panel-head" id="cp-tank-head"><span class="ic" aria-hidden="true">🏠</span> Visit Cheeto’s tank</h2>
+        <div class="panel-body">
+          <p class="cp-tip">This is a drawing of Cheeto’s real tank. <strong>Click anything</strong> to see what Cheeto does.</p>
+          <div class="tk-stage" id="tank"></div>
+          <p class="tk-say" id="tank-say" role="status" aria-live="polite"></p>
+          <div class="tk-buttons">
+            <button type="button" class="btn" id="tk-feed">🪱 Drop in a mealworm</button>
+            <button type="button" class="btn ghost" id="tk-lights">🌙 Turn the lamps off</button>
+            <button type="button" class="btn ghost" id="tk-surprise">🎲 Surprise me</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== What's in the tank ===== -->
+    <section class="container cp-section" aria-labelledby="cp-parts-head">
+      <h2 id="cp-parts-head" class="cp-h2">What’s in Cheeto’s tank?</h2>
+      <div class="cp-parts">
+        <div class="cp-part"><span aria-hidden="true">💡</span><h3>Two heat lamps</h3><p>Reptiles get their body heat from their surroundings. The lamps make warm spots for basking.</p></div>
+        <div class="cp-part"><span aria-hidden="true">🌡️</span><h3>Thermometer</h3><p>It shows how warm the tank is, so we know Cheeto has both warm and cooler places to choose from.</p></div>
+        <div class="cp-part"><span aria-hidden="true">🪨</span><h3>Hides and rocks</h3><p>The skull hide, half-log, and rock stacks give Cheeto shady places to rest during the day.</p></div>
+        <div class="cp-part"><span aria-hidden="true">💧</span><h3>Water dish</h3><p>Cheeto always has fresh water to drink.</p></div>
+        <div class="cp-part"><span aria-hidden="true">🏜️</span><h3>Sand and plants</h3><p>They make the tank look like the dry, rocky places where wild leopard geckos live.</p></div>
+      </div>
+    </section>
+
+    <!-- ===== Leopard gecko facts (real photos) ===== -->
+    <section class="container cp-section" aria-labelledby="cp-facts-head">
+      <h2 id="cp-facts-head" class="cp-h2">Leopard gecko facts</h2>
+      <p class="cp-sub">These photos show other leopard geckos, the same kind of animal as Cheeto.</p>
+      <div class="cp-facts">
+        <figure class="cp-fact">
+          <img src="../images/cheeto/desert.jpg" alt="A leopard gecko walking on tan sand beside a pale rock" loading="lazy" width="1000" height="1250">
+          <figcaption><h3>Made for dry places</h3><p>Wild leopard geckos live in dry, rocky, partly desert areas of Afghanistan, Iran, Iraq, and northwest India. God designed them to do well where it is hot by day and cool at night.</p></figcaption>
+        </figure>
+        <figure class="cp-fact">
+          <img src="../images/cheeto/resting.jpg" alt="A leopard gecko resting its head on a piece of wood" loading="lazy" width="1000" height="668">
+          <figcaption><h3>Awake at dawn and dusk</h3><p>During the bright part of the day, leopard geckos stay in burrows and shady places. They become more active around sunrise and sunset.</p></figcaption>
+        </figure>
+        <figure class="cp-fact">
+          <img src="../images/cheeto/eyelid.jpg" alt="Close-up of a leopard gecko’s face with one eye partly closed" loading="lazy" width="1000" height="864">
+          <figcaption><h3>Eyelids that close</h3><p>Leopard geckos have eyelids that move, so they can blink and close their eyes. Many other geckos cannot.</p></figcaption>
+        </figure>
+        <figure class="cp-fact">
+          <img src="../images/cheeto/shed.jpg" alt="A leopard gecko with old, pale skin still peeling off its tail and one foot" loading="lazy" width="1000" height="1359">
+          <figcaption><h3>Shedding skin</h3><p>A leopard gecko sheds its old skin as it grows. Here you can see pale old skin still coming off the tail and a front foot.</p></figcaption>
+        </figure>
+        <figure class="cp-fact">
+          <img src="../images/science/museum/photos/leopard-gecko.jpg" alt="A spotted leopard gecko with a thick tail and four clawed feet" loading="lazy">
+          <figcaption><h3>A tail that grows back</h3><p>If a leopard gecko loses part of its tail, a new one can grow back, though it may look different. Its tail may also shake when it hunts.</p></figcaption>
+        </figure>
+        <figure class="cp-fact">
+          <img src="../images/science/museum/photos/gecko-eye.jpg" alt="A leopard gecko in profile with the edges of its eyelids visible" loading="lazy">
+          <figcaption><h3>Insect hunter</h3><p>Leopard geckos eat insects and other small animals, like crickets, mealworms, and grasshoppers. They can’t climb smooth walls, because they have no sticky toe pads.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Class rules ===== -->
+    <section class="container cp-section" aria-labelledby="cp-care-head">
+      <div class="panel">
+        <h2 class="panel-head" id="cp-care-head"><span class="ic" aria-hidden="true">🤝</span> Being kind to Cheeto</h2>
+        <div class="panel-body">
+          <ul class="checklist">
+            <li>Look at Cheeto from outside the tank. Don’t tap on the glass.</li>
+            <li>Use a quiet voice near his tank. He may be resting in a hide.</li>
+            <li>Only Mr. Watford opens the tank and feeds Cheeto.</li>
+            <li>Tell Mr. Watford if the water dish looks empty or something looks wrong.</li>
+          </ul>
+          <p>Typing students: you can make a care chart for Cheeto in <a href="../typing/cheeto-care-chart.html">Lesson 2: Cheeto’s Care Chart</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container cp-section cp-credits">
+      <h2 class="cp-h3">Fact source and photo credits</h2>
+      <p>Facts: <a href="https://animals.sandiegozoo.org/animals/leopard-gecko" rel="noopener" target="_blank">Leopard Gecko</a> (San Diego Zoo Wildlife Alliance) and <a href="https://openstax.org/books/biology-2e/pages/29-4-reptiles" rel="noopener" target="_blank">Reptiles</a> (OpenStax Biology 2e).</p>
+      <ul>
+        <li>Leopard gecko on sand: <a href="https://commons.wikimedia.org/wiki/File:Afghan_Leopard_Gecko.jpg" rel="noopener" target="_blank">Brandon Downey</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener" target="_blank">CC BY-SA 2.0</a>, resized.</li>
+        <li>Leopard gecko on wood: <a href="https://commons.wikimedia.org/wiki/File:A_Leopard_Gecko_laying_on_piece_of_wood.jpg" rel="noopener" target="_blank">Matthew Johnson</a>, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener" target="_blank">CC BY 4.0</a>, resized.</li>
+        <li>Leopard gecko wink: <a href="https://commons.wikimedia.org/wiki/File:Leopard_gecko_wink.jpg" rel="noopener" target="_blank">ProtoBit</a>, CC0, resized.</li>
+        <li>Leopard gecko after shedding: <a href="https://commons.wikimedia.org/wiki/File:Eublepharis_macularius_after_molting.jpg" rel="noopener" target="_blank">Kinori</a>, CC0, resized.</li>
+        <li>Spotted leopard gecko: <a href="https://commons.wikimedia.org/wiki/File:Eublepharis_macularius_2009_G6.jpg" rel="noopener" target="_blank">George Chernilevsky</a>, public domain, resized.</li>
+        <li>Leopard gecko profile: <a href="https://commons.wikimedia.org/wiki/File:Leopard_Gecko,_Eublepharis_macularius.jpg" rel="noopener" target="_blank">Ryan Somma</a>, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener" target="_blank">CC BY 2.0</a>, resized.</li>
+      </ul>
+      <p>The tank and Cheeto are drawings made for this website.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-avatar"><img src="../images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="../typing/index.html">Typing Classroom</a></li>
+          <li><a href="../science/index.html">Science Experiments</a></li>
+          <li><a href="../math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="../arcade/index.html">Arcade</a></li>
+          <li><a href="index.html">Cheeto’s Corner</a></li>
+          <li><a href="../ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Questions typed into the AI Study Helper are sent to an AI service to answer them. Playing Blockhaven together or Turbo League online sends game moves through a server to the other players, and nothing is saved.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+  <script src="../js/cheeto/cheeto-art.js?v=1"></script>
+  <script src="../js/cheeto/cheeto-tank.js?v=1"></script>
+  <script>
+    // How many days Cheeto has been part of our class (he arrived September 11, 2026)
+    (function () {
+      var start = new Date(2026, 8, 11), now = new Date();
+      var days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+      var el = document.getElementById("cp-days");
+      if (el && days > 0) el.textContent = "🗓️ Part of our class for " + days.toLocaleString() + " days";
+    })();
+  </script>
+</body>
+</html>
