@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search | Mr. Watford</title>
+  <meta name="description" content="Search everything on Mr. Watford's website: science, Pre-Algebra, the Technology Academy, the museum, projects, movies, and games.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/search.css?v=1">
+</head>
+<body data-tips="Type a word, a chapter, or a question, then pick a result.|Use the buttons to show only science, math, games, and more.">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-avatar"><img src="images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="typing/index.html">Typing</a></li>
+          <li><a href="science/index.html">Science</a></li>
+          <li><a href="math/index.html">Pre-Algebra</a></li>
+          <li><a href="arcade/index.html">Arcade</a></li>
+          <li><a href="ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Search box ===== -->
+    <section class="scene-hero wall sp-hero">
+      <div class="container">
+        <div class="panel title-card">
+          <p class="panel-head"><span class="ic" aria-hidden="true">🔎</span> Search the website</p>
+          <div class="panel-body">
+            <p class="breadcrumb"><a href="index.html">← Back to the classroom</a></p>
+            <h1 id="sp-title">Search</h1>
+            <form class="sp-form" id="sp-form" role="search" action="search.html" method="get">
+              <div class="sp-field">
+                <span class="wsx-icon"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+                <label class="sr-only" for="sp-q">Search Mr. Watford’s website</label>
+                <input class="sp-input" id="sp-q" name="q" type="search" autocomplete="off" spellcheck="false" maxlength="120"
+                       enterkeyhint="search" placeholder="Search Mr. Watford’s website...">
+                <button type="button" class="wsx-clear" id="sp-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+              </div>
+              <button class="btn" type="submit">Search</button>
+            </form>
+            <p class="sp-help">Search lessons, chapters, museum specimens, projects, movies, and games. Try <a href="search.html?q=volcano">volcano</a>, <a href="search.html?q=8th%20grade%20chapter%206">8th grade chapter 6</a>, or <a href="search.html?q=fractions">fractions</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Results (filled in by js/search/search-page.js) ===== -->
+    <section class="page-body sp-page">
+      <div class="container">
+        <div class="sp-bar" id="sp-bar" hidden>
+          <div class="sp-filters" id="sp-filters" role="group" aria-label="Show only one kind of result"></div>
+          <div class="sp-grades" id="sp-grades" role="group" aria-label="Grade level"></div>
+        </div>
+        <p class="sp-count" id="sp-count" role="status" aria-live="polite"></p>
+        <p class="sp-fix" id="sp-fix" hidden></p>
+        <ol class="sp-results" id="sp-results"></ol>
+        <div class="sp-more-wrap" id="sp-more-wrap" hidden><button type="button" class="btn ghost" id="sp-more">Show more results</button></div>
+        <div id="sp-extra"></div>
+        <noscript><p class="sp-empty">Search needs JavaScript turned on. You can still use the menu at the top to visit every classroom.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-avatar"><img src="images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="typing/index.html">Typing Games</a></li>
+          <li><a href="science/index.html">Science Experiments</a></li>
+          <li><a href="math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="arcade/index.html">Arcade</a></li>
+          <li><a href="ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Searches stay on your device: nothing you type in the search box is sent anywhere. Questions typed into the AI Study Helper are sent to an AI service to answer them. Playing Blockhaven together or Turbo League online sends game moves through a server to the other players, and nothing is saved.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/search/search-engine.js?v=1"></script>
+  <script src="js/search/search-page.js?v=1"></script>
+</body>
+</html>
