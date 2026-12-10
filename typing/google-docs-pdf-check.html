@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Google Docs PDF Check | Mr. Watford’s Typing Academy</title>
+<link rel="stylesheet" href="pdf-feedback.css">
+<script type="module" src="pdf-feedback.mjs"></script>
+</head>
+<body>
+<header class="top">
+ <div class="frame bar"><a href="index.html" class="brand"><span aria-hidden="true" class="mark">W</span> Mr. Watford’s Typing Academy</a><a class="small" href="google-docs.html">All Google Docs lessons</a></div>
+</header>
+<main class="frame">
+ <section class="hero" aria-labelledby="title">
+  <p class="eyebrow">GOOGLE DOCS WORKSHOP</p>
+  <h1 id="title">Check your assignment PDF</h1>
+  <p class="intro">Catch formatting mistakes before you turn in your work.</p>
+ </section>
+ <section class="card" aria-labelledby="check-title">
+  <h2 id="check-title">Choose your finished PDF</h2>
+  <p>In Google Docs, choose <strong>File → Download → PDF Document (.pdf)</strong>.</p>
+  <form id="checker" autocomplete="off">
+   <label for="lesson">Which assignment?</label>
+   <select id="lesson" name="lesson" required><option value="">Choose a lesson</option></select>
+   <label for="pdf">Your PDF <span class="muted">(up to 8 MB)</span></label>
+   <input id="pdf" type="file" accept=".pdf,application/pdf" required>
+   <button type="submit">Check my PDF</button>
+  </form>
+  <p class="privacy"><strong>Practice feedback only.</strong> The PDF stays on this device. Nothing is uploaded, saved, or turned in. Follow your lesson’s regular turn-in directions.</p>
+  <p id="status" role="status" aria-live="polite" hidden></p>
+  <noscript><p>This checker needs JavaScript to read your PDF on this device.</p></noscript>
+ </section>
+ <section class="card result" id="result" aria-labelledby="result-title" hidden>
+  <p class="eyebrow">YOUR FEEDBACK</p>
+  <h2 id="result-title" tabindex="-1"></h2>
+  <div class="scorebar" id="stats"></div>
+  <p id="note">Some assignment steps only show up in Google Docs. Use those reminders to check your original doc. This isn’t an official grade.</p>
+  <ol id="checks" class="checks"></ol>
+  <a id="lesson-back" href="google-docs.html">← Back to the assignment</a>
+ </section>
+</main>
+<footer class="frame">Google Docs practice · Mr. Watford’s Typing Academy</footer>
+</body>
+</html>
