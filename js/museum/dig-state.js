@@ -1,6 +1,7 @@
 (function () {
   "use strict";
-  const key = "watford-dig-quest-v1";
+  const progress = window.MuseumProgress;
+  const key = progress?.digStorageKey || "watford-dig-quest-v1";
   let fallback = {};
   let temporary = false;
   const empty = () => ({ sites: {}, records: {}, assembly: {} });
@@ -16,6 +17,7 @@
   function update(change) {
     const state = read();
     change(state);
+    if (progress?.isCurrentVisit?.() === false) return state;
     fallback = state;
     try { localStorage.setItem(key, JSON.stringify(state)); }
     catch (error) { temporary = true; }

@@ -7,8 +7,14 @@
     try { return JSON.parse(localStorage.getItem(key)) || {}; }
     catch (error) { return {}; }
   }
+  let visitId = read().visitId;
+  function isCurrentVisit() { return read().visitId === visitId; }
+  // The original key keeps existing Dig Kit progress available until the first reset.
+  function digStorageKey(id) { return id ? "watford-dig-quest-v1:" + id : "watford-dig-quest-v1"; }
   function save(changes) {
-    try { localStorage.setItem(key, JSON.stringify(Object.assign(read(), changes))); return true; }
+    const current = read();
+    if (current.visitId !== visitId) return false;
+    try { localStorage.setItem(key, JSON.stringify(Object.assign(current, changes))); return true; }
     catch (error) { return false; }
   }
   function visited() {
@@ -27,8 +33,14 @@
   function applyMotion() { root.toggleAttribute("data-museum-static", staticMode()); }
   applyMotion();
   reduced.addEventListener("change", applyMotion);
-  window.addEventListener("pageshow", applyMotion);
-  window.MuseumProgress = { read, save };
+  window.addEventListener("pageshow", () => {
+    if (isCurrentVisit()) applyMotion();
+    else location.replace("index.html");
+  });
+  window.addEventListener("storage", (event) => {
+    if ((event.key === key || event.key === null) && !isCurrentVisit()) location.replace("index.html");
+  });
+  window.MuseumProgress = { read, save, isCurrentVisit, get digStorageKey() { return digStorageKey(visitId); } };
 
   const experience = document.querySelector(".museum-experience");
   if (!experience) return;
@@ -41,6 +53,8 @@
   const motion = experience.querySelector("[data-museum-motion]");
   const sound = experience.querySelector("[data-museum-sound]");
   const fullscreen = experience.querySelector("[data-museum-fullscreen]");
+  const reset = experience.querySelector("[data-museum-reset]");
+  const resetStatus = experience.querySelector(".museum-reset-status");
   const progress = document.getElementById("museum-progress");
   let audioContext;
   let leaving = false;
@@ -66,6 +80,20 @@
     tooltip.hidden = true;
   });
   reduced.addEventListener("change", updateSettings);
+  reset?.addEventListener("click", () => {
+    if (!window.confirm("Reset all museum activities on this Chromebook? This clears saved visits, discoveries, awards, and Dig Kit work.")) return;
+    try {
+      const { motion, sound, visitId: previousVisit } = read();
+      const nextVisit = crypto.randomUUID();
+      localStorage.setItem(key, JSON.stringify({ motion, sound, visitId: nextVisit }));
+      visitId = nextVisit;
+      localStorage.removeItem(digStorageKey(previousVisit));
+      updateSettings();
+      resetStatus.textContent = "Museum activities are ready for the next visitor.";
+    } catch (error) {
+      resetStatus.textContent = "The reset couldn’t finish. Please try again.";
+    }
+  });
   motion.addEventListener("click", () => {
     const next = !staticMode();
     if (save({ motion: next })) updateSettings();
