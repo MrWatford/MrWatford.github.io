@@ -314,7 +314,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <section id="guided-parts" class="guided-lab" aria-labelledby="guided-title">
   <header class="guided-head">
     <div><p class="guided-eyebrow">Start here · Guided build</p><h3 id="guided-title">Build a Computer Workstation</h3>
-    <p>Learn what each part does, then place it in the illustrated workstation. No timer or score, and you can try each spot as often as you need.</p></div>
+    <p>Learn what each part does, then place it in the illustrated workstation. The parts come in a new order when you restart. No timer or score, and you can try again as often as you need.</p></div>
     <a class="btn exam-btn exam-secondary" href="#picture-match">Skip to Picture Match</a>
   </header>
   <noscript><p>Turn on JavaScript to place the parts in the workstation.</p></noscript>
@@ -588,8 +588,8 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
     const img=element('img');img.src=pictureAssets[part.id];img.alt=part.alt;img.width=384;img.height=164;img.loading='lazy';return img;
   }
   // Instructional warm-up. This state is separate from Picture Match and the graded exam.
-  const guidedOrder=[
-    ['board','Main board tray','case','The motherboard connects the computer’s parts so they can send information to one another.','Look for the large, flat board with several sockets and slots.','Start with the largest part. It sits flat in the case.','Now the other parts have a board to connect to.'],
+  const guidedLessons=[
+    ['board','Main board tray','case','The motherboard connects the computer’s parts so they can send information to one another.','Look for the large, flat board with several sockets and slots.','Find the large, flat tray inside the case.','The other parts use the motherboard to connect and communicate.'],
     ['processor','Chip socket','case','The CPU reads instructions and performs calculations.','Look for a small square chip, not a long board.','Find the chip socket on the main board.','The CPU is in its socket. It can now receive instructions.'],
     ['ram','Memory slots','case','RAM holds what the computer is working on right now. It clears when the computer shuts off.','Look for the long thin strip with chips and a notched edge.','The long memory slots are beside the processor.','RAM gives the CPU quick access to work in progress.'],
     ['drive','Storage bay','case','The solid-state drive stores apps and files even when the power is off.','This picture shows a flat rectangular drive. Some SSDs are much smaller.','Place long-term storage in the storage bay.','Saved files belong on storage, not in temporary RAM.'],
@@ -600,7 +600,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
     ['headphones','Audio output','desk','Headphones play sound from the computer so you can hear it.','Look for two padded earcups joined by a headband.','Place the headphones at the listening spot.','Sound travels from the computer to you, so this is output.'],
     ['scanner','Paper input','desk','A scanner sends a digital copy of a paper page or picture into the computer.','Look for a lid over a flat glass bed.','Place the scanner where you can lay a sheet of paper flat.','The picture goes into the computer, so this is input.']
   ].map(([id,slot,area,job,feature,hint,success])=>({part:parts.find(p=>p.id===id),slot,area,job,feature,hint,success}));
-  let guidedIndex=0,guidedPlaced=new Set();
+  let guidedIndex=0,guidedPlaced=new Set(),guidedOrder=shuffled(guidedLessons);
   const guidedSlots=new Map();
   function guidedFeedback(text,tone){
     const box=$('guided-feedback');box.dataset.tone=tone;box.textContent=text;
@@ -644,7 +644,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
     for(const [id,slot] of guidedSlots)slot.classList.toggle('is-target',id===item.id);
     if(focus)$('guided-part-name').focus();
   }
-  for(const {part,slot:name,area} of guidedOrder){
+  for(const {part,slot:name,area} of guidedLessons){
     const slot=element('button');slot.type='button';slot.className='guided-slot';slot.dataset.slot=part.id;
     slot.append(element('span',name));
     slot.addEventListener('click',()=>guidedPut(part.id));
@@ -658,8 +658,11 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
   }
   $('guided-next').addEventListener('click',()=>{if(guidedPlaced.has(guidedOrder[guidedIndex].part.id)&&guidedIndex<guidedOrder.length-1){guidedIndex++;guidedShow(true);}});
   $('guided-reset').addEventListener('click',()=>{
+    const first=guidedOrder[0];
+    guidedOrder=shuffled(guidedLessons);
+    if(guidedOrder[0]===first)guidedOrder.push(guidedOrder.shift());
     guidedIndex=0;guidedPlaced.clear();
-    for(const {part,slot:name} of guidedOrder){
+    for(const {part,slot:name} of guidedLessons){
       const slot=guidedSlots.get(part.id);slot.replaceChildren(element('span',name));slot.disabled=false;slot.classList.remove('is-placed','is-dragover');
     }
     $('guided-count').textContent='0 of '+guidedOrder.length+' parts placed';$('guided-progress').value=0;guidedShow(true);
@@ -806,6 +809,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 
 </script>
 </body></html>
+
 
 
 
