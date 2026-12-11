@@ -176,6 +176,43 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 .prep-sprint .typing-passage{margin:.55rem 0}
 .sprint-errors{overflow-wrap:anywhere}
 .sprint-errors ul{margin:.35rem 0 0;padding-inline-start:1.35rem}
+.guided-lab{--lab-forest:#153c2e;--lab-gold:#ffdb84;--lab-border:#b8cbba;margin:0 0 1.45rem;border:1px solid var(--lab-border);border-radius:1rem;background:#f2f6ed;overflow:hidden}
+.guided-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;padding:1rem clamp(.85rem,3vw,1.4rem);background:linear-gradient(120deg,#194533,#22604d);color:white}
+.guided-head>div{flex:1 1 21rem;min-width:0}.guided-head h3{margin:.12rem 0 .4rem;font-size:clamp(1.4rem,4vw,2rem);color:#fff}.guided-head p{margin:0}
+.guided-head .guided-eyebrow,.guided-kicker{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}.guided-head .guided-eyebrow{color:var(--lab-gold)}
+#guided-ui{padding:clamp(.65rem,2vw,1.05rem)}
+.guided-meter{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap;margin:0 0 .8rem;color:var(--lab-forest)}
+.guided-meter progress{flex:1 1 9rem;height:.72rem;accent-color:#347e57;max-width:100%}
+.guided-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:.8rem;align-items:start}
+.guided-lesson{min-width:0;padding:clamp(.72rem,2vw,1rem);border:1px solid #c5d4c7;border-radius:.75rem;background:white;box-shadow:0 5px 15px -12px #143827}
+.guided-lesson h4{font-size:1.32rem;margin:0 0 .45rem;color:#173f2e}.guided-kicker{margin:0 0 .3rem;color:#3b624a}
+.guided-image{margin:0 0 .6rem;max-width:100%;border-radius:.45rem;overflow:hidden}
+.guided-image img{display:block;width:100%;height:auto;cursor:grab}
+.guided-job,.guided-feature,.guided-feedback{margin:0 0 .55rem;overflow-wrap:anywhere}.guided-job{font-weight:800;color:#203d2a}
+.guided-hint{padding:.55rem .7rem;background:#fff4d0;border-left:.25rem solid #daaa34;border-radius:.38rem;margin:0 0 .55rem}
+.guided-feedback:empty{display:none}.guided-feedback[data-tone=good]{color:#1b643b;font-weight:800}.guided-feedback[data-tone=try]{color:#744414}
+.guided-scene{display:grid;gap:.6rem;min-width:0}
+.guided-case,.guided-desk{padding:.75rem;border-radius:.78rem;position:relative;min-width:0}
+.guided-case{background:repeating-linear-gradient(90deg,#23352e 0 24px,#263b32 24px 25px);border:4px solid #4a5a50;box-shadow:inset 0 0 0 1px #142922;color:white}
+.guided-case h4,.guided-desk h4{font:800 .86rem/1.3 "Nunito Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.075em;margin:0 0 .58rem}
+.guided-case h4{color:#f0f6ec}.guided-case h4 span{color:#9de5a1;margin-right:.3rem}
+.guided-desk{background:repeating-linear-gradient(3deg,#dcc4a3 0 11px,#d9c0a0 11px 13px);border:1px solid #ae8d68}.guided-desk h4{color:#51351f}
+.guided-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem}
+.guided-slot{min-width:0;min-height:54px;font:800 .86rem/1.16 "Nunito Sans",system-ui,sans-serif;border:1px dashed #aebfb3;background:#f4f8f2;color:#214431;padding:.38rem .3rem;border-radius:.46rem;cursor:pointer;overflow-wrap:anywhere;text-align:center}
+.guided-slot:hover:not(:disabled),.guided-slot.is-dragover{background:#fff5d1;border-color:#a1751b}
+.guided-slot.is-target{border:2px solid #dba538;background:#ffedb5;box-shadow:0 0 0 1px #ffe38f73}
+.guided-slot.is-placed{background:#d5f0d9;border:1px solid #71a883;opacity:1;color:#17412b;cursor:default}
+.guided-slot img{display:block;height:28px;width:100%;object-fit:contain;margin:0 auto .16rem}
+.guided-slot span{display:block}
+.guided-tools{margin:.8rem 0 0;display:flex;gap:.55rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.guided-tools small{color:#415649}
+#picture-match{scroll-margin-top:16px}
+@media(max-width:690px){.guided-layout{grid-template-columns:1fr}.guided-image{max-width:340px}.guided-head>div{flex-basis:100%}}
+@media(max-width:360px){.guided-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guided-meter progress{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;overflow:hidden;background:#dce8dc}
+.guided-meter progress::-webkit-progress-bar{background:#dce8dc}
+.guided-meter progress::-webkit-progress-value{background:#347e57}
+.guided-meter progress::-moz-progress-bar{background:#347e57}
 </style></head>
 <body class="exam-page">
 <a class="skip-link" href="#main">Skip to practice</a>
@@ -274,7 +311,42 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 </section>
 </div></section>
 <section class="exam-card" id="parts" aria-labelledby="parts-title"><h2 class="panel-head" id="parts-title">03 · Computer parts review</h2><div class="exam-card-body">
-<div class="parts-banner"><p class="parts-tag">Illustrated mini-game</p><h3>Computer Parts Picture Match</h3><p>Match 10 pictures to the word bank. Use each term only once. One term will be left over.</p></div>
+<section id="guided-parts" class="guided-lab" aria-labelledby="guided-title">
+  <header class="guided-head">
+    <div><p class="guided-eyebrow">Start here · Guided build</p><h3 id="guided-title">Build a Computer Workstation</h3>
+    <p>Learn what each part does, then place it in the illustrated workstation. No timer or score, and you can try each spot as often as you need.</p></div>
+    <a class="btn exam-btn exam-secondary" href="#picture-match">Skip to Picture Match</a>
+  </header>
+  <noscript><p>Turn on JavaScript to place the parts in the workstation.</p></noscript>
+  <div id="guided-ui" hidden>
+    <div class="guided-meter"><strong id="guided-count">0 of 10 parts placed</strong><progress id="guided-progress" max="10" value="0" aria-labelledby="guided-count"></progress></div>
+    <div class="guided-layout">
+      <div class="guided-lesson">
+        <p class="guided-kicker" id="guided-step"></p>
+        <h4 id="guided-part-name" tabindex="-1"></h4>
+        <div id="guided-image" class="guided-image"></div>
+        <p class="guided-job" id="guided-job"></p>
+        <p class="guided-feature" id="guided-feature"></p>
+        <p class="guided-hint" id="guided-hint"></p>
+        <p class="guided-feedback" id="guided-feedback" role="status"></p>
+        <button class="btn exam-btn" id="guided-next" type="button" hidden>Next part</button>
+        <a id="guided-to-match" class="btn exam-btn" href="#picture-match" hidden>Play Picture Match</a>
+      </div>
+      <div class="guided-scene">
+        <div class="guided-case">
+          <h4><span aria-hidden="true">◉</span> Open computer case</h4>
+          <div class="guided-slots" id="guided-case-slots" role="group" aria-label="Spots inside the computer case"></div>
+        </div>
+        <div class="guided-desk">
+          <h4>Desk and connections</h4>
+          <div class="guided-slots" id="guided-desk-slots" role="group" aria-label="Spots on the desk and computer exterior"></div>
+        </div>
+      </div>
+    </div>
+    <p class="guided-tools"><small>This is a simplified desktop layout. The shape and position of parts vary by computer.</small><button class="btn exam-btn exam-secondary" id="guided-reset" type="button">Restart guided build</button></p>
+  </div>
+</section>
+<div id="picture-match" tabindex="-1" class="parts-banner"><p class="parts-tag">Next · Illustrated mini-game</p><h3>Computer Parts Picture Match</h3><p>Match 10 pictures to the word bank. Use each term only once. One term will be left over.</p></div>
 <div id="parts-play">
   <div class="parts-progress">
     <strong id="parts-count">0 of 10 matched</strong>
@@ -515,6 +587,85 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
   function partImage(part){
     const img=element('img');img.src=pictureAssets[part.id];img.alt=part.alt;img.width=384;img.height=164;img.loading='lazy';return img;
   }
+  // Instructional warm-up. This state is separate from Picture Match and the graded exam.
+  const guidedOrder=[
+    ['board','Main board tray','case','The motherboard connects the computer’s parts so they can send information to one another.','Look for the large, flat board with several sockets and slots.','Start with the largest part. It sits flat in the case.','Now the other parts have a board to connect to.'],
+    ['processor','Chip socket','case','The CPU reads instructions and performs calculations.','Look for a small square chip, not a long board.','Find the chip socket on the main board.','The CPU is in its socket. It can now receive instructions.'],
+    ['ram','Memory slots','case','RAM holds what the computer is working on right now. It clears when the computer shuts off.','Look for the long thin strip with chips and a notched edge.','The long memory slots are beside the processor.','RAM gives the CPU quick access to work in progress.'],
+    ['drive','Storage bay','case','The solid-state drive stores apps and files even when the power is off.','This picture shows a flat rectangular drive. Some SSDs are much smaller.','Place long-term storage in the storage bay.','Saved files belong on storage, not in temporary RAM.'],
+    ['power','Power bay','case','The power supply converts electricity from the outlet into the power the computer’s parts need.','Look for the box with the large grille and cables.','The power supply gets its own bay in this case.','The power supply is in place. Its cables carry power to the parts.'],
+    ['cooler','Cooling mount','case','The metal heat sink carries heat away from the CPU. The fan moves air across the fins.','Look for a fan on stacked metal fins.','Place the cooling assembly above the processor.','The cooler helps the CPU stay at a safe temperature.'],
+    ['usb','Case connection','desk','A USB port connects accessories such as a keyboard or a flash drive.','Look for a rectangular opening with a plastic insert. USB ports also come in other shapes.','This workstation shows a USB port on the outside of the case.','The USB port is now easy to reach when you connect an accessory.'],
+    ['touchscreen','Touch display','desk','A touchscreen shows information (output) and detects your taps (input).','Look for a screen that responds to a fingertip.','Place the screen where the user can see and touch it.','The same device can send information out and take input in.'],
+    ['headphones','Audio output','desk','Headphones play sound from the computer so you can hear it.','Look for two padded earcups joined by a headband.','Place the headphones at the listening spot.','Sound travels from the computer to you, so this is output.'],
+    ['scanner','Paper input','desk','A scanner sends a digital copy of a paper page or picture into the computer.','Look for a lid over a flat glass bed.','Place the scanner where you can lay a sheet of paper flat.','The picture goes into the computer, so this is input.']
+  ].map(([id,slot,area,job,feature,hint,success])=>({part:parts.find(p=>p.id===id),slot,area,job,feature,hint,success}));
+  let guidedIndex=0,guidedPlaced=new Set();
+  const guidedSlots=new Map();
+  function guidedFeedback(text,tone){
+    const box=$('guided-feedback');box.dataset.tone=tone;box.textContent=text;
+  }
+  function guidedPut(id){
+    const round=guidedOrder[guidedIndex];
+    if(!round||guidedPlaced.has(round.part.id)||guidedPlaced.has(id))return;
+    if(id!==round.part.id){
+      guidedFeedback('Try another spot. '+round.hint,'try');return;
+    }
+    guidedPlaced.add(id);
+    const slot=guidedSlots.get(id);
+    const img=partImage(round.part);img.alt='';img.draggable=false;
+    slot.replaceChildren(img,element('span','✓ '+round.part.name));
+    slot.classList.remove('is-target');slot.classList.add('is-placed');slot.disabled=true;
+    $('guided-count').textContent=guidedPlaced.size+' of '+guidedOrder.length+' parts placed';
+    $('guided-progress').value=guidedPlaced.size;
+    guidedFeedback(round.success,'good');
+    if(guidedPlaced.size===guidedOrder.length){
+      $('guided-to-match').hidden=false;$('guided-to-match').focus();
+    }else{
+      $('guided-next').hidden=false;$('guided-next').focus();
+    }
+  }
+  function guidedShow(focus=false){
+    const round=guidedOrder[guidedIndex];if(!round)return;
+    const item=round.part;
+    $('guided-step').textContent='Part '+(guidedIndex+1)+' of '+guidedOrder.length;
+    $('guided-part-name').textContent=item.name;
+    $('guided-job').textContent=round.job;
+    $('guided-feature').textContent=round.feature;
+    $('guided-hint').textContent=round.hint+' Tap the highlighted spot or drag the picture there.';
+    $('guided-next').hidden=true;$('guided-to-match').hidden=true;
+    guidedFeedback('','');
+    const img=partImage(item);img.loading='eager';img.draggable=true;
+    img.addEventListener('dragstart',ev=>{
+      if(guidedPlaced.has(item.id)){ev.preventDefault();return;}
+      ev.dataTransfer.setData('text/plain','watford-guide:'+item.id);ev.dataTransfer.effectAllowed='move';
+    });
+    $('guided-image').replaceChildren(img);
+    for(const [id,slot] of guidedSlots)slot.classList.toggle('is-target',id===item.id);
+    if(focus)$('guided-part-name').focus();
+  }
+  for(const {part,slot:name,area} of guidedOrder){
+    const slot=element('button');slot.type='button';slot.className='guided-slot';slot.dataset.slot=part.id;
+    slot.append(element('span',name));
+    slot.addEventListener('click',()=>guidedPut(part.id));
+    slot.addEventListener('dragover',ev=>{if(!slot.disabled){ev.preventDefault();ev.dataTransfer.dropEffect='move';slot.classList.add('is-dragover');}});
+    slot.addEventListener('dragleave',()=>slot.classList.remove('is-dragover'));
+    slot.addEventListener('drop',ev=>{
+      slot.classList.remove('is-dragover');ev.preventDefault();
+      if(ev.dataTransfer.getData('text/plain')==='watford-guide:'+guidedOrder[guidedIndex].part.id)guidedPut(part.id);
+    });
+    guidedSlots.set(part.id,slot);$('guided-'+area+'-slots').append(slot);
+  }
+  $('guided-next').addEventListener('click',()=>{if(guidedPlaced.has(guidedOrder[guidedIndex].part.id)&&guidedIndex<guidedOrder.length-1){guidedIndex++;guidedShow(true);}});
+  $('guided-reset').addEventListener('click',()=>{
+    guidedIndex=0;guidedPlaced.clear();
+    for(const {part,slot:name} of guidedOrder){
+      const slot=guidedSlots.get(part.id);slot.replaceChildren(element('span',name));slot.disabled=false;slot.classList.remove('is-placed','is-dragover');
+    }
+    $('guided-count').textContent='0 of '+guidedOrder.length+' parts placed';$('guided-progress').value=0;guidedShow(true);
+  });
+  $('guided-ui').hidden=false;guidedShow();
+
   const extra='Webcam';
   let rounds=[], bank=[], picks=new Map(), position=0;
   const currentPart=()=>rounds[position];
@@ -655,5 +806,6 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 
 </script>
 </body></html>
+
 
 
