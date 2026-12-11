@@ -1951,8 +1951,10 @@
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.fillStyle = "rgba(12,22,8," + Math.min(0.62, o.t * 2) + ")"; ctx.fillRect(0, 0, vw, VH);
     const pop = reduced ? 1 : Math.min(1, o.t * 3.2);
-    const ease = pop < 1 ? 1 + 2.2 * Math.pow(pop - 1, 3) + 1.2 * Math.pow(pop - 1, 2) : 1;
-    const cx = vw / 2, cy = VH * 0.49, R = Math.min(VH * 0.33, vw * 0.34) * ease;
+    // The pop-in curve starts at exactly 0, and rounding can make it a hair
+    // below 0. A negative circle size makes the canvas throw and froze the game.
+    const ease = pop < 1 ? Math.max(0.02, 1 + 2.2 * Math.pow(pop - 1, 3) + 1.2 * Math.pow(pop - 1, 2)) : 1;
+    const cx = vw / 2, cy = VH * 0.49, R = Math.max(1, Math.min(VH * 0.33, vw * 0.34) * ease);
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.fillStyle = "#fbf6e2"; ctx.fill();
     ctx.save(); ctx.clip();
@@ -2040,8 +2042,8 @@
     if (!state.running) return;
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
     last = now;
-    update(dt);
-    draw();
+    // One bad frame should never stop the whole game, so keep looping.
+    try { update(dt); draw(); } catch (err) { if (window.console) console.error("Bug hunt frame error:", err); }
     if (visible && !document.hidden) requestAnimationFrame(frame);
     else state.running = false;
   }
