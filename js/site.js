@@ -43,9 +43,23 @@ if (document.querySelector(".site-header .header-inner")) {
   });
 }
 
-/* ---------- 1. Header shadow ---------- */
+/* ---------- 1. Shared navigation and header shadow ---------- */
 const header = document.querySelector(".site-header");
 if (header) {
+  const nav = header.querySelector(".site-nav[aria-label='Main'] > ul");
+  if (nav) {
+    const englishUrl = SITE_ROOT + "english.html";
+    const links = Array.from(nav.querySelectorAll("a"));
+    const arcade = links.find(function (link) { return link.href === SITE_ROOT + "arcade/index.html"; });
+    if (arcade && !links.some(function (link) { return link.href === englishUrl; })) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = englishUrl;
+      link.textContent = "English";
+      item.appendChild(link);
+      arcade.closest("li").before(item);
+    }
+  }
   const onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -276,6 +290,8 @@ document.querySelectorAll(".video[data-youtube]").forEach(function (box) {
    The answer box, Check button, and feedback are added automatically.
    Optional extras:
      data-answer="0.5|1/2"   → more than one accepted answer, separated by |
+      data-answer-format="probability" → compare fractions, decimals, and percents
+                                        (set on a problem or its practice list)
      data-hint="Think about the number line." → shows after a wrong try
      class="problem wide"    → stretches a long word problem across the full width
    Wrap all problems in <div class="practice-list"> and the score bar shows below it.
@@ -283,17 +299,17 @@ document.querySelectorAll(".video[data-youtube]").forEach(function (box) {
 
 // Make answers comparable: ignore spaces, treat the fancy minus sign "−" like "-",
 // and treat equal numbers as equal (so "-3", "-3.0", and "−3" all match).
-function normalize(text) {
-  const cleaned = String(text)
+function normalize(text, format) {
+  let cleaned = String(text)
     .trim()
     .toLowerCase()
     .replace(/[−–—]/g, "-")
     .replace(/\s+/g, "")
     .replace(/\+\/?-/g, "±") // "+-7" and "+/-7" mean ±7
     .replace(/^\+/, "")
-    // money, percent, and degree signs, and commas in big numbers: "$1,200" → "1200", "25%" → "25"
+    // Ignore currency and degree signs, and commas in big numbers.
     .replace(/^(-?)\$/, "$1")
-    .replace(/(\d)[%°]$/, "$1")
+    .replace(/(\d)°$/, "$1")
     .replace(/(\d),(?=\d{3}\b)/g, "$1")
     // points: "x=7,y=5", "(7,5)", and "7,5" all count the same
     .replace(/^\(?x=([^,()]+),y=([^,()]+)\)?$/, "($1,$2)")
@@ -301,6 +317,17 @@ function normalize(text) {
     // "x=5" counts the same as "5"; "≥" and ">=" match too
     .replace(/^[a-z]=(?=.)/, "")
     .replace(/>=/g, "≥").replace(/<=/g, "≤");
+  if (format === "percent") {
+    // For questions asking for a percent, both "25" and "25%" are valid.
+    cleaned = cleaned.replace(/(\d)%$/, "$1");
+  }
+  if (format === "probability") {
+    if (/^(?:\d+(?:\.\d*)?|\.\d+)%$/.test(cleaned)) {
+      return String(Number(cleaned.slice(0, -1)) / 100);
+    }
+    const fraction = /^(\d+)\/([1-9]\d*)$/.exec(cleaned);
+    if (fraction) return String(Number(fraction[1]) / Number(fraction[2]));
+  }
   if (cleaned !== "" && !isNaN(Number(cleaned))) return String(Number(cleaned));
   return cleaned;
 }
@@ -353,7 +380,11 @@ document.querySelectorAll(".practice-list").forEach(function (list) {
   });
 
   problems.forEach(function (problem, index) {
-    const accepted = problem.dataset.answer.split("|").map(normalize);
+    const answers = problem.dataset.answer.split("|");
+    const format = answers.some(function (answer) { return answer.trim().endsWith("%"); })
+      ? "percent"
+      : problem.dataset.answerFormat || list.dataset.answerFormat;
+    const accepted = answers.map(function (answer) { return normalize(answer, format); });
     const label = problem.querySelector(".q").textContent.trim();
 
     const num = document.createElement("span");
@@ -388,7 +419,7 @@ document.querySelectorAll(".practice-list").forEach(function (list) {
         return;
       }
       const wasCorrect = problem.classList.contains("correct");
-      const isRight = accepted.includes(normalize(input.value));
+      const isRight = accepted.includes(normalize(input.value, format));
       problem.classList.toggle("correct", isRight);
       problem.classList.toggle("wrong", !isRight);
       if (isRight) {

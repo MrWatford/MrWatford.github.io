@@ -104,7 +104,7 @@
 
     input.addEventListener("focus", function () { startMsg.hidden = true; root.classList.add("tb-focus"); });
     input.addEventListener("blur", function () { if (!done && !prev.length) startMsg.hidden = false; root.classList.remove("tb-focus"); });
-    input.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === "Tab") e.preventDefault(); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") e.preventDefault(); });
     ["paste", "drop", "cut"].forEach(function (ev) { input.addEventListener(ev, function (e) { e.preventDefault(); }); });
 
     input.addEventListener("input", function () {
