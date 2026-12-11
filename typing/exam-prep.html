@@ -153,6 +153,18 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 .prep-version .exam-btn{text-align:left}
 #starter-copy-status-b{color:#174b29;font-weight:700;margin:.65rem 0 0}
 #starter-copy-status-b:empty{margin:0}
+
+/* Keep step numbers, checkboxes, and instructions in separate columns. */
+#docs .prep-checks{padding:0;margin:.5rem 0 1.15rem;list-style:none;counter-reset:prep-step}
+#docs .prep-checks li{counter-increment:prep-step;margin:0;padding:.35rem 0}
+#docs .prep-checks label{display:grid;grid-template-columns:2rem 1.12rem minmax(0,1fr);gap:.45rem .5rem;align-items:start}
+#docs .prep-checks label::before{content:counter(prep-step) ".";font-weight:800;line-height:inherit;color:#235337;text-align:right}
+#docs .prep-checks input{margin:.3rem 0 0;justify-self:center}
+#docs .prep-checks label>span{min-width:0;overflow-wrap:anywhere}
+#docs .prep-detail{margin:0 0 .65rem;overflow-wrap:anywhere}
+#docs .prep-detail summary{padding:.15rem 0;line-height:1.45}
+#docs .prep-detail ul{margin:.7rem 0 .15rem;padding-inline-start:1.35rem}
+#docs .prep-detail li+li{margin-top:.4rem}
 </style></head>
 <body class="exam-page">
 <a class="skip-link" href="#main">Skip to practice</a>
@@ -187,7 +199,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <p class="docs-target-heading">Meeting Plan</p><table class="docs-target-table"><thead><tr><th scope="col">Time</th><th scope="col">Activity</th></tr></thead><tbody><tr><td>2:40 p.m.</td><td>Check the seedlings</td></tr><tr><td>2:50 p.m.</td><td>Measure plant height</td></tr><tr><td>3:05 p.m.</td><td>Record observations</td></tr></tbody></table><p class="docs-target-link">Visit Mr. Watford’s website</p>
 </div></figure></div>
 <h3>Five fixes to check off</h3><p id="progress" class="exam-meta" role="status">0 of 5 checked</p>
-<ol class="prep-checks" id="checklist">
+<ol class="prep-checks" id="checklist" role="list">
 <li><label><input type="checkbox"><span><strong>Apply paragraph styles.</strong> Set “Campus Garden Club” to the built-in <b>Title</b> style. Set “What to Bring” and “Meeting Plan” to <b>Heading 1</b>.</span></label></li>
 <li><label><input type="checkbox"><span><strong>Match the two body paragraphs.</strong> Use Normal text, Arial 11 pt, black, left-aligned, with no bold, italic, or underline. Keep the wording.</span></label></li>
 <li><label><input type="checkbox"><span><strong>Make the schedule a table.</strong> Use two columns and four rows, including the <b>Time</b> and <b>Activity</b> header row. Keep the events in order.</span></label></li>
@@ -218,7 +230,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <p class="docs-target-heading">Volunteer Stations</p><table class="docs-target-table"><thead><tr><th scope="col">Station</th><th scope="col">Job</th></tr></thead><tbody><tr><td>Welcome Desk</td><td>Hand out swap tickets</td></tr><tr><td>Sorting Table</td><td>Group books by genre</td></tr><tr><td>Checkout Table</td><td>Collect tickets and tally swaps</td></tr></tbody></table><p class="docs-target-link">Visit Typing Academy</p>
 </div></figure></div>
 <h3>Five fixes to check off</h3><p id="progress-b" class="exam-meta" role="status">0 of 5 checked</p>
-<ol class="prep-checks" id="checklist-b">
+<ol class="prep-checks" id="checklist-b" role="list">
 <li><label><input type="checkbox"><span><strong>Apply paragraph styles.</strong> Set “Library Book Swap” to the built-in <b>Title</b> style. Set “How the Swap Works” and “Volunteer Stations” to <b>Heading 1</b>.</span></label></li>
 <li><label><input type="checkbox"><span><strong>Match the two body paragraphs.</strong> Use Normal text, Arial 11 pt, black, left-aligned, with no bold, italic, or underline. Keep the wording.</span></label></li>
 <li><label><input type="checkbox"><span><strong>Make a volunteer station table.</strong> Use two columns and four rows, including the <b>Station</b> and <b>Job</b> header row. Keep the stations in order.</span></label></li>
@@ -546,4 +558,5 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 
 </script>
 </body></html>
+
 
