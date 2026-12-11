@@ -146,7 +146,7 @@ SCRIPTS = <<~H
   <script src="../../js/museum/activities.js?v=3"></script>
   <script src="../../js/museum/expansion-activities.js?v=3"></script>
   <script src="../../js/museum/museum.js?v=4"></script>
-  <script src="../../js/museum/grand-museum.js?v=#{V}"></script>
+  <script src="../../js/museum/grand-museum.js?v=3"></script>
   <script src="../../js/museum/museum-extension.js?v=3"></script>
 H
 
