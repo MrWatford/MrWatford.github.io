@@ -165,6 +165,17 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 #docs .prep-detail summary{padding:.15rem 0;line-height:1.45}
 #docs .prep-detail ul{margin:.7rem 0 .15rem;padding-inline-start:1.35rem}
 #docs .prep-detail li+li{margin-top:.4rem}
+.prep-bonus-task{padding:.8rem 1rem;margin:0 0 .85rem;border:1px solid #e7cc86;border-radius:.65rem;background:#fff7de;color:#332c18}
+.prep-bonus-task h3{margin:0 0 .35rem;font-size:1.06rem;color:#264b35}
+.prep-bonus-task p{margin:0}
+.docs-target-bullets{font:11pt/1.35 Arial,sans-serif;margin:0 0 6pt;padding-inline-start:19pt}
+.docs-target-bullets li{margin:0}
+.prep-sprint{margin-top:1.15rem;border:1px solid #c6d8c9;border-radius:.75rem;padding:clamp(.75rem,3vw,1.1rem);background:#f2f8f2}
+.prep-sprint h3{margin:0 0 .42rem}
+.prep-sprint .exam-meta{margin-bottom:.42rem}
+.prep-sprint .typing-passage{margin:.55rem 0}
+.sprint-errors{overflow-wrap:anywhere}
+.sprint-errors ul{margin:.35rem 0 0;padding-inline-start:1.35rem}
 </style></head>
 <body class="exam-page">
 <a class="skip-link" href="#main">Skip to practice</a>
@@ -173,7 +184,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <section class="exam-hero"><div class="container"><p class="exam-eyebrow"><span>G7</span> Practical review</p><h1>Exam Prep</h1><p>Practice the same skills with a different draft, typing passage, and questions. No code, no grade, and no submission.</p></div></section>
 <div class="container exam-main">
 <nav class="prep-jumps" aria-label="Practice sections"><a href="#docs"><b>01</b> Google Docs <small>17 min</small></a><a href="#typing"><b>02</b> Speed &amp; accuracy <small>5 min</small></a><a href="#parts"><b>03</b> Computer parts <small>5 min</small></a><a href="#shortcuts"><b>04</b> Keyboard shortcuts <small>3 min</small></a><a href="#digital-citizenship"><b>05</b> AI &amp; online choices <small>3 min</small></a></nav>
-<p class="prep-plan">For a <strong>35-minute rehearsal</strong>, follow the times above and save the last 2 minutes to check your PDF and review mistakes. Or practice one section at a time.</p>
+<p class="prep-plan">For a <strong>35-minute rehearsal</strong>, follow the times above and save the last 2 minutes to check your PDF and review mistakes. Allow about 4 extra minutes if you try both the bullet-list challenge and the accuracy sprint, or practice one section at a time.</p>
 <section class="exam-card" id="docs" aria-labelledby="docs-title"><h2 class="panel-head" id="docs-title">01 · Google Docs fix-up</h2><div class="exam-card-body">
 <div class="prep-version"><p><strong>Choose a Google Docs practice version.</strong> Both cover the same five exam skills. The other practice sections are shared.</p>
 <div class="exam-actions" role="group" aria-label="Google Docs practice version"><button class="btn exam-btn" id="prep-choose-a" type="button" aria-pressed="true" aria-controls="prep-doc-a">Version A · Garden Club</button><button class="btn exam-btn exam-secondary" id="prep-choose-b" type="button" aria-pressed="false" aria-controls="prep-doc-b">Version B · Library Book Swap</button></div></div>
@@ -188,6 +199,8 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <p style="font:11pt Arial;margin:0 0 6pt">What to Bring</p>
 <p style="text-align:center;margin:0 0 6pt"><span style="font-family:Georgia;font-size:15pt;color:#9b3926;font-style:italic">Bring a pencil, a water bottle, and a notebook. Wear shoes that can get a little muddy.</span></p>
 <p style="margin:0 0 6pt"><span style="font-family:Courier New;font-size:9pt;color:#24508c;font-weight:bold">Work with a partner. At the end of the meeting, record one change you noticed in the garden.</span></p>
+<p style="font:11pt Arial;margin:0">Label your plant sample.</p>
+<p style="font:11pt Arial;margin:0 0 6pt">Return the ruler to the supply bin.</p>
 <p style="font:11pt Arial;margin:0 0 6pt">Meeting Plan</p>
 <p style="font:11pt Arial;margin:0 0 6pt">2:40 p.m. — Check the seedlings</p>
 <p style="font:11pt Arial;margin:0 0 6pt">2:50 p.m. — Measure plant height</p>
@@ -196,6 +209,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 </div></figure>
 <figure class="docs-example docs-example-after"><figcaption id="after"><strong>After</strong><span>Finished look to match</span></figcaption><div class="docs-sheet docs-target-preview" aria-labelledby="after">
 <p class="docs-target-title">Campus Garden Club</p><p class="docs-target-heading">What to Bring</p><p class="docs-target-body">Bring a pencil, a water bottle, and a notebook. Wear shoes that can get a little muddy.</p><p class="docs-target-body">Work with a partner. At the end of the meeting, record one change you noticed in the garden.</p>
+<ul class="docs-target-bullets"><li>Label your plant sample.</li><li>Return the ruler to the supply bin.</li></ul>
 <p class="docs-target-heading">Meeting Plan</p><table class="docs-target-table"><thead><tr><th scope="col">Time</th><th scope="col">Activity</th></tr></thead><tbody><tr><td>2:40 p.m.</td><td>Check the seedlings</td></tr><tr><td>2:50 p.m.</td><td>Measure plant height</td></tr><tr><td>3:05 p.m.</td><td>Record observations</td></tr></tbody></table><p class="docs-target-link">Visit Mr. Watford’s website</p>
 </div></figure></div>
 <h3>Five fixes to check off</h3><p id="progress" class="exam-meta" role="status">0 of 5 checked</p>
@@ -206,6 +220,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <li><label><input type="checkbox"><span><strong>Add a hyperlink.</strong> Replace the last line with “Visit Mr. Watford’s website” and link those words to <code>https://mrwatford.github.io/index.html</code>.</span></label></li>
 <li><label><input type="checkbox"><span><strong>Export a one-page PDF.</strong> Save it as <code>Garden_Club_Practice.pdf</code>. Open it and check the layout. Do not submit it.</span></label></li>
 </ol>
+<aside class="prep-bonus-task" aria-labelledby="prep-bonus-a"><h3 id="prep-bonus-a">Optional · 3-minute bullet-list challenge</h3><p>Before exporting, select the lines “Label your plant sample.” and “Return the ruler to the supply bin.” in your Doc. Use the <strong>Bulleted list</strong> button in Google Docs to turn them into a two-item list. Don’t type the bullet symbols yourself. Match the After preview and still keep it to one page. If you’re skipping the challenge, leave the two lines as plain text.</p></aside>
 <details class="prep-detail"><summary>Stuck? Show a few Google Docs hints</summary><ul><li>Use the paragraph-style dropdown, not just font size, for Title and Heading 1.</li><li>Use <b>Insert → Table</b> for a 2 × 4 table. Delete the old schedule lines after moving the contents.</li><li>Select the link text and press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>). For the PDF, choose <b>File → Download → PDF Document</b>.</li></ul></details>
 </div>
 <div id="prep-doc-b" aria-label="Version B: Library Book Swap" role="region" hidden>
@@ -219,6 +234,8 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <p style="font:11pt Arial;margin:0 0 6pt">How the Swap Works</p>
 <p style="text-align:right;margin:0 0 6pt"><span style="font-family:Georgia;font-size:15pt;color:#9b3926;font-style:italic">Bring one gently used book. Drop it off at the library entrance and pick up a swap ticket.</span></p>
 <p style="margin:0 0 6pt"><span style="font-family:Courier New;font-size:9pt;color:#24508c;font-weight:bold">Use your ticket to choose a book from the display. Leave the tables neat for the next group.</span></p>
+<p style="font:11pt Arial;margin:0">Check that each book has a cover.</p>
+<p style="font:11pt Arial;margin:0 0 6pt">Put damaged books in the repair bin.</p>
 <p style="font:11pt Arial;margin:0 0 6pt">Volunteer Stations</p>
 <p style="font:11pt Arial;margin:0 0 6pt">Welcome Desk — Hand out swap tickets</p>
 <p style="font:11pt Arial;margin:0 0 6pt">Sorting Table — Group books by genre</p>
@@ -227,6 +244,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 </div></figure>
 <figure class="docs-example docs-example-after"><figcaption id="after-b"><strong>After</strong><span>Finished look to match</span></figcaption><div class="docs-sheet docs-target-preview" aria-labelledby="after-b">
 <p class="docs-target-title">Library Book Swap</p><p class="docs-target-heading">How the Swap Works</p><p class="docs-target-body">Bring one gently used book. Drop it off at the library entrance and pick up a swap ticket.</p><p class="docs-target-body">Use your ticket to choose a book from the display. Leave the tables neat for the next group.</p>
+<ul class="docs-target-bullets"><li>Check that each book has a cover.</li><li>Put damaged books in the repair bin.</li></ul>
 <p class="docs-target-heading">Volunteer Stations</p><table class="docs-target-table"><thead><tr><th scope="col">Station</th><th scope="col">Job</th></tr></thead><tbody><tr><td>Welcome Desk</td><td>Hand out swap tickets</td></tr><tr><td>Sorting Table</td><td>Group books by genre</td></tr><tr><td>Checkout Table</td><td>Collect tickets and tally swaps</td></tr></tbody></table><p class="docs-target-link">Visit Typing Academy</p>
 </div></figure></div>
 <h3>Five fixes to check off</h3><p id="progress-b" class="exam-meta" role="status">0 of 5 checked</p>
@@ -237,6 +255,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <li><label><input type="checkbox"><span><strong>Add a hyperlink.</strong> Replace the last line with “Visit Typing Academy” and link those words to <code>https://mrwatford.github.io/typing/index.html</code>.</span></label></li>
 <li><label><input type="checkbox"><span><strong>Export a one-page PDF.</strong> Save it as <code>Book_Swap_Practice.pdf</code>. Open it and check the layout. Do not submit it.</span></label></li>
 </ol>
+<aside class="prep-bonus-task" aria-labelledby="prep-bonus-b"><h3 id="prep-bonus-b">Optional · 3-minute bullet-list challenge</h3><p>Before exporting, select the lines “Check that each book has a cover.” and “Put damaged books in the repair bin.” in your Doc. Use the <strong>Bulleted list</strong> button in Google Docs to turn them into a two-item list. Don’t type the bullet symbols yourself. Match the After preview and still keep it to one page. If you’re skipping the challenge, leave the two lines as plain text.</p></aside>
 <details class="prep-detail"><summary>Stuck? Show a few Google Docs hints</summary><ul><li>Use the paragraph-style dropdown, not just font size, for Title and Heading 1.</li><li>Use <b>Insert → Table</b> for a 2 × 4 table. Delete the old station lines after moving the contents.</li><li>Select the link text and press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>). For the PDF, choose <b>File → Download → PDF Document</b>.</li></ul></details>
 </div>
 </div></section>
@@ -245,6 +264,14 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <div class="exam-actions"><button class="btn exam-btn" id="start-typing" type="button">Start 3-minute drill</button><button class="btn exam-btn exam-secondary" id="stop-typing" type="button" hidden>Finish early</button></div>
 <div id="typing-area" hidden><p class="typing-time">Time left: <strong id="clock" role="timer" aria-live="off">3:00</strong></p><p class="typing-passage" id="passage"></p><label class="typing-label" for="typed">Type the passage here</label><textarea id="typed" rows="6" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"></textarea></div>
 <p class="exam-note" id="typing-result" role="status" hidden></p>
+<section class="prep-sprint" aria-labelledby="sprint-title">
+<p class="exam-meta">Optional · 60 seconds</p><h3 id="sprint-title">Accuracy sprint</h3>
+<p>Try a fresh passage for one minute. Match the capitals, spaces, and punctuation. Check your speed and accuracy when you finish.</p>
+<div class="exam-actions"><button type="button" class="btn exam-btn" id="sprint-start">Start 60-second sprint</button><button type="button" class="btn exam-btn exam-secondary" id="sprint-stop" hidden>Finish sprint early</button></div>
+<div id="sprint-area" hidden><p class="typing-time">Time left: <strong id="sprint-clock" role="timer" aria-live="off">1:00</strong></p><p class="typing-passage" id="sprint-passage"></p><label class="typing-label" for="sprint-input">Type the sprint passage here</label><textarea id="sprint-input" rows="4" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"></textarea></div>
+<p id="sprint-result" class="exam-note" role="status" hidden></p>
+<div id="sprint-errors" class="sprint-errors" hidden><h4>What to check</h4><ul id="sprint-error-list"></ul></div>
+</section>
 </div></section>
 <section class="exam-card" id="parts" aria-labelledby="parts-title"><h2 class="panel-head" id="parts-title">03 · Computer parts review</h2><div class="exam-card-body">
 <div class="parts-banner"><p class="parts-tag">Illustrated mini-game</p><h3>Computer Parts Picture Match</h3><p>Match 10 pictures to the word bank. Use each term only once. One term will be left over.</p></div>
@@ -344,7 +371,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
     'The school art club planned a small exhibit in the library. Students measured the tables on Monday and made a map so visitors could walk through without bumping into the displays. Jordan offered to prepare the signs. He used the same font on every card, but made the titles larger than the descriptions. A second group checked that each piece had the correct name beside it. Before opening the exhibit, everyone took one slow walk around the room. They looked for gaps, crooked cards, and cords that might get in the way. One shelf looked crowded, so the class moved three drawings to a quieter corner by the window. This made it easier to see the details in each picture. On Thursday, younger students came to visit. They pointed out colors, patterns, and shapes that the art club had not noticed. A few visitors asked why one drawing was unfinished. The artist explained that the pencil lines showed how the picture was planned before the color went on. After the visit, the team wrote down what worked well and what they would move next time. When the exhibit closed, each student took home a piece of art and one note from a visitor. The students decided that the notes were the best part of the whole project.'
   ];
   const duration=180000;
-  let running=false, began=0, interval=0, index=-1;
+  let running=false, began=0, interval=0, index=-1, sprintRunning=false;
   function updateClock(){
     const remaining=Math.max(0,Math.ceil((began+duration-performance.now())/1000));
     $('clock').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
@@ -367,12 +394,13 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
     const wpm=Math.round(correct/5/minutes);
     const accuracy=written.length?Math.round(100*correct/written.length):0;
     $('typed').readOnly=true;$('stop-typing').hidden=true;
-    $('start-typing').hidden=false;$('start-typing').textContent='Try the next passage';
+    $('start-typing').hidden=false;$('start-typing').textContent='Try the next passage';$('sprint-start').disabled=false;
     $('typing-result').textContent=written.length?wpm+' corrected WPM · '+accuracy+'% accuracy. '+(accuracy<95?'Try slowing down for punctuation and capitals.':'Try again and aim for the same accuracy at a steady pace.'):'No text entered. Start another drill when you’re ready.';
     $('typing-result').hidden=false;
   }
   $('start-typing').addEventListener('click',()=>{
-    if(running)return;
+    if(running||sprintRunning)return;
+    $('sprint-start').disabled=true;
     index=(index+1)%passages.length;
     $('passage').textContent=passages[index];$('typed').maxLength=passages[index].length+200;
     $('typed').value='';$('typed').readOnly=false;
@@ -386,6 +414,75 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
   $('typed').addEventListener('beforeinput',e=>{
     if(['insertFromPaste','insertFromDrop'].includes(e.inputType)||!running||performance.now()-began>=duration)e.preventDefault();
   });
+  const sprintPassages=[
+    'At 8:15 on Friday, Nora checked the library cart: four novels, two atlases, and a box marked "Returns." She put the novels in order by author and moved the atlases to the reference shelf. Before opening the doors, she read the sign again. Did it say Room 12 or Room 21? She checked the map, fixed the number, and left a short note for the next volunteer.',
+    'Before the school concert, Luis checked three things: the speaker, the cables, and the playlist. "Start with Track 2," read the note on the desk. A loose cord made the sound cut out, so he plugged it in firmly and tried again. This time, both speakers worked. At 6:45, he handed the checklist to Ava and asked, "Are we ready to open the doors?"'
+  ];
+  const sprintDuration=60000;
+  let sprintIndex=-1,sprintBegan=0,sprintTimer=0;
+  function sprintDiff(actual,reference){
+    const rows=[Array.from({length:reference.length+1},(_,i)=>i)];
+    for(let i=1;i<=actual.length;i++){
+      const row=[i],prev=rows[i-1];
+      for(let j=1;j<=reference.length;j++)row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+Number(actual[i-1]!==reference[j-1]));
+      rows.push(row);
+    }
+    let i=actual.length, j=0;
+    for(let k=1;k<=reference.length;k++){
+      if(rows[i][k]<rows[i][j]||(rows[i][k]===rows[i][j]&&Math.abs(k-i)<Math.abs(j-i)))j=k;
+    }
+    const edits=[];let correct=0;
+    while(i||j){
+      if(i&&j&&rows[i][j]===rows[i-1][j-1]+Number(actual[i-1]!==reference[j-1])){
+        if(actual[i-1]===reference[j-1])correct++;else edits.push({at:j,expected:reference[j-1],typed:actual[i-1]});
+        i--;j--;
+      }else if(j&&(i===0||rows[i][j]===rows[i][j-1]+1)){
+        edits.push({at:j,expected:reference[j-1],typed:null});j--;
+      }else{
+        edits.push({at:j+1,expected:null,typed:actual[i-1]});i--;
+      }
+    }
+    return {correct,edits:edits.reverse()};
+  }
+  const sprintChar=ch=>ch===' '?'a space':ch==='\n'?'a line break':'“'+ch+'”';
+  function finishSprint(){
+    if(!sprintRunning)return;
+    sprintRunning=false;clearInterval(sprintTimer);
+    const ms=Math.max(1000,Math.min(sprintDuration,performance.now()-sprintBegan));
+    const typed=$('sprint-input').value;
+    const {correct,edits}=sprintDiff(typed,sprintPassages[sprintIndex]);
+    const wpm=Math.round(correct/5/(ms/60000));
+    const accuracy=typed.length?Math.round(100*correct/(correct+edits.length)):0;
+    $('sprint-input').readOnly=true;$('sprint-stop').hidden=true;
+    $('sprint-start').hidden=false;$('sprint-start').textContent='Try another sprint';$('start-typing').disabled=false;
+    const msg=$('sprint-result');
+    msg.textContent=typed.length?wpm+' corrected WPM · '+accuracy+'% accuracy · '+edits.length+(edits.length===1?' character error.':' character errors.'):'No text entered. Start another sprint when you’re ready.';
+    msg.hidden=false;
+    const detail=$('sprint-error-list');
+    detail.replaceChildren(...edits.slice(0,5).map(e=>element('li','Around character '+e.at+': '+(e.typed===null?'missed '+sprintChar(e.expected):e.expected===null?'extra '+sprintChar(e.typed):'expected '+sprintChar(e.expected)+', typed '+sprintChar(e.typed))+'.')));
+    if(edits.length>5)detail.append(element('li','Showing the first 5 errors.'));
+    $('sprint-errors').hidden=!edits.length;
+  }
+  function updateSprint(){
+    const secs=Math.max(0,Math.ceil((sprintBegan+sprintDuration-performance.now())/1000));
+    $('sprint-clock').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+    if(!secs)finishSprint();
+  }
+  $('sprint-start').addEventListener('click',()=>{
+    if(running||sprintRunning)return;
+    sprintIndex=(sprintIndex+1)%sprintPassages.length;
+    $('sprint-passage').textContent=sprintPassages[sprintIndex];
+    const inp=$('sprint-input');inp.value='';inp.maxLength=sprintPassages[sprintIndex].length+40;inp.readOnly=false;
+    $('sprint-area').hidden=false;$('sprint-result').hidden=true;$('sprint-errors').hidden=true;
+    $('sprint-start').hidden=true;$('sprint-stop').hidden=false;$('start-typing').disabled=true;
+    sprintRunning=true;sprintBegan=performance.now();updateSprint();sprintTimer=setInterval(updateSprint,200);inp.focus();
+  });
+  $('sprint-stop').addEventListener('click',finishSprint);
+  for(const type of ['paste','drop'])$('sprint-input').addEventListener(type,e=>e.preventDefault());
+  $('sprint-input').addEventListener('beforeinput',e=>{
+    if(['insertFromPaste','insertFromDrop'].includes(e.inputType)||!sprintRunning||performance.now()-sprintBegan>=sprintDuration)e.preventDefault();
+  });
+  document.addEventListener('visibilitychange',()=>{if(sprintRunning)updateSprint();});
   const quiz=[
     ['Several parts attach to one large board inside the computer, so they can communicate. What is that board called?','Motherboard',['Power supply','Graphics card','Solid-state drive'],'The motherboard connects the processor, memory, storage, and other components.'],
     ['A sensor collects numbers. Which part follows the instructions to calculate their average?','CPU',['RAM','Monitor','Keyboard'],'The CPU runs instructions, including calculations. Storage and memory hold data, but they do not run the instructions.'],
