@@ -222,6 +222,11 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 #prep-score-buckets li{margin:.18rem 0}
 .docs-example-after{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .docs-example-after img{user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+#practice-grade .prep-pdf-box{margin:1rem 0;padding:clamp(.75rem,3vw,1.15rem);border:1px solid #bfd5c3;border-radius:.7rem;background:#f1f7ef}
+.prep-pdf-box h3{margin:0 0 .4rem}.prep-pdf-box label{display:block;font-weight:800;margin:.45rem 0 .25rem}
+.prep-pdf-box input{max-width:100%;min-width:0}.prep-pdf-box p{margin:0 0 .5rem}.prep-pdf-box #prep-pdf-privacy{font-size:.9rem;margin-top:.65rem}
+#prep-pdf-message{font-weight:800;color:#284934}#prep-pdf-message:empty{display:none}
+#prep-pdf-checks{padding-inline-start:1.2rem;margin:.5rem 0 0}#prep-pdf-checks li{margin:.18rem 0}
 </style></head>
 <body class="exam-page">
 <a class="skip-link" href="#main">Skip to practice</a>
@@ -262,7 +267,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <li><label><input type="checkbox"><span><strong>Add a hyperlink.</strong> Replace the last line with “Visit Mr. Watford’s website” and link those words to <code>https://mrwatford.github.io/index.html</code>.</span></label></li>
 <li><label><input type="checkbox"><span><strong>Export a one-page PDF.</strong> Save it as <code>Garden_Club_Practice.pdf</code>. Open it and check the layout. Do not submit it.</span></label></li>
 </ol>
-<aside class="prep-bonus-task" aria-labelledby="prep-bonus-a"><h3 id="prep-bonus-a">Optional · 3-minute bullet-list challenge</h3><p>Before exporting, select the lines “Label your plant sample.” and “Return the ruler to the supply bin.” in your Doc. Use the <strong>Bulleted list</strong> button in Google Docs to turn them into a two-item list. Don’t type the bullet symbols yourself. Match the After preview and still keep it to one page. If you’re skipping the challenge, leave the two lines as plain text.</p></aside>
+<aside class="prep-bonus-task" aria-labelledby="prep-bonus-a"><h3 id="prep-bonus-a">Optional · 3-minute bullet-list challenge</h3><p>Before exporting, select the lines “Label your plant sample.” and “Return the ruler to the supply bin.” in your Doc. Use the <strong>Bulleted list</strong> button in Google Docs to turn them into a two-item list. Don’t type the bullet symbols yourself. Match the After preview and still keep it to one page. The visible bullets are worth 5 points on the PDF check. If you’re just practicing the original five fixes, you can leave these lines as plain text.</p></aside>
 <details class="prep-detail"><summary>Stuck? Show a few Google Docs hints</summary><ul><li>Use the paragraph-style dropdown, not just font size, for Title and Heading 1.</li><li>Use <b>Insert → Table</b> for a 2 × 4 table. Delete the old schedule lines after moving the contents.</li><li>Select the link text and press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>). For the PDF, choose <b>File → Download → PDF Document</b>.</li></ul></details>
 </div>
 <div id="prep-doc-b" aria-label="Version B: Library Book Swap" role="region" hidden>
@@ -293,7 +298,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <li><label><input type="checkbox"><span><strong>Add a hyperlink.</strong> Replace the last line with “Visit Typing Academy” and link those words to <code>https://mrwatford.github.io/typing/index.html</code>.</span></label></li>
 <li><label><input type="checkbox"><span><strong>Export a one-page PDF.</strong> Save it as <code>Book_Swap_Practice.pdf</code>. Open it and check the layout. Do not submit it.</span></label></li>
 </ol>
-<aside class="prep-bonus-task" aria-labelledby="prep-bonus-b"><h3 id="prep-bonus-b">Optional · 3-minute bullet-list challenge</h3><p>Before exporting, select the lines “Check that each book has a cover.” and “Put damaged books in the repair bin.” in your Doc. Use the <strong>Bulleted list</strong> button in Google Docs to turn them into a two-item list. Don’t type the bullet symbols yourself. Match the After preview and still keep it to one page. If you’re skipping the challenge, leave the two lines as plain text.</p></aside>
+<aside class="prep-bonus-task" aria-labelledby="prep-bonus-b"><h3 id="prep-bonus-b">Optional · 3-minute bullet-list challenge</h3><p>Before exporting, select the lines “Check that each book has a cover.” and “Put damaged books in the repair bin.” in your Doc. Use the <strong>Bulleted list</strong> button in Google Docs to turn them into a two-item list. Don’t type the bullet symbols yourself. Match the After preview and still keep it to one page. The visible bullets are worth 5 points on the PDF check. If you’re just practicing the original five fixes, you can leave these lines as plain text.</p></aside>
 <details class="prep-detail"><summary>Stuck? Show a few Google Docs hints</summary><ul><li>Use the paragraph-style dropdown, not just font size, for Title and Heading 1.</li><li>Use <b>Insert → Table</b> for a 2 × 4 table. Delete the old station lines after moving the contents.</li><li>Select the link text and press <kbd>Ctrl</kbd> + <kbd>K</kbd> (or <kbd>⌘</kbd> + <kbd>K</kbd>). For the PDF, choose <b>File → Download → PDF Document</b>.</li></ul></details>
 </div>
 </div></section>
@@ -392,8 +397,19 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <p class="digital-guide">Want a refresher? <a href="https://mrwatford.github.io/typing/review/living-wisely-online.html" target="_blank" rel="noopener noreferrer">Review Living Wisely Online</a> (opens in a new tab).</p>
 </div></section>
 <section class="exam-card" id="practice-grade" aria-labelledby="practice-grade-title"><h2 class="panel-head" id="practice-grade-title">06 · Get your practice grade</h2><div class="exam-card-body">
-<p>This grade covers both typing drills and 26 review questions. The guided workstation and Picture Match are warm-ups. The Google Docs task stays self-checked. Your practice grade is not saved or sent to your teacher.</p>
-<p><strong>For a full grade:</strong> Finish both typing drills and answer the 10 computer parts scenarios, 8 shortcuts, and 8 online choices. You don’t have to check each quiz separately.</p>
+<p>This 100-point practice grade combines your Google Docs PDF (50), both typing drills (20), and 26 review questions (30). The guided workstation and Picture Match are warm-ups.</p>
+<p><strong>For a full grade:</strong> Check your Google Docs PDF, finish both typing drills, and answer the 10 computer parts scenarios, 8 shortcuts, and 8 online choices. You don’t have to check each quiz separately.</p>
+<form id="prep-pdf-form" class="prep-pdf-box" autocomplete="off">
+  <h3>Check your Google Docs PDF · 50 points</h3>
+  <p id="prep-pdf-guide">Export your finished Google Doc: <strong>File → Download → PDF Document</strong>. Use the PDF for the practice version you selected above.</p>
+  <p id="prep-pdf-version"></p>
+  <label for="prep-pdf-input">Choose your exported PDF (up to 2 MB)</label>
+  <input id="prep-pdf-input" type="file" accept="application/pdf,.pdf" required aria-describedby="prep-pdf-guide prep-pdf-privacy">
+  <div class="exam-actions"><button class="btn exam-btn exam-secondary" type="submit" id="prep-pdf-check">Check PDF</button></div>
+  <p id="prep-pdf-privacy">This check runs in your browser. Your PDF and grade aren’t uploaded, saved, or submitted. A PDF shows formatting, but not which Google Docs tools you used.</p>
+  <p id="prep-pdf-message" role="status"></p>
+  <ul id="prep-pdf-checks" hidden aria-label="PDF points by skill"></ul>
+</form>
 <div class="exam-actions"><button type="button" class="btn exam-btn" id="prep-grade-button">Get my practice grade</button></div>
 <div id="prep-grade-warning" class="exam-note" hidden><p id="prep-grade-warning-text" role="status"></p><button type="button" class="btn exam-btn exam-secondary" id="prep-grade-anyway" hidden>Grade what I’ve done</button></div>
 <div id="prep-grade-result" class="prep-score-card" hidden aria-labelledby="prep-grade-result-title" role="region">
@@ -834,6 +850,74 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
   wireQuiz({questionId:'questions',gradeId:'grade',retryId:'retry',resultId:'quiz-result',prefix:'q',items:quiz.map((q,i)=>[...q,parts[i]])});
   wireQuiz({questionId:'shortcut-questions',gradeId:'shortcut-grade',retryId:'shortcut-retry',resultId:'shortcut-result',prefix:'shortcut-',items:shortcutPractice});
   wireQuiz({questionId:'digital-questions',gradeId:'digital-grade',retryId:'digital-retry',resultId:'digital-result',prefix:'digital-',groups:digitalPractice});
+  let prepPdf=null, prepPdfWorker=null, prepPdfTimer=0, prepPdfBusy=false, prepPdfRun=0;
+  const prepVersion=()=>$('prep-choose-b').getAttribute('aria-pressed')==='true'?'B':'A';
+  const pdfChecks=[
+    ['Title and headings',9,'Use Title and Heading 1 and keep them aligned.'],
+    ['Body paragraphs',9,'Check both paragraphs: Arial 11, black, no bold or italic, and left aligned.'],
+    ['Table',9,'Check the header row, all three entries, and that both columns line up.'],
+    ['Clickable link',9,'Use the exact link label and destination from your checklist.'],
+    ['PDF export',9,'Check the filename, one-page layout, and leftover draft text.'],
+    ['Visible bullets',5,'Put the two specified lines in a real bulleted list, before the table heading.']
+  ];
+  function refreshPrepPdfVersion(){
+    const v=prepVersion(),name=v==='A'?'Garden_Club_Practice.pdf':'Book_Swap_Practice.pdf';
+    const el=$('prep-pdf-version');el.replaceChildren(document.createTextNode('Selected: Version '+v+' · Save as '),element('code',name),document.createTextNode('.'));
+  }
+  function clearPrepPdf(message=''){
+    ++prepPdfRun;
+    if(prepPdfWorker)prepPdfWorker.terminate();
+    prepPdfWorker=null;clearTimeout(prepPdfTimer);
+    prepPdf=null;prepPdfBusy=false;$('prep-pdf-check').disabled=false;
+    $('prep-pdf-checks').replaceChildren();$('prep-pdf-checks').hidden=true;
+    $('prep-pdf-message').textContent=message;invalidatePrepGrade();
+  }
+  refreshPrepPdfVersion();
+  $('prep-pdf-input').addEventListener('change',()=>clearPrepPdf());
+  for(const choice of ['a','b'])$('prep-choose-'+choice).addEventListener('click',()=>{
+    const previous=$('prep-pdf-version').textContent.match(/Version ([AB])/i)?.[1];
+    if(previous===prepVersion())return;
+    const had=!!$('prep-pdf-input').files.length;
+    $('prep-pdf-input').value='';clearPrepPdf(had?'Version changed. Choose the PDF for the new version.':'');refreshPrepPdfVersion();
+  });
+  $('prep-pdf-form').addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(prepPdfBusy)return;
+    const file=$('prep-pdf-input').files[0];if(!file)return;
+    clearPrepPdf();
+    if(file.size>2_000_000){$('prep-pdf-message').textContent='Choose a PDF under 2 MB. Export your original Google Doc again.';return;}
+    const run=prepPdfRun, version=prepVersion();
+    prepPdfBusy=true;$('prep-pdf-check').disabled=true;$('prep-pdf-message').textContent='Checking this PDF on your device…';
+    function finish(message){
+      if(run!==prepPdfRun)return;
+      ++prepPdfRun;
+      if(prepPdfWorker)prepPdfWorker.terminate();
+      prepPdfWorker=null;clearTimeout(prepPdfTimer);
+      prepPdfBusy=false;$('prep-pdf-check').disabled=false;$('prep-pdf-message').textContent=message;
+      invalidatePrepGrade();
+    }
+    try{
+      const data=await file.arrayBuffer();if(run!==prepPdfRun)return;
+      prepPdfWorker=new Worker('./exam-prep-pdf-worker.js',{type:'module'});
+      prepPdfTimer=setTimeout(()=>finish('The PDF check took too long. Try exporting a fresh PDF and choosing it again.'),25000);
+      prepPdfWorker.addEventListener('error',()=>finish('The PDF checker couldn’t start. Reload the page and try again.'),{once:true});
+      prepPdfWorker.addEventListener('message',({data})=>{
+        if(run!==prepPdfRun||data?.type!=='prep-pdf-result')return;
+        if(data.error){finish(data.error);return;}
+        const r=data?.result;
+        if(!r||!Number.isFinite(r.points)||r.points<0||r.points>50||!Array.isArray(r.checks)||r.checks.length!==6){finish('The PDF check didn’t return a score. Try the file again.');return;}
+        prepPdf={points:r.points,version};
+        $('prep-pdf-checks').replaceChildren(...pdfChecks.map(([label,max,tip],i)=>{
+          const score=r.checks[i];
+          return element('li',label+': '+score+' / '+max+(score<max?'. '+tip:'.'));
+        }));
+        $('prep-pdf-checks').hidden=false;
+        finish('Version '+version+' PDF checked: '+r.points+' / 50. Use Get my practice grade to combine results.');
+      });
+      prepPdfWorker.postMessage({buffer:data,version,filename:file.name},[data]);
+    }catch{finish('Couldn’t read the selected PDF. Choose a fresh export and try again.');}
+  });
+
   const prepGradeSections=[
     ['questions','Computer parts scenarios','#grade-parts-jump'],
     ['shortcut-questions','Keyboard shortcuts','#shortcuts'],
@@ -846,27 +930,30 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
       warning.textContent='Finish the typing drill that’s running before you get your grade.';
       return;
     }
+    if(prepPdfBusy){
+      warn.hidden=false;anyway.hidden=true;warning.textContent='Wait for the PDF check to finish before you get your grade.';return;
+    }
     const groups=prepGradeSections.map(([key,label,url])=>({label,url,...prepGradeQuizzes.get(key)()}));
     const count=groups.reduce((n,r)=>n+r.total,0);
     const unanswered=groups.reduce((n,r)=>n+r.total-r.answered,0);
-    const missing=[...(prepMain===null?['the three-minute drill']:[]),...(prepSprint===null?['the 60-second sprint']:[]),...(unanswered?[unanswered+(unanswered===1?' unanswered question':' unanswered questions')]:[])];
+    const missing=[...(!prepPdf?['the Google Docs PDF']:[]),...(prepMain===null?['the three-minute drill']:[]),...(prepSprint===null?['the 60-second sprint']:[]),...(unanswered?[unanswered+(unanswered===1?' unanswered question':' unanswered questions')]:[])];
     if(missing.length&&!allowIncomplete){
       warn.hidden=false;anyway.hidden=false;
       warning.textContent='Still missing: '+missing.join(', ')+'. Finish them first, or count unfinished work as zero.';
       return;
     }
     warn.hidden=true;
-    const points=prepRound((prepMain??0)+(prepSprint??0)+30*groups.reduce((n,r)=>n+r.correct,0)/count);
-    $('prep-score-percent').textContent=prepRound(points*2)+'%';
-    $('prep-score-total').textContent=points+' out of 50 practice points. '+(missing.length?'Unfinished work counted as zero.':'All graded sections attempted.');
-    const rows=[['Three-minute drill','#typing',(prepMain??0)+' / 15 points'],['60-second sprint','#sprint-title',(prepSprint??0)+' / 5 points'],...groups.map(r=>[r.label,r.url,r.correct+' / '+r.total+' correct'])];
+    const points=prepRound((prepPdf?.points??0)+(prepMain??0)+(prepSprint??0)+30*groups.reduce((n,r)=>n+r.correct,0)/count);
+    $('prep-score-percent').textContent=points+'%';
+    $('prep-score-total').textContent=points+' out of 100 practice points. '+(missing.length?'Unfinished work counted as zero.':'All graded sections attempted.');
+    const rows=[['Google Docs PDF','#prep-pdf-form',(prepPdf?.points??0)+' / 50 points'],['Three-minute drill','#typing',(prepMain??0)+' / 15 points'],['60-second sprint','#sprint-title',(prepSprint??0)+' / 5 points'],...groups.map(r=>[r.label,r.url,r.correct+' / '+r.total+' correct'])];
     $('prep-score-buckets').replaceChildren(...rows.map(([label,url,value])=>{
       const li=element('li'),a=element('a',label);a.href=url;
       if(url==='#grade-parts-jump')a.addEventListener('click',()=>$('grade-parts-jump').closest('details').open=true);
       li.append(a,document.createTextNode(': '+value));return li;
     }));
     const isB=$('prep-choose-b').getAttribute('aria-pressed')==='true', ds=isB?'-b':'';
-    $('prep-score-docs').textContent='Google Docs Version '+(isB?'B':'A')+': '+$('checklist'+ds).querySelectorAll('input:checked').length+' of 5 self-checks. Not included in the grade.';
+    $('prep-score-docs').textContent='Google Docs Version '+(isB?'B':'A')+': '+$('checklist'+ds).querySelectorAll('input:checked').length+' of 5 self-checks. The grade uses the PDF result, not these boxes.';
     $('prep-grade-result').hidden=false;$('prep-grade-result-title').focus();
   }
   for(const example of document.querySelectorAll('.docs-example-after')){
