@@ -169,7 +169,12 @@
 .dive-page-name { font-size: .7rem; font-weight: 800; line-height: 1.15; }
 .dive-page.is-found { background: #fff; border: 2px solid var(--zone); color: #10212b; box-shadow: 0 2px 0 color-mix(in srgb, var(--zone) 60%, black); }
 .dive-page.is-found:hover { transform: translateY(-2px); }
-.dive-link { appearance: none; margin-top: 12px; border: 0; background: none; color: #5c6a70; text-decoration: underline; font: 700 .8rem "Nunito Sans", sans-serif; cursor: pointer; }
+.rv-reset {
+  min-height: 44px; margin-top: 12px; padding: .5rem 1rem; border-radius: 8px;
+  border: 2px solid var(--wing-shadow, #06283e); background: #fff; color: var(--wing-shadow, #06283e);
+  font: 800 .9rem "Nunito Sans", sans-serif; cursor: pointer;
+}
+.rv-reset:hover { background: var(--wing-shadow, #06283e); color: #fff; }
 
 /* dive log page (dialog) */
 .dive-card {
