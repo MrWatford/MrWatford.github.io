@@ -396,11 +396,11 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
 <p id="digital-result" role="status" tabindex="-1"></p>
 <p class="digital-guide">Want a refresher? <a href="https://mrwatford.github.io/typing/review/living-wisely-online.html" target="_blank" rel="noopener noreferrer">Review Living Wisely Online</a> (opens in a new tab).</p>
 </div></section>
-<section class="exam-card" id="practice-grade" aria-labelledby="practice-grade-title"><h2 class="panel-head" id="practice-grade-title">06 · Get your practice grade</h2><div class="exam-card-body">
+<section class="exam-card" id="practice-grade" aria-labelledby="practice-grade-title"><h2 class="panel-head" id="practice-grade-title">06 · Total practice grade out of 100</h2><div class="exam-card-body">
 <p>This 100-point practice grade combines your Google Docs PDF (50), both typing drills (20), and 26 review questions (30). The guided workstation and Picture Match are warm-ups.</p>
 <p><strong>For a full grade:</strong> Check your Google Docs PDF, finish both typing drills, and answer the 10 computer parts scenarios, 8 shortcuts, and 8 online choices. You don’t have to check each quiz separately.</p>
 <form id="prep-pdf-form" class="prep-pdf-box" autocomplete="off">
-  <h3>Check your Google Docs PDF · 50 points</h3>
+  <h3>Step 1 · Check your Google Docs PDF</h3>
   <p id="prep-pdf-guide">Export your finished Google Doc: <strong>File → Download → PDF Document</strong>. Use the PDF for the practice version you selected above.</p>
   <p id="prep-pdf-version"></p>
   <label for="prep-pdf-input">Choose your exported PDF (up to 2 MB)</label>
@@ -410,11 +410,11 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
   <p id="prep-pdf-message" role="status"></p>
   <ul id="prep-pdf-checks" hidden aria-label="PDF points by skill"></ul>
 </form>
-<div class="exam-actions"><button type="button" class="btn exam-btn" id="prep-grade-button">Get my practice grade</button></div>
+<h3>Step 2 · See your total</h3><div class="exam-actions"><button type="button" class="btn exam-btn" id="prep-grade-button">Show total grade out of 100</button></div>
 <div id="prep-grade-warning" class="exam-note" hidden><p id="prep-grade-warning-text" role="status"></p><button type="button" class="btn exam-btn exam-secondary" id="prep-grade-anyway" hidden>Grade what I’ve done</button></div>
 <div id="prep-grade-result" class="prep-score-card" hidden aria-labelledby="prep-grade-result-title" role="region">
-<h3 id="prep-grade-result-title" tabindex="-1">Your practice grade</h3><p class="prep-score-percent" id="prep-score-percent"></p><p id="prep-score-total"></p>
-<ul id="prep-score-buckets"></ul><p id="prep-score-docs"></p><p>Retry a drill or check the feedback in a quiz, then get your practice grade again.</p>
+<h3 id="prep-grade-result-title" tabindex="-1">Your total practice grade</h3><p class="prep-score-percent" id="prep-score-percent"></p><p id="prep-score-total"></p>
+<ul id="prep-score-buckets"></ul><p id="prep-score-docs"></p><p>Retry a drill or check the feedback in a quiz, then click Show total grade out of 100 again.</p>
 </div>
 </div></section>
 <p class="prep-end"><strong>Ready?</strong> Explain why you missed a question, repeat the skill, then <a href="index.html">return to the Typing Academy</a> when your teacher directs you.</p>
@@ -912,7 +912,9 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
           return element('li',label+': '+score+' / '+max+(score<max?'. '+tip:'.'));
         }));
         $('prep-pdf-checks').hidden=false;
-        finish('Version '+version+' PDF checked: '+r.points+' / 50. Use Get my practice grade to combine results.');
+        const complete=prepMain!==null&&prepSprint!==null&&[...prepGradeQuizzes.values()].every(read=>{const q=read();return q.answered===q.total;});
+        finish('Google Docs only: '+prepRound(r.points*2)+'%. This adds '+r.points+' points to the total. '+(complete?'Your total grade is shown below.':'Finish the typing drills and questions, then click Show total grade out of 100.'));
+        if(complete)showPrepGrade(false,false);
       });
       prepPdfWorker.postMessage({buffer:data,version,filename:file.name},[data]);
     }catch{finish('Couldn’t read the selected PDF. Choose a fresh export and try again.');}
@@ -923,7 +925,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
     ['shortcut-questions','Keyboard shortcuts','#shortcuts'],
     ['digital-questions','AI & online choices','#digital-citizenship']
   ];
-  function showPrepGrade(allowIncomplete){
+  function showPrepGrade(allowIncomplete,focus=true){
     const warn=$('prep-grade-warning'), warning=$('prep-grade-warning-text'), anyway=$('prep-grade-anyway');
     if(running||sprintRunning){
       warn.hidden=false;anyway.hidden=true;
@@ -946,7 +948,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
     const points=prepRound((prepPdf?.points??0)+(prepMain??0)+(prepSprint??0)+30*groups.reduce((n,r)=>n+r.correct,0)/count);
     $('prep-score-percent').textContent=points+'%';
     $('prep-score-total').textContent=points+' out of 100 practice points. '+(missing.length?'Unfinished work counted as zero.':'All graded sections attempted.');
-    const rows=[['Google Docs PDF','#prep-pdf-form',(prepPdf?.points??0)+' / 50 points'],['Three-minute drill','#typing',(prepMain??0)+' / 15 points'],['60-second sprint','#sprint-title',(prepSprint??0)+' / 5 points'],...groups.map(r=>[r.label,r.url,r.correct+' / '+r.total+' correct'])];
+    const rows=[['Google Docs PDF','#prep-pdf-form',(prepPdf?.points??0)+' points toward the total'],['Three-minute drill','#typing',(prepMain??0)+' / 15 points'],['60-second sprint','#sprint-title',(prepSprint??0)+' / 5 points'],...groups.map(r=>[r.label,r.url,r.correct+' / '+r.total+' correct'])];
     $('prep-score-buckets').replaceChildren(...rows.map(([label,url,value])=>{
       const li=element('li'),a=element('a',label);a.href=url;
       if(url==='#grade-parts-jump')a.addEventListener('click',()=>$('grade-parts-jump').closest('details').open=true);
@@ -954,7 +956,7 @@ body.exam-page{margin:0;background:#fbf8f1;color:#222a24;font-family:"Nunito San
     }));
     const isB=$('prep-choose-b').getAttribute('aria-pressed')==='true', ds=isB?'-b':'';
     $('prep-score-docs').textContent='Google Docs Version '+(isB?'B':'A')+': '+$('checklist'+ds).querySelectorAll('input:checked').length+' of 5 self-checks. The grade uses the PDF result, not these boxes.';
-    $('prep-grade-result').hidden=false;$('prep-grade-result-title').focus();
+    $('prep-grade-result').hidden=false;if(focus)$('prep-grade-result-title').focus();
   }
   for(const example of document.querySelectorAll('.docs-example-after')){
     for(const action of ['copy','cut','contextmenu','dragstart','selectstart']){
