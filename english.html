@@ -75,6 +75,21 @@ legend{font-weight:800;padding:0 6px;max-width:100%;overflow-wrap:anywhere}
 @media(max-height:420px){.round-dashboard{position:static}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.site-header,.classroom-scene,.levels,#english-9,#english-10,#practice,.site-footer,.guide-actions,.skip-link{display:none!important}.section{border:0;padding:0}body.english{background:white}.sheet{break-inside:avoid;background:white;box-shadow:none}.guide-grid{display:block}.guide-grid .sheet{margin-bottom:10px}}
+
+/* Keep the question body inside the card, including its accessible legend. */
+.round-dashboard{position:static;box-shadow:none}
+.exam-form h3{scroll-margin-top:12px}
+.question-card{min-width:0;margin:16px 0;padding:clamp(13px,3vw,22px);border:1px solid #cfdcd1;border-radius:12px;background:#fff;box-shadow:0 2px 6px #12301e0b}
+.exam-form fieldset.question-fields{min-width:0;width:100%;margin:0;padding:0;border:0}
+.question-fields legend{float:left;display:block;width:100%;max-width:100%;padding:0;margin:0 0 10px;color:#163d24;font-size:1.1rem;line-height:1.48;overflow-wrap:anywhere}
+.question-fields legend+*{clear:both}
+.choices{display:grid;gap:5px;margin:0;min-width:0}
+.choice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;border:1px solid #e0ebe2;background:#f7faf7;line-height:1.48;padding:9px 10px;min-height:44px}
+.choice input{margin:4px 0 0}
+.choice:has(:checked){border-color:#4e8960;background:#e6f3e9}
+.match-group p{margin:0 0 14px}
+.match-group p:last-child{margin-bottom:0}
+.question .field-label,.match-group .field-label{overflow-wrap:anywhere}
 </style>
 </head>
 <body class="english">
@@ -229,18 +244,18 @@ function showQuestions(){
  let n=0; fields.replaceChildren();
  fields.append(checkpoint('choice','01'),make('p','Choose the best answer for each question. True/false items are included.'));
  for(const q of round.choices){
-  const f=make('fieldset','','question');f.append(make('legend',(++n)+'. '+q.prompt));
+  const card=make('div','','question-card'), f=make('fieldset','','question-fields');f.append(make('legend',(++n)+'. '+q.prompt));
   const opts=make('div','','choices');
   for(const opt of (q.options.length===2?q.options.toSorted((a,b)=>b.localeCompare(a)):shuffle(q.options))){
    const l=make('label','','choice'), el=make('input');
    el.type='radio';el.name=inputId(q);el.value=opt;
    l.append(el,make('span',opt));opts.append(l);
   }
-  f.append(opts);fields.append(f);
+  f.append(opts);card.append(f);fields.append(card);
  }
  fields.append(checkpoint('match','02'),make('p','Match each definition to a term. Each group has its own word bank.'));
  for(const [group,qs] of round.matching){
-  const f=make('fieldset','','question match-group');f.append(make('legend',group));
+  const card=make('div','','question-card'), f=make('fieldset','','question-fields match-group');f.append(make('legend',group));
   const terms=shuffle(qs.map(q=>q.answer));
   for(const q of qs){
    const row=make('p');
@@ -249,11 +264,11 @@ function showQuestions(){
    for(const term of terms)sel.add(new Option(term,term));
    sel.addEventListener('change',()=>keepMatchUnique(f));row.append(l,sel);f.append(row);
   }
-  fields.append(f);
+  card.append(f);fields.append(card);
  }
  fields.append(checkpoint('short','03'),make('p','Type a word, short phrase, or punctuation. Capitalization doesn’t affect your score.'));
  for(const q of round.shorts){
-  const row=make('p','','question'), l=make('label',(++n)+'. '+q.prompt,'field-label');
+  const row=make('p','','question question-card'), l=make('label',(++n)+'. '+q.prompt,'field-label');
   l.htmlFor=inputId(q);
   const inp=make('input','','form-input');inp.type='text';inp.name=inp.id=inputId(q);inp.maxLength=160;inp.autocomplete='off';inp.spellcheck=false;
   row.append(l,inp);fields.append(row);
@@ -297,3 +312,4 @@ form.addEventListener('submit',event=>{
 </script>
 </body>
 </html>
+
