@@ -26,9 +26,10 @@
     const x = 50 + ((i * 397) % 900), y = 486 + ((i * 131) % 112);
     sandDots.push('<circle cx="' + x + '" cy="' + y + '" r="' + (1 + (i % 3) * 0.6) + '" fill="' + (i % 4 ? "#c9a46b" : "#f6e6c2") + '"/>');
   }
-  function tuft(x, y, s, cls) {
+  function tuft(x, y, s, label) {
     s = s || 1;
-    return '<g class="tk-plant ' + (cls || "") + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+    const hotspot = label ? ' class="tk-plant tk-hit tk-grass" data-spot="grass" aria-label="' + label + '"' : ' class="tk-plant"';
+    return '<g' + hotspot + ' transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
       '<path d="M0 0C-4-14-14-22-20-26M0 0C-1-16 0-26 2-34M0 0C4-12 12-20 20-24M0 0C-8-8-16-10-24-10M0 0C8-8 16-10 24-8" stroke="#5e9a3a" stroke-width="4" fill="none" stroke-linecap="round"/>' +
       '<path d="M0 0C-2-10-8-16-12-20M0 0C2-10 6-16 10-22" stroke="#8cc152" stroke-width="3" fill="none" stroke-linecap="round"/></g>';
   }
@@ -118,7 +119,7 @@
         '<ellipse class="tk-water" cx="664" cy="582" rx="48" ry="13" fill="#9fd3e8"/>' +
         '<path class="tk-ripple" d="M640 582c10-4 22-4 32 0" stroke="#e8f7fd" stroke-width="2" fill="none"/>' +
       '</g>' +
-      tuft(338, 578, 0.8, "tk-hit tk-grass") + succulent(616, 520, 0.8) + tuft(932, 572, 0.75, "tk-hit tk-grass") +
+      tuft(338, 578, 0.8, "Left grass tuft") + succulent(616, 520, 0.8) + tuft(932, 572, 0.75, "Right grass tuft") +
     '</g>' +
 
     // mealworm (only shows when you feed)
@@ -374,8 +375,7 @@
     const hit = e.target.closest && e.target.closest(".tk-hit");
     if (!hit) return;
     if (e.type === "keydown") { if (e.key !== "Enter" && e.key !== " ") return; e.preventDefault(); }
-    let spot = hit.getAttribute("data-spot") || (hit.classList.contains("tk-grass") ? "grass" : "");
-    if (hit.classList.contains("tk-grass")) spot = "grass";
+    const spot = hit.getAttribute("data-spot");
     if (spot === "lamp") return toggleLamps(+hit.getAttribute("data-lamp"));
     if (spot) act(spot);
   }
