@@ -23,10 +23,20 @@
     catch (error) { temporary = true; }
     return state;
   }
-  function setRecord(id, changes) {
+  function setRecord(id, changes, surveyRun) {
     return update((state) => {
+      if (surveyRun && state.sites[changes.site]?.run > surveyRun) return;
       state.records[id] = { ...state.records[id], ...changes };
     }).records[id];
+  }
+  function restartBoard(site) {
+    const state = update((data) => {
+      data.sites[site] = { run: (data.sites[site]?.run || 1) + 1 };
+      for (const [id, record] of Object.entries(data.records)) {
+        if (record.site === site && !record.collected) delete data.records[id];
+      }
+    });
+    return state.sites[site].run;
   }
   function boardState(site, length) {
     const saved = read().sites[site] || {};
@@ -56,5 +66,5 @@
       state.sites[site] = { run, depth: btoa(String.fromCharCode(...depth)) };
     });
   }
-  window.DigState = { read, update, setRecord, boardState, saveBoard, usesTemporaryStorage: () => temporary };
+  window.DigState = { read, update, setRecord, restartBoard, boardState, saveBoard, usesTemporaryStorage: () => temporary };
 })();

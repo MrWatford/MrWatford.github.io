@@ -3,17 +3,19 @@
   const key = "watford-grand-museum-v1";
   const root = document.documentElement;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const wing = document.body.dataset.wing;
   function read() {
     try { return JSON.parse(localStorage.getItem(key)) || {}; }
     catch (error) { return {}; }
   }
   let visitId = read().visitId;
+  const activityReset = read().activityResets?.[wing];
   function isCurrentVisit() { return read().visitId === visitId; }
   // The original key keeps existing Dig Kit progress available until the first reset.
   function digStorageKey(id) { return id ? "watford-dig-quest-v1:" + id : "watford-dig-quest-v1"; }
   function save(changes) {
     const current = read();
-    if (current.visitId !== visitId) return false;
+    if (current.visitId !== visitId || current.activityResets?.[wing] !== activityReset) return false;
     try { localStorage.setItem(key, JSON.stringify(Object.assign(current, changes))); return true; }
     catch (error) { return false; }
   }
@@ -21,8 +23,34 @@
     const value = read().visited;
     return Array.isArray(value) ? value : [];
   }
-  const wing = document.body.dataset.wing;
   if (wing && !visited().includes(wing)) save({ visited: [...visited(), wing] });
+
+  function addActivityReset(host, progressKey) {
+    const section = host.closest(".rv-activity");
+    const heading = section.querySelector(".rv-head");
+    const title = heading.querySelector("h2").textContent;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "rv-reset";
+    button.textContent = "Reset this activity";
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    heading.append(button, status);
+    button.addEventListener("click", () => {
+      if (!window.confirm("Start " + title + " over? This clears its progress and award. Other activities and saved notes stay available.")) return;
+      const current = read();
+      const checks = { ...current.wingChecks };
+      delete checks[wing];
+      const sound = current[progressKey]?.sound;
+      const saved = save({
+        [progressKey]: typeof sound === "boolean" ? { sound } : undefined,
+        wingChecks: checks,
+        activityResets: { ...current.activityResets, [wing]: crypto.randomUUID() }
+      });
+      if (saved) location.reload();
+      else status.textContent = "This activity couldn’t reset. Please try again.";
+    });
+  }
 
   function staticMode() {
     const setting = read().motion;
@@ -33,14 +61,17 @@
   function applyMotion() { root.toggleAttribute("data-museum-static", staticMode()); }
   applyMotion();
   reduced.addEventListener("change", applyMotion);
-  window.addEventListener("pageshow", () => {
-    if (isCurrentVisit()) applyMotion();
-    else location.replace("index.html");
-  });
+  function syncProgress() {
+    const current = read();
+    if (current.visitId !== visitId) location.replace("index.html");
+    else if (current.activityResets?.[wing] !== activityReset) location.reload();
+    else applyMotion();
+  }
+  window.addEventListener("pageshow", syncProgress);
   window.addEventListener("storage", (event) => {
-    if ((event.key === key || event.key === null) && !isCurrentVisit()) location.replace("index.html");
+    if (event.key === key || event.key === null) syncProgress();
   });
-  window.MuseumProgress = { read, save, isCurrentVisit, get digStorageKey() { return digStorageKey(visitId); } };
+  window.MuseumProgress = { read, save, isCurrentVisit, addActivityReset, get digStorageKey() { return digStorageKey(visitId); } };
 
   const experience = document.querySelector(".museum-experience");
   if (!experience) return;

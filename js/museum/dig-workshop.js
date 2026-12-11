@@ -114,7 +114,7 @@
     }));
   }
 
-  function renderLab(key) {
+  function renderLab(key, feedback = "") {
     const lab = document.getElementById("dig-lab");
     const fx = window.DigFX;
     const entries = Object.entries(state.read().records).filter(([, record]) => record.collected);
@@ -210,6 +210,14 @@
     clue.append(el("strong", "", "Look for: "), fossil.clue);
     const result = el("p", "dig-significance");
     const message = status();
+    message.textContent = feedback;
+    const resetPrep = action("Reset this preparation", () => {
+      if (!window.confirm("Prepare this specimen again? Cleaning, measuring, matching, and display will start over. Your notes and mounted pieces are kept.")) return;
+      save({ labDust: 100, measurement: null, identified: false, prepared: false });
+      renderLab(key, "Preparation reset. Start by brushing away the dust.");
+      document.getElementById("dig-prep-reset").focus();
+    });
+    resetPrep.id = "dig-prep-reset";
     const display = action("🏛️ Put it on display", () => {
       if (record.prepared) return;
       if ((record.labDust ?? 100) > 0 || !record.identified || !record.measurement) {
@@ -364,7 +372,7 @@
     const left = el("div", "dig-lab-left");
     left.append(tray, bench, dustMeter, toolRow);
     const controls = el("div", "dig-lab-controls");
-    controls.append(el("h3", "", "Bench checklist"), steps, clue, result, display, message, notes, saveNote, refs);
+    controls.append(el("h3", "", "Bench checklist"), resetPrep, steps, clue, result, display, message, notes, saveNote, refs);
     lab.replaceChildren(left, controls);
     paint();
     window.__digLab = { measure, match, clean: (n) => clean(n || 100), display: () => display.click(), record: () => state.read().records[recordId] };
@@ -390,6 +398,15 @@
       angle = 0;
       renderAssembly("", "#dig-mount-select");
     });
+    const resetMount = action("Reset this reconstruction", () => {
+      if (!window.confirm("Rebuild the " + mount.name + " mount? Its pieces will come off, and the prepared fossils will stay available.")) return;
+      state.update((data) => { delete data.assembly[mountId]; });
+      selectedPiece = undefined;
+      angle = 0;
+      renderAssembly("The pieces are ready to place again.", "#dig-mount-reset");
+      renderCollection();
+    });
+    resetMount.id = "dig-mount-reset";
     const prepared = new Set(Object.values(saved.records).filter((r) => r.prepared).map((r) => r.specimen));
     const finished = mount.pieces.every(([id]) => placed[id]);
     const arranged = mount.pieces.filter(([id]) => placed[id]).length;
@@ -400,8 +417,8 @@
       picture.alt = "Illustrated " + mount.name + " teaching mount";
       picture.loading = "lazy";
       done.append(picture, el("figcaption", "", mount.name + " teaching mount complete. The display illustrates the anatomy represented by the four reference pieces."));
-      root.replaceChildren(labeledSelector, done);
-      if (focusSelector) labeledSelector.querySelector("select").focus();
+      root.replaceChildren(labeledSelector, resetMount, done);
+      if (focusSelector) root.querySelector(focusSelector)?.focus();
       return;
     }
     const available = mount.pieces.filter(([id]) => prepared.has(id) && !placed[id]);
@@ -488,7 +505,7 @@
       });
       mapping.append(slot);
     });
-    root.replaceChildren(labeledSelector, wrapper, mapping);
+    root.replaceChildren(labeledSelector, resetMount, wrapper, mapping);
     if (focusSelector) root.querySelector(focusSelector)?.focus();
   }
 

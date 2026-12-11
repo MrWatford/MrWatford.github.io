@@ -75,7 +75,7 @@
     let depth = stored.depth, run = stored.run, finds = makeFinds(site, run);
     let records = model.read().records;
     let tool = "brush", point = { x: finds[0].x, y: finds[0].y };
-    let frame = 0, saveTimer = 0, last = 0, lastFeedback = 0, lastSound = 0;
+    let frame = 0, saveTimer = 0, finishTimer = 0, last = 0, lastFeedback = 0, lastSound = 0;
     let activePointer = null, mousePoint, measured, focused = false, metrics = [];
     const fx = window.DigFX;
     const glows = [];
@@ -303,11 +303,10 @@
       const collected = metrics.filter((find) => find.record?.collected).length;
       const text = collected + " of " + finds.length + " specimens collected";
       if (progress.textContent !== text) progress.textContent = text;
-      replay.hidden = collected !== finds.length;
       metrics.forEach((find) => { if (milestones[find.id] === undefined) milestones[find.id] = find.record?.collected ? 4 : find.exposure >= .70 && find.clean >= .55 ? 3 : find.exposure >= .55 ? 2 : find.exposure >= .18 ? 1 : 0; });
       const complete = collected === finds.length;
       if (complete && !wasComplete && refresh.ready) {
-        setTimeout(() => {
+        finishTimer = setTimeout(() => {
           fx.beep("finish");
           fx.toast(board, { kicker: site.name, title: "Site cleared!", text: "Every specimen is cataloged. Take them to the preparation lab.", stamp: true }, 4600);
           fx.say(board, "Great dig! Scroll down to the prep lab to clean, measure, and match each one.", 5600);
@@ -350,7 +349,7 @@
         site: site.key, specimen: find.specimen, grid: find.grid, number: find.number, exposure: Math.round(find.exposure * 100),
         ...(tool === "measure" ? { measurement: fossil.cm } : {}),
         ...(collected ? { collected: true, labDust: known?.labDust ?? 100 } : {})
-      });
+      }, run);
       refresh();
       onChange();
       schedule();
@@ -424,7 +423,7 @@
       if (emerging && exposed >= (emerging.record?.exposure || 0) + 23) {
         model.setRecord(emerging.id, {
           site: site.key, specimen: emerging.specimen, grid: emerging.grid, number: emerging.number, exposure: exposed
-        });
+        }, run);
         refresh();
         onChange();
       }
@@ -535,17 +534,43 @@
       const find = finds[Number(select.value)];
       act({ x: find.x, y: find.y });
     });
-    replay.addEventListener("click", () => {
-      run++;
-      depth.fill(0);
+    function showFreshTray(storedBoard) {
+      clearTimeout(saveTimer);
+      clearTimeout(finishTimer);
+      saveTimer = 0;
+      run = storedBoard.run;
+      depth = storedBoard.depth;
       measured = null;
+      activePointer = null;
+      mousePoint = null;
+      cursor.hidden = true;
+      glows.length = 0;
+      particles.length = 0;
+      Object.keys(milestones).forEach((id) => delete milestones[id]);
       finds = makeFinds(site, run);
       populateSurvey();
-      save();
+      buttons.querySelector('[data-tool="brush"]').click();
       refresh();
+      onChange();
       schedule();
-      setHint("A fresh tray is ready. Your cataloged specimens remain in the journal.");
-    });
+      setHint("A fresh tray is ready. Your cataloged specimens are still in the journal.");
+    }
+    if (model.restartBoard) {
+      replay.hidden = false;
+      replay.addEventListener("click", () => {
+        if (!window.confirm("Start a fresh tray at " + site.name + "? Specimens you’ve already collected will stay in your journal.")) return;
+        const nextRun = model.restartBoard(site.key);
+        if (nextRun > run) showFreshTray(model.boardState(site.key, count));
+      });
+      function syncTray() {
+        const current = model.boardState(site.key, count);
+        if (current.run > run) showFreshTray(current);
+      }
+      window.addEventListener("storage", (event) => {
+        if (event.key === window.MuseumProgress.digStorageKey) syncTray();
+      });
+      window.addEventListener("pageshow", syncTray);
+    }
 
     const supported = Boolean(window.AudioContext);
     sound.hidden = !supported;
