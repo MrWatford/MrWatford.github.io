@@ -148,9 +148,6 @@
   side.append(logHead, el("p", "dive-side-note", "Solve a room to unlock its page with a real photo. Tap a page to read it or to jump to that room."));
   const logGrid = el("div", "dive-log-row pp-log");
   side.append(logGrid);
-  const resetBtn = el("button", "dive-link", "Start the workshop over");
-  resetBtn.type = "button";
-  side.append(resetBtn);
   wrap.append(left, side);
   host.append(wrap);
   const card = el("dialog", "dive-card pp-card");
@@ -1953,14 +1950,7 @@
     else if (stage.requestFullscreen) stage.requestFullscreen().then(refocus).catch(function () {});
   });
   document.addEventListener("fullscreenchange", function () { setTimeout(resize, 60); });
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Start the whole workshop over? Your solved rooms and lab log pages will be cleared.")) return;
-    state.solved.clear(); state.surprises.clear(); state.sandboxDone = false; state.finished = false; state.room = 0;
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    IMPL.sandbox.kept = null;
-    save(); renderLog(); renderGoals(false);
-    if (state.started) goRoom(0);
-  });
+  Progress.addActivityReset?.(host, SAVE_KEY);
 
   /* ---------- sizing ---------- */
   function resize() {

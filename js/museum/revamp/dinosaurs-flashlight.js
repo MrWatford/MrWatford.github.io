@@ -146,9 +146,6 @@
   side.append(logHead, el("p", "dive-side-note", "Wake a skeleton to unlock its page. Tap a page to read it."));
   const logGrid = el("div", "dive-log");
   side.append(logGrid);
-  const resetBtn = el("button", "dive-link", "Start a new night tour");
-  resetBtn.type = "button";
-  side.append(resetBtn);
   wrap.append(left, side);
   host.append(wrap);
   const card = el("dialog", "dive-card");
@@ -486,15 +483,7 @@
     else if (stage.requestFullscreen) stage.requestFullscreen().then(refocus).catch(function () {});
   });
   document.addEventListener("fullscreenchange", function () { setTimeout(resize, 60); });
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Clear your field guide and start a new night tour?")) return;
-    state.found.clear(); state.hides = 0; state.prints = 0; state.celebrated = false; state.saidFull = false; state.finale = undefined;
-    PRINTS.forEach(function (p) { p.p = 0; });
-    EX.forEach(function (e) { e.prog = {}; e.wakeT = -1; e.ring = {}; });
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    setHall(false); bHall.hidden = true;
-    save(); renderLog(); renderGoals(false); toEntrance();
-  });
+  Progress.addActivityReset?.(host, "dinosaursActivity");
 
   /* ---------- sizing ---------- */
   function resize() {

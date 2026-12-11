@@ -115,9 +115,6 @@
   side.append(logHead, el("p", "dive-side-note", "Each milestone unlocks a page with a real photo. Tap a page to read it."));
   const logGrid = el("div", "dive-log");
   side.append(logGrid);
-  const resetBtn = el("button", "dive-link", "Start a new greenhouse");
-  resetBtn.type = "button";
-  side.append(resetBtn);
   wrap.append(left, side);
   host.append(wrap);
   const card = el("dialog", "dive-card");
@@ -781,22 +778,7 @@
     else if (stage.requestFullscreen) stage.requestFullscreen().then(refocus).catch(function () {});
   });
   document.addEventListener("fullscreenchange", function () { setTimeout(resize, 60); });
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Clear the greenhouse and your plant journal and start over?")) return;
-    plants.forEach(function (p) {
-      p.planted = false; p.g = 0; p.m = 0.3; p.lean = 0; p.wilt = 0; p.soggy = 0;
-      p.poll = [0, 0]; p.seeds = [0, 0]; p.podsOpen = false; p.sporesOut = false;
-    });
-    state.pages.clear(); state.flags = { dry: false, wet: false, bend: false };
-    state.celebrated = false; state.coneOpen = false; state.day = 0.3; state.said = {};
-    wingSeeds.forEach(function (w) { w.gone = true; });
-    wingSeeds.length = 0;
-    KINDS.forEach(function (k) { const it = seedItems[k]; it.gone = false; it.open = false; it.opening = 0; it.home = true; });
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    setSpeed(0); setLamp(false);
-    placeHomes(); save(); renderLog(); renderGoals(false);
-    if (!state.running) draw();
-  });
+  Progress.addActivityReset?.(host, "plantsActivity");
 
   /* ---------- sizing ---------- */
   function resize() {

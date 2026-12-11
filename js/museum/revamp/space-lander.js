@@ -248,9 +248,6 @@
   side.append(logHead, el("p", "dive-side-note", "Scan a feature with the rover to unlock its page. Tap a page to read it."));
   const logGrid = el("div", "dive-log");
   side.append(logGrid);
-  const resetBtn = el("button", "dive-link", "Start the missions over");
-  resetBtn.type = "button";
-  side.append(resetBtn);
 
   wrap.append(left, side);
   host.append(wrap);
@@ -912,14 +909,7 @@
     else if (stage.requestFullscreen) stage.requestFullscreen().then(refocus).catch(function () {});
   });
   document.addEventListener("fullscreenchange", function () { setTimeout(resize, 60); });
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Clear your mission log and start all the missions over?")) return;
-    state.landed.clear(); state.scanned.clear();
-    state.chuteTitan = state.fuelSpare = state.feather = false; state.celebrated = false;
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    save(); renderLog(); renderGoals(false);
-    if (state.started) openMap();
-  });
+  Progress.addActivityReset?.(host, "spaceActivity");
 
   /* ---------- sizing ---------- */
   function resize() {

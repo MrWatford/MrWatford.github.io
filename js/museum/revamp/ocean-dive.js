@@ -208,9 +208,6 @@
   side.append(logHead, el("p", "dive-side-note", "Photograph an animal to unlock its page. Tap a page to read it."));
   const logGrid = el("div", "dive-log");
   side.append(logGrid);
-  const resetBtn = el("button", "dive-link", "Start a new expedition");
-  resetBtn.type = "button";
-  side.append(resetBtn);
 
   wrap.append(left, side);
   host.append(wrap);
@@ -577,12 +574,7 @@
     else if (stage.requestFullscreen) stage.requestFullscreen().then(refocus).catch(function () {});
   });
   document.addEventListener("fullscreenchange", function () { setTimeout(resize, 60); });
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Clear your dive log and start a new expedition?")) return;
-    state.found.clear(); state.deepest = 0; state.celebrated = false; state.bottomSaid = false;
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    save(); renderLog(); renderGoals(false); toSurface();
-  });
+  Progress.addActivityReset?.(host, "oceanDive");
 
   /* ---------- sizing ---------- */
   function resize() {

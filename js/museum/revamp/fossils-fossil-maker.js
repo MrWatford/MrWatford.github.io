@@ -190,9 +190,6 @@
   const digLink = el("a", "fm-dig-link", "Next: dig fossils up in the Virtual Dig Kit →");
   digLink.href = "dig.html";
   side.append(digLink);
-  const resetBtn = el("button", "dive-link", "Start over with an empty log");
-  resetBtn.type = "button";
-  side.append(resetBtn);
   wrap.append(left, side);
   host.append(wrap);
   const card = el("dialog", "dive-card");
@@ -867,12 +864,7 @@
     say("Welcome to Fossil Maker! A creature will show up soon. Drag on the scene (or use ⬅ ➡ and hold Space) to pour mud on it.", 6000);
     loop();
   });
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Empty your Fossil Log and start over?")) return;
-    state.found = {}; state.scared = 0; state.perfectFish = false; state.celebrated = false; state.attempts = 0;
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    save(); renderLog(); renderGoals(false); setSite("sea", false);
-  });
+  Progress.addActivityReset?.(host, "fossilsActivity");
 
   /* ---------- sizing ---------- */
   function resize() {

@@ -143,9 +143,7 @@
   const drawerCount = el("span", "dive-log-count", "");
   drawerHead.append("Rock Collection ", drawerCount);
   const drawer = el("div", "geo-drawer");
-  const resetBtn = el("button", "dive-link", "Start a new case");
-  resetBtn.type = "button";
-  side.append(caseBox, machineBox, drawerHead, el("p", "dive-side-note", "Solved samples go in this drawer. Tap one to read about it."), drawer, resetBtn);
+  side.append(caseBox, machineBox, drawerHead, el("p", "dive-side-note", "Solved samples go in this drawer. Tap one to read about it."), drawer);
   wrap.append(left, side);
   host.append(wrap);
   const card = el("dialog", "dive-card");
@@ -1557,15 +1555,7 @@
     else if (stage.requestFullscreen) stage.requestFullscreen().then(refocus).catch(function () {});
   });
   document.addEventListener("fullscreenchange", function () { setTimeout(resize, 60); });
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Clear your evidence, collection, and machine log, and start a new case with freshly shuffled samples?")) return;
-    state.order = shuffled(D.samples); state.evidence = {}; state.solved.clear(); state.tools.clear();
-    state.made.clear(); state.stations.clear(); state.marks = {}; state.active = 0; state.celebrated = false;
-    state.item = { kind: "rock", id: "granite" }; state.anim = null; state.reveal = null; state.mAnim = null; state.finale = 0;
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    save(); renderCase(); renderMode(); renderGoals(false);
-    if (!state.running) draw();
-  });
+  Progress.addActivityReset?.(host, "geologyActivity");
 
   /* ---------- go ---------- */
   bSound.textContent = state.sound ? "🔊 Sound: on" : "🔇 Sound: off";

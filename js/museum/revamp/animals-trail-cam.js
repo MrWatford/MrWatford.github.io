@@ -172,9 +172,6 @@
   side.append(logHead, el("p", "dive-side-note", "Catch an animal on camera to unlock its page. Tap a page to read it."));
   const logGrid = el("div", "dive-log");
   side.append(logGrid);
-  const resetBtn = el("button", "dive-link", "Start a new expedition");
-  resetBtn.type = "button";
-  side.append(resetBtn);
   wrap.append(left, side);
   host.append(wrap);
   document.body.append(ghost);
@@ -806,17 +803,7 @@
     else if (stage.requestFullscreen) stage.requestFullscreen().then(refocus).catch(function () {});
   });
   document.addEventListener("fullscreenchange", function () { setTimeout(resize, 60); });
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Clear your field guide and start a new expedition?")) return;
-    state.found.clear(); state.signs.clear(); state.visited.clear();
-    state.nights = 0; state.celebrated = false; state.hab = null;
-    cams.length = 0; state.selected = -1;
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    if (state.mode !== "set") { state.mode = "set"; state.review = null; state.night = null; reviewBar.hidden = true; }
-    bio.x = 150; view.x = 0;
-    clockTag.textContent = "Day 1 · Afternoon";
-    save(); renderGuide(); renderGoals(false); setControls(); checkArea();
-  });
+  Progress.addActivityReset?.(host, "animalsActivity");
 
   /* ---------- sizing ---------- */
   function resize() {

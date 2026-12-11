@@ -125,9 +125,6 @@
   side.append(logHead, el("p", "dive-side-note", "Each capture adds a real micrograph and facts. Tap a page to read it."));
   const logGrid = el("div", "dive-log mw-log");
   side.append(logGrid);
-  const resetBtn = el("button", "dive-link", "Clear the notebook and start over");
-  resetBtn.type = "button";
-  side.append(resetBtn);
   wrap.append(left, side);
   host.append(wrap);
   const card = el("dialog", "dive-card mw-card");
@@ -1283,13 +1280,7 @@
     if (document.fullscreenElement) document.exitFullscreen();
     else if (stage.requestFullscreen) stage.requestFullscreen().catch(function () { /* not allowed */ });
   });
-  resetBtn.addEventListener("click", function () {
-    state.found = {}; state.usedObj = new Set(); state.setup = false; state.perfect = false; state.done = false;
-    state.said = {}; state.invertSaid = false; state.cracks = {};
-    save();
-    renderLog(); renderGoals(false);
-    showToast(el("div", "dive-toast-small", "Notebook cleared. Your saved slide notes in the Dig Kit stay put."), 2600);
-  });
+  Progress.addActivityReset?.(host, "microscopeActivity");
 
   /* ---------- loop ---------- */
   let last = 0, visible = true;

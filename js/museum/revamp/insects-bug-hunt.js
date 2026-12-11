@@ -241,9 +241,6 @@
   side.append(logHead, el("p", "dive-side-note", "Inspect an animal to unlock its page. Tap a page to read it."));
   const logGrid = el("div", "dive-log");
   side.append(logGrid);
-  const resetBtn = el("button", "dive-link", "Start a new bug hunt");
-  resetBtn.type = "button";
-  side.append(resetBtn);
 
   wrap.append(left, side);
   host.append(wrap);
@@ -739,12 +736,7 @@
     bSound.setAttribute("aria-pressed", String(on));
     save();
   }
-  resetBtn.addEventListener("click", function () {
-    if (!window.confirm("Clear your field journal and start a new bug hunt?")) return;
-    state.found.clear(); state.celebrated = false; state.said = {}; state.hinted = {};
-    Object.keys(goalDone).forEach(function (k) { delete goalDone[k]; });
-    save(); renderLog(); renderGoals(false);
-  });
+  Progress.addActivityReset?.(host, "insectsActivity");
 
   /* ---------- sizing ---------- */
   function resize() {
