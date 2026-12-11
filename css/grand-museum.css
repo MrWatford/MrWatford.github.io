@@ -48,6 +48,8 @@
 }
 .museum-settings { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .museum-settings[hidden], .museum-settings [hidden], .museum-gesture[hidden] { display: none; }
+.museum-main .museum-reset-status { margin: 0; }
+.museum-main .museum-reset-status:not(:empty) { padding: .55rem clamp(.35rem, 3vw, 1.5rem); }
 .museum-main .museum-tools :is(a,button):hover,
 .museum-main .museum-tools button[aria-pressed="true"] { color: #fff5dc; background: #4b3420; }
 .museum-main .museum-tools [data-museum-zoom] { display: none; }
