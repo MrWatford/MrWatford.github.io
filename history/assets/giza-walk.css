@@ -1,0 +1,46 @@
+.giza-walk{padding:clamp(.75rem,3vw,1.4rem);background:var(--panel);border:2px solid #ad8a55;border-radius:14px;scroll-margin-top:1rem}
+.giza-walk [hidden]{display:none!important}
+.gw-brief{padding:1rem;background:linear-gradient(135deg,#233e39,#3e6660);border:1px solid #bd9c65;border-radius:10px;color:#fff0c9}
+.gw-brief :is(h2,p,.eyebrow,.object-credit){color:inherit;margin:.16rem 0 .42rem}
+.gw-brief .outline{margin-top:.5rem;background:#eed49e;color:#3a291d;border-color:#9b7546;min-height:44px}
+.gw-hud{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.85rem 0;padding:.7rem;background:#f1dfb4;color:#3e2e23;border:1px solid #aa8753;border-radius:9px}
+.gw-hud :is(h3,.eyebrow){color:inherit;margin:0}
+.gw-hud label{display:grid;min-width:7rem;font-size:.88rem;font-weight:800}
+.gw-hud progress{width:100%;accent-color:#3b664a}
+.gw-stage{position:relative;aspect-ratio:16/9;overflow:hidden;isolation:isolate;touch-action:none;border:3px solid #8c693b;border-radius:11px;background:#c39961}
+.gw-stage:focus-visible{outline:3px solid #3f8263;outline-offset:3px}
+.gw-terrain{display:block;width:100%;height:100%;object-fit:fill}
+.gw-avatar{position:absolute;z-index:3;width:clamp(23px,5.6%,54px);height:auto;left:var(--px,12%);top:var(--py,82%);transform:translate(-50%,-83%) scaleX(var(--face,1));pointer-events:none}
+.gw-avatar[data-moving=yes]{filter:drop-shadow(0 1px 0 #514333)}
+.gw-zone{position:absolute;z-index:2;left:var(--zx);top:var(--zy);transform:translate(-50%,-50%);display:grid;justify-items:center;gap:.1rem;pointer-events:none}
+.gw-zone i{display:block;width:clamp(10px,2.4vw,22px);aspect-ratio:1;border:2px solid #fff1c4;border-radius:50%;background:#513d2e;box-shadow:0 0 0 2px #6c553ccc}
+.gw-zone[data-active=yes] i{background:#f5cc64;border-color:#fff1cb;box-shadow:0 0 0 5px #ffd97055,0 0 12px #ffea8499}
+.gw-zone[data-done=yes] i{background:#5e9a63;border-color:#d7e8b6}
+.gw-zone>span{max-width:105px;border-radius:3px;padding:1px 4px;background:#fff0c9;color:#382a21;font-size:clamp(.54rem,2vw,.8rem);font-weight:900;white-space:nowrap}
+#gw-controls-hint{margin:.65rem 0}
+.gw-inputs,.gw-arrows{display:flex;gap:.4rem;flex-wrap:wrap}
+.gw-inputs .outline{min-width:44px;min-height:44px}
+.gw-arrows button{touch-action:none;user-select:none;padding:.35rem}
+.gw-status{min-height:2em;margin:.55rem 0}
+.gw-notebook{padding:.65rem .75rem;border-left:4px solid #789363;background:var(--paper);border-radius:7px}
+.gw-notebook h3,.gw-notebook ul{margin:.1rem 0}
+.gw-alternative{margin:.75rem 0 0}
+@media(max-width:490px){.gw-hud{align-items:start;gap:.4rem}.gw-hud label{min-width:5.4rem;font-size:.74rem}.gw-hud h3{font-size:1.13rem}}
+@media(prefers-reduced-motion:no-preference){
+ .gw-avatar[data-moving=yes]{animation:gw-step .3s linear infinite alternate}
+ @keyframes gw-step{from{translate:0 0}to{translate:0 -2px}}
+}
+.gw-choice{padding:.8rem;margin:.55rem 0;border:1px solid #b28e55;background:var(--paper);border-radius:9px}
+.gw-choice h3{margin:.15rem 0 .45rem}
+.gw-choice button{min-height:44px;margin:.25rem .4rem .25rem 0}
+.gw-choice [data-walk-choice-feedback]:empty{display:none}
+.gw-cargo-boat{position:absolute;left:69%;top:41%;width:19%;height:auto;pointer-events:none;z-index:1}
+.gw-cargo-boat .cargo-load{opacity:0}
+[data-field-walk=cargo]:is([data-phase="1"],[data-phase="2"],[data-phase="3"]) .cargo-load{opacity:1}
+[data-field-walk=cargo][data-phase="3"] .gw-cargo-boat{transform:translate(-205%,-78%)}
+@media(prefers-reduced-motion:no-preference){.gw-cargo-boat{transition:transform 1.55s ease}}
+.gw-lamp-shade{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(ellipse 22% 29% at var(--lamp-x,88%) var(--lamp-y,77%),transparent 12%,#211c2070 66%,#18161bda 100%)}
+.gw-focus-lantern .gw-lamp-shade{opacity:1}
+[data-field-walk=interior] .gw-stage{background:#332824}
+[data-field-walk=interior] .gw-zone>span{background:#fff2ca;box-shadow:0 1px 4px #261815ad}
+[data-field-walk=interior] [data-walk-lamp][aria-pressed=true]{background:#ead092;color:#33251f}

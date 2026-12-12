@@ -1,0 +1,24 @@
+.giza-journal{border:2px solid #ad8852;border-radius:14px;padding:clamp(.75rem,3vw,1.35rem);background:var(--panel);scroll-margin-top:1rem}
+.giza-journal [hidden]{display:none!important}
+.gj-head{padding:.8rem 1rem;border-radius:9px;background:linear-gradient(135deg,#293c36,#406858);color:#fff1cc;border:1px solid #b68e51;box-shadow:inset 0 0 0 3px #f9dd9022}
+.gj-head :is(h2,p,.eyebrow){color:inherit;margin:.12rem 0 .35rem}
+.gj-progress{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem;margin:.7rem 0}
+.gj-progress label{display:grid;gap:.24rem;flex:1;min-width:9rem;font-weight:850}
+.gj-progress progress{width:100%;accent-color:#3e6f59}
+.gj-route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;padding:0;list-style:none}
+.gj-route>li{border:1px solid var(--line);background:var(--paper);border-radius:9px;overflow:hidden}
+.gj-route a{display:block;height:100%;position:relative;text-decoration:none;color:var(--ink)}
+.gj-route img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gj-step{position:absolute;top:.35rem;left:.35rem;display:grid;place-items:center;min-width:2rem;min-height:2rem;border:1px solid #775b3b;border-radius:50%;background:#eee0ae;color:#3d2a19;font-weight:850}
+.gj-label{display:grid;gap:.24rem;padding:.55rem;font-size:.82rem;line-height:1.35}
+.gj-label strong{font-size:1rem}
+.gj-route a:hover strong,.gj-route a:focus-visible strong{text-decoration:underline}
+.gj-route a:focus-visible{outline:3px solid #d99e4d;outline-offset:-3px}
+.gj-complete .gj-step{background:#c9e1ad;color:#23462e}
+.gj-label [data-giza-state]{font-weight:800;font-size:.8rem}
+.giza-journal .outline{min-height:44px}
+.gj-actions{display:flex;gap:.4rem;flex-wrap:wrap}
+.giza-debrief :is([data-giza-quiz],.gj-finished){margin-top:.75rem;padding:.75rem;border:1px solid var(--line);border-left:4px solid #889b64;border-radius:8px;background:var(--paper)}
+.gj-finished .outline,[data-giza-confirm] .outline{margin:.18rem .28rem .15rem 0}
+@media(max-width:930px){.gj-route{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:515px){.gj-route{grid-template-columns:1fr}.gj-route a{display:grid;grid-template-columns:100px 1fr;align-items:center}.gj-route img{height:100%;min-height:67px}.gj-step{top:.25rem;left:.25rem;min-width:1.5rem;min-height:1.5rem;font-size:.8rem}}

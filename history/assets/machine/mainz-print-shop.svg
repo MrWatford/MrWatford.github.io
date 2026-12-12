@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590">
+ <title>Illustrated Mainz printing workshop with type case, wooden press, proofs and finishing desk</title>
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#d6b279"/><stop offset="1" stop-color="#8f5e3c"/></linearGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#916243"/><stop offset="1" stop-color="#493328"/></linearGradient>
+  <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#a96b42"/><stop offset=".45" stop-color="#73432f"/><stop offset="1" stop-color="#3f2c25"/></linearGradient>
+  <linearGradient id="lime" x2="0" y2="1"><stop stop-color="#f4dead"/><stop offset="1" stop-color="#c29c68"/></linearGradient>
+  <linearGradient id="light" x2="0" y2="1"><stop stop-color="#eef7d4"/><stop offset="1" stop-color="#adc4a7"/></linearGradient>
+  <radialGradient id="shade"><stop offset=".5" stop-color="#1e1a13" stop-opacity="0"/><stop offset="1" stop-color="#1e1a13" stop-opacity=".35"/></radialGradient>
+  <pattern id="paperlines" width="10" height="5" patternUnits="userSpaceOnUse"><path d="M0 2h8" stroke="#68563b" stroke-width=".9" opacity=".7"/></pattern>
+  <pattern id="case" width="19" height="15" patternUnits="userSpaceOnUse"><rect width="19" height="15" fill="#493428" stroke="#b68057" stroke-width="1.5"/><rect x="3" y="4" width="10" height="7" rx="1" fill="#a69174"/><path d="M4 5h8m-7 4h6" stroke="#544a40"/></pattern>
+  <pattern id="plaster" width="96" height="53" patternUnits="userSpaceOnUse"><path d="M0 1h96M2 26h52m9 0h22M48 0v25M13 27v26m66-27v26" stroke="#75523d" opacity=".22" fill="none"/></pattern>
+ </defs>
+ <path fill="url(#wall)" d="M0 0h1000v403H0z"/><path fill="url(#plaster)" d="M0 0h1000v378H0z"/>
+ <path fill="url(#floor)" d="M0 379h1000v211H0z"/>
+ <path d="M0 380h1000M0 406h1000M0 440h1000M0 487h1000M0 544h1000M121 379l-121 99m222-99L41 590m282-211L208 590m220-211-59 211m168-211 31 211m76-211 120 211m-9-211 205 211m-90-211 130 106" stroke="#402e24" opacity=".72" stroke-width="3" fill="none"/>
+ <path d="M0 22h1000M0 371h1000M18 25v349M325 22v351M543 22v351M977 22v351" stroke="#4f3124" stroke-width="19"/><path d="M0 16h1000M0 365h1000M16 25v340M323 26v339M541 27v335M975 25v343" stroke="#8c5639" stroke-width="5"/>
+ <!-- Daylight, leaded windows and distant rooftops. -->
+ <path d="M623 253V122q0-63 66-71 66 8 66 71v131zm169 0V122q0-63 66-71 66 8 66 71v131z" fill="url(#light)" stroke="#624430" stroke-width="9"/>
+ <path d="M627 221l32-25 41 29 15-19 38 22v23H627zM796 227l30-46 16 36 42-24 36 28v29H796z" fill="#777f67" opacity=".66"/>
+ <path d="M689 56v196m169-196v196m-234-107h129m41 0h130m-296 52h125m40 0h130" stroke="#68533d" stroke-width="5"/>
+ <path d="M628 249 751 161m-127 39 128-87m-90 137 91-53m-126-82 124 83m43 50 128-88m-128 43 129-90m-77 136 77-51m-124-85 123 83" stroke="#7e8c73" opacity=".76" stroke-width="1.4"/>
+ <path d="M618 248h143v14H618zm169 0h143v14H787z" fill="#8c583a" stroke="#5f3d2b" stroke-width="4"/>
+ <!-- Left shelves and type furniture. -->
+ <path d="M45 121h242v12H45zm0 101h242v12H45z" fill="#693e2c" stroke="#513025" stroke-width="3"/>
+ <g stroke="#5b412e" stroke-width="2">
+  <path fill="#b4824e" d="M53 118V63h29v55zm32 0V78h21v40zm30 0V68h27v50zm30 0V62h20v56zm24 0V72h38v46zm46 0V85h60v33z"/>
+  <path fill="#887754" d="M54 219v-61h34v61zm38 0v-50h16v50zm24 0v-44h50v44zm54 0v-56h32v56zm37 0v-35h61v35z"/>
+  <path fill="url(#lime)" d="M222 95h45v5h-45zm-97 90h33v7h-33zm87 8h49v6h-49z"/>
+ </g>
+ <path fill="url(#wood)" stroke="#493026" stroke-width="5" d="M37 309h254v126H37zM50 431h26v27H50zm208 0h25v27h-25z"/>
+ <path d="M34 310l21-63h204l40 63z" fill="#9f6a46" stroke="#4f3224" stroke-width="5"/>
+ <path d="M56 297l12-39h180l24 39z" fill="url(#case)" stroke="#4d3327" stroke-width="3"/>
+ <path d="M46 330h234v25H46zm0 34h234v26H46zm0 35h234v25H46z" fill="#8a5a3f" stroke="#462e25" stroke-width="2"/>
+ <path d="M144 341h31m-31 35h31m-31 35h31" stroke="#d4b67d" stroke-width="5" stroke-linecap="round"/>
+ <!-- Screw press in the center, with platen, chase and press bar. -->
+ <ellipse cx="440" cy="457" rx="146" ry="24" fill="#281d19" opacity=".47"/>
+ <path d="M325 429h235l21 21H303zM337 84h40v348h-40zM503 84h40v348h-40zM317 81h247v34H317zM333 191h215v18H333z" fill="url(#wood)" stroke="#4f3025" stroke-width="5"/>
+ <path d="M343 121v302m32-302v293m139-294v301m19-298v301M325 91h224" fill="none" stroke="#cd9254" opacity=".55" stroke-width="4"/>
+ <path d="M435 107h17v165h-17z" fill="#756959" stroke="#4b4033" stroke-width="3"/>
+ <path d="M434 112l20 9-20 9 20 9-20 9 20 9-20 9 20 9-20 9 20 9-20 9 20 9-20 9 20 9" fill="none" stroke="#c7b49a" stroke-width="2"/>
+ <path d="M439 172l123 37" stroke="#392923" stroke-width="16" stroke-linecap="round"/><path d="M439 168l123 37" stroke="#a17149" stroke-width="8" stroke-linecap="round"/>
+ <path d="M377 267h136v22H377zM358 334l41-38h120l29 38v22H358z" fill="url(#wood)" stroke="#4c3227" stroke-width="4"/>
+ <path d="M389 324l31-24h84l23 24z" fill="#3e453a" stroke="#2a2c25" stroke-width="3"/><path d="M419 304h77m-83 6h88m-95 6h101" stroke="#b6bca4" stroke-width="3" stroke-dasharray="3 2"/>
+ <path d="M388 385h126M401 365v57m96-56v56" stroke="#543328" stroke-width="9"/>
+ <!-- Proof bench, paper stack, finishing tools and a book in process. -->
+ <g fill="url(#wood)" stroke="#513523" stroke-width="4"><path d="M582 320h161v20H582zM597 338h17v86h-17zm115 0h17v86h-17z"/><path d="M770 311h195v21H770zm14 19h21v96h-21zm144 0h22v96h-22z"/></g>
+ <path fill="#c6945a" stroke="#684631" stroke-width="3" d="M576 320l33-40h107l30 40zm184-9 30-32h142l33 32z"/>
+ <path d="M608 309l18-24h63l-6 24zm13 3 14-23h65l-9 23z" fill="#f0dfaf" stroke="#907752" stroke-width="1.6"/>
+ <path d="M636 306l7-12h49l-7 12z" fill="url(#paperlines)"/>
+ <path d="M801 306l12-22 51 5 38-9 32 24-67-2z" fill="#e7cf9d" stroke="#765b40" stroke-width="2.5"/>
+ <path d="M822 286l-6 15m50-13v14m36-20 21 19" stroke="#786647" stroke-width="1.5"/>
+ <path d="M827 290h18m-20 3h21m-22 3h23m28-5 23-5m-22 8 27-5m-26 8 31-5" fill="none" stroke="#645941" stroke-width="1.1"/>
+ <path d="M820 290h4v6h-5zM883 290l5-1v6l-5 1z" fill="#a04735"/>
+ <path d="M923 276l27-30" stroke="#e1cf99" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="927" cy="278" rx="12" ry="4" fill="#423c35"/><path d="M918 278l3 11h12l2-11" fill="#473b37"/>
+ <!-- Window light on the walkway. -->
+ <path d="M592 379h110l-64 210H445zM777 379h117l-23 211H717z" fill="#ffda91" opacity=".12"/>
+ <path d="M624 385 550 582m125-197-64 197m200-197-39 197m89-197-17 197" stroke="#f9e5a8" stroke-width="3" opacity=".18"/>
+ <rect width="1000" height="590" fill="url(#shade)"/>
+ <g fill="#f4d89b" stroke="#5f432c" stroke-width="2"><rect x="106" y="482" width="116" height="27" rx="5"/><rect x="384" y="483" width="109" height="27" rx="5"/><rect x="597" y="460" width="106" height="27" rx="5"/><rect x="809" y="458" width="124" height="27" rx="5"/></g>
+ <g fill="#453020" font-family="Georgia,serif" font-size="15" font-weight="700" text-anchor="middle"><text x="164" y="501">Type case</text><text x="438" y="502">Press bed</text><text x="650" y="479">Proof bench</text><text x="871" y="477">Finishing desk</text></g>
+</svg>

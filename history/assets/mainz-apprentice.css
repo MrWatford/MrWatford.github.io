@@ -1,0 +1,24 @@
+[data-field-walk="mainz-apprentice"] .gw-stage{background:#5c422e;isolation:isolate}
+[data-field-walk="mainz-apprentice"] .tm-npc>span{top:auto;bottom:90%}
+.mainz-type-tray{display:none;pointer-events:none;position:absolute;z-index:6;left:var(--carry-x);top:var(--carry-y);width:clamp(18px,3.7%,36px);transform:translate(25%,-115%)}
+[data-carry="yes"] .mainz-type-tray{display:block}
+.mainz-type-tray svg{display:block;width:100%;filter:drop-shadow(0 1px 2px #251c14)}
+[data-field-walk="mainz-apprentice"] .gw-cargo-note{color:var(--ink);background:var(--paper);border:1px solid #ae8e63;padding:.4rem .7rem;border-radius:.5rem;width:max-content;max-width:100%}
+/* Larger people for this indoor scene only. Their feet and interaction coordinates stay put. */
+[data-field-walk="mainz-apprentice"] .gw-avatar{width:clamp(34px,8.9%,88px);filter:drop-shadow(0 1px 2px #2b211a)}
+[data-field-walk="mainz-apprentice"] .tm-npc{width:clamp(26px,6.4%,62px)}
+[data-field-walk="mainz-apprentice"] .mainz-type-tray{width:clamp(20px,4.3%,42px);transform:translate(18%,-157%)}
+[data-field-walk="mainz-apprentice"] .tm-npc>span{bottom:89%}
+[data-field-walk="mainz-apprentice"] .gw-zone>span{position:relative;top:.42rem}
+/* Oversized indoor sprites for Mainz only. The room stays wide and motion coordinates are unchanged. */
+[data-field-walk="mainz-apprentice"] .gw-avatar{width:clamp(52px,13.6%,138px)}
+[data-field-walk="mainz-apprentice"] .tm-npc{width:clamp(31px,8.1%,80px)}
+[data-field-walk="mainz-apprentice"] .mainz-type-tray{width:clamp(25px,4.8%,48px);transform:translate(40%,-206%)}
+[data-field-walk="mainz-apprentice"] .gw-zone>span{top:.62rem}
+@media(max-width:500px){
+ [data-field-walk="mainz-apprentice"] .tm-npc>span{bottom:86%;font-size:.54rem}
+ [data-field-walk="mainz-apprentice"] .mainz-type-tray{transform:translate(30%,-173%)}
+}
+.mainz-journal{border-top:5px solid #9c7950}
+.mainz-journal [data-optional] .gj-step{background:#725647;color:#fff1d8}
+@media(min-width:516px){.mainz-journal .gj-route{grid-template-columns:repeat(3,minmax(0,1fr))}}

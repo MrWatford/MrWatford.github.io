@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<title>Illustrated overhead survey camp inspired by Giza</title>
+<defs>
+<linearGradient id="sand" x2="1" y2="1"><stop stop-color="#dac088"/><stop offset=".55" stop-color="#c69c65"/><stop offset="1" stop-color="#a67850"/></linearGradient>
+<linearGradient id="tarp" x2="1" y2="1"><stop stop-color="#fbdda0"/><stop offset="1" stop-color="#9e6948"/></linearGradient>
+<linearGradient id="pit" x2="0" y2="1"><stop stop-color="#ae8356"/><stop offset="1" stop-color="#5c4636"/></linearGradient>
+<pattern id="dust" width="80" height="54" patternUnits="userSpaceOnUse"><path d="M10 12h9m-6 19 8 2m33-17l9-1m-19 27 10-3m16 4 5 1" stroke="#755434" stroke-width="1.8" opacity=".27" stroke-linecap="round"/><circle cx="31" cy="10" r="2" fill="#fbdda1" opacity=".46"/><circle cx="72" cy="25" r="1.5" fill="#8e6442" opacity=".4"/></pattern>
+<pattern id="courses" width="81" height="20" patternUnits="userSpaceOnUse"><path d="M0 3h81m-81 16h81M40 3v16m-23 0v4m53-4v4" stroke="#674d39" stroke-width="1" fill="none" opacity=".28"/></pattern>
+<filter id="shadow"><feDropShadow dx="4" dy="7" stdDeviation="4" flood-color="#30251a" flood-opacity=".35"/></filter>
+</defs>
+<rect width="960" height="540" fill="url(#sand)"/><rect width="960" height="540" fill="url(#dust)"/>
+<path d="M0 74q132 46 228-12 91-59 198-28 114 34 265-5 158-38 269 25v-54H0z" fill="#93744f" opacity=".62"/>
+<path d="M0 82q141 49 243-14 122-56 208-23 122 27 240-7 158-39 269 29" fill="none" stroke="#eed099" stroke-width="4" opacity=".42"/>
+<!-- The approach loop runs between the structures, not through them. -->
+<path d="M119 540 126 458q30-53 102-52 102 4 204 38 137 46 208 24 77-23 142-99 49-60 37-110" fill="none" stroke="#af8052" stroke-width="61" opacity=".55"/>
+<path d="M119 540 126 458q30-53 102-52 102 4 204 38 137 46 208 24 77-23 142-99 49-60 37-110" fill="none" stroke="#e9c68a" stroke-width="48" opacity=".71"/>
+<path d="M119 540 126 458q30-53 102-52 102 4 204 38 137 46 208 24 77-23 142-99 49-60 37-110" fill="none" stroke="#ddbb87" stroke-width="3" stroke-dasharray="13 11"/>
+<!-- Monument: a plan-view diorama, not a mapped footprint. -->
+<path d="M241 98 534 60 674 175 658 326 313 332 241 241z" fill="#8c6a45" opacity=".6"/>
+<path d="M258 101 502 75 664 145 651 303 407 325 262 280z" fill="#b8955f" stroke="#805e42" stroke-width="3" filter="url(#shadow)"/>
+<path d="M260 103 501 79 457 150 260 278z" fill="#eed395"/>
+<path d="M501 79 659 147 457 150z" fill="#dec08d"/>
+<path d="M260 278l197-128-49 168z" fill="#bf935c"/>
+<path d="M457 150l202-3-12 153-239 18z" fill="#a97e53"/>
+<path d="M260 103 501 79 659 147 647 300 408 318 260 278z" fill="url(#courses)"/>
+<path d="M457 150l44-71m-44 71-197 128m197-128-49 168m49-168 202-3" stroke="#98734d" fill="none" stroke-width="2"/>
+<!-- Modern kit tent and crates. -->
+<path d="M102 280h120l-10 50H98z" fill="#4c664f" stroke="#544334" stroke-width="3" filter="url(#shadow)"/>
+<path d="M102 280h120l-25 25h-73z" fill="url(#tarp)" stroke="#704b36" stroke-width="3"/>
+<path d="M124 305h73l15 25H98z" fill="#d1a36f"/><path d="M145 310h27v20h-27z" fill="#493a31"/>
+<path d="M100 289l-15 26m135-27 12 28" stroke="#6f5039" stroke-width="2"/>
+<path d="M60 334h35v24H60zM76 322h27v15H76z" fill="#9a6d46" stroke="#665039" stroke-width="2"/>
+<path d="M63 337l28 17m-28 0 28-17" stroke="#cc9a61"/>
+<!-- Bedrock exposure. -->
+<path d="M331 483l36-8 109 4 21 17-30 21-123 1-18-17z" fill="url(#pit)" stroke="#8a6548" stroke-width="3"/>
+<path d="M346 488l114-3 18 8-57 8-63-1z" fill="#ae8058"/>
+<path d="M349 502l70 2 49-11m-90 14 70 3m-36-17 28-4" stroke="#d6ad79" fill="none" stroke-width="2" opacity=".75"/>
+<!-- East shade station and sighting bench. -->
+<path d="M711 180h176v69H711z" fill="#755841" opacity=".8"/>
+<path d="M713 177h177l-24 48H735z" fill="url(#tarp)" stroke="#8d663f" stroke-width="3" filter="url(#shadow)"/>
+<path d="M749 178l-9 46m87-47 1 47m-96 0v24m128-23v21" fill="none" stroke="#835d3d" stroke-width="3"/>
+<path d="M792 288h57v21h-57z" fill="#735743" stroke="#533f34" stroke-width="2"/>
+<path d="M801 291h40v10h-40z" fill="#ead7a2"/>
+<path d="M830 321l7-17 9 17m-17-16h16" stroke="#4a463b" stroke-width="3" fill="none"/>
+<path d="M710 365l26-8 33 10 7 26-22 27-40-9-11-21z" fill="#8d6c54" stroke="#72533e" stroke-width="3"/>
+<path d="M708 381l25-16 29 7-23 17zm31 8 28-17 4 22-19 13z" fill="#bf9c75"/>
+<g fill="#826545" opacity=".74"><ellipse cx="80" cy="193" rx="14" ry="6"/><ellipse cx="188" cy="150" rx="9" ry="4"/><ellipse cx="931" cy="428" rx="15" ry="6"/><ellipse cx="570" cy="506" rx="11" ry="4"/><ellipse cx="620" cy="378" rx="8" ry="4"/></g>
+<path d="M118 514v-22m-11 11 11-11 11 11" stroke="#795538" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>

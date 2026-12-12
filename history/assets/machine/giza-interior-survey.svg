@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<title>Simplified walkable interior study, not a scale plan of Khufu’s pyramid</title>
+<defs>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#51403a"/><stop offset=".55" stop-color="#3a2c28"/><stop offset="1" stop-color="#2c2423"/></linearGradient>
+ <linearGradient id="sand" x2="1" y2="1"><stop stop-color="#ecc58b"/><stop offset=".52" stop-color="#c5996c"/><stop offset="1" stop-color="#a77d59"/></linearGradient>
+ <linearGradient id="granite" x2="1" y2="1"><stop stop-color="#d8a594"/><stop offset="1" stop-color="#ba8b7c"/></linearGradient>
+ <linearGradient id="bedrock" x2="0" y2="1"><stop stop-color="#bfab8c"/><stop offset="1" stop-color="#95816c"/></linearGradient>
+ <pattern id="wall" width="115" height="40" patternUnits="userSpaceOnUse"><path d="M0 1h115M45 1v20m-45 0h115M79 21v19" fill="none" stroke="#201919" stroke-width="2" opacity=".56"/><path d="M6 5h33m17 0h50M5 26h69m10 0h22" stroke="#806352" stroke-width="1" opacity=".45"/></pattern>
+ <pattern id="floor" width="43" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h43M0 27h43M23 0v13m-11 0v14m24-14v14" fill="none" stroke="#6b4c36" stroke-width="1" opacity=".28"/></pattern>
+ <filter id="edge" x="-.2" y="-.2" width="1.4" height="1.4"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#130f0e" flood-opacity=".8"/></filter>
+ <path id="layout" d="M224 58H431V90H683V131H702V396H901V457H636V340H582V408H566V506H363V408H518V337H442V332H289V221H442V267H529V272H629V163H431V184H224Z"/>
+</defs>
+<rect width="960" height="540" fill="url(#stone)"/><rect width="960" height="540" fill="url(#wall)"/>
+<path d="M34 48q96-17 134 17m-110 85q51-32 114-24m-87 106 80-24m-92 93 92-12m-93 68 80-1m607 5 161-2" stroke="#987964" opacity=".19" stroke-width="4" fill="none"/>
+<use href="#layout" fill="url(#sand)" stroke="#956d4b" stroke-width="13" stroke-linejoin="round" filter="url(#edge)"/>
+<use href="#layout" fill="url(#floor)" stroke="#e1b886" stroke-width="2" stroke-linejoin="round"/>
+<!-- The entrance and turns have no implied scale. -->
+<path d="M878 424H666V306H550V451H482" fill="none" stroke="#77593f" stroke-width="6" stroke-dasharray="10 10" opacity=".37"/>
+<path d="M654 305H382m287-28V148H372" fill="none" stroke="#76513b" stroke-width="6" stroke-dasharray="10 10" opacity=".37"/>
+<path d="M877 410l-10 14 10 14m-16-28-10 14 10 14" fill="none" stroke="#725239" stroke-width="2.5"/>
+<!-- Features for each station: granite-toned upper chamber, middle chamber recess, angled gallery walls, bedrock. -->
+<path d="M237 69H419V172H237Z" fill="url(#granite)" opacity=".82"/><path d="M239 73H415V168H239Z" fill="url(#floor)"/>
+<path d="M244 101h47v39h-47z" fill="#99736c" stroke="#68514a" stroke-width="4"/><path d="M251 107h33v27h-33z" fill="#61483f" stroke="#d3a98e" stroke-width="2"/>
+<path d="M411 100h-52m52 55h-52" stroke="#e3b292" stroke-width="3" opacity=".53"/>
+<path d="M298 229h132v95H298z" fill="#d1aa7c" opacity=".85"/><path d="M307 245h22v64h-22z" fill="#a67a51" stroke="#73573c" stroke-width="2"/><path d="M310 250h15v54h-15z" fill="#896b50"/>
+<path d="M632 167h11v91h-11zm57 0h11v91h-11z" fill="#946546" opacity=".9"/><path d="M644 175h5v76h-5zm39 0h5v76h-5z" fill="#e4be87"/><path d="M651 170v83m30-83v83" stroke="#9b7757" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M370 414l38 9 31-7 32 2 27-4 55 6v75l-21 2-21-8-46 8-30-2-26 5-39-3z" fill="url(#bedrock)" stroke="#a48568" stroke-width="2"/>
+<path d="M375 451l23-11 23 10 21-11 26 9 28-10 36 14m-139 27 38-8 24 4 29-9 36 7" fill="none" stroke="#d8be9b" opacity=".63" stroke-width="2"/>
+<!-- An explicitly separate sketch of gallery corbelling. -->
+<g transform="translate(751 65)" font-family="system-ui,sans-serif">
+ <rect width="166" height="189" rx="8" fill="#272321" stroke="#ad885d" stroke-width="2"/>
+ <text x="13" y="25" fill="#f1d3a3" font-size="14" font-weight="750">Gallery profile</text>
+ <path d="M23 151v-91h10v-11h13v-9h13v-8h15v-8h18v8h15v8h13v9h13v11h10v91h-20V70h-9V59h-12v-9H88v-8h-9v8H65v9H53v11h-9v81z" transform="translate(0 14)" fill="#b28a60" stroke="#dcc29a" stroke-width="2"/>
+ <text x="14" y="178" fill="#f4e3cc" font-size="11">Walls step inward higher up</text>
+</g>
+<text x="820" y="479" font-family="system-ui,sans-serif" font-size="14" font-weight="700" fill="#eac997">Game entrance</text>
+<path d="M824 462h55" stroke="#ad895a" stroke-width="1.4"/>
+</svg>

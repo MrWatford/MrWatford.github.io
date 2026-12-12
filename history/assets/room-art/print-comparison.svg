@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" role="img" aria-labelledby="title">
+<title id="title">Illustrated reading table with Jikji, 1377, and the Gutenberg Bible, around 1455. Not document scans.</title>
+<defs>
+<linearGradient id="desk" x2="0" y2="1"><stop stop-color="#dcaa6e"/><stop offset="1" stop-color="#795239"/></linearGradient>
+<linearGradient id="leaf" x2="1" y2=".22"><stop stop-color="#ad8e5b"/><stop offset=".25" stop-color="#f2dfac"/><stop offset=".72" stop-color="#f6e7bf"/><stop offset="1" stop-color="#cbad79"/></linearGradient>
+<linearGradient id="leaf2" x2="1" y2=".25"><stop stop-color="#dcc192"/><stop offset=".4" stop-color="#f7eaca"/><stop offset=".82" stop-color="#f0d9a2"/><stop offset="1" stop-color="#af8753"/></linearGradient>
+<pattern id="grain" width="130" height="32" patternUnits="userSpaceOnUse"><path d="M-12 7Q43 4 93 7T147 7M11 22q33-9 72-5t60 5m-117 7q29-8 58-6" fill="none" stroke="#4c3229" opacity=".3" stroke-width="1.1"/></pattern>
+<pattern id="columns" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M2 2h4m-4 2h4m-3 2h2m-3 2h4" stroke="#5d4e37" stroke-width=".75" opacity=".68"/></pattern>
+<pattern id="rows" width="13" height="5" patternUnits="userSpaceOnUse"><path d="M.8 2.3h10.8" stroke="#5d4e37" stroke-width=".85" opacity=".75"/></pattern>
+<filter id="shadow" x="-.15" y="-.15" width="1.35" height="1.35"><feDropShadow dx="1" dy="4" stdDeviation="3" flood-color="#2b1e19" flood-opacity=".44"/></filter>
+</defs>
+<rect width="420" height="270" fill="url(#desk)"/><rect width="420" height="270" fill="url(#grain)"/>
+<path d="M0 32h420M0 86h420M0 139h420M0 190h420M0 235h420" stroke="#493029" opacity=".38" stroke-width="2"/>
+<rect x="13" y="12" width="394" height="246" rx="9" fill="#315444" stroke="#483222" stroke-width="3"/>
+<rect x="22" y="21" width="376" height="228" rx="6" fill="#345e4a" stroke="#c39a5c" stroke-width="1.5" stroke-dasharray="3 3"/>
+<path d="M210 38v164" stroke="#dcb470" stroke-width="1.4" opacity=".55"/>
+<path d="M28 31h20m324 0h20M28 239h20m324 0h20" stroke="#dbb778" stroke-width="2.5"/>
+<g transform="rotate(-8 111 110)" filter="url(#shadow)">
+ <path d="M51 59l111-8 15 130-113 12z" fill="#675443" stroke="#29271e" stroke-width="2"/>
+ <path d="M56 55l110-9 10 129-111 13z" fill="url(#leaf)" stroke="#a1824e" stroke-width="2"/>
+ <path d="M63 60l8 122m-9-113 107-9m-102 105 107-11" fill="none" stroke="#60543c" stroke-width=".95"/>
+ <path d="M81 72l71-6 6 83-72 7z" fill="url(#columns)" opacity=".95"/>
+ <path d="M70 75v8m1.5 13v8m1.5 13v8m1.5 13v8m1.5 13v8" stroke="#eeaa74" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M75 173l91-9m-88 14 87-9" stroke="#99774b" stroke-width=".8"/>
+</g>
+<g transform="rotate(6 302 113)" filter="url(#shadow)">
+ <path d="M228 57q48-18 74 2 29-18 75-4l2 127q-51-8-76 4-29-12-75-1z" fill="#641f25" stroke="#291d1b" stroke-width="3"/>
+ <path d="M233 56q41-17 69 1 27-15 69-3v122q-44-11-68 3-30-14-70-2z" fill="url(#leaf2)" stroke="#b99561" stroke-width="2"/>
+ <path d="M303 57v121" stroke="#9e7d50" stroke-width="2.4"/>
+ <path d="M240 73q24-10 54-1v89q-25-7-54 2zm71 0q28-8 53-1v91q-23-8-53-2z" fill="url(#rows)"/>
+ <path d="M265 74v83m71-83v83" stroke="#f4e4b7" stroke-width="4.2"/>
+ <path d="M241 68q8-2 15-2v16l-15 1z" fill="#953e37" stroke="#b8873c"/><path d="M248 69q-4 5 2 12m-5-1 5-7 2 6" stroke="#f5d685" stroke-width=".9" fill="none"/>
+</g>
+<g font-family="Georgia,serif" font-weight="bold" text-anchor="middle">
+ <rect x="38" y="202" width="142" height="34" rx="6" fill="#f0d697" stroke="#8b643b"/>
+ <text x="109" y="219" font-size="16" fill="#2c2418">Jikji</text><text x="109" y="231" font-size="10" fill="#594323">CHEONGJU · 1377</text>
+ <rect x="229" y="202" width="155" height="34" rx="6" fill="#f0d697" stroke="#8b643b"/>
+ <text x="307" y="219" font-size="15" fill="#2c2418">The Gutenberg Bible</text><text x="307" y="231" font-size="10" fill="#594323">MAINZ · c. 1455</text>
+</g>
+</svg>
