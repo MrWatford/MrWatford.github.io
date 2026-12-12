@@ -1,0 +1,46 @@
+name: Refresh History Explorer news thumbnail
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11,13,15 * * 1-5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: history-news-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      FEED_BRANCH: history-news-data
+    steps:
+      - name: Fetch official feed and update only the dedicated data branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GH_REPO" = 'MrWatford/MrWatford.github.io'
+          refs="/repos/$GH_REPO/git"
+          path="/repos/$GH_REPO/contents"
+          gh api "$path/tools/news/read-feed.py?ref=$GITHUB_SHA" --jq '.content' | base64 -d > /tmp/read-history-feed.py
+          python3 /tmp/read-history-feed.py > /tmp/history-episode.json
+          if ! gh api "$refs/ref/heads/$FEED_BRANCH" --silent; then
+            gh api --method POST "$refs/refs" -f "ref=refs/heads/$FEED_BRANCH" -f "sha=$GITHUB_SHA" --silent
+          fi
+          if gh api "$path/episode.json?ref=$FEED_BRANCH" > /tmp/history-old-feed.json 2>/dev/null; then
+            jq -r '.content' /tmp/history-old-feed.json | base64 -d > /tmp/history-old-record.json
+            cmp -s /tmp/history-episode.json /tmp/history-old-record.json && exit 0
+            old_sha=$(jq -r '.sha' /tmp/history-old-feed.json)
+          else
+            old_sha=''
+          fi
+          jq -n --arg branch "$FEED_BRANCH" --arg old "$old_sha" --rawfile episode /tmp/history-episode.json \
+            '{branch:$branch,message:"Refresh official History Explorer episode",content:($episode|@base64)} + (if $old=="" then {} else {sha:$old} end)' \
+            | gh api --method PUT "$path/episode.json" --input - --silent
