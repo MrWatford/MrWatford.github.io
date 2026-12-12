@@ -81,6 +81,7 @@
       const art=node('div','','exhibit-art');
       art.setAttribute('aria-hidden','true');
       const photos={
+        'panama-canal':['articles/gatun-gates-loc-4a24812.webp','Gatún gate construction · Library of Congress'],
         'giza-plateau':['machine/giza-matson-17959.webp','Library of Congress'],
         'wright-flyer':['machine/wright-first-flight-1903.webp','John T. Daniels · Library of Congress'],
         'apollo-11':['theater/apollo-11-launch.webp','NASA · Launch film still'],
