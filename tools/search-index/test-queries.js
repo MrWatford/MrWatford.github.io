@@ -33,6 +33,13 @@ var CASES = [
   ["trex", ["Tyrannosaurus"], 5],
   ["quizlet chapter 5", ["Ch. 5", "Chapter 5"], 6],
   ["mario kart", ["Apex Kart"], 1],
+  ["word rain", ["Word Rain <typing/games/word-rain.html>"], 1],
+  ["keyboard kart", ["Keyboard Kart <typing/games/keyboard-kart.html>"], 1],
+  ["tower typer", ["Tower Typer <typing/games/tower-typer.html>"], 1],
+  ["jungle dash", ["Jungle Dash <typing/games/jungle-dash.html>"], 1],
+  ["keyboard kingdoms", ["Keyboard Kingdoms <typing/games/keyboard-kingdoms.html>"], 1],
+  ["creative studio", ["Creative Studio <typing/index.html#ac-dept-studio>"], 1],
+  ["pc building lab", ["PC Building Lab <typing/index.html#ac-dept-hardware>"], 1],
   ["rational numbers", ["Rational"], 3],
   ["integers", ["Operations with Integers"], 3],
   ["gecko", ["Cheeto"], 3]

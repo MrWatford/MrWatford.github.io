@@ -74,15 +74,15 @@ sh tools/search-index/build-local.sh
 sh tools/search-index/test.sh
 ```
 
-The first rebuilds `search-index.json`. The second runs 30 example searches
+The first rebuilds `search-index.json`. The second runs example searches
 (ocean, shark, Cheeto, Minecraft, Roblox, fractions, coding,
 "8th grade chapter 6", space, "computer won't turn on", dinosaurr, …) and
 prints PASS or FAIL for each.
 
 ## When you change the search code itself
 
-`js/site.js` loads the search files with `?v=1` at the end. After changing
-`search-engine.js`, `search-ui.js` or `search.css`, raise that number (and
-the ones in `search.html`) so Chromebooks don't keep an old copy.
+`js/site.js` and `search.html` use version parameters on search assets.
+When a search asset changes, advance its version wherever those files
+load it so Chromebooks fetch the update.
 `search-index.json` doesn't need this, because the browser always checks it
 for a newer copy.
