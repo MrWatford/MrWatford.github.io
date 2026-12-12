@@ -29,6 +29,28 @@
     controls.forEach((btn,i)=>btn.addEventListener('click',()=>choose(i)));
     choose(1);
   }
+  function openShelf(target) {
+    if (!target) return;
+    if (target.matches('details[data-nav-shelf]')) target.open = true;
+    let shelf=target.parentElement?.closest('details[data-nav-shelf]');
+    while(shelf){shelf.open=true;shelf=shelf.parentElement?.closest('details[data-nav-shelf]');}
+  }
+  function showLinkedShelf() {
+    if (!location.hash) return;
+    let key;
+    try{key=decodeURIComponent(location.hash.slice(1));}catch{return;}
+    const target=$(key);
+    if(!target)return;
+    const collapsed=target.closest('details[data-nav-shelf]:not([open])');
+    openShelf(target);
+    if(collapsed)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  showLinkedShelf();
+  window.addEventListener('hashchange',showLinkedShelf);
+  document.addEventListener('click', e=>{
+    const link=e.target.closest('a[href^="#"]');
+    if(link)openShelf($(link.hash.slice(1)));
+  });
   const records = window.HISTORY_INDEX;
   if (!records || !$('results')) return;
   const query = $('query'), dept = $('dept'), era = $('era');
@@ -58,13 +80,28 @@
       c.dataset.exhibit=r.id;
       const art=node('div','','exhibit-art');
       art.setAttribute('aria-hidden','true');
-      const ns='http://www.w3.org/2000/svg';
-      const svg=document.createElementNS(ns,'svg');
-      svg.setAttribute('viewBox','0 0 170 108');
-      const use=document.createElementNS(ns,'use');
-      use.setAttribute('href','#'+(symbols[r.id]||r.id));
-      svg.append(use);
-      art.append(svg);
+      const photos={
+        'giza-plateau':['machine/giza-matson-17959.webp','Library of Congress'],
+        'wright-flyer':['machine/wright-first-flight-1903.webp','John T. Daniels · Library of Congress'],
+        'apollo-11':['theater/apollo-11-launch.webp','NASA · Launch film still'],
+        'uruk-grain-tablet':['museum/grain-tablet-front-small.webp','The Met · CC0'],
+        'idia-pendant-mask':['museum/idia-pendant-front-small.webp','The Met · CC0'],
+        'benin-brass-plaques':['museum/benin-plaque-front-small.webp','The Met · CC0']
+      };
+      if(photos[r.id]){
+        const [file,credit]=photos[r.id], img=document.createElement('img');
+        img.src='assets/'+file;img.alt='';img.loading='lazy';img.decoding='async';
+        art.classList.add('exhibit-photo');
+        art.append(img,node('small',credit,'exhibit-credit'));
+      } else {
+        const ns='http://www.w3.org/2000/svg';
+        const svg=document.createElementNS(ns,'svg'), use=document.createElementNS(ns,'use');
+        const candidate=symbols[r.id]||r.id;
+        const fallback={Place:'map-icon',Object:'plaque-icon',Event:'sequence-icon',Person:'character-icon',Document:'charter',Invention:'biplane',Book:'printing',Manuscript:'scroll'};
+        svg.setAttribute('viewBox','0 0 170 108');
+        use.setAttribute('href','#'+($(candidate)?candidate:(fallback[r.kind]||'map-icon')));
+        svg.append(use);art.append(svg);
+      }
       const contents=node('div','','exhibit-body');
       const a=node('a','Read article →');
       a.href='articles/'+r.id+'.html';
@@ -77,7 +114,7 @@
   $('hero-search').addEventListener('submit',e=>{
     e.preventDefault();
     query.value=$('start-query').value;dept.value='';era.value='';
-    update();$('encyclopedia').scrollIntoView();$('catalog-title').focus({preventScroll:true});
+    update();openShelf($('encyclopedia'));$('encyclopedia').scrollIntoView();$('catalog-title').focus({preventScroll:true});
   });
   $('filters').addEventListener('input',update);
   $('filters').addEventListener('submit',e=>{e.preventDefault();update();});
