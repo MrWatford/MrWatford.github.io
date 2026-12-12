@@ -90,6 +90,18 @@ legend{font-weight:800;padding:0 6px;max-width:100%;overflow-wrap:anywhere}
 .match-group p{margin:0 0 14px}
 .match-group p:last-child{margin-bottom:0}
 .question .field-label,.match-group .field-label{overflow-wrap:anywhere}
+
+.chapter-shelf{margin:22px 0 5px;padding:clamp(14px,3vw,22px);border:1px solid #d7e2d8;border-top:5px solid var(--green-700);border-radius:var(--radius);background:white;box-shadow:var(--shadow)}
+.chapter-shelf h3{margin:0 0 .3rem;font-size:clamp(1.35rem,3vw,1.7rem)}
+.chapter-shelf p{margin:0 0 .8rem;color:#455b4e;font-size:.95rem}
+.chapter-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 10px;list-style:none;margin:0;padding:0}
+.chapter-links li{margin:0;min-width:0}
+.chapter-links a{height:100%;min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 10px;border:1px solid #d5e4d8;border-radius:8px;line-height:1.28;text-decoration:none;color:var(--green-900);font-weight:800;font-size:.91rem;background:var(--green-50);overflow-wrap:anywhere}
+.chapter-links a:hover{background:var(--green-100);border-color:#73a480}
+.chapter-go{color:#2a6c43;font-weight:800}
+@media(max-width:800px){.chapter-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:435px){.chapter-links{grid-template-columns:1fr}}
+@media print{.chapter-shelf{display:none!important}}
 </style>
 </head>
 <body class="english">
@@ -122,7 +134,31 @@ legend{font-weight:800;padding:0 6px;max-width:100%;overflow-wrap:anywhere}
 <section class="section" id="english-9" aria-labelledby="grade9-title">
 <p class="kicker">Grade 9 · Semester review</p><h2 class="section-title" id="grade9-title">English 9</h2>
 <p>Review Writing &amp; Grammar Chapters 1–8 and Unit 3 Literature. Start with the guide, then try the practice exam without your notes.</p>
-<div class="tools"><a class="action" href="#study">Open study guide</a><a class="action secondary" href="#practice">Open practice exam</a><a class="action secondary" href="english-9-chapter-review.html">Browse chapter review</a></div>
+<div class="tools"><a class="action" href="#study">Open study guide</a><a class="action secondary" href="#practice">Open practice exam</a><a class="action secondary" href="#chapter-topics">Jump to chapter topics</a></div>
+<div class="chapter-shelf" id="chapter-topics" aria-labelledby="chapter-heading">
+<p class="kicker">Writing &amp; Grammar · Grade 9</p><h3 id="chapter-heading">Chapter topics</h3>
+<p>Pick a topic to open its quick review, worked example, and practice.</p>
+<ul class="chapter-links">
+<li><a href="english-9-chapter-review.html#topic-the-writing-process"><span>The Writing Process</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-applying-mechanics"><span>Applying Mechanics</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-developing-research-skills"><span>Developing Research Skills</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-a-persuasive-essay"><span>Writing a Persuasive Essay</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-effective-sentences"><span>Writing Effective Sentences</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-an-opinion-piece"><span>Writing an Opinion Piece</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-a-narrative-essay"><span>Writing a Narrative Essay</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-using-parts-of-speech-part-1"><span>Using Parts of Speech (Part 1)</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-an-oral-history"><span>Writing an Oral History</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-an-informative-article"><span>Writing an Informative Article</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-using-parts-of-speech-part-2"><span>Using Parts of Speech (Part 2)</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-a-memoir"><span>Writing a Memoir</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-designing-a-comparison-contrast-presentation"><span>Designing a Comparison/Contrast Presentation</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-using-verbals"><span>Using Verbals</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-a-film-script"><span>Writing a Film Script</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-for-the-workplace"><span>Writing for the Workplace</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-using-clauses-and-ensuring-agreement"><span>Using Clauses and Ensuring Agreement</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+<li><a href="english-9-chapter-review.html#topic-writing-a-research-paper"><span>Writing a Research Paper</span><span class="chapter-go" aria-hidden="true">→</span></a></li>
+</ul>
+</div>
 </section>
 <section class="section" id="study" aria-labelledby="study-title">
 <p class="kicker">English 9 · Study area</p><h2 class="section-title" id="study-title">Semester exam study guide</h2>
