@@ -35,7 +35,7 @@ if (document.querySelector(".site-header .header-inner")) {
   searchCss.rel = "stylesheet";
   searchCss.href = SITE_ROOT + "css/search.css?v=1";
   document.head.appendChild(searchCss);
-  ["js/search/search-engine.js?v=1", "js/search/search-ui.js?v=1"].forEach(function (src) {
+  ["js/search/search-engine.js?v=2", "js/search/search-ui.js?v=2"].forEach(function (src) {
     const s = document.createElement("script");
     s.src = SITE_ROOT + src;
     s.async = false;
