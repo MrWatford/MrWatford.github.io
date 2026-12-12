@@ -80,7 +80,7 @@
       if (d.links) extra += '<ul class="ac-links">' + d.links.map(function (l) { return '<li><a href="' + esc(l.url) + '">' + esc(l.label) + "</a></li>"; }).join("") + "</ul>";
       if (!isOpen && d.planned) extra += '<p class="ac-planned">Planned: ' + d.planned + " lessons.</p>";
       if (d.plannedNote) extra += '<p class="ac-planned">' + esc(d.plannedNote) + "</p>";
-      return '<article class="ac-dept ' + (isOpen ? "is-open" : "is-soon") + '" style="' + style + '"' + (isOpen ? "" : ' aria-label="' + esc(d.name) + ' (coming soon)"') + ">" +
+      return '<article id="ac-dept-' + esc(d.id) + '" class="ac-dept ' + (isOpen ? "is-open" : "is-soon") + '" style="' + style + '"' + (isOpen ? "" : ' aria-label="' + esc(d.name) + ' (coming soon)"') + ">" +
         '<div class="ac-dept-top"><span class="ac-tile">' + Cat.icon(d.icon) + "</span><h3>" + title + "</h3></div>" +
         "<p>" + esc(d.blurb) + "</p>" + extra + '<div class="ac-meta">' + chips + "</div></article>";
     }).join("");
