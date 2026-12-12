@@ -1,0 +1,39 @@
+.jerusalem-head{border-left-color:#b49058}
+[data-field-walk=jerusalem] .gw-brief{background:linear-gradient(125deg,#2c473e,#4a7161)}
+[data-field-walk=jerusalem] .gw-choice-evidence{padding:.62rem .72rem;border-left:4px solid #a38754;background:var(--panel);font-weight:750}
+[data-field-walk=jerusalem] .gw-zone[data-active=yes] i{background:#f3cd75}
+.jerusalem-desk{scroll-margin-top:1rem}
+.jerusalem-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.jerusalem-record{margin:.8rem 0;padding:.75rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.jerusalem-record h3,.jerusalem-record h4{margin:.15rem 0 .4rem}
+.jerusalem-pair section{padding:.6rem .72rem;background:var(--paper);border:1px solid var(--line);border-left:4px solid #9f8661;border-radius:7px}
+.jerusalem-pair section:first-child{border-left-color:#5f896a}
+.jerusalem-pair blockquote{margin:.3rem 0;font-size:1.08rem;font-weight:750}
+.jerusalem-pair a{display:inline-block;margin:.2rem 0}
+@media(max-width:610px){.jerusalem-pair{grid-template-columns:1fr}}
+.jerusalem-upper{scroll-margin-top:1rem;border:2px solid #a18453;border-radius:14px;background:var(--panel);padding:clamp(.75rem,3vw,1.28rem)}
+.jerusalem-upper>header{background:linear-gradient(125deg,#364737,#665539);color:#fff0cb;padding:.75rem 1rem;border-radius:10px}
+.jerusalem-upper>header :is(h2,p){color:inherit;margin:.18rem 0}
+.jerusalem-tableau{margin:.7rem 0;border:1px solid #ad8658;border-radius:10px;overflow:hidden;background:#3d3026}
+.jerusalem-tableau img{display:block;width:100%;height:auto}
+.jerusalem-tableau figcaption{padding:.48rem .7rem;color:#f4e0bc}
+.upper-room-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.52rem}
+.upper-room-cards details{padding:.55rem .65rem;border:1px solid var(--line);border-top:3px solid #8ca073;background:var(--paper);border-radius:7px}
+.upper-room-cards summary{min-height:38px;font-weight:800;align-content:center;cursor:pointer}
+@media(max-width:650px){.upper-room-cards{grid-template-columns:1fr}}
+.gw-scripture-figure,.gw-carrier{position:absolute;z-index:2;left:var(--gx);top:var(--gy);width:clamp(20px,5.2%,49px);transform:translate(-50%,-84%);pointer-events:none}
+.gw-scripture-figure svg,.gw-carrier svg{display:block;width:100%;height:auto}
+.gw-scripture-figure span,.gw-carrier span{position:absolute;left:50%;top:106%;transform:translateX(-50%);white-space:nowrap;background:#4d4535;color:#ffefca;font-size:clamp(.49rem,1.7vw,.76rem);font-weight:850;border-radius:3px;padding:1px 4px}
+.gw-carrier-active span{background:#f4d78e;color:#35291e}
+[data-field-walk=passover] .gw-brief{background:linear-gradient(120deg,#3f4c3e,#756445)}
+[data-field-walk=passover] .gw-choice-evidence{padding:.62rem .72rem;border-left:4px solid #a38754;background:var(--panel);font-weight:750}
+@media(prefers-reduced-motion:no-preference){.gw-carrier{transition:left .54s ease,top .54s ease}}
+[data-field-walk=passover] .gw-zone:is([data-zone=carrier],[data-zone=preparation])[data-done=yes]{display:none}
+.jerusalem-journal .gj-route{grid-template-columns:repeat(2,minmax(0,1fr))}
+.jerusalem-journal .gj-route img{max-height:220px}
+.jerusalem-scene-door{padding:.5rem;border:1px solid var(--line);border-radius:9px;background:var(--paper);margin:.65rem 0}
+.jerusalem-scene-door a{display:flex;align-items:center;gap:.75rem;color:var(--ink);text-decoration:none}
+.jerusalem-scene-door img{width:clamp(78px,14%,140px);height:auto;border-radius:6px}
+.jerusalem-scene-door span{display:grid;gap:.12rem}
+.jerusalem-scene-door a:hover b,.jerusalem-scene-door a:focus-visible b{text-decoration:underline}
+@media(max-width:515px){.jerusalem-journal .gj-route{grid-template-columns:1fr}.jerusalem-journal .gj-route img{max-height:none}}

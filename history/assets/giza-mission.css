@@ -1,0 +1,18 @@
+.giza-mission{padding:clamp(.8rem,3vw,1.3rem);background:var(--panel);border:2px solid #b99556;border-radius:14px;scroll-margin-top:2rem}
+.giza-mission [hidden]{display:none!important}
+.giza-brief{padding:.85rem 1rem;background:linear-gradient(130deg,#263e44,#345854);color:#fff0cb;border:1px solid #ba995f;border-radius:11px;box-shadow:inset 0 0 0 3px #bc975531}
+.giza-brief :is(h2,p,.eyebrow){color:inherit;margin:.15rem 0}
+.giza-objective{margin:1rem 0;padding:.7rem .85rem;border:1px solid #bc995d;border-radius:9px;background:#f7e7be;color:#34271b}
+.giza-objective label{display:flex;gap:.55rem;align-items:center;font-weight:800;font-size:.9rem}
+.giza-objective progress{flex:1;min-width:0;accent-color:#496f51}
+.giza-objective h3{margin:.45rem 0 .05rem;color:#30261c;font-size:clamp(1.05rem,3.1vw,1.35rem)}
+.giza-cutaway{position:relative;isolation:isolate;overflow:clip;border:2px solid #96784d;border-radius:10px;max-width:900px;margin:auto}
+.giza-cutaway img{width:100%;height:auto;display:block}
+.giza-target{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;border:2px solid #ffedbd;background:#665034;color:#fff6dc;font-weight:900;cursor:pointer;box-shadow:0 2px 9px #0007}
+.giza-target:focus-visible{outline:3px solid white;outline-offset:2px}
+.giza-mission [data-found]{background:#d2e5bc!important;border-color:#4b7856!important;color:#23412f!important}
+.giza-text-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}
+.giza-text-controls button,.giza-mission .event-actions button{min-height:44px}
+.giza-mission [data-survey-feedback]{min-height:1.6em;margin:.45rem 0;font-weight:700}
+.giza-finish{margin:.65rem 0;padding:.65rem;border:1px solid #71906b;border-radius:8px}
+@media(max-width:640px){.giza-target{width:27px;height:27px;font-size:.76rem}}

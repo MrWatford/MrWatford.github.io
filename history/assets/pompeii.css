@@ -1,0 +1,8 @@
+.pompeii-head{border-top:5px solid #af6547}
+[data-field-walk="pompeii"] .gw-stage{background:#5b4a41}
+.pompeii-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.9rem}
+.pompeii-records article{padding:1rem;border:1px solid #ad9067;border-radius:.8rem}
+.pompeii-records svg{width:3.4rem;height:3.4rem;display:block;margin-bottom:.4rem}
+.pompeii-journal{border-top:5px solid #9f644b}
+.pompeii-journal [data-optional] .gj-step{background:#725047;color:#fff1d8}
+@media(min-width:516px){.pompeii-journal .gj-route{grid-template-columns:repeat(3,minmax(0,1fr))}}

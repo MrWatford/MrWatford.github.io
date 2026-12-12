@@ -1,0 +1,37 @@
+.print-evidence{margin:1rem 0}
+.print-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.print-pair article{padding:1rem;border:1px solid var(--line);border-top:5px solid #99744a;border-radius:12px;background:var(--panel)}
+.print-pair article:first-child{border-top-color:#487254}
+.print-pair h3{font-size:clamp(1.25rem,4vw,1.8rem);margin:.25rem 0}
+.print-pair p,.print-pair a{line-height:1.42}
+.print-pair a{display:block;margin-top:.45rem}
+.print-source{font-size:.85rem;color:var(--muted)}
+.print-claims > div{padding:clamp(.65rem,3vw,1.15rem);background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.print-claims ol{display:grid;gap:.75rem;margin:.6rem 0;padding-inline-start:1.5rem}
+.print-claim,.claim-fallback{min-width:0;border:1px solid var(--line);padding:.65rem;border-radius:8px}
+.print-claim legend{max-width:100%;font-weight:900;padding:0 .24rem}
+.print-claim [role=group]{display:flex;flex-wrap:wrap;gap:.4rem}
+.print-claim button,.print-claims #print-reset{min-height:44px}
+.print-claim button[aria-pressed=true]{background:#285842;color:#fff;border-color:#285842}
+.print-claim .status:empty{display:none}
+.print-reason{margin:.35rem 0 0}
+@media(max-width:590px){.print-pair{grid-template-columns:1fr}}
+@media print{
+ .quick-lesson:has(.print-evidence) .print-evidence{margin:.07in 0}
+ .quick-lesson .print-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:.07in}
+ .quick-lesson .print-pair article{break-inside:avoid;padding:.05in;border:1px solid #888;background:none;color:#171717}
+ .quick-lesson .print-pair h3{font-size:11pt;margin:.02in 0}
+ .quick-lesson:has(.print-evidence) .quick-write div:nth-of-type(n+5){display:none}
+ .quick-lesson .print-paper-claims{gap:.015in;margin:.02in 0;font-size:9pt}
+ .quick-lesson .print-paper-claims span{white-space:nowrap;font-weight:bold;margin-left:.06in}
+}
+@media print{
+ .quick-lesson:has(.print-evidence) .print-evidence h2{font-size:12pt;margin:.02in 0 .04in;line-height:1.1}
+ .quick-lesson:has(.print-evidence) .quick-steps{gap:.04in;margin:.05in 0}
+ .quick-lesson:has(.print-evidence) .quick-steps li{padding:.04in}
+ .quick-lesson:has(.print-evidence) .quick-steps h2{margin:.01in 0;line-height:1.1}
+ .quick-lesson:has(.print-evidence) p{font-size:9pt;line-height:1.18}
+ .quick-lesson:has(.print-evidence) .quick-write>div{height:.22in}
+ .quick-lesson:has(.print-evidence) .quick-check{margin-top:.06in}
+ .quick-lesson:has(.print-evidence) .quick-answer{padding:.04in;margin:.04in 0}
+}

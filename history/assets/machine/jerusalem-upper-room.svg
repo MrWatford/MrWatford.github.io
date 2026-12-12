@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<title>Artistic 2D illustration of Jesus with the twelve apostles in an upper room</title>
+<desc>A quiet supper scene with Jesus at the center and twelve seated figures. The composition is not a reconstruction of the actual room or anyone's appearance.</desc>
+<defs>
+ <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#8f6d51"/><stop offset="1" stop-color="#4d3b31"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#916f53"/><stop offset="1" stop-color="#4f3a32"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f3c583" stop-opacity=".78"/><stop offset="1" stop-color="#f1b86f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="cloth" x2=".5" y2="1"><stop stop-color="#d0a676"/><stop offset="1" stop-color="#965d41"/></linearGradient>
+ <pattern id="stone" width="112" height="38" patternUnits="userSpaceOnUse"><path d="M0 0h112m-112 38h112M47 0v20m-47 0h112m-19 0v17" stroke="#47352c" stroke-width="2" opacity=".48" fill="none"/></pattern>
+ <pattern id="rug" width="51" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 25 3l25 12-25 12z" stroke="#c39459" stroke-width="1.8" opacity=".8" fill="none"/><circle cx="25" cy="15" r="2.9" fill="#d5ac77"/></pattern>
+ <filter id="behind" x="-.2" y="-.3" width="1.4" height="1.6"><feDropShadow dx="1" dy="5" stdDeviation="3" flood-color="#2f2623" flood-opacity=".48"/></filter>
+ <g id="figure">
+  <ellipse cx="0" cy="52" rx="31" ry="9" fill="#372a24" opacity=".44"/>
+  <path d="M-17 21q15-9 33-1l16 29-16 6-20-7-23 5-7-9z" fill="var(--robe,#8d7357)" stroke="#49362b" stroke-width="2.5"/>
+  <path d="M-11 25 13 48m-17 0 6-8m18-12-4 18" stroke="#d7b388" stroke-width="2" opacity=".72" fill="none"/>
+  <path d="M-15 29-22 40-4 43m19-14 12 11-14 6" fill="none" stroke="var(--skin,#bc885f)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-6 13h12v10H-6z" fill="var(--skin,#bc885f)"/>
+  <path d="M-10-6Q0-15 11-6l1 17-5 8H-5l-5-8z" fill="var(--skin,#bc885f)" stroke="#583d2f" stroke-width="1.5"/>
+  <path d="M-12 5-13-7l7-6h14l6 8-2 11-4-8H-8z" fill="var(--hair,#49392e)"/>
+  <path d="M-8 11l3 6H6l4-6-4 3h-9z" fill="var(--hair,#49392e)" opacity=".85"/>
+  <path d="M-6 6h3m6 0h3" stroke="#40302b" stroke-width="1.15" stroke-linecap="round"/>
+ </g>
+</defs>
+<rect width="960" height="540" fill="url(#wall)"/><rect width="960" height="298" fill="url(#stone)"/>
+<path d="M0 25h960v22H0zM0 284h960v18H0z" fill="#5a4331" stroke="#433329" stroke-width="3"/>
+<path d="M61 45h18v249H61zM880 42h20v252h-20z" fill="#99734e" stroke="#5b4534" stroke-width="3"/>
+<path d="M115 200v-68q37-51 75 0v68zm654 0v-68q37-51 75 0v68z" fill="#35484b" stroke="#c6a274" stroke-width="7"/><path d="M152 111v87m654-87v87m-688-42h69m584 0h69" stroke="#776751" stroke-width="5"/>
+<circle cx="160" cy="139" r="12" fill="#d1d6a4" opacity=".45"/>
+<path d="M0 301h960v239H0z" fill="url(#floor)"/><path d="M0 322h960M0 373h960M0 446h960M0 511h960M119 300 25 540m226-240-52 240m161-240-15 240m223-240 15 240m126-240 55 240m85-240 91 240" fill="none" stroke="#4b3830" opacity=".61" stroke-width="2"/>
+<ellipse cx="479" cy="267" rx="315" ry="245" fill="url(#glow)"/>
+<path d="M240 317q246-34 448 0l129 172q-299 36-663-1z" fill="#7f4f41" stroke="#a8794f" stroke-width="4"/>
+<path d="M246 328q249-33 436 0l110 151q-293 30-617 0z" fill="url(#rug)"/>
+<path d="M220 482l-13 12m35-10-14 13m29-12-13 14m29-11-12 14m524-17 10 12m-25-10 11 12" stroke="#cfaa76" stroke-width="2"/>
+<path d="M499 48v87m-24 3q24 14 49 0l-11 15h-27z" fill="#80664b" stroke="#533729" stroke-width="2"/><path d="M494 136q-5-10 6-19 9 12 4 19z" fill="#ffde96"/>
+<g opacity=".85" fill="#ad7953" stroke="#6b4e3f" stroke-width="2"><path d="M135 263q-12-16-3-29h16q8 14 0 29z"/><path d="M803 263q-11-15-2-30h15q9 15 1 30z"/><path d="M811 228v-13m-671 11v-12" fill="none"/></g>
+<g filter="url(#behind)"><use href="#figure" data-figure="apostle" transform="translate(259 244) scale(0.98)" style="--robe:#87764f;--skin:#a27050;--hair:#3f322a"/><use href="#figure" data-figure="apostle" transform="translate(327 221) scale(1.04)" style="--robe:#7d4e45;--skin:#b47b58;--hair:#40332c"/><use href="#figure" data-figure="apostle" transform="translate(402 208) scale(1.03)" style="--robe:#647164;--skin:#a77153;--hair:#574639"/><use href="#figure" data-figure="jesus" transform="translate(480 197) scale(1.15)" style="--robe:#d2bd91;--skin:#a97553;--hair:#3d3228"/><use href="#figure" data-figure="apostle" transform="translate(560 208) scale(1.04)" style="--robe:#a57554;--skin:#b47d5c;--hair:#4c382f"/><use href="#figure" data-figure="apostle" transform="translate(632 224) scale(1.01)" style="--robe:#696a4c;--skin:#9b654a;--hair:#4b362e"/><use href="#figure" data-figure="apostle" transform="translate(702 250) scale(0.96)" style="--robe:#835b4e;--skin:#bf8a63;--hair:#44342b"/><use href="#figure" data-figure="apostle" transform="translate(199 302) scale(1.08)" style="--robe:#826449;--skin:#8d5f49;--hair:#46352d"/><use href="#figure" data-figure="apostle" transform="translate(750 307) scale(1.07)" style="--robe:#506656;--skin:#ac7956;--hair:#42352d"/></g>
+<path d="M315 287q159-42 330-5l71 105q-223 54-480 0z" fill="url(#cloth)" stroke="#674735" stroke-width="4" filter="url(#behind)"/>
+<path d="M322 297q154-37 319-5l59 87q-219 52-444 1z" fill="#d7ad79" stroke="#aa794f" stroke-width="2"/>
+<path d="M344 309q126-28 275-6m-349 65q195 34 404-7" fill="none" stroke="#f2ca8c" stroke-width="3" opacity=".55"/>
+<g fill="#d8bf89" stroke="#8a653f" stroke-width="2">
+ <ellipse cx="361" cy="328" rx="31" ry="15"/><ellipse cx="592" cy="324" rx="32" ry="15"/><ellipse cx="463" cy="362" rx="36" ry="16"/>
+ <path d="M352 325q10-9 21 4m210-8q10-7 21 4m-150 32q13-8 22 4" fill="none" stroke="#a8754c" stroke-width="4" stroke-linecap="round"/>
+</g>
+<path d="M477 296h18l-4 11h-10zm-111 64 14 1-3 8h-9zm213-8h16l-4 10h-9z" fill="#80583f" stroke="#604433" stroke-width="1.5"/>
+<circle cx="484" cy="307" r="48" fill="url(#glow)" opacity=".52"/>
+<g filter="url(#behind)"><use href="#figure" data-figure="apostle" transform="translate(185 374) scale(1.12)" style="--robe:#746a53;--skin:#b98260;--hair:#4b392f"/><use href="#figure" data-figure="apostle" transform="translate(774 376) scale(1.12)" style="--robe:#946d58;--skin:#95694f;--hair:#504238"/><use href="#figure" data-figure="apostle" transform="translate(253 428) scale(1.16)" style="--robe:#a37858;--skin:#bd8963;--hair:#594235"/><use href="#figure" data-figure="apostle" transform="translate(704 435) scale(1.17)" style="--robe:#5e6e60;--skin:#a56b53;--hair:#41332b"/></g></svg>

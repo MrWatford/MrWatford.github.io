@@ -1,0 +1,25 @@
+.giza-briefing{overflow:hidden;padding:clamp(.75rem,3vw,1.25rem);border:2px solid #af8c55;border-radius:15px;background:var(--panel);scroll-margin-top:1rem}
+.giza-briefing [hidden],.gzb-hint[hidden]{display:none!important}
+.gzb-heading,.gzb-controls,.gzb-guide-control{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.gzb-heading :is(h2,p){margin:.15rem 0}
+.gzb-frames{margin:.75rem 0}
+.gzb-frame{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:#293e36;color:#fff1cc;border:1px solid #b4935b;border-radius:10px;overflow:hidden}
+.gzb-frame+.gzb-frame{margin-top:.6rem}
+.gzb-frame figure{margin:0;min-width:0;align-self:center;overflow:hidden}
+.gzb-frame figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.gzb-frame figcaption{padding:.4rem .55rem;background:#203029;color:#f2dfa9;font-size:.75rem}
+.gzb-frame-note{padding:clamp(.75rem,3vw,1.2rem);align-self:center}
+.gzb-frame-note :is(h3,p,.eyebrow){color:inherit;margin:.18rem 0 .38rem}
+.gzb-frame-note h3{font-size:clamp(1.45rem,4vw,2.4rem)}
+.gzb-controls .outline,.gzb-heading .outline,.gzb-guide-control .outline{min-height:44px}
+.gzb-controls>span{font-weight:850}
+.gzb-guide-control{margin-top:.75rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.gzb-guide-control p{margin:0}
+.gzb-guide-control [aria-pressed=true]{background:#37634f;color:#fff6d7}
+.gzb-hint{margin:.65rem 0;padding:.45rem .6rem;border:1px solid var(--line);border-left:4px solid #9b8559;border-radius:8px;background:var(--paper)}
+.gzb-hint summary{min-height:34px;align-content:center;font-weight:850;cursor:pointer}
+.gzb-hint div{display:flex;align-items:center;gap:.55rem}
+.gzb-hint img{flex:none;border-radius:50%}
+.gzb-hint p{margin:.15rem 0}
+@media(max-width:640px){.gzb-frame{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.gzb-frame[data-gzb-active=true] img{animation:gzb-arrive .8s ease-out both}@keyframes gzb-arrive{from{transform:scale(1.065);filter:brightness(.82)}to{transform:scale(1);filter:brightness(1)}}}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<title>Illustrated shore and stone staging area for the fictional Giza cargo mission</title>
+<defs>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#315a5d"/><stop offset=".75" stop-color="#518380"/><stop offset="1" stop-color="#92aba0"/></linearGradient>
+<linearGradient id="sand" x2="1" y2="1"><stop stop-color="#edcc8d"/><stop offset="1" stop-color="#ac7b53"/></linearGradient>
+<pattern id="waves" width="82" height="42" patternUnits="userSpaceOnUse"><path d="M4 8q16 4 37 0m16 13q10 2 21 0M17 34q17 3 34 0" fill="none" stroke="#d6e1c0" stroke-width="2" opacity=".38" stroke-linecap="round"/></pattern>
+<pattern id="dust" width="81" height="51" patternUnits="userSpaceOnUse"><path d="M4 7h12m21 22 8-2m15 13 11 4m-4-31 6 2" stroke="#755031" stroke-width="2" opacity=".3" stroke-linecap="round"/><circle cx="22" cy="29" r="2" fill="#f6dfaf" opacity=".7"/></pattern>
+<pattern id="plank" width="24" height="18" patternUnits="userSpaceOnUse"><rect width="24" height="18" fill="#996944" stroke="#5c442e" stroke-width="1.5"/><path d="M4 8q10-3 16 0" fill="none" stroke="#c8915a"/></pattern>
+<filter id="shade"><feDropShadow dx="3" dy="6" stdDeviation="3" flood-color="#352923" flood-opacity=".35"/></filter>
+</defs>
+<rect width="960" height="540" fill="url(#sand)"/><rect width="960" height="540" fill="url(#dust)"/>
+<path d="M0 0h960v238q-75-18-176 0-123 24-224 1t-196 3Q159 263 0 237z" fill="url(#water)"/>
+<path d="M0 0h960v238q-75-18-176 0-123 24-224 1t-196 3Q159 263 0 237z" fill="url(#waves)"/>
+<path d="M0 237q159 26 364 5 95-26 196-3t224-1q101-18 176 0" fill="none" stroke="#ddd6a9" stroke-width="6" opacity=".75"/>
+<path d="M0 14q90 51 240 6 128-39 256-9 199 31 464-8V0H0z" fill="#8a7655" opacity=".86"/>
+<path d="M53 38q73 14 143 0m144 16q60-15 123-10m117 15q129 11 250-12" stroke="#d4d6ac" stroke-width="2" fill="none" opacity=".5"/>
+<!-- Roped landing, staging block piles and paths. -->
+<path d="M95 529q38-147 144-135 126 7 222-4 148-18 253-63" stroke="#956943" stroke-width="61" fill="none" opacity=".42"/>
+<path d="M95 529q38-147 144-135 126 7 222-4 148-18 253-63" stroke="#eccb8f" stroke-width="47" fill="none" opacity=".77"/>
+<path d="M165 350q0 32 37 38" stroke="#e8c78f" stroke-width="33" fill="none"/>
+<g filter="url(#shade)" stroke="#8e714c" stroke-width="2">
+ <path d="M77 283l24-24h123l16 24v26H77z" fill="#c39f66"/>
+ <path d="M77 283l24-24h123l16 24z" fill="#f0dfad"/>
+ <path d="M126 259l-10 24v26m45-50-4 24v26m35-50 10 24v26M80 295h159" fill="none"/>
+ <path d="M311 483h70l17 17-33 15h-63z" fill="#a78359"/>
+ <path d="M311 483h70l17 17h-70z" fill="#d4b785"/>
+</g>
+<!-- Record shelter -->
+<path d="M362 343h178l-12-19H372z" fill="#6c4a36"/>
+<path d="M370 312h161l-14-46H385z" fill="#d3a36d" stroke="#715237" stroke-width="3" filter="url(#shade)"/>
+<path d="M389 267l-10 44m132-44 10 44" stroke="#a36d49" stroke-width="3"/>
+<path d="M399 326h111v17H399z" fill="#926746" stroke="#60422f" stroke-width="2"/>
+<path d="M422 323h55l11 5h-61z" fill="#f6e0a7" stroke="#9a784b"/>
+<!-- Pier and mooring rail -->
+<path d="M673 246 687 206h49l15 40 1 68h-72z" fill="url(#plank)" stroke="#62442d" stroke-width="3" filter="url(#shade)"/>
+<path d="M676 311 684 213m52 1 3 97" stroke="#523d2d" stroke-width="5" fill="none"/>
+<path d="M670 302q36 15 72-1m-69-37q32 15 67 0" stroke="#efce93" stroke-width="2" fill="none"/>
+<path d="M746 370l76-7 15 33-20 37-68-9z" fill="#927147" stroke="#795638" stroke-width="3"/>
+<path d="M748 367l27-13 50 8 10 24h-62z" fill="#d0aa6b" stroke="#88613e" stroke-width="3"/>
+<path d="M775 385v38m43-38v46" stroke="#7b5337" stroke-width="2"/>
+<g stroke="#686f45" stroke-width="3" fill="none"><path d="M31 241q-2-23-4-30m4 30 12-26m-2 27 15-12m819 19-4-25m5 28 12-31m4 33 10-30m-8 31 26-12"/></g>
+</svg>

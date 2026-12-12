@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<title>Illustrated game route around a city gate, fountain, and house for the Passover preparation mission</title>
+<defs>
+<linearGradient id="ground" x2="1" y2="1"><stop stop-color="#d7bd8f"/><stop offset="1" stop-color="#af9274"/></linearGradient>
+<linearGradient id="wall" x2="1" y2="1"><stop stop-color="#efd6a9"/><stop offset="1" stop-color="#b08b67"/></linearGradient>
+<pattern id="brick" width="46" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h46m-46 19h46M23 0v9M0 9h46m-7 0v10m-27-10v10" fill="none" stroke="#7e674e" stroke-width="1.1" opacity=".39"/></pattern>
+<pattern id="pave" width="41" height="29" patternUnits="userSpaceOnUse"><path d="M0 0h41m-41 15h41m-41 14h41M13 0v15m14 0v14" fill="none" stroke="#9b8060" stroke-width="1.1" opacity=".47"/></pattern>
+<filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.4"><feDropShadow dx="4" dy="6" stdDeviation="4" flood-color="#43342a" flood-opacity=".36"/></filter>
+</defs>
+<rect width="960" height="540" fill="url(#ground)"/>
+<path d="M0 482q81-69 224-107h235q-17-78 12-111h255l6-84h79l-7 103q9 65-42 66H534l3 95H223Q123 439 58 540H0z" fill="#e6cba0" stroke="#ad9272" stroke-width="3"/>
+<path d="M0 482q81-69 224-107h235q-17-78 12-111h255l6-84h79l-7 103q9 65-42 66H534l3 95H223Q123 439 58 540H0z" fill="url(#pave)"/>
+<path d="M98 441q129-66 265-68h103v-78h285v-83" fill="none" stroke="#b18a5d" stroke-width="3.2" stroke-dasharray="10 12" opacity=".58"/>
+<!-- Fictional city gate at the edge of the game scene. -->
+<g filter="url(#shadow)" stroke="#8e7358" stroke-width="3"><path d="M28 88l128-32 78 10-7 204H31z" fill="url(#wall)"/><path d="M206 78h167l13 194H219z" fill="url(#wall)"/><path d="M35 108 230 85v183H33zm195-12h150l4 170H230z" fill="url(#brick)"/></g>
+<path d="M85 270v-70q35-61 73 0v70z" fill="#655749" stroke="#d1b88e" stroke-width="5"/>
+<path d="M98 271v-68q23-43 46 0v68z" fill="#4c463b"/><path d="M59 92v-27h39v17m77 4V62h30v20m109-5V51h39v26" stroke="#856d55" fill="#d2b58b" stroke-width="2"/>
+<path d="M238 229l72-11 46 37-115 18z" fill="#896c55" opacity=".75"/><path d="M227 220l99-13 26 34-99 21z" fill="#9a6553" stroke="#785747" stroke-width="3"/><path d="M249 219l29 39m-3-42 26 37m3-43 29 35" stroke="#e0bc86" stroke-width="6"/>
+<!-- City courtyard and narrow turn. -->
+<path d="M433 90l98-43 124 26 1 178H433z" fill="url(#wall)" stroke="#8a7058" stroke-width="3" filter="url(#shadow)"/>
+<path d="M436 108l96-35 120 18v157H438z" fill="url(#brick)"/>
+<path d="M455 230v-37q24-33 48 0v37zm81-90v-28q17-23 34 0v28zm52 49h28v45h-28z" fill="#796955"/>
+<path d="M308 329q23-26 54-14 29 11 33 33-38 27-96 3z" fill="#a98a65" stroke="#81694f" stroke-width="2.5"/>
+<path d="M324 329q24-14 41 3l12 12q-29 12-57-2z" fill="#5b8e8c" stroke="#d3b485" stroke-width="3"/>
+<path d="M329 337h18m1 6h12" stroke="#b6d7c8" stroke-width="2" opacity=".75"/>
+<!-- House frontage above the final door marker. -->
+<path d="M712 105l95-51 105 41 2 74H714z" fill="url(#wall)" stroke="#80664e" stroke-width="4" filter="url(#shadow)"/>
+<path d="M715 112l93-31 102 31v56H715z" fill="url(#brick)"/>
+<path d="M770 168v-30q15-25 31 0v30zm63-27v-24q13-20 25-1v25z" fill="#6d5d4d" stroke="#bb9c76" stroke-width="3"/>
+<path d="M762 170h51l20 29h-83z" fill="#c9ad81" stroke="#8c735b" stroke-width="3"/>
+<path d="M758 176h61m-65 7h71m-75 8h79" stroke="#9a805f" stroke-width="1.5"/>
+<g fill="#8a664e" stroke="#685240" stroke-width="2"><path d="M178 472h90v34h-90z"/><path d="M594 407h113v50H594z"/></g>
+<g fill="#5f795b" stroke="#52674b" stroke-width="2"><circle cx="675" cy="192" r="13"/><circle cx="673" cy="170" r="17"/><circle cx="869" cy="267" r="19"/><circle cx="889" cy="253" r="13"/><circle cx="382" cy="467" r="19"/><circle cx="355" cy="482" r="13"/></g>
+<path d="M402 305l17-13m-4 29 16-9m193 30 19-2m-6 27 16-1m182 54 16 8m-12-30 22 1" stroke="#e7c99b" opacity=".74" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,13 @@
+.tm-npc{position:absolute;z-index:2;left:var(--nx);top:var(--ny);width:clamp(19px,4.8%,45px);transform:translate(-50%,-82%);pointer-events:none;animation:tm-npc-walk var(--nt,6s) ease-in-out infinite alternate;animation-play-state:paused}
+[data-npc-run=on] .tm-npc{animation-play-state:running}
+.tm-npc svg{display:block;width:100%;height:auto}
+.tm-npc>span{position:absolute;top:106%;left:50%;transform:translateX(-50%);min-width:max-content;font-size:clamp(.48rem,1.7vw,.76rem);line-height:1.2;color:#fff2d1;background:#3c5345;border:1px solid #ae9a71;border-radius:3px;padding:1px 4px;font-weight:800}
+.tm-npc-tools{display:flex;gap:.4rem;flex-wrap:wrap;margin:.42rem 0}
+.tm-npc-tools button,.tm-guide-note button{min-height:44px}
+.tm-npc-tools[hidden],.tm-guide-note[hidden]{display:none!important}
+.tm-guide-note,.tm-cast-guide,.tm-npc-reading{padding:.58rem .75rem;border-left:4px solid #7c926a;border-radius:7px;background:var(--paper);margin:.55rem 0}
+.tm-guide-note h3,.tm-guide-note p,.tm-cast-guide :is(h3,p){margin:.16rem 0 .34rem}
+.tm-cast-guide summary,.tm-npc-reading summary{font-weight:800;min-height:35px;align-content:center;cursor:pointer}
+.tm-cast-guide>div{display:flex;gap:.7rem;align-items:center}
+.tm-cast-guide svg{width:55px;height:auto;flex:none}
+@keyframes tm-npc-walk{from{left:var(--nx);top:var(--ny)}to{left:var(--nendx);top:var(--nendy)}}

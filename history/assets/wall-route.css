@@ -1,0 +1,21 @@
+.wall-delivery{border-top:5px solid #a1845d}
+.wall-delivery [hidden]{display:none!important}
+.wall-route-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(15rem,1fr);gap:.85rem;align-items:start}
+.wall-route-figure{margin:0;background:var(--paper);padding:.55rem;border:1px solid #a78b63;border-radius:.65rem}
+.wall-route-map{position:relative;overflow:hidden;border-radius:.4rem;background:#aeb48f}
+.wall-route-map img{display:block;width:100%;height:auto}
+.wall-route-trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wall-route-trace polyline{fill:none;stroke:#fcd278;stroke-width:4;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.wall-route-map button{position:absolute;top:var(--ry);left:var(--rx);transform:translate(-50%,-50%);display:grid;place-items:center;width:clamp(24px,5%,36px);aspect-ratio:1;border:2px solid #ecd39d;border-radius:50%;color:#ffeecc;background:#385348;font-weight:800;padding:0;cursor:pointer}
+.wall-route-map button[aria-disabled="true"]{color:#2b3830;background:#ded1a9;cursor:default}
+.wall-route-map button[data-current="true"]{border-color:#593d29;box-shadow:0 0 0 3px #f6c770;background:#ffe197;color:#382f26}
+.wall-route-map button:focus-visible{outline:3px solid #212a25;outline-offset:2px}
+.wall-route-figure figcaption{display:flex;gap:.3rem 1rem;flex-wrap:wrap;padding:.55rem 0;font-size:.9rem}
+.wall-route-key{padding:0;margin:.3rem 0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.28rem;font-size:.88rem}
+.wall-route-key b{display:inline-grid;place-items:center;width:1.45rem;height:1.45rem;background:#40594d;color:#ffedc1;border-radius:50%}
+.wall-route-console{padding:.75rem;border:1px solid #9e8460;border-radius:.65rem;background:var(--panel)}
+.wall-route-console h3{margin:.3rem 0;color:var(--ink)}
+.wall-route-console .wall-tools button{max-width:100%}
+.wall-route-log{font-size:.9rem}
+[data-wall-route-status]{min-height:2.4em;font-weight:700}
+@media(max-width:760px){.wall-route-layout{grid-template-columns:1fr}}

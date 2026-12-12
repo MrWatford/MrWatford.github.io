@@ -1,0 +1,13 @@
+.wall-head{border-top:5px solid #8e8962}
+[data-field-walk="great-wall"] .gw-stage{background:#414d39;isolation:isolate}
+.gw-carried-stone{display:none;pointer-events:none;position:absolute;z-index:6;left:var(--carry-x);top:var(--carry-y);width:clamp(15px,3%,26px);transform:translate(38%,-120%)}
+[data-carry="yes"] .gw-carried-stone{display:block}
+.gw-carried-stone svg{width:100%;filter:drop-shadow(0 1px 2px #242521)}
+.gw-cargo-note{color:var(--ink);background:var(--paper);border:1px solid #ac9367;padding:.45rem .7rem;border-radius:.65rem;width:max-content;max-width:100%}
+.wall-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.9rem}
+.wall-records article{padding:1rem;border:1px solid #a78f69;border-radius:.75rem}
+.wall-record-num{display:inline-grid;place-items:center;min-width:2.25rem;min-height:2.25rem;border-radius:50%;background:#38584b;color:#ffe6a3;font-weight:800}
+[data-field-walk="great-wall"] .tm-npc>span{top:auto;bottom:88%}
+.great-wall-journal{border-top:5px solid #858562}
+.great-wall-journal [data-optional] .gj-step{background:#66553e;color:#fff1d8}
+@media(min-width:516px){.great-wall-journal .gj-route{grid-template-columns:repeat(3,minmax(0,1fr))}}
