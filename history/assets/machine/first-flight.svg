@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590">
+<defs>
+<linearGradient id="sand" x2=".25" y2="1"><stop stop-color="#c59f62"/><stop offset=".55" stop-color="#e6cf95"/><stop offset="1" stop-color="#af8b53"/></linearGradient>
+<linearGradient id="dune" x2="0" y2="1"><stop stop-color="#f6e2a7"/><stop offset="1" stop-color="#b18b50"/></linearGradient>
+<pattern id="ripples" width="85" height="49" patternUnits="userSpaceOnUse"><path d="M0 17Q28 7 58 15m9 21 18-4M15 43q21-8 47-6" fill="none" stroke="#735b39" opacity=".19" stroke-width="1.4"/></pattern>
+<g id="camp"><path d="m0 3 92-17 37 42-110 18z" fill="#6f523b" opacity=".36"/><path d="M2-19 53-41 102-26 61-5v37L2 13z" fill="#af824f" stroke="#624d39" stroke-width="2"/><path d="m61-5 41-21 0 35-41 23z" fill="#755d42" stroke="#624d39" stroke-width="2"/><path d="m0-16 15-27 49-19 40 36-43 25-42-30z" fill="#836c50" stroke="#63513c" stroke-width="2"/><path d="m15-43 4 13L61-1l42-24M26-47l45 36m-31-42 45 34m-35-39 46 33M14-10L51 5m-37-5 37 15m-37-5 36 15" stroke="#c1a579" opacity=".48" fill="none"/><path d="m70 12 12-6v15l-12 7z" fill="#443a2d"/></g>
+<g id="grass"><path d="M0 13Q4-1 10-10M0 13q-2-14-11-21m11 21q-1-12 3-24M0 13q8-12 16-12" fill="none" stroke="#80734d" stroke-width="2" stroke-linecap="round"/></g>
+</defs>
+<rect width="1000" height="590" fill="url(#sand)"/><rect width="1000" height="590" fill="url(#ripples)"/>
+<path d="M0 72Q170 6 353 76t319 15Q311 74 0 174zM1000 101Q828 34 679 133l90 12 96-5 135 19zM0 444q98-57 197 15t151 131H0zM1000 430q-111-9-212 76l-81 84h293z" fill="url(#dune)"/>
+<path d="M0 120q179-65 322-29m439 31q113-41 239-8M0 493q102-41 214 66m637-28q90-85 149-71" fill="none" stroke="#916c42" opacity=".42" stroke-width="2"/>
+<path d="M504 501Q380 475 306 420t-120-91M504 501q64-65 33-132l-27-60M504 501q141-3 246-76" fill="none" stroke="#735b39" stroke-opacity=".48" stroke-width="14" stroke-linecap="round" stroke-dasharray="3 12"/>
+<use href="#camp" x="102" y="266"/><use href="#camp" transform="translate(170 204) scale(.85)"/>
+<path d="M393 323 559 212M400 329l165-111" fill="none" stroke="#67513c" stroke-width="3"/>
+<path d="m419 309 8 9m14-24 8 9m16-25 8 9m15-26 8 9m14-26 8 9m16-25 8 9" fill="none" stroke="#9c7b51" stroke-width="2"/>
+<!-- Profile emblem for the Flyer; not a measured airframe or an exact placement. -->
+<g transform="translate(487 252) rotate(-15)" stroke="#4c4232" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-86 13q77-22 175-13L72 14q-96-3-155 11z" fill="#69563a" opacity=".35" stroke="none"/>
+<path d="M-75-27q57-18 145-9v12q-74-7-145 11zM-75-8q66-15 145-7v11q-75-7-145 9z" fill="#fcf2cf"/>
+<path d="M-69-19v14m20-19v14m27-19v14m27-16v15m28-16v16m27-16v16M-74-12 64-26M-77 6h151m-59-2 33 8h24m-72-9-26 12h-21" fill="none"/>
+<path d="m69-17 19-4 20 3v5l-35 3z" fill="#f8e7b7"/>
+</g>
+<path d="m611 184 37-13m-26 28 42-12m17-10 31-6" stroke="#8c6c3f" stroke-width="2" opacity=".6"/>
+<path d="m727 181 37-17 46 13-36 22z" fill="#b88952" stroke="#6e553e" stroke-width="2"/><path d="m730 182 42 16 37-21m-36 21v23m-37-35v23m70-29v19" fill="none" stroke="#6e553e" stroke-width="3"/>
+<path d="m739 180 24-11 28 8-22 12z" fill="#edd8a4" stroke="#886a4b" stroke-width="1"/>
+<g transform="translate(747 394)"><ellipse cy="23" rx="52" ry="12" fill="#815e3b" opacity=".29"/><path d="m-33-12 27-12 40 8v32L-5 29l-28-10z" fill="#865d3c" stroke="#6e5338" stroke-width="2"/><path d="m-32-11 27-12 39 8L1 1z" fill="#c0965d"/><path d="M-19-10-4-18l25 5L3-4z" fill="#f6e9c3"/><path d="M1 2v26" stroke="#d4ac78" stroke-width="2"/></g>
+<g opacity=".86"><use href="#grass" x="38" y="178"/><use href="#grass" x="61" y="161"/><use href="#grass" x="312" y="124"/><use href="#grass" x="330" y="128"/><use href="#grass" x="896" y="140"/><use href="#grass" x="919" y="144"/><use href="#grass" x="83" y="489"/><use href="#grass" x="130" y="520"/><use href="#grass" x="865" y="523"/><use href="#grass" x="896" y="503"/><use href="#grass" x="950" y="460"/></g>
+<path d="M48 66h87m-64 14h125m573-31h125m-103 15h43" stroke="#f9e8b3" opacity=".72" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

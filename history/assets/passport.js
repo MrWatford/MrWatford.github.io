@@ -1,0 +1,87 @@
+(() => {
+ 'use strict';
+ const cfg=window.HISTORY_PASSPORT_CONFIG;
+ if(!cfg)return;
+ const key='history-explorer.passport.v1', known=new Set(cfg.ids);
+ const $=id=>document.getElementById(id);
+ function load(){
+  try {
+   const raw=localStorage.getItem(key);
+   if(raw===null)return {ok:true,ids:new Set()};
+   try {
+    const state=JSON.parse(raw);
+    if(state?.version!==1||!Array.isArray(state.stamps))return {ok:false,ids:new Set()};
+    return {ok:true,ids:new Set(state.stamps.filter(s=>known.has(s)))};
+   } catch { return {ok:false,ids:new Set()}; }
+  } catch { return {ok:false,ids:new Set()}; }
+ }
+ function claim(id){
+  const state=load();
+  if(!state.ok||!known.has(id))return 'unavailable';
+  if(state.ids.has(id))return 'already';
+  state.ids.add(id);
+  try{
+   localStorage.setItem(key,JSON.stringify({version:1,stamps:[...state.ids]}));
+   return load().ids.has(id)?'earned':'unavailable';
+  }catch{return 'unavailable';}
+ }
+ function enable(wrapper,id){
+  if(!wrapper||!known.has(id))return;
+  wrapper.hidden=false;
+  if(wrapper.dataset.bound)return;
+  wrapper.dataset.bound='true';
+  const btn=wrapper.querySelector('[data-claim-stamp]'),msg=wrapper.querySelector('[data-stamp-message]');
+  if(load().ids.has(id)){
+   btn.disabled=true;msg.textContent='This stamp is already in your Passport.';
+  }
+  btn.addEventListener('click',()=>{
+   const result=claim(id);
+   msg.textContent=result==='earned'?'Stamp added to your Passport.':result==='already'?'This stamp is already in your Passport.':'This browser did not save the stamp. The activity still works.';
+   if(result!=='unavailable')btn.disabled=true;
+  });
+ }
+ window.HistoryPassport={enable};
+ const progress=$('passport-status');
+ if(!progress)return;
+ const rank=$('passport-rank'),panel=$('passport-reset-confirm'),btn=$('passport-reset');
+ function show(){
+  const {ok,ids}=load(),n=ids.size;
+  const level=cfg.ranks.slice().reverse().find(r=>n>=r.count);
+  progress.hidden=false;rank.hidden=!ok;
+  progress.textContent=ok?n+' of '+known.size+' stamps collected.':'Passport progress is unavailable in this browser. You can still explore the activities below.';
+  rank.textContent=ok?'Rank: '+level.name:'';
+  for(const card of document.querySelectorAll('[data-stamp]')){
+   const won=ids.has(card.dataset.stamp),st=card.querySelector('.stamp-state');
+   card.classList.toggle('stamp-earned',won);st.hidden=!ok;
+   st.textContent=won?'Collected':'Not yet collected';
+  }
+  let total=0;
+  for(const art of document.querySelectorAll('[data-keepsake]')){
+   const won=ids.has(art.dataset.keepsake);
+   art.hidden=!won;if(won)total++;
+  }
+  $('keepsakes').hidden=!ok;$('keepsakes-empty').hidden=total>0;
+  $('passport-achievements').hidden=!ok;
+  for(const a of document.querySelectorAll('[data-requires]')){
+   const needed=a.dataset.requires.split(' ').filter(Boolean);
+   const won=n>=+a.dataset.minimum&&needed.every(id=>ids.has(id));
+   a.querySelector('.achievement-state').textContent=won?'Unlocked':'Not yet unlocked';
+   a.classList.toggle('is-unlocked',won);
+  }
+  $('passport-settings').hidden=!ok;
+  btn.disabled=n===0;
+ }
+ function close(){panel.hidden=true;btn.setAttribute('aria-expanded','false');}
+ btn.setAttribute('aria-controls','passport-reset-confirm');btn.setAttribute('aria-expanded','false');
+ btn.addEventListener('click',()=>{panel.hidden=false;btn.setAttribute('aria-expanded','true');$('passport-keep').focus();});
+ $('passport-keep').addEventListener('click',()=>{close();btn.focus();});
+ $('passport-clear').addEventListener('click',()=>{
+  let removed=false;
+  try {localStorage.removeItem(key);removed=localStorage.getItem(key)===null;} catch{}
+  close();show();
+  progress.textContent=removed?'Passport reset. 0 of '+known.size+' stamps collected.':'Passport was not reset. Browser storage is unavailable.';
+  progress.tabIndex=-1;progress.focus();
+ });
+ addEventListener('storage',ev=>{if(ev.key===key||ev.key===null)show();});
+ show();
+})();
