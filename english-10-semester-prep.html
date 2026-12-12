@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="English 10 semester practice, writing and grammar review, and Unit IV irony study guide.">
+<title>English 10 Semester Exam Prep | Mr. Watford</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://mrwatford.github.io/css/style.css?v=df2">
+<style>
+:root{color-scheme:light;--heading:"Fredoka","Nunito Sans",system-ui,sans-serif;--gutter:clamp(16px,4vw,32px)}
+[hidden]{display:none!important}
+html{scroll-padding-top:110px}
+body.english{background:var(--bg);margin:0}
+.english .wrap{max-width:1080px;margin:auto;padding-inline:var(--gutter)}
+.english .header-inner{min-height:68px}
+.english .site-nav ul{flex-wrap:wrap}
+.english .site-nav a{padding:7px 12px}
+.english .site-nav a[aria-current]{background:var(--green-100)}
+.classroom-scene{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,var(--wall) 0 26px,var(--wall-stripe) 26px 51px);border-bottom:9px solid var(--green-700);padding:clamp(26px,5vw,56px) 0 0}
+.scene-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,34%);align-items:end;gap:24px}
+.chalkboard{align-self:center;margin:0 0 32px;background:radial-gradient(ellipse at 20% 0%,#28553e,#143728 82%);color:#fffdf3;padding:clamp(19px,4vw,42px);border:8px solid #a86f38;border-radius:12px;box-shadow:inset 0 0 0 2px #fff2,0 8px 0 #724725,0 18px 22px #5e3a2639}
+.chalkboard h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1;margin:.08em 0 .19em;color:#fffdf3;letter-spacing:-.015em}
+.chalkboard p:not(.kicker){color:#f2eee0;margin:0;max-width:38ch}
+.kicker,.station-label{display:block;font-size:.75rem;letter-spacing:.11em;font-weight:800;text-transform:uppercase;color:#355844;margin:0 0 .55rem}
+.chalkboard .kicker{color:#ffe188}
+.chalkboard .tools{margin-top:19px}
+.scene-art{width:100%;max-height:305px;display:block}
+.desk-edge{height:14px;background:linear-gradient(#332825 0 4px,var(--wood) 4px 10px,var(--wood-dark) 10px)}
+.levels,.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.levels{padding:24px 0 6px}
+.sheet,.level{background:white;border:1px solid #d7e2d8;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(16px,3vw,27px)}
+.level{border-top:4px solid var(--green-700)}.level:last-child{border-top-color:var(--wood)}
+.level p:last-child,.sheet p:last-child{margin-bottom:0}
+.section{padding-block:clamp(24px,4vw,43px);border-top:1px solid #dedfd2;margin-top:12px}
+.section-title{font-size:clamp(1.9rem,5vw,2.75rem)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.action{min-height:44px;display:inline-flex;align-items:center;justify-content:center;background:var(--green-800);border:1px solid var(--green-800);color:#fff;border-radius:10px;padding:8px 16px;line-height:1.3;text-decoration:none;font:800 1rem/1.3 "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+.action:hover{background:var(--forest);color:white}.action.secondary{color:var(--green-900);background:#fffdf7;border-color:#9bb3a2}.action.secondary:hover{background:var(--green-100)}
+.action.gold{background:var(--yellow);color:#273021;border-color:var(--yellow)}.action.gold:hover{background:#ffdb68}
+.guide-grid .sheet{border-inline-start:4px solid #80ad8c}.guide-grid .wide{grid-column:1/-1}
+.guide-actions{margin-top:18px}
+.prep-board{position:relative;overflow:hidden;background:radial-gradient(ellipse at right top,#36744d 0,transparent 65%),var(--green-900);border-radius:18px;border-bottom:6px solid #a86f38;padding:clamp(18px,4vw,34px);color:#fffdf4}
+.prep-board h2{color:white}.prep-board p{max-width:60ch;margin-bottom:0}.prep-board .kicker{color:#ffe188;margin-bottom:9px}
+.station-map{list-style:none;padding:0;margin:18px 0;display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.station-map li{min-width:0;display:flex;align-items:center;gap:10px;border:1px solid #cfddcf;background:#eef5ee;border-radius:12px;padding:10px 12px;margin:0;color:var(--green-900);font-weight:800;line-height:1.25}
+.badge{display:inline-grid;place-items:center;flex:none;background:var(--yellow);color:#2b301d;min-width:32px;min-height:32px;border-radius:8px;font:600 .95rem var(--heading)}
+.station-map small{display:block;font-weight:700;color:#51665a;margin-top:3px}
+#setup{margin:0 0 14px}.practice-info{margin:.6rem 0 .9rem;font-size:.91rem;color:#4b6052}
+.field-label{display:block;font-weight:800;margin-bottom:6px}
+.form-input{width:min(100%,35rem);padding:.5rem .65rem;border:1px solid #7a9181;border-radius:8px;color:var(--ink);background:white;font:inherit;min-height:44px}
+.round-dashboard{background:var(--forest);color:#fffdf3;padding:11px 16px 13px;border-radius:12px;position:sticky;top:83px;z-index:5;box-shadow:var(--shadow);margin-bottom:14px}
+.count{margin:0 0 4px;font-weight:800;font-size:.93rem}
+progress{display:block;width:100%;height:9px;accent-color:var(--yellow);border:0;background:#496b57;border-radius:10px;overflow:hidden}
+progress::-webkit-progress-bar{background:#496b57}progress::-webkit-progress-value{background:var(--yellow)}progress::-moz-progress-bar{background:var(--yellow)}
+.round-jumps{display:flex;gap:5px 14px;flex-wrap:wrap;margin-top:7px}.round-jumps a{color:#fff4c0;font-weight:800;font-size:.84rem}
+.note{background:#fff1c5;border-left:4px solid #c28d07;padding:.67rem .8rem;border-radius:6px;font-size:.94rem}
+.exam-form h3{display:flex;gap:10px;align-items:center;margin:22px 0 8px;padding:12px 15px;background:var(--green-800);color:white;border-radius:10px;font-size:clamp(1.25rem,4vw,1.6rem);scroll-margin-top:80px}
+.exam-form fieldset{min-width:0}
+.question{margin:13px 0;border:1px solid #cfdcd1;border-radius:12px;padding:12px clamp(11px,3vw,17px);background:#fff}
+fieldset.question{padding-top:5px}
+legend{font-weight:800;padding:0 6px;max-width:100%;overflow-wrap:anywhere}
+.choice{display:flex;align-items:flex-start;gap:9px;padding:7px 8px;min-height:42px;cursor:pointer;border-radius:8px;overflow-wrap:anywhere}
+.choice:hover,.choice:has(:checked){background:#e6f3e9}
+.choice input{margin-top:7px;accent-color:var(--green-800)}.choices{margin-top:4px}
+.notice{color:#783814;font-weight:700}
+.results{border-top:6px solid var(--green-700);margin-top:15px}.results .percent{font:600 clamp(2.5rem,7vw,4rem)/1 var(--heading);color:var(--green-900);margin:.4rem 0 .65rem}
+.result-buckets{list-style:none;display:flex;flex-wrap:wrap;padding:0;gap:8px}.result-buckets li{background:var(--green-100);padding:6px 12px;border-radius:8px;color:var(--green-900);font-weight:800}
+.results details{border:1px solid #cfdcd1;border-radius:10px;padding:10px 12px}.results summary{font-weight:800;cursor:pointer;color:var(--green-900)}
+.result-list li{margin-bottom:.8rem}.result-list p{margin:.2rem 0}
+.english .footer{padding-block:20px;color:#d7eada;font-size:.91rem}
+@media(max-width:820px){.round-dashboard{top:0}.english .site-header{position:relative}html{scroll-padding-top:15px}.scene-layout{grid-template-columns:minmax(0,1fr) minmax(150px,31%);gap:14px}}
+@media(max-width:570px){.scene-layout{grid-template-columns:minmax(0,1fr)}.scene-art{display:none}.levels,.guide-grid{grid-template-columns:1fr}.station-map li{padding:7px 5px;flex-direction:column;text-align:center;font-size:.81rem}.station-map small{font-size:.72rem}.english .brand-avatar{width:42px;height:42px}.english .site-nav a{font-size:.85rem;padding:6px 9px}}
+@media(max-height:420px){.round-dashboard{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.site-header,.classroom-scene,.levels,#english-9,#english-10,#practice,.site-footer,.guide-actions,.skip-link{display:none!important}.section{border:0;padding:0}body.english{background:white}.sheet{break-inside:avoid;background:white;box-shadow:none}.guide-grid{display:block}.guide-grid .sheet{margin-bottom:10px}}
+
+/* Keep the question body inside the card, including its accessible legend. */
+.round-dashboard{position:static;box-shadow:none}
+.exam-form h3{scroll-margin-top:12px}
+.question-card{min-width:0;margin:16px 0;padding:clamp(13px,3vw,22px);border:1px solid #cfdcd1;border-radius:12px;background:#fff;box-shadow:0 2px 6px #12301e0b}
+.exam-form fieldset.question-fields{min-width:0;width:100%;margin:0;padding:0;border:0}
+.question-fields legend{float:left;display:block;width:100%;max-width:100%;padding:0;margin:0 0 10px;color:#163d24;font-size:1.1rem;line-height:1.48;overflow-wrap:anywhere}
+.question-fields legend+*{clear:both}
+.choices{display:grid;gap:5px;margin:0;min-width:0}
+.choice{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;border:1px solid #e0ebe2;background:#f7faf7;line-height:1.48;padding:9px 10px;min-height:44px}
+.choice input{margin:4px 0 0}
+.choice:has(:checked){border-color:#4e8960;background:#e6f3e9}
+.match-group p{margin:0 0 14px}
+.match-group p:last-child{margin-bottom:0}
+.question .field-label,.match-group .field-label{overflow-wrap:anywhere}
+
+.chapter-shelf{margin:22px 0 5px;padding:clamp(14px,3vw,22px);border:1px solid #d7e2d8;border-top:5px solid var(--green-700);border-radius:var(--radius);background:white;box-shadow:var(--shadow)}
+.chapter-shelf h3{margin:0 0 .3rem;font-size:clamp(1.35rem,3vw,1.7rem)}
+.chapter-shelf p{margin:0 0 .8rem;color:#455b4e;font-size:.95rem}
+.chapter-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 10px;list-style:none;margin:0;padding:0}
+.chapter-links li{margin:0;min-width:0}
+.chapter-links a{height:100%;min-height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 10px;border:1px solid #d5e4d8;border-radius:8px;line-height:1.28;text-decoration:none;color:var(--green-900);font-weight:800;font-size:.91rem;background:var(--green-50);overflow-wrap:anywhere}
+.chapter-links a:hover{background:var(--green-100);border-color:#73a480}
+.chapter-go{color:#2a6c43;font-weight:800}
+@media(max-width:800px){.chapter-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:435px){.chapter-links{grid-template-columns:1fr}}
+@media print{.chapter-shelf{display:none!important}}
+</style>
+</head>
+<body class="english">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="https://mrwatford.github.io/index.html"><span class="brand-avatar"><img src="https://mrwatford.github.io/images/mr-watford/face.png" alt=""></span><span class="brand-text"><strong>Mr. Watford</strong><small>High School English</small></span></a>
+<nav class="site-nav" aria-label="Main"><ul><li><a href="https://mrwatford.github.io/index.html">Home</a></li><li><a href="english-10.html">English 10</a></li><li><a href="#study">Study guide</a></li><li><a href="#practice">Practice exam</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="classroom-scene" aria-labelledby="english-title"><div class="wrap scene-layout">
+<div class="chalkboard"><p class="kicker">English 10 · Semester 1</p><h1 id="english-title">Exam Prep</h1><p>Review writing, grammar, and Unit IV literature. Then try an original practice round and see what to study next.</p>
+<div class="tools"><a class="action gold" href="#practice">Start practice</a><a class="action secondary" href="https://quizlet.com/1246800484/english-10th-grade-semester-1-exam-flash-cards/?new">Quizlet flashcards</a><a class="action secondary" href="#study">Open study guide</a></div></div>
+<svg class="scene-art" viewBox="0 0 330 290" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="shelf-wood" x2="0" y2="1"><stop stop-color="#ce9860"/><stop offset="1" stop-color="#945f36"/></linearGradient><linearGradient id="lamp-glow" x2=".8" y2="1"><stop stop-color="#f9d77b" stop-opacity=".62"/><stop offset="1" stop-color="#f9d77b" stop-opacity="0"/></linearGradient></defs>
+<path d="M264 84l61 150H112l112-150" fill="url(#lamp-glow)"/>
+<path d="M303 249h-12v-85l-45-88 10-5 47 90z" fill="#294533"/><path d="M269 250h55v10h-55z" rx="4" fill="#365842"/>
+<path d="M221 61c7-14 26-19 40-12l13 35-55 21c-7-14-7-29 2-44z" fill="#376445"/><path d="M222 104l53-20" stroke="#fae5a3" stroke-width="5" stroke-linecap="round"/>
+<rect x="15" y="108" width="151" height="146" rx="6" fill="url(#shelf-wood)" stroke="#865734" stroke-width="3"/><path d="M24 118h133v121H24z" fill="#5c3f2d"/><path d="M22 174h137m-137 65h137" stroke="#dcab75" stroke-width="8"/>
+<g stroke="#563e2c" stroke-width="2"><rect x="30" y="128" width="16" height="43" rx="2" fill="#dfb357"/><rect x="47" y="122" width="19" height="49" rx="2" fill="#44745a"/><rect x="67" y="134" width="15" height="37" rx="2" fill="#ba6752"/><rect x="85" y="127" width="20" height="44" rx="2" fill="#62829a"/><path d="M108 134l15-4 11 39-16 2z" fill="#d5aa70"/><rect x="32" y="195" width="24" height="41" rx="2" fill="#557e65"/><rect x="57" y="184" width="15" height="52" rx="2" fill="#d2a14e"/><rect x="73" y="190" width="18" height="46" rx="2" fill="#a85e4c"/><rect x="99" y="217" width="48" height="19" rx="3" fill="#6d8da2"/><rect x="105" y="201" width="40" height="16" rx="2" fill="#dbb875"/></g>
+<path d="M33 137h10m7 2h13m26 1h12m-64 62h15m9-6h7m9 4h11" fill="none" stroke="#fff2c0" stroke-opacity=".78" stroke-width="2"/>
+<path d="M190 251c-4-20-9-35-22-48 16 5 22 11 26 23-1-20 4-36 16-46 3 17 0 30-12 47 12-11 20-13 29-13-8 11-16 15-28 20" fill="#4f9062" stroke="#315e43" stroke-width="2" stroke-linejoin="round"/><path d="M174 237h38l-6 23h-26z" fill="#bd7253"/>
+<path d="M189 261h-25l-17 17h141l-18-19c-21-1-38 2-53 8-8-5-19-6-28-6z" fill="#a65d35"/><path d="M155 275l13-14c19-4 33-3 49 5 14-8 29-10 49-8l15 17c-26-1-46 0-64 5-20-5-42-6-62-5z" fill="#fff8df" stroke="#91683e" stroke-width="2"/><path d="M217 267v13m-48-10c16-3 27-2 39 3m18 0c13-5 24-6 37-5" fill="none" stroke="#baab84" stroke-width="2"/><path d="M10 285h315" stroke="#6a4a32" stroke-width="6" stroke-linecap="round"/>
+</svg>
+</div><div class="desk-edge" aria-hidden="true"></div></section>
+<div class="wrap">
+<section class="section" id="study" aria-labelledby="study-title">
+<p class="kicker">English 10 · Study area</p><h2 class="section-title" id="study-title">Semester exam study guide</h2>
+<p>Practice with a new sentence or example before looking at your notes. When you explain a reading, support your interpretation with a specific detail.</p>
+<div class="guide-grid">
+<article class="sheet"><h3>Writing &amp; rhetoric</h3><ul>
+<li><strong>Formal essay:</strong> outline a focused thesis, organize support, revise for clarity, and proofread. Review the six traits: ideas, organization, voice, word choice, sentence fluency, and conventions.</li>
+<li><strong>Research:</strong> check a source’s credibility, write a focused question, and practice crediting both quotations and paraphrases. Review MLA Works Cited, and keep attribution separate from copyright permission.</li>
+<li><strong>Persuasive internet article:</strong> compare ethos, pathos, and logos. Distinguish a statistic from an anecdote, try a rhetorical question, and revise a wordy sentence.</li>
+<li><strong>Description and satire:</strong> use concrete sensory details, write an opening that draws readers in, and distinguish a satirical target from a personal attack. Review denotation, connotation, assumptions, and valid versus sound reasoning.</li>
+</ul></article>
+<article class="sheet"><h3>Grammar &amp; mechanics</h3><ul>
+<li><strong>Parts of speech and verbs:</strong> spot pronouns and adverbs; identify active or passive voice, future perfect, and the subjunctive. Locate the understood subject in a command.</li>
+<li><strong>Sentence patterns:</strong> find the subject, direct and indirect objects, objective complements, and linking-verb complements. Fix a fragment, comma splice, or fused sentence. Try a cumulative sentence that starts with the main clause.</li>
+<li><strong>Phrases:</strong> tell an adjectival prepositional phrase from an adverbial one. Review appositives, gerunds (including perfect gerunds), infinitives, participles, and absolute phrases. Make sure opening modifiers have a clear doer.</li>
+</ul></article>
+<article class="sheet wide"><h3>Literature: Unit IV · Irony</h3><p>For each reading, write down what a person says or expects, what the reader knows or what actually happens, and what that gap shows.</p>
+<ul>
+<li><strong>Poetry:</strong> “The Golf Links Lie So Near the Mill,” “Jade Flower Palace,” “A Considerable Speck (Microscopic),” “At the Aquarium,” and “Earth.” Compare tone, contrast, imagery, and the effect of an ending.</li>
+<li><strong>Prose:</strong> “The Grave Grass Quivers,” “Scylla Toothless,” “Letter from a West Texas Constituent,” “The Day the Dam Broke,” and <em>The Screwtape Letters</em>. Trace assumptions, suspense, the narrator’s perspective, and the target of any satire.</li>
+<li><strong>Terms:</strong> verbal, dramatic, situational, and structural irony; sarcasm, satire, hyperbole, understatement, litotes, oxymoron, pun, and personification. For each, create your own example and explain how it works.</li>
+</ul><details><summary>Reread a few of the assigned works</summary><p><a href="https://ysu.edu/center-working-class-studies/golf-links">Cleghorn’s mill poem</a> · <a href="https://www.gutenberg.org/files/36051/36051-h/36051-h.htm">Eastman’s Colors of Life</a> · <a href="https://www.robertfrost.org/a-considerable-speck.jsp">Frost’s “A Considerable Speck”</a> · <a href="https://www.loa.org/news-and-views/1588-james-thurber-8220the-day-the-dam-broke8221/">Thurber’s dam story</a></p></details></article>
+</div><div class="tools guide-actions" aria-label="More ways to study"><a class="action" href="https://quizlet.com/1246800484/english-10th-grade-semester-1-exam-flash-cards/?new">Study with Quizlet flashcards</a><a class="action secondary" href="#practice">Try the practice exam</a></div>
+</section>
+<section class="section" id="practice" aria-labelledby="practice-title">
+<div class="prep-board"><p class="kicker">English 10 · Review room</p><h2 class="section-title" id="practice-title">Semester practice exam</h2><p>Work through three checkpoints, then find out what you got right and what to review next.</p></div>
+<ol class="station-map" aria-label="Practice checkpoints">
+<li><span class="badge" aria-hidden="true">01</span><span>Multiple choice<small>Pick the best answer</small></span></li>
+<li><span class="badge" aria-hidden="true">02</span><span>Matching<small>Connect term and definition</small></span></li>
+<li><span class="badge" aria-hidden="true">03</span><span>Short answer<small>Type a quick response</small></span></li>
+</ol>
+<div class="sheet" id="setup"><h3>Choose a practice round</h3><label for="round" class="field-label">Length</label><select id="round" class="form-input"><option value="30">Quick round · 30 points</option><option value="90">Full review · 90 points</option></select><p class="practice-info" id="round-info">Try 18 multiple choice, 8 matching, and 4 short answers.</p><p class="practice-info">Practice only, using new examples. Each question is worth one point. Scores aren’t saved or sent.</p><button id="start" class="action" type="button">Start practice</button></div>
+<form id="exam" class="exam-form" hidden>
+<div class="round-dashboard"><p class="count" id="progress" role="status"></p><progress id="progress-meter" aria-label="Questions answered" value="0" max="30"></progress>
+<nav class="round-jumps" aria-label="Jump to a practice checkpoint"><a href="#checkpoint-choice">01 · Multiple choice</a><a href="#checkpoint-match">02 · Matching</a><a href="#checkpoint-short">03 · Short answer</a></nav></div>
+<p class="note">For matching, each term may be used once within its group. For typed answers, enter the word, term, or punctuation requested.</p>
+<div id="fields"></div>
+<p id="blank" class="notice" role="status" hidden></p>
+<div class="tools"><button id="score" class="action" type="submit">Get my score</button><button id="discard" class="action secondary" type="button">Start over</button></div>
+</form>
+<section id="results" class="sheet results" aria-labelledby="result-title" hidden>
+<p class="kicker">Practice results</p><h3 id="result-title" tabindex="-1">Your score</h3><p class="percent" id="total"></p><p id="message"></p>
+<ul id="breakdown" class="result-buckets"></ul>
+<details id="corrections"><summary>Review your missed answers</summary><ol id="missed" class="result-list"></ol></details>
+<div class="tools"><button class="action" type="button" id="again">Practice again</button><a class="action secondary" href="#study">Back to the study guide</a></div>
+</section>
+<noscript><p>This practice exam needs JavaScript. The study guide works without it.</p></noscript>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap footer">Mr. Watford’s English Classroom · Grade 10</div></footer>
+<script id="question-data" type="application/json">[{"id":1,"prompt":"A paragraph gives three examples, but none supports the essay’s main point. What should the writer do?","answer":"Replace or rework the examples so they support the thesis.","topic":"Writing & rhetoric","kind":"choice","options":["Replace or rework the examples so they support the thesis.","Add an extra title page.","Change the font size.","Leave the paragraph and correct spelling."]},{"id":2,"prompt":"Which draft thesis makes a focused claim a writer can develop?","answer":"A school garden can help science classes collect and compare real observations.","topic":"Writing & rhetoric","kind":"choice","options":["A school garden can help science classes collect and compare real observations.","Plants exist in many places.","I will write about several things.","Gardens?"]},{"id":3,"prompt":"A teacher asks for an essay answer explaining why rehearsal improves a speech. Which opening answers directly?","answer":"Rehearsing aloud helps speakers catch awkward wording and judge their timing.","topic":"Writing & rhetoric","kind":"choice","options":["Rehearsing aloud helps speakers catch awkward wording and judge their timing.","Some speeches happen in large rooms.","I have heard a speech before.","A rehearsal is a noun."]},{"id":4,"prompt":"Which classroom assignment asks for persuasive writing?","answer":"Convince the school to try a quiet study area during lunch.","topic":"Writing & rhetoric","kind":"choice","options":["Convince the school to try a quiet study area during lunch.","Explain how a library catalog works.","Describe the library’s lighting and sounds.","Tell the story of your first visit."]},{"id":5,"prompt":"Which change is revision for organization, not proofreading?","answer":"Move the counterargument beside the evidence that answers it.","topic":"Writing & rhetoric","kind":"choice","options":["Move the counterargument beside the evidence that answers it.","Change recieve to receive.","Correct a missing apostrophe.","Add a period after the final sentence."]},{"id":6,"prompt":"Which strategy is most likely to help you notice a missing word you keep overlooking?","answer":"Read the draft slowly aloud rather than skimming it.","topic":"Writing & rhetoric","kind":"choice","options":["Read the draft slowly aloud rather than skimming it.","Trust that spell-check catches every omission.","Reread only the title.","Skip lines you remember writing."]},{"id":7,"prompt":"A draft has accurate facts, but the ideas jump from topic to topic. Which writing trait needs the most work?","answer":"Organization","topic":"Writing & rhetoric","kind":"choice","options":["Organization","Conventions","Word choice","Voice"]},{"id":8,"prompt":"Which research question is narrow enough to answer in a short article?","answer":"How did a second lunch line affect wait times during its first week?","topic":"Writing & rhetoric","kind":"choice","options":["How did a second lunch line affect wait times during its first week?","What is food?","Which events have ever happened at school?","Is everything interesting?"]},{"id":9,"prompt":"Which source is strongest for checking how many books a library lent last semester?","answer":"A dated circulation report from that library.","topic":"Writing & rhetoric","kind":"choice","options":["A dated circulation report from that library.","An anonymous guess on a forum.","A photo of a shelf that has no caption.","A fictional story about a librarian."]},{"id":10,"prompt":"A student restates an author’s unique idea in entirely new words. What still needs to happen?","answer":"Cite the source of the idea.","topic":"Writing & rhetoric","kind":"choice","options":["Cite the source of the idea.","Put quotation marks around the student’s new wording.","Skip attribution because the wording changed.","List only the student as the idea’s source."]},{"id":11,"prompt":"A paper uses an MLA citation for a research article. Where should readers find the full source entry?","answer":"The Works Cited list.","topic":"Writing & rhetoric","kind":"choice","options":["The Works Cited list.","The essay’s title page.","The table of contents.","The topic sentence."]},{"id":12,"prompt":"Which example is evidence in the form of a statistic?","answer":"During a five-day count, 84 of 100 seats filled before lunch ended.","topic":"Writing & rhetoric","kind":"choice","options":["During a five-day count, 84 of 100 seats filled before lunch ended.","A student described looking for a seat.","The writer feels the room is crowded.","The article ends with an invitation."]},{"id":13,"prompt":"Which opening question is meant to make readers think rather than to collect an answer?","answer":"“Who wants to spend half of lunch in line?” in an article arguing for another register.","topic":"Writing & rhetoric","kind":"choice","options":["“Who wants to spend half of lunch in line?” in an article arguing for another register.","“How many students used each register yesterday?” on an observation form.","“Which time can you meet?” in a scheduling email.","“What is your locker number?” on a report form."]},{"id":14,"prompt":"Which supporting detail is an anecdote?","answer":"A short account of one student helping a new classmate find a room.","topic":"Writing & rhetoric","kind":"choice","options":["A short account of one student helping a new classmate find a room.","A bar graph of attendance rates.","A definition of cooperation.","A district total for all students."]},{"id":15,"prompt":"Which procedure separates permission from credit for an online image?","answer":"Check the license or get permission when required, and give appropriate credit.","topic":"Writing & rhetoric","kind":"choice","options":["Check the license or get permission when required, and give appropriate credit.","Assume credit alone makes any use permitted.","Use any image that appears in a search.","Assume permission automatically makes the image your own work."]},{"id":16,"prompt":"What appeal does a school nurse primarily make by mentioning years of treating sports injuries?","answer":"Ethos","topic":"Writing & rhetoric","kind":"choice","options":["Ethos","Pathos","Logos","Parody"]},{"id":17,"prompt":"What appeal does a writer primarily make with a story designed to make readers feel concern for a lonely student?","answer":"Pathos","topic":"Writing & rhetoric","kind":"choice","options":["Pathos","Ethos","Logos","Parody"]},{"id":18,"prompt":"Which is the most direct use of logos for a proposal to add bike racks?","answer":"A dated count shows that students filled all the racks five mornings in a row.","topic":"Writing & rhetoric","kind":"choice","options":["A dated count shows that students filled all the racks five mornings in a row.","The writer mentions a popular friend supports it.","An unrelated photograph makes readers sad.","The author says to trust them without data."]},{"id":19,"prompt":"Which version keeps the meaning while cutting filler?","answer":"We reopened the library because the repairs were finished.","topic":"Writing & rhetoric","kind":"choice","options":["We reopened the library because the repairs were finished.","Due to the fact that repairs were completed, we then proceeded to reopen the library.","The library reopened before the repairs began.","The library stayed closed after the repairs."]},{"id":20,"prompt":"Which lead opens a descriptive essay with a concrete, surprising scene?","answer":"A river of muddy footprints ran straight up the freshly waxed stairs.","topic":"Writing & rhetoric","kind":"choice","options":["A river of muddy footprints ran straight up the freshly waxed stairs.","This paper is about a place I will describe.","Here is the Works Cited page.","A conclusion will repeat the points already made."]},{"id":21,"prompt":"Which detail best lets a reader picture an old workshop?","answer":"Sawdust gathered in the cracks of the oak workbench.","topic":"Writing & rhetoric","kind":"choice","options":["Sawdust gathered in the cracks of the oak workbench.","The workshop had lots of stuff.","It was very old and somehow cool.","A workshop is a place where you work."]},{"id":22,"prompt":"Which satirical target makes the point without ridiculing a person’s appearance?","answer":"A promise to reduce paperwork by adding another required form.","topic":"Writing & rhetoric","kind":"choice","options":["A promise to reduce paperwork by adding another required form.","An invented insult about a student’s looks.","The exact answer to a math problem.","A list of unrelated funny names."]},{"id":23,"prompt":"Which choice best fits the Golden Rule when writing satire for class?","answer":"Critique the behavior honestly without treating the person cruelly.","topic":"Writing & rhetoric","kind":"choice","options":["Critique the behavior honestly without treating the person cruelly.","Exaggerate a rumor about someone to attract attention.","Assume humor makes any personal attack acceptable.","Pick a classmate’s most embarrassing mistake as the punch line."]},{"id":24,"prompt":"What is the job of the lede in a mock school news article?","answer":"Draw readers into the opening of the article.","topic":"Writing & rhetoric","kind":"choice","options":["Draw readers into the opening of the article.","Credit the writer’s name.","Explain which person took the photograph.","List every source after the last paragraph."]},{"id":25,"prompt":"The writer chooses “slender” instead of “scrawny” because it sounds more favorable. What is the writer considering?","answer":"Connotation","topic":"Writing & rhetoric","kind":"choice","options":["Connotation","Sentence pattern","Verb tense","Denotation alone"]},{"id":26,"prompt":"What assumption is needed for “We posted the directions online, so all students knew what to do”?","answer":"All students could access and understand the online directions.","topic":"Writing & rhetoric","kind":"choice","options":["All students could access and understand the online directions.","The directions were posted online.","The writer reached a conclusion.","An online post is a type of writing."]},{"id":27,"prompt":"All of the club officers signed in. Jo is a club officer. Therefore Jo signed in. What makes this argument valid?","answer":"The conclusion follows if the premises are true.","topic":"Writing & rhetoric","kind":"choice","options":["The conclusion follows if the premises are true.","A handwritten signature is always legible.","The statements were read aloud.","The conclusion would still follow if the first premise were false."]},{"id":28,"prompt":"A neighborhood page is about to publish a student’s photo. Which plan accounts for online publication risks?","answer":"Check consent and what information the photo reveals before posting.","topic":"Writing & rhetoric","kind":"choice","options":["Check consent and what information the photo reveals before posting.","Assume a deleted post can never be copied.","Post first because shared images remain private by default.","Include contact details to make the post more convincing."]},{"id":29,"prompt":"In “The timer beeped twice,” what does twice do?","answer":"It modifies beeped by telling how often it happened.","topic":"Grammar & mechanics","kind":"choice","options":["It modifies beeped by telling how often it happened.","It names the person who set the timer.","It modifies timer by telling which timer.","It links the subject to a description."]},{"id":30,"prompt":"Which word acts as a pronoun in “Lena and I introduced ourselves”?","answer":"ourselves","topic":"Grammar & mechanics","kind":"choice","options":["ourselves","introduced","Lena","and"]},{"id":31,"prompt":"Which revision changes the passive sentence “The chairs were stacked by the crew” to active voice?","answer":"The crew stacked the chairs.","topic":"Grammar & mechanics","kind":"choice","options":["The crew stacked the chairs.","The chairs were being stacked.","The chairs had been stacked by the crew.","The chairs were stacked."]},{"id":32,"prompt":"What is the understood subject of the instruction “Place the papers on the desk”?","answer":"you","topic":"Grammar & mechanics","kind":"choice","options":["you","papers","desk","place"]},{"id":33,"prompt":"What kind of sentence is “Please return the markers before lunch”?","answer":"Imperative","topic":"Grammar & mechanics","kind":"choice","options":["Imperative","Declarative","Interrogative","Exclamatory"]},{"id":34,"prompt":"Which sentence uses the future perfect?","answer":"By Friday, Mira will have finished the display.","topic":"Grammar & mechanics","kind":"choice","options":["By Friday, Mira will have finished the display.","Mira will finish the display on Friday.","Mira will be finishing the display on Friday.","Mira finished the display last Friday."]},{"id":35,"prompt":"Which example uses the subjunctive to express a wish contrary to fact?","answer":"I wish the auditorium were larger.","topic":"Grammar & mechanics","kind":"choice","options":["I wish the auditorium were larger.","The auditorium is larger now.","Make the auditorium larger.","Was the auditorium larger?"]},{"id":36,"prompt":"In “A box of markers fell,” what is the simple subject?","answer":"box","topic":"Grammar & mechanics","kind":"choice","options":["box","markers","of markers","fell"]},{"id":37,"prompt":"In “I left early on Friday,” what does on Friday tell the reader?","answer":"When the leaving happened.","topic":"Grammar & mechanics","kind":"choice","options":["When the leaving happened.","What the subject is called.","Which adjective describes the subject.","Who receives an object."]},{"id":38,"prompt":"Which sentence is complete?","answer":"Although the gym was crowded, we found a seat.","topic":"Grammar & mechanics","kind":"choice","options":["Although the gym was crowded, we found a seat.","Although the gym was crowded.","The crowded gym after school.","While we looked for a seat."]},{"id":39,"prompt":"Which is a cumulative sentence?","answer":"The bus pulled away, leaving a cloud of dust and a crowd of waving students.","topic":"Grammar & mechanics","kind":"choice","options":["The bus pulled away, leaving a cloud of dust and a crowd of waving students.","After the doors closed and the driver checked the mirror, the bus pulled away.","Leaving a cloud of dust and a crowd of waving students.","Did the bus pull away?"]},{"id":40,"prompt":"Which phrase modifies the noun in “The poster near the door fell”?","answer":"near the door","topic":"Grammar & mechanics","kind":"choice","options":["near the door","the poster","poster fell","fell"]},{"id":41,"prompt":"Which sentence contains a past participle used as an adjective?","answer":"The torn banner hung beside the stage.","topic":"Grammar & mechanics","kind":"choice","options":["The torn banner hung beside the stage.","Tearing paper takes patience.","The banner was tearing as we watched.","Tear the paper along the line."]},{"id":42,"prompt":"Which phrase is a to-infinitive rather than a prepositional phrase?","answer":"to repair the display","topic":"Grammar & mechanics","kind":"choice","options":["to repair the display","to the repair room","to the team","to her"]},{"id":43,"prompt":"In “Having rehearsed twice made Jo calmer,” what job does having rehearsed twice do?","answer":"It is the subject, a gerund phrase that refers to an earlier action.","topic":"Grammar & mechanics","kind":"choice","options":["It is the subject, a gerund phrase that refers to an earlier action.","It describes Jo as an adjective phrase.","It gives a command.","It is an independent clause."]},{"id":44,"prompt":"Which correction gives the introductory phrase a clear doer?","answer":"Hurrying into the gym, Ana heard the whistle.","topic":"Grammar & mechanics","kind":"choice","options":["Hurrying into the gym, Ana heard the whistle.","Hurrying into the gym, the whistle sounded.","The whistle, hurrying into the gym, sounded.","Hurrying into the gym, a whistle was heard."]},{"id":45,"prompt":"The reader knows a character’s letter was switched, but the character delivers it confidently. Why can the scene feel tense?","answer":"Readers know something the character does not.","topic":"Literature","kind":"choice","options":["Readers know something the character does not.","Both the reader and character know exactly the same thing.","A character uses an exaggerated number.","An object is described with a simile."]},{"id":46,"prompt":"A shop advertises its new system as a way to eliminate waiting. A line forms just to learn how to use it. Which feature creates the irony?","answer":"The result undercuts what the system was expected to do.","topic":"Literature","kind":"choice","options":["The result undercuts what the system was expected to do.","The narrator uses a pun.","The reader gets a rhyme at the end.","A character describes the line with a comparison."]},{"id":47,"prompt":"As rain soaks an outdoor pep rally, a student looks at the flooded field and says, “What perfect weather.” How does the line work?","answer":"The literal praise contrasts with what the student means.","topic":"Literature","kind":"choice","options":["The literal praise contrasts with what the student means.","The rain causes a surprise plot twist.","The audience knows the forecast but the student does not.","The speaker is praising the weather sincerely."]},{"id":48,"prompt":"Which choice is clearly a cutting remark rather than friendly exaggeration?","answer":"“Brilliant plan,” a student snaps after a partner deletes their file.","topic":"Literature","kind":"choice","options":["“Brilliant plan,” a student snaps after a partner deletes their file.","“I’ve carried a million books,” a friend jokes about a heavy bag.","“This puzzle is a mountain,” a student says about its difficulty.","“The room was silent except for the clock.”"]},{"id":49,"prompt":"Which expression makes an ordinary delay sound absurdly long?","answer":"That line lasted a thousand years.","topic":"Literature","kind":"choice","options":["That line lasted a thousand years.","The bell rang before I reached the door.","We stood quietly until the bus came.","The clock showed 3:15."]},{"id":50,"prompt":"A coach calls a lopsided victory “not a small accomplishment.” What makes this litotes?","answer":"The praise comes through negating the opposite.","topic":"Literature","kind":"choice","options":["The praise comes through negating the opposite.","The coach quotes another person.","The words name two different speakers.","The statement gives an exact score."]},{"id":51,"prompt":"Which example puts apparently contradictory terms side by side?","answer":"a deafening silence","topic":"Literature","kind":"choice","options":["a deafening silence","a silent room","a distant sound","a loud bell"]},{"id":52,"prompt":"Which is a pun rather than a metaphor?","answer":"The math book looked worried because it had too many problems.","topic":"Literature","kind":"choice","options":["The math book looked worried because it had too many problems.","The library was a sea of books.","The pencil was as sharp as a needle.","The door groaned when it opened."]},{"id":53,"prompt":"Which best distinguishes understatement from hyperbole?","answer":"Understatement makes a situation sound smaller; hyperbole deliberately makes it sound larger.","topic":"Literature","kind":"choice","options":["Understatement makes a situation sound smaller; hyperbole deliberately makes it sound larger.","Both devices exaggerate the size of an event.","Only understatement can be used for humor.","Hyperbole reports an exact amount."]},{"id":54,"prompt":"Why can a consistently unreliable narrator create structural irony?","answer":"The gap between the narrator’s outlook and the reader’s understanding shapes the whole work.","topic":"Literature","kind":"choice","options":["The gap between the narrator’s outlook and the reader’s understanding shapes the whole work.","Every sentence needs a rhyme.","The narrator knows all of the facts and the audience always agrees.","It is a single surprise in an otherwise straightforward story."]},{"id":55,"prompt":"Which added detail most clearly turns a humorous news parody into satire?","answer":"It repeatedly exposes the way a fictional rule rewards the behavior it claims to prevent.","topic":"Literature","kind":"choice","options":["It repeatedly exposes the way a fictional rule rewards the behavior it claims to prevent.","The headline is printed in a larger font.","It includes a list of jokes unrelated to any issue.","The author adds a decorative cartoon with no connection to the story."]},{"id":56,"prompt":"In Cleghorn’s mill poem, what detail creates the sharp contrast with the children’s work?","answer":"Adults spend leisure time playing nearby.","topic":"Literature","kind":"choice","options":["Adults spend leisure time playing nearby.","The mill stands far away from other people.","The children play while the adults work.","The golfers and children exchange jobs."]},{"id":57,"prompt":"In a poem about the remains of an old palace, what does likening the wind’s sound to organ music help readers imagine?","answer":"The range and force of the sounds moving through the place.","topic":"Literature","kind":"choice","options":["The range and force of the sounds moving through the place.","An organist is literally performing there.","The palace is still crowded with courtiers.","The wind no longer makes any sound."]},{"id":58,"prompt":"In Frost’s “A Considerable Speck,” what causes the speaker to reconsider bringing the pen down?","answer":"The speck’s movements reveal it is a living creature.","topic":"Literature","kind":"choice","options":["The speck’s movements reveal it is a living creature.","The speaker realizes the sheet contains a math problem.","Another person takes the pen away.","The speaker wants the page to stay entirely blank."]},{"id":59,"prompt":"In Eastman’s “At the Aquarium,” what changes when the fish seem to watch the people?","answer":"The observers become the observed, and the poem draws a parallel between the two groups.","topic":"Literature","kind":"choice","options":["The observers become the observed, and the poem draws a parallel between the two groups.","The fish speak to the visitors in dialogue.","The visitors leave before anyone notices the fish.","The speaker explains the technical design of the aquarium."]},{"id":60,"prompt":"In Thurber’s dam story, why is watching the rumor spread amusing and unsettling at the same time?","answer":"Ordinary people act on what others are doing without first checking what happened.","topic":"Literature","kind":"choice","options":["Ordinary people act on what others are doing without first checking what happened.","A reliable official confirms the danger at the beginning.","Every character describes only verified facts.","The narrator describes a real flood before anyone runs."]},{"id":61,"prompt":"When reading the Texas farm-program letter, what should you look for to get beyond the speaker’s literal proposal?","answer":"How extending the proposal makes the logic of the program seem absurd.","topic":"Literature","kind":"choice","options":["How extending the proposal makes the logic of the program seem absurd.","Whether the author gives exact details about animal feed.","Whether the speaker gives only neutral technical instructions.","How many different events occur in chronological order."]},{"id":62,"prompt":"In The Screwtape Letters, why should readers question Screwtape’s labels for “good” and “bad”?","answer":"He judges events by a tempter’s goals, so his values are inverted from the book’s moral perspective.","topic":"Literature","kind":"choice","options":["He judges events by a tempter’s goals, so his values are inverted from the book’s moral perspective.","He speaks for an unbiased, all-knowing narrator.","He consistently defines words without taking sides.","He is trying to teach the reader accurate vocabulary."]},{"id":63,"prompt":"Which reading habit is most useful for understanding a difficult ending in “Earth” or another poem that uses a sharp final turn?","answer":"Compare what the final line literally says with the attitude implied by the rest of the poem.","topic":"Literature","kind":"choice","options":["Compare what the final line literally says with the attitude implied by the rest of the poem.","Assume the final line has no relation to the earlier details.","Count the syllables and ignore the speaker’s attitude.","Treat the title as a full summary of the ending."]},{"id":64,"prompt":"While reading “The Grave Grass Quivers,” uncertainty about what Doc Martindale is doing makes a reader eager to learn more. What effect is that?","answer":"Suspense","topic":"Literature","kind":"choice","options":["Suspense","A pun","An oxymoron","An objective complement"]},{"id":65,"prompt":"In “The coach named Lila captain,” identify the function of captain.","answer":"objective complement","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":66,"prompt":"“The captain looked relieved”: name the function of relieved.","answer":"predicate adjective","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":67,"prompt":"“The captain is my cousin”: name the function of my cousin.","answer":"predicate noun","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":68,"prompt":"“The coach handed the team a map”: name the function of a map.","answer":"direct object","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":69,"prompt":"“The coach handed the team a map”: name the function of the team.","answer":"indirect object","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":70,"prompt":"“Our coach, a former goalie, joined us”: what is a former goalie?","answer":"appositive","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":71,"prompt":"“Saving seats helps the team”: what kind of verbal is saving?","answer":"gerund","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":72,"prompt":"“The gate was open, we walked in”: identify the error.","answer":"comma splice","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":73,"prompt":"“I called you nobody answered”: identify the error.","answer":"fused sentence","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":74,"prompt":"“The audience laughed”: classify laughed based on the absence of an object.","answer":"intransitive verb","topic":"Grammar & mechanics","kind":"match","group":"Core terms"},{"id":75,"prompt":"The audience knows the gift is on the table, but the character believes it was lost.","answer":"dramatic irony","topic":"Literature","kind":"match","group":"Literature terms"},{"id":76,"prompt":"A fire station holds a safety demonstration and its alarm fails only during the demonstration.","answer":"situational irony","topic":"Literature","kind":"match","group":"Literature terms"},{"id":77,"prompt":"To compliment a small spill jokingly, a friend calls it “a flawless cleanup.”","answer":"verbal irony","topic":"Literature","kind":"match","group":"Literature terms"},{"id":78,"prompt":"A mock article says the solution to noisy announcements is a new round of louder announcements; the joke criticizes the policy.","answer":"satire","topic":"Literature","kind":"match","group":"Literature terms"},{"id":79,"prompt":"A narrator trusts a crooked salesman through an entire story, while readers keep seeing signs of dishonesty.","answer":"structural irony","topic":"Literature","kind":"match","group":"Literature terms"},{"id":80,"prompt":"After winning by fifty points, a player says, “We did all right.”","answer":"understatement","topic":"Literature","kind":"match","group":"Literature terms"},{"id":81,"prompt":"In “The frozen pond reflected the sky,” name the kind of verbal that describes pond.","answer":"past participle","topic":"Grammar & mechanics","kind":"short","accept":["past participle","a past participle","past participial adjective"]},{"id":82,"prompt":"Name the error in “The ticket booth closed, we went back to the bus.”","answer":"comma splice","topic":"Grammar & mechanics","kind":"short","accept":["comma splice","a comma splice"]},{"id":83,"prompt":"In “We bought snacks to share,” name the verbal type of to share.","answer":"infinitive","topic":"Grammar & mechanics","kind":"short","accept":["infinitive","an infinitive","infinitive phrase","an infinitive phrase","to-infinitive"]},{"id":84,"prompt":"In “By noon, the class will have finished the project,” name the tense of will have finished.","answer":"future perfect","topic":"Grammar & mechanics","kind":"short","accept":["future perfect","future perfect tense","the future perfect"]},{"id":85,"prompt":"In “The rain damaged the poster,” is damaged in active voice or passive voice?","answer":"active","topic":"Grammar & mechanics","kind":"short","accept":["active","active voice"]},{"id":86,"prompt":"Name the MLA source list at the end of a research paper.","answer":"Works Cited","topic":"Writing & rhetoric","kind":"short","accept":["Works Cited","works cited page","works cited list"]},{"id":87,"prompt":"After failing to close a single tab, someone says, “I must have opened a billion windows.” Name the device.","answer":"hyperbole","topic":"Literature","kind":"short","accept":["hyperbole","exaggeration","deliberate exaggeration"]},{"id":88,"prompt":"The two-word phrase “open secret” places opposites together. Name the device.","answer":"oxymoron","topic":"Literature","kind":"short","accept":["oxymoron","an oxymoron"]},{"id":89,"prompt":"What specific type of understatement uses a construction such as “not unkind” to mean “kind”?","answer":"litotes","topic":"Literature","kind":"short","accept":["litotes"]},{"id":90,"prompt":"What term names biting or mocking verbal irony?","answer":"sarcasm","topic":"Literature","kind":"short","accept":["sarcasm"]}]</script>
+<script>
+const sectionNames={choice:'Multiple choice',match:'Matching',short:'Short answer'};
+const topics=['Writing & rhetoric','Grammar & mechanics','Literature'];
+function shuffle(xs,random=Math.random){
+ const arr=[...xs];
+ for(let n=arr.length-1;n>0;n--){const j=Math.floor(random()*(n+1));[arr[n],arr[j]]=[arr[j],arr[n]];}
+ return arr;
+}
+function buildRound(bank,length,random=Math.random){
+ const groups=['Core terms','Literature terms'];
+ const type=k=>bank.filter(q=>q.kind===k);
+ const take=(arr,n)=>shuffle(arr,random).slice(0,n);
+ const choices=length===90?take(type('choice')):take(topics.flatMap(t=>take(type('choice').filter(q=>q.topic===t),6)));
+ const matching=groups.map(g=>[g,take(type('match').filter(q=>q.group===g),length===90?undefined:4)]);
+ const shorts=length===90?take(type('short')):take([...take(type('short').filter(q=>q.topic!=='Literature'),3),...take(type('short').filter(q=>q.topic==='Literature'),1)]);
+ return {choices,matching,shorts,all:[...choices,...matching.flatMap(([,qs])=>qs),...shorts]};
+}
+const normalize=s=>String(s??'').normalize('NFKC').replace(/[‘’]/g,"'").replace(/[‐‑–—-]/g,' ').replace(/\s*,\s*/g,', ').replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').trim().toLowerCase();
+function grade(questions,answers){
+ const byKind={},byTopic={};
+ let correct=0,answered=0;
+ const missed=[];
+ for(const q of questions){
+  const value=answers[q.id]??'';
+  if(value.trim())answered++;
+  const ok=q.kind==='short'?value.trim()!==''&&q.accept.some(x=>normalize(x)===normalize(value)):q.answer===value;
+  if(ok)correct++;else missed.push({q,value});
+  for(const [map,key] of [[byKind,q.kind],[byTopic,q.topic]]){
+   const bucket=map[key]??(map[key]={correct:0,total:0});
+   bucket.total++;if(ok)bucket.correct++;
+  }
+ }
+ return {correct,answered,total:questions.length,percent:questions.length?Math.round(100*correct/questions.length):0,byKind,byTopic,missed};
+}
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), bank=JSON.parse($('question-data').textContent);
+const setup=$('setup'), form=$('exam'), fields=$('fields'), results=$('results'), start=$('start');
+let round=null,confirmBlank=null;
+function make(tag,txt='',className=''){
+ const el=document.createElement(tag);if(txt)el.textContent=txt;if(className)el.className=className;return el;
+}
+const length=()=>Number($('round').value)===90?90:30;
+$('round').addEventListener('change',()=>{
+ $('round-info').textContent=length()===90 ? 'Review the whole bank: 64 multiple choice, 16 matching, and 10 short answers.' : 'Try 18 multiple choice, 8 matching, and 4 short answers.';
+});
+function checkpoint(key,n){
+ const h=make('h3');h.id='checkpoint-'+key;h.tabIndex=-1;
+ const number=make('span',n,'badge');number.setAttribute('aria-hidden','true');
+ h.append(number,document.createTextNode(sectionNames[key]));return h;
+}
+document.querySelectorAll('.round-jumps a').forEach(link=>link.addEventListener('click',event=>{
+ const target=$(link.hash.slice(1));if(!target)return;
+ event.preventDefault();target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+}));
+const inputId=q=>'answer-'+q.id;
+function selected(q){
+ const el=form.elements.namedItem(inputId(q));return el?String(el.value??''):'';
+}
+function keepMatchUnique(group){
+ const selects=[...group.querySelectorAll('select')];
+ const choices=selects.map(el=>el.value);
+ for(const select of selects)for(const option of select.options)
+  option.disabled=option.value!==''&&option.value!==select.value&&choices.includes(option.value);
+}
+function progress(){
+ const filled=round.all.filter(q=>selected(q).trim()).length;
+ $('progress').textContent=filled+' of '+round.all.length+' answered';
+ const meter=$('progress-meter');meter.max=round.all.length;meter.value=filled;
+ confirmBlank=null;
+ $('blank').hidden=true;
+ $('score').textContent='Get my score';
+}
+function showQuestions(){
+ round=buildRound(bank,length());
+ let n=0; fields.replaceChildren();
+ fields.append(checkpoint('choice','01'),make('p','Choose the best answer for each question. True/false items are included.'));
+ for(const q of round.choices){
+  const card=make('div','','question-card'), f=make('fieldset','','question-fields');f.append(make('legend',(++n)+'. '+q.prompt));
+  const opts=make('div','','choices');
+  for(const opt of (q.options.length===2?q.options.toSorted((a,b)=>b.localeCompare(a)):shuffle(q.options))){
+   const l=make('label','','choice'), el=make('input');
+   el.type='radio';el.name=inputId(q);el.value=opt;
+   l.append(el,make('span',opt));opts.append(l);
+  }
+  f.append(opts);card.append(f);fields.append(card);
+ }
+ fields.append(checkpoint('match','02'),make('p','Match each definition to a term. Each group has its own word bank.'));
+ for(const [group,qs] of round.matching){
+  const card=make('div','','question-card'), f=make('fieldset','','question-fields match-group');f.append(make('legend',group));
+  const terms=shuffle(qs.map(q=>q.answer));
+  for(const q of qs){
+   const row=make('p');
+   const l=make('label',(++n)+'. '+q.prompt,'field-label');l.htmlFor=inputId(q);
+   const sel=make('select','','form-input');sel.id=sel.name=inputId(q);sel.add(new Option('Choose a term',''));
+   for(const term of terms)sel.add(new Option(term,term));
+   sel.addEventListener('change',()=>keepMatchUnique(f));row.append(l,sel);f.append(row);
+  }
+  card.append(f);fields.append(card);
+ }
+ fields.append(checkpoint('short','03'),make('p','Type a word, short phrase, or punctuation. Capitalization doesn’t affect your score.'));
+ for(const q of round.shorts){
+  const row=make('p','','question question-card'), l=make('label',(++n)+'. '+q.prompt,'field-label');
+  l.htmlFor=inputId(q);
+  const inp=make('input','','form-input');inp.type='text';inp.name=inp.id=inputId(q);inp.maxLength=160;inp.autocomplete='off';inp.spellcheck=false;
+  row.append(l,inp);fields.append(row);
+ }
+ setup.hidden=true;results.hidden=true;form.hidden=false;progress();
+ $('progress').tabIndex=-1;$('progress').focus({preventScroll:true});
+ form.scrollIntoView({block:'start'});
+}
+function setupAgain(){
+ round=null;confirmBlank=null;form.hidden=true;results.hidden=true;fields.replaceChildren();
+ setup.hidden=false;start.focus({preventScroll:true});setup.scrollIntoView({block:'start'});
+}
+start.addEventListener('click',showQuestions);
+$('discard').addEventListener('click',()=>{
+ if(!round||!round.all.some(q=>selected(q).trim())||window.confirm('Start over? Your current answers will be cleared.'))setupAgain();
+});
+$('again').addEventListener('click',setupAgain);
+form.addEventListener('input',progress);form.addEventListener('change',progress);
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!round)return;
+ const answers=Object.fromEntries(round.all.map(q=>[q.id,selected(q)])), score=grade(round.all,answers);
+ const blanks=score.total-score.answered;
+ if(blanks&&confirmBlank!==blanks){
+  confirmBlank=blanks;
+  $('blank').textContent=blanks+' unanswered. You can go back, or choose Score anyway to count those as zero.';
+  $('blank').hidden=false;$('score').textContent='Score anyway';return;
+ }
+ form.hidden=true;results.hidden=false;
+ $('total').textContent=score.correct+' / '+score.total+' · '+score.percent+'%';
+ $('message').textContent=score.missed.length?'Review the missed items below, then use the guide to study the sections you want to improve.':'You got every answer right.';
+ $('breakdown').replaceChildren(...Object.entries(score.byKind).map(([k,s])=>make('li',sectionNames[k]+': '+s.correct+' / '+s.total)));
+ $('corrections').hidden=!score.missed.length;$('corrections').open=false;
+ $('missed').replaceChildren(...score.missed.map(({q,value})=>{
+  const li=make('li');li.append(make('strong',q.prompt),make('p','Your answer: '+(value||'Not answered')),make('p','Correct answer: '+q.answer));return li;
+ }));
+ $('result-title').focus();
+});
+})();
+
+</script>
+</body>
+</html>
+
+
