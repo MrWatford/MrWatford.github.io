@@ -477,7 +477,7 @@ var __ARGS = (typeof process !== "undefined" && process.versions && process.vers
     cat.DEPARTMENTS.forEach(function (dp) {
       var open = dp.status === "open";
       if (!dp.hidden) add({
-        t: dp.name, u: open && dp.url ? "typing/" + dp.url : "typing/index.html#ac-departments",
+        t: dp.name, u: open && dp.url ? "typing/" + dp.url : "typing/index.html#ac-dept-" + dp.id,
         d: dp.blurb || (open ? "" : "A new Technology Academy department that is on the way."),
         s: "Technology Academy", c: ["technology"], ty: open ? "Department" : "Department · coming soon",
         k: [(dp.lessons || []).map(function (l) { return l.title; }).slice(0, 30), (dp.links || []).map(function (l) { return l.label; })],
@@ -692,12 +692,13 @@ var __ARGS = (typeof process !== "undefined" && process.versions && process.vers
     PAGES.forEach(function (pg) {
       if (!/^(arcade\/index|typing\/games|typing\/index)\.html$/.test(pg.path)) return;
       findAll(pg.doc, function (x) { return x.tag === "article" || cls(x, "panel"); }).forEach(function (card) {
-        var head = find(card, function (x) { return /^h[23]$/.test(x.tag); });
-        var a = find(card, function (x) { return x.tag === "a" && /games\//.test(x.attrs.href || ""); });
-        if (!head || !a) return;
+        var titleGroup = find(card, function (x) { return cls(x, "game-feature"); }) || card;
+        var head = find(titleGroup, function (x) { return /^h[23]$/.test(x.tag); });
+        var a = card.tag === "a" ? card : find(card, function (x) { return x.tag === "a" && /games\//.test(x.attrs.href || ""); });
+        if (!head || !a || !a.attrs.href) return;
         var u = pagePart(resolve(pg.path, a.attrs.href));
         if (!/^typing\/games\//.test(u) || excluded(u) || !FILE_SET[u]) return;
-        var name = noEmoji(textOf(head)), gconf = CONFIG.games[u] || {}, wk = W[u] || {};
+        var name = noEmoji(textOf(head)).replace(/^new game:\s*/i, ""), gconf = CONFIG.games[u] || {}, wk = W[u] || {};
         if (!name || GENERIC[name.toLowerCase()] || /more typing games/i.test(name)) return;
         var p = find(card, function (x) { return x.tag === "p" && !cls(x, "ac-note") && textOf(x).length > 30; });
         var note = find(card, function (x) { return cls(x, "ac-note"); });

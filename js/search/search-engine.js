@@ -171,7 +171,7 @@
   }
 
   // Each search word gets its spellings to try: itself, then synonyms, then a typo fix.
-  function variants(p) {
+  function variants(p, correctTypos) {
     var used = { syn: [], fixes: {} };
     var list = p.terms.map(function (t, i) {
       var v = [{ t: t, r: p.words[i], w: 1 }];
@@ -181,7 +181,7 @@
         var two = t + " " + p.terms[i + 1];
         (state.syn[two] || []).forEach(function (s) { v.push({ t: s, w: 0.72, syn: true, pair: true }); });
       }
-      if (!hasPrefix(t) && !state.syn[t]) {
+      if (correctTypos && !hasPrefix(t) && !state.syn[t]) {
         var fix = correct(t);
         if (fix) { v.push({ t: fix, w: 0.6, fix: true }); used.fixes[p.words[i] || t] = fix; }
       }
@@ -195,7 +195,7 @@
     var p = parse(query);
     var out = { query: query, parsed: p, results: [], related: [], fixes: {}, total: 0, counts: {}, empty: false };
     if (!state.items || (!p.terms.length && !p.grade && !p.chapter)) { out.empty = true; return out; }
-    var V = variants(p);
+    var V = variants(p, opts.correctTypos !== false);
     out.fixes = V.used.fixes;
     var phrase = p.phrase, hits = [], partial = [];
     state.items.forEach(function (it) {

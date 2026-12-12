@@ -15,24 +15,28 @@
   var bar = $("sp-bar"), filters = $("sp-filters"), grades = $("sp-grades");
   var count = $("sp-count"), fix = $("sp-fix"), list = $("sp-results");
   var moreWrap = $("sp-more-wrap"), more = $("sp-more"), extra = $("sp-extra");
-  var state = { q: "", cat: "", grade: "", shown: STEP };
+  var state = { q: "", cat: "", grade: "", exact: false, shown: STEP };
 
   function readURL() {
     var p = new URLSearchParams(location.search);
     state.q = (p.get("q") || "").slice(0, 120);
     state.cat = S.catLabel[p.get("cat")] ? p.get("cat") : "";
     state.grade = /^[678]$/.test(p.get("grade") || "") ? p.get("grade") : "";
+    state.exact = p.get("exact") === "1";
     state.shown = STEP;
     input.value = state.q;
     clearBtn.hidden = !state.q;
   }
-  function writeURL(push) {
+  function searchURL(exact) {
     var p = new URLSearchParams();
     if (state.q) p.set("q", state.q);
     if (state.cat) p.set("cat", state.cat);
     if (state.grade) p.set("grade", state.grade);
-    var url = "search.html" + (p.toString() ? "?" + p.toString() : "");
-    try { history[push ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* file:// pages */ }
+    if (exact && state.q) p.set("exact", "1");
+    return "search.html" + (p.toString() ? "?" + p.toString() : "");
+  }
+  function writeURL(push) {
+    try { history[push ? "pushState" : "replaceState"](null, "", searchURL(state.exact)); } catch (e) { /* file:// pages */ }
   }
 
   function shortcuts() {
@@ -75,9 +79,10 @@
 
   function render(announce) {
     if (!state.q.trim()) return renderStart();
-    var r = S.search(state.q, { cat: state.cat, grade: state.grade });
-    var all = S.search(state.q, { grade: state.grade });           // for the category numbers
-    var anyGrade = S.search(state.q, { cat: state.cat });          // for the grade numbers
+    var correctTypos = !state.exact;
+    var r = S.search(state.q, { cat: state.cat, grade: state.grade, correctTypos: correctTypos });
+    var all = S.search(state.q, { grade: state.grade, correctTypos: correctTypos });
+    var anyGrade = S.search(state.q, { cat: state.cat, correctTypos: correctTypos });
     document.title = "“" + state.q + "” | Search | Mr. Watford";
 
     // filters: only the categories that have results
@@ -94,9 +99,8 @@
     var fixes = Object.keys(r.fixes);
     if (fixes.length && r.total) {
       var fixed = fixes.reduce(function (s, k) { return s.replace(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), r.fixes[k]); }, state.q);
-      fix.innerHTML = "Showing results for <strong>" + esc(fixed) + "</strong>. Search instead for <a href=\"search.html?q=" + encodeURIComponent(state.q) + "\">" + esc(state.q) + "</a>?";
+      fix.innerHTML = 'Showing results for <strong>' + esc(fixed) + '</strong>. Search instead for <a href="' + esc(searchURL(true)) + '">' + esc(state.q) + '</a>?';
       fix.hidden = false;
-      // (the original spelling had no exact matches, so the link just reruns this search)
     } else fix.hidden = true;
 
     var where = (state.cat ? " in " + S.catLabel[state.cat] : "") + (state.grade ? " for " + state.grade + "th grade" : "");
@@ -123,22 +127,29 @@
   }
 
   /* ---------- events ---------- */
+  var t = 0;
+  function readQuery() {
+    var query = input.value.trim().slice(0, 120);
+    if (query !== state.q) state.exact = false;
+    state.q = query;
+    state.shown = STEP;
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    state.q = input.value.trim().slice(0, 120);
-    state.shown = STEP;
+    clearTimeout(t);
+    readQuery();
     if (state.q) S.recent.add(state.q);
     writeURL(true);
     render(true);
   });
-  var t = 0;
   input.addEventListener("input", function () {
     clearBtn.hidden = !input.value;
     clearTimeout(t);
-    t = setTimeout(function () { state.q = input.value.trim().slice(0, 120); state.shown = STEP; writeURL(false); render(false); }, 120);
+    t = setTimeout(function () { readQuery(); writeURL(false); render(false); }, 120);
   });
   clearBtn.addEventListener("click", function () {
-    input.value = ""; state.q = ""; clearBtn.hidden = true; writeURL(false); render(false); input.focus();
+    clearTimeout(t);
+    input.value = ""; readQuery(); clearBtn.hidden = true; writeURL(false); render(false); input.focus();
   });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("#sp-filters [data-cat], #sp-grades [data-grade], #sp-widen, #sp-clear-recent");
@@ -165,7 +176,7 @@
     var next = list.children[first] && list.children[first].querySelector("a");
     if (next) next.focus();
   });
-  window.addEventListener("popstate", function () { readURL(); render(false); });
+  window.addEventListener("popstate", function () { clearTimeout(t); readURL(); render(false); });
 
   /* ---------- start ---------- */
   readURL();

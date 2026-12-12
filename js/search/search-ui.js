@@ -61,12 +61,12 @@
   var cat = "", active = -1, options = [], open = false, overlay = false, lastQuery = null, timer = 0, statusTimer = 0;
 
   /* ---------- loading the index the first time it's needed ---------- */
-  var loading = false;
+  var loading = false, loadFailed = false;
   function warm() {
-    if (S.isReady() || loading) return;
+    if (S.isReady() || loading || loadFailed) return;
     loading = true;
     S.load().then(function () { loading = false; if (open) render(true); })
-      .catch(function () { loading = false; if (open) render(true); });
+      .catch(function () { loading = false; loadFailed = true; if (open) render(true); });
   }
   root.addEventListener("pointerenter", warm);
   input.addEventListener("focus", warm);
@@ -254,9 +254,11 @@
     uid = 0;
     if (!S.isReady()) {
       filtersEl.innerHTML = "";
-      body.innerHTML = loading || !q ? '<p class="wsx-loading"><span class="wsx-spin" aria-hidden="true"></span> Getting the search ready…</p>' :
-        '<div class="wsx-empty"><p><strong>Search is taking a short break.</strong> Check your internet connection and try again, or pick a classroom:</p>' + shortcuts() + "</div>";
-      if (!loading && !S.isReady()) { warm(); }
+      warm();
+      body.innerHTML = loadFailed ?
+        '<div class="wsx-empty"><p><strong>Search couldn’t load.</strong> <button type="button" class="wsx-link" data-search-retry>Try again</button> or pick a classroom:</p>' + shortcuts() + "</div>" :
+        '<p class="wsx-loading"><span class="wsx-spin" aria-hidden="true"></span> Getting the search ready…</p>';
+      if (loadFailed) announce("Search couldn’t load. Try again or pick a classroom.");
       return;
     }
     if (!q) return renderStart();
@@ -309,9 +311,10 @@
     if (again) again.focus();
   });
   body.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-try], [data-cat], .wsx-clear-recent");
+    var t = e.target.closest && e.target.closest("[data-try], [data-cat], [data-search-retry], .wsx-clear-recent");
     if (!t) return;
     e.preventDefault();
+    if (t.hasAttribute("data-search-retry")) { loadFailed = false; input.focus(); render(true); return; }
     if (t.classList.contains("wsx-clear-recent")) { S.recent.clear(); render(true); input.focus(); return; }
     if (t.hasAttribute("data-try")) { input.value = t.getAttribute("data-try"); clearBtn.hidden = false; root.classList.add("has-text"); }
     cat = t.getAttribute("data-cat") || "";
