@@ -18,6 +18,7 @@ var SEARCH_CONFIG = {
     /^_backups\//, /^output\//, /^templates\//, /^ai-backend\//, /^blockhaven-relay\//,
     /^Teacher Resources/, /^tools\//, /^generated_images\//, /^videos\//, /^node_modules\//,
     /\/tools\//, /\/tests?\//, /(^|\/)test\.html$/, /\/(audio|career)-test\.html$/, /\/proof\//, /\/backups?\//,
+    /^history\/(?!(?:index|timeline|reading-room)\.html$)/, // The History Room has its own full catalog.
     /^science\/odyssey\//,                    // Project Odyssey: not published yet
     /^typing\/games\/hero-clash-hd-demo\//,   // Hero Clash HD pilot: not published
     /^typing\/games\/turbo-league\/garage-lab\.html$/,
@@ -43,6 +44,7 @@ var SEARCH_CONFIG = {
      First match wins. c = filters it appears under:
      science, math, technology, museum, movies, projects, games, assignments, guides */
   departments: [
+    { match: /^history\//, s: "History Explorer", c: [], icon: "🧭" },
     { match: /^science\/grade-6\.html$/, s: "6th Grade Science", c: ["science"], g: [6], icon: "🔬" },
     { match: /^science\/grade-7\.html$/, s: "7th Grade Science", c: ["science"], g: [7], icon: "🦋" },
     { match: /^science\/grade-8\.html$/, s: "8th Grade Science", c: ["science"], g: [8], icon: "🌎" },
@@ -77,6 +79,9 @@ var SEARCH_CONFIG = {
      aliases:  "best bet" searches: typing exactly one of these puts this page first
      boost:    ranks it higher (1 = normal) */
   pages: {
+    "history/index.html": { title: "History Explorer", keywords: "history encyclopedia past civilizations field trails", aliases: ["history", "history explorer", "history room"], boost: 1.4 },
+    "history/timeline.html": { title: "History Timeline", keywords: "world history chronology scriptural record compare BC AD", aliases: ["history timeline", "timeline"], boost: 1.2 },
+    "history/reading-room.html": { title: "Primary Source Reading Room", keywords: "history documents manuscripts records original primary sources", aliases: ["primary sources", "history sources"], boost: 1.2 },
     "index.html": { title: "Home: Mr. Watford’s Classroom", keywords: "homepage start main classroom", aliases: ["home", "homepage"], boost: 1.1 },
     "ai-helper.html": { title: "AI Study Helper", keywords: "Mr. Watford AI chatbot ask a question homework help tutor artificial intelligence", aliases: ["ai", "ai helper", "chatbot", "mr watford ai"], boost: 1.2 },
     "science/index.html": { title: "Science Lab", keywords: "science home labs experiments science class", aliases: ["science", "science lab", "science class"], boost: 1.3 },

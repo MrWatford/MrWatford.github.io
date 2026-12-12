@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 590" role="img">
+<defs>
+<linearGradient id="field" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#304c38"/><stop offset=".52" stop-color="#607246"/><stop offset="1" stop-color="#8b925b"/></linearGradient>
+<linearGradient id="mound" x2="1" y2=".8"><stop stop-color="#a9ae73"/><stop offset="1" stop-color="#4c663f"/></linearGradient>
+<linearGradient id="top" x2=".45" y2="1"><stop stop-color="#c2be7d"/><stop offset="1" stop-color="#84945c"/></linearGradient>
+<pattern id="grass" width="43" height="34" patternUnits="userSpaceOnUse"><path d="M4 16l2-6 2 6m22 14 2-4 3 4m4-25 1-3 1 3" fill="none" stroke="#e6df9a" stroke-opacity=".19" stroke-width="1.2"/></pattern>
+<pattern id="earth" width="27" height="24" patternUnits="userSpaceOnUse"><path d="M6 7h2m7 10h2m6-12h2" stroke="#755a3d" stroke-opacity=".24" stroke-linecap="round"/></pattern>
+<radialGradient id="soft"><stop stop-color="#dbca83"/><stop offset="1" stop-color="#9c9b64"/></radialGradient>
+<g id="tree"><ellipse cx="9" cy="16" rx="19" ry="9" fill="#183228" opacity=".38"/><path d="M0 6v12" stroke="#524737" stroke-width="3"/><path d="M-15 8q-11-9 1-15-3-13 10-14 11-5 15 9 15 4 6 18-13 8-32 2z" fill="#2b4c36"/><path d="M-14-3q2-13 13-14 9-2 13 9-18-5-22 8z" fill="#52704b"/></g>
+</defs>
+<rect width="1000" height="590" fill="url(#field)"/><rect width="1000" height="590" fill="url(#grass)"/>
+<g opacity=".7" fill="none" stroke="#d6cd9b" stroke-width="1.2"><path d="M0 239q140-68 308-30m-308 53q151-54 292-44M698 84q172-41 302 32m-226-58q149 0 226 43M40 500q74 57 223 89m487-17q156-14 250-61"/></g>
+<g aria-hidden="true"><use href="#tree" x="42" y="79"/><use href="#tree" x="77" y="100"/><use href="#tree" x="111" y="87"/><use href="#tree" x="142" y="64"/><use href="#tree" x="86" y="60"/><use href="#tree" x="179" y="80"/><use href="#tree" x="220" y="66"/><use href="#tree" x="820" y="71"/><use href="#tree" x="863" y="91"/><use href="#tree" x="904" y="66"/><use href="#tree" x="949" y="94"/><use href="#tree" x="986" y="62"/><use href="#tree" x="81" y="501"/><use href="#tree" x="113" y="517"/><use href="#tree" x="29" y="531"/><use href="#tree" x="936" y="476"/><use href="#tree" x="966" y="505"/></g>
+<!-- Interpretive diagram: these connections are interface paths, not historical roads. -->
+<path d="M500 472Q436 427 453 385T513 305L520 241M510 465Q391 433 281 402T183 320M508 469Q662 463 757 382" fill="none" stroke="#283e2e" stroke-width="21" opacity=".48" stroke-linecap="round" />
+<path d="M500 472Q436 427 453 385T513 305L520 241M510 465Q391 433 281 402T183 320M508 469Q662 463 757 382" fill="none" stroke="#ddcc87" stroke-width="14" opacity=".78" stroke-linecap="round" stroke-dasharray="2 13"/>
+<!-- Monument schematic: only layered earth volumes, no conjectural buildings or staircase. -->
+<path d="M343 191l60-57 234-10 83 46 30 52-111 74-255-10-60-49z" fill="#233b2a" opacity=".43"/>
+<path d="M331 231l63-55 260-16 74 37-7 34-108 50-208-10z" fill="url(#mound)" stroke="#50643e" stroke-width="2"/>
+<path d="m394 176 34-49 229-2 70 72-114 50-207-9-75-7z" fill="url(#top)" stroke="#686c45" stroke-width="2"/>
+<path d="m418 167 26-49 180-10 47 36-7 31-83 36-114-12z" fill="url(#mound)" stroke="#50643e" stroke-width="2"/>
+<path d="m444 118 26-35 125-13 62 39-29 37-129 26-81-5z" fill="url(#top)" stroke="#6e7447" stroke-width="2"/>
+<path d="m467 111 19-41 107-14 41 25-9 34-73 33-75-9z" fill="url(#mound)" stroke="#50643e" stroke-width="2"/>
+<path d="m486 70 16-14 77-14 45 22 10 17-81 30-86 0z" fill="url(#top)" stroke="#637046" stroke-width="2"/>
+<path d="M347 232l58 23 205 11 109-49m-286-34 35 10 110 10 84-37m-179-48 68 15 70-25" fill="none" stroke="#425839" stroke-opacity=".55" stroke-width="2"/>
+<!-- Broad plaza, highlighted without asserting its exact boundary. -->
+<path d="M372 331q103-44 222-17 65 17 59 49-14 53-119 72-134 6-199-17-36-19-10-55z" fill="url(#soft)" stroke="#c9bb82" stroke-width="2"/><path d="M372 331q103-44 222-17 65 17 59 49-14 53-119 72-134 6-199-17-36-19-10-55z" fill="url(#earth)"/>
+<!-- Post-circle symbol. Number of illustrated posts isn't archaeological data. -->
+<ellipse cx="174" cy="273" rx="95" ry="57" fill="#314836" opacity=".55"/>
+<ellipse cx="172" cy="264" rx="86" ry="51" fill="#a79e69" stroke="#cec18b" stroke-width="1.5"/>
+<path d="M91 262v-17m13 42v-17m28 32v-18m42 24v-17m41 12v-16m30 1v-16m12-12v-17m-13-10v-20m-31 8v-20m-41 16v-22m-42 27v-18m-28 32v-15m70 51v-23" stroke="#5c4735" stroke-width="5" stroke-linecap="round"/>
+<path d="M172 267l64-39" stroke="#f7e4aa" stroke-width="2" stroke-dasharray="3 5" opacity=".78"/>
+<!-- Interface station: desk icon, not an excavated feature. -->
+<g transform="translate(762 352)"><ellipse cy="33" rx="42" ry="12" fill="#304331" opacity=".5"/><path d="m-27-1 24-12 31 7 1 31-32 11-26-10z" fill="#664736" stroke="#47372d" stroke-width="3"/><path d="m-26 1 24-12 30 7-24 16z" fill="#b28452"/><path d="m-16 0 15-7 18 4-14 8z" fill="#f5e5b1"/><path d="M-1 11v24" stroke="#d0a16b" stroke-width="2"/></g>
+<g transform="translate(926 48)" fill="#f1e3b0"><path d="m0 1 7 19-7-5-7 5z"/><text x="0" y="34" font-family="sans-serif" font-size="12" text-anchor="middle">N</text></g>
+<path d="M0 553q201 39 407 15 247-22 593-11v33H0z" fill="#2d4538" opacity=".22"/>
+</svg>
