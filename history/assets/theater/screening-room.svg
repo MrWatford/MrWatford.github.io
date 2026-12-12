@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="435" viewBox="0 0 1120 435">
+<defs>
+ <linearGradient id="wall" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#2f4a36"/><stop offset="1" stop-color="#14291f"/></linearGradient>
+ <linearGradient id="cloth"><stop stop-color="#18382a"/><stop offset=".17" stop-color="#43634a"/><stop offset=".35" stop-color="#1d382b"/><stop offset=".6" stop-color="#4b6e52"/><stop offset="1" stop-color="#213d2e"/></linearGradient>
+ <linearGradient id="trim" x2=".1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#edc988"/><stop offset=".5" stop-color="#b58549"/><stop offset="1" stop-color="#80532b"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f9efcc"/><stop offset="1" stop-color="#dcc490"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#ffedbd" stop-opacity=".74"/><stop offset="1" stop-color="#ffedbd" stop-opacity="0"/></radialGradient>
+ <pattern id="stripes" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0h17v34H0z" fill="#fff" opacity=".03"/><path d="M17 0v34" stroke="#183426" opacity=".24"/></pattern>
+ <pattern id="paper" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 .5h5" stroke="#6f4f27" opacity=".08"/></pattern>
+ <g id="seat"><path d="M3 54 8 18Q9 5 23 5h46q14 0 15 13l6 36z" fill="#374d37" stroke="#72825a" stroke-width="3"/><path d="M11 34h73L88 62H6z" fill="#22382e"/><path d="M10 37 1 38v20l10 4zm73 0 11 1v20l-11 4z" fill="#926541" stroke="#bc8c54"/><path d="M16 12q31-9 60 0" fill="none" stroke="#ac9d6a" opacity=".51" stroke-width="2"/></g>
+ <g id="sconce"><ellipse cy="16" rx="57" ry="59" fill="url(#light)"/><path d="M-17 0h34l-5 19h-24z" fill="#f7d89a" stroke="#ac7948" stroke-width="2"/><path d="M-8 20H8v8H-8zM0 28v18" fill="#84613a" stroke="#ba945b" stroke-width="3"/><circle cy="47" r="4" fill="#ceaa6f"/></g>
+ <g id="curtain"><path d="M131 42h143c1 64-15 144-91 204 10 36 22 56 43 104h-95z" fill="url(#cloth)" stroke="#11251c" stroke-width="3"/><path d="M145 54q-4 151 15 195l-11 100m22-295q1 123-12 181m35-181q-2 125-30 185m64-185q-6 126-57 186m82-188q-2 104-70 184" fill="none" stroke="#89a775" stroke-opacity=".28" stroke-width="4"/><path d="M133 240q28 12 53 1" fill="none" stroke="#b8914d" stroke-width="7"/><path d="m173 248 1 40 15 1-7-43" fill="#c69c52"/></g>
+</defs>
+<rect width="1120" height="435" fill="url(#wall)"/><rect width="1120" height="400" fill="url(#stripes)"/>
+<path d="M0 310h1120v125H0z" fill="#26352b"/><path d="M0 322h1120m-1120 13h1120" stroke="#b08752" stroke-width="4"/>
+<path d="M0 435l389-111h343l388 111" fill="#382b23" stroke="#a07848"/><path d="M560 333 447 435h227z" fill="#664b37" opacity=".5"/>
+<rect x="115" y="28" width="890" height="303" rx="25" fill="#26362c" stroke="#6a472e" stroke-width="14"/>
+<rect x="117" y="29" width="886" height="301" rx="23" fill="none" stroke="url(#trim)" stroke-width="9"/>
+<rect x="225" y="54" width="670" height="256" rx="9" fill="#101f18" stroke="#cca65e" stroke-width="4"/>
+<rect x="240" y="67" width="640" height="226" rx="4" fill="url(#screen)"/><rect x="240" y="67" width="640" height="226" fill="url(#paper)"/>
+<path d="M270 82h580m-580 194h580" stroke="#ad925f" opacity=".51" stroke-width="1.4"/>
+<use href="#curtain"/><use href="#curtain" transform="translate(1120) scale(-1 1)"/>
+<path d="M131 43h858v24Q880 91 732 56 560 92 388 56 240 91 131 67z" fill="url(#cloth)" stroke="#a5834c" stroke-width="3"/>
+<use href="#sconce" x="65" y="136"/><use href="#sconce" x="1055" y="136"/>
+<g opacity=".94">
+<use href="#seat" x="25" y="343"/><use href="#seat" x="127" y="343"/><use href="#seat" x="230" y="343"/><use href="#seat" x="333" y="343"/>
+<use href="#seat" x="690" y="343"/><use href="#seat" x="793" y="343"/><use href="#seat" x="897" y="343"/><use href="#seat" x="999" y="343"/>
+</g>
+<g transform="translate(-22 391) scale(1.28)">
+<use href="#seat" x="8"/><use href="#seat" x="114"/><use href="#seat" x="220"/><use href="#seat" x="326"/>
+<use href="#seat" x="533"/><use href="#seat" x="639"/><use href="#seat" x="745"/><use href="#seat" x="851"/>
+</g>
+<path d="M468 411h184m-145-25h106m-81-16h55" stroke="#d2a467" opacity=".6" stroke-width="2"/>
+</svg>

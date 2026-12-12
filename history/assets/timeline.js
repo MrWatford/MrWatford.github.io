@@ -70,7 +70,7 @@
    const coord=n=>Math.min(100,Math.max(0,100*n/duration));
    const note=document.createElement('p');
    note.className='comparison-key';
-   note.textContent=same?'Dots show known dates. Shading marks a month or a wider date window.':'The scale is in calendar years. Each shaded band shows the recorded year or span, clipped to the comparison window.';
+   note.textContent=same?'Dots show known days. Shading marks a month or a wider date window. An approximate year is labeled c.':'The scale is in calendar years. Each shaded band shows the recorded year or span, clipped to the comparison window.';
    container.append(note);
    const scale=document.createElement('div');
    scale.className='lane-scale';scale.setAttribute('aria-hidden','true');
@@ -116,7 +116,8 @@
     a.href='#'+item.id;a.textContent=item.querySelector('h4').textContent;
     li.append(a,document.createTextNode(' · '+item.dataset.label+' · '+item.dataset.region));pieces.append(li);
    }
-   chart(r,[r,...peers],a,b);
+   const compared=new Set([r,...peers]);
+   chart(r,clock.filter(x=>compared.has(x)),a,b);
    setMode(true);
    panel.hidden=false;$('comparison-title').focus();
  }
@@ -126,6 +127,12 @@
  filters.addEventListener('submit',e=>{e.preventDefault();update()});
  filters.addEventListener('reset',e=>{e.preventDefault();clear();panel.hidden=true});
  document.addEventListener('click',e=>{
+  const example=e.target.closest('[data-compare-example]');
+  if(example && byId.has(example.dataset.compareExample)){
+   e.preventDefault();
+   compare(byId.get(example.dataset.compareExample),example);
+   return;
+  }
   const btn=e.target.closest('[data-save],[data-compare]');
   if(btn){
    const el=btn.closest('.timeline-event');

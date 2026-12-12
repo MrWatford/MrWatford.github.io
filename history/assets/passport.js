@@ -55,6 +55,21 @@
    card.classList.toggle('stamp-earned',won);st.hidden=!ok;
    st.textContent=won?'Collected':'Not yet collected';
   }
+  for(const route of document.querySelectorAll('[data-passport-route]')){
+   const cards=[...document.querySelectorAll('[data-stamp-group]')].filter(c=>c.dataset.stampGroup===route.dataset.passportRoute);
+   const completed=cards.filter(c=>ids.has(c.dataset.stamp)).length;
+   const meter=route.querySelector('.route-meter'), bar=meter.querySelector('progress'), count=meter.querySelector('.route-count'), next=route.querySelector('.route-next');
+   meter.hidden=!ok;
+   next.href=route.dataset.revisit;
+   next.textContent='Browse activities →';
+   if(ok&&cards.length){
+    count.textContent=completed+' of '+cards.length+' stamps collected';
+    bar.max=cards.length;bar.value=completed;
+    const suggestion=cards.find(c=>!ids.has(c.dataset.stamp))?.querySelector('a');
+    if(suggestion){next.href=suggestion.getAttribute('href');next.textContent='Try next: '+suggestion.textContent.replace(/\s*→\s*$/,'')+' →';}
+    else next.textContent='Revisit this collection →';
+   }
+  }
   let total=0;
   for(const art of document.querySelectorAll('[data-keepsake]')){
    const won=ids.has(art.dataset.keepsake);
