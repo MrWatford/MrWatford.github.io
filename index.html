@@ -10,6 +10,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=df2">
   <link rel="stylesheet" href="css/cheeto.css?v=1">
+
+  <style>
+    .home-start {position:relative;padding-block:clamp(14px,2.4vw,25px) 6px}
+    .home-start .old-update-anchor {position:absolute;inset-block-start:0}
+    .home-start-box {border:1px solid #d5e3d6;border-inline-start:5px solid var(--green-700);background:#fffdf5;border-radius:14px;padding:clamp(12px,2vw,19px);box-shadow:var(--shadow)}
+    .home-start-top {display:flex;align-items:baseline;gap:5px 14px;flex-wrap:wrap;margin-bottom:9px}
+    .home-start-top h2 {margin:0;font-size:clamp(1.4rem,3vw,1.9rem)}
+    .home-start-top p {margin:0;color:#455a4c;font-weight:700;font-size:.92rem}
+    .home-start-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .home-start-link {display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;min-height:58px;border:1px solid #cfdfd2;border-radius:9px;background:var(--green-50);text-decoration:none;color:var(--green-900);line-height:1.28}
+    .home-start-link:hover {background:var(--green-100);border-color:#7fa68a;color:var(--green-900)}
+    .home-start-icon {display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:#f6dc8e;color:#21452e}
+    .home-start-icon svg {width:19px;height:19px}
+    .home-start-link strong,.home-start-link small {display:block;overflow-wrap:anywhere}
+    .home-start-link strong {font-size:.98rem;font-weight:800}
+    .home-start-link small {font-size:.82rem;color:#42574a;margin-top:2px}
+    .home-start-arrow {font-size:1rem;font-weight:800;color:var(--green-800)}
+    #subjects .door-english .door-window {background:#15402c}
+    .home-parents .container {max-width:800px}
+    #parents {scroll-margin-top:16px}
+    @media (min-width:1200px) {#subjects .doors-home {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+    @media (max-width:680px) {.home-start-links {grid-template-columns:1fr}.home-start-top {gap:2px 10px}.home-start-link {min-height:48px;padding:6px 8px}}
+  </style>
 </head>
 <body data-tips="Click any subject card to jump in!|Want the classroom back? Scroll to the top and click on me to hear more.">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -231,6 +254,20 @@
       </div>
     </div>
 
+    <section class="home-start" id="start-here" aria-labelledby="home-start-title">
+      <span id="recently-added" class="old-update-anchor" aria-hidden="true"></span>
+      <div class="container">
+        <div class="home-start-box">
+          <div class="home-start-top"><h2 id="home-start-title">Start Here</h2><p>New to the classroom?</p></div>
+          <nav class="home-start-links" aria-label="Start Here">
+            <a class="home-start-link" href="#subjects"><span class="home-start-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1v13"/></svg></span><span><strong>Find my class</strong><small>Go to the subject doors</small></span><span class="home-start-arrow" aria-hidden="true">→</span></a>
+            <a class="home-start-link" href="#subjects" id="home-start-search"><span class="home-start-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="5.7"/><path d="m15 15 4 4"/></svg></span><span><strong>Find an assignment</strong><small>Try searching “verbals”</small></span><span class="home-start-arrow" aria-hidden="true">→</span></a>
+            <a class="home-start-link" href="#parents"><span class="home-start-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2M16 5c3 0 4 4 2 6m-1 3c2 0 4 1 4 4v1"/></svg></span><span><strong>I’m a parent</strong><small>Site and contact information</small></span><span class="home-start-arrow" aria-hidden="true">→</span></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SUBJECT CARDS (easy tapping on phones) ===== -->
     <section class="subjects" id="subjects">
       <div class="container">
@@ -240,7 +277,7 @@
         </div>
         <!-- Each subject is a classroom door. The whole card is clickable (door-link);
              the yellow flag and the numbers are easy to update when you add things. -->
-        <div class="doors doors-6">
+        <div class="doors doors-6 doors-home">
           <article class="door door-typing">
             <div class="door-top">
               <picture class="door-window">
@@ -330,6 +367,30 @@
                 <li><b>8th</b> grade</li>
               </ul>
               <span class="door-btn">Start practicing</span>
+            </div>
+          </article>
+          <article class="door door-english">
+            <div class="door-top">
+              <div class="door-window">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+                  <rect width="320" height="200" fill="#ecddba"/><path d="M18 0v200m32-200v200m220-200v200m32-200v200" stroke="#e5d2a6" stroke-width="11"/>
+                  <rect x="35" y="24" width="250" height="140" rx="9" fill="#a97745"/><rect x="43" y="32" width="234" height="124" rx="5" fill="#1b4a32"/>
+                  <path d="M52 44h45m-45 6h17m184 88h15m-35-5h35" fill="none" stroke="#fff0bb" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
+                  <text x="160" y="77" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="33" letter-spacing="2" fill="#fff1c1">ENGLISH</text>
+                  <path d="M109 101q26-6 51 6 25-12 51-6v34q-27-5-51 6-24-11-51-6zm51 6v34" fill="#fff8dc" stroke="#c89850" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M119 112q16-1 30 5m-30 3q16-1 30 5m21-8q15-6 31-5m-31 13q15-6 31-5" fill="none" stroke="#aea17f" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M25 171h271" stroke="#8c5d3a" stroke-width="7" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <p class="door-plate">High School</p>
+              <span class="door-knob" aria-hidden="true"></span>
+            </div>
+            <div class="door-body">
+              <span class="door-flag">Choose your class</span>
+              <h3><a class="door-link" href="english.html"><span aria-hidden="true">📚</span> English</a></h3>
+              <p>Open your English classroom for chapter review, study guides, and practice.</p>
+              <ul class="door-stats"><li><b>9th &amp; 10th</b> grade</li></ul>
+              <span class="door-btn">Choose your class</span>
             </div>
           </article>
           <article class="door door-arcade">
@@ -454,237 +515,11 @@
       </div>
     </section>
 
-    <!-- ===== NEW + PARENTS ===== -->
-    <section class="page-body">
-      <div class="container grid-2">
-        <div class="panel">
-          <h2 id="recently-added" class="panel-head"><span class="ic" aria-hidden="true">✨</span> Recently added</h2>
-          <div class="panel-body">
-            <!-- Add newest pages at the top of this list -->
-            <ul class="updates">
-              <li>
-                <a href="science/iceberg-ahead.html">
-                  <span class="ic" aria-hidden="true">🧊</span>
-                  <span><strong>Iceberg Ahead!</strong><small>8th Grade Science • Chapter 6 project</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/museum/index.html">
-                  <span class="ic" aria-hidden="true">🏛️</span>
-                  <span><strong>Virtual Science Museum</strong><small>Science • 12 galleries and labs, plus the Virtual Dig Kit</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/solar-system.html">
-                  <span class="ic" aria-hidden="true">🪐</span>
-                  <span><strong>Interactive Solar System</strong><small>Science • Explore, orbits, compare, gravity, missions</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/ocean-floor-in-a-box.html">
-                  <span class="ic" aria-hidden="true">📦</span>
-                  <span><strong>Ocean Floor in a Box</strong><small>8th Grade Science • Chapter 6 project</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/fossil-fuels.html">
-                  <span class="ic" aria-hidden="true">⛽</span>
-                  <span><strong>Fossil Fuels: Coal and Petroleum</strong><small>6th Grade Science • Chapter 3 video</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/index.html">
-                  <span class="ic" aria-hidden="true">⌨️</span>
-                  <span><strong>Typing Classroom</strong><small>Typing • Study guides, assignments, speed test, games</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/review/living-wisely-online.html">
-                  <span class="ic" aria-hidden="true">📚</span>
-                  <span><strong>Living Wisely Online Review</strong><small>Typing • Quiz review with flashcards</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/games/hero-clash/index.html">
-                  <span class="ic" aria-hidden="true">🦸</span>
-                  <span><strong>Hero Clash: Ultimate Showdown</strong><small>Free-time game • Superhero fighting game</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/precious-stones-metals.html">
-                  <span class="ic" aria-hidden="true">💎</span>
-                  <span><strong>Precious Stones and Metals</strong><small>6th Grade Science • Chapter 3 video</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/kit-guide.html">
-                  <span class="ic" aria-hidden="true">🧰</span>
-                  <span><strong>Science Kit Guide</strong><small>6th–8th Grade Science • Kits for every chapter</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/games/aegis-frontier/index.html">
-                  <span class="ic" aria-hidden="true">🛰️</span>
-                  <span><strong>Ringfall: Infinite Frontier</strong><small>Free-time game • First-person sci-fi adventure</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/games/geometry-race/index.html">
-                  <span class="ic" aria-hidden="true">🔷</span>
-                  <span><strong>Geometry Race</strong><small>Free-time game • Rhythm obstacle runner</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/plant-poster-project.html">
-                  <span class="ic" aria-hidden="true">🌳</span>
-                  <span><strong>Plant &amp; Tree Poster Project</strong><small>6th Grade Science • Research poster directions</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/planet-poster-project.html">
-                  <span class="ic" aria-hidden="true">🪐</span>
-                  <span><strong>Planet Poster Project</strong><small>6th Grade Science • Research poster directions</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/stem-projects.html">
-                  <span class="ic" aria-hidden="true">🛠️</span>
-                  <span><strong>STEM Project Center</strong><small>Science • 25 design-and-build challenges</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/project-center.html">
-                  <span class="ic" aria-hidden="true">🧪</span>
-                  <span><strong>Science Project Center</strong><small>Science • 75 project ideas, scientific method + trifold board guides</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/games/keyboard-kingdoms.html">
-                  <span class="ic" aria-hidden="true">⚔️</span>
-                  <span><strong>Keyboard Kingdoms</strong><small>Typing • Castle battle game</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/games/jungle-dash.html">
-                  <span class="ic" aria-hidden="true">🌴</span>
-                  <span><strong>Jungle Dash</strong><small>Typing • Jungle runner game</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/grade-6.html#chapter-3">
-                  <span class="ic" aria-hidden="true">🃏</span>
-                  <span><strong>Chapter 3 Test Study Guide</strong><small>6th Grade Science • Quizlet flashcards</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/grade-8.html#study-guides">
-                  <span class="ic" aria-hidden="true">📚</span>
-                  <span><strong>Test Study Guides</strong><small>8th Grade Science • Quizlet flashcards</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="math/index.html">
-                  <span class="ic" aria-hidden="true">➗</span>
-                  <span><strong>New Pre-Algebra Help Pages</strong><small>Pre-Algebra • Examples &amp; practice</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/games/tower-typer.html">
-                  <span class="ic" aria-hidden="true">🏰</span>
-                  <span><strong>Tower Typer</strong><small>Typing • Castle defense game</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/games/keyboard-kart.html">
-                  <span class="ic" aria-hidden="true">🏎️</span>
-                  <span><strong>Keyboard Kart</strong><small>Typing • Racing game</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/weathering-wars.html">
-                  <span class="ic" aria-hidden="true">⚔️</span>
-                  <span><strong>Weathering Wars</strong><small>8th Grade Science • Video demo</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/fossil-record-projects.html">
-                  <span class="ic" aria-hidden="true">🫙</span>
-                  <span><strong>Fossil Record Projects</strong><small>8th Grade Science • Video &amp; lab sheet</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/grade-8.html#chapter-6">
-                  <span class="ic" aria-hidden="true">🎬</span>
-                  <span><strong>Chapter Previews 4–6</strong><small>8th Grade Science • Videos</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/earthquake-tower.html">
-                  <span class="ic" aria-hidden="true">🏗️</span>
-                  <span><strong>Earthquake Tower Challenge</strong><small>6th Grade Science • STEM project</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/volcano-eruption.html">
-                  <span class="ic" aria-hidden="true">🌋</span>
-                  <span><strong>Volcano Eruption!</strong><small>6th Grade Science • Demo video &amp; project</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/grade-6.html">
-                  <span class="ic" aria-hidden="true">🎬</span>
-                  <span><strong>Chapter Previews 1–3</strong><small>6th Grade Science • Videos</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="science/density-column.html">
-                  <span class="ic" aria-hidden="true">🧪</span>
-                  <span><strong>Density Column</strong><small>Science • 6th grade experiment</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-              <li>
-                <a href="typing/games/word-rain.html">
-                  <span class="ic" aria-hidden="true">🌧️</span>
-                  <span><strong>Word Rain</strong><small>Typing • Game</small></span>
-                  <span class="go" aria-hidden="true"></span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
+    <!-- ===== FOR PARENTS ===== -->
+    <section class="page-body home-parents" aria-labelledby="parents-heading">
+      <div class="container">
         <div class="panel" id="parents">
-          <h2 class="panel-head"><span class="ic" aria-hidden="true">👪</span> For parents</h2>
+          <h2 id="parents-heading" class="panel-head"><span class="ic" aria-hidden="true">👪</span> For parents</h2>
           <div class="panel-body">
             <p>This site is a free study resource for my students. If you have questions, please contact me through the school office.</p>
             <ul class="features">
@@ -721,13 +556,32 @@
         <h2>Good to know</h2>
         <p>No logins or accounts, and no student information collected. Questions typed into the AI Study Helper are sent to an AI service to answer them. Playing Blockhaven together or Turbo League online sends game moves through a server to the other players, and nothing is saved.</p>
         <p id="homepage-published" hidden>Homepage last published: <time></time></p>
-        <p><a href="#recently-added">See what’s new</a></p>
+        <p><a href="#start-here">Start Here</a></p>
       </div>
     </div>
     <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
   </footer>
 
   <script src="js/site.js"></script>
+  <script>
+    (() => {
+      const jump = document.getElementById('home-start-search');
+      jump.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const trigger = document.querySelector('.wsx-trigger');
+        const field = document.getElementById('wsx-q');
+        if (trigger && trigger.getClientRects().length) {
+          event.preventDefault();
+          trigger.click();
+        } else if (field && field.getClientRects().length) {
+          event.preventDefault();
+          field.focus();
+        }
+        // When search is unavailable, the regular link still opens the subject list.
+      });
+    })();
+  </script>
+
   <script src="js/discovery/calendar.js?v=1"></script>
   <script src="js/discovery/games-data.js?v=1"></script>
   <script src="js/discovery/jokes-data.js?v=1"></script>
