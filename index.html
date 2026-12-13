@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mr. Watford's Classroom</title>
-  <meta name="description" content="Typing games, science experiments, and Pre-Algebra help from Mr. Watford.">
+  <meta name="description" content="Typing games, science experiments, Pre-Algebra, English, and History resources from Mr. Watford.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
@@ -28,6 +28,23 @@
     .home-start-link small {font-size:.82rem;color:#42574a;margin-top:2px}
     .home-start-arrow {font-size:1rem;font-weight:800;color:var(--green-800)}
     #subjects .door-english .door-window {background:#15402c}
+    /* Keep the additional links inside the original classroom artwork. */
+    .classroom .hotspot.english-books {left:7.6%;top:35.7%;width:10.5%;z-index:4}
+    .classroom .hotspot.english-books .badge {top:-12%;left:54%;white-space:nowrap}
+    .classroom .hotspot.history-globe {left:69%;top:53.4%;width:11%;z-index:5}
+    .classroom .hotspot.history-globe .badge {top:-12%;white-space:nowrap}
+    .english-books .book-page {transform-box:fill-box;transform-origin:left bottom;transition:transform .3s ease}
+    .english-books:is(:hover,:focus-visible) .book-page {transform:skewY(-12deg) scaleX(.85)}
+    .history-globe:is(:hover,:focus-visible) .globe-map {animation:classroom-globe-turn 4s linear infinite}
+    @keyframes classroom-globe-turn {from {transform:translateX(0)} to {transform:translateX(-112px)}}
+    .classroom .hotspot:is(.english-books,.history-globe):focus-visible .badge {outline:2px solid #163d24;outline-offset:2px}
+    @media (prefers-reduced-motion:reduce) {
+      .classroom .hotspot:is(.english-books,.history-globe) svg,
+      .classroom .hotspot:is(.english-books,.history-globe) .badge,
+      .classroom .english-books .book-page,
+      .classroom .history-globe .globe-map {animation:none;transition:none;transform:none}
+      .classroom .hotspot:is(.english-books,.history-globe) .badge {transform:translateX(-50%)}
+    }
     .home-parents .container {max-width:800px}
     #parents {scroll-margin-top:16px}
     @media (min-width:1200px) {#subjects .doors-home {grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
@@ -41,7 +58,7 @@
     <div class="container header-inner">
       <a class="brand" href="index.html">
         <span class="brand-avatar"><img src="images/mr-watford/face.png" alt=""></span>
-        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra • English</small></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra • English • History</small></span>
       </a>
       <nav class="site-nav" aria-label="Main">
         <ul>
@@ -62,7 +79,7 @@
     <h1 class="sr-only">Mr. Watford's Classroom</h1>
 
     <!-- ===== THE CLASSROOM =====
-         Click the whiteboard, volcano, or computer to visit a subject.
+         Click any classroom hotspot to visit a subject or Cheeto's Corner.
          Click Mr. Watford to hear what he says (change his lines in js/site.js). -->
     <div class="home-stage">
       <div class="classroom-wrap">
@@ -113,16 +130,39 @@
             <rect x="12" y="94" width="166" height="108" fill="url(#elements)"/>
           </svg>
 
-          <!-- Shelf with a plant and a flask -->
+          <!-- Shelf with a flask; books replace the former plant -->
           <svg class="shelf" viewBox="0 0 240 140" aria-hidden="true">
             <path d="M40 60h14v34l18 34H22l18-34z" fill="#dff1fb" stroke="#9cc7e0" stroke-width="3"/>
             <!-- Liquid follows the flask's slanted sides, so it stays inside the glass -->
             <path d="M31 112h32l8.5 15.5H22.5z" fill="#3d8ee0"/>
             <path d="M31 112h32" stroke="#8cc3f0" stroke-width="2"/>
-            <path d="M120 96h60l-8 34h-44z" fill="#c8693b"/>
-            <g fill="#3f9a45"><ellipse cx="150" cy="70" rx="40" ry="22"/><ellipse cx="128" cy="54" rx="18" ry="26"/><ellipse cx="172" cy="54" rx="18" ry="26"/><ellipse cx="150" cy="44" rx="16" ry="28"/></g>
             <rect x="0" y="128" width="240" height="12" rx="3" fill="#8a5a2b"/>
           </svg>
+
+          <!-- Bookshelf → English -->
+          <a class="hotspot english-books" href="english.html" aria-label="English Classroom" data-side="left"
+             data-say="Open these books to explore English, literature, vocabulary, study guides, and practice!">
+            <svg viewBox="0 0 168 132" aria-hidden="true">
+              <rect x="4" y="15" width="158" height="113" rx="4" fill="#8a5a2b"/>
+              <rect x="10" y="22" width="146" height="100" rx="2" fill="#e4c49a"/>
+              <rect x="15" y="35" width="24" height="83" rx="3" fill="#b84a40"/>
+              <path d="M19 45h16M19 108h16" stroke="#f3cf75" stroke-width="4"/>
+              <rect x="42" y="27" width="28" height="91" rx="3" fill="#326c91"/>
+              <path d="M47 36h18M47 107h18" stroke="#e8d49b" stroke-width="3"/>
+              <text x="56" y="74" transform="rotate(-90 56 74)" font-family="Nunito Sans,sans-serif" font-size="9" font-weight="800" fill="#fff" text-anchor="middle">WORDS</text>
+              <rect x="73" y="45" width="19" height="73" rx="2" fill="#3e8052"/>
+              <path d="M77 52h11M77 109h11" stroke="#efd085" stroke-width="3"/>
+              <path d="M97 69Q112 63 125 75Q138 63 153 69V113Q138 109 125 118Q111 109 97 113Z" fill="#a94735" stroke="#78452b" stroke-width="2"/>
+              <path d="M99 66Q112 62 125 73V114Q112 106 99 111Z" fill="#fff8e3"/>
+              <g class="book-page"><path d="M125 73Q139 62 151 66V111Q138 106 125 114Z" fill="#fff8e3" stroke="#d8c49d"/>
+              <path d="M131 79l15-4m-15 11 15-4m-15 11 15-4" stroke="#b7a78d" stroke-width="1.5"/></g>
+              <path d="M104 77l15 4m-15 3 15 4m-15 3 15 4" stroke="#b7a78d" stroke-width="1.5"/>
+              <path d="M125 69Q135 31 159 7Q166 35 145 48L133 55Z" fill="#f5efdf" stroke="#a78d60" stroke-width="1.5"/>
+              <path d="M124 72L154 15" stroke="#8e7245" stroke-width="2" stroke-linecap="round"/>
+              <rect x="3" y="118" width="160" height="11" rx="2" fill="#8a5a2b"/>
+            </svg>
+            <span class="badge">📚 English</span>
+          </a>
 
           <!-- Clock (shows the real time) -->
           <svg class="clock" viewBox="0 0 100 100" aria-hidden="true">
@@ -225,6 +265,39 @@
             <span class="badge">🌋 Science</span>
           </a>
 
+          <!-- Globe → History Explorer -->
+          <a class="hotspot history-globe" href="history/index.html" aria-label="History Explorer" data-side="right"
+             data-say="Spin our globe to begin exploring History: civilizations, timelines, historical places, and the Time Machine!">
+            <svg viewBox="0 0 176 221" aria-hidden="true">
+              <defs>
+                <clipPath id="classroom-globe-disc"><circle cx="88" cy="83" r="62"/></clipPath>
+                <pattern id="classroom-globe-world" width="112" height="124" patternUnits="userSpaceOnUse">
+                  <rect width="112" height="124" fill="#84b7c0"/>
+                  <path d="M0 25L13 18 28 21 39 14 50 22 43 37 32 44 30 53 20 53 17 40 5 39Z M30 55L43 59 48 71 39 92 31 110 25 93 28 77 21 64Z M61 24L68 15 79 18 82 26 96 21 112 25V39L101 45 91 37 81 45 73 37 62 40 55 33Z M72 47L87 45 98 58 91 76 83 91 72 80 65 61Z M101 88L112 82V101L101 105 94 96Z M0 82L8 87 13 99 0 101Z" fill="#819b58" stroke="#687f49" stroke-width="1.3" stroke-linejoin="round"/>
+                  <path d="M0 42h112M0 83h112M28 0v124M84 0v124" stroke="#e7dfbb" opacity=".45"/>
+                </pattern>
+                <radialGradient id="classroom-globe-light" cx=".3" cy=".25" r=".8"><stop stop-color="#fff" stop-opacity=".24"/><stop offset="1" stop-color="#173a45" stop-opacity=".18"/></radialGradient>
+              </defs>
+              <ellipse cx="88" cy="214" rx="60" ry="5" fill="#694b32" opacity=".22"/>
+              <path d="M80 164h16v32h-16z" fill="#ad783c" stroke="#75502f" stroke-width="2"/>
+              <path d="M69 191h38l6 9h21l9 13H33l9-13h21Z" fill="#a66d3b" stroke="#754d2d" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M36 211h104" stroke="#e7be72" stroke-width="3"/>
+              <path d="M54 12A80 80 0 1 1 122 154" fill="none" stroke="#805729" stroke-width="9" stroke-linecap="round"/>
+              <path d="M54 12A80 80 0 1 1 122 154" fill="none" stroke="#e0b65e" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="88" cy="83" r="63" fill="#84b7c0" stroke="#a97a39" stroke-width="3"/>
+              <g clip-path="url(#classroom-globe-disc)">
+                <rect class="globe-map" x="25" y="21" width="250" height="124" fill="url(#classroom-globe-world)"/>
+                <circle cx="88" cy="83" r="62" fill="url(#classroom-globe-light)"/>
+                <ellipse cx="88" cy="83" rx="33" ry="62" fill="none" stroke="#f8eccb" opacity=".38" stroke-width="1.4"/>
+                <path d="M26 83h124" stroke="#f8eccb" opacity=".45" stroke-width="1.4"/>
+              </g>
+              <path d="M56 15l7 15m50 107 8 16" stroke="#d4a44f" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="54" cy="12" r="5" fill="#e5c171"/>
+              <circle cx="122" cy="154" r="5" fill="#e5c171"/>
+            </svg>
+            <span class="badge">🌎 History</span>
+          </a>
+
           <!-- Computer → Typing -->
           <a class="hotspot computer" href="typing/index.html" aria-label="Typing Classroom" data-side="right"
              data-say="This computer is our Typing Classroom: study guides, typing assignments, a speed test, and games. Click it!">
@@ -249,7 +322,7 @@
         <!-- Mr. Watford's caption (the words type themselves out) -->
         <p class="caption">
           <span class="caption-tag">Mr. Watford</span>
-          <span class="caption-text" aria-hidden="true">Welcome to my classroom!</span>
+          <span class="caption-text" aria-hidden="true">Welcome to my classroom! Click an object to begin exploring!</span>
           <span class="sr-only caption-live" aria-live="polite"></span>
         </p>
       </div>
@@ -577,7 +650,7 @@
     <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
   </footer>
 
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=classroom-hotspots-1"></script>
   <script>
     (() => {
       const jump = document.getElementById('home-start-search');
