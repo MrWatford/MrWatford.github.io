@@ -15,6 +15,16 @@
   const stale = 7 * 24 * 60 * 60 * 1000;
   let current = preview.dataset.episode;
   let published = Date.parse(preview.dataset.published);
+  let pending;
+  function usePendingEpisode() {
+    if (!pending) return;
+    ({ id: current, date: published } = pending);
+    pending = null;
+    image.alt = 'YouTube thumbnail for the latest World from A to Z upload';
+    image.src = 'https://i.ytimg.com/vi/' + current + '/mqdefault.jpg';
+    image.hidden = false;
+    showHost();
+  }
   image.addEventListener('error', () => { image.hidden = true; showHost(); });
   if (image.complete && !image.naturalWidth) { image.hidden = true; showHost(); }
   const refreshed = new AbortController();
@@ -29,14 +39,10 @@
       const date = Date.parse(episode.published);
       if (episode.channel !== 'UCVRaEwN-NRazng2d1-TKzQQ' || typeof episode.id !== 'string' ||
         !videoId.test(episode.id) || !Number.isFinite(date) || date < published || date > Date.now() + 600000) return;
-      if (episode.id === current || panel.open) return;
+      if (episode.id === current) return;
       if (Date.now() - date < stale) {
-        current = episode.id;
-        published = date;
-        image.alt = 'YouTube thumbnail for the latest World from A to Z upload';
-        image.src = 'https://i.ytimg.com/vi/' + current + '/mqdefault.jpg';
-        image.hidden = false;
-        showHost();
+        pending = { id: episode.id, date };
+        if (!panel.open) usePendingEpisode();
       }
     })
     .catch(() => {})
@@ -44,13 +50,14 @@
   if (Date.now() - published >= stale) { image.hidden = true; showHost(); }
   const launch = (playNow) => {
     if (mount.firstChild) return;
+    if (!panel.open) usePendingEpisode();
     const player = document.createElement('iframe');
     // The broadcaster's official uploads playlist starts with its newest upload.
     const params = new URLSearchParams({
       listType: 'playlist', list: 'UUVRaEwN-NRazng2d1-TKzQQ',
       autoplay: playNow ? '1' : '0', rel: '0', playsinline: '1',
     });
-    const displayEpisode = !image.hidden && videoId.test(current) && Date.now() - published < stale;
+    const displayEpisode = videoId.test(current) && Date.now() - published < stale;
     const target = displayEpisode ? current : 'videoseries';
     if (displayEpisode) { params.delete('list'); params.delete('listType'); }
     player.src = 'https://www.youtube-nocookie.com/embed/' + target + '?' + params;
@@ -67,6 +74,9 @@
   panel.addEventListener('toggle', () => {
     control.setAttribute('aria-label', 'Daily Student News with Carl Azuz: ' + (panel.open ? 'Close player' : 'Play latest episode'));
     if (panel.open) launch(false);
-    else mount.replaceChildren();
+    else {
+      mount.replaceChildren();
+      usePendingEpisode();
+    }
   });
 })();

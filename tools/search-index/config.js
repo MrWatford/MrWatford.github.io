@@ -18,7 +18,7 @@ var SEARCH_CONFIG = {
     /^_backups\//, /^output\//, /^templates\//, /^ai-backend\//, /^blockhaven-relay\//,
     /^Teacher Resources/, /^tools\//, /^generated_images\//, /^videos\//, /^node_modules\//,
     /\/tools\//, /\/tests?\//, /(^|\/)test\.html$/, /\/(audio|career)-test\.html$/, /\/proof\//, /\/backups?\//,
-    /^history\/(?!(?:index|timeline|reading-room)\.html$)/, // The History Room has its own full catalog.
+    /^history\/(?!(?:index|timeline|reading-room|time-machine\/index)\.html$)/, // The History Room has its own full catalog.
     /^science\/odyssey\//,                    // Project Odyssey: not published yet
     /^typing\/games\/hero-clash-hd-demo\//,   // Hero Clash HD pilot: not published
     /^typing\/games\/turbo-league\/garage-lab\.html$/,
@@ -80,6 +80,7 @@ var SEARCH_CONFIG = {
      boost:    ranks it higher (1 = normal) */
   pages: {
     "history/index.html": { title: "History Explorer", keywords: "history encyclopedia past civilizations field trails", aliases: ["history", "history explorer", "history room"], boost: 1.4 },
+    "history/time-machine/index.html": { title: "Time Machine", keywords: "history explorer destinations guided walks field challenges", aliases: ["time machine", "history time machine"], boost: 1.3 },
     "history/timeline.html": { title: "History Timeline", keywords: "world history chronology scriptural record compare BC AD", aliases: ["history timeline", "timeline"], boost: 1.2 },
     "history/reading-room.html": { title: "Primary Source Reading Room", keywords: "history documents manuscripts records original primary sources", aliases: ["primary sources", "history sources"], boost: 1.2 },
     "index.html": { title: "Home: Mr. Watford’s Classroom", keywords: "homepage start main classroom", aliases: ["home", "homepage"], boost: 1.1 },

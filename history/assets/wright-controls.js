@@ -28,6 +28,8 @@
   }else next.hidden=false;
  }));
  next.addEventListener('click',()=>{if(!answered||i>=rounds.length-1)return;i++;answered=false;paint(true);});
- q('[data-wc-reset]').addEventListener('click',()=>{i=0;done=0;answered=false;meter();paint(true);});
+ function reset(focus=false){i=0;done=0;answered=false;meter();paint(focus);}
+ q('[data-wc-reset]').addEventListener('click',()=>reset(true));
+ document.addEventListener('history:first-flight-journal-reset',()=>reset());
  paint();q('[data-wc-play]').hidden=false;
 })();

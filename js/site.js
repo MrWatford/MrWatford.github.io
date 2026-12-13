@@ -48,16 +48,19 @@ const header = document.querySelector(".site-header");
 if (header) {
   const nav = header.querySelector(".site-nav[aria-label='Main'] > ul");
   if (nav) {
-    const englishUrl = SITE_ROOT + "english.html";
     const links = Array.from(nav.querySelectorAll("a"));
     const arcade = links.find(function (link) { return link.href === SITE_ROOT + "arcade/index.html"; });
-    if (arcade && !links.some(function (link) { return link.href === englishUrl; })) {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = englishUrl;
-      link.textContent = "English";
-      item.appendChild(link);
-      arcade.closest("li").before(item);
+    if (arcade) {
+      [["english.html", "English"], ["history/index.html", "History"]].forEach(function ([path, label]) {
+        const url = SITE_ROOT + path;
+        if (links.some(function (link) { return link.href === url; })) return;
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = label;
+        item.appendChild(link);
+        arcade.closest("li").before(item);
+      });
     }
   }
   const onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };

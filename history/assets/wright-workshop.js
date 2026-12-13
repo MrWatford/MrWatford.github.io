@@ -23,7 +23,6 @@
  try{loadGoals(localStorage.getItem(goalKey));}catch{renderGoals();}
  document.addEventListener('history:first-flight-checkpoint',event=>{goalDone.add(event.detail);renderGoals();});
  window.addEventListener('storage',event=>{if(event.key===goalKey)loadGoals(event.newValue);});
- document.querySelector('[data-field-journal="first-flight"] [data-giza-clear]')?.addEventListener('click',()=>{goalDone.clear();renderGoals();});
 
  let selected='';
  function paint(){
@@ -47,6 +46,8 @@
    document.dispatchEvent(new CustomEvent('history:first-flight-checkpoint',{detail:'workshop'}));
   }
  }));
- q('[data-fw-reset]').addEventListener('click',()=>{mounted.clear();selected='';paint();status.textContent='Workshop reset. Pick a part to start.';parts[0].focus();});
+ function reset(){mounted.clear();selected='';paint();status.textContent='Workshop reset. Pick a part to start.';}
+ q('[data-fw-reset]').addEventListener('click',()=>{reset();parts[0].focus();});
+ document.addEventListener('history:first-flight-journal-reset',()=>{goalDone.clear();renderGoals();reset();});
  paint();all('[data-fw-controls]').forEach(el=>el.hidden=false);
 })();

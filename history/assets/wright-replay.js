@@ -56,5 +56,11 @@
   all('[data-wr-answer]').forEach(b=>b.setAttribute('aria-disabled','true'));
   document.dispatchEvent(new CustomEvent('history:first-flight-checkpoint',{detail:'replay'}));
  }));
+ document.addEventListener('history:first-flight-journal-reset',()=>{
+  shown.clear();completed=false;
+  q('[data-wr-check]').hidden=true;q('[data-wr-feedback]').textContent='';
+  all('[data-wr-answer]').forEach(b=>b.removeAttribute('aria-disabled'));
+  select(cards[0]);
+ });
  select(selected);q('[data-wr-play]').hidden=false;
 })();

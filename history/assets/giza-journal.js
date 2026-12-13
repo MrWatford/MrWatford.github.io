@@ -13,6 +13,7 @@
  const doneTitle=r('[data-giza-done-title]'), reset=$('[data-giza-reset]'), confirm=$('[data-giza-confirm]');
  const place=board.dataset.journalPlace, journal=board.dataset.fieldJournal;
  const key='history-explorer.'+journal+'-journal.v1';
+ const notifyReset=()=>document.dispatchEvent(new Event('history:'+journal+'-journal-reset'));
  let stops=new Set(), reportDone=false, persist=true, position=0, answered=false, replay=false;
  function read(raw){
   const data=JSON.parse(raw||'{}');
@@ -75,11 +76,14 @@
  $('[data-giza-cancel]').addEventListener('click',()=>{confirm.hidden=true;reset.focus();});
  $('[data-giza-clear]').addEventListener('click',()=>{
   stops.clear();reportDone=false;save();resetQuiz();render();
+  notifyReset();
   confirm.hidden=true;reset.focus();$('[data-giza-journal-status]').textContent=place+' journal cleared. Explorer Passport was not changed.';
  });
  window.addEventListener('storage',e=>{
-  if(e.key!==key)return;
-  try{({stops,reportDone}=read(e.newValue));resetQuiz();render();}catch(_){}
+  if(e.key!==key&&e.key!==null)return;
+  try{({stops,reportDone}=read(e.newValue));}catch{return;}
+  resetQuiz();render();
+  if(!stops.size)notifyReset();
  });
  $('[data-giza-progress]').hidden=false;$('[data-giza-data]').hidden=false;reset.hidden=false;list.hidden=true;
  displayClue();render();
