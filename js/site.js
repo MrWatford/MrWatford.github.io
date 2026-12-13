@@ -102,7 +102,7 @@ if (classroom) {
 
   // Things Mr. Watford says when you click him. Add or change lines here!
   const lines = [
-    "Welcome to my classroom! Click the whiteboard, the computer, the volcano, or Cheeto's tank to get started.",
+    "Welcome to my classroom! Click an object to begin exploring!",
     "“Whatsoever ye do, do it heartily, as to the Lord.” That's Colossians 3:23!",
     "Typing tip: keep your pointer fingers on the bumps on F and J.",
     "In science, safety comes first. Goggles on!",
