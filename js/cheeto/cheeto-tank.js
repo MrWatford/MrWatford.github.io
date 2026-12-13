@@ -46,7 +46,7 @@
       '<linearGradient id="tk-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4038"/><stop offset="1" stop-color="#23281f"/></linearGradient>' +
       '<linearGradient id="tk-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b981"/><stop offset="1" stop-color="#ecd3a2"/></linearGradient>' +
       '<radialGradient id="tk-glow" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#ffe7a3" stop-opacity="0.75"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="tk-slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8386"/><stop offset="1" stop-color="#55595b"/></linearGradient>' +
+      '<linearGradient id="tk-slate-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8386"/><stop offset="1" stop-color="#55595b"/></linearGradient>' +
       '<linearGradient id="tk-bone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecd9"/><stop offset="1" stop-color="#cfc2a2"/></linearGradient>' +
       '<linearGradient id="tk-bark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#5b3a1d"/></linearGradient>' +
     '</defs>' +
@@ -70,9 +70,9 @@
       '</g>' +
       // slate rock stack with branch, back right
       '<g class="tk-hit" id="tk-slate" data-spot="slate" aria-label="Slate rock stack and branch">' +
-        '<path d="M716 560L724 488H948L952 560Z" fill="url(#tk-slate)"/>' +
+        '<path d="M716 560L724 488H948L952 560Z" fill="url(#tk-slate-fill)"/>' +
         '<path d="M738 492L744 438H930L936 492Z" fill="#6c7275"/>' +
-        '<path d="M752 440L764 386C800 376 880 376 916 386L922 440Z" fill="url(#tk-slate)"/>' +
+        '<path d="M752 440L764 386C800 376 880 376 916 386L922 440Z" fill="url(#tk-slate-fill)"/>' +
         '<path d="M724 490H950M742 438H934M762 388H918" stroke="#3f4345" stroke-width="3"/>' +
         '<path d="M730 520h60M820 470h70M790 414h80" stroke="#8e9497" stroke-width="2"/>' +
         '<path d="M772 388L782 336C814 326 868 326 898 336L906 388Z" fill="#6c7275"/><path d="M778 338C812 330 866 330 900 338" stroke="#3f4345" stroke-width="3" fill="none"/>' +
