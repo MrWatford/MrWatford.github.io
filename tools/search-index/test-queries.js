@@ -26,6 +26,8 @@ var CASES = [
   ["solar system", ["Interactive Solar System"], 1],
   ["sea otter", ["Sea Otter"], 2],
   ["museum", ["Virtual Science Museum"], 1],
+  ["time machine", ["history/time-machine/index.html"], 1],
+  ["history time machine", ["history/time-machine/index.html"], 1],
   ["wifi not working", ["Wi-Fi Is Not Working"], 1],
   ["spreadsheet", ["Google Sheets Academy"], 4],
   ["planetarium", ["Space"], 5],
