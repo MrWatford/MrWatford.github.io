@@ -7,10 +7,15 @@
  const byId=new Map(clock.map(el=>[el.id,el]));
  const key='watford-history-timeline-v1';
  let local=true, saved=new Set();
- try{
-  const parsed=JSON.parse(localStorage.getItem(key)||'[]');
-  if(Array.isArray(parsed))saved=new Set(parsed.filter(x=>typeof x==='string'&&byId.has(x)));
- }catch{local=false}
+ function readSaved(){
+  if(!local)return;
+  let raw;
+  try{raw=localStorage.getItem(key);}catch{local=false;return;}
+  let parsed;
+  try{parsed=JSON.parse(raw);}catch{}
+  saved=new Set(Array.isArray(parsed)?parsed.filter(id=>byId.has(id)):[]);
+ }
+ readSaved();
  const query=$('event-query'), layer=$('event-layer'), region=$('event-region'), year=$('event-year'), cal=$('event-calendar'), only=$('show-saved');
  const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const normalizeYear=y=>y*(cal.value==='BC'?-1:1);
@@ -46,6 +51,16 @@
   if(!valid)eventStatus.textContent='Enter a whole year from 1 to 9999, then choose BC or AD. There is no year zero.';
   else if(!count)eventStatus.textContent=only.checked?'No saved events match these filters.':'No dated events match. Try a different year or clear the filters.';
   else eventStatus.textContent=count+(count===1?' dated record':' dated records')+(local?'':' · Bookmarks work for this visit only.');
+ }
+ function toggleSaved(id){
+  readSaved();
+  if(saved.has(id))saved.delete(id);else saved.add(id);
+  if(local)try{localStorage.setItem(key,JSON.stringify([...saved]));}catch{local=false;}
+ }
+ function showSaved(){
+  const focusedEvent=document.activeElement?.closest('.timeline-event');
+  paintEventButtons();update();
+  if(focusedEvent?.hidden)only.focus();
  }
  function clear(){
    query.value=''; layer.value=''; region.value=''; year.value=''; cal.value='AD';only.checked=false;
@@ -137,10 +152,11 @@
   if(btn){
    const el=btn.closest('.timeline-event');
    if(btn.matches('[data-compare]')){compare(el,btn);return;}
-   if(saved.has(el.id))saved.delete(el.id);else saved.add(el.id);
-   try{localStorage.setItem(key,JSON.stringify([...saved]));}catch{local=false}
-   paintEventButtons();update();
-   if(el.hidden)only.focus();
+   const toggle=()=>toggleSaved(el.id);
+   if(local&&navigator.locks){
+    // Keep the read and write together when tabs save at the same time.
+    navigator.locks.request(key,toggle).catch(toggle).then(showSaved);
+   }else{toggle();showSaved();}
    return;
   }
   const link=e.target.closest('a[href^="#"]'),el=link&&byId.get(link.hash.slice(1));
@@ -152,6 +168,10 @@
  $('comparison-close').addEventListener('click',()=>{panel.hidden=true;if(trigger&&!trigger.closest('[hidden]'))trigger.focus();else query.focus()});
  $('comparison-visual-mode').addEventListener('click',()=>setMode(true));
  $('comparison-list-mode').addEventListener('click',()=>setMode(false));
- paintEventButtons();update();
+ window.addEventListener('storage',e=>{
+  if(!local||(e.key!==key&&e.key!==null))return;
+  readSaved();showSaved();
+ });
+ showSaved();
  if(byId.has(location.hash.slice(1)))byId.get(location.hash.slice(1)).scrollIntoView();
 })();

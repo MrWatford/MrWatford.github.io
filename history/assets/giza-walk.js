@@ -5,6 +5,7 @@
  const $=s=>area.querySelector(s), all=s=>[...area.querySelectorAll(s)];
  const stage=$('.gw-stage'), avatar=$('.gw-avatar'), prompt=$('[data-walk-objective]');
  const status=$('[data-walk-status]'), start=$('[data-walk-start]'), play=$('[data-walk-play]');
+ const progress=play.querySelector('progress');
  const notebook=$('[data-walk-notebook]'), finish=$('[data-walk-finish]'), inspect=$('[data-walk-interact]');
  const choice=$('[data-walk-choice]'), choiceTitle=$('[data-walk-choice-title]');
  const choiceOptions=$('[data-walk-options]'), choiceFeedback=$('[data-walk-choice-feedback]');
@@ -19,6 +20,7 @@
  const goalTarget=$('.tm-goal-target'), goalNote=$('[data-tm-goal-note]'), sweep=$('[data-tm-sweep]');
  const scanMeter=$('[data-tm-scan-meter]');
  let inGoal=false, goalIndex=0, surveyLight=false, scanId=0, scanStart=0;
+ let guidedPosition;
  const fieldTarget=()=>goal?.points[goalIndex];
  let at=0, near=false, frame=0, last=-1, face=1, stop=0;
  const following=()=>Boolean(follow&&at===follow.after&&stop<follow.points.length-1);
@@ -33,6 +35,7 @@
   avatar.style.setProperty('--px',x/9.6+'%');avatar.style.setProperty('--py',y/5.4+'%');avatar.style.setProperty('--face',face);
   if(lamp){stage.style.setProperty('--lamp-x',x/9.6+'%');stage.style.setProperty('--lamp-y',(y-16)/5.4+'%');}
   avatar.dataset.x=x.toFixed(2);avatar.dataset.y=y.toFixed(2);
+  if(inGoal){displayGoalPosition();return;}
   if(carrier){
    const [cx,cy]=follow.points[stop];
    carrier.style.setProperty('--gx',cx/9.6+'%');carrier.style.setProperty('--gy',cy/5.4+'%');
@@ -45,7 +48,6 @@
    cargo.hidden=!carrying;
    if(carrying&&!cargo.textContent)cargo.textContent='Carrying: '+config.carry.name;
   }
-  if(inGoal){displayGoalPosition();return;}
   const task=current(), moving=following(), now=Boolean(within(task));
   inspect.textContent=moving?'Follow the water carrier':now?'Inspect '+task.name:'Inspect nearby';
   if(now&&!near)status.textContent=moving?'You caught up. Select Follow to take the next turn.':'In range: '+task.name+'. Inspect to log it.';
@@ -74,7 +76,7 @@
  function run(){if(!frame)frame=requestAnimationFrame(tick);}
  function clear(){keyboard.clear();touch.clear();if(frame)cancelAnimationFrame(frame);frame=0;last=-1;avatar.dataset.moving='no';}
  function update(){
-  play.querySelector('progress').value=at;
+  progress.max=tasks.length;progress.value=at;
   $('[data-walk-progress]').textContent=at+' / '+tasks.length+' '+config.unit;
   prompt.textContent=following()?'Follow the water carrier':tasks[at]?.label||({camp:'Survey notes complete',cargo:'Shipment recorded',interior:'Chamber survey complete',jerusalem:'Three city stops recorded'}[area.dataset.fieldWalk]||'Mission complete');
   area.dataset.phase=String(at);
@@ -154,7 +156,7 @@
  function renderGoals(){
   const target=fieldTarget();
   prompt.textContent=target?target.title:'Field challenge complete';
-  play.querySelector('progress').value=goalIndex;
+  progress.max=goal.points.length;progress.value=goalIndex;
   $('[data-walk-progress]').textContent=goalIndex+' / '+goal.points.length+' goals';
   const list=$('[data-tm-goal-list]');
   list.replaceChildren(...goal.points.map((point,i)=>{
@@ -217,7 +219,9 @@
  if(goal){
   goalEntry.hidden=false;
   $('[data-tm-goal-start]').addEventListener('click',()=>{
-   clear();closeChoice(false);
+   clear();
+   guidedPosition={x,y,face,status:status.textContent,choiceOpen:!choice.hidden};
+   choice.hidden=true;
    inGoal=true;play.hidden=false;start.hidden=true;goalEntry.hidden=true;finish.hidden=true;notebook.hidden=true;
    if(cargo)cargo.hidden=true;
    stage.dataset.carry='no';area.dataset.phase='0';stage.dataset.goalActive='yes';goalHud.hidden=false;resetGoal();
@@ -229,7 +233,11 @@
   });
   $('[data-tm-goal-restart]').addEventListener('click',()=>{clear();resetGoal();});
   $('[data-tm-goal-exit]').addEventListener('click',()=>{
-   inGoal=false;cancelScan();stage.dataset.goalActive='no';goalHud.hidden=true;goalEntry.hidden=false;reset();
+   clear();cancelScan();inGoal=false;stage.dataset.goalActive='no';goalHud.hidden=true;goalEntry.hidden=false;
+   ({x,y,face}=guidedPosition);
+   notebook.hidden=at===0;choice.hidden=!guidedPosition.choiceOpen;
+   update();status.textContent=guidedPosition.status||config.opening;
+   (choice.hidden?stage:choiceTitle).focus();
   });
  }
  if(lamp)lamp.addEventListener('click',()=>{
