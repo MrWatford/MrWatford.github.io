@@ -44,6 +44,8 @@
   locked.hidden=ready;
   quiz.hidden=!ready||(reportDone&&!replay);
   finished.hidden=!(ready&&reportDone&&!replay);
+  const reward=finished.querySelector('[data-tm-report-stamp]');
+  if(reward&&!finished.hidden)window.HistoryPassport?.enable(reward,reward.dataset.tmReportStamp);
  }
  function resetQuiz(){
   position=0;answered=false;replay=false;displayClue();

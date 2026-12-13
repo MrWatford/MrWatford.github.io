@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" width="680" height="350" role="img" aria-labelledby="title desc">
+<title id="title">How water moves through a qanat</title><desc id="desc">A spring is not shown. Groundwater on the left feeds a gently sloping tunnel. Vertical access shafts reach the tunnel from the surface. Water leaves the tunnel to serve fields on the right. Not to scale.</desc>
+<rect width="680" height="350" rx="21" fill="#e8f2e9"/>
+<path d="M0 105 65 61 138 84 226 117 318 156 405 185 478 216 547 235 680 249V350H0Z" fill="#d2b18a"/>
+<path d="M0 188Q43 165 109 200l22 27-26 51H0Z" fill="#84c4ca"/>
+<path d="M0 105 65 61 138 84 226 117 318 156 405 185 478 216 547 235 680 249" fill="none" stroke="#264737" stroke-width="4"/>
+<path d="M106 221 548 239" stroke="#624c39" stroke-width="15" stroke-linecap="round"/>
+<path d="M181 101v120m98-82v85m104-46v50m88-15v19" stroke="#624c39" stroke-width="9"/>
+<path d="M97 222 610 242m-37-7 17 7-17 6" fill="none" stroke="#075b78" stroke-width="5" stroke-linecap="round"/>
+<path d="M619 246v-19l-8-7m8 10 8-12m18 30v-19l-8-7m8 10 8-12" stroke="#315f3d" stroke-width="4" fill="none"/>
+<g fill="#17382b" font-family="system-ui,sans-serif" font-weight="650" font-size="23"><text x="234" y="66">Access shafts</text><text x="22" y="316">Groundwater</text><text x="230" y="284">Tunnel slopes downhill</text><text x="569" y="296">Fields</text></g>
+<g stroke="#264737" stroke-width="2" fill="none"><path d="M267 72 278 126M88 293l-14-30m258-4v-21m270 34 24-13"/></g>
+</svg>

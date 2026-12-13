@@ -707,3 +707,43 @@
 .passport-stamp-section>h3{margin-bottom:.45rem}
 .passport-card h4{font:600 1.22rem/1.12 var(--head);margin:.12rem 0;color:var(--ink)}
 @media(max-width:670px){.passport-route-grid{grid-template-columns:1fr}.passport-route{display:grid;grid-template-columns:minmax(72px,31%) minmax(0,1fr)}.passport-route-art,.passport-route-art img{height:100%;min-height:112px}}
+
+/* Keep the full directory visible without asking students to open four more menus. */
+.directory-groups{padding:0 .7rem .7rem;display:grid;gap:.75rem}
+.directory-group{min-width:0;border:1px solid #b49a66;border-radius:.6rem;background:var(--paper);overflow:hidden}
+.directory-group>header{padding:.6rem .75rem;background:#294635;color:#fff5db;border-bottom:2px solid #b88f49}
+.directory-group h3{margin:0;color:inherit;font:600 clamp(1.06rem,2.8vw,1.32rem)/1.15 var(--head)}
+.directory-group>header p{margin:.2rem 0 0;font-size:.83rem;color:#f0e3c2}
+.directory-group .student-directory-grid{padding:.6rem}
+.directory-group .area-tile:focus-visible{outline-offset:2px}
+
+.tm-stamp-album{padding:1rem 1.15rem;border:1px solid var(--line);border-top:4px solid #9e7a43;border-radius:.65rem;background:var(--paper)}
+.tm-report-tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:.7rem}
+.tm-report-ticket{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.65rem;padding:.7rem;border:1px dashed var(--line);border-radius:.5rem;background:var(--panel)}
+.tm-report-ticket.tm-report-earned{border:1px solid #7e9d69;background:color-mix(in srgb,var(--paper),#739766 15%)}
+.tm-report-ticket h3{font-size:1.05rem;margin:.15rem 0}
+.tm-report-ticket p,.tm-report-ticket a{font-size:.83rem;margin:.15rem 0}
+.tm-report-state{font-weight:700}
+.tm-report-emblem{width:3rem;height:3rem;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#385248 0 4px,#2b453a 4px 8px);border:2px solid #ba965e;border-radius:50%;box-shadow:inset 0 0 0 2px #172d24}
+.tm-report-emblem svg{width:72%;height:72%}
+.tm-report-claim{display:flex;align-items:flex-start;gap:.7rem;margin:0 0 .7rem}
+.tm-report-claim .tm-report-emblem{flex:none}
+#report-stamp-crest{font-weight:700}
+
+/* Encyclopedia source-check discovery */
+#filters{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto}
+#filters .source-filter{grid-column:1/4;display:flex;align-items:center;gap:.68rem;min-height:44px;color:var(--ink)}
+#filters .source-filter input{width:1.25rem;height:1.25rem;margin:0;flex:none;accent-color:#2d6a47}
+#filters .source-filter small{display:block;color:var(--muted);line-height:1.3}
+#filters #reset{min-height:44px}
+#filters .source-filter :focus-visible,.source-check-direct:focus-visible{outline:3px solid #b97e37;outline-offset:3px}
+.exhibit-links{display:flex;flex-wrap:wrap;align-items:center;gap:.34rem .7rem;margin-top:auto}
+.card .source-check-direct,.reading-list .source-check-direct{display:inline-flex;align-items:center;background:transparent;color:var(--ink);font-weight:750;text-decoration:underline;text-underline-offset:.19em;padding:.18rem 0;min-height:38px}
+.card .source-check-direct:hover,.reading-list .source-check-direct:hover{color:var(--body)}
+#source-check{scroll-margin-top:8rem}
+@media(max-width:935px){
+ #filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #filters .field:first-child{grid-column:1/-1}
+ #filters .source-filter{grid-column:1/-1}
+ #filters #reset{justify-self:start}
+}

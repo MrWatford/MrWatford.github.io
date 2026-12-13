@@ -1,0 +1,8 @@
+.cd-hero .hf-frame img {display:block;width:100%;height:auto}
+.cd-event {display:grid;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);gap:1rem}
+.cd-event figure {align-self:start;margin:0;border:3px double #b89151;background:#284334;color:#fdf0cf;border-radius:.5rem;overflow:hidden}
+.cd-event img {display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#23362c}
+.cd-event figcaption {padding:.45rem .6rem;font-size:.79rem}
+.cd-editorial {border-inline-start:5px solid #ac8141}
+.th-result [data-th-next-record] {min-height:44px;margin-top:.3rem;font:inherit;font-weight:750}
+@media(max-width:640px){.cd-event {grid-template-columns:minmax(0,1fr)}}

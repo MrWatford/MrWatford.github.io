@@ -53,7 +53,7 @@
   });
   const records = window.HISTORY_INDEX;
   if (!records || !$('results')) return;
-  const query = $('query'), dept = $('dept'), era = $('era');
+  const query = $('query'), dept = $('dept'), era = $('era'), sourceOnly = $('source-only');
   for (const id of ['hero-search','filters','surprise']) $(id).hidden=false;
   const depts = [...new Set(records.flatMap(r=>r.departments))].sort();
   const eras = [...new Set(records.map(r=>r.era))];
@@ -71,9 +71,9 @@
   function update(){
     const q=norm(query.value);
     const words=q ? q.split(' ') : [];
-    const matches=texts.filter(({r,all})=>(!dept.value||r.departments.includes(dept.value))&&(!era.value||r.era===era.value)&&words.every(w=>all.includes(w)))
+    const matches=texts.filter(({r,all})=>(!dept.value||r.departments.includes(dept.value))&&(!era.value||r.era===era.value)&&(!sourceOnly.checked||r.sourceCheck===true)&&words.every(w=>all.includes(w)))
       .sort((a,b)=>(Number(b.title.includes(q))-Number(a.title.includes(q))) || (a.r.sort??Infinity)-(b.r.sort??Infinity) || a.r.title.localeCompare(b.r.title));
-    $('results-status').textContent=matches.length ? matches.length + (matches.length===1?' article':' articles') : 'No articles match those filters. Try a shorter search or clear the filters.';
+    $('results-status').textContent=matches.length ? matches.length + (matches.length===1?' article':' articles') + (sourceOnly.checked?' with source checks':'') : 'No articles match those filters. Try a shorter search or clear the filters.';
     $('results').replaceChildren(...matches.map(({r})=>{
       const c=node('article','','card');
       c.dataset.kind=r.kind;
@@ -107,19 +107,27 @@
       const a=node('a','Read article →');
       a.href='articles/'+r.id+'.html';
       a.setAttribute('aria-label','Read '+r.title);
-      contents.append(node('p',r.kind+' · '+r.date,'eyebrow'),node('h3',r.title),node('p',r.summary),a);
+      const links=node('div','','exhibit-links');
+      links.append(a);
+      if(r.sourceCheck===true){
+        const direct=node('a','Try a source check →','source-check-direct');
+        direct.href=a.href+'#source-check';
+        direct.setAttribute('aria-label','Try a source check: '+r.title);
+        links.append(direct);
+      }
+      contents.append(node('p',r.kind+' · '+r.date,'eyebrow'),node('h3',r.title),node('p',r.summary),links);
       c.append(art,contents);
       return c;
     }));
   }
   $('hero-search').addEventListener('submit',e=>{
     e.preventDefault();
-    query.value=$('start-query').value;dept.value='';era.value='';
+    query.value=$('start-query').value;dept.value='';era.value='';sourceOnly.checked=false;
     update();openShelf($('encyclopedia'));$('encyclopedia').scrollIntoView();$('catalog-title').focus({preventScroll:true});
   });
   $('filters').addEventListener('input',update);
   $('filters').addEventListener('submit',e=>{e.preventDefault();update();});
-  $('filters').addEventListener('reset',e=>{e.preventDefault();query.value='';dept.value='';era.value='';update();});
+  $('filters').addEventListener('reset',e=>{e.preventDefault();query.value='';dept.value='';era.value='';sourceOnly.checked=false;update();});
   $('surprise').addEventListener('click',()=>location.href='articles/'+records[Math.floor(Math.random()*records.length)].id+'.html');
   update();
 })();

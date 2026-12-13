@@ -1,0 +1,16 @@
+.jm-market{padding:clamp(.7rem,2.5vw,1.3rem);border:1px solid #a78152;border-radius:.7rem;background:var(--paper)}
+.jm-market [hidden]{display:none!important}
+.jm-sign{padding:.8rem 1rem;border:1px solid #b79861;border-radius:.55rem;background:repeating-linear-gradient(91deg,#f9ecd206 0 1px,transparent 1px 9px),linear-gradient(140deg,#38574a,#213a30);color:#fff2d2}
+.jm-sign :is(h2,p){color:inherit;margin:.13rem 0}.jm-model{font-size:.89rem}
+.jm-workbench{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.65rem;padding:.65rem;border:1px solid #96704a;border-radius:.6rem;background:#714c33}
+.jm-scene,.jm-orders{margin:0;min-width:0;background:var(--paper);border:1px solid #b89c69;border-radius:.42rem;overflow:hidden}
+.jm-scene svg{width:100%;height:auto;display:block}
+.jm-scene figcaption{padding:.45rem .55rem;font-weight:700}
+.jm-orders{padding:.65rem}.jm-orders :is(h3,p){margin:.15rem 0 .5rem}
+.jm-goals{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:.3rem 0 .55rem}.jm-goals li{padding:.22rem .5rem;background:var(--panel);border:1px solid var(--line);border-radius:.35rem}.jm-goals [data-done=true]{background:#e3ebd9;color:#28462e;border-color:#789065}
+.jm-stones{display:flex;gap:.3rem;flex-wrap:wrap;margin:.3rem 0 .5rem}
+.jm-stones button{min-width:44px;min-height:44px;font:700 1rem var(--head);background:linear-gradient(145deg,#e4dac0,#cbbc99);color:#34291d;border-radius:.5rem;border:1px solid #9c8259;box-shadow:inset 0 0 0 2px #eae2ca}
+.jm-stones button[aria-pressed=true]{background:#355447;color:#fff3ce;box-shadow:inset 0 0 0 2px #c6ac75}
+.jm-actions{display:flex;flex-wrap:wrap;gap:.35rem}.jm-orders [role=status]{font-weight:700;margin:.45rem 0 0}.jm-orders [role=status]:empty{display:none}
+.jm-evidence{margin-top:.7rem}.jm-evidence details{border-top:1px solid var(--line);padding:.4rem 0}.jm-evidence summary{cursor:pointer;font-weight:700}.jm-evidence blockquote{margin:.4rem 0;padding-left:.7rem;border-left:3px solid #b28d54}
+@media(max-width:670px){.jm-workbench{grid-template-columns:minmax(0,1fr)}}

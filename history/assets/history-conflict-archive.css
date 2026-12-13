@@ -1,0 +1,6 @@
+.ca-document{border-left:4px solid #987748}
+.ca-document details{background:var(--paper);border:1px solid #aa8a5c;border-radius:.4rem;padding:.4rem .62rem}
+.ca-document details summary{cursor:pointer;font-weight:780;min-height:34px;align-content:center}
+.ca-document details p{margin:.22rem 0}
+.ca-document .eyebrow{margin:.12rem 0}
+@media(max-width:550px){.ca-bins img{display:none}.ca-bins button{align-content:center;padding:.48rem;text-wrap:balance}}

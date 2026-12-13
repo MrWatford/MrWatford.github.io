@@ -1,0 +1,136 @@
+[
+  {
+    "id": "selma-to-montgomery",
+    "title": "Selma to Montgomery",
+    "type": "Civil rights · Alabama",
+    "date": "March 21–25, 1965",
+    "theme": "green",
+    "summary": "Follow four documented places on the concluding voting rights march and see the work that sustained it beyond the bridge.",
+    "article": "selma-to-montgomery",
+    "event": "selma-montgomery-final",
+    "extent": [
+      -87.2,
+      32.62,
+      -86.1,
+      32.13
+    ],
+    "conclusion": "What did the march need besides people willing to walk? Use one detail from the church, one from the overnight stop, and one from the state capitol to support your answer.",
+    "points": [
+      {
+        "id": "brown-chapel",
+        "title": "Brown Chapel A.M.E. Church",
+        "lat": 32.414,
+        "lon": -87.02,
+        "kicker": "The starting point",
+        "summary": "The congregation’s church was a base for organizers and the starting point of the final march. Gathering places like this made large-scale coordination possible.",
+        "question": "What can a meeting place provide that the route itself cannot?",
+        "org": "National Park Service",
+        "source": "Historic places along the Selma to Montgomery Trail",
+        "url": "https://www.nps.gov/semo/learn/historyculture/places.htm"
+      },
+      {
+        "id": "edmund-pettus",
+        "title": "Edmund Pettus Bridge",
+        "lat": 32.406,
+        "lon": -87.019,
+        "kicker": "Out of Selma",
+        "summary": "The marchers crossed the Alabama River here on the way to Montgomery. The bridge became a nationally recognized symbol of the local campaign for voting rights.",
+        "question": "Look at how close the bridge is to Brown Chapel. Why do two neighboring places tell different parts of the story?",
+        "org": "National Park Service",
+        "source": "Alabama: The Edmund Pettus Bridge",
+        "url": "https://www.nps.gov/places/alabama-the-edmund-pettus-bridge.htm"
+      },
+      {
+        "id": "st-jude",
+        "title": "City of St. Jude",
+        "lat": 32.35,
+        "lon": -86.334,
+        "kicker": "The final overnight stop",
+        "summary": "The Montgomery campus offered shelter for marchers. On the last evening before they reached the capitol, supporters gathered there for the Stars for Freedom rally.",
+        "question": "What does this stop show about the work of people who helped but did not walk the entire route?",
+        "org": "National Park Service",
+        "source": "City of St. Jude (Campsite 4)",
+        "url": "https://www.nps.gov/places/city-of-st-jude-campsite-4.htm"
+      },
+      {
+        "id": "capitol",
+        "title": "Alabama State Capitol",
+        "lat": 32.377,
+        "lon": -86.3,
+        "kicker": "The destination",
+        "summary": "The concluding rally took place at the state capitol. Demonstrators brought a voting rights campaign that had organized in local communities to a statewide public stage.",
+        "question": "Why might a state capitol matter as a destination, even when a movement is asking for changes in federal law?",
+        "org": "National Park Service",
+        "source": "Alabama State Capitol",
+        "url": "https://www.nps.gov/places/alabama-state-capitol.htm"
+      }
+    ]
+  },
+  {
+    "id": "original-panama-locks",
+    "title": "Across Panama’s Original Locks",
+    "type": "Engineering · Panama",
+    "date": "Canal opened in 1914",
+    "theme": "blue",
+    "summary": "Travel from the Atlantic side to the Pacific side in four stops. See how locks and a cut through the land do different jobs.",
+    "article": "panama-canal",
+    "event": "panama-canal-opening",
+    "extent": [
+      -80.12,
+      9.44,
+      -79.39,
+      8.86
+    ],
+    "conclusion": "Explain how the locks and the cut solved different problems. Which places raised or lowered a ship, and which gave it a channel through the higher land?",
+    "points": [
+      {
+        "id": "gatun-locks",
+        "title": "Gatún Locks",
+        "lat": 9.273,
+        "lon": -79.922,
+        "kicker": "Up from the Atlantic side",
+        "summary": "The original Gatún locks raise a vessel in three steps toward Gatún Lake. The lake is above sea level, so a ship cannot simply sail straight onto it from the ocean.",
+        "question": "What problem would a vessel face if the first lock chamber did not raise it?",
+        "org": "Panama Canal Authority",
+        "source": "Design of the Locks",
+        "url": "https://pancanal.com/en/design-of-the-locks/"
+      },
+      {
+        "id": "culebra-cut",
+        "title": "Culebra Cut",
+        "lat": 9.069,
+        "lon": -79.65,
+        "kicker": "A channel through the divide",
+        "summary": "The cut, also known as Gaillard Cut, crosses the Continental Divide. Crews removed rock and earth to create a channel rather than using a staircase of locks here.",
+        "question": "What problem would adding another lock fail to solve if there were still rock blocking the route?",
+        "org": "Panama Canal Authority",
+        "source": "Culebra Cut",
+        "url": "https://pancanal.com/en/culebra-cut/"
+      },
+      {
+        "id": "pedro-miguel",
+        "title": "Pedro Miguel Locks",
+        "lat": 9.018,
+        "lon": -79.611,
+        "kicker": "One step down",
+        "summary": "Heading toward the Pacific, a vessel uses the original single-step Pedro Miguel locks to descend toward Miraflores Lake.",
+        "question": "Why is this original lock set a single step, while the other groups have more than one?",
+        "org": "Panama Canal Authority",
+        "source": "Panama Canal Elevation Profile, Annex 5",
+        "url": "https://pancanal.com/wp-content/uploads/2025/01/N01-2025-Vessel-Requirements-Rev-2.pdf#page=85"
+      },
+      {
+        "id": "miraflores",
+        "title": "Miraflores Locks",
+        "lat": 8.997,
+        "lon": -79.591,
+        "kicker": "Down toward sea level",
+        "summary": "At the original Miraflores locks, two further steps take a vessel down on a Pacific-bound transit. This journey shows the original set of locks, not the newer expansion locks.",
+        "question": "Compare the Pacific-side stops with Gatún. Is the ship going up or down at each end?",
+        "org": "Panama Canal Authority",
+        "source": "Design of the Locks",
+        "url": "https://pancanal.com/en/design-of-the-locks/"
+      }
+    ]
+  }
+]

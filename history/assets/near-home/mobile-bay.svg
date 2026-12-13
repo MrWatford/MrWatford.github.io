@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520"><defs>
+<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0h24v24" fill="none" stroke="#fff3c5" opacity=".23"/></pattern>
+<pattern id="water" width="52" height="21" patternUnits="userSpaceOnUse"><path d="M0 9q13-6 26 0t26 0M4 18q11-5 22 0t22 0" fill="none" stroke="#c3e2ce" opacity=".26"/></pattern>
+<linearGradient id="ocean" x2=".7" y2="1"><stop stop-color="#397872"/><stop offset="1" stop-color="#28483d"/></linearGradient></defs>
+<path d="M0 0h760v520H0Z" fill="url(#ocean)"/><path d="M0 0h760v520H0Z" fill="url(#water)"/>
+<path d="M0 0H760V393L668 392 582 385 495 391 455 397 439 382 484 356 497 332 499 297 517 262 503 229 508 189 495 159 485 121 455 88 422 73 394 104 396 145 402 172 407 204 411 243 407 283 407 320 384 332 351 324 319 321 288 350 282 377 250 396 178 407 106 418 0 394Z" fill="#d4b279" stroke="#efcf8f" stroke-width="5"/>
+<path d="M0 0H760V393L668 392 582 385 495 391 455 397 439 382 484 356 497 332 499 297 517 262 503 229 508 189 495 159 485 121 455 88 422 73 394 104 396 145 402 172 407 204 411 243 407 283 407 320 384 332 351 324 319 321 288 350 282 377 250 396 178 407 106 418 0 394Z" fill="url(#paper)"/>
+<path d="M416 113q-5-24-7-45t7-68M431 78q9-37 30-76" stroke="#527c68" stroke-width="8" fill="none"/>
+<path d="m194 430 82-5 58-20 50-9 24 10-40 17-57 7-83 10-44-3" fill="#d4b279" stroke="#efcf8f" stroke-width="3"/>
+<path d="M0 0h760v520H0Z" fill="none" stroke="#6a573d" stroke-width="7"/>
+<g fill="#fff4cd" font-family="Georgia,serif" font-style="italic" paint-order="stroke" stroke="#2c544a" stroke-width="2"><text x="451" y="253" text-anchor="middle" font-size="20" transform="rotate(-83 451 253)">Mobile Bay</text><text x="376" y="491" text-anchor="middle" font-size="25">Gulf shoreline</text></g>
+<g fill="#513b29" font-family="Georgia,serif" font-size="20"><text x="76" y="325">Mobile County</text><text x="564" y="221">Baldwin County</text><text x="151" y="453" fill="#fff4cd">Dauphin Island</text></g>
+<g fill="none" stroke="#664d33" stroke-width="2.5" stroke-linecap="round"><path d="M175 83h148l72 20M271 146h124M182 212h138l79-44M530 427l-84-35"/></g>
+<g fill="none" stroke="#f5d9a0" stroke-width="2"><path d="M327 377h77l23 20"/></g>
+<g transform="translate(701 68)"><circle r="29" fill="#ad8b5b" stroke="#604731" stroke-width="2"/><path d="M0-22 7 8 0 3l-7 5Z" fill="#452f23"/><text y="22" text-anchor="middle" fill="#452f23" font-family="system-ui,sans-serif" font-weight="800" font-size="12">N</text></g>
+</svg>

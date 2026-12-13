@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="520" viewBox="0 0 760 520"><defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M0 0h28v28" stroke="#f2e1ab" opacity=".24" fill="none"/></pattern><linearGradient id="parchment" x2="1" y2="1"><stop stop-color="#f0d09a"/><stop offset="1" stop-color="#cca36a"/></linearGradient></defs>
+<path d="M0 0h760v520H0Z" fill="#365547"/><path d="M0 0h760v520H0Z" fill="url(#grid)"/>
+<path d="m254 54 239-3 24 112 18 61 29 69-14 52 15 40-6 21-205 3 0 34-28-2-13-22-20 31-34-1-18-101-10-143 5-104Z" fill="url(#parchment)" stroke="#ffe3a4" stroke-width="5"/>
+<path d="m279 86 198-4m-202 63h219m-207 61h219m-211 61 230-3m-221 60h236m-232 55h222" fill="none" stroke="#a37d4d" opacity=".42"/>
+<g fill="none" stroke="#77593b" stroke-width="2.5"><path d="M422 98h126M367 278h-133l-29 16M378 279h60"/></g>
+<g font-family="Georgia,serif" text-anchor="middle"><text x="392" y="226" fill="#513b29" font-size="38">Alabama</text><text x="322" y="475" fill="#ffedc5" font-style="italic" font-size="24">Gulf shoreline</text></g>
+<path d="M0 0h760v520H0Z" fill="none" stroke="#b19363" stroke-width="7"/>
+</svg>

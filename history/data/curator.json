@@ -1,0 +1,20 @@
+{
+ "objects":[
+  {"id":"receipt","name":"Babylonian barley receipt","accent":"clay","date":"c. 557 BC","place":"Mesopotamia, probably Babylon","material":"Clay","note":"The Met identifies this Neo-Babylonian tablet as a receipt for barley. It comes much later than the early Sumerian account.","limit":"The museum lists Babylon as probable, not a confirmed findspot.","accession":"86.11.207","met":321785,"image":"curator/barley-receipt.webp","alt":"A clay tablet with closely spaced rows of wedge-shaped marks."},
+  {"id":"plaque","name":"Edo equestrian brass plaque","accent":"brass","date":"c. AD 1540–1570","place":"Court of Benin, present-day Nigeria","material":"Brass","note":"A king mounted on a horse dominates the center. The Met reads differences in figure size as signs of rank.","limit":"Scale in the image does not tell us anyone’s actual height.","accession":"1978.412.309","met":310752,"image":"museum/benin-plaque-front-small.webp","alt":"Brass plaque with a large mounted ruler and smaller attendants."},
+  {"id":"grain","name":"Early Sumerian grain account","accent":"clay","date":"c. 3100–2900 BC","place":"Mesopotamia, probably Uruk","material":"Clay","note":"The Met interprets the signs and number marks as a likely record of barley and emmer, a type of wheat.","limit":"An early account like this one may not spell out who did what, or what exactly changed hands.","accession":"1988.433.2","met":327384,"image":"museum/grain-tablet-front-small.webp","alt":"An early clay tablet with round impressions and picture-like signs."},
+  {"id":"idia","name":"Pendant mask of Queen Mother Idia","accent":"brass","date":"16th century AD","place":"Court of Benin, present-day Nigeria","material":"Ivory with metal inlays and other materials","note":"Carved guild artists depicted Idia, the Queen Mother. The pendant is believed to have been produced for her son, King Esigie.","limit":"A royal pendant and a plaque served different purposes; one is not a miniature copy of the other.","accession":"1978.412.323","met":318622,"image":"curator/idia-mask.webp","alt":"A carved ivory pendant mask with rows of small carved heads above the forehead."}
+ ],
+ "galleries":[
+  {"id":"court","title":"Rank and identity at the Benin court","brief":"Choose two Edo court objects. Write or choose a label that distinguishes a portrait pendant from a palace plaque.","target":["plaque","idia"],"choices":[
+    "These objects are the same kind of ornament and were worn the same way.",
+    "The plaque shows a ruler with attendants; the pendant honors Queen Mother Idia. The objects show different ways Edo artists represented royal identity.",
+    "The tallest figure on Edo art always proves the real person was taller than everyone else."
+  ],"answer":1,"why":"One work represents rank in a group scene. The other centers a named person and a different kind of object."},
+  {"id":"records","title":"Keeping records on clay","brief":"Choose two Mesopotamian records. Write or choose a label that names what they share without treating them as the same age or same transaction.","target":["grain","receipt"],"choices":[
+    "Both tablets concern grain, but they come from widely separated periods and do not record the same transaction.",
+    "The two tablets show the same shipment and were written by the same person.",
+    "Because both are made of clay, the marks must use exactly the same forms of writing."
+  ],"answer":0,"why":"Their material and topic have something in common, while details of script, date and purpose differ."}
+ ]
+}

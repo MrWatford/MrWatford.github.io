@@ -1,0 +1,15 @@
+[
+ {
+  "id":"mobile-bay",
+  "name":"Mobile Bay: Chart and Coast",
+  "archive":"https://dlg.usg.edu/record/guan_hmap_hmap1851b3",
+  "rights":"https://rightsstatements.org/vocab/NoC-US/1.0/",
+  "reference":"https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+  "geography":"https://repository.library.noaa.gov/view/noaa/47624",
+  "places":[
+   {"id":"dauphin","name":"Dauphin Island","old":[23.20,31.21],"modern":[35.22,39.41],"observation":"The island is on the west side of the bay entrance in both views. Look for the large island label on the older chart.","limit":"The chart crop and the generalized reference do not preserve the same shoreline detail. A different-looking outline does not by itself show physical change."},
+   {"id":"peninsula","name":"Fort Morgan Peninsula","old":[72.82,45.36],"modern":[72.06,52.35],"observation":"The narrow landform to the east extends toward the opening. The reference map simplifies its shape.","limit":"The marker identifies the landform, not the precise position or layout of a historical structure."},
+   {"id":"pass","name":"Entrance to Mobile Bay","old":[54.80,51.26],"modern":[59.11,53.53],"observation":"You can identify the opening between land on the west and east in both views. The older chart adds many little depth measurements, called soundings.","limit":"The reference coast diagram intentionally has no depths. It cannot tell us how water depth or navigability changed."}
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+.de-room{padding:clamp(.65rem,2.5vw,1.3rem);border:1px solid #a48154;border-radius:.75rem;background:var(--paper)}
+.de-room [hidden]{display:none!important}
+.de-sign{display:grid;grid-template-columns:minmax(0,1fr) clamp(3rem,12vw,5rem);gap:.5rem;align-items:center;padding:.8rem 1rem;border:1px solid #bc9c64;border-radius:.55rem;background:repeating-linear-gradient(94deg,#f9ecd206 0 1px,transparent 1px 7px),linear-gradient(140deg,#3b594c,#21362d);color:#fff2d2}
+.de-sign :is(h2,p){color:inherit;margin:.15rem 0}.de-sign svg{width:100%;color:#e2c689}
+.de-note,.de-source{font-size:.88rem}
+.de-bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:.65rem;padding:.65rem;background:repeating-linear-gradient(0deg,#cf9c6330 0 1px,transparent 1px 16px),#68462f;border:1px solid #a77e4f;border-radius:.55rem}
+.de-paper,.de-tray{margin:0;min-width:0;padding:.7rem;border:1px solid #b1915d;border-radius:.35rem;background:var(--paper)}
+.de-paper{list-style:none;background:repeating-linear-gradient(0deg,#a57b5217 0 1px,transparent 1px 20px),#f5e7c6;color:#3b2b1f}
+.de-paper li+li{border-top:1px solid #bd9e74;margin-top:.45rem;padding-top:.4rem}
+.de-paper h3,.de-paper p,.de-tray :is(h3,p){margin:.15rem 0 .35rem}.de-paper :is(h3,p){color:inherit}
+.de-paper h3{font-size:1.04rem}.de-paper q{font-style:italic}
+.de-paper button,.de-strips button{min-height:44px;max-width:100%;text-align:left;white-space:normal}
+.de-paper button{background:#fbf2da;color:#382f23;border-color:#af9166}
+.de-paper [data-result=right] button{border-color:#587b54;background:#dae9d3}.de-paper [data-result=right] button:before{content:'✓ '}
+.de-paper [data-result=revise] button{border-color:#a35b3e;background:#f4d7bd}
+.de-paper .de-explain{font-size:.85rem}
+.de-strips{display:grid;gap:.35rem;margin:.42rem 0 .7rem}
+.de-strips button{font:inherit;padding:.4rem .52rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:.3rem}
+.de-strips button[aria-pressed=true]{border:2px solid #a5854b;background:#395a49;color:#fff1ca}
+.de-strips button[data-used=true]:not([aria-pressed=true]){border-style:dashed}
+.de-tray [role=status]{margin-top:.45rem;font-weight:700}
+.de-source{margin-top:.7rem}.de-source summary{cursor:pointer;font-weight:700}
+@media(max-width:670px){.de-bench{grid-template-columns:minmax(0,1fr)}}
