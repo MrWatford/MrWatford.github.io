@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<!-- TM-MATERIALS START -->
+<defs><linearGradient id="tm-mat-e6cba0" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#f4e6cf"/><stop offset=".49" stop-color="#e9cfa5"/><stop offset="1" stop-color="#deb473"/></linearGradient><linearGradient id="tm-mat-d2b58b" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#e6d1b4"/><stop offset=".49" stop-color="#d6b98f"/><stop offset="1" stop-color="#c79d61"/></linearGradient><linearGradient id="tm-mat-796955" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#a1896a"/><stop offset=".49" stop-color="#806d56"/><stop offset="1" stop-color="#5c4e3c"/></linearGradient><linearGradient id="tm-mat-a98a65" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#c4a887"/><stop offset=".49" stop-color="#af8e67"/><stop offset="1" stop-color="#8f6f4a"/></linearGradient><linearGradient id="tm-mat-5b8e8c" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#76b1a6"/><stop offset=".49" stop-color="#5b9694"/><stop offset="1" stop-color="#437164"/></linearGradient><linearGradient id="tm-mat-6d5d4d" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#987c60"/><stop offset=".49" stop-color="#74614e"/><stop offset="1" stop-color="#504235"/></linearGradient>
+<radialGradient id="tm-key-light" cx="0.28" cy="0.24" r=".81">
+ <stop stop-color="#f3d6aa" stop-opacity=".25"/><stop offset=".44" stop-color="#b4875c" stop-opacity=".075"/>
+ <stop offset=".77" stop-color="#292e32" stop-opacity=".025"/><stop offset="1" stop-color="#292e32" stop-opacity=".27"/>
+</radialGradient>
+<linearGradient id="tm-edge-paint" x2=".35" y2="1">
+ <stop stop-color="#b4875c"/><stop offset=".49" stop-color="#292e32"/><stop offset="1" stop-color="#292e32"/>
+</linearGradient></defs>
+<!-- TM-MATERIALS END -->
+
 <title>Illustrated game route around a city gate, fountain, and house for the Passover preparation mission</title>
 <defs>
 <linearGradient id="ground" x2="1" y2="1"><stop stop-color="#d7bd8f"/><stop offset="1" stop-color="#af9274"/></linearGradient>
@@ -8,28 +19,49 @@
 <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.4"><feDropShadow dx="4" dy="6" stdDeviation="4" flood-color="#43342a" flood-opacity=".36"/></filter>
 </defs>
 <rect width="960" height="540" fill="url(#ground)"/>
-<path d="M0 482q81-69 224-107h235q-17-78 12-111h255l6-84h79l-7 103q9 65-42 66H534l3 95H223Q123 439 58 540H0z" fill="#e6cba0" stroke="#ad9272" stroke-width="3"/>
+<path d="M0 482q81-69 224-107h235q-17-78 12-111h255l6-84h79l-7 103q9 65-42 66H534l3 95H223Q123 439 58 540H0z" fill="url(#tm-mat-e6cba0)" stroke="#ad9272" stroke-width="3"/>
 <path d="M0 482q81-69 224-107h235q-17-78 12-111h255l6-84h79l-7 103q9 65-42 66H534l3 95H223Q123 439 58 540H0z" fill="url(#pave)"/>
 <path d="M98 441q129-66 265-68h103v-78h285v-83" fill="none" stroke="#b18a5d" stroke-width="3.2" stroke-dasharray="10 12" opacity=".58"/>
 <!-- Fictional city gate at the edge of the game scene. -->
 <g filter="url(#shadow)" stroke="#8e7358" stroke-width="3"><path d="M28 88l128-32 78 10-7 204H31z" fill="url(#wall)"/><path d="M206 78h167l13 194H219z" fill="url(#wall)"/><path d="M35 108 230 85v183H33zm195-12h150l4 170H230z" fill="url(#brick)"/></g>
 <path d="M85 270v-70q35-61 73 0v70z" fill="#655749" stroke="#d1b88e" stroke-width="5"/>
-<path d="M98 271v-68q23-43 46 0v68z" fill="#4c463b"/><path d="M59 92v-27h39v17m77 4V62h30v20m109-5V51h39v26" stroke="#856d55" fill="#d2b58b" stroke-width="2"/>
+<path d="M98 271v-68q23-43 46 0v68z" fill="#4c463b"/><path d="M59 92v-27h39v17m77 4V62h30v20m109-5V51h39v26" stroke="#856d55" fill="url(#tm-mat-d2b58b)" stroke-width="2"/>
 <path d="M238 229l72-11 46 37-115 18z" fill="#896c55" opacity=".75"/><path d="M227 220l99-13 26 34-99 21z" fill="#9a6553" stroke="#785747" stroke-width="3"/><path d="M249 219l29 39m-3-42 26 37m3-43 29 35" stroke="#e0bc86" stroke-width="6"/>
 <!-- City courtyard and narrow turn. -->
 <path d="M433 90l98-43 124 26 1 178H433z" fill="url(#wall)" stroke="#8a7058" stroke-width="3" filter="url(#shadow)"/>
 <path d="M436 108l96-35 120 18v157H438z" fill="url(#brick)"/>
-<path d="M455 230v-37q24-33 48 0v37zm81-90v-28q17-23 34 0v28zm52 49h28v45h-28z" fill="#796955"/>
-<path d="M308 329q23-26 54-14 29 11 33 33-38 27-96 3z" fill="#a98a65" stroke="#81694f" stroke-width="2.5"/>
-<path d="M324 329q24-14 41 3l12 12q-29 12-57-2z" fill="#5b8e8c" stroke="#d3b485" stroke-width="3"/>
+<path d="M455 230v-37q24-33 48 0v37zm81-90v-28q17-23 34 0v28zm52 49h28v45h-28z" fill="url(#tm-mat-796955)"/>
+<path d="M308 329q23-26 54-14 29 11 33 33-38 27-96 3z" fill="url(#tm-mat-a98a65)" stroke="#81694f" stroke-width="2.5"/>
+<path d="M324 329q24-14 41 3l12 12q-29 12-57-2z" fill="url(#tm-mat-5b8e8c)" stroke="#d3b485" stroke-width="3"/>
 <path d="M329 337h18m1 6h12" stroke="#b6d7c8" stroke-width="2" opacity=".75"/>
 <!-- House frontage above the final door marker. -->
 <path d="M712 105l95-51 105 41 2 74H714z" fill="url(#wall)" stroke="#80664e" stroke-width="4" filter="url(#shadow)"/>
 <path d="M715 112l93-31 102 31v56H715z" fill="url(#brick)"/>
-<path d="M770 168v-30q15-25 31 0v30zm63-27v-24q13-20 25-1v25z" fill="#6d5d4d" stroke="#bb9c76" stroke-width="3"/>
+<path d="M770 168v-30q15-25 31 0v30zm63-27v-24q13-20 25-1v25z" fill="url(#tm-mat-6d5d4d)" stroke="#bb9c76" stroke-width="3"/>
 <path d="M762 170h51l20 29h-83z" fill="#c9ad81" stroke="#8c735b" stroke-width="3"/>
 <path d="M758 176h61m-65 7h71m-75 8h79" stroke="#9a805f" stroke-width="1.5"/>
 <g fill="#8a664e" stroke="#685240" stroke-width="2"><path d="M178 472h90v34h-90z"/><path d="M594 407h113v50H594z"/></g>
 <g fill="#5f795b" stroke="#52674b" stroke-width="2"><circle cx="675" cy="192" r="13"/><circle cx="673" cy="170" r="17"/><circle cx="869" cy="267" r="19"/><circle cx="889" cy="253" r="13"/><circle cx="382" cy="467" r="19"/><circle cx="355" cy="482" r="13"/></g>
 <path d="M402 305l17-13m-4 29 16-9m193 30 19-2m-6 27 16-1m182 54 16 8m-12-30 22 1" stroke="#e7c99b" opacity=".74" stroke-width="2" stroke-linecap="round"/>
+<!-- TM-ART-FINISH START -->
+<g aria-hidden="true" pointer-events="none" transform="scale(1.00000000 1.00000000)">
+<defs>
+ <radialGradient id="tm-scene-wash" cx=".43" cy=".42" r=".72"><stop stop-color="#f3d6aa" stop-opacity=".10"/><stop offset=".57" stop-color="#b4875c" stop-opacity=".035"/><stop offset="1" stop-color="#292e32" stop-opacity=".35"/></radialGradient>
+ <linearGradient id="tm-floor-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#292e32" stop-opacity="0"/><stop offset="1" stop-color="#292e32" stop-opacity=".34"/></linearGradient>
+ <pattern id="tm-paper-grain" width="17" height="14" patternUnits="userSpaceOnUse"><path d="M1 3h1m8 3h1m-6 5h2m7 1h1" stroke="#f3d6aa" stroke-opacity=".13" stroke-width=".55"/><path d="M4 6h1m11-4h1m-4 8h1" stroke="#292e32" stroke-opacity=".26" stroke-width=".55"/></pattern>
+</defs>
+<path d="M0 0h960v540H0z" fill="url(#tm-scene-wash)"/>
+<path d="M0 445h960v95H0z" fill="url(#tm-floor-shade)"/>
+<path d="M0 0h960v540H0z" fill="url(#tm-paper-grain)"/>
+<g opacity=".82"></g>
+<ellipse cx="305" cy="504" rx="1.11" ry="0.51" fill="#292e32" opacity="0.20"/><ellipse cx="292" cy="505" rx="1.41" ry="0.65" fill="#f3d6aa" opacity="0.40"/><ellipse cx="576" cy="505" rx="1.39" ry="0.64" fill="#292e32" opacity="0.20"/><ellipse cx="313" cy="506" rx="1.50" ry="0.69" fill="#292e32" opacity="0.40"/><ellipse cx="781" cy="521" rx="1.58" ry="0.72" fill="#292e32" opacity="0.30"/><ellipse cx="472" cy="528" rx="0.63" ry="0.29" fill="#292e32" opacity="0.40"/><ellipse cx="608" cy="521" rx="0.97" ry="0.45" fill="#f3d6aa" opacity="0.20"/><ellipse cx="528" cy="537" rx="0.53" ry="0.24" fill="#f3d6aa" opacity="0.40"/><ellipse cx="906" cy="435" rx="0.47" ry="0.21" fill="#292e32" opacity="0.30"/><ellipse cx="946" cy="511" rx="1.17" ry="0.54" fill="#f3d6aa" opacity="0.40"/><ellipse cx="779" cy="526" rx="1.28" ry="0.59" fill="#f3d6aa" opacity="0.30"/><ellipse cx="160" cy="417" rx="0.75" ry="0.34" fill="#292e32" opacity="0.40"/><ellipse cx="302" cy="517" rx="0.78" ry="0.36" fill="#292e32" opacity="0.30"/><ellipse cx="883" cy="524" rx="1.14" ry="0.53" fill="#f3d6aa" opacity="0.40"/><ellipse cx="753" cy="510" rx="1.29" ry="0.59" fill="#292e32" opacity="0.20"/><ellipse cx="880" cy="523" rx="0.76" ry="0.35" fill="#f3d6aa" opacity="0.30"/><ellipse cx="914" cy="535" rx="1.53" ry="0.70" fill="#f3d6aa" opacity="0.20"/><ellipse cx="94" cy="531" rx="0.55" ry="0.25" fill="#292e32" opacity="0.30"/><ellipse cx="70" cy="504" rx="1.13" ry="0.52" fill="#292e32" opacity="0.20"/><ellipse cx="874" cy="491" rx="0.86" ry="0.40" fill="#292e32" opacity="0.40"/><ellipse cx="580" cy="510" rx="0.72" ry="0.33" fill="#292e32" opacity="0.30"/><ellipse cx="442" cy="513" rx="1.32" ry="0.61" fill="#f3d6aa" opacity="0.30"/><ellipse cx="307" cy="512" rx="0.65" ry="0.30" fill="#292e32" opacity="0.40"/><ellipse cx="522" cy="504" rx="0.62" ry="0.28" fill="#f3d6aa" opacity="0.20"/><ellipse cx="922" cy="419" rx="1.41" ry="0.65" fill="#f3d6aa" opacity="0.40"/><ellipse cx="301" cy="531" rx="1.10" ry="0.51" fill="#292e32" opacity="0.20"/><ellipse cx="632" cy="503" rx="1.54" ry="0.71" fill="#f3d6aa" opacity="0.40"/><ellipse cx="936" cy="504" rx="1.03" ry="0.47" fill="#292e32" opacity="0.20"/><ellipse cx="905" cy="465" rx="1.46" ry="0.67" fill="#f3d6aa" opacity="0.30"/><ellipse cx="832" cy="523" rx="1.56" ry="0.72" fill="#292e32" opacity="0.40"/><ellipse cx="43" cy="446" rx="0.84" ry="0.39" fill="#292e32" opacity="0.30"/><ellipse cx="86" cy="454" rx="1.33" ry="0.61" fill="#292e32" opacity="0.20"/><ellipse cx="129" cy="508" rx="1.60" ry="0.74" fill="#f3d6aa" opacity="0.30"/><ellipse cx="94" cy="424" rx="0.99" ry="0.45" fill="#f3d6aa" opacity="0.40"/><ellipse cx="48" cy="520" rx="0.67" ry="0.31" fill="#292e32" opacity="0.40"/><ellipse cx="740" cy="531" rx="0.65" ry="0.30" fill="#f3d6aa" opacity="0.20"/>
+</g>
+<!-- TM-ART-FINISH END -->
+<!-- TM-MATERIALS START -->
+<g transform="scale(1.0000000 1.0000000)" pointer-events="none" aria-hidden="true">
+<path d="M0 0h960v540H0z" fill="url(#tm-key-light)"/>
+
+
+</g>
+<!-- TM-MATERIALS END -->
 </svg>
