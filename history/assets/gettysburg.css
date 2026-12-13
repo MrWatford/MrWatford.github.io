@@ -1,0 +1,32 @@
+.gettysburg-head{border-top:5px solid #9b7058}
+[data-field-walk="gettysburg"] .gw-stage{background:#aa9175}
+[data-field-walk="gettysburg"] .tm-npc>span{top:auto;bottom:90%}
+.gettysburg-invitation{display:none;pointer-events:none;position:absolute;z-index:6;left:var(--carry-x);top:var(--carry-y);width:clamp(16px,3.8%,36px);transform:translate(30%,-110%)}
+[data-carry="yes"] .gettysburg-invitation{display:block}
+.gettysburg-invitation svg{display:block;width:100%;filter:drop-shadow(0 1px 2px #47382e)}
+[data-field-walk="gettysburg"] .gw-cargo-note{background:var(--paper);border:1px solid #a68c65;padding:.4rem .65rem;border-radius:.55rem;width:max-content;max-width:100%}
+.gettysburg-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.85rem}
+.gettysburg-records article{padding:1rem;border:1px solid #a88b63;border-radius:.75rem;background:var(--paper)}
+.gd-room{border-top:5px solid #9b7058}.gd-room [hidden]{display:none!important}
+.gd-head{padding:.86rem 1rem;border-radius:.7rem;background:linear-gradient(130deg,#2c473d,#536856);color:#fff0cd;border:1px solid #b08a57;box-shadow:inset 0 0 0 3px #edcd9327}
+.gd-head :is(h2,p){color:inherit;margin:.12rem 0 .42rem}
+.gd-copies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.86rem 0}
+.gd-copy{margin:0;border:1px solid #ab8a60;border-radius:.72rem;overflow:hidden;background:#f2e5c9;color:#273b31}
+.gd-photo{display:grid;place-items:center;padding:.6rem;background:repeating-linear-gradient(0deg,#694c37,#80593d 18px,#6c4a35 19px,#815c45 21px)}
+.gd-photo img{display:block;width:auto;max-width:100%;height:clamp(225px,35vw,395px);object-fit:contain;box-shadow:0 .25rem .55rem #25170d9b}
+.gd-copy figcaption{display:grid;gap:.25rem;padding:.64rem .85rem}.gd-copy figcaption strong{font-size:1.07rem}
+.gd-console{padding:.9rem;background:var(--paper);border:1px solid #ac8d65;border-radius:.65rem}
+.gd-console h3{margin:.52rem 0}.gd-choices,.gd-progress{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+.gd-choices button{min-height:44px}.gd-progress progress{accent-color:#4b6d57;max-width:100%}
+.gd-snippets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:.5rem 0}
+.gd-snippets p{margin:0;padding:.48rem .65rem;border:1px solid #b18b5f;background:#f5e7c7;color:#3b332b;border-radius:.45rem}
+.gd-snippets p span{display:block;font-family:Georgia,serif;font-size:1.05rem}
+.gd-reading{margin-top:.72rem}.gd-reading summary{cursor:pointer}.gd-room :is(button,summary):focus-visible{outline:3px solid #9a6a3b;outline-offset:2px}
+@media(max-width:570px){.gd-copies{grid-template-columns:1fr}.gd-photo img{height:min(68vw,310px)}}
+.gettysburg-journal .gj-head{background:linear-gradient(130deg,#2e493f,#546956)}
+.gettysburg-journal .gj-route{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gettysburg-journal .gj-route li>a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);align-items:center;gap:.72rem;min-height:7rem;padding:.9rem}
+.gettysburg-journal .gj-step{top:.22rem;left:.35rem;min-width:1.6rem;min-height:1.6rem;font-size:.67rem}
+.gej-icon{display:grid;place-items:center;width:3.2rem;aspect-ratio:1;border-radius:.55rem;background:#365448;box-shadow:inset 0 0 0 2px #ad8d5e}
+.gej-icon svg{width:2.38rem;height:2.25rem}
+@media(max-width:580px){.gettysburg-journal .gj-route{grid-template-columns:1fr}}

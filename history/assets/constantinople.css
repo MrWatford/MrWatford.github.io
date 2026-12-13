@@ -1,0 +1,39 @@
+.constantinople-head{border-top:5px solid #9d775c}
+[data-field-walk="constantinople"] .gw-stage{background:#566960}
+[data-field-walk="constantinople"] .tm-npc>span{top:auto;bottom:90%}
+.constantinople-note{display:none;pointer-events:none;position:absolute;z-index:6;left:var(--carry-x);top:var(--carry-y);width:clamp(15px,3.8%,35px);transform:translate(25%,-110%)}
+[data-carry="yes"] .constantinople-note{display:block}
+.constantinople-note svg{display:block;width:100%;filter:drop-shadow(0 1px 2px #272525)}
+[data-field-walk="constantinople"] .gw-cargo-note{background:var(--paper);border:1px solid #a68c65;padding:.4rem .65rem;border-radius:.55rem;width:max-content;max-width:100%}
+.constantinople-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.85rem}
+.constantinople-records article{padding:1rem;border:1px solid #a88b63;border-radius:.75rem}
+.ca-room{border-top:5px solid #947044}
+.ca-intro{margin:.4rem 0 1rem}
+.ca-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start}
+.ca-frame{border:6px solid #62432f;border-radius:.9rem;overflow:hidden;color:#f9e9c4;background:#2d433b;box-shadow:0 .35rem .8rem #21180e32}
+.ca-era{padding:.7rem 1rem;font-weight:750;border-bottom:1px solid #b99459}
+.ca-art{display:block;width:100%;height:auto;aspect-ratio:760/416}
+.ca-art circle[data-ca-dot]{opacity:.72}
+.ca-art circle.ca-selected{opacity:1;fill:#ffe5a6;stroke:#65382a;stroke-width:5}
+.ca-frame p{margin:.55rem .8rem;font-size:.85rem}
+.ca-console{padding:1rem;background:#eee0be;color:#29382d;border:1px solid #9d7956;border-radius:.8rem}
+.ca-console h3{margin:0 0 .7rem}
+.ca-controls{display:flex;flex-wrap:wrap;gap:.4rem}
+.ca-frame .ca-controls{padding:.65rem .8rem 0}
+.ca-room [hidden]{display:none!important}
+.ca-room button{font:inherit;cursor:pointer;min-height:44px;padding:.4rem .65rem;border:1px solid #866d51;border-radius:.45rem;background:#fff3d7;color:#243a30;text-align:start}
+.ca-room button[aria-pressed=true]{background:#315347;color:#fff3d7;border-color:#a77a43}
+.ca-room button[aria-disabled=true]{cursor:default}
+.ca-room button:focus-visible,.ca-room summary:focus-visible{outline:3px solid #986126;outline-offset:2px}
+.ca-clue-text{min-height:3em;margin:.7rem 0}
+.ca-response{min-height:1.5em;font-weight:650;margin:.6rem 0}
+.ca-progress{display:flex;gap:.45rem .65rem;flex-wrap:wrap;align-items:center;margin:.65rem 0 .4rem}
+.ca-progress progress{accent-color:#315347;max-width:100%}
+.ca-guide{margin-top:.9rem}.ca-guide summary{cursor:pointer}
+@media(max-width:760px){.ca-layout{grid-template-columns:1fr}.ca-clue-text{min-height:0}}
+.constantinople-journal .gj-route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.constantinople-journal .gj-route li>a{position:relative;min-height:7.5rem;display:grid;grid-template-columns:3rem minmax(0,1fr);align-items:center;gap:.7rem;padding:1.05rem .9rem}
+.constantinople-journal .gj-route .gj-step{position:absolute;top:.25rem;left:.35rem;font-size:.65rem}
+.constantinople-journal .cj-pin{display:grid;place-items:center;width:3rem;aspect-ratio:1;border-radius:.5rem;background:#315347;color:#f3d79c;box-shadow:inset 0 0 0 2px #ab8a59}
+.constantinople-journal .cj-pin svg{width:2.1rem;height:2.1rem}
+@media(max-width:580px){.constantinople-journal .gj-route{grid-template-columns:minmax(0,1fr)}}
