@@ -1,0 +1,12 @@
+.article-shell .paul-hero h1{color:#fff0ce}
+.paul-map-section .br-map-grid{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+.paul-map-section .br-card-link{grid-template-columns:4rem minmax(0,1fr)}
+.paul-map-section .br-card-link img{min-height:54px}
+.paul-place .br-place-head img{width:clamp(64px,15vw,122px)}
+@media(max-width:735px){
+ .paul-map-section .br-map-grid{grid-template-columns:1fr}
+ .paul-map-section .br-stop-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .paul-map-section .br-card-link{grid-template-rows:auto}
+ .paul-map-section .br-card-link img{height:100%;border-right:1px solid #c8a26a;border-bottom:0}
+}
+@media(max-width:375px){.paul-map-section .br-card-link{grid-template-columns:3rem minmax(0,1fr)}}

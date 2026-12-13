@@ -1,0 +1,160 @@
+{
+  "records": [
+    {
+      "id": "catalan-atlas",
+      "title": "The Catalan Atlas",
+      "kind": "Map",
+      "date": "c. AD 1375",
+      "article": "mansa-musa-atlas",
+      "source": 0,
+      "description": "The BnF guide links to the original atlas and shows part of the sheet depicting the ruler of Mali.",
+      "prompt": "Find Mansa Musa and the gold he holds. Which part of that image is geography, and which is a statement about reputation?"
+    },
+    {
+      "id": "jikji-print",
+      "title": "Jikji: the surviving second volume",
+      "kind": "Printed book",
+      "date": "July 1377",
+      "article": "jikji",
+      "source": 0,
+      "description": "The BnF links to a digitized copy of the metal-type edition.",
+      "prompt": "Look for the colophon. What can a printer’s note tell you that you could not infer from the paper alone?"
+    },
+    {
+      "id": "gutenberg-folio",
+      "title": "A page from the Gutenberg Bible",
+      "kind": "Printed book",
+      "date": "c. AD 1455",
+      "article": "gutenberg-bible",
+      "source": 1,
+      "description": "The Library of Congress exhibition provides page images and a close look at type and decoration.",
+      "prompt": "Notice the printed columns and ornament. Which parts look repeated, and which look added by hand?"
+    },
+    {
+      "id": "king-james-folio",
+      "title": "The first King James Bible folio",
+      "kind": "Printed book",
+      "date": "AD 1611",
+      "article": "king-james-bible",
+      "source": 0,
+      "description": "The Library of Congress shows a folio and explains the material included alongside the English biblical text.",
+      "prompt": "Read the exhibition’s description. What did this printing give readers besides the text itself?"
+    },
+    {
+      "id": "magna-carta-1225",
+      "title": "Magna Carta reissued under Henry III",
+      "kind": "Charter or law",
+      "date": "AD 1225",
+      "article": "magna-carta",
+      "source": 0,
+      "description": "The UK National Archives teaching collection includes a transcript of the 1225 version. It is not the original 1215 agreement.",
+      "prompt": "Find a clause that limits what the king or his officials can do. Who is actually named or protected there?"
+    },
+    {
+      "id": "declaration-parchment",
+      "title": "The Declaration on parchment",
+      "kind": "Charter or law",
+      "date": "AD 1776",
+      "article": "declaration-of-independence",
+      "source": 0,
+      "description": "The National Archives presents the engrossed parchment and its transcript.",
+      "prompt": "Mark where the introduction gives way to grievances. How does the argument change once it names specific complaints?"
+    },
+    {
+      "id": "emancipation-order",
+      "title": "Emancipation Proclamation",
+      "kind": "Charter or law",
+      "date": "January 1, 1863",
+      "article": "thirteenth-amendment",
+      "source": 1,
+      "description": "The National Archives exhibits the wartime presidential proclamation and explains its stated jurisdiction.",
+      "prompt": "Find what places are named or exempted. How does the scope differ from a national constitutional amendment?"
+    },
+    {
+      "id": "thirteenth-amendment-text",
+      "title": "Thirteenth Amendment to the U.S. Constitution",
+      "kind": "Charter or law",
+      "date": "AD 1865",
+      "article": "thirteenth-amendment",
+      "source": 0,
+      "description": "The National Archives provides the resolution and constitutional text.",
+      "prompt": "In the first section, identify the prohibition and the exception separately. In the second, identify who enforces the amendment."
+    },
+    {
+      "id": "voting-rights-act-text",
+      "title": "Voting Rights Act of 1965",
+      "kind": "Charter or law",
+      "date": "August 6, 1965",
+      "article": "selma-to-montgomery",
+      "source": 1,
+      "description": "The National Archives links the signed law and a transcription.",
+      "prompt": "Find the definition of a test or device in the law. What evidence would tell you whether a particular practice counted?"
+    },
+    {
+      "id": "khipu-cords",
+      "title": "The Smithsonian’s Inka khipu",
+      "kind": "Non-written record",
+      "date": "AD 1425–1532",
+      "article": "inka-khipu",
+      "source": 0,
+      "description": "The Smithsonian shows an original cotton-and-dye khipu and describes administrative uses.",
+      "prompt": "Follow one pendant cord. Write down only features you can observe before you guess what information it records."
+    },
+    {
+      "id": "hiawatha-record",
+      "title": "The Onondaga Nation explains the Hiawatha Belt",
+      "kind": "Non-written record",
+      "date": "No exact year assigned",
+      "article": "hiawatha-belt",
+      "source": 0,
+      "description": "The nation explains how the design helps carry a founding account. The interpretation is the community’s, not a museum guess.",
+      "prompt": "Read what the central tree stands for. What would a reader miss if they saw its shape but did not hear the nation’s account?"
+    },
+    {
+      "id": "rhode-island-charter-record",
+      "title": "The Royal Charter of Rhode Island",
+      "kind": "Charter or law",
+      "date": "1663",
+      "article": "rhode-island-charter",
+      "source": 1,
+      "description": "The Rhode Island Department of State supplies an annotated transcription of the charter.",
+      "prompt": "Locate the freedom of conscience provision. What must a person do or avoid doing to remain under that protection?"
+    },
+    {
+      "id": "washington-1789-speech",
+      "title": "Washington’s first inaugural address",
+      "kind": "Speech",
+      "date": "April 30, 1789",
+      "article": "washington-first-inauguration",
+      "source": 0,
+      "description": "The National Archives provides the manuscript and transcription of Washington’s address to Congress.",
+      "prompt": "Which part of the address asks the new government or its leaders to take responsibility? Cite the passage you chose."
+    }
+  ],
+  "pairs": [
+    {
+      "title": "What changed between 1863 and 1865?",
+      "a": "emancipation-order",
+      "b": "thirteenth-amendment-text",
+      "prompt": "Compare who issued each document, what places it covered, and how it became effective. Use a line from each source to support your answer."
+    },
+    {
+      "title": "What does the object itself reveal?",
+      "a": "jikji-print",
+      "b": "gutenberg-folio",
+      "prompt": "Find one feature in the Korean volume or its production note, and one in the Gutenberg page. Explain why evidence of printing in one place does not prove where the method began."
+    },
+    {
+      "title": "Can a record survive without ink?",
+      "a": "khipu-cords",
+      "b": "hiawatha-record",
+      "prompt": "Compare what the museum can infer from knots with what the Onondaga Nation explains about its belt. Do not assume the two objects use the same system or have the same purpose."
+    },
+    {
+      "title": "What can a charter do that a speech cannot?",
+      "a": "rhode-island-charter-record",
+      "b": "washington-1789-speech",
+      "prompt": "Find a protection written into the charter and a responsibility discussed in the speech. Explain the difference between what a legal document establishes and what a speaker urges an audience to do. The documents come from different governments and times."
+    }
+  ]
+}

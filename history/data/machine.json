@@ -1,0 +1,477 @@
+[
+  {
+    "id": "cahokia",
+    "title": "Walk through Cahokia",
+    "era": "c. AD 1050–1150 · present-day Illinois",
+    "article": "cahokia-mounds",
+    "event": "cahokia-peak",
+    "place": "cahokia",
+    "sources": [
+      [
+        "National Park Service · Cahokia Mounds",
+        "https://home.nps.gov/articles/000/cahokia-mounds-state-historic-site-world-heritage-site.htm"
+      ],
+      [
+        "Cahokia Mounds State Historic Site · Site guide",
+        "https://cahokiamounds.org/explore/"
+      ],
+      [
+        "Cahokia Mounds State Historic Site · Monks Mound",
+        "https://cahokiamounds.org/mound/mound-38-monks-mound/"
+      ],
+      [
+        "Cahokia Mounds State Historic Site · Visitor map",
+        "https://cahokiamounds.org/wpress/wp-content/uploads/2015/09/Site-Brochure-8-13.pdf"
+      ]
+    ],
+    "stops": [
+      {
+        "id": "plaza",
+        "name": "Grand Plaza",
+        "x": 516,
+        "y": 361,
+        "lead": "Start in the open space. Why would a city set aside a large area without crowding it with buildings?",
+        "evidence": "The historic site identifies the Grand Plaza as a large open area at the center of Cahokia used for public gatherings. It lies south of Monks Mound.",
+        "limit": "Its outline here is simplified. The path, grass colors, and scene lighting are illustrations, not evidence of an exact day or event.",
+        "hint": "Look north toward the high terraces. Compare the space for gathering with the space set apart by height.",
+        "sources": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "mound",
+        "name": "Monks Mound",
+        "x": 523,
+        "y": 205,
+        "lead": "Look up at the terraced earthwork. The height changes how the plaza feels.",
+        "evidence": "Monks Mound is Cahokia’s largest mound. The surviving earthwork preserves layers of construction; its raised terraces are not natural hills.",
+        "limit": "The drawing conveys the raised levels. It does not reproduce an exact set of slopes, and it deliberately omits any conjectural summit building.",
+        "hint": "How do historians tell a built earthwork from a natural hill? Shape alone is not the whole answer; excavated layers matter.",
+        "sources": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "circle",
+        "name": "Woodhenge",
+        "x": 172,
+        "y": 260,
+        "lead": "Look west for the ring of posts. What can aligned posts tell us about how people watched the sky?",
+        "evidence": "Archaeologists found evidence of circles of wooden posts. Some posts align with sunrise around seasonal turning points. The modern reconstruction is based on archaeological traces, not surviving original posts.",
+        "limit": "The handful of posts in this symbol do not represent a measured count or exact astronomical alignment. Other proposed uses are not certain.",
+        "hint": "The shadows and spacing here are illustrative. What field observations could help test a sunrise alignment?",
+        "sources": [
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "id": "notebook",
+        "name": "Explorer notebook",
+        "x": 763,
+        "y": 376,
+        "lead": "Pause at the notebook to put the clues together.",
+        "evidence": "The mound, the open plaza, and the evidence for post circles point to distinct uses of space within a large Indigenous urban center.",
+        "limit": "This notebook is a modern learning tool, not a historical object found at Cahokia. The three places are not a complete map.",
+        "hint": "Find all three places, then explain which evidence supports planning for gatherings, construction, and observing the sky.",
+        "sources": [
+          0,
+          3
+        ]
+      }
+    ],
+    "name": "Cahokia",
+    "intro": "Follow the gold trail or choose your own route through a Mississippian city.",
+    "notice": "Interpretive 2D scene. Not to scale or a reconstruction of one exact moment. The trails, light, vegetation and notebook are design elements."
+  },
+  {
+    "id": "first-flight",
+    "name": "First Flights",
+    "title": "Step onto the Wright brothers’ flying field",
+    "era": "December 17, 1903 · Kill Devil Hills, North Carolina",
+    "intro": "Visit the camp and launching rail, inspect the first-flight photograph, and compare the four flights that changed aviation.",
+    "notice": "Illustrated 2D study scene, not to scale. Paths, building positions, and the aircraft silhouette are schematic. The dated photograph and recorded flight figures are separate primary and institutional evidence.",
+    "article": "wright-flyer",
+    "event": "wright-first-flights",
+    "place": "outer-banks",
+    "sources": [
+      [
+        "National Park Service · The 1903 Flyer",
+        "https://www.nps.gov/articles/wrightflyer.htm"
+      ],
+      [
+        "National Park Service · Four powered flights",
+        "https://www.nps.gov/places/3-four-powered-flights.htm"
+      ],
+      [
+        "Library of Congress · John T. Daniels’s photograph",
+        "https://www.loc.gov/pictures/item/00652085/"
+      ],
+      [
+        "National Park Service · The camp and first-flight site",
+        "https://home.nps.gov/articles/wright-brothers-national-memorial-site-of-the-first-controlled-powered-flight-teaching-with-historic-places.htm"
+      ]
+    ],
+    "stops": [
+      {
+        "id": "camp",
+        "name": "The camp",
+        "x": 189,
+        "y": 294,
+        "lead": "Before the flights, the brothers needed somewhere to build, repair, and live.",
+        "evidence": "The National Park Service documents two camp buildings: a shed for the flying machine and separate living quarters. The buildings at the memorial today are reconstructions.",
+        "limit": "The structures shown here are schematic and do not reproduce the historic dimensions or exact site layout.",
+        "hint": "Why was a separate work shed useful when the airplane could not simply be rolled into town?",
+        "sources": [
+          3
+        ]
+      },
+      {
+        "id": "rail",
+        "name": "Launching rail",
+        "x": 487,
+        "y": 295,
+        "lead": "Look for the long track below the aircraft.",
+        "evidence": "The Flyer started on a wheeled dolly that rolled along a launching rail. The rail supported the start on sandy ground. The aircraft had skids rather than landing wheels.",
+        "limit": "The drawing only shows where to look. It is not an engineering plan or a model of the flight.",
+        "hint": "How would sand affect a small rolling wheel? Why might a straight rail make the takeoff run more predictable?",
+        "sources": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "photo",
+        "name": "First-flight photograph",
+        "x": 754,
+        "y": 184,
+        "lead": "Look closely at the real photograph rather than the drawn airplane.",
+        "evidence": "John T. Daniels photographed the first flight. Orville piloted the Flyer while Wilbur was beside the aircraft. The first flight lasted 12 seconds and covered 120 feet.",
+        "limit": "One photograph captures one moment, not the entire flight. The time and distance come from records, not from measuring the photo.",
+        "hint": "Can you identify one detail that is visible in the photo and one fact you learned only from the accompanying record?",
+        "sources": [
+          1,
+          2
+        ],
+        "photo": {
+          "file": "wright-first-flight-1903.webp",
+          "alt": "Historic black-and-white photograph of the Wright Flyer just above its launch rail, with Orville aboard and Wilbur beside it.",
+          "credit": "John T. Daniels, December 17, 1903. Library of Congress, Wright Brothers Negatives, LC-DIG-ppprs-00626. No known restrictions on publication.",
+          "source": 2
+        }
+      },
+      {
+        "id": "flight-log",
+        "name": "Flight log",
+        "x": 747,
+        "y": 405,
+        "lead": "Compare the four recorded distances on the same scale.",
+        "evidence": "Each flight started from the same area. Orville made flights 1 and 3, and Wilbur made flights 2 and 4. The fourth covered the most distance: 852 feet in 59 seconds.",
+        "limit": "The bars compare distance, not altitude, flight paths, speed, or wind. The desk is a modern learning tool.",
+        "hint": "If a classmate says the Flyer only flew for 12 seconds that day, which two entries show why that statement is incomplete?",
+        "sources": [
+          1,
+          3
+        ]
+      }
+    ],
+    "log": [
+      [
+        "Orville",
+        120,
+        12
+      ],
+      [
+        "Wilbur",
+        175,
+        12
+      ],
+      [
+        "Orville",
+        200,
+        15
+      ],
+      [
+        "Wilbur",
+        852,
+        59
+      ]
+    ]
+  },
+  {
+    "id": "giza",
+    "name": "Giza",
+    "title": "Explore the Giza Plateau",
+    "era": "Old Kingdom · Fourth Dynasty · Egypt",
+    "intro": "Walk between the pyramids, find the Great Sphinx, and investigate a real archival photograph.",
+    "notice": "Illustrated study scene, not a survey or a reconstruction of one day. Distances, placements, light, and trails are schematic. The archival photograph is labeled separately.",
+    "article": "giza-plateau",
+    "event": "giza-great-pyramid",
+    "place": "giza",
+    "sources": [
+      [
+        "Egypt’s Ministry of Tourism and Antiquities · The Great Pyramid",
+        "https://egymonuments.gov.eg/monuments/the-great-pyramid/"
+      ],
+      [
+        "Egypt’s Ministry of Tourism and Antiquities · Pyramid Complex of Khafre",
+        "https://egymonuments.gov.eg/monuments/pyramid-complex-of-khafre-khefren/"
+      ],
+      [
+        "Egypt’s Ministry of Tourism and Antiquities · The Great Sphinx",
+        "https://egymonuments.gov.eg/monuments/the-great-sphinx/"
+      ],
+      [
+        "Library of Congress · Matson photograph: front view of the Sphinx",
+        "https://www.loc.gov/pictures/item/2019708729/"
+      ],
+      [
+        "Harvard University · Digital Giza · Introduction to Giza",
+        "https://giza.fas.harvard.edu/gizaintro/"
+      ]
+    ],
+    "stops": [
+      {
+        "id": "great-pyramid",
+        "name": "Khufu’s Great Pyramid",
+        "x": 215,
+        "y": 395,
+        "lead": "Look at the pyramid on the left of this drawing. What might the surface have looked like when new?",
+        "evidence": "Egypt’s antiquities ministry identifies this as Khufu’s tomb. A core of local limestone was once covered by finer limestone casing from Turah.",
+        "limit": "The lines here suggest stone courses. They do not show how the blocks were moved into place or reproduce the original exterior.",
+        "hint": "How would a smooth casing change the way light falls across the face?",
+        "sources": [
+          0,
+          4
+        ]
+      },
+      {
+        "id": "khafre",
+        "name": "Khafre’s pyramid",
+        "x": 466,
+        "y": 345,
+        "lead": "One pyramid can look taller even when its stone structure is shorter. Compare what is being measured.",
+        "evidence": "Khafre’s pyramid was built on higher ground than Khufu’s. Some of Khafre’s original limestone casing remains near the top.",
+        "limit": "The two pyramids are drawn at different apparent distances. Their heights in pixels cannot tell you their heights in meters.",
+        "hint": "Do you start measuring at the base of each pyramid or from a shared elevation? Those answer different questions.",
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sphinx",
+        "name": "Great Sphinx",
+        "x": 716,
+        "y": 403,
+        "lead": "Look for the lion’s body and the human head beside the pyramid complex.",
+        "evidence": "The Great Sphinx was carved from bedrock. Egypt’s antiquities ministry describes evidence pointing to Khafre’s reign. The attribution is an archaeological conclusion, not a signature on this drawing.",
+        "limit": "This silhouette does not reconstruct the original face, colors, or details that are no longer visible.",
+        "hint": "Which feature could you recognize from the outline alone? What would need archaeological evidence?",
+        "sources": [
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "id": "archive-desk",
+        "name": "Photograph desk",
+        "x": 881,
+        "y": 454,
+        "lead": "Look at the real Matson collection photograph. Find the Sphinx and both pyramids in the frame.",
+        "evidence": "The Library of Congress catalogs this as a front view with two pyramids in the background. A person also appears beside the monument, well after its construction.",
+        "limit": "This is evidence of what that camera saw, not a picture from the Old Kingdom. A photograph alone cannot tell us who ordered the monument or precisely when it was carved.",
+        "hint": "Why is it fair to count two pyramids in this photograph, but wrong to say there are only two at Giza?",
+        "sources": [
+          2,
+          3,
+          4
+        ],
+        "photo": {
+          "file": "giza-matson-17959.webp",
+          "width": 1024,
+          "height": 761,
+          "alt": "Black-and-white archival photo of the Sphinx from the front, with two pyramids behind it and a person at right.",
+          "credit": "Library of Congress, Eric and Edith Matson Photograph Collection, matpc 17959. No known restrictions on publication.",
+          "source": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "panama-locks",
+    "name": "Panama’s locks",
+    "title": "Panama: A Ship Goes Uphill",
+    "era": "Panama Canal · 1914 opening era",
+    "intro": "Walk along an illustrated lock site, then use a cross-section to see how rising water lifts a floating ship.",
+    "notice": "Teaching reconstruction inspired by the original Gatún locks. The artwork and chamber model are not to scale or operating instructions. The ship is illustrative, not a portrait of the SS Ancon.",
+    "article": "panama-canal",
+    "journey": "original-panama-locks",
+    "event": "panama-canal-opening",
+    "place": "panama-canal",
+    "sources": [
+      [
+        "Panama Canal Authority · Design of the original locks",
+        "https://pancanal.com/en/design-of-the-locks/"
+      ],
+      [
+        "Panama Canal Authority · Canal history and operation",
+        "https://pancanal.com/en/history-of-the-panama-canal/"
+      ],
+      [
+        "Panama Canal Authority · Culebra Cut",
+        "https://pancanal.com/en/culebra-cut/"
+      ]
+    ],
+    "stops": [
+      {
+        "id": "entry-wharf",
+        "name": "Lower approach",
+        "x": 205,
+        "y": 477,
+        "lead": "Start on the Atlantic side. A ship entering an upward lock chamber needs water at the same level on both sides of the open entrance.",
+        "evidence": "Gatún’s original locks lift vessels in three steps toward Gatún Lake.",
+        "limit": "The illustrated bank and ship do not document a specific 1914 crossing.",
+        "hint": "Why would a floating vessel be unable to sail straight into the higher lake?",
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "miter-gates",
+        "name": "Miter gates",
+        "x": 399,
+        "y": 420,
+        "lead": "The original gates meet in a wide V when closed. Shut gates separate waterways at different levels.",
+        "evidence": "Students can see why the chamber has to match the next water level before the next gate is opened.",
+        "limit": "This drawing does not show the original machinery, power supply, or real operating interlocks.",
+        "hint": "What changes first: the level of the water or the position of the ship’s hull relative to the water?",
+        "sources": [
+          0
+        ]
+      },
+      {
+        "id": "gravity-chamber",
+        "name": "Gravity chamber",
+        "x": 600,
+        "y": 348,
+        "lead": "Water can flow from a higher level through channels into the chamber. As the chamber fills, the vessel floats up with its surface.",
+        "evidence": "The original locks use gravity to move water. Separate vessels were not hoisted by a platform.",
+        "limit": "The activity below shows one chamber, not the entire canal or a timed operational model.",
+        "hint": "What would the ship do if the water were allowed to leave the chamber instead?",
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "lake-and-cut",
+        "name": "Beyond the locks",
+        "x": 811,
+        "y": 269,
+        "lead": "The original Gatún steps bring ships up to Gatún Lake, about 85 feet above sea level. Farther along, the Culebra Cut provides a channel through higher land.",
+        "evidence": "The original locks change the level of vessels; a cut clears a route through land. The canal opened in 1914.",
+        "limit": "The nearby horizon is an illustration, not a map of the whole journey or a portrayal of the later expansion.",
+        "hint": "Would making the water rise remove land blocking the route?",
+        "sources": [
+          0,
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mainz-print-shop",
+    "name": "Mainz Print Shop",
+    "title": "Mainz: A Page Comes Off the Press",
+    "era": "Mainz, Germany · Around 1455",
+    "intro": "Enter a printing workshop, follow a page from loose type to finished impression, and pull two copies of your own.",
+    "notice": "An illustrated teaching model, not a record of the shop’s exact layout or equipment. Your practice print is a modern label, not a Gutenberg Bible facsimile.",
+    "article": "gutenberg-bible",
+    "event": "gutenberg-printing",
+    "place": "mainz",
+    "sources": [
+      [
+        "Library of Congress · The Gutenberg Bible",
+        "https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html"
+      ],
+      [
+        "Library of Congress · Examine the Latin Bible",
+        "https://www.loc.gov/item/2021666734/"
+      ],
+      [
+        "Library of Congress · Explore the lettering and decoration",
+        "https://www.loc.gov/exhibits/bibles/interactives/gutenberg/text.html"
+      ],
+      [
+        "UNESCO · Jikji",
+        "https://www.unesco.org/en/memory-world/baegun-hwasang-chorok-buljo-jikji-simche-yojeol-volii-second-volume-anthology-great-buddhist-priests"
+      ]
+    ],
+    "stops": [
+      {
+        "id": "type-case",
+        "name": "Type case",
+        "x": 164,
+        "y": 292,
+        "lead": "Movable type uses separate pieces for letters and other marks. Put the pieces together to make a line; arrange them differently to make another.",
+        "evidence": "Gutenberg’s Bible was printed with movable metal type. A Korean book known as Jikji had already been printed with movable metal type in 1377.",
+        "limit": "This Mainz scene does not show the earliest use of movable metal type worldwide.",
+        "hint": "Why might a printer need several pieces for the same letter?",
+        "sources": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": "press-bed",
+        "name": "Press bed",
+        "x": 407,
+        "y": 322,
+        "lead": "The raised letter faces are inked. Pressing a sheet against those faces transfers the ink and reverses the image.",
+        "evidence": "A printed impression reads in the opposite direction from the inked type face. The same arrangement can be used for more than one impression.",
+        "limit": "The classroom press is a simplified model, not a claim about the dimensions or exact mechanism of Gutenberg’s press.",
+        "hint": "Look for the backwards letters at the press, then compare them to your printed copy.",
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "proof-bench",
+        "name": "Proof bench",
+        "x": 634,
+        "y": 293,
+        "lead": "A printer can keep using the same assembled type for more copies. The Library of Congress exhibition dates this Bible to about 1455.",
+        "evidence": "The Gutenberg Bible was made in Mainz. The copy in the Library of Congress Bible Collection is on vellum; the copies made on paper are not the same physical objects.",
+        "limit": "A digital scan can show the design and marks on a page, not the feel of its material.",
+        "hint": "Why would two copies have matching words but look a little different?",
+        "sources": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "finishing-desk",
+        "name": "Finishing desk",
+        "x": 848,
+        "y": 256,
+        "lead": "Printing the main text did not mean every mark was printed. Finishing work could include painting initials or adding headings by hand.",
+        "evidence": "The Library of Congress shows how printed blackletter text and hand-added decoration appear together. The book is in Latin, not the later English King James Version.",
+        "limit": "Decoration differs by copy; an illustrated initial on one page does not tell us how every copy looked.",
+        "hint": "In the real page viewer, find a repeated printed letter and a decorative initial. Which is easier to reproduce with the same type?",
+        "sources": [
+          0,
+          1,
+          2
+        ]
+      }
+    ]
+  }
+]

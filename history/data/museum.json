@@ -1,0 +1,459 @@
+[
+  {
+    "id": "benin-plaque",
+    "title": "A brass plaque from the Kingdom of Benin",
+    "article": "benin-brass-plaques",
+    "place": "benin-city",
+    "event": "benin-plaques-casting",
+    "date": "c. AD 1540–1570",
+    "maker": "Ìgùn Ẹ́rọ̀nwwọ̀n brass-casting guild artists (Edo peoples)",
+    "geography": "Court of Benin, in present-day Nigeria",
+    "material": "Brass",
+    "dimensions": "49.5 × 41.9 × 11.4 cm",
+    "accession": "1978.412.309",
+    "record": "https://www.metmuseum.org/art/collection/search/310752",
+    "rights": "https://www.metmuseum.org/hubs/open-access",
+    "credit": "The Metropolitan Museum of Art, Michael C. Rockefeller Memorial Collection, gift of Nelson A. Rockefeller, 1965",
+    "front": {
+      "file": "benin-plaque-front.webp",
+      "alt": "Front of the brass plaque, with a large central rider flanked by attendants of different sizes.",
+      "w": 1150,
+      "h": 1425,
+      "origin": "https://images.metmuseum.org/CRDImages/ao/original/DP295360.jpg"
+    },
+    "back": {
+      "file": "benin-plaque-back.webp",
+      "alt": "Reverse of the brass plaque, with recessed areas and several paper labels near the upper edge.",
+      "w": 1150,
+      "h": 1725,
+      "origin": "https://images.metmuseum.org/CRDImages/ao/original/1978.412.309_back.jpg"
+    },
+    "observations": [
+      {
+        "id": "king",
+        "side": "front",
+        "title": "The central ruler",
+        "x": 50,
+        "y": 34,
+        "alt": "Close-up of the central figure’s face, headwear, and jewelry.",
+        "observe": "One figure is larger than the others and occupies the center. Notice the stacked bands of his headwear and the broad ornament at his neck.",
+        "interpret": "The Met identifies the central figure as the ọ́bà, the king. In this composition, size and placement help tell the viewer who holds the highest rank."
+      },
+      {
+        "id": "attendants",
+        "side": "front",
+        "title": "Attendants at different scales",
+        "x": 24,
+        "y": 53,
+        "alt": "Close-up of two figures of different sizes on the left of the plaque.",
+        "observe": "Two figures beside the ruler are not drawn at the same scale. Compare their height and where they stand in the composition.",
+        "interpret": "The museum reads the differences in scale as signs of relative rank. That is an interpretation of how the artists organized the scene, not a measurement of anyone’s actual height."
+      },
+      {
+        "id": "horse",
+        "side": "front",
+        "title": "The horse below the rider",
+        "x": 49,
+        "y": 68,
+        "alt": "Close-up of a decorated horse’s head below the ruler, with the rider’s foot to its right.",
+        "observe": "Look under the ruler. The horse’s head, harness, and front legs are visible beneath him.",
+        "interpret": "That placement explains why the museum calls this an equestrian plaque. Equestrian means on horseback."
+      },
+      {
+        "id": "reverse",
+        "side": "back",
+        "title": "The reverse surface",
+        "x": 51,
+        "y": 42,
+        "alt": "Close-up of recesses and surface texture on the reverse of the plaque.",
+        "observe": "The back has recessed areas and a rougher surface. Its shape looks very different from the raised figures on the front.",
+        "interpret": "This photo helps you compare surfaces. It does not by itself explain every step of the casting process."
+      },
+      {
+        "id": "labels",
+        "side": "back",
+        "title": "Collection labels",
+        "x": 72,
+        "y": 20,
+        "alt": "Close-up of paper labels attached near the reverse’s top edge.",
+        "observe": "Paper labels stick to the upper part of the reverse. They are separate from the cast metal.",
+        "interpret": "Labels and accession records are clues to an object’s later history. A label alone cannot establish every place the object has been."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is the strongest visual clue that the central figure holds the highest rank?",
+        "options": [
+          "The figure is larger and occupies the center.",
+          "The plaque is made out of paper.",
+          "Every figure is shown at the same scale."
+        ],
+        "answer": 0,
+        "explanation": "The central figure’s larger scale and position support the museum’s interpretation about rank."
+      },
+      {
+        "prompt": "What can you confirm by looking at the reverse photograph?",
+        "options": [
+          "Exactly where the plaque was mounted.",
+          "The surface has recesses and separate paper labels.",
+          "The full sequence of owners since it was cast."
+        ],
+        "answer": 1,
+        "explanation": "Recesses and labels are visible. An exact mounting location or complete ownership history would require other records."
+      },
+      {
+        "prompt": "What does the date c. AD 1540–1570 describe?",
+        "options": [
+          "The year The Met received the gift.",
+          "An exact date for the people pictured.",
+          "The museum’s approximate date for the object."
+        ],
+        "answer": 2,
+        "explanation": "‘c.’ means circa, or about. The date range is an estimate for the object, not a precisely dated scene."
+      }
+    ],
+    "wing": "West Africa",
+    "exhibit": "The Court of Benin",
+    "summary": "Inspect real photos of both sides and compare how Edo artists showed the king and his attendants.",
+    "inquiry": "What can the size of a figure tell us about the way a ruler wanted to be seen?",
+    "labelTitle": "From a palace to a collection",
+    "context": "Plaques of this kind decorated the royal palace. The Met describes how objects from the palace were dispersed after Britain’s 1897 invasion of Benin City. The gift listed on this plaque’s credit line records a later transfer; by itself, it does not tell us every step in this particular object’s history.",
+    "mapLink": "Find Benin City on the atlas",
+    "articleLink": "Read the encyclopedia article",
+    "eventLink": "See this period on the timeline",
+    "notes": "Read all five photo notes",
+    "practice": "Compare the scale of the front figures with features on the reverse. What do the photographs show directly, and what would require a different source?"
+  },
+  {
+    "id": "grain-tablet",
+    "title": "A clay tablet that counted grain",
+    "wing": "Ancient World",
+    "exhibit": "Early writing in Mesopotamia",
+    "date": "c. 3100–2900 BC",
+    "maker": "Sumerian; individual writer unknown",
+    "geography": "Mesopotamia, probably Uruk (modern Warka, Iraq)",
+    "material": "Clay",
+    "dimensions": "4.7 × 6.5 × 2 cm",
+    "accession": "1988.433.2",
+    "record": "https://www.metmuseum.org/art/collection/search/327384",
+    "rights": "https://www.metmuseum.org/hubs/open-access",
+    "credit": "The Metropolitan Museum of Art. Purchase, Raymond and Beverly Sackler Gift, 1988",
+    "summary": "Look for early signs and number marks on a tablet that probably recorded grain.",
+    "inquiry": "How can marks on a piece of clay help historians understand what people kept track of?",
+    "labelTitle": "An early record, not a complete translation",
+    "context": "The Met dates this tablet to the Jemdet Nasr period and calls these early signs proto-cuneiform. Curators think the tablet recorded the movement of barley and emmer, a kind of wheat. Early texts like this often lack verbs, so the exact transactions remain uncertain. The catalog gives Uruk as the probable origin, not a confirmed findspot.",
+    "article": "code-of-hammurabi",
+    "articleLink": "Compare with Hammurabi’s much later inscription",
+    "notes": "Read all four photo notes",
+    "practice": "Point to a circular mark and a possible picture sign. How does The Met interpret the tablet, and what does it say remains uncertain?",
+    "front": {
+      "file": "grain-tablet-front.webp",
+      "alt": "The front of a clay tablet with circular impressions, picture signs, and dividing lines.",
+      "w": 1150,
+      "h": 850,
+      "origin": "https://images.metmuseum.org/CRDImages/an/original/DP297593.jpg"
+    },
+    "back": {
+      "file": "grain-tablet-back.webp",
+      "alt": "The reverse, with groups of different-sized circular impressions and marks separated by dividing lines.",
+      "w": 1150,
+      "h": 850,
+      "origin": "https://images.metmuseum.org/CRDImages/an/original/DP297601.jpg"
+    },
+    "observations": [
+      {
+        "id": "tablet-circles",
+        "side": "front",
+        "title": "Round impressions",
+        "x": 30,
+        "y": 20,
+        "alt": "Two small circular indentations on the tablet front.",
+        "observe": "Two round indentations sit next to one another near the upper edge. Other circular impressions nearby are larger.",
+        "interpret": "The Met identifies the circular impressions as numerical symbols. Counting the visible circles is not the same as reading the values they represent."
+      },
+      {
+        "id": "tablet-incisions",
+        "side": "front",
+        "title": "A picture-like sign",
+        "x": 38,
+        "y": 77,
+        "alt": "An incised sign with a central line and short diagonal strokes.",
+        "observe": "A long line has several angled strokes branching away from it. The incised strokes look different from the round depressions.",
+        "interpret": "The design resembles a plant. That resemblance alone is not enough to assign a grain type or translate the sign."
+      },
+      {
+        "id": "tablet-groups",
+        "side": "back",
+        "title": "Groups of marks",
+        "x": 47,
+        "y": 48,
+        "alt": "Grouped circular impressions in a section of the tablet reverse.",
+        "observe": "Several round indentations sit close together inside one area. Lines separate this group from neighboring marks.",
+        "interpret": "The separators and groups provide clues to how the record is organized. They do not by themselves establish who delivered the grain or where it went."
+      },
+      {
+        "id": "tablet-divisions",
+        "side": "back",
+        "title": "Space below the lines",
+        "x": 79,
+        "y": 79,
+        "alt": "A broad area near the lower right with fewer visible marks than the area above.",
+        "observe": "Below a horizontal line, a patch is relatively open compared with the groups of marks above it.",
+        "interpret": "The spacing helps us describe the layout. It cannot tell us on its own whether this area was intentionally left empty."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What can you observe directly in the photographs?",
+        "options": [
+          "The names of the people delivering grain.",
+          "Circular impressions and incised lines.",
+          "The exact amount of grain delivered."
+        ],
+        "answer": 1,
+        "explanation": "The marks themselves are visible. Names and quantities would require a reliable reading."
+      },
+      {
+        "prompt": "Which statement best reflects the museum’s interpretation?",
+        "options": [
+          "The tablet probably recorded grain; the exact transactions are uncertain.",
+          "The signs tell us exactly what happened to each shipment.",
+          "The tablet was a set of laws carved on stone."
+        ],
+        "answer": 0,
+        "explanation": "The Met connects the tablet to barley and emmer, but describes limits to an exact interpretation."
+      },
+      {
+        "prompt": "How should you describe Uruk when explaining where the tablet came from?",
+        "options": [
+          "The tablet gives a street address in Uruk.",
+          "The photo confirms the excavation site.",
+          "The museum lists Uruk as the probable origin."
+        ],
+        "answer": 2,
+        "explanation": "Probably communicates the difference between a proposed place and a confirmed findspot."
+      }
+    ]
+  },
+  {
+    "id": "barley-receipt",
+    "title": "A Babylonian receipt for barley",
+    "wing": "Ancient World",
+    "exhibit": "Ancient World Gallery",
+    "summary": "Inspect the wedge-shaped marks on a clay receipt from the Neo-Babylonian period.",
+    "article": "uruk-grain-tablet",
+    "articleLink": "Read about the earlier grain account",
+    "inquiry": "Before paper receipts, how did a small clay tablet record a transaction?",
+    "date": "c. 557 BC",
+    "maker": "Babylonian; individual writer unknown",
+    "geography": "Mesopotamia, probably Babylon (modern Hillah, Iraq)",
+    "material": "Clay",
+    "dimensions": "3.5 × 5.3 × 1.6 cm",
+    "accession": "86.11.207",
+    "record": "https://www.metmuseum.org/art/collection/search/321785",
+    "credit": "The Metropolitan Museum of Art. Purchase, 1886",
+    "rights": "https://www.metmuseum.org/hubs/open-access",
+    "labelTitle": "An archive record from a later city",
+    "context": "The Met catalogs this object as a barley receipt from the Esagilaya archive, dated to the Neo-Babylonian period. Babylon is the probable origin, not a confirmed findspot. This is a different object from the earlier Sumerian grain account in the gallery, and the two were not records of the same transaction.",
+    "notes": "Read all three photo notes",
+    "practice": "Describe a wedge-like impression. What can you say by looking at it, and what do you know only because you read the museum label?",
+    "internalLink": [
+      "ancient-world.html",
+      "Compare the two clay tablets"
+    ],
+    "front": {
+      "file": "barley-receipt-front.webp",
+      "alt": "Black-and-white photograph of an ancient Babylonian tablet with rows of cuneiform marks and a roughened upper-left area.",
+      "w": 800,
+      "h": 552,
+      "origin": "https://images.metmuseum.org/CRDImages/an/original/ME86_11_207.jpg"
+    },
+    "observations": [
+      {
+        "id": "receipt-wedges",
+        "side": "front",
+        "title": "Wedge-shaped strokes",
+        "x": 58,
+        "y": 51,
+        "alt": "A close-up of wedge-like impressions in the tablet’s inscribed surface.",
+        "observe": "Some marks widen at one end and narrow at the other. Several strokes appear close together.",
+        "interpret": "The marks are characteristic of cuneiform. Recognizing the shape of a wedge is not the same as reading a sign or translating the receipt."
+      },
+      {
+        "id": "receipt-rows",
+        "side": "front",
+        "title": "Marks arranged in rows",
+        "x": 61,
+        "y": 77,
+        "alt": "Bands of cuneiform marks across the lower part of the tablet.",
+        "observe": "Many marks run in roughly horizontal groups. Compare their small size with the tablet as a whole.",
+        "interpret": "The rows help a reader follow the inscription, but they do not tell us on their own which words or numbers appear in it."
+      },
+      {
+        "id": "receipt-surface",
+        "side": "front",
+        "title": "A worn patch",
+        "x": 28,
+        "y": 23,
+        "alt": "Rough, uneven clay on the upper left of the tablet.",
+        "observe": "The upper-left area appears rougher and less clearly marked than the rows below it.",
+        "interpret": "The photograph does not tell us when the surface changed. Curators use records and careful drawing or imaging to investigate hard-to-see details."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What can you identify by looking at the photograph alone?",
+        "options": [
+          "The name of the person who received the barley.",
+          "Groups of small marks, some with wedge-shaped ends.",
+          "The exact site where the tablet was found."
+        ],
+        "answer": 1,
+        "explanation": "The shape and arrangement of marks are visible. Names and findspots require other evidence."
+      },
+      {
+        "prompt": "How does the museum describe the tablet’s purpose?",
+        "options": [
+          "A receipt for barley.",
+          "A letter written on paper.",
+          "A law carved for palace visitors."
+        ],
+        "answer": 0,
+        "explanation": "The Met’s catalog identifies the tablet as a Neo-Babylonian receipt for barley."
+      },
+      {
+        "prompt": "Which statement is supported by the comparison with the earlier Sumerian tablet?",
+        "options": [
+          "The two were written by the same person.",
+          "Both were made in about 557 BC.",
+          "Both concern grain but come from widely separated periods."
+        ],
+        "answer": 2,
+        "explanation": "The Sumerian account dates to about 3100–2900 BC. This Babylonian receipt is roughly 557 BC."
+      }
+    ]
+  },
+  {
+    "id": "idia-pendant",
+    "title": "The pendant mask of Queen Mother Idia",
+    "wing": "West Africa",
+    "exhibit": "Benin Court Gallery",
+    "summary": "Study the carving, inlays, and profile of a pendant believed to honor the Queen Mother.",
+    "article": "idia-pendant-mask",
+    "articleLink": "Read about Queen Mother Idia",
+    "inquiry": "How did Edo artists make a portrait pendant different from a palace plaque?",
+    "date": "16th century AD",
+    "maker": "Ìgbèsànmwà ivory- and wood-carving guild artists (Edo peoples)",
+    "geography": "Court of Benin, in present-day Nigeria",
+    "material": "Ivory with iron, brass, coal, and traces of iron oxides",
+    "dimensions": "23.8 × 12.7 × 6.4 cm",
+    "accession": "1978.412.323",
+    "record": "https://www.metmuseum.org/art/collection/search/318622",
+    "credit": "The Metropolitan Museum of Art, Michael C. Rockefeller Memorial Collection, gift of Nelson A. Rockefeller, 1972",
+    "rights": "https://www.metmuseum.org/hubs/open-access",
+    "labelTitle": "A royal pendant with a documented journey",
+    "context": "The Met describes this as a royal pendant believed to have been made for King Esigie to honor his mother, Idia. The Met’s published provenance records its removal from the royal palace by Sir Ralph Moor after the British invasion in 1897. The later museum gift does not describe or undo that removal.",
+    "supplement": [
+      "https://resources.metmuseum.org/resources/metpublications/pdf/The_African_Origin_of_Civilization.pdf#page=45",
+      "Read The Met’s published provenance"
+    ],
+    "notes": "Read all four photo notes",
+    "practice": "Compare the shape of the face in the front and side photos. Which facts about the pendant require the museum label or another source?",
+    "internalLink": [
+      "benin-court.html",
+      "Compare Idia and the palace plaque"
+    ],
+    "place": "benin-city",
+    "mapLink": "Find Benin City on the atlas",
+    "observations": [
+      {
+        "id": "idia-tiara",
+        "side": "front",
+        "title": "Figures in the openwork crown",
+        "x": 49,
+        "y": 21,
+        "alt": "A detail of the crown, with a row of alternating small carved forms.",
+        "observe": "Some of the small shapes look like faces; others are elongated. Open spaces separate the figures.",
+        "interpret": "The Met identifies Portuguese merchants and stylized mudfish. Those identifications come from the museum’s study of the motifs, not from a name carved beside each figure."
+      },
+      {
+        "id": "idia-inlay",
+        "side": "front",
+        "title": "Inlaid metal on the forehead",
+        "x": 49,
+        "y": 44,
+        "alt": "Dark marks in the center of the forehead just above the eyes.",
+        "observe": "Two dark, roughly parallel bands appear just above the eyebrows. They contrast with the pale carved surface.",
+        "interpret": "The Met identifies the bands as inlaid metal. The contrasting materials are a design feature; the photograph alone cannot tell us the exact alloy."
+      },
+      {
+        "id": "idia-collar",
+        "side": "front",
+        "title": "Carving around the lower edge",
+        "x": 61,
+        "y": 83,
+        "alt": "Openwork figures curve below the chin along the pendant’s lower edge.",
+        "observe": "A carved border frames the chin, with small separated forms and open spaces.",
+        "interpret": "The museum identifies Portuguese figures in the openwork decoration. This is part of a court artwork, not a group portrait that documents the identity of individual visitors."
+      },
+      {
+        "id": "idia-profile",
+        "side": "back",
+        "title": "How far the face projects",
+        "x": 55,
+        "y": 63,
+        "alt": "A side detail showing the nose and mouth projecting beyond the rear edge.",
+        "observe": "The face projects outward from the back edge; the profile makes the depth easier to see than the front photograph does.",
+        "interpret": "The two photos show different aspects of the same object. The official label gives its depth as 6.4 cm."
+      }
+    ],
+    "front": {
+      "file": "idia-pendant-front.webp",
+      "w": 1150,
+      "h": 1551,
+      "label": "Front",
+      "alt": "A front photograph of the ivory pendant, showing carved figures around the top and lower edge.",
+      "origin": "https://images.metmuseum.org/CRDImages/ao/original/DP231460.jpg"
+    },
+    "back": {
+      "file": "idia-pendant-profile.webp",
+      "w": 1150,
+      "h": 1533,
+      "label": "Side profile",
+      "alt": "A side photograph showing the carved face in profile and the depth of the pendant.",
+      "origin": "https://images.metmuseum.org/CRDImages/ao/original/DP242941.jpg"
+    },
+    "questions": [
+      {
+        "prompt": "Which observation is easier to make from the side photograph?",
+        "options": [
+          "Exactly when the pendant was worn.",
+          "How far the carved face projects.",
+          "The names of every carved figure."
+        ],
+        "answer": 1,
+        "explanation": "The side view shows depth. It cannot establish a date for use or identify the figures."
+      },
+      {
+        "prompt": "What does the museum say about the pendant’s purpose?",
+        "options": [
+          "It was likely made to honor Queen Mother Idia.",
+          "It was an account of grain shipments.",
+          "It was a large plaque fixed to a palace pillar."
+        ],
+        "answer": 0,
+        "explanation": "The Met describes this object as a royal pendant believed to honor Idia."
+      },
+      {
+        "prompt": "What does the Met’s gift credit tell you?",
+        "options": [
+          "Who first carved the object.",
+          "Every place the object was kept before the gift.",
+          "A later transfer to the collection, not the whole ownership history."
+        ],
+        "answer": 2,
+        "explanation": "The credit line is one part of a longer provenance record. Earlier removal from the palace is documented separately."
+      }
+    ]
+  }
+]

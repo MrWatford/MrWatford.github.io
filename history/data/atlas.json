@@ -1,0 +1,346 @@
+{
+  "regions": [
+    [
+      "north-america",
+      "North America",
+      [
+        -121,
+        54,
+        -62,
+        23
+      ]
+    ],
+    [
+      "central-america",
+      "Central America",
+      [
+        -102,
+        23,
+        -70,
+        4
+      ]
+    ],
+    [
+      "south-america",
+      "South America",
+      [
+        -91,
+        14,
+        -34,
+        -58
+      ]
+    ],
+    [
+      "west-africa",
+      "West Africa",
+      [
+        -22,
+        24,
+        19,
+        -3
+      ]
+    ],
+    [
+      "near-east",
+      "Egypt & the ancient Near East",
+      [
+        20,
+        42,
+        56,
+        21
+      ]
+    ],
+    [
+      "europe",
+      "Europe",
+      [
+        -20,
+        62,
+        29,
+        38
+      ]
+    ],
+    [
+      "east-asia",
+      "East Asia",
+      [
+        97,
+        57,
+        150,
+        14
+      ]
+    ]
+  ],
+  "places": [
+    {
+      "id": "africatown-mobile",
+      "title": "Africatown",
+      "label": "Mobile, Alabama",
+      "region": "north-america",
+      "lat": 30.74,
+      "lon": -88.08,
+      "date": "After the Civil War",
+      "kind": "Community",
+      "summary": "Descendants and survivors of the Clotilda are central to this community’s history. The pin represents the historic district area in Mobile, not an individual residence.",
+      "article": "africatown",
+      "event": null,
+      "source": "National Park Service · Africatown Historic District",
+      "url": "https://npgallery.nps.gov/AssetDetail/NRIS/12000990"
+    },
+    {
+      "id": "selma-bridge",
+      "title": "Edmund Pettus Bridge",
+      "label": "Selma, Alabama",
+      "region": "north-america",
+      "lat": 32.41,
+      "lon": -87.02,
+      "date": "March 1965",
+      "kind": "Landmark",
+      "summary": "This crossing forms part of the historic route connecting Selma and Montgomery. Follow the trail record to see how local organizing and public protest fit together.",
+      "article": "selma-to-montgomery",
+      "event": "selma-montgomery-final",
+      "source": "National Park Service · Edmund Pettus Bridge",
+      "url": "https://www.nps.gov/places/alabama-the-edmund-pettus-bridge.htm"
+    },
+    {
+      "id": "cahokia",
+      "title": "Cahokia Mounds",
+      "label": "Collinsville, Illinois",
+      "region": "north-america",
+      "lat": 38.66,
+      "lon": -90.06,
+      "date": "c. AD 1050–1150 (urban peak)",
+      "kind": "Archaeology",
+      "summary": "Monks Mound is one part of a larger Mississippian city. The point marks the historic site, not the limits of the original settlement.",
+      "article": "cahokia-mounds",
+      "event": "cahokia-peak",
+      "source": "UNESCO · Cahokia Mounds map",
+      "url": "https://whc.unesco.org/en/list/198/maps/"
+    },
+    {
+      "id": "mesa-verde",
+      "title": "Cliff Palace",
+      "label": "Mesa Verde, Colorado",
+      "region": "north-america",
+      "lat": 37.17,
+      "lon": -108.47,
+      "date": "c. AD 1190–1280",
+      "kind": "Archaeology",
+      "summary": "This cliff alcove preserves a community built by Ancestral Pueblo people. Follow the park source to distinguish Cliff Palace from other Mesa Verde dwellings.",
+      "article": "cliff-palace",
+      "event": "cliff-palace-building",
+      "source": "National Park Service · Cliff Palace View",
+      "url": "https://www.nps.gov/places/cliff-palace-view.htm"
+    },
+    {
+      "id": "outer-banks",
+      "title": "Wright Brothers National Memorial",
+      "label": "Kill Devil Hills, North Carolina",
+      "region": "north-america",
+      "lat": 36.02,
+      "lon": -75.67,
+      "date": "December 17, 1903",
+      "kind": "Landmark",
+      "summary": "This memorial preserves the setting for the first powered flights of the Wright Flyer. The point represents the memorial area, not the route of any one flight.",
+      "article": "wright-flyer",
+      "event": "wright-first-flights",
+      "source": "National Park Service · Directions and location",
+      "url": "https://home.nps.gov/wrbr/planyourvisit/directions.htm"
+    },
+    {
+      "id": "philadelphia",
+      "title": "Independence Hall",
+      "label": "Philadelphia, Pennsylvania",
+      "region": "north-america",
+      "lat": 39.95,
+      "lon": -75.15,
+      "date": "July 1776",
+      "kind": "Landmark",
+      "summary": "The site helps place the adoption of the Declaration. Its location does not tell us that every signing and vote took place on the same date.",
+      "article": "declaration-of-independence",
+      "event": "declaration-text",
+      "source": "National Park Service · Independence Hall",
+      "url": "https://home.nps.gov/places/000/independence-hall.htm"
+    },
+    {
+      "id": "panama-canal",
+      "title": "Panama Canal",
+      "label": "Panama, Central America",
+      "region": "central-america",
+      "lat": 8.98,
+      "lon": -79.59,
+      "date": "August 15, 1914",
+      "kind": "Landmark",
+      "summary": "The marker near the Pacific-side locks stands for the canal corridor. It is not a map of the canal’s full length or its historical boundaries.",
+      "article": "panama-canal",
+      "event": "panama-canal-opening",
+      "source": "Panama Canal Authority · Official opening",
+      "url": "https://pancanal.com/en/end-of-the-construction/"
+    },
+    {
+      "id": "machu-picchu-site",
+      "title": "Machu Picchu",
+      "label": "Cusco region, Peru",
+      "region": "south-america",
+      "lat": -13.16,
+      "lon": -72.54,
+      "date": "15th century",
+      "kind": "Archaeology",
+      "summary": "Inka terraces and buildings rise along a steep ridge. The location marks the archaeological complex, not the full sanctuary boundary.",
+      "article": "machu-picchu",
+      "event": "machu-picchu-construction",
+      "source": "UNESCO · Historic Sanctuary of Machu Picchu maps",
+      "url": "https://whc.unesco.org/en/list/274/maps/"
+    },
+    {
+      "id": "nasca-palpa",
+      "title": "Nasca and Palpa",
+      "label": "Southern coast of Peru",
+      "region": "south-america",
+      "lat": -14.72,
+      "lon": -75.13,
+      "date": "c. 500 BC–AD 500",
+      "kind": "Archaeology",
+      "summary": "The geoglyphs spread across a broad desert area. The point is a reference for that area, not a specific drawing or a date for every figure.",
+      "article": "nasca-lines",
+      "event": "nasca-geoglyph-period",
+      "source": "UNESCO · Lines and Geoglyphs of Nasca and Palpa maps",
+      "url": "https://whc.unesco.org/en/list/0700/maps/"
+    },
+    {
+      "id": "djenne",
+      "title": "Djenné",
+      "label": "Inland Niger Delta, Mali",
+      "region": "west-africa",
+      "lat": 13.91,
+      "lon": -4.56,
+      "date": "Rebuilt AD 1906–1907 (mosque)",
+      "kind": "Community",
+      "summary": "The historic town includes the Great Mosque and earthen buildings. The date refers to the current mosque’s reconstruction, not the town’s founding.",
+      "article": "great-mosque-djenne",
+      "event": "djenne-rebuilding",
+      "source": "UNESCO · Old Towns of Djenné maps",
+      "url": "https://whc.unesco.org/en/list/0116/maps/"
+    },
+    {
+      "id": "benin-city",
+      "title": "Benin City",
+      "label": "Edo State, Nigeria",
+      "region": "west-africa",
+      "lat": 6.34,
+      "lon": 5.62,
+      "date": "16th–17th centuries (palace plaques)",
+      "kind": "Community",
+      "summary": "The historic royal court was in what is now Nigeria. Locate it separately from the modern Republic of Benin, farther west.",
+      "article": "benin-brass-plaques",
+      "event": "benin-plaques-casting",
+      "source": "The Metropolitan Museum of Art · Edo court plaque",
+      "url": "https://www.metmuseum.org/art/collection/search/310752"
+    },
+    {
+      "id": "rashid",
+      "title": "Rashid (Rosetta)",
+      "label": "Nile Delta, Egypt",
+      "region": "near-east",
+      "lat": 31.4,
+      "lon": 30.42,
+      "date": "1799 (modern find)",
+      "kind": "Archaeology",
+      "summary": "The Rosetta Stone was found near this town. The marker is for the find area, not the ancient setting of the decree or the stone’s current location.",
+      "article": "rosetta-stone",
+      "event": "rosetta-rediscovery",
+      "source": "British Museum · Hieroglyphs exhibition guide",
+      "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf"
+    },
+    {
+      "id": "susa",
+      "title": "Susa (Shush)",
+      "label": "Khuzestan, Iran",
+      "region": "near-east",
+      "lat": 32.19,
+      "lon": 48.25,
+      "date": "1901–1902 (excavation of stele)",
+      "kind": "Archaeology",
+      "summary": "The stele of Hammurabi was found at Susa; it was made in Mesopotamia. The map deliberately marks the findspot, not Babylon.",
+      "article": "code-of-hammurabi",
+      "event": null,
+      "source": "UNESCO · Susa maps",
+      "url": "https://whc.unesco.org/en/list/1455/maps/"
+    },
+    {
+      "id": "qumran",
+      "title": "Qumran",
+      "label": "Northwestern shore of the Dead Sea",
+      "region": "near-east",
+      "lat": 31.74,
+      "lon": 35.46,
+      "date": "1947 (modern discovery)",
+      "kind": "Archaeology",
+      "summary": "Early Dead Sea Scroll discoveries were made in caves near Qumran. The point identifies the locality, not an individual cave entrance.",
+      "article": "great-isaiah-scroll",
+      "event": "isaiah-discovery",
+      "source": "Library of Congress · Scrolls from the Dead Sea",
+      "url": "https://loc.gov/exhibits/scrolls/intr.html"
+    },
+    {
+      "id": "mainz",
+      "title": "Mainz",
+      "label": "Rhineland-Palatinate, Germany",
+      "region": "europe",
+      "lat": 50,
+      "lon": 8.27,
+      "date": "c. AD 1455",
+      "kind": "Print and ideas",
+      "summary": "The Gutenberg Bible was printed in this city. The marker identifies Mainz, not a claim about the precise location of a workshop.",
+      "article": "gutenberg-bible",
+      "event": "gutenberg-printing",
+      "source": "Library of Congress · The Gutenberg Bible",
+      "url": "https://loc.gov/exhibits/bibles/the-gutenberg-bible.html"
+    },
+    {
+      "id": "london",
+      "title": "London",
+      "label": "England",
+      "region": "europe",
+      "lat": 51.51,
+      "lon": -0.13,
+      "date": "AD 1611",
+      "kind": "Print and ideas",
+      "summary": "Robert Barker printed the first edition of the King James Bible in London. The map marks the city, not Barker’s building.",
+      "article": "king-james-bible",
+      "event": "king-james-publication",
+      "source": "Library of Congress · The King James Bible folio",
+      "url": "https://www.loc.gov/exhibits/bibles/interactives/more/other12.html"
+    },
+    {
+      "id": "cheongju",
+      "title": "Cheongju",
+      "label": "Republic of Korea",
+      "region": "east-asia",
+      "lat": 36.64,
+      "lon": 127.49,
+      "date": "July 1377",
+      "kind": "Print and ideas",
+      "summary": "The metal-type edition of Jikji was printed at Heungdeok-sa temple in Cheongju. The marker is a city-level location.",
+      "article": "jikji",
+      "event": "jikji-printing",
+      "source": "Bibliothèque nationale de France · Jikji",
+      "url": "https://www.bnf.fr/en/jikji-treasure-world-printing"
+    },
+    {
+      "id": "giza",
+      "title": "Giza Plateau",
+      "label": "Giza, Egypt",
+      "region": "near-east",
+      "lat": 29.97536,
+      "lon": 31.14004,
+      "date": "Fourth Dynasty (main pyramids)",
+      "kind": "Archaeology",
+      "summary": "This reference marker locates the monument area. It does not show the limits of the ancient cemetery or the path in the illustrated Time Machine.",
+      "article": "giza-plateau",
+      "event": "giza-great-pyramid",
+      "source": "Smithsonian · Eliot Elisofon Photographic Archives, Egypt guide",
+      "url": "https://sirismm.si.edu/EADpdfs/EEPA.1985-014.pdf#page=1602"
+    }
+  ]
+}

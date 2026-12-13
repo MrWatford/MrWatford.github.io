@@ -1,0 +1,86 @@
+[
+  {
+    "id":"mobile-bay-map-study",
+    "title":"What can an old map prove?",
+    "topic":"Mobile Bay · Map evidence",
+    "minutes":10,
+    "art":"assets/mobile-bay/1851-entrance.webp",
+    "alt":"The 1851 Mobile Bay entrance chart",
+    "credit":"1851 U.S. Coast Survey chart · Hargrett Library, University of Georgia.",
+    "question":"Can two maps show the same place without giving you the same information?",
+    "steps":[
+      {"label":"Look","minutes":3,"body":"Open Chart and Coast. Locate Dauphin Island and the bay entrance on both maps. Describe one feature you see without explaining it yet.","link":"maps/mobile-bay.html#chart-pair","linkText":"Open the two maps"},
+      {"label":"Check","minutes":4,"body":"Try the chart clues in Map Detective. Find one kind of information the old chart shows that the modern outline does not.","link":"discovery/map-detective.html","linkText":"Try Map Detective"},
+      {"label":"Explain","minutes":3,"body":"Use the two maps to support one claim. Then name one thing you would need another map or survey to find out."}
+    ],
+    "frame":"The 1851 chart shows … The modern outline shows … I cannot tell whether …",
+    "check":"I named one detail from each map and explained one limit.",
+    "safety":"These maps are for historical study, not for navigation."
+  },
+  {
+    "id":"three-declaration-dates",
+    "title":"Did it all happen on July 4?",
+    "topic":"United States · Reading dates",
+    "minutes":10,
+    "art":"assets/room-art/detective-case.svg",
+    "alt":"",
+    "credit":"Illustration for the Declaration evidence activity; not a document scan.",
+    "question":"Why do the vote, adoption, and signing need different dates in a museum label?",
+    "steps":[
+      {"label":"Look","minutes":3,"body":"Find the Declaration records in the timeline. Write the date of the vote, the date the text was adopted, and the date most delegates signed the parchment.","link":"timeline.html#timeline-guide","linkText":"Open the timeline date guide"},
+      {"label":"Check","minutes":4,"body":"Use Declaration Detective to match a source to each date. Notice which source backs up each action, not just which date sounds familiar.","link":"discovery/declaration-dates.html","linkText":"Open Declaration Detective"},
+      {"label":"Explain","minutes":3,"body":"Write a two-sentence museum label correcting the claim that every delegate signed on July 4. Name at least one record you used."}
+    ],
+    "frame":"Congress voted on … It adopted the text on … Most delegates signed on …",
+    "check":"I paired the right action with each date and named a source.",
+    "safety":"Use “most delegates” when describing the August signing, not “all.”"
+  },
+  {
+    "id":"compare-emancipation-sources",
+    "title":"What changed from 1863 to 1865?",
+    "topic":"United States · Comparing documents",
+    "minutes":12,
+    "art":"assets/sources/proclamation-nara-299998.webp",
+    "alt":"First page of the Emancipation Proclamation",
+    "credit":"National Archives · Emancipation Proclamation, 299998.",
+    "question":"How do the Emancipation Proclamation and the Thirteenth Amendment differ in scope?",
+    "steps":[
+      {"label":"Look","minutes":3,"body":"Open the Evidence Desk’s starting pair. Identify which source is a presidential proclamation and which scan shows Congress proposing a constitutional amendment.","link":"reading-room.html#compare-desk","linkText":"Open the Evidence Desk"},
+      {"label":"Check","minutes":5,"body":"Open both National Archives transcripts from the desk. Find a place named or exempted in the proclamation. In the amendment, identify the general prohibition and its stated exception.","link":"articles/thirteenth-amendment.html","linkText":"Read the historical context"},
+      {"label":"Explain","minutes":4,"body":"Write two or three sentences explaining how the documents differ in scope. Cite one clause or detail from each source to support your answer."}
+    ],
+    "frame":"The proclamation applied to … The amendment prohibited … The exception it states is …",
+    "check":"I used both sources and did not confuse a proposed amendment with the date it was ratified.",
+    "safety":"The 1865 scan is the joint resolution proposing the amendment, not a state ratification certificate."
+  },
+  {
+    "id": "compare-early-printing",
+    "title": "Which book came first?",
+    "topic": "Korea and Germany · Reading evidence",
+    "minutes": 10,
+    "art": "assets/room-art/print-comparison.svg",
+    "alt": "",
+    "credit": "Illustrated comparison, not a scan of either book.",
+    "question": "Two books used movable metal type. What can their dates prove?",
+    "steps": [
+      {
+        "label": "Look",
+        "minutes": 3,
+        "body": "Read both book cards. Find the place, date and printing method for each book. Circle or write down which date is approximate."
+      },
+      {
+        "label": "Check",
+        "minutes": 4,
+        "body": "Sort the claims into supported and not supported. Explain why a surviving book can establish that a technique was in use by a date without telling us who first invented it."
+      },
+      {
+        "label": "Explain",
+        "minutes": 3,
+        "body": "Write a two-sentence museum label. Name which book came earlier, then explain why the records do not show a direct connection between the two workshops."
+      }
+    ],
+    "frame": "Jikji was printed in …, while the Gutenberg Bible was printed around … These two records show …, but do not show …",
+    "check": "I used one fact from each record and did not confuse the oldest surviving example with the first use ever.",
+    "safety": "Around 1455 is an approximate date, not an exact day or year of invention."
+  }
+]

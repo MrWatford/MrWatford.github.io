@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 510">
+<defs>
+ <linearGradient id="paper" x2=".9" y2="1"><stop stop-color="#fff0c7"/><stop offset=".58" stop-color="#e6c997"/><stop offset="1" stop-color="#ba9564"/></linearGradient>
+ <linearGradient id="ridge" x2=".8" y2="1"><stop stop-color="#f7dfaa"/><stop offset="1" stop-color="#a99163"/></linearGradient>
+ <linearGradient id="pool" x2="0" y2="1"><stop stop-color="#82aca4"/><stop offset="1" stop-color="#456e68"/></linearGradient>
+ <pattern id="ink" width="24" height="19" patternUnits="userSpaceOnUse"><path d="M1 4h3m7 3h2m8 8h2m-17 2h2" stroke="#5d4b40" opacity=".14"/><path d="M10 14h1m5-11h5" stroke="#fff6d9" opacity=".38"/></pattern>
+ <pattern id="stones" width="31" height="15" patternUnits="userSpaceOnUse"><path d="M0 0h31M10 0v8m8 0v7M0 8h31" fill="none" stroke="#74573d" stroke-opacity=".32"/></pattern>
+</defs>
+<path d="M0 0h800v510H0z" fill="url(#paper)"/>
+<path d="M0 0h800v510H0z" fill="url(#ink)"/>
+<path d="M577 0c-16 68-43 124-40 195s-25 110-66 164-30 99-56 151h92c22-28 18-73 51-114s87-162 86-239S686 44 679 0Z" fill="#657660" opacity=".36"/>
+<path d="M601 0c-27 93-42 133-42 209s-44 146-70 197-30 61-38 104" fill="none" stroke="#546853" stroke-width="5" stroke-dasharray="4 7" opacity=".64"/>
+<path d="M200 0c6 80-34 103-25 157s22 99 53 127 33 65 28 105 20 84 40 121h105c-2-60 58-93 52-162-6-85 72-137 68-209s23-113 47-139Z" fill="url(#ridge)" stroke="#ad8f61" stroke-width="2"/>
+<g fill="none" stroke="#9d7854" opacity=".45" stroke-width="1.5">
+ <path d="M21 151q122-15 112-92M32 169q138-20 120-128M43 184q135-27 128-159M61 217q101-18 132-83m-115 126q97-18 132-79m-101 108q77-19 117-61m-89 82q67-20 96-57m-91 79q86-27 97-58"/>
+ <path d="M221 36q97 39 263-9m-261 32q144 37 257-9M227 83q112 31 200 1m-223 66q82 82 279 14m-298 13q87 94 293 25m-290 11q71 96 219 36m-206-7q79 96 202 48m-184-10q56 94 177 52m-155-5q65 72 154 42m-146 2q63 62 131 35m-134-9q52 61 111 38m-91-8q39 45 82 28"/>
+ <path d="M665 30q-52 79-39 156t-62 225m121-374q-45 59-39 151t-61 238m127-378q-43 58-43 144t-56 252m132-390q-48 92-40 155t-60 248m122-408q-32 99-27 180t-59 243"/>
+</g>
+<g opacity=".48" fill="#bc9a70" stroke="#806848" stroke-width="2">
+ <path d="m263 151 45-8 13 31-49 10zM278 192l47-8 11 30-45 13zM315 209l21 39-32 15-19-28zM254 120l37-11 7 27-35 12zM312 141l33-9 9 27-34 9zM316 280l33-17 21 30-34 18zM290 285l20-11 12 33-21 12zM311 340l41-18 12 28-43 15zM336 366l26-12 9 17-30 16z"/>
+</g>
+<g transform="translate(365 86) rotate(5)"><rect x="-26" y="2" width="89" height="53" rx="5" fill="#575852" opacity=".4"/><rect x="-22" y="-2" width="89" height="53" rx="5" fill="#ac9063" stroke="#765c43" stroke-width="3"/><path d="M-16 6h33v35h-33zm42 0h34v35H26z" fill="url(#pool)" stroke="#465c54" stroke-width="2"/><path d="M-13 13h25m18 9h25m-66 10h18m21 3h13" stroke="#d5dabb" opacity=".72"/></g>
+<g transform="translate(338 190)"><path d="M12 27 142 22 156 112 27 136z" fill="#785f45" opacity=".32"/><path d="M0 13 133 4l13 94-128 22z" fill="#c6a575" stroke="#74583b" stroke-width="4"/><path d="M0 13 133 4l13 94-128 22z" fill="url(#stones)"/><path d="M20 27l92-7 14 62-98 17z" fill="#ebcf95" stroke="#977d57" stroke-width="3"/><path d="m52 50 48-5 4 27-49 7z" fill="#ae895d" stroke="#654b34" stroke-width="2"/><path d="m48 50 23-16 33 10z" fill="#d9b784" stroke="#654b34" stroke-width="2"/><path d="m58 53 2 21m12-23 2 20m12-22 3 20m-64 32 45-6m-43 13 45-8" stroke="#825d3f" stroke-width="2"/></g>
+<g transform="translate(357 408) rotate(-10)"><rect x="-11" y="7" width="90" height="47" rx="4" fill="#735d45" opacity=".5"/><rect x="-14" y="-2" width="88" height="48" rx="4" fill="#b29771" stroke="#74573c" stroke-width="3"/><rect x="-4" y="7" width="68" height="30" rx="3" fill="url(#pool)"/><path d="M2 14h56M2 20h56m-50 9h24m10 3h13" stroke="#dce4c2" opacity=".68"/></g>
+<g transform="translate(690 72)" fill="#364d3d" stroke="#364d3d" stroke-width="2"><path d="M0 45V-5M0-3l-8 23 8-4 8 4z"/><text x="0" y="-16" text-anchor="middle" stroke="none" font-family="Georgia,serif" font-size="23">N</text></g>
+<path d="M11 11h778v488H11zM17 17h766v476H17z" fill="none" stroke="#795e42" stroke-width="1.5" opacity=".74"/>
+</svg>

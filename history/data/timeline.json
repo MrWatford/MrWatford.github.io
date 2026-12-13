@@ -1,0 +1,1076 @@
+{
+  "events": [
+    {
+      "id": "hammurabi-stele",
+      "title": "Hammurabi’s inscribed stele",
+      "start": [
+        -1792
+      ],
+      "end": [
+        -1750
+      ],
+      "precision": "approx",
+      "layer": "Civilizations",
+      "region": "Mesopotamia",
+      "summary": "The Louvre dates the stele to Hammurabi’s reign. The object’s findspot, Susa, is not its place of origin.",
+      "article": "code-of-hammurabi",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "nasca-geoglyph-period",
+      "title": "Nasca and Palpa geoglyphs",
+      "start": [
+        -500
+      ],
+      "end": [
+        500
+      ],
+      "precision": "approx",
+      "layer": "Civilizations",
+      "region": "South America",
+      "summary": "UNESCO’s broad dating window covers work in different periods. The figures were not made all at once.",
+      "article": "nasca-lines",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "rosetta-inscription",
+      "title": "Decree on the Rosetta Stone",
+      "start": [
+        -196
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Civilizations",
+      "region": "Egypt",
+      "summary": "The decree appears in Egyptian hieroglyphs, Demotic script and Greek.",
+      "article": "rosetta-stone",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "isaiah-copy",
+      "title": "The Great Isaiah Scroll is copied",
+      "start": [
+        -125
+      ],
+      "end": null,
+      "precision": "approx",
+      "layer": "Manuscripts",
+      "region": "Middle East",
+      "summary": "The Israel Museum dates this ancient Hebrew copy to about 125 BC. The date is for the surviving copy.",
+      "article": "great-isaiah-scroll",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "augustan-rome",
+      "title": "Augustan rule in Rome",
+      "start": [
+        -27
+      ],
+      "end": [
+        14
+      ],
+      "precision": "range",
+      "layer": "Civilizations",
+      "region": "Europe",
+      "summary": "The Metropolitan Museum uses this range for the reign of Augustus, the first Roman emperor.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "Metropolitan Museum of Art",
+          "label": "The Julio-Claudian Dynasty",
+          "url": "https://www.metmuseum.org/essays/the-julio-claudian-dynasty-27-b-c-68-a-d"
+        }
+      ]
+    },
+    {
+      "id": "pilate-judea",
+      "title": "Pontius Pilate governs Judea",
+      "start": [
+        26
+      ],
+      "end": [
+        36
+      ],
+      "precision": "range",
+      "layer": "Civilizations",
+      "region": "Middle East",
+      "summary": "A Latin inscription from Caesarea names Pilate. His tenure gives Roman context, not an exact calendar date for Gospel events.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "Israel Museum, Jerusalem",
+          "label": "Latin inscription mentioning Pontius Pilate",
+          "url": "https://www.imj.org.il/en/node/6580989"
+        }
+      ]
+    },
+    {
+      "id": "cahokia-peak",
+      "title": "Cahokia’s urban peak",
+      "start": [
+        1050
+      ],
+      "end": [
+        1150
+      ],
+      "precision": "approx",
+      "layer": "Civilizations",
+      "region": "Indigenous North America",
+      "summary": "UNESCO places the settlement’s peak within this approximate range.",
+      "article": "cahokia-mounds",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "cliff-palace-building",
+      "title": "Cliff Palace is built",
+      "start": [
+        1190
+      ],
+      "end": [
+        1280
+      ],
+      "precision": "approx",
+      "layer": "Civilizations",
+      "region": "Indigenous North America",
+      "summary": "The National Park Service dates construction over this interval, not to a single year.",
+      "article": "cliff-palace",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "magna-carta-1215",
+      "title": "King John seals Magna Carta",
+      "start": [
+        1215,
+        6,
+        15
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "The original settlement was reached at Runnymede and was later annulled.",
+      "article": "magna-carta",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "mansa-musa-pilgrimage",
+      "title": "Mansa Musa’s pilgrimage",
+      "start": [
+        1324
+      ],
+      "end": [
+        1325
+      ],
+      "precision": "range",
+      "layer": "Historical figures",
+      "region": "West Africa",
+      "summary": "The pilgrimage helped make the Mali Empire’s wealth better known beyond West Africa.",
+      "article": "mansa-musa-atlas",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "catalan-atlas-mali",
+      "title": "The Catalan Atlas depicts Mansa Musa",
+      "start": [
+        1375
+      ],
+      "end": null,
+      "precision": "approx",
+      "layer": "Manuscripts",
+      "region": "Europe",
+      "summary": "A map made in Majorca represents the ruler of Mali holding gold, decades after his pilgrimage.",
+      "article": "mansa-musa-atlas",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "jikji-printing",
+      "title": "Jikji is printed in Korea",
+      "start": [
+        1377,
+        7
+      ],
+      "end": null,
+      "precision": "month",
+      "layer": "Inventions",
+      "region": "East Asia",
+      "summary": "The surviving second volume shows the use of movable metal type in Korea.",
+      "article": "jikji",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "machu-picchu-construction",
+      "title": "Machu Picchu is built",
+      "start": [
+        1401
+      ],
+      "end": [
+        1500
+      ],
+      "precision": "range",
+      "layer": "Civilizations",
+      "region": "South America",
+      "summary": "This fifteenth-century bracket records the source’s precision, not a documented first and last building year.",
+      "article": "machu-picchu",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "inka-khipu-museum",
+      "title": "Date window of a surviving Inka khipu",
+      "start": [
+        1425
+      ],
+      "end": [
+        1532
+      ],
+      "precision": "range",
+      "layer": "Manuscripts",
+      "region": "South America",
+      "summary": "The Smithsonian’s date range applies to this collection object. It is not an invention date for khipus.",
+      "article": "inka-khipu",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "gutenberg-printing",
+      "title": "The Gutenberg Bible is printed",
+      "start": [
+        1455
+      ],
+      "end": null,
+      "precision": "approx",
+      "layer": "Inventions",
+      "region": "Europe",
+      "summary": "The first major book printed with movable metal type in Western Europe dates to about 1455.",
+      "article": "gutenberg-bible",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "columbus-taino",
+      "title": "Columbus’s 1492 voyage encounters the Taíno",
+      "start": [
+        1492
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Exploration",
+      "region": "Caribbean",
+      "summary": "The Library of Congress presents the voyage alongside the people it encountered, rather than treating the Caribbean as empty.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "Library of Congress",
+          "label": "Columbus and the Taíno",
+          "url": "https://www.loc.gov/exhibits/exploring-the-early-americas/columbus-and-the-taino"
+        }
+      ]
+    },
+    {
+      "id": "benin-plaques-casting",
+      "title": "Two surviving Benin plaques are cast",
+      "start": [
+        1540
+      ],
+      "end": [
+        1570
+      ],
+      "precision": "approx",
+      "layer": "Civilizations",
+      "region": "West Africa",
+      "summary": "The Met dates the two cited brass reliefs to this range; the full palace tradition spanned a wider period.",
+      "article": "benin-brass-plaques",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "king-james-publication",
+      "title": "First edition of the King James Bible",
+      "start": [
+        1611
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Christian history",
+      "region": "Europe",
+      "summary": "The English translation was first published in London by Robert Barker.",
+      "article": "king-james-bible",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "independence-resolution",
+      "title": "Congress votes for independence",
+      "start": [
+        1776,
+        7,
+        2
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "United States",
+      "summary": "The independence resolution passed two days before adoption of the Declaration’s text.",
+      "article": "declaration-of-independence",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "declaration-text",
+      "title": "Congress adopts the Declaration’s text",
+      "start": [
+        1776,
+        7,
+        4
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "United States",
+      "summary": "This date is for adoption of the text, not the signing of the famous parchment.",
+      "article": "declaration-of-independence",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "declaration-signatures",
+      "title": "Most delegates sign the parchment",
+      "start": [
+        1776,
+        8,
+        2
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "United States",
+      "summary": "Most signatures were added on this day. Other delegates signed later.",
+      "article": "declaration-of-independence",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "rosetta-rediscovery",
+      "title": "The Rosetta Stone is found near Rashid",
+      "start": [
+        1799
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Archaeology",
+      "region": "Egypt",
+      "summary": "French forces found the fragment during work at a fort near Rashid.",
+      "article": "rosetta-stone",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "clotilda-arrival",
+      "title": "The Clotilda arrives in Alabama",
+      "start": [
+        1860
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Local history",
+      "region": "Alabama",
+      "summary": "The ship illegally brought kidnapped West Africans to Alabama. Some survivors later helped found Africatown.",
+      "article": "africatown",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "emancipation-proclamation",
+      "title": "The Emancipation Proclamation takes effect",
+      "start": [
+        1863,
+        1,
+        1
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "United States",
+      "summary": "The proclamation applied to areas designated as in rebellion, not all enslaved people across the country.",
+      "article": "thirteenth-amendment",
+      "sources": [
+        {
+          "publisher": "U.S. National Archives",
+          "label": "Emancipation Proclamation",
+          "url": "https://www.archives.gov/milestone-documents/emancipation-proclamation"
+        }
+      ]
+    },
+    {
+      "id": "thirteenth-ratification",
+      "title": "The Thirteenth Amendment is ratified",
+      "start": [
+        1865,
+        12,
+        6
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "United States",
+      "summary": "Ratification added the constitutional prohibition, with an exception for punishment after conviction.",
+      "article": "thirteenth-amendment",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "wright-first-flights",
+      "title": "The Wright Flyer makes four flights",
+      "start": [
+        1903,
+        12,
+        17
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Inventions",
+      "region": "United States",
+      "summary": "The first flight lasted 12 seconds; Wilbur’s fourth flight was the longest that day.",
+      "article": "wright-flyer",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "djenne-rebuilding",
+      "title": "The present Great Mosque of Djenné is rebuilt",
+      "start": [
+        1906
+      ],
+      "end": [
+        1907
+      ],
+      "precision": "range",
+      "layer": "Civilizations",
+      "region": "West Africa",
+      "summary": "The rebuilding dates the current monument, not the origins of the town or its earlier mosque.",
+      "article": "great-mosque-djenne",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "isaiah-discovery",
+      "title": "The Great Isaiah Scroll is found in modern times",
+      "start": [
+        1947
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Archaeology",
+      "region": "Middle East",
+      "summary": "The scroll was among the early Dead Sea Scrolls discoveries near Qumran.",
+      "article": "great-isaiah-scroll",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "selma-montgomery-final",
+      "title": "Voting rights march reaches Montgomery",
+      "start": [
+        1965,
+        3,
+        25
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Local history",
+      "region": "Alabama",
+      "summary": "The concluding march arrived at the Alabama State Capitol after the five-day journey from Selma.",
+      "article": "selma-to-montgomery",
+      "sources": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "voting-rights-signed",
+      "title": "Voting Rights Act is signed",
+      "start": [
+        1965,
+        8,
+        6
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "United States",
+      "summary": "The federal law addressed barriers including discriminatory voting tests.",
+      "article": "selma-to-montgomery",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "apollo-eagle",
+      "title": "Apollo 11 lands on the Moon",
+      "start": [
+        1969,
+        7,
+        20
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Exploration",
+      "region": "Space",
+      "summary": "Eagle landed in the Sea of Tranquility. The landing date is separate from the date of the first step in UTC.",
+      "article": "apollo-11",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "arpanet-first-message",
+      "title": "The first message goes over ARPANET",
+      "start": [
+        1969,
+        10,
+        29
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Inventions",
+      "region": "United States",
+      "summary": "UCLA’s original log records a host-to-host connection attempt with Stanford Research Institute.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "University of California, Los Angeles",
+          "label": "The first ARPANET message: original log and account",
+          "url": "https://www.lk.cs.ucla.edu/internet_first_words.html"
+        }
+      ]
+    },
+    {
+      "id": "panama-canal-opening",
+      "title": "Panama Canal formally opens",
+      "start": [
+        1914,
+        8,
+        15
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Inventions",
+      "region": "Central America",
+      "summary": "The steamship Ancon made the official inaugural transit, opening the waterway to world trade.",
+      "article": "panama-canal",
+      "sources": [
+        {
+          "publisher": "Panama Canal Authority",
+          "label": "End of the construction and official opening",
+          "url": "https://pancanal.com/en/end-of-the-construction/"
+        }
+      ]
+    },
+    {
+      "id": "india-pakistan-partition",
+      "title": "Indian Independence Act takes effect",
+      "start": [
+        1947,
+        8,
+        15
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "South Asia",
+      "summary": "The Act’s appointed day was August 15. Its first section established the two independent dominions of India and Pakistan. This legal date is not a claim about when either country celebrates independence.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "UK legislation archive",
+          "label": "Indian Independence Act 1947, section 1 as enacted",
+          "url": "https://www.legislation.gov.uk/ukpga/Geo6/10-11/30/section/1/enacted"
+        }
+      ]
+    },
+    {
+      "id": "apollo-soyuz-docking",
+      "title": "Apollo and Soyuz dock in orbit",
+      "start": [
+        1975,
+        7,
+        17
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Exploration",
+      "region": "Space",
+      "summary": "A U.S. Apollo spacecraft joined a Soviet Soyuz spacecraft in orbit. A docking module let the crews pass between the two craft.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "NASA",
+          "label": "Apollo-Soyuz Test Project overview",
+          "url": "https://www.nasa.gov/history/apollo-soyuz-test-project-overview/"
+        }
+      ]
+    },
+    {
+      "id": "web-proposal",
+      "title": "A proposal for the World Wide Web",
+      "start": [
+        1989,
+        3
+      ],
+      "end": null,
+      "precision": "month",
+      "layer": "Inventions",
+      "region": "Europe",
+      "summary": "Tim Berners-Lee proposed an information system using hypertext at CERN. This was a proposal for the Web, not the invention of the internet.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "CERN",
+          "label": "A short history of the Web",
+          "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+        }
+      ]
+    },
+    {
+      "id": "berlin-wall-crossings",
+      "title": "Berlin Wall crossings open",
+      "start": [
+        1989,
+        11,
+        9
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "After a change in travel rules was announced, crowds gathered at the crossings and the barriers opened. German reunification followed the next year.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "German Federal Government",
+          "label": "The day the Berlin Wall fell",
+          "url": "https://www.bundesregierung.de/breg-en/service/the-day-the-berlin-wall-fell-in-november-1989-404490"
+        }
+      ]
+    },
+    {
+      "id": "cern-web-release",
+      "title": "CERN makes Web software freely available",
+      "start": [
+        1993,
+        4,
+        30
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Inventions",
+      "region": "Europe",
+      "summary": "CERN made the Web software available without royalties. The decision concerned the Web’s underlying software, not copyright on every site.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "CERN",
+          "label": "Licensing the Web",
+          "url": "https://home.cern/science/computing/the-birth-of-the-web/licensing-web/"
+        }
+      ]
+    },
+    {
+      "id": "south-africa-democratic-election",
+      "title": "South Africa’s first democratic elections",
+      "start": [
+        1994,
+        4,
+        27
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Southern Africa",
+      "summary": "South Africa commemorates its first democratic elections, which were open to voters of all races, on April 27.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "South African Government",
+          "label": "Milestones of 20 Years of Freedom",
+          "url": "https://www.gov.za/issues/20years/milestones-20-years-freedom"
+        }
+      ]
+    },
+    {
+      "id": "iss-expedition-1",
+      "title": "Expedition 1 arrives at the ISS",
+      "start": [
+        2000,
+        11,
+        2
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Exploration",
+      "region": "Space",
+      "summary": "The first long-duration station crew arrived. This began continuous human presence aboard the International Space Station.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "NASA",
+          "label": "Expedition 1 arrives at the International Space Station",
+          "url": "https://www.nasa.gov/history/space-station-20th-expedition-1-arrives-at-the-international-space-station/"
+        }
+      ]
+    },
+    {
+      "id": "webb-first-image-set",
+      "title": "Webb’s first full set of images is released",
+      "start": [
+        2022,
+        7,
+        12
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Exploration",
+      "region": "Space",
+      "summary": "NASA and its international partners released the first collection of Webb images and spectra. A preview of the first deep field was shown the previous day.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "NASA Science",
+          "label": "Webb’s first images",
+          "url": "https://science.nasa.gov/mission/webb/webbs-first-images/"
+        }
+      ]
+    },
+    {
+      "id": "parthenon-built",
+      "title": "The Parthenon is built in Athens",
+      "start": [
+        -447
+      ],
+      "end": [
+        -432
+      ],
+      "precision": "range",
+      "layer": "Civilizations",
+      "region": "Greece",
+      "summary": "A construction span for the temple, not the date of every sculpture or of later use.",
+      "article": "parthenon-athens",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "vesuvius-79",
+      "title": "Vesuvius buries Pompeii and Herculaneum",
+      "start": [
+        79
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Archaeology",
+      "region": "Italy",
+      "summary": "The eruption year is AD 79. The day and month are debated, so neither is assigned here.",
+      "article": "pompeii-vesuvius",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "rhode-island-charter-1663",
+      "title": "Rhode Island is granted a royal charter",
+      "start": [
+        1663
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Government",
+      "region": "New England",
+      "summary": "The Charter grants civil government and protections concerning religious belief.",
+      "article": "rhode-island-charter",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "washington-first-oath",
+      "title": "Washington takes the first presidential oath",
+      "start": [
+        1789,
+        4,
+        30
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "United States",
+      "summary": "He takes the required oath and then gives an inaugural address, setting a precedent.",
+      "article": "washington-first-inauguration",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "giza-great-pyramid",
+      "title": "Khufu’s Great Pyramid at Giza",
+      "start": [
+        -2550
+      ],
+      "end": null,
+      "precision": "approx",
+      "layer": "Civilizations",
+      "region": "Egypt",
+      "summary": "Harvard’s Digital Giza gives an approximate date for the Great Pyramid. It is not an exact completion year or a date for every monument on the plateau.",
+      "article": "giza-plateau",
+      "sources": [
+        3
+      ]
+    },
+    {
+      "id": "transistor-demo",
+      "title": "The first transistor is demonstrated to Bell Labs supervisors",
+      "start": [
+        1947,
+        12,
+        23
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Inventions",
+      "region": "United States",
+      "summary": "John Bardeen and Walter Brattain demonstrate their point-contact transistor to supervisors at Bell Labs in New Jersey. Earlier experiments took place that December.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "Computer History Museum",
+          "label": "Transistor demonstration and record",
+          "url": "https://www.computerhistory.org/tdih/december/23/"
+        }
+      ]
+    },
+    {
+      "id": "nz-westminster-act",
+      "title": "New Zealand adopts the Statute of Westminster",
+      "start": [
+        1947,
+        11,
+        25
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "New Zealand",
+      "summary": "New Zealand’s Parliament adopts the Statute of Westminster. The Act marks a step in legislative autonomy, not a single date when every constitutional connection with Britain ended.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "New Zealand Legislation",
+          "label": "Statute of Westminster Adoption Act, date of assent",
+          "url": "https://www.legislation.govt.nz/act/public/1947/38/en/latest/"
+        }
+      ]
+    },
+    {
+      "id": "concorde-first-test",
+      "title": "Concorde makes its first test flight",
+      "start": [
+        1969,
+        3,
+        2
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Inventions",
+      "region": "France",
+      "summary": "The French-British passenger aircraft prototype makes its first test flight in Toulouse, France. This was a test flight, not the beginning of scheduled passenger service.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "Airbus",
+          "label": "Our Journey: Concorde test flight",
+          "url": "https://mediaassets.airbus.com/pm_38_736_736233-2t1c28y3td.pdf#page=34"
+        }
+      ]
+    },
+    {
+      "id": "oau-refugee-convention",
+      "title": "The OAU adopts an African refugee convention",
+      "start": [
+        1969,
+        9,
+        10
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Ethiopia",
+      "summary": "The Organization of African Unity adopts a convention governing specific aspects of refugee problems in Africa in Addis Ababa. Adoption is distinct from the date the convention entered into force.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "African Union",
+          "label": "Treaty record and adoption date",
+          "url": "https://au.int/en/treaties/oau-convention-governing-specific-aspects-refugee-problems-africa"
+        }
+      ]
+    },
+    {
+      "id": "channel-tunnel-inauguration",
+      "title": "The Channel Tunnel is inaugurated",
+      "start": [
+        1994,
+        5,
+        6
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Inventions",
+      "region": "Britain and France",
+      "summary": "Queen Elizabeth II and President François Mitterrand inaugurate the rail tunnel linking Britain and France. This ceremony date is not the start date of each commercial service.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "Getlink",
+          "label": "Eurotunnel annual review: inauguration",
+          "url": "https://www.getlinkgroup.com/content/uploads/2019/09/2008AnnualReview.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "brazil-real-launch",
+      "title": "Brazil introduces the real",
+      "start": [
+        1994,
+        7,
+        1
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Brazil",
+      "summary": "The real comes into force as Brazil’s new currency as part of a broader plan to address persistent inflation.",
+      "article": null,
+      "sources": [
+        {
+          "publisher": "Banco Central do Brasil",
+          "label": "The Real Plan and currency introduction",
+          "url": "https://www.bcb.gov.br/en/monetarypolicy/realplan"
+        }
+      ]
+    }
+  ],
+  "scripture": [
+    {
+      "id": "creation",
+      "title": "Creation",
+      "reference": "Genesis 1–2",
+      "summary": "This project starts with the biblical account of God creating heaven and earth. The Scripture layer does not assign Creation a calendar year.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%201-2&version=KJV",
+      "context": null
+    },
+    {
+      "id": "flood",
+      "title": "Noah and the Flood",
+      "reference": "Genesis 6–9",
+      "summary": "Genesis records God’s judgment through the Flood, Noah’s preservation, and God’s covenant afterward.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%206-9&version=KJV",
+      "context": null
+    },
+    {
+      "id": "babel",
+      "title": "The Tower of Babel",
+      "reference": "Genesis 11:1–9",
+      "summary": "The account describes people building a city and tower, the confusion of language, and their scattering.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%2011%3A1-9&version=KJV",
+      "context": null
+    },
+    {
+      "id": "abraham",
+      "title": "God calls Abram",
+      "reference": "Genesis 12:1–9",
+      "summary": "God calls Abram to leave his country and go to a land God would show him. The passage does not give a BC year.",
+      "url": "https://www.biblegateway.com/passage/?search=Genesis%2012%3A1-9&version=KJV",
+      "context": null
+    },
+    {
+      "id": "exodus",
+      "title": "Passover and the Exodus",
+      "reference": "Exodus 12–14",
+      "summary": "Exodus records the Passover and Israel’s departure from Egypt. This timeline does not assign an exact year or identify the pharaoh.",
+      "url": "https://www.biblegateway.com/passage/?search=Exodus%2012-14&version=KJV",
+      "context": null
+    },
+    {
+      "id": "jesus-pilate",
+      "title": "Jesus before Pilate, crucified and risen",
+      "reference": "Luke 23–24",
+      "summary": "Luke records Jesus before Pilate, His crucifixion, and His resurrection. The Pilate inscription helps establish context; it does not independently attest those events.",
+      "url": "https://www.biblegateway.com/passage/?search=Luke%2023-24&version=KJV",
+      "context": "pilate-judea"
+    }
+  ],
+  "undated": [
+    {
+      "article": "hiawatha-belt",
+      "summary": "The Onondaga Nation explains the belt through the founding tradition and explicitly leaves the exact creation date unknown."
+    },
+    {
+      "article": "cahokia-woodhenge",
+      "summary": "Excavation points to several circles at Cahokia. This overview does not assign a single construction year to those distinct features."
+    }
+  ]
+}

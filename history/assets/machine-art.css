@@ -243,3 +243,40 @@
 @media(forced-colors:active){
   .tm-destination-hero,.tm-catalog-hero,.tm-bench,.tm-bench header,.tm-goal-hud{border-color:CanvasText}
 }
+
+/* A compact expedition log that stays separate from the destination artwork. */
+.tm-progress-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,32%);align-items:center;gap:.9rem;margin:1.15rem 0;padding:1rem 1.2rem;border:1px solid #bb9962;border-radius:.7rem;background:repeating-linear-gradient(100deg,#f1e2c506 0 1px,transparent 1px 7px),linear-gradient(135deg,#304e40,#1d352c);color:#fff2d2;box-shadow:0 3px 0 #795739,inset 0 0 0 2px #e8bb7542}
+.tm-progress-board h2{color:inherit;margin:.1rem 0 .3rem}
+.tm-progress-board p{color:inherit;margin:.18rem 0}
+.tm-progress-board .eyebrow,.tm-progress-board .tm-board-note{color:#ecd8a7}
+.tm-board-note{font-size:.82rem}
+.tm-board-controls{display:grid;gap:.5rem;min-width:0}
+.tm-board-controls progress{width:100%;accent-color:#ebb95d}
+.tm-board-controls a{width:fit-content;background:#fff2d2;color:#213529;border:1px solid #ceaa68;white-space:normal}
+.tm-progress-badge{display:inline-block;margin:.15rem 0 .3rem;padding:.18rem .48rem;border-radius:.4rem;background:#f0e5c8;color:#463822;font-size:.86rem;font-weight:700}
+.tm-progress-badge[data-state="done"]{background:#dcead8;color:#203b27}
+.tm-progress-badge[data-state="active"]{background:#ffe3a2;color:#533715}
+.tm-progress-board[hidden],.tm-progress-board [hidden],.tm-progress-badge[hidden]{display:none!important}
+@media(max-width:670px){.tm-progress-board{grid-template-columns:minmax(0,1fr);padding:.8rem .85rem}}
+.tm-board-controls .tm-passport-link{background:none;border:0;color:#fff2d2;text-underline-offset:.18em}
+
+.tm-workshop-shelf{margin:1.15rem 0;border:1px solid #a88c59;border-radius:.7rem;background:var(--paper);box-shadow:0 3px 0 #7e5b3b}
+.tm-workshop-shelf summary{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.68rem .85rem;cursor:pointer;list-style:none}
+.tm-workshop-shelf summary::-webkit-details-marker{display:none}
+.tm-workshop-shelf summary span span,.tm-workshop-shelf summary strong,.tm-workshop-shelf summary small{display:block}
+.tm-workshop-shelf summary strong{font:700 clamp(1.15rem,3vw,1.55rem) var(--head);color:var(--ink)}
+.tm-workshop-shelf summary small{color:var(--muted)}
+.tm-workshop-shelf summary:after{content:"+";width:2rem;height:2rem;display:grid;place-items:center;flex:none;border-radius:50%;background:#365847;color:#fff3ce;font-size:1.35rem}
+.tm-workshop-shelf[open] summary:after{content:"−"}
+.tm-workshop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;padding:.15rem .72rem .75rem}
+.tm-workshop-card{min-width:0;display:grid;grid-template-columns:2.45rem minmax(0,1fr) .8rem;align-items:center;gap:.48rem;padding:.45rem .5rem;min-height:77px;border:1px solid var(--line);border-radius:.45rem;background:var(--panel);text-decoration:none;color:var(--ink)}
+.tm-workshop-card:hover strong{text-decoration:underline}
+.tm-workshop-mark{width:2.4rem;height:2.4rem;display:grid;place-items:center;background:var(--workshop-ink);border:2px solid #ba985f;border-radius:50%;box-shadow:inset 0 0 0 1px var(--workshop-trim)}
+.tm-workshop-mark svg{width:80%;height:80%}
+.tm-workshop-card :is(small,strong){display:block;line-height:1.15}
+.tm-workshop-card small{color:var(--muted);font-size:.75rem}
+.tm-workshop-card strong+span{display:block;font-size:.79rem;line-height:1.2;margin:.1rem 0;color:var(--muted)}
+.tm-workshop-arrow{font-weight:700}
+.tm-workshop-return{margin:0 0 .55rem;font-size:.83rem}
+@media(max-width:900px){.tm-workshop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.tm-workshop-grid{grid-template-columns:minmax(0,1fr)}}

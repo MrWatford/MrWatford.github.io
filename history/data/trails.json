@@ -1,0 +1,68 @@
+[
+  {
+    "id": "west-africa",
+    "title": "West Africa: Read the Evidence",
+    "region": "West Africa",
+    "theme": "sand",
+    "summary": "Read a map, look at a palace object, and see what a whole town can tell you.",
+    "steps": [
+      [
+        "mansa-musa-atlas",
+        "Start with the gold on the map. Ask what the mapmaker knew and what they had to imagine."
+      ],
+      [
+        "benin-brass-plaques",
+        "Look at the court on its own terms. What do the people and objects on the brass relief tell you?"
+      ],
+      [
+        "great-mosque-djenne",
+        "Notice the materials and the work of keeping an earthen building standing."
+      ]
+    ],
+    "compare": "Which of the three sources gives you the strongest evidence about everyday work, and which tells you more about a ruler’s public image? Point to a detail from each."
+  },
+  {
+    "id": "indigenous-north-america",
+    "title": "Indigenous North America: Places and Memory",
+    "region": "Indigenous North America",
+    "theme": "olive",
+    "summary": "Visit two built landscapes, then read an account from a living Indigenous nation.",
+    "steps": [
+      [
+        "cahokia-mounds",
+        "Begin with the relationship between a major earthwork and the public plaza."
+      ],
+      [
+        "cliff-palace",
+        "Compare how another community organized its spaces, this time under a cliff."
+      ],
+      [
+        "hiawatha-belt",
+        "Read how the Onondaga Nation describes the belt in its own words."
+      ]
+    ],
+    "compare": "A building can show how people used space. What does the nation’s explanation of the belt tell you that building remains alone could not?"
+  },
+  {
+    "id": "south-america",
+    "title": "South America: Land, Stone, and Cord",
+    "region": "South America",
+    "theme": "clay",
+    "summary": "Compare a desert design, an Inka mountain site, and a record made without ink.",
+    "steps": [
+      [
+        "nasca-lines",
+        "Separate the shapes you can see from ideas about why people made them."
+      ],
+      [
+        "machu-picchu",
+        "Follow the structures up a slope and notice which parts connect different levels."
+      ],
+      [
+        "inka-khipu",
+        "Choose one pendant cord. Ask what you can observe before you try to read it."
+      ]
+    ],
+    "compare": "Which features can you describe directly at each stop? Name one conclusion you would need more evidence to make."
+  }
+]

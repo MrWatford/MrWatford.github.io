@@ -1,0 +1,18 @@
+.article-shell .ow-hero h1{color:#fff0ce}
+.ow-cabinet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:4px;background:linear-gradient(135deg,#a97e50,#614330);padding:.48rem;border:1px solid #dec386;border-radius:.52rem;box-shadow:0 7px 15px #19251c88}
+.ow-cabinet a{display:grid;grid-template-rows:auto 1fr;overflow:hidden;background:#263f32;color:#fff0ce;text-decoration:none;border:1px solid #c6a871;border-radius:.28rem}
+.ow-cabinet img{width:100%;height:auto;aspect-ratio:1.12;object-fit:cover}
+.ow-cabinet span{padding:.35rem .1rem;text-align:center;align-content:center;font-size:clamp(.69rem,1.3vw,.85rem);font-weight:750}
+.ow-cabinet a:hover{text-decoration:underline}
+.ow-cases{display:grid;gap:.7rem}
+.ow-case{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr);gap:.75rem;align-items:start;margin-top:0}
+.ow-object{padding:.42rem;border-radius:.55rem;background:linear-gradient(135deg,#7d573d,#412e23);box-shadow:inset 0 0 0 1px #b38a5b}
+.ow-plaque{display:grid;text-align:center;gap:.16rem;border:1px solid #f3d694;border-radius:.36rem;margin:.4rem 0 0;padding:.3rem;color:#382716;background:linear-gradient(135deg,#f1d398,#c29a63);font-weight:750}
+.ow-plaque small{font-size:.69rem;text-transform:uppercase;letter-spacing:.11em}
+.ow-drawer{margin-top:.62rem;padding:.45rem .65rem;background:color-mix(in srgb,var(--paper) 88%,#b58f5c);border:1px solid #ac8956;border-radius:.48rem}
+.ow-drawer summary{font-weight:790;cursor:pointer;min-height:34px;align-content:center}
+.ow-drawer p{margin:.28rem 0}
+.ow-text .bh-pair a{overflow-wrap:anywhere}
+@media(max-width:760px){.ow-case{grid-template-columns:1fr}.ow-object{max-width:440px;width:100%;box-sizing:border-box;justify-self:center}}
+@media(max-width:350px){.ow-bins{grid-template-columns:1fr}.ow-bins button{grid-template-columns:3.8rem 1fr;align-items:center}}
+@media print{.ow-drawer:not([open])>p{display:block}}

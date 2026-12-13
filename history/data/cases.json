@@ -1,0 +1,21 @@
+[
+  {
+    "id":"declaration-dates",
+    "title":"The Declaration’s Three Dates",
+    "summary":"A label in a classroom exhibit says every delegate signed the Declaration on July 4, 1776. What do the records actually support?",
+    "fiction":"The classroom label is fictional. The records, dates, and archive images linked below are real.",
+    "article":"declaration-of-independence",
+    "evidence":[
+      {"id":"parchment","label":"The signed parchment","kind":"Manuscript · National Archives","mark":"P","record":"Engrossed copy of the Declaration","url":"https://www.archives.gov/milestone-documents/declaration-of-independence","note":"The display copy is an engrossed document: a formal handwritten copy on parchment. Congress ordered it on July 19. Most delegates signed on August 2, 1776, and others signed later.","limit":"The July 4 date in the Declaration’s heading dates the text, not each signature."},
+      {"id":"journal","label":"The congressional journal","kind":"Published journal · Library of Congress","mark":"J","record":"Journals of the Continental Congress, July 2 entry","url":"https://tile.loc.gov/storage-services/service/ll/llscd/lljc005/lljc005.pdf#page=92","note":"On July 2, 1776, the journal records Congress agreeing that the colonies were free and independent states. It also records that consideration of the Declaration itself would continue.","limit":"This entry documents the decision on independence. It does not show that the final Declaration text was approved or signed on that date."},
+      {"id":"broadside","label":"The Dunlap broadside","kind":"Early printing · Library of Congress","mark":"B","record":"A surviving Dunlap broadside","url":"https://www.loc.gov/item/2021667578/","note":"Congress adopted the wording of the Declaration on July 4, 1776. John Dunlap produced the first printing that night. A broadside is a single sheet printed on one side.","limit":"The printed sheet helped circulate the Declaration. It is not the parchment bearing the delegates’ signatures."}
+    ],
+    "slots":[
+      {"date":"July 2, 1776","event":"Congress votes for independence","answer":"journal","why":"The journal records the vote and shows that the declaration text was still under consideration.","timeline":"independence-resolution"},
+      {"date":"July 4, 1776","event":"Congress adopts the text; the first printing begins","answer":"broadside","why":"Dunlap’s broadside shows the agreed text in an early printed form. It is not the signed parchment.","timeline":"declaration-text"},
+      {"date":"August 2, 1776","event":"Most delegates sign the parchment","answer":"parchment","why":"The National Archives dates the official signed parchment to August 2. It is clear that some signatures came later.","timeline":"declaration-signatures"}
+    ],
+    "hint":"Separate the decision from the words that announced it, and separate both from the act of signing the official copy.",
+    "verdict":"Congress voted for independence on July 2 and adopted the Declaration’s text on July 4. Most delegates signed the official parchment on August 2, with some signatures added later. The records do not support the claim that everyone signed on July 4."
+  }
+]

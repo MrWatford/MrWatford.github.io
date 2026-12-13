@@ -1,0 +1,208 @@
+{
+  "stamps": [
+    {
+      "id": "tour-cahokia",
+      "name": "Cahokia Field Visit",
+      "mark": "CA",
+      "tone": "moss",
+      "group": "Destination",
+      "earn": "Finish Cahokia’s guided tour, then collect the stamp.",
+      "link": "../time-machine/cahokia.html",
+      "action": "Visit Cahokia"
+    },
+    {
+      "id": "tour-first-flight",
+      "name": "First Flights Field Visit",
+      "mark": "FF",
+      "tone": "sky",
+      "group": "Destination",
+      "earn": "Finish the First Flights guided tour, then collect the stamp.",
+      "link": "../time-machine/first-flight.html",
+      "action": "Visit First Flights"
+    },
+    {
+      "id": "tour-giza",
+      "name": "Giza Plateau Field Visit",
+      "mark": "GZ",
+      "tone": "brass",
+      "group": "Destination",
+      "earn": "Finish Giza’s guided tour, then collect the stamp.",
+      "link": "../time-machine/giza.html",
+      "action": "Visit Giza"
+    },
+    {
+      "id": "tour-panama-locks",
+      "name": "Panama Lock Site Visit",
+      "mark": "PC",
+      "tone": "sky",
+      "group": "Destination",
+      "earn": "Finish the Panama locks guided tour, then collect the stamp.",
+      "link": "../time-machine/panama-locks.html",
+      "action": "Visit Panama’s locks"
+    },
+    {
+      "id": "tour-mainz-print-shop",
+      "name": "Mainz Print Shop Visit",
+      "mark": "MP",
+      "tone": "clay",
+      "group": "Destination",
+      "earn": "Finish the Mainz guided tour, then collect the stamp.",
+      "link": "../time-machine/mainz-print-shop.html",
+      "action": "Visit the Mainz Print Shop"
+    },
+    {
+      "id": "museum-benin-plaque",
+      "name": "Benin Plaque Investigator",
+      "mark": "BP",
+      "tone": "brass",
+      "group": "Museum",
+      "earn": "Answer all three plaque evidence questions correctly, then collect the stamp.",
+      "link": "../museum/benin-plaque.html#evidence-check",
+      "action": "Inspect the plaque",
+      "artifact": {
+        "name": "Edo equestrian brass plaque",
+        "photo": "benin-plaque-front-small.webp",
+        "credit": "The Met · 1978.412.309 · CC0"
+      }
+    },
+    {
+      "id": "museum-grain-tablet",
+      "name": "Grain Tablet Investigator",
+      "mark": "GT",
+      "tone": "clay",
+      "group": "Museum",
+      "earn": "Answer all three grain tablet questions correctly, then collect the stamp.",
+      "link": "../museum/grain-tablet.html#evidence-check",
+      "action": "Inspect the tablet",
+      "artifact": {
+        "name": "Sumerian grain account",
+        "photo": "grain-tablet-front-small.webp",
+        "credit": "The Met · 1988.433.2 · CC0"
+      }
+    },
+    {
+      "id": "case-declaration-dates",
+      "name": "Declaration Detective",
+      "mark": "DD",
+      "tone": "brass",
+      "group": "Discovery",
+      "earn": "Solve the Declaration evidence board, then collect the stamp.",
+      "link": "../discovery/declaration-dates.html",
+      "action": "Open the case"
+    },
+    {
+      "id": "challenge-timeline",
+      "name": "Timeline Builder",
+      "mark": "TB",
+      "tone": "sky",
+      "group": "Discovery",
+      "earn": "Put both Timeline Challenge decks in order, then collect the stamp.",
+      "link": "../discovery/timeline-challenge.html",
+      "action": "Open the challenge"
+    },
+    {
+      "id": "discovery-dig",
+      "name": "Careful Fieldworker",
+      "mark": "CF",
+      "tone": "clay",
+      "group": "Discovery",
+      "earn": "File the four simulated dig records and check your interpretation.",
+      "link": "../discovery/archaeological-dig.html",
+      "action": "Open the dig"
+    },
+    {
+      "id": "discovery-curator",
+      "name": "Curator’s Eye",
+      "mark": "CE",
+      "tone": "brass",
+      "group": "Discovery",
+      "earn": "Complete the objects and evidence labels for both exhibits.",
+      "link": "../discovery/museum-curator.html",
+      "action": "Open the curator workshop"
+    },
+    {
+      "id": "museum-barley-receipt",
+      "name": "Cuneiform Investigator",
+      "mark": "CR",
+      "tone": "clay",
+      "group": "Museum",
+      "earn": "Answer all three Babylonian receipt questions correctly, then collect the stamp.",
+      "link": "../museum/barley-receipt.html#evidence-check",
+      "action": "Inspect the receipt",
+      "artifact": {
+        "name": "Babylonian barley receipt",
+        "photo": "barley-receipt-front-small.webp",
+        "credit": "The Met · 86.11.207 · CC0"
+      }
+    },
+    {
+      "id": "museum-idia-pendant",
+      "name": "Court Art Investigator",
+      "mark": "CAI",
+      "tone": "brass",
+      "group": "Museum",
+      "earn": "Answer all three pendant evidence questions correctly, then collect the stamp.",
+      "link": "../museum/idia-pendant.html#evidence-check",
+      "action": "Inspect the pendant",
+      "artifact": {
+        "name": "Pendant mask of Queen Mother Idia",
+        "photo": "idia-pendant-front-small.webp",
+        "credit": "The Met · 1978.412.323 · CC0"
+      }
+    },
+    {
+      "id": "photo-evidence-lab",
+      "name": "Photo Evidence Investigator",
+      "mark": "PE",
+      "tone": "moss",
+      "group": "Discovery",
+      "earn": "Check all nine Photo Evidence Lab claims correctly, then collect the stamp.",
+      "link": "../discovery/photo-evidence-lab.html",
+      "action": "Open Photo Evidence Lab"
+    }
+  ],
+  "ranks": [
+    {
+      "count": 0,
+      "name": "Curious Explorer"
+    },
+    {
+      "count": 2,
+      "name": "History Apprentice"
+    },
+    {
+      "count": 4,
+      "name": "Historical Researcher"
+    }
+  ],
+  "achievements": [
+    {
+      "name": "First Historical Discovery",
+      "note": "Collect any one stamp.",
+      "minimum": 1
+    },
+    {
+      "name": "Museum Investigator",
+      "note": "Collect the Benin Plaque and Grain Tablet stamps.",
+      "requires": [
+        "museum-benin-plaque",
+        "museum-grain-tablet"
+      ]
+    },
+    {
+      "name": "Time Traveler",
+      "note": "Collect both destination stamps.",
+      "requires": [
+        "tour-cahokia",
+        "tour-first-flight"
+      ]
+    },
+    {
+      "name": "Historical Detective",
+      "note": "Collect the Declaration Detective stamp.",
+      "requires": [
+        "case-declaration-dates"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.article-shell .aw-hero h1{color:#fff0ce}
+.aw-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.aw-case{margin:0;padding:0;overflow:hidden;box-shadow:0 3px 0 #69462c55}
+.aw-case .ec-frame{border-radius:0}
+.aw-label{padding:.75rem}
+.aw-label :is(h3,p){margin:.3rem 0;overflow-wrap:anywhere}
+.aw-label a{display:inline-flex;align-items:center;min-height:44px}
+.aw-date{font-weight:780}
+@media(max-width:800px){.aw-cases{grid-template-columns:1fr}}

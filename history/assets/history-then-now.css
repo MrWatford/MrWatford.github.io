@@ -1,0 +1,26 @@
+.tn-hero {padding:clamp(1rem,4vw,2rem);color:#fff8de;background:repeating-linear-gradient(105deg,#ffffff07 0 1px,transparent 1px 10px),linear-gradient(115deg,#3c624b,#193e2d 76%);border:4px double #d2aa67;border-radius:.85rem;box-shadow:0 .28rem #6e4628;margin-bottom:1.2rem}
+.tn-hero h1,.tn-hero .summary {color:#fff7db}
+.tn-hero .eyebrow {color:#ffdc92}
+.tn-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+.tn-pair figure {margin:0;border:2px solid #9f784a;border-radius:.7rem;overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.tn-caption {padding:.55rem .8rem;background:#234838;color:#fff4d2}
+.tn-caption h3,.tn-caption p {margin:.08rem 0}
+.tn-caption .eyebrow {color:#ffe6a3}
+.tn-media {position:relative;background:#f8f4e5}
+.tn-media img {display:block;width:100%;height:auto}
+.tn-pin {position:absolute;top:var(--y);left:var(--x);translate:-50% -50%;display:grid;place-items:center;width:2.25rem;height:2.25rem;border:2px solid #fff2c5;border-radius:50%;background:#2e5541;color:#fffdf4;font-weight:900;box-shadow:0 2px 7px #081d15b0;padding:0;cursor:pointer}
+.tn-pin[data-tn-photo] {background:#43372b}
+.tn-pin[aria-pressed=true],.tn-choice[aria-pressed=true] {background:#ffda84;color:#392325;border-color:#86551a}
+.tn-pin[data-matched=true],.tn-choice[data-matched=true] {background:#226046;color:#fff4c8}
+.tn-labels {display:flex;flex-wrap:wrap;gap:.35rem;padding:.55rem .65rem}
+.tn-choice {font:inherit;font-weight:750;min-height:44px;text-align:left;justify-content:flex-start}
+.tn-pair figcaption {padding:.55rem .75rem;border-top:1px solid var(--line);font-size:.85rem}
+.tn-results {padding:.65rem .8rem;border:1px solid var(--line);border-radius:.45rem;background:var(--paper)}
+.tn-goals {display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:.1rem 0 .7rem}
+.tn-goals li {padding:.25rem .65rem;border:1px solid var(--line);border-radius:1rem;font-weight:800}
+.tn-goals li[data-done=true] {color:#fff9df;background:#255842}
+.tn-results [role=status] {min-height:3em;font-weight:750}
+.tn-reading summary,.tn-evidence summary {cursor:pointer;font-weight:750;padding:.5rem 0}
+@media(max-width:700px){.tn-pair {grid-template-columns:minmax(0,1fr)}}
+@media print {.tn-pin,.tn-results,.tn-labels {display:none!important}}
+.tn-caption .tn-target {color:#fff1bc;font-size:.84rem;margin:.2rem 0 0}

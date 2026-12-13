@@ -152,6 +152,16 @@
  $('comparison-close').addEventListener('click',()=>{panel.hidden=true;if(trigger&&!trigger.closest('[hidden]'))trigger.focus();else query.focus()});
  $('comparison-visual-mode').addEventListener('click',()=>setMode(true));
  $('comparison-list-mode').addEventListener('click',()=>setMode(false));
+ const syncSaved=()=>{
+  if(!local)return;
+  try{
+   const parsed=JSON.parse(localStorage.getItem(key)||'[]');
+   saved=new Set(Array.isArray(parsed)?parsed.filter(x=>typeof x==='string'&&byId.has(x)):[]);
+  }catch{local=false;}
+  paintEventButtons();update();
+ };
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)syncSaved();});
+ window.addEventListener('pageshow',syncSaved);
  paintEventButtons();update();
  if(byId.has(location.hash.slice(1)))byId.get(location.hash.slice(1)).scrollIntoView();
 })();

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "giza",
+    "title": "At the Great Sphinx",
+    "kind": "Archival photograph",
+    "asset": "machine/giza-matson-17959.webp",
+    "size": [1024, 761],
+    "alt": "A person stands to the right of the Sphinx. Two pyramids rise in the background.",
+    "credit": "Library of Congress · Eric and Edith Matson Photograph Collection · matpc 17959",
+    "context": "Egypt’s antiquities ministry describes evidence that the Sphinx was carved from bedrock. The Library of Congress identifies this as a much later photograph of the monument.",
+    "sources": [
+      ["Library of Congress photograph record", "https://www.loc.gov/pictures/item/2019708729/"],
+      ["Egypt’s Ministry of Tourism and Antiquities: Great Sphinx", "https://egymonuments.gov.eg/monuments/the-great-sphinx/"]
+    ],
+    "visit": "../time-machine/giza.html",
+    "claims": [
+      ["The Giza Plateau contains only two pyramids.", "insufficient", "The photograph shows part of the site. Objects outside the frame are not evidence of absence."],
+      ["Two pyramids appear behind the Sphinx in this image.", "image", "You can count the two visible pyramids without relying on a caption."],
+      ["The Sphinx was carved from the bedrock.", "record", "That is an archaeological finding in the monument record. This front view alone doesn’t establish how it was made."]
+    ]
+  },
+  {
+    "id": "wright",
+    "title": "The first Wright flight",
+    "kind": "Archival photograph",
+    "asset": "machine/wright-first-flight-1903.webp",
+    "size": [1024, 738],
+    "alt": "A biplane is just above a rail. One person is aboard the aircraft and another stands beside it.",
+    "credit": "John T. Daniels · Library of Congress · LC-DIG-ppprs-00626",
+    "context": "The Library of Congress dates this image to December 17, 1903, and records the flight as 120 feet in 12 seconds. The collection also preserves Orville Wright’s diary.",
+    "sources": [
+      ["Library of Congress photograph record", "https://www.loc.gov/pictures/item/00652085/"],
+      ["Library of Congress: photograph and diary", "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/"]
+    ],
+    "visit": "../time-machine/first-flight.html",
+    "claims": [
+      ["The recorded distance for this flight was 120 feet.", "record", "Distance comes from the flight record. A still image does not track where the aircraft landed."],
+      ["Nobody made any other flights that day.", "insufficient", "One frame cannot rule out later events. In this case the linked First Flights visit documents three later flights."],
+      ["A person is visible on the ground beside the aircraft.", "image", "You can locate the person beside the plane in the photograph without knowing their name."]
+    ]
+  },
+  {
+    "id": "apollo",
+    "title": "One frame from Apollo 11",
+    "kind": "Still frame from archival film",
+    "asset": "theater/apollo-11-launch.webp",
+    "size": [240, 180],
+    "alt": "A bright exhaust plume shines beneath a large cylindrical vehicle beside metal structures.",
+    "credit": "NASA HEASARC · Apollo 11 launch footage · one frame, not a separate photograph",
+    "context": "NASA dates the launch to July 16, 1969. The mission record treats the launch from Florida and the later landing on the Moon as separate events.",
+    "sources": [
+      ["NASA HEASARC historical film collection", "https://heasarc.gsfc.nasa.gov/docs/heasarc/videos/historical.html"],
+      ["NASA: Apollo 11 Mission Overview", "https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/"]
+    ],
+    "visit": "../articles/apollo-11.html",
+    "claims": [
+      ["This launch frame shows astronauts walking on the Moon.", "insufficient", "This frame shows the launch, not a later event at another place. The mission record distinguishes the two."],
+      ["The launch took place on July 16, 1969.", "record", "The date comes from NASA’s mission record, not from a date shown in this frame."],
+      ["Bright exhaust is visible beneath the vehicle.", "image", "The bright exhaust is visible even before you know the date or name of the mission."]
+    ]
+  }
+]

@@ -2,7 +2,8 @@
  'use strict';
  const cfg=window.HISTORY_PASSPORT_CONFIG;
  if(!cfg)return;
- const key='history-explorer.passport.v1', known=new Set(cfg.ids);
+ const key='history-explorer.passport.v1', known=new Set(cfg.ids), reportIds=new Set(cfg.reportIds||[]);
+ const allIds=new Set([...known,...reportIds]);
  const $=id=>document.getElementById(id);
  function load(){
   try {
@@ -11,13 +12,13 @@
    try {
     const state=JSON.parse(raw);
     if(state?.version!==1||!Array.isArray(state.stamps))return {ok:false,ids:new Set()};
-    return {ok:true,ids:new Set(state.stamps.filter(s=>known.has(s)))};
+    return {ok:true,ids:new Set(state.stamps.filter(s=>allIds.has(s)))};
    } catch { return {ok:false,ids:new Set()}; }
   } catch { return {ok:false,ids:new Set()}; }
  }
  function claim(id){
   const state=load();
-  if(!state.ok||!known.has(id))return 'unavailable';
+  if(!state.ok||!allIds.has(id))return 'unavailable';
   if(state.ids.has(id))return 'already';
   state.ids.add(id);
   try{
@@ -26,14 +27,19 @@
   }catch{return 'unavailable';}
  }
  function enable(wrapper,id){
-  if(!wrapper||!known.has(id))return;
+  if(!wrapper||!allIds.has(id))return;
   wrapper.hidden=false;
   if(wrapper.dataset.bound)return;
   wrapper.dataset.bound='true';
   const btn=wrapper.querySelector('[data-claim-stamp]'),msg=wrapper.querySelector('[data-stamp-message]');
-  if(load().ids.has(id)){
-   btn.disabled=true;msg.textContent='This stamp is already in your Passport.';
+  function sync(){
+   const {ids}=load(), collected=ids.has(id);
+   btn.disabled=collected;
+   msg.textContent=collected?'This stamp is already in your Passport.':'';
   }
+  sync();
+  window.addEventListener('storage',ev=>{if(ev.key===key||ev.key===null)sync();});
+  window.addEventListener('pageshow',sync);
   btn.addEventListener('click',()=>{
    const result=claim(id);
    msg.textContent=result==='earned'?'Stamp added to your Passport.':result==='already'?'This stamp is already in your Passport.':'This browser did not save the stamp. The activity still works.';
@@ -45,7 +51,7 @@
  if(!progress)return;
  const rank=$('passport-rank'),panel=$('passport-reset-confirm'),btn=$('passport-reset');
  function show(){
-  const {ok,ids}=load(),n=ids.size;
+  const {ok,ids}=load(),n=[...ids].filter(id=>known.has(id)).length;
   const level=cfg.ranks.slice().reverse().find(r=>n>=r.count);
   progress.hidden=false;rank.hidden=!ok;
   progress.textContent=ok?n+' of '+known.size+' stamps collected.':'Passport progress is unavailable in this browser. You can still explore the activities below.';
@@ -83,8 +89,19 @@
    a.querySelector('.achievement-state').textContent=won?'Unlocked':'Not yet unlocked';
    a.classList.toggle('is-unlocked',won);
   }
+  const reportTotal=$('report-stamp-total'), crest=$('report-stamp-crest');
+  if(reportTotal&&crest){
+   const count=[...ids].filter(id=>reportIds.has(id)).length;
+   reportTotal.hidden=!ok;reportTotal.textContent=count+' of '+reportIds.size+' Time Traveler stamps collected.';
+   crest.hidden=!ok||count!==reportIds.size;
+   for(const ticket of document.querySelectorAll('[data-report-stamp]')){
+    const won=ids.has(ticket.dataset.reportStamp), label=ticket.querySelector('.tm-report-state');
+    ticket.classList.toggle('tm-report-earned',won);label.hidden=!ok;
+    label.textContent=won?'✓ Collected':'Not yet collected';
+   }
+  }
   $('passport-settings').hidden=!ok;
-  btn.disabled=n===0;
+  btn.disabled=ids.size===0;
  }
  function close(){panel.hidden=true;btn.setAttribute('aria-expanded','false');}
  btn.setAttribute('aria-controls','passport-reset-confirm');btn.setAttribute('aria-expanded','false');
@@ -98,5 +115,6 @@
   progress.tabIndex=-1;progress.focus();
  });
  addEventListener('storage',ev=>{if(ev.key===key||ev.key===null)show();});
+ addEventListener('pageshow',show);
  show();
 })();

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480"><defs>
+<linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#597b61"/><stop offset="1" stop-color="#1c382f"/></linearGradient>
+<linearGradient id="brass" x2="1" y2="1"><stop stop-color="#ffedaa"/><stop offset=".5" stop-color="#c49c54"/><stop offset="1" stop-color="#795839"/></linearGradient>
+<linearGradient id="card" x2="1" y2="1"><stop stop-color="#f7dfa3"/><stop offset="1" stop-color="#b89061"/></linearGradient>
+<pattern id="papergrid" width="28" height="25" patternUnits="userSpaceOnUse"><path d="M0 0h28v25" fill="none" stroke="#77563d" stroke-width="1.2" opacity=".52"/></pattern>
+<pattern id="felt" width="26" height="23" patternUnits="userSpaceOnUse"><path d="M2 5h4m9 10h6" stroke="#eed399" opacity=".16"/></pattern>
+<g id="gear" fill="url(#brass)" stroke="#e3c68a" stroke-width="2"><rect x="-10" y="-87" width="20" height="20" rx="3"/><rect x="-10" y="67" width="20" height="20" rx="3"/><rect y="-10" x="-87" width="20" height="20" rx="3"/><rect y="-10" x="67" width="20" height="20" rx="3"/><g transform="rotate(45)"><rect x="-10" y="-87" width="20" height="20" rx="3"/><rect x="-10" y="67" width="20" height="20" rx="3"/><rect y="-10" x="-87" width="20" height="20" rx="3"/><rect y="-10" x="67" width="20" height="20" rx="3"/></g><circle r="74"/><circle r="52" fill="#385547"/><path d="M-52 0H52M0-52V52M-37-37l74 74m-74 0 74-74" stroke="#ba9156" stroke-width="11"/><circle r="18"/><circle r="9" fill="#674d35"/></g>
+</defs><rect width="720" height="480" fill="url(#cloth)"/><rect width="720" height="480" fill="url(#felt)"/><rect x="15" y="15" width="690" height="450" rx="18" fill="none" stroke="#e1bd7d" stroke-width="4"/>
+<ellipse cx="366" cy="385" rx="250" ry="34" fill="#1a3029"/>
+<g transform="rotate(-10 255 220)"><rect x="102" y="99" width="304" height="237" rx="7" fill="url(#card)" stroke="#bc9158" stroke-width="4"/><rect x="121" y="118" width="263" height="200" fill="url(#papergrid)"/><path d="M131 154h226m-223 28h189m-189 28h211m-211 53h213" stroke="#765538" stroke-dasharray="9 7" opacity=".75"/><text x="248" y="137" text-anchor="middle" font-family="Georgia" font-size="18" fill="#5a412f">Calculation table</text></g>
+<g transform="translate(470 180)"><use href="#gear"/><use href="#gear" transform="translate(88 89) scale(.68) rotate(19)"/></g>
+<g transform="rotate(11 382 362)"><rect x="220" y="323" width="329" height="72" rx="6" fill="url(#card)" stroke="#a57e51" stroke-width="3"/><path d="M239 340h288m-288 40h288" stroke="#8a6840" stroke-dasharray="4 6"/><path d="M245 350h20v13h-20zm46 0h20v13h-20zm47 0h20v13h-20zm46 0h20v13h-20zm48 0h20v13h-20zm47 0h20v13h-20z" fill="#315144"/></g>
+</svg>
