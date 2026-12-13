@@ -1,4 +1,16 @@
-<svg class="ves-film-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" aria-hidden="true" focusable="false"><defs>
+<svg class="ves-film-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" aria-hidden="true" focusable="false">
+<!-- TM-MATERIALS START -->
+<defs><linearGradient id="tm-mat-926d6e" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#b18b8b"/><stop offset=".49" stop-color="#986f70"/><stop offset="1" stop-color="#775353"/></linearGradient>
+<radialGradient id="tm-key-light" cx="0.68" cy="0.21" r=".81">
+ <stop stop-color="#f4cba4" stop-opacity=".25"/><stop offset=".44" stop-color="#c17761" stop-opacity=".075"/>
+ <stop offset=".77" stop-color="#3f2425" stop-opacity=".025"/><stop offset="1" stop-color="#3f2425" stop-opacity=".27"/>
+</radialGradient>
+<linearGradient id="tm-edge-paint" x2=".35" y2="1">
+ <stop stop-color="#c17761"/><stop offset=".49" stop-color="#3f2425"/><stop offset="1" stop-color="#3f2425"/>
+</linearGradient></defs>
+<!-- TM-MATERIALS END -->
+
+<defs>
 <linearGradient id="vo-sky" x2="0" y2="1"><stop stop-color="#5f7892"/><stop offset=".64" stop-color="#ce886d"/><stop offset="1" stop-color="#f3b680"/></linearGradient>
 <linearGradient id="vo-gloom" x2="0" y2="1"><stop stop-color="#302b42"/><stop offset="1" stop-color="#805b56" stop-opacity=".48"/></linearGradient>
 <linearGradient id="vo-mount" x2="0" y2="1"><stop stop-color="#644e56"/><stop offset="1" stop-color="#312d3d"/></linearGradient>
@@ -8,7 +20,7 @@
 <pattern id="vo-roof" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h16v12H0z" fill="#945848"/><path d="M4 0v12m8-12v12M0 4h16" stroke="#55394b" stroke-width="1.25"/><path d="M6 5v6m8-6v6" stroke="#c37f5e" opacity=".66"/></pattern>
 </defs>
 <path d="M0 0h960v540H0Z" fill="url(#vo-sky)"/><circle cx="817" cy="181" r="57" fill="#f4c594" opacity=".68"/>
-<path d="M0 343q76-70 178-47t131-12l101-14 124 2 91 33 111-20 224 39v114H0Z" fill="#926d6e"/>
+<path d="M0 343q76-70 178-47t131-12l101-14 124 2 91 33 111-20 224 39v114H0Z" fill="url(#tm-mat-926d6e)"/>
 <path d="M0 371 120 334l76-13 67-44 55-13 100-106 57-28 30 13 24 24 26 21 53 61 132 62 220 76v110H0Z" fill="url(#vo-mount)"/>
 <path d="m166 351 97-74 55-13 100-106 57-28 30 13 24 24-31-13-23-10-47 40-26 17-32 48-60 30Z" fill="#a9766e" opacity=".57"/>
 <path d="m484 144 21 3 24 20 26 21 53 61 132 62 168 64-192-43-125-55-55-44-33-28-42-24Z" fill="#413445" opacity=".81"/>
@@ -255,4 +267,26 @@
 <ellipse cx="25" cy="338" rx="1.64" ry="1.73" fill="#f6d9b2" opacity="0.62"/>
 <ellipse cx="840" cy="221" rx="1.41" ry="1.03" fill="#f6d9b2" opacity="0.43"/>
 <ellipse cx="272" cy="343" rx="1.37" ry="1.00" fill="#f6d9b2" opacity="0.31"/>
-</g></svg>
+</g>
+<!-- TM-ART-FINISH START -->
+<g aria-hidden="true" pointer-events="none" transform="scale(1.00000000 1.00000000)">
+<defs>
+ <radialGradient id="tm-scene-wash" cx=".43" cy=".42" r=".72"><stop stop-color="#f4cba4" stop-opacity=".10"/><stop offset=".57" stop-color="#c17761" stop-opacity=".035"/><stop offset="1" stop-color="#3f2425" stop-opacity=".35"/></radialGradient>
+ <linearGradient id="tm-floor-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f2425" stop-opacity="0"/><stop offset="1" stop-color="#3f2425" stop-opacity=".34"/></linearGradient>
+ <pattern id="tm-paper-grain" width="17" height="14" patternUnits="userSpaceOnUse"><path d="M1 3h1m8 3h1m-6 5h2m7 1h1" stroke="#f4cba4" stroke-opacity=".13" stroke-width=".55"/><path d="M4 6h1m11-4h1m-4 8h1" stroke="#3f2425" stroke-opacity=".26" stroke-width=".55"/></pattern>
+</defs>
+<path d="M0 0h960v540H0z" fill="url(#tm-scene-wash)"/>
+<path d="M0 445h960v95H0z" fill="url(#tm-floor-shade)"/>
+<path d="M0 0h960v540H0z" fill="url(#tm-paper-grain)"/>
+<g opacity=".82"></g>
+<ellipse cx="640" cy="511" rx="1.60" ry="0.74" fill="#3f2425" opacity="0.20"/><ellipse cx="318" cy="510" rx="0.93" ry="0.43" fill="#f4cba4" opacity="0.30"/><ellipse cx="884" cy="425" rx="1.52" ry="0.70" fill="#f4cba4" opacity="0.20"/><ellipse cx="776" cy="528" rx="0.96" ry="0.44" fill="#3f2425" opacity="0.30"/><ellipse cx="517" cy="507" rx="1.46" ry="0.67" fill="#f4cba4" opacity="0.40"/><ellipse cx="914" cy="480" rx="1.43" ry="0.66" fill="#3f2425" opacity="0.20"/><ellipse cx="46" cy="483" rx="0.51" ry="0.24" fill="#f4cba4" opacity="0.20"/><ellipse cx="41" cy="472" rx="1.03" ry="0.48" fill="#3f2425" opacity="0.30"/><ellipse cx="812" cy="516" rx="0.71" ry="0.33" fill="#3f2425" opacity="0.20"/><ellipse cx="39" cy="505" rx="1.38" ry="0.64" fill="#f4cba4" opacity="0.30"/><ellipse cx="558" cy="509" rx="1.13" ry="0.52" fill="#f4cba4" opacity="0.20"/><ellipse cx="502" cy="529" rx="1.21" ry="0.55" fill="#3f2425" opacity="0.30"/><ellipse cx="74" cy="459" rx="0.85" ry="0.39" fill="#f4cba4" opacity="0.30"/><ellipse cx="248" cy="505" rx="0.55" ry="0.25" fill="#f4cba4" opacity="0.20"/><ellipse cx="465" cy="529" rx="0.55" ry="0.25" fill="#f4cba4" opacity="0.40"/><ellipse cx="487" cy="519" rx="0.82" ry="0.38" fill="#f4cba4" opacity="0.30"/><ellipse cx="888" cy="450" rx="0.56" ry="0.26" fill="#3f2425" opacity="0.40"/><ellipse cx="892" cy="465" rx="0.97" ry="0.45" fill="#f4cba4" opacity="0.20"/><ellipse cx="298" cy="529" rx="1.01" ry="0.47" fill="#f4cba4" opacity="0.30"/><ellipse cx="943" cy="530" rx="1.57" ry="0.72" fill="#f4cba4" opacity="0.20"/><ellipse cx="163" cy="523" rx="1.20" ry="0.55" fill="#f4cba4" opacity="0.40"/><ellipse cx="159" cy="429" rx="1.64" ry="0.75" fill="#f4cba4" opacity="0.30"/><ellipse cx="153" cy="451" rx="0.76" ry="0.35" fill="#3f2425" opacity="0.40"/><ellipse cx="311" cy="519" rx="0.83" ry="0.38" fill="#3f2425" opacity="0.30"/><ellipse cx="851" cy="481" rx="1.00" ry="0.46" fill="#f4cba4" opacity="0.40"/><ellipse cx="184" cy="507" rx="0.61" ry="0.28" fill="#3f2425" opacity="0.20"/><ellipse cx="656" cy="501" rx="1.12" ry="0.51" fill="#3f2425" opacity="0.20"/><ellipse cx="831" cy="461" rx="1.31" ry="0.60" fill="#3f2425" opacity="0.40"/><ellipse cx="940" cy="430" rx="0.49" ry="0.22" fill="#f4cba4" opacity="0.20"/>
+</g>
+<!-- TM-ART-FINISH END -->
+<!-- TM-MATERIALS START -->
+<g transform="scale(1.0000000 1.0000000)" pointer-events="none" aria-hidden="true">
+<path d="M0 0h960v540H0z" fill="url(#tm-key-light)"/>
+
+
+</g>
+<!-- TM-MATERIALS END -->
+</svg>

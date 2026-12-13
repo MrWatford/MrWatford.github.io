@@ -1,0 +1,48 @@
+.ww1-head{border-top:5px solid #77886d}
+[data-field-walk="world-war-i"] .gw-stage{background:#888575}
+[data-field-walk="world-war-i"] .tm-npc>span{top:auto;bottom:90%}
+.ww1-note{display:none;pointer-events:none;position:absolute;z-index:6;left:var(--carry-x);top:var(--carry-y);width:clamp(16px,3.8%,36px);transform:translate(30%,-110%)}
+[data-carry="yes"] .ww1-note{display:block}
+.ww1-note svg{display:block;width:100%;filter:drop-shadow(0 1px 2px #453329)}
+[data-field-walk="world-war-i"] .gw-cargo-note{background:var(--paper);border:1px solid #a68c65;padding:.4rem .65rem;border-radius:.55rem;width:max-content;max-width:100%}
+.ww1-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.85rem}
+.ww1-records article{padding:1rem;border:1px solid #a88b63;border-radius:.75rem;background:var(--paper)}
+
+.wwd-desk{border:1px solid #8d6a48;border-radius:1rem;padding:clamp(.65rem,2.5vw,1.4rem);background:repeating-linear-gradient(2deg,#74563b55 0 1px,transparent 1px 13px),linear-gradient(135deg,#906b49,#66492f);box-shadow:inset 0 2px 6px #39271970}
+.wwd-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.75rem,2.5vw,1.4rem)}
+.wwd-photo,.wwd-letter{margin:0;background:var(--paper);color:var(--ink);border:1px solid #9f865b;border-radius:.65rem;overflow:hidden;box-shadow:0 3px 8px #2d1e1780}
+.wwd-photo img,.wwd-envelope{display:block;width:100%;aspect-ratio:1024 / 748;height:auto;background:#362c20}
+.wwd-envelope{display:grid;place-items:center;background:repeating-linear-gradient(90deg,#ffffff11 0 1px,transparent 1px 19px),linear-gradient(145deg,#8c6445,#583c2d)}
+.wwd-envelope svg{width:92%;height:auto;filter:drop-shadow(0 5px 5px #332118a0)}
+.wwd-photo figcaption,.wwd-letter-caption{padding:clamp(.75rem,2vw,1.1rem)}
+.wwd-tag{display:inline-block;padding:.2rem .55rem;border-radius:.25rem;background:#24483e;color:#f8e9bf;font-weight:700;font-size:.78rem}
+.wwd-desk h3{margin:.65rem 0 .3rem;line-height:1.25}
+.wwd-desk p{margin:.35rem 0 .65rem}
+.wwd-letter small{display:block;margin:.4rem 0;color:inherit}
+.wwd-desk a{overflow-wrap:anywhere;text-decoration:underline}
+.wwd-sorting,.wwd-reading{margin-top:1rem;padding:clamp(.75rem,2.5vw,1.2rem);background:var(--paper);color:var(--ink);border:1px solid #9f865b;border-radius:.75rem}
+.wwd-meter,.wwd-buttons{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.wwd-meter progress{width:8.5rem;accent-color:#44764f;max-width:100%}
+.wwd-buttons button{max-width:100%;white-space:normal;text-align:left;min-height:44px}
+.wwd-desk [hidden]{display:none!important}
+.wwd-desk [data-wwd-status]{min-height:1.6em;margin:.6rem 0;padding-left:.55rem;border-left:3px solid #b79555}
+.wwd-desk [aria-disabled=true]{opacity:.7;cursor:default}
+.wwd-reading summary{cursor:pointer;font-weight:700}
+.wwd-desk>.object-credit{background:#372819;color:#fff0cc;padding:.6rem .75rem;border-radius:.4rem;margin:.9rem 0 0}
+@media(max-width:640px){.wwd-materials{grid-template-columns:minmax(0,1fr)}.wwd-letter .wwd-envelope{aspect-ratio:2 / 1}}
+
+.ww1-journal .wj-head{background:repeating-linear-gradient(135deg,#ffffff07 0 1px,transparent 1px 10px),linear-gradient(135deg,#2a4134,#435e44);border-color:#ac8e55}
+.ww1-journal .gj-route{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.ww1-journal .gj-route>li{border-color:#96794b;box-shadow:0 2px 4px #47352330}
+.ww1-journal .wj-picture{position:relative;display:block;min-width:0;background:#342f22}
+.ww1-journal .gj-route img{aspect-ratio:2.45 / 1}
+.ww1-journal .gj-route li:first-child img{object-position:center 74%}
+.ww1-journal .gj-route li:nth-child(2) img{object-position:center 45%}
+.ww1-journal .wj-tag{position:absolute;right:.5rem;bottom:.5rem;border-radius:.25rem;padding:.15rem .45rem;background:#231d18ed;color:#fff1ce;font-size:.75rem;font-weight:700}
+.ww1-journal .gj-label{padding:.65rem .8rem}
+.ww1-journal .gj-actions .outline{white-space:normal;text-align:left}
+@media(max-width:515px){
+ .ww1-journal .gj-route{grid-template-columns:1fr}
+ .ww1-journal .wj-picture{height:100%;min-height:95px}
+ .ww1-journal .wj-tag{right:auto;left:.28rem;bottom:.28rem;font-size:.62rem;padding:.08rem .27rem;max-width:calc(100% - .56rem)}
+}

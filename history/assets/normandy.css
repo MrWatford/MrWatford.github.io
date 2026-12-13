@@ -1,0 +1,54 @@
+.normandy-head{border-top:5px solid #6f9084}
+[data-field-walk="d-day"] .gw-stage{background:#a49e8c}
+[data-field-walk="d-day"] .tm-npc>span{top:auto;bottom:90%}
+.normandy-card{display:none;pointer-events:none;position:absolute;z-index:6;left:var(--carry-x);top:var(--carry-y);width:clamp(16px,3.8%,36px);transform:translate(22%,-110%)}
+[data-carry="yes"] .normandy-card{display:block}
+.normandy-card svg{display:block;width:100%;filter:drop-shadow(0 1px 2px #453329)}
+[data-field-walk="d-day"] .gw-cargo-note{background:var(--paper);border:1px solid #a68c65;padding:.4rem .65rem;border-radius:.55rem;width:max-content;max-width:100%}
+.normandy-files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem}
+.normandy-files article{padding:1rem;border:1px solid #a88b63;border-radius:.7rem;background:var(--paper);box-shadow:0 2px 5px #39271930}
+.normandy-files article>span{display:inline-block;background:#344f44;color:#fff1cb;border-radius:.25rem;padding:.18rem .5rem;font-size:.8rem;font-weight:700}
+.normandy-files h3{margin:.55rem 0 .35rem}
+
+.na-archive{background:var(--panel);border:2px solid #a98a5a;border-radius:1rem;padding:clamp(.7rem,2.5vw,1.15rem)}
+.na-archive [hidden]{display:none!important}
+.na-head{padding:.8rem 1rem;color:#fff1d1;background:repeating-linear-gradient(40deg,#ffffff07 0 1px,transparent 1px 12px),linear-gradient(140deg,#2b443e,#48665a);border-radius:.65rem;border:1px solid #9e8558}
+.na-head :is(h2,p){color:inherit;margin:.15rem 0 .35rem}
+.na-tray{padding:.65rem .85rem;margin:.75rem 0;border:1px solid #a78c58;border-radius:.55rem;background:var(--paper)}
+.na-tray ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;list-style:none;margin:.35rem 0 0;padding:0}
+.na-tray li{padding:.4rem .5rem;border:1px dashed #a58b5e;border-radius:.35rem;font-size:.88rem}
+.na-tray .na-filed{background:#dce7c8;color:#273f30;border-style:solid;font-weight:700}
+.na-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.na-card{margin:0;border:1px solid #a48a61;background:var(--paper);border-radius:.65rem;overflow:hidden;box-shadow:0 2px 4px #42332133}
+.na-card>div:first-child{width:100%;aspect-ratio:600 / 460;position:relative;display:grid;place-items:center;background:#514232;overflow:hidden}
+.na-card img{display:block;width:100%;height:100%;object-fit:contain}
+.na-card .na-town img{object-fit:cover}
+.na-film svg{width:91%;height:auto}
+.na-card>div:first-child>span{position:absolute;bottom:.4rem;left:.4rem;border-radius:.2rem;background:#28241ef2;color:#fff0cd;padding:.15rem .38rem;font-size:.72rem}
+.na-copy{padding:.7rem .8rem}
+.na-copy h3,.na-copy p{margin:.32rem 0}
+.na-date{font-size:.82rem;font-weight:750;letter-spacing:.035em}
+.na-copy>a{display:block;margin:.6rem 0;overflow-wrap:anywhere;text-decoration:underline}
+.na-archive button{min-height:44px;white-space:normal;text-align:left}
+.na-archive [aria-disabled=true]{opacity:.7;cursor:default}
+.na-review,.na-reading{padding:.6rem .8rem;background:var(--paper);border:1px solid var(--line);border-radius:.55rem;margin:.8rem 0}
+.na-reading summary{cursor:pointer;font-weight:700}
+.na-buttons{display:flex;flex-wrap:wrap;gap:.45rem}
+.na-archive [data-na-status]{padding-left:.6rem;border-left:3px solid #a68b57;min-height:1.6rem}
+@media(max-width:650px){.na-cards,.na-tray ol{grid-template-columns:1fr}.na-card>div:first-child{aspect-ratio:1.65}.na-card .na-photo{aspect-ratio:600 / 460}}
+
+.normandy-journal .wj-head{background:repeating-linear-gradient(135deg,#ffffff07 0 1px,transparent 1px 10px),linear-gradient(135deg,#2a4134,#435e44);border-color:#ac8e55}
+.normandy-journal .gj-route{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.normandy-journal .gj-route>li{border-color:#96794b;box-shadow:0 2px 4px #47352330}
+.normandy-journal .wj-picture{position:relative;display:block;min-width:0;background:#342f22}
+.normandy-journal .gj-route img{aspect-ratio:2.45 / 1}
+.normandy-journal .gj-route li:first-child img{object-position:center 74%}
+.normandy-journal .gj-route li:nth-child(2) img{object-position:center 45%}
+.normandy-journal .wj-tag{position:absolute;right:.5rem;bottom:.5rem;border-radius:.25rem;padding:.15rem .45rem;background:#231d18ed;color:#fff1ce;font-size:.75rem;font-weight:700}
+.normandy-journal .gj-label{padding:.65rem .8rem}
+.normandy-journal .gj-actions .outline{white-space:normal;text-align:left}
+@media(max-width:515px){
+ .normandy-journal .gj-route{grid-template-columns:1fr}
+ .normandy-journal .wj-picture{height:100%;min-height:95px}
+ .normandy-journal .wj-tag{right:auto;left:.28rem;bottom:.28rem;font-size:.62rem;padding:.08rem .27rem;max-width:calc(100% - .56rem)}
+}

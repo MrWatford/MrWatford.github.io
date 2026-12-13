@@ -1,0 +1,50 @@
+.atlantic-head{border-top:5px solid #557c7e}
+[data-field-walk="columbus-atlantic"] .gw-stage{background:#477981}
+[data-field-walk="columbus-atlantic"] .tm-npc>span{top:auto;bottom:90%}
+.atlantic-log{display:none;pointer-events:none;position:absolute;z-index:6;left:var(--carry-x);top:var(--carry-y);width:clamp(16px,4%,38px);transform:translate(30%,-115%)}
+[data-carry="yes"] .atlantic-log{display:block}
+.atlantic-log svg{display:block;width:100%;filter:drop-shadow(0 1px 2px #272525)}
+[data-field-walk="columbus-atlantic"] .gw-cargo-note{background:var(--paper);border:1px solid #a68c65;padding:.4rem .65rem;border-radius:.55rem;width:max-content;max-width:100%}
+.atlantic-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.85rem}
+.atlantic-records article{padding:1rem;border:1px solid #a88b63;border-radius:.75rem;background:var(--paper)}
+.cb-room{border-top:5px solid #557c7e}
+.cb-head{padding:.9rem 1.05rem;background:#2d483b;color:#fae8bf;border-radius:.7rem;border:1px solid #b28a52}
+.cb-head :is(h2,p,.eyebrow){color:inherit;margin:.16rem 0 .36rem}
+.cb-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem;align-items:start;margin:.85rem 0}
+.cb-chart{margin:0;overflow:hidden;border:6px solid #6d4a33;border-radius:.9rem;background:#2c4d4c;color:#fff0cf;box-shadow:0 .3rem .8rem #2115082e}
+.cb-map{position:relative}.cb-map-art{display:block;width:100%;height:auto}.cb-plot{opacity:0}.cb-filed{opacity:1}
+.cb-chart figcaption{margin:0;padding:.66rem .9rem;font-size:.87rem}
+.cb-plaque{position:absolute;right:.5rem;bottom:.45rem;padding:.28rem .48rem;border:1px solid #d1aa65;border-radius:.3rem;background:#17383a;color:#ffecbb;font-weight:700}
+.cb-console{border:1px solid #9d7956;border-radius:.8rem;padding:.9rem;background:#f0e2c5;color:#283a31}
+.cb-console h3{margin:.05rem 0 .55rem}.cb-room [hidden]{display:none!important}
+.cb-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.37rem}
+.cb-buttons button,.cb-buttons a{font:inherit;cursor:pointer;min-height:44px;padding:.4rem .62rem;border:1px solid #927552;border-radius:.45rem;background:#fff3d7;color:#22382e;text-align:start;overflow-wrap:anywhere}
+.cb-buttons button[aria-pressed=true]{background:#315347;border-color:#a77a43;color:#fff3d7}
+.cb-buttons button:focus-visible,.cb-buttons a:focus-visible,.cb-reading summary:focus-visible{outline:3px solid #986126;outline-offset:2px}
+.cb-docks button{background:#ded1b1}.cb-docks button[aria-disabled=true]{cursor:default}
+.cb-note{margin:.7rem 0}.cb-status{min-height:1.4em;font-weight:650;margin:.55rem 0}
+.cb-reading summary{cursor:pointer}
+@media(max-width:760px){.cb-layout{grid-template-columns:1fr}}
+.cb-quiet{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.cb-head{background:linear-gradient(102deg,#243e36,#436858);box-shadow:inset 0 0 0 3px #f7d59222}
+.cb-chart{border:7px solid #765139;outline:1px solid #4f362a;outline-offset:-2px;box-shadow:inset 0 0 0 2px #bd925a,0 .35rem 1rem #2b1a142e}
+.cb-chart figcaption{border-top:1px solid #b48f55;background:linear-gradient(98deg,#294943,#345a50)}
+.cb-console{background:linear-gradient(147deg,#f9edd0,#eadbb9);box-shadow:inset 0 0 0 4px #fff6df85,0 .22rem .72rem #42321c21}
+.cb-buttons [data-cb-card]{display:grid;grid-template-columns:2.15rem minmax(0,1fr);align-items:center;gap:.47rem;min-height:59px;box-shadow:inset 0 0 0 2px #fff8e66e}
+.cb-medallion{display:grid;place-items:center;width:2.1rem;aspect-ratio:1;border-radius:50%;background:#ecd5a3;color:#50472e;border:1px solid #a77d50;box-shadow:inset 0 0 0 2px #fff0d077}
+.cb-medallion svg{width:1.7rem;height:1.6rem}
+.cb-buttons [aria-pressed=true] .cb-medallion{background:#efdaab;color:#315347}
+.cb-docks button{border-bottom:3px solid #99744b;box-shadow:inset 0 0 0 2px #f9eac866}
+@media(max-width:465px){
+ .cb-map-art .cb-geonames{font-size:22px}
+ .cb-buttons [data-cb-card]{grid-template-columns:1.65rem minmax(0,1fr);gap:.34rem;padding:.35rem .42rem}
+ .cb-medallion{width:1.6rem}.cb-medallion svg{width:1.35rem;height:1.25rem}
+ .cb-plaque{font-size:.81rem}
+}
+.atlantic-journal .gj-head{background:linear-gradient(123deg,#293f3b,#356564);border-color:#b29158}
+.atlantic-journal .gj-route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlantic-journal .gj-route li>a{position:relative;min-height:7.25rem;display:grid;grid-template-columns:3.3rem minmax(0,1fr);align-items:center;gap:.72rem;padding:1.04rem .88rem .8rem}
+.atlantic-journal .gj-route .gj-step{position:absolute;top:.22rem;left:.35rem;min-width:1.65rem;min-height:1.65rem;font-size:.68rem}
+.atlantic-journal .aj-icon{display:grid;place-items:center;width:3.3rem;aspect-ratio:1;border-radius:.6rem;background:linear-gradient(140deg,#355856,#214143);color:#f3d79c;box-shadow:inset 0 0 0 2px #bd9b62}
+.atlantic-journal .aj-icon svg{width:2.45rem;height:2.25rem}
+@media(max-width:580px){.atlantic-journal .gj-route{grid-template-columns:minmax(0,1fr)}}

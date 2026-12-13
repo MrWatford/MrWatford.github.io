@@ -1,0 +1,39 @@
+.waterloo-head{border-top:5px solid #728764}
+[data-field-walk="waterloo"] .gw-stage{background:#7f9b6b}
+[data-field-walk="waterloo"] .tm-npc>span{top:auto;bottom:90%}
+.waterloo-notebook{display:none;pointer-events:none;position:absolute;z-index:6;left:var(--carry-x);top:var(--carry-y);width:clamp(16px,3.8%,36px);transform:translate(30%,-110%)}
+[data-carry="yes"] .waterloo-notebook{display:block}
+.waterloo-notebook svg{display:block;width:100%;filter:drop-shadow(0 1px 2px #443930)}
+[data-field-walk="waterloo"] .gw-cargo-note{background:var(--paper);border:1px solid #a68c65;padding:.4rem .65rem;border-radius:.55rem;width:max-content;max-width:100%}
+.waterloo-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.85rem}
+.waterloo-records article{padding:1rem;border:1px solid #a88b63;border-radius:.75rem;background:var(--paper)}
+.wo-room{border-top:5px solid #7a8c69}.wo-room [hidden]{display:none!important}
+.wo-head{background:linear-gradient(130deg,#2d493e,#486653);color:#ffedc3;padding:.84rem 1rem;border:1px solid #b68f57;border-radius:.75rem;box-shadow:inset 0 0 0 3px #f2c67727}
+.wo-head :is(h2,p){color:inherit;margin:.18rem 0 .4rem}
+.wo-cases{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:.85rem;margin:1rem 0;align-items:start}
+.wo-cases figure{margin:0;overflow:hidden;border:1px solid #b58e60;border-radius:.75rem;background:#f1e4c8;color:#273931;box-shadow:0 .24rem .75rem #33282024}
+.wo-window{position:relative;background:#f7ead1;border:6px solid #755641;overflow:hidden}
+.wo-window img{display:block;width:100%;height:auto}
+.wo-model{display:grid;place-items:center;background:#fff}
+.wo-model img{width:65%}
+.wo-highlight{display:none;position:absolute;border-radius:50%;border:3px solid #72512f;box-shadow:0 0 0 3px #ffe4a0,0 0 0 999px #263c4422;pointer-events:none}
+.wo-highlight.wo-active{display:block}
+.wo-road{left:27%;top:56%;width:19%;height:22%}
+.wo-lion{left:38%;top:53%;width:26%;height:11%}
+.wo-cases figcaption{display:grid;gap:.14rem;padding:.6rem .8rem;font-size:.91rem}
+.wo-cases figcaption strong{font-size:1.06rem}
+.wo-bench{border:1px solid #a2845b;border-radius:.72rem;background:var(--paper);padding:.8rem;margin:.8rem 0}
+.wo-buttons,.wo-meter{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.wo-meter progress{max-width:100%;accent-color:#5d7756}
+.wo-bench .outline{min-height:44px}.wo-bench .outline[aria-pressed=true]{background:#335447;color:#fff0cb}
+.wo-bench [data-wo-reset]{margin-top:.45rem}
+.wo-room :is(button,summary):focus-visible{outline:3px solid #956831;outline-offset:2px}
+.wo-reading summary{cursor:pointer}
+@media(max-width:660px){.wo-cases{grid-template-columns:1fr}.wo-model img{width:50%}.wo-lion{left:40%;width:20%}}
+.waterloo-journal .gj-head{background:linear-gradient(128deg,#2e493e,#52694b)}
+.waterloo-journal .gj-route{grid-template-columns:repeat(2,minmax(0,1fr))}
+.waterloo-journal .gj-route li>a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);align-items:center;gap:.72rem;min-height:7rem;padding:.9rem}
+.waterloo-journal .gj-step{top:.22rem;left:.35rem;min-width:1.6rem;min-height:1.6rem;font-size:.67rem}
+.wj-icon{display:grid;place-items:center;width:3.2rem;aspect-ratio:1;border-radius:.55rem;background:#365448;box-shadow:inset 0 0 0 2px #ad8d5e}
+.wj-icon svg{width:2.38rem;height:2.25rem}
+@media(max-width:580px){.waterloo-journal .gj-route{grid-template-columns:1fr}}

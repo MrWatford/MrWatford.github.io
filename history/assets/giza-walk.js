@@ -15,6 +15,11 @@
  const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
  const keyboard=new Set(), touch=new Map();
  let [x,y]=config.start;
+ const goal=config.goal, goalHud=$('[data-tm-goal-hud]'), goalEntry=$('[data-tm-goal-entry]');
+ const goalTarget=$('.tm-goal-target'), goalNote=$('[data-tm-goal-note]'), sweep=$('[data-tm-sweep]');
+ const scanMeter=$('[data-tm-scan-meter]');
+ let inGoal=false, goalIndex=0, surveyLight=false, scanId=0, scanStart=0;
+ const fieldTarget=()=>goal?.points[goalIndex];
  let at=0, near=false, frame=0, last=-1, face=1, stop=0;
  const following=()=>Boolean(follow&&at===follow.after&&stop<follow.points.length-1);
  function current(){
@@ -40,6 +45,7 @@
    cargo.hidden=!carrying;
    if(carrying&&!cargo.textContent)cargo.textContent='Carrying: '+config.carry.name;
   }
+  if(inGoal){displayGoalPosition();return;}
   const task=current(), moving=following(), now=Boolean(within(task));
   inspect.textContent=moving?'Follow the water carrier':now?'Inspect '+task.name:'Inspect nearby';
   if(now&&!near)status.textContent=moving?'You caught up. Select Follow to take the next turn.':'In range: '+task.name+'. Inspect to log it.';
@@ -48,6 +54,7 @@
  }
  function move(dx,dy,delta){
   if(!choice.hidden)return;
+  if(inGoal&&scanId)cancelScan('Scan paused. Stand still near the target and inspect again.');
   if(dx)face=dx<0?-1:1;
   if(valid(x+dx*delta,y))x+=dx*delta;
   if(valid(x,y+dy*delta))y+=dy*delta;
@@ -84,11 +91,12 @@
   at++;near=false;update();status.textContent=t.after;
   if(at===tasks.length){
    const id=area.dataset.fieldWalk;
-   const journal=id.startsWith('pompeii')?'pompeii':id==='jerusalem'||id==='passover'?'jerusalem':id==='great-wall'?'great-wall':id==='mainz-apprentice'?'mainz':'giza';
+   const journal=id.startsWith('pompeii')?'pompeii':id==='jerusalem'||id==='passover'?'jerusalem':id==='great-wall'?'great-wall':id==='mainz-apprentice'?'mainz':id==='constantinople'?'constantinople':id==='columbus-atlantic'?'columbus-atlantic':id==='declaration'?'declaration':id==='waterloo'?'waterloo':id==='gettysburg'?'gettysburg':id==='titanic'?'titanic':id==='world-war-i'?'world-war-i':id==='d-day'?'d-day':id==='apollo-11'?'apollo-11':id==='berlin-wall'?'berlin-wall':'giza';
    document.dispatchEvent(new CustomEvent('history:'+journal+'-checkpoint',{detail:id}));
   }
  }
  function act(){
+  if(inGoal){actGoal();return;}
   if(at===tasks.length){status.textContent='This mission is complete. Open the next activity when you’re ready.';return;}
   if(!choice.hidden)return;
   if(following()){
@@ -116,9 +124,113 @@
   choice.hidden=false;choiceTitle.focus();
  }
  function reset(){
-  clear();closeChoice(false);[x,y]=config.start;at=0;stop=0;near=false;face=1;
+  clear();cancelScan();if(inGoal){resetGoal();return;}closeChoice(false);[x,y]=config.start;at=0;stop=0;near=false;face=1;
   notebook.querySelector('ul').replaceChildren();notebook.hidden=true;
   update();status.textContent=config.opening;stage.focus();
+ }
+ function cancelScan(message){
+  if(scanId)cancelAnimationFrame(scanId);
+  scanId=0;
+  if(scanMeter){scanMeter.hidden=true;scanMeter.querySelector('progress').value=0;}
+  if(message&&goalNote)goalNote.textContent=message;
+ }
+ function displayGoalPosition(){
+  stage.style.setProperty('--tg-x',x/9.6+'%');
+  stage.style.setProperty('--tg-y',y/5.4+'%');
+  const target=fieldTarget();
+  const bearing=$('[data-tm-goal-bearing]');
+  if(!target){bearing.textContent='All goals recorded';stage.dataset.tgVisible='no';inspect.textContent='Challenge complete';return;}
+  const dx=target.x-x,dy=target.y-y,distance=Math.hypot(dx,dy),nearTarget=distance<45;
+  const heading=Math.abs(dx)>Math.abs(dy)?(dx>0?'right →':'left ←'):(dy>0?'down ↓':'up ↑');
+  const bearingCopy=nearTarget?'Survey signal · Nearby':'Survey signal · '+heading+(distance<180?' · Close':' · Far');
+  if(bearing.textContent!==bearingCopy)bearing.textContent=bearingCopy;
+  goalTarget.style.setProperty('--tg-target-x',target.x/9.6+'%');
+  goalTarget.style.setProperty('--tg-target-y',target.y/5.4+'%');
+  stage.dataset.tgVisible=surveyLight&&distance<180?'yes':'no';
+  stage.dataset.tgNear=surveyLight&&nearTarget?'yes':'no';
+  stage.dataset.tgCarry=goalIndex===2?'yes':'no';
+  inspect.textContent=surveyLight&&nearTarget?({scan:'Scan the exhibit',station:'Use the hands-on station',pick:'Pick up '+goal.tool,deliver:'Deliver '+goal.tool}[target.action]):'Inspect nearby';
+ }
+ function renderGoals(){
+  const target=fieldTarget();
+  prompt.textContent=target?target.title:'Field challenge complete';
+  play.querySelector('progress').value=goalIndex;
+  $('[data-walk-progress]').textContent=goalIndex+' / '+goal.points.length+' goals';
+  const list=$('[data-tm-goal-list]');
+  list.replaceChildren(...goal.points.map((point,i)=>{
+   const li=document.createElement('li');
+   li.dataset.goalState=i<goalIndex?'done':i===goalIndex?'current':'waiting';
+   const mark=document.createElement('span');mark.setAttribute('aria-hidden','true');mark.className='tm-checkmark';mark.textContent=i<goalIndex?'✓':'';
+   const accessibleStatus=document.createElement('span');accessibleStatus.className='tm-check-status';
+   accessibleStatus.textContent=i<goalIndex?'Completed: ':'';
+   li.append(mark,accessibleStatus,document.createTextNode(point.title));
+   if(i===goalIndex)li.setAttribute('aria-current','step');
+   return li;
+  }));
+  status.textContent='';
+  if(target)goalNote.textContent=(surveyLight?'Explore near ':'Turn on your survey light, then explore near ')+target.place+'.';
+  else goalNote.textContent='Field challenge complete. You completed the station and delivered the field item. Visit the guided walk for historical sources.';
+  draw();
+ }
+ function resetGoal(){
+  cancelScan();[x,y]=goal.start;goalIndex=0;surveyLight=false;face=1;
+  stage.dataset.tgLight='off';stage.dataset.tgCarry='no';
+  sweep.setAttribute('aria-pressed','false');sweep.textContent='Turn on survey light';
+  renderGoals();stage.focus();
+ }
+ function advanceGoal(){
+  cancelScan();
+  goalIndex++;
+  renderGoals();
+  if(goalIndex===goal.points.length)stage.dataset.tgCarry='no';
+ }
+ function onStationRequest(){
+  const station=$('[data-tmb-station]');
+  if(!station||!station.dataset.ready)return false;
+  clear();
+  station.dispatchEvent(new CustomEvent('time-machine-station-open',{detail:{
+   complete:()=>{if(inGoal&&fieldTarget()?.action==='station')advanceGoal();stage.focus();},
+   close:()=>stage.focus(),
+  }}));
+  return true;
+ }
+ function actGoal(){
+  const target=fieldTarget();
+  if(!target||scanId)return;
+  if(!surveyLight){goalNote.textContent='Turn on the survey light to reveal the target.';return;}
+  if(Math.hypot(x-target.x,y-target.y)>=45){goalNote.textContent='Move closer to '+target.place+'. Watch for the gold diamond in your survey light.';return;}
+  if(target.action==='station'){
+   if(!onStationRequest()){goalNote.textContent='The station did not load. Return to the guided walk to keep exploring.';}
+   return;
+  }
+  if(target.action!=='scan'){advanceGoal();return;}
+  scanMeter.hidden=false;scanStart=performance.now();
+  const progress=scanMeter.querySelector('progress');
+  function tickScan(t){
+   if(!inGoal||!surveyLight){cancelScan();return;}
+   const percent=Math.min(100,(t-scanStart)/7);
+   progress.value=percent;
+   if(percent>=100)advanceGoal();else scanId=requestAnimationFrame(tickScan);
+  }
+  scanId=requestAnimationFrame(tickScan);
+ }
+ if(goal){
+  goalEntry.hidden=false;
+  $('[data-tm-goal-start]').addEventListener('click',()=>{
+   clear();closeChoice(false);
+   inGoal=true;play.hidden=false;start.hidden=true;goalEntry.hidden=true;finish.hidden=true;notebook.hidden=true;
+   if(cargo)cargo.hidden=true;
+   stage.dataset.carry='no';area.dataset.phase='0';stage.dataset.goalActive='yes';goalHud.hidden=false;resetGoal();
+  });
+  sweep.addEventListener('click',()=>{
+   surveyLight=!surveyLight;stage.dataset.tgLight=surveyLight?'on':'off';
+   sweep.setAttribute('aria-pressed',String(surveyLight));sweep.textContent=surveyLight?'Turn off survey light':'Turn on survey light';
+   if(!surveyLight)cancelScan();renderGoals();stage.focus();
+  });
+  $('[data-tm-goal-restart]').addEventListener('click',()=>{clear();resetGoal();});
+  $('[data-tm-goal-exit]').addEventListener('click',()=>{
+   inGoal=false;cancelScan();stage.dataset.goalActive='no';goalHud.hidden=true;goalEntry.hidden=false;reset();
+  });
  }
  if(lamp)lamp.addEventListener('click',()=>{
   const focused=lamp.getAttribute('aria-pressed')!=='true';

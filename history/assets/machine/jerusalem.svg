@@ -1,4 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<!-- TM-MATERIALS START -->
+<defs><linearGradient id="tm-mat-e0c49a" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#f0e0c7"/><stop offset=".49" stop-color="#e3c89f"/><stop offset="1" stop-color="#d7ac6e"/></linearGradient><linearGradient id="tm-mat-8c715a" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#af8f74"/><stop offset=".49" stop-color="#94755a"/><stop offset="1" stop-color="#6e5742"/></linearGradient><linearGradient id="tm-mat-5e554b" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#867460"/><stop offset=".49" stop-color="#65594c"/><stop offset="1" stop-color="#423a31"/></linearGradient><linearGradient id="tm-mat-b79b74" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#d0b998"/><stop offset=".49" stop-color="#bc9f77"/><stop offset="1" stop-color="#a6814f"/></linearGradient>
+<radialGradient id="tm-key-light" cx="0.28" cy="0.24" r=".81">
+ <stop stop-color="#f3d6aa" stop-opacity=".25"/><stop offset=".44" stop-color="#b4875c" stop-opacity=".075"/>
+ <stop offset=".77" stop-color="#292e32" stop-opacity=".025"/><stop offset="1" stop-color="#292e32" stop-opacity=".27"/>
+</radialGradient>
+<linearGradient id="tm-edge-paint" x2=".35" y2="1">
+ <stop stop-color="#b4875c"/><stop offset=".49" stop-color="#292e32"/><stop offset="1" stop-color="#292e32"/>
+</linearGradient></defs>
+<!-- TM-MATERIALS END -->
+
 <title>Illustrated first-century Jerusalem teaching scene: market quarter, Temple approach and Bethesda</title>
 <defs>
  <linearGradient id="terrain" x2="1" y2="1"><stop stop-color="#d4bd92"/><stop offset="1" stop-color="#9c8269"/></linearGradient>
@@ -13,13 +24,13 @@
 </defs>
 <rect width="960" height="540" fill="url(#terrain)"/>
 <path d="M0 39q215-8 456 8T960 26V0H0z" fill="#6c7d64" opacity=".8"/>
-<path d="M0 475q97-43 170-64t218-21 258-34 299-58v66q-123 27-316 54t-230 19-192 31-207 72z" fill="#e0c49a" stroke="#a18466" stroke-width="4"/>
+<path d="M0 475q97-43 170-64t218-21 258-34 299-58v66q-123 27-316 54t-230 19-192 31-207 72z" fill="url(#tm-mat-e0c49a)" stroke="#a18466" stroke-width="4"/>
 <path d="M0 475q97-43 170-64t218-21 258-34 299-58v66q-123 27-316 54t-230 19-192 31-207 72z" fill="url(#pave)"/>
 <path d="M681 540q27-109 47-145 51-91 118-118l-47-20q-112 81-117 147l-12 136z" fill="#cfb388" opacity=".72"/>
 <!-- Market quarter buildings: decorative stalls, not the Temple episode. -->
 <g fill="url(#wall)" stroke="#80664e" stroke-width="3" filter="url(#shadow)"><path d="M29 63l68-25 82 27v86H29z"/><path d="M123 137l109-40v153H123z"/><path d="M30 159h112v92H30z"/></g>
 <path d="M31 98l67-20 80 19v54H31zM132 146l94-39v144h-94zM34 172h99v78H34z" fill="url(#masonry)" opacity=".73"/>
-<path d="M42 201h26v48H42zm58 2h17v48h-17zm66-6h21v53h-21zM51 111h18v24H51zm41-12h18v26H92z" fill="#8c715a"/>
+<path d="M42 201h26v48H42zm58 2h17v48h-17zm66-6h21v53h-21zM51 111h18v24H51zm41-12h18v26H92z" fill="url(#tm-mat-8c715a)"/>
 <path d="M42 260h82l14 45H33z" fill="url(#blueAwning)" stroke="#5c5044" stroke-width="2" filter="url(#shadow)"/>
 <path d="M154 266h63l20 28h-78z" fill="url(#redAwning)" stroke="#6f4b42" stroke-width="2"/>
 <path d="M38 304v34m91-34v31m34-42v27m67-27v23" stroke="#654632" stroke-width="4"/>
@@ -29,7 +40,7 @@
 <path d="M271 90l326-59 43 58-14 184H291Z" fill="url(#wall)" stroke="#91714e" stroke-width="4" filter="url(#shadow)"/>
 <path d="M287 137l333-34-4 170H290z" fill="url(#masonry)" stroke="#ab8b62" stroke-width="2"/>
 <path d="M300 121l324-35V70L299 103z" fill="#e4c599" stroke="#b19674" stroke-width="2"/>
-<path d="M390 269v-42q21-39 42 0v42zm56 0v-45q25-44 49 0v45zm64 0v-42q20-37 40 0v42z" fill="#5e554b" stroke="#c7aa85" stroke-width="4"/>
+<path d="M390 269v-42q21-39 42 0v42zm56 0v-45q25-44 49 0v45zm64 0v-42q20-37 40 0v42z" fill="url(#tm-mat-5e554b)" stroke="#c7aa85" stroke-width="4"/>
 <path d="M371 273h198l35 89H328z" fill="#c6ad88" stroke="#897052" stroke-width="3"/>
 <path d="M366 281h207m-214 11h217m-223 11h229m-240 11h245m-253 11h257m-264 11h268m-272 11h275m-280 10h286" stroke="#8c755b" stroke-width="2"/>
 <path d="M506 63 471 47l-123 22m242-1-87 14m31-23-22 5" stroke="#f7e2b8" stroke-width="3" opacity=".7"/>
@@ -43,7 +54,7 @@
 <path d="M721 102v-10m38 10V87m38 15V82m38 20V77m38 25V72m24 30V69" stroke="#b59673" stroke-width="5"/>
 <path d="M713 237h210" stroke="#947556" stroke-width="3"/>
 <g fill="#637859" stroke="#506349" stroke-width="2"><circle cx="258" cy="158" r="12"/><circle cx="665" cy="118" r="17"/><circle cx="671" cy="141" r="12"/><circle cx="902" cy="427" r="17"/><circle cx="879" cy="442" r="11"/><circle cx="416" cy="472" r="13"/><circle cx="606" cy="479" r="18"/></g>
-<path d="M465 446l86-12 46 24-22 29-102-4z" fill="#b79b74" stroke="#94755b" stroke-width="3"/>
+<path d="M465 446l86-12 46 24-22 29-102-4z" fill="url(#tm-mat-b79b74)" stroke="#94755b" stroke-width="3"/>
 <path d="M470 457l74-15 48 17m-107 16 69-16 20 6" fill="none" stroke="#d6b98f" stroke-width="3"/>
 <path d="M92 463l19-12 19-5m-19 5 2 11m-2-11-11-2" stroke="#735845" stroke-width="3" fill="none" stroke-linecap="round"/>
 
@@ -54,4 +65,29 @@
 <path d="M653 338q11-15 26-10l15 12-11 9h-26zM851 383l25-12 19 10-21 11z" fill="#7c8b64" opacity=".62"/>
 <g fill="#d7b688" opacity=".78"><circle cx="637" cy="389" r="4"/><circle cx="646" cy="396" r="3"/><circle cx="619" cy="394" r="2.5"/><circle cx="236" cy="374" r="3.5"/><circle cx="249" cy="370" r="2.3"/><circle cx="741" cy="328" r="4"/></g>
 <path d="M741 133q44 8 69 1m15 55q30-4 56 2" stroke="#cae8d9" stroke-width="3" opacity=".48" fill="none"/>
+<!-- TM-ART-FINISH START -->
+<g aria-hidden="true" pointer-events="none" transform="scale(1.00000000 1.00000000)">
+<defs>
+ <radialGradient id="tm-scene-wash" cx=".43" cy=".42" r=".72"><stop stop-color="#f3d6aa" stop-opacity=".10"/><stop offset=".57" stop-color="#b4875c" stop-opacity=".035"/><stop offset="1" stop-color="#292e32" stop-opacity=".35"/></radialGradient>
+ <linearGradient id="tm-floor-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#292e32" stop-opacity="0"/><stop offset="1" stop-color="#292e32" stop-opacity=".34"/></linearGradient>
+ <pattern id="tm-paper-grain" width="17" height="14" patternUnits="userSpaceOnUse"><path d="M1 3h1m8 3h1m-6 5h2m7 1h1" stroke="#f3d6aa" stroke-opacity=".13" stroke-width=".55"/><path d="M4 6h1m11-4h1m-4 8h1" stroke="#292e32" stroke-opacity=".26" stroke-width=".55"/></pattern>
+</defs>
+<path d="M0 0h960v540H0z" fill="url(#tm-scene-wash)"/>
+<path d="M0 445h960v95H0z" fill="url(#tm-floor-shade)"/>
+<path d="M0 0h960v540H0z" fill="url(#tm-paper-grain)"/>
+<g opacity=".82"><path d="M7 490l117-5 17 19-81 15-55-6zm46 3 7 26m43-31 4 20m-79-12 2 19m84-16-107 7" fill="#b6a17e" stroke="#725f4a" stroke-width="2"/><path d="M819 521q34-16 70-48m-47 35q-23-14-17-36 28 10 17 36m22-18q-16-24 2-45 16 25-2 45m-16 12q29 3 45-25-31-4-45 25" stroke="#516047" fill="#899070" stroke-width="2"/></g>
+<ellipse cx="494" cy="520" rx="0.57" ry="0.26" fill="#292e32" opacity="0.20"/><ellipse cx="945" cy="443" rx="0.75" ry="0.35" fill="#f3d6aa" opacity="0.30"/><ellipse cx="646" cy="502" rx="1.49" ry="0.68" fill="#f3d6aa" opacity="0.20"/><ellipse cx="151" cy="477" rx="0.76" ry="0.35" fill="#f3d6aa" opacity="0.40"/><ellipse cx="827" cy="488" rx="0.93" ry="0.43" fill="#292e32" opacity="0.40"/><ellipse cx="921" cy="532" rx="1.60" ry="0.73" fill="#f3d6aa" opacity="0.40"/><ellipse cx="46" cy="421" rx="1.51" ry="0.69" fill="#292e32" opacity="0.20"/><ellipse cx="890" cy="491" rx="1.01" ry="0.47" fill="#f3d6aa" opacity="0.30"/><ellipse cx="467" cy="522" rx="1.07" ry="0.49" fill="#f3d6aa" opacity="0.20"/><ellipse cx="287" cy="515" rx="0.71" ry="0.32" fill="#292e32" opacity="0.30"/><ellipse cx="28" cy="536" rx="1.26" ry="0.58" fill="#f3d6aa" opacity="0.40"/><ellipse cx="104" cy="485" rx="1.53" ry="0.70" fill="#f3d6aa" opacity="0.30"/><ellipse cx="561" cy="530" rx="0.46" ry="0.21" fill="#292e32" opacity="0.30"/><ellipse cx="862" cy="424" rx="0.94" ry="0.43" fill="#f3d6aa" opacity="0.20"/><ellipse cx="532" cy="531" rx="0.59" ry="0.27" fill="#292e32" opacity="0.20"/><ellipse cx="141" cy="410" rx="0.75" ry="0.35" fill="#292e32" opacity="0.40"/><ellipse cx="932" cy="488" rx="0.55" ry="0.25" fill="#f3d6aa" opacity="0.20"/><ellipse cx="68" cy="463" rx="1.52" ry="0.70" fill="#292e32" opacity="0.30"/><ellipse cx="823" cy="532" rx="1.51" ry="0.69" fill="#f3d6aa" opacity="0.40"/><ellipse cx="149" cy="455" rx="1.08" ry="0.50" fill="#292e32" opacity="0.20"/><ellipse cx="916" cy="462" rx="0.64" ry="0.29" fill="#292e32" opacity="0.40"/><ellipse cx="78" cy="529" rx="0.62" ry="0.28" fill="#f3d6aa" opacity="0.20"/><ellipse cx="887" cy="413" rx="1.35" ry="0.62" fill="#292e32" opacity="0.20"/><ellipse cx="839" cy="500" rx="0.98" ry="0.45" fill="#f3d6aa" opacity="0.30"/><ellipse cx="275" cy="530" rx="1.63" ry="0.75" fill="#f3d6aa" opacity="0.20"/><ellipse cx="781" cy="521" rx="1.58" ry="0.73" fill="#292e32" opacity="0.30"/><ellipse cx="156" cy="469" rx="1.52" ry="0.70" fill="#f3d6aa" opacity="0.30"/><ellipse cx="850" cy="431" rx="0.73" ry="0.34" fill="#292e32" opacity="0.30"/><ellipse cx="513" cy="507" rx="1.58" ry="0.72" fill="#f3d6aa" opacity="0.40"/><ellipse cx="490" cy="532" rx="0.64" ry="0.29" fill="#292e32" opacity="0.20"/><ellipse cx="28" cy="479" rx="1.25" ry="0.57" fill="#292e32" opacity="0.40"/><ellipse cx="890" cy="513" rx="0.91" ry="0.42" fill="#292e32" opacity="0.30"/><ellipse cx="898" cy="516" rx="1.35" ry="0.62" fill="#292e32" opacity="0.20"/><ellipse cx="126" cy="500" rx="0.62" ry="0.29" fill="#f3d6aa" opacity="0.30"/><ellipse cx="903" cy="454" rx="0.63" ry="0.29" fill="#292e32" opacity="0.40"/>
+</g>
+<!-- TM-ART-FINISH END -->
+<!-- TM-MATERIALS START -->
+<g transform="scale(1.0000000 1.0000000)" pointer-events="none" aria-hidden="true">
+<path d="M0 0h960v540H0z" fill="url(#tm-key-light)"/>
+<defs>
+      <radialGradient id="tm-painted-light"><stop stop-color="#f6d69a" stop-opacity=".52"/><stop offset=".56" stop-color="#f6d69a" stop-opacity=".18"/><stop offset="1" stop-color="#f6d69a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="tm-window-rays" x2="0" y2="1"><stop stop-color="#f6d69a" stop-opacity=".08"/><stop offset=".6" stop-color="#f6d69a" stop-opacity=".26"/><stop offset="1" stop-color="#f6d69a" stop-opacity=".03"/></linearGradient>
+      <linearGradient id="tm-haze" x1="0" y1="1" x2=".46" y2="0"><stop stop-color="#a4b5bc" stop-opacity=".08"/><stop offset=".54" stop-color="#f6d69a" stop-opacity=".42"/><stop offset="1" stop-color="#fff1cc" stop-opacity=".78"/></linearGradient>
+    </defs><path d="M0 30q113-19 247-7t267 4q-190 24-315 10T0 49zm589 55q178-41 371-12v16q-185-22-371 4Z" fill="url(#tm-haze)" opacity=".37"/>
+<g opacity=".87"><ellipse cx="68" cy="534" rx="98" ry="12" fill="#292e32" opacity=".48"/><path d="M0 540v-74l12-9h79l17 12v71M7 469h93l-3 14H8zM54 456q-18-14-18-34 23 4 23 28 1-35 18-46 7 28-13 51 14-18 33-23-5 23-28 26" fill="url(#tm-edge-paint)" stroke="#292e32" stroke-width="2.4"/><path d="M9 484h83m-80 18h82m-86 17h87m-69-34 1 17m35 0v16m-35 1v20m50-55v18" fill="none" stroke="#f3d6aa" stroke-width="1.55" opacity=".40"/></g>
+</g>
+<!-- TM-MATERIALS END -->
 </svg>

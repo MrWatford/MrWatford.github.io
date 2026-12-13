@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 1000 590" preserveAspectRatio="none">
- <title>Illustrated Mainz printing workshop with type case, wooden press, proofs and finishing desk</title>
+<!-- TM-MATERIALS START -->
+<defs><linearGradient id="tm-mat-8c583a" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#bc7247"/><stop offset=".49" stop-color="#945b3a"/><stop offset="1" stop-color="#694028"/></linearGradient><linearGradient id="tm-mat-693e2c" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#9a5638"/><stop offset=".49" stop-color="#71412d"/><stop offset="1" stop-color="#45281b"/></linearGradient><linearGradient id="tm-mat-b4824e" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#cba074"/><stop offset=".49" stop-color="#b98651"/><stop offset="1" stop-color="#936739"/></linearGradient><linearGradient id="tm-mat-887754" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#ae976b"/><stop offset=".49" stop-color="#907c54"/><stop offset="1" stop-color="#6a5a3d"/></linearGradient><linearGradient id="tm-mat-8a5a3f" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#b8754e"/><stop offset=".49" stop-color="#925d3f"/><stop offset="1" stop-color="#68422c"/></linearGradient><linearGradient id="tm-mat-c6945a" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#dab183"/><stop offset=".49" stop-color="#cb985d"/><stop offset="1" stop-color="#b27938"/></linearGradient><linearGradient id="tm-mat-f0dfaf" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#fbf4e2"/><stop offset=".49" stop-color="#f2e2b5"/><stop offset="1" stop-color="#eacb7f"/></linearGradient><linearGradient id="tm-mat-e7cf9d" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#f5e7cc"/><stop offset=".49" stop-color="#ead3a2"/><stop offset="1" stop-color="#e0b96f"/></linearGradient><linearGradient id="tm-mat-3d3c36" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#5f5d51"/><stop offset=".49" stop-color="#434138"/><stop offset="1" stop-color="#22211c"/></linearGradient><linearGradient id="tm-mat-b18a58" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#caa77d"/><stop offset=".49" stop-color="#b68e5b"/><stop offset="1" stop-color="#946e40"/></linearGradient>
+<radialGradient id="tm-key-light" cx="0.28" cy="0.24" r=".81">
+ <stop stop-color="#f5d8a7" stop-opacity=".25"/><stop offset=".44" stop-color="#aa7962" stop-opacity=".075"/>
+ <stop offset=".77" stop-color="#382823" stop-opacity=".025"/><stop offset="1" stop-color="#382823" stop-opacity=".27"/>
+</radialGradient>
+<linearGradient id="tm-edge-paint" x2=".35" y2="1">
+ <stop stop-color="#aa7962"/><stop offset=".49" stop-color="#382823"/><stop offset="1" stop-color="#382823"/>
+</linearGradient></defs>
+<!-- TM-MATERIALS END -->
+
+<title>Illustrated Mainz printing workshop with type case, wooden press, proofs and finishing desk</title>
  <defs>
   <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#d6b279"/><stop offset="1" stop-color="#8f5e3c"/></linearGradient>
   <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#916243"/><stop offset="1" stop-color="#493328"/></linearGradient>
@@ -20,18 +31,18 @@
  <path d="M627 221l32-25 41 29 15-19 38 22v23H627zM796 227l30-46 16 36 42-24 36 28v29H796z" fill="#777f67" opacity=".66"/>
  <path d="M689 56v196m169-196v196m-234-107h129m41 0h130m-296 52h125m40 0h130" stroke="#68533d" stroke-width="5"/>
  <path d="M628 249 751 161m-127 39 128-87m-90 137 91-53m-126-82 124 83m43 50 128-88m-128 43 129-90m-77 136 77-51m-124-85 123 83" stroke="#7e8c73" opacity=".76" stroke-width="1.4"/>
- <path d="M618 248h143v14H618zm169 0h143v14H787z" fill="#8c583a" stroke="#5f3d2b" stroke-width="4"/>
+ <path d="M618 248h143v14H618zm169 0h143v14H787z" fill="url(#tm-mat-8c583a)" stroke="#5f3d2b" stroke-width="4"/>
  <!-- Left shelves and type furniture. -->
- <path d="M45 121h242v12H45zm0 101h242v12H45z" fill="#693e2c" stroke="#513025" stroke-width="3"/>
+ <path d="M45 121h242v12H45zm0 101h242v12H45z" fill="url(#tm-mat-693e2c)" stroke="#513025" stroke-width="3"/>
  <g stroke="#5b412e" stroke-width="2">
-  <path fill="#b4824e" d="M53 118V63h29v55zm32 0V78h21v40zm30 0V68h27v50zm30 0V62h20v56zm24 0V72h38v46zm46 0V85h60v33z"/>
-  <path fill="#887754" d="M54 219v-61h34v61zm38 0v-50h16v50zm24 0v-44h50v44zm54 0v-56h32v56zm37 0v-35h61v35z"/>
+  <path fill="url(#tm-mat-b4824e)" d="M53 118V63h29v55zm32 0V78h21v40zm30 0V68h27v50zm30 0V62h20v56zm24 0V72h38v46zm46 0V85h60v33z"/>
+  <path fill="url(#tm-mat-887754)" d="M54 219v-61h34v61zm38 0v-50h16v50zm24 0v-44h50v44zm54 0v-56h32v56zm37 0v-35h61v35z"/>
   <path fill="url(#lime)" d="M222 95h45v5h-45zm-97 90h33v7h-33zm87 8h49v6h-49z"/>
  </g>
  <path fill="url(#wood)" stroke="#493026" stroke-width="5" d="M37 309h254v126H37zM50 431h26v27H50zm208 0h25v27h-25z"/>
  <path d="M34 310l21-63h204l40 63z" fill="#9f6a46" stroke="#4f3224" stroke-width="5"/>
  <path d="M56 297l12-39h180l24 39z" fill="url(#case)" stroke="#4d3327" stroke-width="3"/>
- <path d="M46 330h234v25H46zm0 34h234v26H46zm0 35h234v25H46z" fill="#8a5a3f" stroke="#462e25" stroke-width="2"/>
+ <path d="M46 330h234v25H46zm0 34h234v26H46zm0 35h234v25H46z" fill="url(#tm-mat-8a5a3f)" stroke="#462e25" stroke-width="2"/>
  <path d="M144 341h31m-31 35h31m-31 35h31" stroke="#d4b67d" stroke-width="5" stroke-linecap="round"/>
  <!-- Screw press in the center, with platen, chase and press bar. -->
  <ellipse cx="440" cy="457" rx="146" ry="24" fill="#281d19" opacity=".47"/>
@@ -45,10 +56,10 @@
  <path d="M388 385h126M401 365v57m96-56v56" stroke="#543328" stroke-width="9"/>
  <!-- Proof bench, paper stack, finishing tools and a book in process. -->
  <g fill="url(#wood)" stroke="#513523" stroke-width="4"><path d="M582 320h161v20H582zM597 338h17v86h-17zm115 0h17v86h-17z"/><path d="M770 311h195v21H770zm14 19h21v96h-21zm144 0h22v96h-22z"/></g>
- <path fill="#c6945a" stroke="#684631" stroke-width="3" d="M576 320l33-40h107l30 40zm184-9 30-32h142l33 32z"/>
- <path d="M608 309l18-24h63l-6 24zm13 3 14-23h65l-9 23z" fill="#f0dfaf" stroke="#907752" stroke-width="1.6"/>
+ <path fill="url(#tm-mat-c6945a)" stroke="#684631" stroke-width="3" d="M576 320l33-40h107l30 40zm184-9 30-32h142l33 32z"/>
+ <path d="M608 309l18-24h63l-6 24zm13 3 14-23h65l-9 23z" fill="url(#tm-mat-f0dfaf)" stroke="#907752" stroke-width="1.6"/>
  <path d="M636 306l7-12h49l-7 12z" fill="url(#paperlines)"/>
- <path d="M801 306l12-22 51 5 38-9 32 24-67-2z" fill="#e7cf9d" stroke="#765b40" stroke-width="2.5"/>
+ <path d="M801 306l12-22 51 5 38-9 32 24-67-2z" fill="url(#tm-mat-e7cf9d)" stroke="#765b40" stroke-width="2.5"/>
  <path d="M822 286l-6 15m50-13v14m36-20 21 19" stroke="#786647" stroke-width="1.5"/>
  <path d="M827 290h18m-20 3h21m-22 3h23m28-5 23-5m-22 8 27-5m-26 8 31-5" fill="none" stroke="#645941" stroke-width="1.1"/>
  <path d="M820 290h4v6h-5zM883 290l5-1v6l-5 1z" fill="#a04735"/>
@@ -56,12 +67,37 @@
  <ellipse cx="927" cy="278" rx="12" ry="4" fill="#423c35"/><path d="M918 278l3 11h12l2-11" fill="#473b37"/>
  <!-- Distinct inking tools for the playable reconstruction. -->
  <g><path d="M600 305l10-18h57l6 18z" fill="#7a5438" stroke="#4e3627" stroke-width="2"/>
- <ellipse cx="617" cy="300" rx="16" ry="7" fill="#3d3c36" stroke="#dac499" stroke-width="2"/>
- <ellipse cx="649" cy="300" rx="16" ry="7" fill="#3d3c36" stroke="#dac499" stroke-width="2"/>
- <path d="M611 294v-15q5-6 10 0v15m22 0v-17q5-6 10 0v17z" fill="#b18a58" stroke="#67472f" stroke-width="2.5"/>
+ <ellipse cx="617" cy="300" rx="16" ry="7" fill="url(#tm-mat-3d3c36)" stroke="#dac499" stroke-width="2"/>
+ <ellipse cx="649" cy="300" rx="16" ry="7" fill="url(#tm-mat-3d3c36)" stroke="#dac499" stroke-width="2"/>
+ <path d="M611 294v-15q5-6 10 0v15m22 0v-17q5-6 10 0v17z" fill="url(#tm-mat-b18a58)" stroke="#67472f" stroke-width="2.5"/>
  <path d="M683 296v-11h10v11l6 8h-22z" fill="#343630" stroke="#a88b62" stroke-width="1.5"/></g>
  <!-- Window light on the walkway. -->
  <path d="M592 379h110l-64 210H445zM777 379h117l-23 211H717z" fill="#ffda91" opacity=".12"/>
  <path d="M624 385 550 582m125-197-64 197m200-197-39 197m89-197-17 197" stroke="#f9e5a8" stroke-width="3" opacity=".18"/>
  <rect width="1000" height="590" fill="url(#shade)"/>
+<!-- TM-ART-FINISH START -->
+<g aria-hidden="true" pointer-events="none" transform="scale(1.04166667 1.09259259)">
+<defs>
+ <radialGradient id="tm-scene-wash" cx=".43" cy=".42" r=".72"><stop stop-color="#f5d8a7" stop-opacity=".10"/><stop offset=".57" stop-color="#aa7962" stop-opacity=".035"/><stop offset="1" stop-color="#382823" stop-opacity=".35"/></radialGradient>
+ <linearGradient id="tm-floor-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#382823" stop-opacity="0"/><stop offset="1" stop-color="#382823" stop-opacity=".34"/></linearGradient>
+ <pattern id="tm-paper-grain" width="17" height="14" patternUnits="userSpaceOnUse"><path d="M1 3h1m8 3h1m-6 5h2m7 1h1" stroke="#f5d8a7" stroke-opacity=".13" stroke-width=".55"/><path d="M4 6h1m11-4h1m-4 8h1" stroke="#382823" stroke-opacity=".26" stroke-width=".55"/></pattern>
+</defs>
+<path d="M0 0h960v540H0z" fill="url(#tm-scene-wash)"/>
+<path d="M0 445h960v95H0z" fill="url(#tm-floor-shade)"/>
+<path d="M0 0h960v540H0z" fill="url(#tm-paper-grain)"/>
+<g opacity=".82"><path d="M0 502h194l-19 16H0zm0 22h156l-15 11H0zm756-11h204m-184 14h184" fill="#755540" stroke="#a77a55" stroke-width="2"/><path d="M21 511q36-2 59-4m15 1h61m663 13q55-8 98 0" stroke="#513d33" stroke-width="2" fill="none"/></g>
+<ellipse cx="208" cy="501" rx="1.29" ry="0.59" fill="#382823" opacity="0.20"/><ellipse cx="887" cy="529" rx="1.42" ry="0.65" fill="#382823" opacity="0.30"/><ellipse cx="913" cy="517" rx="1.29" ry="0.59" fill="#382823" opacity="0.20"/><ellipse cx="660" cy="529" rx="1.16" ry="0.53" fill="#382823" opacity="0.40"/><ellipse cx="430" cy="504" rx="1.08" ry="0.50" fill="#f5d8a7" opacity="0.20"/><ellipse cx="162" cy="527" rx="0.48" ry="0.22" fill="#382823" opacity="0.30"/><ellipse cx="611" cy="536" rx="1.25" ry="0.58" fill="#f5d8a7" opacity="0.40"/><ellipse cx="76" cy="418" rx="0.68" ry="0.31" fill="#382823" opacity="0.40"/><ellipse cx="865" cy="478" rx="0.50" ry="0.23" fill="#f5d8a7" opacity="0.40"/><ellipse cx="131" cy="468" rx="1.62" ry="0.75" fill="#382823" opacity="0.20"/><ellipse cx="145" cy="535" rx="0.69" ry="0.32" fill="#f5d8a7" opacity="0.20"/><ellipse cx="242" cy="529" rx="1.11" ry="0.51" fill="#382823" opacity="0.30"/><ellipse cx="825" cy="438" rx="0.76" ry="0.35" fill="#382823" opacity="0.20"/><ellipse cx="225" cy="510" rx="0.71" ry="0.33" fill="#f5d8a7" opacity="0.20"/><ellipse cx="99" cy="476" rx="1.37" ry="0.63" fill="#382823" opacity="0.30"/><ellipse cx="434" cy="519" rx="0.74" ry="0.34" fill="#f5d8a7" opacity="0.40"/><ellipse cx="205" cy="526" rx="1.29" ry="0.59" fill="#f5d8a7" opacity="0.20"/><ellipse cx="158" cy="523" rx="1.61" ry="0.74" fill="#382823" opacity="0.30"/><ellipse cx="449" cy="504" rx="0.63" ry="0.29" fill="#382823" opacity="0.20"/><ellipse cx="195" cy="537" rx="0.58" ry="0.26" fill="#f5d8a7" opacity="0.30"/><ellipse cx="932" cy="514" rx="1.18" ry="0.54" fill="#382823" opacity="0.40"/><ellipse cx="335" cy="525" rx="0.89" ry="0.41" fill="#f5d8a7" opacity="0.20"/><ellipse cx="538" cy="509" rx="1.54" ry="0.71" fill="#f5d8a7" opacity="0.30"/><ellipse cx="919" cy="453" rx="1.29" ry="0.59" fill="#f5d8a7" opacity="0.20"/><ellipse cx="901" cy="528" rx="1.56" ry="0.72" fill="#f5d8a7" opacity="0.30"/><ellipse cx="589" cy="525" rx="1.40" ry="0.64" fill="#f5d8a7" opacity="0.20"/><ellipse cx="88" cy="472" rx="0.64" ry="0.30" fill="#382823" opacity="0.30"/><ellipse cx="59" cy="437" rx="1.14" ry="0.53" fill="#f5d8a7" opacity="0.20"/><ellipse cx="65" cy="503" rx="1.23" ry="0.56" fill="#382823" opacity="0.30"/><ellipse cx="10" cy="448" rx="0.68" ry="0.31" fill="#f5d8a7" opacity="0.40"/><ellipse cx="127" cy="481" rx="0.53" ry="0.25" fill="#382823" opacity="0.20"/><ellipse cx="243" cy="500" rx="1.08" ry="0.49" fill="#f5d8a7" opacity="0.30"/><ellipse cx="936" cy="413" rx="1.50" ry="0.69" fill="#382823" opacity="0.40"/><ellipse cx="29" cy="519" rx="0.52" ry="0.24" fill="#f5d8a7" opacity="0.20"/>
+</g>
+<!-- TM-ART-FINISH END -->
+<!-- TM-MATERIALS START -->
+<g transform="scale(1.0416667 1.0925926)" pointer-events="none" aria-hidden="true">
+<path d="M0 0h960v540H0z" fill="url(#tm-key-light)"/>
+<defs>
+      <radialGradient id="tm-painted-light"><stop stop-color="#f8ce7e" stop-opacity=".52"/><stop offset=".56" stop-color="#f8ce7e" stop-opacity=".18"/><stop offset="1" stop-color="#f8ce7e" stop-opacity="0"/></radialGradient>
+      <linearGradient id="tm-window-rays" x2="0" y2="1"><stop stop-color="#f8ce7e" stop-opacity=".08"/><stop offset=".6" stop-color="#f8ce7e" stop-opacity=".26"/><stop offset="1" stop-color="#f8ce7e" stop-opacity=".03"/></linearGradient>
+      <linearGradient id="tm-haze" x1="0" y1="1" x2=".46" y2="0"><stop stop-color="#d3d4ad" stop-opacity=".08"/><stop offset=".54" stop-color="#f8ce7e" stop-opacity=".42"/><stop offset="1" stop-color="#fff1cc" stop-opacity=".78"/></linearGradient>
+    </defs><ellipse cx="693" cy="106" rx="230" ry="195" fill="url(#tm-painted-light)" opacity=".72"/><path d="M616 126h63L564 465H410zM748 126h48L716 449H615z" fill="url(#tm-window-rays)" opacity=".60"/><path d="M617 127 412 462m338-335L615 448" stroke="#ffe2a2" stroke-width="2" opacity=".17"/>
+<g opacity=".87"><ellipse cx="68" cy="534" rx="98" ry="12" fill="#382823" opacity=".48"/><path d="M0 487l94-10 59 30 7 33H0zM19 480l65 4 38 22-63 4-40-15z" fill="url(#tm-edge-paint)" stroke="#382823" stroke-width="2.4"/><path d="M30 484l47 4 27 16m-72-13 33 11 33 1m-82 16 71-11m-55 24 97-16" fill="none" stroke="#f5d8a7" stroke-width="1.55" opacity=".40"/></g>
+</g>
+<!-- TM-MATERIALS END -->
 </svg>

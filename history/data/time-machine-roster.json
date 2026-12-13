@@ -1,0 +1,82 @@
+[
+  {
+    "id": "giza",
+    "title": "Construction of the Great Pyramid of Giza",
+    "status": "guided-study"
+  },
+  {
+    "id": "jerusalem",
+    "title": "Jerusalem During the Life of Jesus Christ",
+    "status": "guided-study"
+  },
+  {
+    "id": "pompeii",
+    "title": "Destruction of Pompeii",
+    "status": "guided-study"
+  },
+  {
+    "id": "great-wall",
+    "title": "Construction of the Great Wall of China",
+    "status": "guided-study"
+  },
+  {
+    "id": "mainz-print-shop",
+    "title": "Gutenberg’s Printing Press",
+    "status": "guided-study"
+  },
+  {
+    "id": "constantinople",
+    "title": "Fall of Constantinople",
+    "status": "guided-study"
+  },
+  {
+    "id": "columbus-atlantic",
+    "title": "Christopher Columbus Crosses the Atlantic",
+    "status": "guided-study"
+  },
+  {
+    "id": "declaration",
+    "title": "Declaration of American Independence",
+    "status": "guided-study"
+  },
+  {
+    "id": "waterloo",
+    "title": "Battle of Waterloo",
+    "status": "guided-study"
+  },
+  {
+    "id": "gettysburg",
+    "title": "Battle of Gettysburg",
+    "status": "guided-study"
+  },
+  {
+    "id": "first-flight",
+    "title": "Wright Brothers’ First Powered Flight",
+    "status": "guided-study"
+  },
+  {
+    "id": "titanic",
+    "title": "Sinking of the Titanic",
+    "status": "guided-study"
+  },
+  {
+    "id": "world-war-i",
+    "title": "World War I",
+    "status": "guided-study"
+  },
+  {
+    "id": "d-day",
+    "title": "D-Day: World War II",
+    "status": "guided-study"
+  },
+  {
+    "id": "apollo-11",
+    "title": "Apollo 11 Moon Landing",
+    "status": "guided-study"
+  },
+  {
+    "id": "berlin-wall",
+    "title": "Fall of the Berlin Wall",
+    "status": "guided-study"
+  }
+]

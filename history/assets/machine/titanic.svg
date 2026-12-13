@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Illustrated cutaway with Titanic’s staircase, mailroom and wireless room">
+<!-- TM-MATERIALS START -->
+<defs><linearGradient id="tm-mat-424944" x1="3%" y1="4%" x2="88%" y2="100%"><stop stop-color="#5d6b62"/><stop offset=".49" stop-color="#444f47"/><stop offset="1" stop-color="#272e2a"/></linearGradient>
+<radialGradient id="tm-key-light" cx="0.68" cy="0.21" r=".81">
+ <stop stop-color="#f6d7a0" stop-opacity=".25"/><stop offset=".44" stop-color="#7c90a1" stop-opacity=".075"/>
+ <stop offset=".77" stop-color="#242f43" stop-opacity=".025"/><stop offset="1" stop-color="#242f43" stop-opacity=".27"/>
+</radialGradient>
+<linearGradient id="tm-edge-paint" x2=".35" y2="1">
+ <stop stop-color="#7c90a1"/><stop offset=".49" stop-color="#242f43"/><stop offset="1" stop-color="#242f43"/>
+</linearGradient></defs>
+<!-- TM-MATERIALS END -->
+
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#c5ac7a"/><stop offset="1" stop-color="#866349"/></linearGradient>
+<linearGradient id="dark" x2="0" y2="1"><stop stop-color="#745340"/><stop offset="1" stop-color="#463c37"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#b39067"/><stop offset="1" stop-color="#78553f"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#759fa2"/><stop offset="1" stop-color="#305c69"/></linearGradient>
+<radialGradient id="lamp"><stop stop-color="#ffe3a4" stop-opacity=".63"/><stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient>
+<pattern id="floor-lines" width="96" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h96M52 0v16" stroke="#563e34" opacity=".54"/><path d="M0 2h96" stroke="#d6a779" opacity=".4"/></pattern>
+<pattern id="carpet" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M19 2 36 19 19 36 2 19Z" fill="none" stroke="#e3bd7f" opacity=".5"/><path d="M19 10 28 19 19 28 10 19Z" fill="#77433e" opacity=".6"/></pattern></defs>
+<path d="M0 0h960v540H0z" fill="#313638"/>
+<path d="M24 38h912v479H24z" rx="6" fill="url(#wall)" stroke="#322b26" stroke-width="8"/>
+<path d="M33 116h285v233H33zm305 0h287v233H338zm307 0h281v233H645z" fill="url(#dark)"/>
+<path d="M35 354h890v145H35z" fill="url(#floor)"/><path d="M35 354h890v145H35z" fill="url(#floor-lines)"/>
+<path d="M45 392h868v57H45z" fill="#925751" stroke="#d5a76e" stroke-width="4"/><path d="M48 394h862v53H48z" fill="url(#carpet)" opacity=".7"/>
+<path d="M30 350h900M30 493h899" fill="none" stroke="#3f3129" stroke-width="8"/><path d="M30 354h898M30 498h899" fill="none" stroke="#d3a772" stroke-width="2"/>
+<g fill="#4b342b" stroke="#c9a875" stroke-width="2"><path d="M33 75h280v33H33zm305 0h285v33H338zm308 0h280v33H646z"/></g>
+<g fill="#fee2a7" font-family="system-ui" font-weight="800" font-size="17" text-anchor="middle"><text x="173" y="97">FIRST-CLASS LANDING</text><text x="480" y="97">SEA POST OFFICE</text><text x="787" y="97">WIRELESS ROOM</text></g>
+<path d="M329 110v225m307-225v225" stroke="#a78053" stroke-width="9"/><path d="M329 110v225m307-225v225" stroke="#dfbe89" stroke-width="2"/>
+
+<ellipse cx="176" cy="179" rx="113" ry="84" fill="url(#lamp)"/><path d="M176 111v35" stroke="#d6b77b" stroke-width="2"/><path d="M160 147h32l5 12h-42z" fill="#dbb875" stroke="#71573f" stroke-width="2"/><circle cx="176" cy="160" r="5" fill="#ffe3a1"/>
+<ellipse cx="487" cy="179" rx="113" ry="84" fill="url(#lamp)"/><path d="M487 111v35" stroke="#d6b77b" stroke-width="2"/><path d="M471 147h32l5 12h-42z" fill="#dbb875" stroke="#71573f" stroke-width="2"/><circle cx="487" cy="160" r="5" fill="#ffe3a1"/>
+<ellipse cx="782" cy="179" rx="113" ry="84" fill="url(#lamp)"/><path d="M782 111v35" stroke="#d6b77b" stroke-width="2"/><path d="M766 147h32l5 12h-42z" fill="#dbb875" stroke="#71573f" stroke-width="2"/><circle cx="782" cy="160" r="5" fill="#ffe3a1"/>
+<path d="M98 321h166L241 179H122Z" fill="#72483b" stroke="#bb8d64" stroke-width="3"/>
+<path d="M109 317h146l-22-129H129z" fill="#9d6152"/>
+<path d="M124 192h112m-115 13h118m-120 13h122m-125 13h127m-130 13h133m-135 13h138m-141 13h144m-146 13h148m-151 13h155m-158 13h161" fill="none" stroke="#c5936c" stroke-width="3"/>
+<path d="M85 324l27-138m166 139-29-139M85 312l27-140m166 140-29-140" stroke="#ddad72" stroke-width="4"/>
+<path d="M97 266v32m10-76v32m159 12v32m-10-76v32" stroke="#e8b983" stroke-width="2"/>
+<circle cx="183" cy="167" r="18" fill="#dfc48f" stroke="#7d5938" stroke-width="4"/><path d="M183 157v11l6 4" stroke="#5d4b36" stroke-width="2" fill="none"/>
+<path d="M389 194h184v139H389z" fill="#7a533b" stroke="#b08a59" stroke-width="4"/>
+<path d="M389 229h184m-184 28h184m-184 28h184m-184 29h184m-147-120v139m37-139v139m36-139v139m38-139v139" stroke="#c79865" stroke-width="2"/>
+<path d="M367 332h218v13H367z" fill="#c49665" stroke="#694c39" stroke-width="3"/>
+<path d="M409 276h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<path d="M543 218h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<path d="M452 247h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<path d="M490 303h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<path d="M420 276h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<path d="M418 276h14v6h-14z" fill="#d1b487" opacity=".8"/>
+<path d="M550 218h14v6h-14z" fill="#e6cf98" opacity=".8"/>
+<path d="M458 276h14v6h-14z" fill="#d1b487" opacity=".8"/>
+<path d="M450 218h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<path d="M469 276h14v6h-14z" fill="#d1b487" opacity=".8"/>
+<path d="M425 276h14v6h-14z" fill="#d1b487" opacity=".8"/>
+<path d="M503 276h14v6h-14z" fill="#d1b487" opacity=".8"/>
+<path d="M451 247h14v6h-14z" fill="#e6cf98" opacity=".8"/>
+<path d="M542 303h14v6h-14z" fill="#e6cf98" opacity=".8"/>
+<path d="M431 276h14v6h-14z" fill="#e6cf98" opacity=".8"/>
+<path d="M541 276h14v6h-14z" fill="#d1b487" opacity=".8"/>
+<path d="M442 218h14v6h-14z" fill="#e6cf98" opacity=".8"/>
+<path d="M450 218h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<path d="M403 303h14v6h-14z" fill="#d1b487" opacity=".8"/>
+<path d="M417 276h14v6h-14z" fill="#d1b487" opacity=".8"/>
+<path d="M548 276h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<path d="M487 276h14v6h-14z" fill="#a98c71" opacity=".8"/>
+<circle cx="817" cy="208" r="37" fill="#b79465" stroke="#624931" stroke-width="5"/><circle cx="817" cy="208" r="29" fill="url(#sea)" stroke="#dfca96" stroke-width="3"/><path d="M792 213q16-8 32-2t18 0" fill="none" stroke="#c6d4b7" stroke-width="2"/>
+<path d="M691 317h174v17H691z" fill="#ae7e50" stroke="#5a4333" stroke-width="3"/><path d="M705 331h12v17h-12zm132 0h13v17h-13z" fill="#74513a"/>
+<path d="M711 273h56v45h-56zm61 10h65v34h-65z" fill="url(#tm-mat-424944)" stroke="#c2a775" stroke-width="2"/>
+<path d="M720 285h39m-39 7h39m-39 7h39" stroke="#b1a180" stroke-width="2"/>
+<circle cx="790" cy="298" r="5" fill="#d1aa66"/><circle cx="817" cy="298" r="6" fill="#d1aa66"/>
+<path d="M741 272q10-34 46-34h19" fill="none" stroke="#a48f64" stroke-width="3"/>
+<path d="M43 506h872l-32 21H71z" fill="#3e4344" stroke="#aa8e63" stroke-width="2"/>
+<!-- TM-ART-FINISH START -->
+<g aria-hidden="true" pointer-events="none" transform="scale(1.00000000 1.00000000)">
+<defs>
+ <radialGradient id="tm-scene-wash" cx=".43" cy=".42" r=".72"><stop stop-color="#f6d7a0" stop-opacity=".10"/><stop offset=".57" stop-color="#7c90a1" stop-opacity=".035"/><stop offset="1" stop-color="#242f43" stop-opacity=".35"/></radialGradient>
+ <linearGradient id="tm-floor-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#242f43" stop-opacity="0"/><stop offset="1" stop-color="#242f43" stop-opacity=".34"/></linearGradient>
+ <pattern id="tm-paper-grain" width="17" height="14" patternUnits="userSpaceOnUse"><path d="M1 3h1m8 3h1m-6 5h2m7 1h1" stroke="#f6d7a0" stroke-opacity=".13" stroke-width=".55"/><path d="M4 6h1m11-4h1m-4 8h1" stroke="#242f43" stroke-opacity=".26" stroke-width=".55"/></pattern>
+</defs>
+<path d="M0 0h960v540H0z" fill="url(#tm-scene-wash)"/>
+<path d="M0 445h960v95H0z" fill="url(#tm-floor-shade)"/>
+<path d="M0 0h960v540H0z" fill="url(#tm-paper-grain)"/>
+<g opacity=".82"><path d="M0 513h176m-176 11h157m614-11h189m-167 11h167" stroke="#987852" stroke-width="4"/><path d="M19 515h109m702 1h102" stroke="#efcc94" stroke-width="2"/><circle cx="21" cy="518" r="3" fill="#b99860"/><circle cx="941" cy="518" r="3" fill="#b99860"/></g>
+<ellipse cx="904" cy="492" rx="1.01" ry="0.46" fill="#242f43" opacity="0.40"/><ellipse cx="668" cy="519" rx="1.37" ry="0.63" fill="#242f43" opacity="0.30"/><ellipse cx="162" cy="520" rx="0.92" ry="0.42" fill="#f6d7a0" opacity="0.40"/><ellipse cx="811" cy="522" rx="0.53" ry="0.25" fill="#f6d7a0" opacity="0.30"/><ellipse cx="944" cy="479" rx="0.79" ry="0.36" fill="#242f43" opacity="0.40"/><ellipse cx="108" cy="414" rx="1.50" ry="0.69" fill="#f6d7a0" opacity="0.20"/><ellipse cx="83" cy="532" rx="0.75" ry="0.34" fill="#f6d7a0" opacity="0.40"/><ellipse cx="909" cy="443" rx="0.92" ry="0.42" fill="#242f43" opacity="0.20"/><ellipse cx="215" cy="522" rx="0.47" ry="0.21" fill="#f6d7a0" opacity="0.30"/><ellipse cx="767" cy="500" rx="0.59" ry="0.27" fill="#f6d7a0" opacity="0.20"/><ellipse cx="30" cy="440" rx="0.95" ry="0.44" fill="#242f43" opacity="0.20"/><ellipse cx="369" cy="518" rx="0.46" ry="0.21" fill="#f6d7a0" opacity="0.30"/><ellipse cx="14" cy="416" rx="0.56" ry="0.26" fill="#f6d7a0" opacity="0.20"/><ellipse cx="942" cy="512" rx="1.04" ry="0.48" fill="#242f43" opacity="0.30"/><ellipse cx="18" cy="449" rx="0.79" ry="0.36" fill="#f6d7a0" opacity="0.40"/><ellipse cx="891" cy="533" rx="1.56" ry="0.72" fill="#f6d7a0" opacity="0.30"/><ellipse cx="519" cy="506" rx="0.87" ry="0.40" fill="#f6d7a0" opacity="0.20"/><ellipse cx="64" cy="477" rx="0.76" ry="0.35" fill="#242f43" opacity="0.30"/><ellipse cx="924" cy="475" rx="0.77" ry="0.35" fill="#f6d7a0" opacity="0.40"/><ellipse cx="849" cy="466" rx="1.39" ry="0.64" fill="#242f43" opacity="0.20"/><ellipse cx="104" cy="513" rx="0.84" ry="0.38" fill="#f6d7a0" opacity="0.30"/><ellipse cx="847" cy="419" rx="0.54" ry="0.25" fill="#242f43" opacity="0.40"/><ellipse cx="678" cy="537" rx="0.85" ry="0.39" fill="#f6d7a0" opacity="0.20"/><ellipse cx="749" cy="526" rx="0.46" ry="0.21" fill="#242f43" opacity="0.30"/><ellipse cx="647" cy="515" rx="1.06" ry="0.49" fill="#f6d7a0" opacity="0.40"/><ellipse cx="169" cy="508" rx="1.01" ry="0.46" fill="#242f43" opacity="0.20"/><ellipse cx="107" cy="482" rx="0.54" ry="0.25" fill="#f6d7a0" opacity="0.30"/><ellipse cx="32" cy="522" rx="1.39" ry="0.64" fill="#242f43" opacity="0.40"/><ellipse cx="137" cy="413" rx="1.55" ry="0.71" fill="#f6d7a0" opacity="0.20"/><ellipse cx="845" cy="465" rx="0.59" ry="0.27" fill="#242f43" opacity="0.30"/><ellipse cx="346" cy="521" rx="1.62" ry="0.74" fill="#f6d7a0" opacity="0.40"/><ellipse cx="355" cy="517" rx="0.52" ry="0.24" fill="#242f43" opacity="0.20"/><ellipse cx="248" cy="519" rx="1.10" ry="0.51" fill="#f6d7a0" opacity="0.30"/><ellipse cx="720" cy="511" rx="1.19" ry="0.55" fill="#242f43" opacity="0.40"/><ellipse cx="833" cy="436" rx="1.16" ry="0.54" fill="#f6d7a0" opacity="0.30"/><ellipse cx="364" cy="535" rx="0.46" ry="0.21" fill="#242f43" opacity="0.30"/><ellipse cx="874" cy="500" rx="0.47" ry="0.22" fill="#242f43" opacity="0.20"/><ellipse cx="374" cy="504" rx="1.34" ry="0.62" fill="#f6d7a0" opacity="0.30"/><ellipse cx="98" cy="456" rx="0.73" ry="0.33" fill="#f6d7a0" opacity="0.40"/><ellipse cx="780" cy="507" rx="1.04" ry="0.48" fill="#f6d7a0" opacity="0.20"/>
+</g>
+<!-- TM-ART-FINISH END -->
+<!-- TM-MATERIALS START -->
+<g transform="scale(1.0000000 1.0000000)" pointer-events="none" aria-hidden="true">
+<path d="M0 0h960v540H0z" fill="url(#tm-key-light)"/>
+<defs>
+      <radialGradient id="tm-painted-light"><stop stop-color="#ffd391" stop-opacity=".52"/><stop offset=".56" stop-color="#ffd391" stop-opacity=".18"/><stop offset="1" stop-color="#ffd391" stop-opacity="0"/></radialGradient>
+      <linearGradient id="tm-window-rays" x2="0" y2="1"><stop stop-color="#ffd391" stop-opacity=".08"/><stop offset=".6" stop-color="#ffd391" stop-opacity=".26"/><stop offset="1" stop-color="#ffd391" stop-opacity=".03"/></linearGradient>
+      <linearGradient id="tm-haze" x1="0" y1="1" x2=".46" y2="0"><stop stop-color="#849ec6" stop-opacity=".08"/><stop offset=".54" stop-color="#ffd391" stop-opacity=".42"/><stop offset="1" stop-color="#fff1cc" stop-opacity=".78"/></linearGradient>
+    </defs><ellipse cx="220" cy="105" rx="230" ry="195" fill="url(#tm-painted-light)" opacity=".72"/>
+<g opacity=".87"><ellipse cx="68" cy="534" rx="98" ry="12" fill="#242f43" opacity=".48"/><path d="M0 540V438h21v31l113 24 20 20v27zM21 480l113 23v13L21 498z" fill="url(#tm-edge-paint)" stroke="#242f43" stroke-width="2.4"/><path d="M7 439v101m56-52v14m48-3v13m-95 10 97 16M2 461h19" fill="none" stroke="#f6d7a0" stroke-width="1.55" opacity=".40"/></g>
+</g>
+<!-- TM-MATERIALS END -->
+</svg>
