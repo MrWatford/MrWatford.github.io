@@ -1,0 +1,162 @@
+.results-dialog { width: min(100%, 550px); }
+.results-dialog .dialog-actions button { flex: 1 0 auto; }
+.results-dialog .result-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.dialog #result-loadout { margin: -5px 0 10px; font: 0.72rem var(--mono); }
+.result-pilot, .pilot-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(105deg, #142f40, #0a1925 72%);
+}
+.result-pilot { margin-bottom: 10px; }
+.progress-label { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.progress-label b, .card-reward { color: var(--cyan); font: 700 0.72rem var(--mono); }
+progress {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 5px;
+  display: block;
+  margin-block: 8px 5px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #263e50;
+  color: var(--cyan);
+}
+progress::-webkit-progress-bar { background: #263e50; }
+progress::-webkit-progress-value { background: var(--cyan); }
+progress::-moz-progress-bar { background: var(--cyan); }
+.dialog #result-xp-target, .dialog #profile-xp-target, .card-progress { margin: 0; font: 0.69rem var(--mono); color: var(--muted); }
+.dialog #result-promotion { color: var(--gold); margin: 0 0 9px; font-weight: 760; font-size: 0.84rem; }
+#result-awards { font-size: 0.81rem; color: var(--muted); margin: 0 0 10px; }
+#result-awards summary { min-height: 34px; padding-block: 7px; color: var(--text); cursor: pointer; }
+#result-awards ul { margin: 3px 0 8px; padding-left: 21px; }
+.rank-insignia {
+  --rank-color: var(--cyan);
+  width: 43px;
+  aspect-ratio: 0.93;
+  display: grid;
+  place-items: center;
+  color: var(--rank-color);
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 24%, 100% 72%, 50% 100%, 0 72%, 0 24%);
+  position: relative;
+}
+.rank-insignia::before { content: ''; position: absolute; inset: 2px; background: linear-gradient(155deg, #294a5d, #0a1a28); clip-path: inherit; }
+.rank-insignia::after {
+  content: '';
+  width: 61%;
+  aspect-ratio: 1.22;
+  background: currentColor;
+  clip-path: polygon(50% 17%, 100% 56%, 100% 80%, 50% 45%, 0 80%, 0 56%);
+  z-index: 1;
+}
+.rank-insignia:is([data-rank="1"], [data-rank="2"])::after {
+  clip-path: polygon(50% 0, 100% 31%, 100% 52%, 50% 22%, 0 52%, 0 31%, 50% 0, 50% 48%, 100% 77%, 100% 100%, 50% 69%, 0 100%, 0 77%, 50% 48%);
+}
+.rank-insignia:is([data-rank="3"], [data-rank="4"], [data-rank="5"])::after {
+  clip-path: polygon(50% 0, 68% 41%, 100% 31%, 81% 73%, 50% 100%, 19% 73%, 0 31%, 32% 41%);
+}
+.rank-insignia:is([data-rank="6"], [data-rank="7"], [data-rank="8"])::after {
+  clip-path: polygon(50% 0, 64% 29%, 100% 32%, 74% 59%, 81% 99%, 50% 80%, 19% 99%, 26% 59%, 0 32%, 36% 29%);
+}
+.promoted { border-color: var(--gold); box-shadow: 0 0 20px #ffd08843; }
+@media (prefers-reduced-motion: no-preference) {
+  .promoted:not([data-reduced-motion]) { animation: promotion-glow 0.84s ease-out; }
+  .promoted:not([data-reduced-motion]) .rank-insignia { animation: promotion-insignia 0.54s cubic-bezier(.15,.65,.33,1.16); }
+}
+@keyframes promotion-glow { 0% { box-shadow: 0 0 35px #ffdf87bc, inset 0 0 40px #ffdf874d; } }
+@keyframes promotion-insignia { from { opacity: 0.3; transform: scale(0.65) rotateY(110deg); } }
+
+.profile-dialog {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  width: min(100%, 800px);
+  height: min(100%, 525px);
+  overflow: hidden;
+}
+.profile-header { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.profile-header h2 { margin: 0; }
+.profile-header h2:focus { outline: none; }
+.profile-nav { display: flex; gap: 5px; margin: 13px 0 12px; border-bottom: 1px solid var(--line); }
+.profile-nav button {
+  padding: 4px 12px;
+  border-radius: 4px 4px 0 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.81rem;
+}
+.profile-nav button[aria-pressed="true"] { color: var(--cyan); background: #1c394a; border-bottom-color: var(--cyan); }
+.profile-page { overflow: auto; min-height: 0; padding: 4px; margin: -4px; scrollbar-color: #50788e #101f2b; }
+.pilot-card { gap: 16px; padding: 14px; }
+.pilot-card .rank-insignia { width: clamp(56px, 8vw, 84px); }
+.pilot-card .pilot-name { margin: 0 0 3px; color: var(--muted); font: 0.76rem var(--mono); }
+.pilot-card strong { font-size: clamp(0.92rem, 2.3vw, 1.38rem); }
+.dialog #profile-next-rank { margin: 8px 0 0; color: var(--text); font-size: 0.75rem; }
+.profile-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 9px 0 0; }
+.profile-stats dd { font-size: clamp(0.92rem, 2vw, 1.17rem); overflow-wrap: anywhere; }
+.profile-stats > div { padding: 9px; }
+.profile-summary { font: 0.75rem var(--mono); }
+.progression-list { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none; }
+.progression-list li { border: 1px solid var(--line); background: #0d1d2b; padding: 10px 12px; }
+.progression-list p { font-size: 0.82rem; margin: 4px 0 5px; }
+.trophy-toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 7px; margin: 0 0 8px; }
+.trophy-toolbar .profile-summary { margin: 0; }
+.trophy-toolbar label { color: var(--muted); font-size: 0.76rem; }
+.trophy-toolbar select { min-height: 40px; padding: 4px; }
+.trophy-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.trophy-list li { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px; }
+.trophy-list li[data-earned] { background: #152b3a; border-color: #547e90; }
+.trophy-list .card-progress, .trophy-list .card-reward { display: block; margin-top: 4px; }
+.progression-list .mission-ready { display: block; color: var(--cyan); margin-top: 4px; }
+.trophy-emblem {
+  --shape: polygon(50% 0, 100% 95%, 50% 70%, 0 95%);
+  background: #223a4a;
+  color: #90abb9;
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 38px;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.trophy-emblem::before { content: ''; width: 62%; aspect-ratio: 1; background: currentColor; clip-path: var(--shape); }
+.trophy-emblem::after { content: ''; position: absolute; inset: auto auto 3px; width: 3px; height: 3px; background: currentColor; }
+.trophy-emblem[data-tier="0"]::after { display: none; }
+.trophy-emblem[data-tier="2"]::after { width: 8px; background: linear-gradient(90deg, currentColor 38%, transparent 38% 62%, currentColor 62%); }
+.trophy-emblem[data-category="coins"] { --shape: polygon(29% 0, 71% 0, 100% 29%, 100% 71%, 71% 100%, 29% 100%, 0 71%, 0 29%, 29% 0, 39% 26%, 39% 74%, 61% 74%, 61% 26%, 39% 26%); }
+.trophy-emblem[data-category="vehicles"] { --shape: polygon(15% 0, 85% 0, 95% 25%, 81% 42%, 98% 69%, 74% 97%, 26% 97%, 2% 69%, 19% 42%, 5% 25%); }
+.trophy-emblem[data-category="facility"] { --shape: polygon(0 0, 40% 0, 40% 22%, 22% 22%, 22% 78%, 40% 78%, 40% 100%, 0 100%, 0 0, 60% 0, 100% 0, 100% 100%, 60% 100%, 60% 78%, 78% 78%, 78% 22%, 60% 22%); }
+.trophy-emblem[data-category="rank"] { --shape: polygon(50% 0, 63% 34%, 100% 38%, 72% 66%, 81% 100%, 50% 81%, 19% 100%, 28% 66%, 0 38%, 37% 34%); }
+.trophy-emblem[data-trophy="workshop-upgrade"] { --shape: polygon(50% 0, 94% 47%, 67% 47%, 67% 84%, 33% 84%, 33% 47%, 6% 47%); }
+.trophy-emblem[data-trophy="jetpack-enthusiast"] { --shape: polygon(13% 8%, 34% 8%, 38% 33%, 62% 33%, 66% 8%, 87% 8%, 98% 70%, 84% 70%, 78% 100%, 64% 70%, 36% 70%, 22% 100%, 16% 70%, 2% 70%); }
+.trophy-emblem[data-trophy="wardrobe-collector"] { --shape: polygon(34% 0, 50% 12%, 66% 0, 100% 21%, 85% 47%, 70% 37%, 70% 94%, 30% 94%, 30% 37%, 15% 47%, 0 21%); }
+.trophy-emblem[data-trophy="gadget-bench"] { --shape: polygon(32% 0, 44% 0, 44% 16%, 56% 16%, 56% 0, 68% 0, 68% 16%, 84% 16%, 84% 32%, 100% 32%, 100% 68%, 84% 68%, 84% 84%, 68% 84%, 68% 100%, 56% 100%, 56% 84%, 44% 84%, 44% 100%, 32% 100%, 32% 84%, 16% 84%, 16% 68%, 0 68%, 0 32%, 16% 32%, 16% 16%, 32% 16%); }
+.trophy-emblem[data-trophy="personal-touch"] { --shape: polygon(16% 66%, 70% 5%, 96% 29%, 40% 90%, 4% 98%, 16% 66%, 26% 68%, 34% 78%, 65% 44%, 57% 34%, 26% 68%); }
+.trophy-emblem[data-trophy="fully-equipped"] { --shape: polygon(35% 5%, 65% 5%, 65% 20%, 90% 20%, 100% 33%, 100% 90%, 0 90%, 0 33%, 10% 20%, 35% 20%, 35% 5%, 42% 21%, 42% 34%, 58% 34%, 58% 21%, 42% 21%); }
+.trophy-emblem[data-trophy="field-certified"] { --shape: polygon(50% 0, 74% 10%, 87% 34%, 79% 58%, 92% 94%, 70% 88%, 61% 100%, 50% 70%, 39% 100%, 30% 88%, 8% 94%, 21% 58%, 13% 34%, 26% 10%); }
+.trophy-emblem[data-variant="1"] { border-radius: 50%; }
+.trophy-emblem[data-variant="2"] { border-width: 1px 3px; }
+.trophy-emblem[data-variant="3"] { border-width: 3px 1px; }
+.trophy-emblem[data-variant="4"] { border-style: double; border-width: 3px; }
+[data-earned] .trophy-emblem { color: var(--cyan); }
+[data-earned] .trophy-emblem:is([data-category="coins"], [data-category="rank"]) { color: var(--gold); }
+[data-earned] .trophy-emblem[data-category="vehicles"] { color: #91f0c9; }
+[data-earned] .trophy-emblem[data-category="facility"] { color: #bcb1ff; }
+[data-earned] .trophy-emblem[data-category="equipment"] { color: #f5b581; }
+.trophy-emblem[data-category="classified"] { --shape: polygon(18% 4%, 64% 4%, 88% 28%, 88% 96%, 18% 96%, 18% 4%, 31% 49%, 31% 62%, 75% 62%, 75% 49%, 31% 49%, 31% 71%, 31% 83%, 66% 83%, 66% 71%, 31% 71%); }
+[data-earned] .trophy-emblem[data-category="classified"] { color: #9ff6de; }
+[data-state="profile"] .performance { display: none; }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  [data-state="profile"] .stage { height: clamp(455px, 135vw, 590px); }
+  [data-state="results"] .stage { height: clamp(385px, 105vw, 590px); }
+  .results-dialog .result-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-stats .result-total { grid-column: 1 / -1; }
+  .profile-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .profile-nav button { flex: 1; padding-inline: 5px; }
+  .trophy-list { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08121d">
+  <meta name="description" content="Fly through the NEXUS research facility in Jetpack Breakout, an original one-button 3D runner for the Mr. Watford Arcade.">
+  <title>Jetpack Breakout | Mr. Watford Arcade</title>
+  <link rel="stylesheet" href="styles/game.css">
+  <link rel="stylesheet" href="styles/progression.css">
+  <link rel="stylesheet" href="styles/workshop.css">
+  <link rel="stylesheet" href="styles/gadgets.css">
+  <link rel="stylesheet" href="styles/save-manager.css">
+  <link rel="stylesheet" href="styles/classified-files.css">
+  <link rel="stylesheet" href="styles/emergency-escape.css">
+  <link rel="stylesheet" href="styles/daily-breakout.css">
+  <link rel="stylesheet" href="styles/cinematics.css">
+  <link rel="stylesheet" href="styles/hangar.css">
+</head>
+<body>
+  <main id="game" data-state="loading">
+    <header class="topbar">
+      <a href="../../../arcade/index.html" class="arcade-link"><span aria-hidden="true">←</span> Arcade</a>
+      <span class="facility"><span class="nexus-mark" aria-hidden="true"></span><span><b>NEXUS</b> <span class="facility-name">ADVANCED RESEARCH</span></span></span>
+      <button id="fullscreen" class="small" type="button" hidden aria-label="Enter fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+      </button>
+    </header>
+
+    <div id="stage" class="stage">
+      <canvas id="world" aria-label="NEXUS Prototype Laboratory game view" tabindex="-1"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <section id="loading" class="center" aria-labelledby="loading-title">
+        <div class="dialog">
+          <h1 id="loading-title">Jetpack Breakout</h1>
+          <p role="status">Powering up the laboratory…</p>
+          <noscript><p>Enable JavaScript to play Jetpack Breakout.</p></noscript>
+        </div>
+      </section>
+
+      <section id="title" class="title" aria-labelledby="game-title" hidden>
+        <div class="title-content">
+          <p class="sector"><span aria-hidden="true"></span> Project Overdrive</p>
+          <h1 id="game-title">Jetpack <em>Breakout</em></h1>
+          <p class="tagline">One jetpack. One escape. No limits.</p>
+          <div class="title-actions">
+            <button id="play" class="primary" type="button"><span class="play-icon" aria-hidden="true"></span> Play Classic</button>
+            <button id="daily" class="daily-entry" type="button">Daily Breakout</button>
+            <button id="workshop" type="button">Jetpack Workshop</button>
+            <button id="locker" type="button">Character Locker</button>
+            <button id="gadgets" type="button">Gadget Laboratory</button>
+            <button id="hangar" type="button">Vehicle Hangar</button>
+            <button id="profile" type="button">Pilot Profile</button>
+            <button id="classified" type="button">Classified Files</button>
+            <button id="settings" type="button">Settings</button>
+          </div>
+          <p class="key-help"><kbd>Space</kbd><span>or press and hold the screen to rise.</span></p>
+          <p id="save-run-ended" class="save-run-ended" role="status" hidden>Another tab replaced the save. Start a new run to play with that save.</p>
+        </div>
+        <div class="pilot-label"><b>Jett Walker</b><span id="equipped-outfit">Classic Daredevil</span><span id="equipped-jetpack">Classic Rocket</span></div>
+      </section>
+
+      <section id="daily-panel" class="center" aria-labelledby="daily-title" hidden>
+        <div class="dialog daily-dialog">
+          <header class="daily-header">
+            <h2 id="daily-title" tabindex="-1">Daily Breakout</h2>
+            <button id="daily-back" type="button">Back</button>
+          </header>
+          <div class="daily-objective">
+            <div class="daily-meta"><span id="daily-date"></span><span>UTC reset in <strong id="daily-reset" role="timer"></strong></span></div>
+            <h3 id="daily-objective"></h3>
+            <p id="daily-reward"></p>
+          </div>
+          <dl class="result-stats daily-stats">
+            <div><dt>Status</dt><dd id="daily-status"></dd></div>
+            <div><dt>Today's best</dt><dd id="daily-best"></dd></div>
+            <div><dt>Today's attempts</dt><dd id="daily-attempts"></dd></div>
+            <div><dt>Days cleared</dt><dd id="daily-completed"></dd></div>
+          </dl>
+          <div class="daily-actions">
+            <button id="daily-play" class="primary" type="button">Play today's course</button>
+            <p>Classic Rocket and flight suit for every pilot. The course resets at midnight UTC.</p>
+          </div>
+          <details class="daily-history">
+            <summary>Daily history</summary>
+            <p id="daily-empty">Completed attempts will appear here.</p>
+            <ol id="daily-history"></ol>
+          </details>
+        </div>
+      </section>
+
+      <section id="hangar-panel" class="hangar" aria-labelledby="hangar-heading" hidden>
+        <header class="hangar-header">
+          <h2 id="hangar-heading">Vehicle Hangar</h2>
+          <button id="hangar-back" type="button">Back</button>
+        </header>
+        <div class="hangar-layout">
+          <div class="hangar-details">
+            <label for="hangar-vehicle">Vehicle to inspect</label>
+            <select id="hangar-vehicle"></select>
+            <h3 id="hangar-title" tabindex="-1" aria-live="polite">Titan Mech</h3>
+            <p id="hangar-description"></p>
+            <p id="hangar-discovery"></p>
+            <dl class="result-stats hangar-stats" aria-label="Vehicle statistics from completed runs">
+              <div><dt>Rides</dt><dd id="hangar-rides">0</dd></div>
+              <div><dt>Distance</dt><dd id="hangar-distance">0 m</dd></div>
+              <div><dt>Longest ride</dt><dd id="hangar-longest">0 m</dd></div>
+              <div><dt>Coins</dt><dd id="hangar-coins">0</dd></div>
+            </dl>
+          </div>
+          <div id="hangar-preview" class="hangar-preview" role="group" aria-label="3D vehicle inspection">
+            <div id="hangar-drag" aria-hidden="true"></div>
+            <div class="hangar-tools">
+              <span>Drag to rotate</span>
+              <button id="hangar-left" type="button" aria-label="Rotate vehicle left">↶</button>
+              <button id="hangar-right" type="button" aria-label="Rotate vehicle right">↷</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="workshop-panel" class="workshop" aria-labelledby="workshop-title" hidden>
+        <header class="workshop-header">
+          <div>
+            <h2 id="workshop-title" tabindex="-1">Jetpack Workshop</h2>
+            <p id="workshop-inventory"></p>
+          </div>
+          <div class="workshop-header-actions">
+            <span class="workshop-balance gold"><i class="coin-mark" aria-hidden="true"></i><b id="workshop-coins">0</b> coins</span>
+            <button id="workshop-back" type="button">Back</button>
+          </div>
+        </header>
+        <div class="workshop-layout">
+          <div class="workshop-catalog">
+            <div class="workshop-filters">
+              <label for="workshop-category">Technology</label>
+              <select id="workshop-category"><option value="all">All technologies</option></select>
+              <button id="workshop-owned" type="button" aria-pressed="false">Owned only</button>
+            </div>
+            <label class="workshop-select-label" for="workshop-pack">Browse jetpacks</label>
+            <select id="workshop-pack"></select>
+            <p id="workshop-empty" hidden>No owned jetpacks in this collection.</p>
+            <div id="workshop-details" class="workshop-details">
+              <p id="workshop-rarity" class="workshop-rarity"></p>
+              <h3 id="workshop-name"></h3>
+              <p id="workshop-description"></p>
+              <p id="workshop-state"></p>
+              <button id="workshop-action" type="button" class="primary"></button>
+            </div>
+            <p id="workshop-message" class="workshop-message" role="status"></p>
+          </div>
+          <div id="workshop-preview" class="workshop-preview" role="group" aria-label="3D jetpack preview">
+            <div id="workshop-drag" class="workshop-drag" aria-hidden="true"></div>
+            <div id="workshop-preview-tools" class="workshop-preview-tools">
+              <button id="workshop-left" type="button" aria-label="Rotate jetpack left">↶</button>
+              <button id="workshop-right" type="button" aria-label="Rotate jetpack right">↷</button>
+              <button id="workshop-test" type="button" aria-pressed="false">Test exhaust</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="locker-panel" class="workshop" aria-labelledby="locker-title" hidden>
+        <header class="workshop-header">
+          <div>
+            <h2 id="locker-title" tabindex="-1">Character Locker</h2>
+            <p id="locker-inventory"></p>
+          </div>
+          <div class="workshop-header-actions">
+            <span class="workshop-balance gold"><i class="coin-mark" aria-hidden="true"></i><b id="locker-coins">0</b> coins</span>
+            <button id="locker-back" type="button">Back</button>
+          </div>
+        </header>
+        <div class="workshop-layout">
+          <div class="workshop-catalog">
+            <div class="workshop-filters">
+              <label for="locker-category">Collection</label>
+              <select id="locker-category"><option value="all">All collections</option></select>
+              <button id="locker-owned" type="button" aria-pressed="false">Owned only</button>
+            </div>
+            <label class="workshop-select-label" for="locker-outfit">Browse outfits</label>
+            <select id="locker-outfit"></select>
+            <p id="locker-empty" hidden>No owned outfits in this collection.</p>
+            <div id="locker-details" class="workshop-details">
+              <p id="locker-rarity" class="workshop-rarity"></p>
+              <h3 id="locker-name"></h3>
+              <p id="locker-description"></p>
+              <p id="locker-state"></p>
+              <button id="locker-action" type="button" class="primary"></button>
+            </div>
+            <p id="locker-message" class="workshop-message" role="status"></p>
+          </div>
+          <div id="locker-preview" class="workshop-preview" role="group" aria-label="3D outfit preview">
+            <div id="locker-drag" class="workshop-drag" aria-hidden="true"></div>
+            <div id="locker-preview-tools" class="workshop-preview-tools">
+              <button id="locker-left" type="button" aria-label="Rotate outfit left">↶</button>
+              <button id="locker-right" type="button" aria-label="Rotate outfit right">↷</button>
+              <button id="locker-test" type="button" aria-pressed="false">Flight pose</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="opening" aria-label="Opening cinematic" hidden>
+        <div class="opening-caption" role="status" aria-atomic="true">
+          <strong id="opening-title"></strong>
+          <span id="opening-line"></span>
+        </div>
+        <button id="opening-skip" type="button">Skip cinematic</button>
+      </section>
+
+      <section id="hud" aria-label="Run status" hidden>
+        <div class="metrics">
+          <div><span>Distance</span><strong id="distance">0 m</strong></div>
+          <div><span>Coins</span><strong class="gold"><i class="coin-mark" aria-hidden="true"></i><span id="coins">0</span></strong></div>
+          <div class="hud-best"><span id="hud-best-label">Best</span><strong id="best">0 m</strong></div>
+        </div>
+        <button id="pause" type="button" class="small" aria-label="Pause game" title="Pause (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+        </button>
+      </section>
+      <button id="crash-skip" type="button" hidden>Skip crash</button>
+      <section id="daily-hud" aria-labelledby="daily-hud-title" hidden>
+        <span id="daily-hud-title">Daily objective</span><strong id="daily-hud-progress"></strong>
+        <progress id="daily-hud-bar" aria-labelledby="daily-hud-title"></progress>
+      </section>
+      <p id="gadget-status" class="gadget-status" hidden></p>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <p id="incoming-alert" class="incoming-alert" role="status" hidden></p>
+      <p id="gravity-alert" class="gravity-alert" role="status" hidden></p>
+      <p id="vehicle-status" class="vehicle-status" role="status" hidden></p>
+
+      <section id="paused" class="center" aria-labelledby="paused-title" hidden>
+        <div class="dialog">
+          <h2 id="paused-title" tabindex="-1">Run paused</h2>
+          <p id="pause-controls">Hold to rise. Release to fall.</p>
+          <div class="dialog-actions">
+            <button class="primary" id="resume" type="button">Resume run</button>
+            <button id="pause-settings" type="button">Settings</button>
+            <button id="pause-home" type="button">Main menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="escape-ready" class="center escape-overlay" aria-labelledby="escape-title" hidden>
+        <div class="dialog escape-dialog">
+          <p class="sector"><span aria-hidden="true"></span> Backup propulsion online</p>
+          <h2 id="escape-title" tabindex="-1">Emergency Escape</h2>
+          <p>Fly through energy rings in 12 seconds. Consecutive rings multiply your coin reward.</p>
+          <div class="dialog-actions">
+            <button id="escape-start" class="primary" type="button">Launch</button>
+            <button id="escape-skip" type="button">Skip to results</button>
+          </div>
+          <p class="shortcut">Press <kbd>Space</kbd> to launch. Hold to rise, release to descend.</p>
+        </div>
+      </section>
+
+      <section id="escape-hud" class="escape-hud" aria-label="Emergency Escape status" hidden>
+        <div class="escape-hud-main">
+          <div class="escape-time"><span>Time left</span><strong id="escape-time">12.0 s</strong></div>
+          <div><span>Combo</span><strong id="escape-combo">0 · ×1</strong></div>
+          <div><span>Bonus coins</span><strong id="escape-coins">0</strong></div>
+          <button id="escape-pause" type="button" class="small" aria-label="Pause Emergency Escape" title="Pause (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+          </button>
+        </div>
+        <div id="escape-rings" class="escape-rings" role="img" aria-label="Rings cleared"></div>
+        <p id="escape-feedback" class="escape-feedback" role="status" hidden></p>
+        <button id="escape-skip-live" type="button">Skip to results</button>
+      </section>
+
+      <section id="escape-paused" class="center escape-overlay" aria-labelledby="escape-paused-title" hidden>
+        <div class="dialog escape-dialog">
+          <h2 id="escape-paused-title" tabindex="-1">Emergency Escape paused</h2>
+          <div class="dialog-actions">
+            <button id="escape-resume" class="primary" type="button">Resume escape</button>
+            <button id="escape-skip-paused" type="button">Skip to results</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="center" aria-labelledby="results-title" hidden>
+        <div class="dialog results-dialog">
+          <div class="result-heading">
+            <div>
+              <p id="result-label" class="sector"><span aria-hidden="true"></span> <b id="result-mode">Classic Breakout</b></p>
+              <h2 id="results-title" tabindex="-1">Run complete</h2>
+              <p id="result-cause" hidden></p>
+            </div>
+            <canvas id="result-celebration" width="220" height="178" aria-hidden="true" hidden></canvas>
+          </div>
+          <dl class="result-stats">
+            <div><dt>Distance</dt><dd id="result-distance">0 m</dd></div>
+            <div><dt>Previous best</dt><dd id="result-best">0 m</dd></div>
+            <div><dt id="result-coins-label">Coins collected</dt><dd id="result-coins" class="gold">0</dd></div>
+            <div><dt id="result-bonus-label">Escape bonus</dt><dd id="result-mode-coins" class="gold">0</dd></div>
+            <div class="result-total"><dt>Total coins earned</dt><dd id="result-total-coins" class="gold">0</dd></div>
+          </dl>
+          <p id="result-escape-rating" hidden></p>
+          <p id="result-daily-objective" hidden></p>
+          <p id="result-close-calls" class="gold" hidden></p>
+          <p id="result-loadout"></p>
+          <p id="result-gadget-coins" hidden></p>
+          <div id="result-discoveries" class="result-workshop" hidden>
+            <p id="result-discovery-summary"></p>
+            <button id="result-open-files" type="button">Open Files</button>
+          </div>
+          <div id="result-pilot" class="result-pilot">
+            <span id="result-insignia" class="rank-insignia" aria-hidden="true"></span>
+            <div>
+              <div class="progress-label"><strong id="result-rank"></strong><b id="result-xp"></b></div>
+              <progress id="result-xp-bar" aria-labelledby="result-xp-target"></progress>
+              <p id="result-xp-target"></p>
+            </div>
+          </div>
+          <p id="result-promotion" hidden></p>
+          <div id="result-workshop" class="result-workshop" hidden>
+            <p id="result-unlocks"></p>
+            <button id="result-shop" type="button">Open Workshop</button>
+          </div>
+          <div id="result-locker" class="result-workshop" hidden>
+            <p id="result-outfits"></p>
+            <button id="result-open-locker" type="button">Open Locker</button>
+          </div>
+          <div id="result-gadgets" class="result-workshop" hidden>
+            <p id="result-gadget-unlocks"></p>
+            <button id="result-open-gadgets" type="button">Open Gadget Lab</button>
+          </div>
+          <details id="result-awards" hidden>
+            <summary id="result-awards-label"></summary>
+            <ul id="result-awards-list"></ul>
+          </details>
+          <div class="dialog-actions">
+            <button id="again" class="primary" type="button">Play again</button>
+            <button id="result-daily" type="button" hidden>Daily board</button>
+            <button id="result-profile" type="button">Pilot Profile</button>
+            <button id="home" type="button">Main menu</button>
+          </div>
+          <p class="shortcut">Press <kbd>Space</kbd> to go again.</p>
+        </div>
+      </section>
+
+      <section id="gadgets-panel" class="center" aria-labelledby="gadgets-title" hidden>
+        <div class="dialog gadget-dialog">
+          <header class="lab-header">
+            <div>
+              <h2 id="gadgets-title" tabindex="-1">Gadget Laboratory</h2>
+              <p id="gadgets-owned"></p>
+            </div>
+            <div class="lab-wallet">
+              <span class="gold"><b id="gadgets-balance">0</b> coins</span>
+              <button id="gadgets-back" type="button">Back</button>
+            </div>
+          </header>
+          <div class="lab-layout">
+            <div class="lab-browser">
+              <label for="gadgets-picker">Browse gadgets</label>
+              <select id="gadgets-picker"></select>
+              <div class="lab-preview">
+                <canvas id="gadgets-icon" width="160" height="160" aria-hidden="true"></canvas>
+                <div>
+                  <p id="gadgets-category" class="workshop-rarity"></p>
+                  <h3 id="gadgets-name"></h3>
+                  <p id="gadgets-description"></p>
+                </div>
+              </div>
+              <p id="gadgets-compatibility" hidden></p>
+              <p id="gadgets-availability"></p>
+              <button id="gadgets-buy" class="primary" type="button"></button>
+            </div>
+            <div class="lab-loadout">
+              <h3>Classic loadout</h3>
+              <p>Equipped gadgets activate automatically.</p>
+              <div class="lab-slots">
+                <div>
+                  <label for="gadget-slot-1">Slot 1</label>
+                  <select id="gadget-slot-1"></select>
+                  <p id="gadget-slot-1-effect"></p>
+                </div>
+                <div>
+                  <label for="gadget-slot-2">Slot 2</label>
+                  <select id="gadget-slot-2"></select>
+                  <p id="gadget-slot-2-effect"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="gadgets-message" role="status"></p>
+        </div>
+      </section>
+
+      <section id="files-panel" class="center" aria-labelledby="files-title" hidden>
+        <div class="dialog files-dialog">
+          <header class="save-header">
+            <h2 id="files-title" tabindex="-1">Classified Files</h2>
+            <button id="files-back" type="button">Back</button>
+          </header>
+          <div class="files-summary">
+            <strong id="files-completion"></strong><span id="files-recovered"></span>
+          </div>
+          <progress id="files-progress" aria-labelledby="files-completion"></progress>
+          <label for="files-picker">Browse discoveries</label>
+          <select id="files-picker"></select>
+          <article class="files-dossier" aria-labelledby="files-name">
+            <canvas id="files-art" width="390" height="291" aria-hidden="true"></canvas>
+            <div>
+              <h3 id="files-name"></h3>
+              <p id="files-description"></p>
+            </div>
+            <dl class="files-record" id="files-record" hidden>
+              <div><dt>First discovery</dt><dd id="files-date"></dd></div>
+              <div><dt>Encounters</dt><dd id="files-encounters"></dd></div>
+              <div class="files-research"><dt>Research file</dt><dd id="files-research"></dd><dd id="files-excerpt" hidden></dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section id="profile-panel" class="center" aria-labelledby="profile-title" hidden>
+        <div class="dialog profile-dialog">
+          <header class="profile-header">
+            <h2 id="profile-title" tabindex="-1">Pilot Profile</h2>
+            <button id="profile-back" type="button">Back</button>
+          </header>
+          <nav class="profile-nav" aria-label="Pilot records">
+            <button id="profile-overview-tab" type="button" aria-pressed="true" aria-controls="profile-overview">Overview</button>
+            <button id="profile-missions-tab" type="button" aria-pressed="false" aria-controls="profile-missions">Mission Control</button>
+            <button id="profile-trophies-tab" type="button" aria-pressed="false" aria-controls="profile-trophies">Trophy Room</button>
+          </nav>
+          <div id="profile-overview" class="profile-page" aria-label="Pilot overview">
+            <div class="pilot-card">
+              <span id="profile-insignia" class="rank-insignia" aria-hidden="true"></span>
+              <div>
+                <p class="pilot-name">Jett Walker</p>
+                <div class="progress-label"><strong id="profile-rank"></strong><b id="profile-xp"></b></div>
+                <progress id="profile-xp-bar" aria-labelledby="profile-xp-target"></progress>
+                <p id="profile-xp-target"></p>
+                <p id="profile-next-rank"></p>
+              </div>
+            </div>
+            <dl class="result-stats profile-stats">
+              <div><dt>Personal best</dt><dd id="profile-best"></dd></div>
+              <div><dt>Lifetime distance</dt><dd id="profile-distance"></dd></div>
+              <div><dt>Runs completed</dt><dd id="profile-runs"></dd></div>
+              <div><dt>Coins collected</dt><dd id="profile-collected" class="gold"></dd></div>
+              <div><dt>Coin balance</dt><dd id="profile-coins" class="gold"></dd></div>
+              <div><dt>Hazards passed</dt><dd id="profile-obstacles"></dd></div>
+              <div><dt>Close calls</dt><dd id="profile-close-calls"></dd></div>
+              <div><dt>Sectors reached</dt><dd id="profile-sectors"></dd></div>
+              <div><dt>Vehicles discovered</dt><dd id="profile-vehicles"></dd></div>
+              <div><dt>Missions completed</dt><dd id="profile-mission-count"></dd></div>
+              <div><dt>Trophies earned</dt><dd id="profile-trophy-count"></dd></div>
+              <div><dt>Classified rooms</dt><dd id="profile-discovery-count"></dd></div>
+              <div><dt>Best Emergency Escape</dt><dd id="profile-escape-rings"></dd></div>
+              <div><dt>Daily objectives cleared</dt><dd id="profile-daily-clears"></dd></div>
+            </dl>
+          </div>
+          <div id="profile-missions" class="profile-page" aria-label="Mission Control" hidden>
+            <p id="mission-status" class="profile-summary"></p>
+            <ul id="mission-list" class="progression-list"></ul>
+          </div>
+          <div id="profile-trophies" class="profile-page" aria-label="Trophy Room" hidden>
+            <div class="trophy-toolbar">
+              <p id="trophy-status" class="profile-summary" role="status"></p>
+              <label for="trophy-filter">Category <select id="trophy-filter"></select></label>
+            </div>
+            <ul id="trophy-list" class="progression-list trophy-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings-panel" class="center" aria-labelledby="settings-title" hidden>
+        <div class="dialog settings-dialog">
+          <h2 id="settings-title" tabindex="-1">Settings</h2>
+          <div class="settings-list">
+            <label for="quality">Graphics <select id="quality"><option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select></label>
+            <label for="effects">Sound effects <input type="range" id="effects" min="0" max="100" value="55"></label>
+            <label for="music">Music <input type="range" id="music" min="0" max="100" value="42"></label>
+            <label for="motion">Reduced motion and shake <input type="checkbox" id="motion"></label>
+            <label for="flashing">Reduced flashing <input type="checkbox" id="flashing"></label>
+            <label for="contrast">High-contrast hazards <input type="checkbox" id="contrast"></label>
+            <label for="diagnostics">Performance display <input type="checkbox" id="diagnostics"></label>
+          </div>
+          <p id="save-note" class="shortcut">Progress is stored in this browser. Clearing its data can erase your records.</p>
+          <div class="dialog-actions settings-actions">
+            <button id="settings-back" class="primary" type="button">Done</button>
+            <button id="manage-saves" type="button">Manage save</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="save-data-panel" class="center" aria-labelledby="save-data-title" hidden>
+        <div class="dialog save-dialog">
+          <header class="save-header">
+            <h2 id="save-data-title" tabindex="-1">Manage save</h2>
+            <button id="save-data-back" type="button">Back</button>
+          </header>
+          <p id="save-location"></p>
+          <h3>Current save</h3>
+          <dl id="save-current" class="result-stats save-stats"></dl>
+          <p id="save-current-equipment" class="save-equipment"></p>
+          <div id="save-file-actions" class="dialog-actions">
+            <button id="save-download" class="primary" type="button">Download backup</button>
+            <button id="save-choose" type="button">Choose backup</button>
+            <button id="save-reset" class="save-danger" type="button">Reset progress</button>
+            <input id="save-file" type="file" accept=".json,application/json" hidden>
+          </div>
+          <section id="save-review" aria-labelledby="save-review-title" hidden>
+            <h3 id="save-review-title"></h3>
+            <p id="save-review-file" class="save-file-name" hidden></p>
+            <dl id="save-incoming" class="result-stats save-stats" hidden></dl>
+            <p id="save-incoming-equipment" class="save-equipment" hidden></p>
+            <p id="save-review-description"></p>
+            <p id="save-review-paused" hidden>Your paused run will end if you continue.</p>
+            <div class="dialog-actions">
+              <button id="save-cancel" type="button">Cancel</button>
+              <button id="save-confirm" class="save-danger" type="button"></button>
+            </div>
+          </section>
+          <p id="save-feedback" role="status"></p>
+        </div>
+      </section>
+
+      <section id="error" class="center" aria-labelledby="error-title" hidden>
+        <div class="dialog">
+          <h2 id="error-title" tabindex="-1">3D view unavailable</h2>
+          <p id="error-message"></p>
+          <div class="dialog-actions">
+            <button id="retry" class="primary" type="button">Reload game</button>
+            <a href="../../../arcade/index.html" class="button">Return to Arcade</a>
+          </div>
+        </div>
+      </section>
+      <p id="performance" class="performance" hidden></p>
+    </div>
+
+    <footer class="game-footer">
+      <span id="sector-name" aria-live="polite" aria-atomic="true"><span id="sector-index" class="sector-index">01</span> <span id="sector-title">Prototype Laboratory</span></span>
+      <span id="escape-location" hidden>Emergency tunnel</span>
+      <span id="flight-guidance">
+        <span id="control-tip"><span id="control-primary">Hold to rise</span> <span id="control-divider" aria-hidden="true">/</span> <span id="control-secondary">Release to fall</span></span>
+        <span id="security-caption" role="status" aria-atomic="true" hidden></span>
+      </span>
+      <span id="local-best"><span id="local-best-label">Local best</span> <b>0 m</b></span>
+    </footer>
+  </main>
+  <script type="module">
+    import('./src/main.js').then(({ boot }) => boot()).catch(error => {
+      console.error(error);
+      document.getElementById('game').dataset.state = 'error';
+      document.getElementById('loading').hidden = true;
+      document.getElementById('error-message').textContent = 'The game files could not load. Open Jetpack Breakout through the Arcade or try reloading.';
+      document.getElementById('error').hidden = false;
+      document.getElementById('error-title').focus();
+      document.getElementById('retry').onclick = () => location.reload();
+    });
+  </script>
+</body>
+</html>

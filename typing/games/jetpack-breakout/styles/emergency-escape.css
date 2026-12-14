@@ -1,0 +1,40 @@
+[data-state="escaping"] #world { touch-action: none; cursor: crosshair; }
+.escape-overlay { background: linear-gradient(107deg, #071520ed, #07152099 50%, #13221742); }
+.escape-dialog { width: min(100%, 480px); padding: clamp(18px, 3vw, 32px); border-top-color: #ffbb71; }
+.escape-dialog .sector { color: #ffcf94; margin-bottom: 10px; }
+.escape-dialog .primary { background: #a4fae6; border-color: #a4fae6; }
+.escape-dialog .primary:hover { background: #d8fff6; }
+#escape-title:focus, #escape-paused-title:focus { outline: none; }
+#escape-ready .escape-dialog { animation: escape-arrival 360ms ease-out both; }
+@keyframes escape-arrival { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+#game[data-reduced-motion] #escape-ready .escape-dialog { animation: none; }
+
+.escape-hud { position: absolute; inset: 10px 12px; pointer-events: none; color: #e9fffb; }
+.escape-hud-main { width: min(100%, 397px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 4px; }
+.escape-hud-main > div { padding: 5px 9px; border: 1px solid #536866; background: #0a2024f2; border-radius: 4px; }
+.escape-hud-main span, .escape-hud-main strong { display: block; white-space: nowrap; }
+.escape-hud-main span { color: #bad4d1; font: 680 .65rem var(--mono); }
+.escape-hud-main strong { font-size: 1.04rem; font-variant-numeric: tabular-nums; }
+.escape-hud-main .escape-time strong { color: #ffd193; }
+.escape-hud-main button, #escape-skip-live { pointer-events: auto; }
+.escape-rings { display: flex; align-items: center; gap: 6px; width: max-content; margin: 6px 0 0; padding: 7px 10px; border-radius: 3px; background: #081b22e8; }
+.escape-rings i { width: 9px; height: 9px; border-radius: 50%; border: 1px solid #98b1b0; }
+.escape-rings i[data-result="hit"] { background: #b3fca1; border-color: #b3fca1; }
+.escape-rings i[data-result="miss"] { background: #f59677; border-color: #f59677; border-radius: 2px; }
+.escape-rings i[data-current] { outline: 1px solid #fff1b9; outline-offset: 2px; }
+.escape-feedback { width: max-content; max-width: 100%; margin: 6px 0 0; padding: 4px 9px; border-radius: 3px; color: #d3ffe0; background: #10272be8; font: 680 .71rem var(--mono); }
+.escape-feedback[data-miss] { color: #ffc7aa; }
+#escape-skip-live { position: absolute; bottom: 0; right: 0; background: #122433f4; padding-inline: 12px; font-size: .78rem; }
+#escape-skip-live:hover { background: #244356; }
+.dialog #result-escape-rating { color: #b4f4e0; font: 700 .75rem var(--mono); }
+.trophy-emblem[data-category="escape"] { --shape: polygon(45% 0, 88% 0, 61% 39%, 96% 39%, 33% 100%, 44% 56%, 9% 56%); }
+[data-earned] .trophy-emblem[data-category="escape"] { color: #a4fae6; }
+
+@media (max-width: 700px) and (orientation: portrait) {
+  :is([data-state="escape-ready"], [data-state="escaping"], [data-state="escape-paused"]) .stage { height: clamp(355px, 109vw, 520px); }
+  .escape-hud { inset: 8px; }
+  .escape-hud-main > div { padding-inline: 6px; }
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  .escape-hud { inset: 5px; }
+}

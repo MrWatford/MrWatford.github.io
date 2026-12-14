@@ -1,0 +1,34 @@
+# Production asset specifications
+
+The current visual set uses procedural art. Jett has skinned cloth limbs, an articulated head and equipment attachments, and in-engine poses for the opening and results. The Vehicle Hangar uses the gameplay vehicle models in a dedicated 3D bay. A full-body skinned rig, authored clips, and a production texture set remain art deliverables. The Arcade image shows a still from the prototype lab.
+
+## Asset manifest
+
+| Asset | Current implementation | Production requirements |
+| --- | --- | --- |
+| Jett Walker | Original face and goggles, webbing harness and boot details, woven cloth normal map, and weighted sleeves and trousers. In-engine expressions cover blinking, exertion, and celebrations. | Extend skinning through the torso, shoulders, hips, wrists, and fingers. Author a full-body rig and clips with production materials. |
+| Project Overdrive | Flight harness, ribbed turbine casings, intake rotors, feed lines, lit status strips, and articulated twin nozzles. The exhaust remains attached to the nozzle mouths as they move. | Validate materials and silhouette on target displays. |
+| Vehicles and equipment | Titan Mech has an orange exoskeleton and articulated pistons. Velocity Bike pairs a low blue fairing with twin rocket engines. Mecha Dragon has jointed membrane wings and a segmented tail. Alien Prototype has a silver saucer hull and rotating green rings. Gravity Suit has a violet regulator and an articulated running rig. Robo-Rex has olive armor, an enclosed cockpit, articulated jaws, piston legs and a segmented tail. Each vehicle has its own pickup and rotatable Hangar preview. The Workshop has 40 procedural pack variants. The Locker has 30 original outfits. The Gadget Laboratory has 15 original device icons and gameplay effects. | Refine vehicle materials and boarding animation, then produce the other six vehicles with independent silhouettes, locomotion rigs and gameplay dimensions. Refine pack silhouettes, outfit materials and gadget effects for final art. |
+| Prototype Laboratory | Eight layouts with prototype test stands, ventilation fans, containment rooms, workstations, and a projection console. The opening adds scientists and a breakable wall. The Vehicle Hangar uses a separate inspection bay. | Replace or enrich visible prototype props with textured assets and refine the decorative scientist rigs. |
+| Robotics Division | Eight layouts with assembly arms, moving cargo, conveyors, a parts rack, an overhead crane, and inspection equipment. | Texture the production machinery and add visible weld effects and assembly props. |
+| Biological Research | Eight layouts with animated foliage, specimen tanks, trellises, nutrient reservoirs, and a flooded plant bed. | Refine the plants, surfaces and greenhouse architecture, and add fictional creatures. |
+| Cryogenic Laboratory | Eight layouts with frost, containment pods, compressors, experimental hardware under ice, temperature displays, and cold vapor. | Refine frozen machinery, surface detail and cold lighting. |
+| Reactor Core | Eight layouts with rotating containment gimbals, faceted energy cores, capacitor banks, conduits, and maintenance stations. | Refine power hardware, energy materials and atmospheric lighting. |
+| Maximum Security | Eight layouts with armor, vault locking rings, a monitor gallery, sentry racks, and animated surveillance cameras. | Refine armor, emergency lighting, vault props and warning displays. |
+| Aerospace Hangar | Eight layouts with shuttles, test rockets, turbines, a suspension rig, platforms, and animated mechanics. | Finish aircraft materials, set dressing, and crew rigs. |
+| Underground Transit Network | Eight layouts with original maglev cars, platforms, a cargo elevator, freight carts, and a suspended container. | Finish materials and enrich cargo handling and train arrivals. |
+| Experimental Defense Division | Eight layouts with armored testing rooms, sentinel models, a demonstration rover, moving targets, and holographic test stands. | Refine demonstration assets, machinery surfaces, and simulation effects. |
+| Classified Technology | Eight layouts with rotating portals, suspended samples, containment pods, and experimental consoles. | Refine portal and distortion effects and add interactive rare discoveries in Phase 5. |
+| Hazards and coins | Modeled hazard hardware, timed beams and vent effects, freight presses, fictional training interceptors, and gravity anomalies with visible currents and distinct cores. | Refine housings, warning cues and wear textures, and polish dedicated crash animations. |
+| Effects | Pooled exhaust, sparks, glow sprites, crash feedback and contact shadow. | Author particle atlases for vapor, smoke, electrical arcs and debris. Add higher-tier optical effects only after device profiling. |
+| Branding and UI | Original wordmark, corporate symbol, lab signage, and Arcade cover. | Expand signage and interface illustration for the final sectors, equipment families, achievements and cinematics. |
+| Audio | Original adaptive soundtrack, synthesized flight and warning cues, and captioned security calls with an installed English voice when available. | Record original fictional announcements with documented provenance and refine mechanical foley. |
+
+## Coordinates and handoff
+
+- A unit of model space is nominally one meter. The arcade score counts three displayed meters per unit traveled. Gameplay advances along +X, +Y is up, and the collision plane is Z=0.
+- Export the rig at floor contact, facing local +Z. Preserve Jett's approximately 1.55-unit height and 0.60-unit gameplay collider diameter unless animation and collision are retuned together. Put exhaust emitters at the physical nozzle mouths and supply a pack attachment at the upper back.
+- The current lab bays are 15 units long. Match the floor at Y=0 and keep the playable ceiling at Y=8.4. Place gameplay obstacles on Z=0. Keep decorative foreground props clear of the pilot and hazards in the side view.
+- Use GLB for models and animation. Share UV and material conventions across the lab kits. Export compact mesh LODs and favor atlasable material groups. Use KTX2/Basis for final texture atlases once the local loader and device support are verified. Keep prototype-generated textures local.
+- Author and separate the pilot animation clips for idle, goggle adjustment, running, ignition, takeoff, ascent, descent, hover, fast flight, landing, near-miss, entry, exit, ejection, each hazard reaction, and celebrations. Keep gameplay clips in place and test transitions with the fixed-step movement before baking cinematics.
+- Validate each imported asset at gameplay camera scale, under a low-tier preset, and alongside warning shapes. Record asset source and license in the credits before bundling it.
