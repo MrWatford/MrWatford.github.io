@@ -20,10 +20,28 @@
   const keep=new Set(Array.isArray(data?.checkpoints)?data.checkpoints.filter(x=>keys.includes(x)):[]);
   return {stops:keep,reportDone:complete(keep)&&data?.report===true};
  }
- try{({stops,reportDone}=read(localStorage.getItem(key)));}catch(e){if(e.name!=='SyntaxError')persist=false;}
- function save(){
-  try{localStorage.setItem(key,JSON.stringify({checkpoints:keys.filter(k=>stops.has(k)),report:reportDone}));}
-  catch(e){persist=false;}
+ function refreshFromStorage(){
+  if(!persist)return;
+  let raw;
+  try{raw=localStorage.getItem(key);}catch{persist=false;return;}
+  const previous=stops, wasDone=reportDone;
+  try{({stops,reportDone}=read(raw));}catch{({stops,reportDone}=read(null));}
+  if((wasDone&&!reportDone)||[...previous].some(id=>!stops.has(id)))resetQuiz();
+  if(previous.size&&!stops.size)notifyReset();
+ }
+ function changeJournal(change,done){
+  const commit=()=>{
+   refreshFromStorage();
+   const changed=change();
+   if(changed&&persist){
+    try{localStorage.setItem(key,JSON.stringify({checkpoints:keys.filter(k=>stops.has(k)),report:reportDone}));}
+    catch{persist=false;}
+   }
+   return changed;
+  };
+  // Serialize the read and write so a second page cannot save a stale journal.
+  if(persist&&navigator.locks)navigator.locks.request(key,commit).catch(commit).then(done);
+  else done(commit());
  }
  function displayClue(focus=false){
   answered=false;follow.hidden=true;
@@ -47,14 +65,23 @@
   finished.hidden=!(ready&&reportDone&&!replay);
   const reward=finished.querySelector('[data-tm-report-stamp]');
   if(reward&&!finished.hidden)window.HistoryPassport?.enable(reward,reward.dataset.tmReportStamp);
+  board.dispatchEvent(new CustomEvent('history:'+journal+'-journal-update',{bubbles:true,detail:[...stops]}));
  }
  function resetQuiz(){
   position=0;answered=false;replay=false;displayClue();
  }
  document.addEventListener('history:'+journal+'-checkpoint',ev=>{
-  if(!keys.includes(ev.detail)||stops.has(ev.detail))return;
-  const wasReady=complete();stops.add(ev.detail);save();render();
-  $('[data-giza-journal-status]').textContent=!wasReady&&complete()?'Core stops recorded. The final evidence check is ready.':'Checkpoint recorded: '+cards.find(c=>c.dataset.checkpoint===ev.detail).querySelector('strong').textContent+'.';
+  const id=ev.detail;
+  if(!keys.includes(id))return;
+  let unlocked=false;
+  changeJournal(()=>{
+   if(stops.has(id))return false;
+   const wasReady=complete();stops.add(id);unlocked=!wasReady&&complete();
+   return true;
+  },changed=>{
+   render();
+   if(changed)$('[data-giza-journal-status]').textContent=unlocked?'Core stops recorded. The final evidence check is ready.':'Checkpoint recorded: '+cards.find(c=>c.dataset.checkpoint===id).querySelector('strong').textContent+'.';
+  });
  });
  report.querySelectorAll('[data-giza-classify]').forEach(b=>b.addEventListener('click',()=>{
   if(quiz.hidden||answered)return;
@@ -68,23 +95,30 @@
  follow.addEventListener('click',()=>{
   if(!answered||quiz.hidden)return;
   if(position<claims.length-1){position++;displayClue(true);return;}
-  reportDone=true;replay=false;save();render();
-  $('[data-giza-journal-status]').textContent='Field report complete.';doneTitle.focus();
+  follow.disabled=true;
+  changeJournal(()=>{
+   if(!complete())return false;
+   reportDone=true;replay=false;
+   return true;
+  },finishedReport=>{
+   follow.disabled=false;
+   render();
+   if(finishedReport){$('[data-giza-journal-status]').textContent='Field report complete.';doneTitle.focus();}
+  });
  });
  r('[data-giza-replay]').addEventListener('click',()=>{position=0;replay=true;render();displayClue(true);});
  reset.addEventListener('click',()=>{confirm.hidden=false;$('[data-giza-clear]').focus();});
  $('[data-giza-cancel]').addEventListener('click',()=>{confirm.hidden=true;reset.focus();});
  $('[data-giza-clear]').addEventListener('click',()=>{
-  stops.clear();reportDone=false;save();resetQuiz();render();
-  notifyReset();
-  confirm.hidden=true;reset.focus();$('[data-giza-journal-status]').textContent=place+' journal cleared. Explorer Passport was not changed.';
+  confirm.hidden=true;reset.focus();
+  changeJournal(()=>{stops.clear();reportDone=false;return true;},()=>{
+   resetQuiz();render();notifyReset();
+   $('[data-giza-journal-status]').textContent=place+' journal cleared. Explorer Passport was not changed.';
+  });
  });
- window.addEventListener('storage',e=>{
-  if(e.key!==key&&e.key!==null)return;
-  try{({stops,reportDone}=read(e.newValue));}catch{return;}
-  resetQuiz();render();
-  if(!stops.size)notifyReset();
- });
+ function syncJournal(){refreshFromStorage();render();}
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)syncJournal();});
+ window.addEventListener('pageshow',syncJournal);
  $('[data-giza-progress]').hidden=false;$('[data-giza-data]').hidden=false;reset.hidden=false;list.hidden=true;
- displayClue();render();
+ displayClue();syncJournal();
 })();
