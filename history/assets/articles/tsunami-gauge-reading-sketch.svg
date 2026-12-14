@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380" role="img" aria-labelledby="title desc">
+<title id="title">How to read a tide gauge</title><desc id="desc">An invented line with several rises and falls. The vertical axis is water level and time increases to the right.</desc>
+<rect width="800" height="380" fill="#f5f4eb"/><path fill="#e9f2ec" d="M113 113h621v184H113z"/>
+<g fill="#143c34" font-family="system-ui,sans-serif">
+<text x="40" y="55" font-size="34" font-weight="700">How to read a tide gauge</text>
+<text x="40" y="85" font-size="19">Classroom sketch • not historical measurements</text>
+<text x="41" y="240" font-size="22" transform="rotate(-90 41 240)">Water level</text>
+<text x="625" y="342" font-size="22">Time →</text>
+</g><path d="M112 222H735" stroke="#698b7d" stroke-width="2" stroke-dasharray="8 8"/><path d="M111 115V298h623" fill="none" stroke="#143c34" stroke-width="4"/>
+<path d="M116 222c37 0 66-1 103 1s48-8 62-39c16-37 33-49 49-21s23 90 45 91 37-83 61-90 28 83 49 90 38-61 58-63 31 51 47 55 26-42 48-42 27 29 46 32 31-15 44-16" fill="none" stroke="#146d62" stroke-width="6" stroke-linecap="round"/>
+</svg>

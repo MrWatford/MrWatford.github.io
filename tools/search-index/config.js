@@ -18,7 +18,7 @@ var SEARCH_CONFIG = {
     /^_backups\//, /^output\//, /^templates\//, /^ai-backend\//, /^blockhaven-relay\//,
     /^Teacher Resources/, /^tools\//, /^generated_images\//, /^videos\//, /^node_modules\//,
     /\/tools\//, /\/tests?\//, /(^|\/)test\.html$/, /\/(audio|career)-test\.html$/, /\/proof\//, /\/backups?\//,
-    /^history\/(?!(?:index|timeline|reading-room|time-machine\/index)\.html$)/, // The History Room has its own full catalog.
+    /^history\/(?!(?:(?:index|timeline|reading-room|time-machine\/index)\.html|articles\/[a-z0-9-]+\.html)$)/, // Hub routes plus published Encyclopedia articles.
     /^science\/odyssey\//,                    // Project Odyssey: not published yet
     /^typing\/games\/hero-clash-hd-demo\//,   // Hero Clash HD pilot: not published
     /^typing\/games\/turbo-league\/garage-lab\.html$/,
@@ -198,7 +198,7 @@ var SEARCH_CONFIG = {
 
   /* Headings that are just labels, never results on their own */
   genericHeadings: ["explore", "good to know", "what we'll explore", "what we’ll explore", "topics", "labs & projects",
-    "lesson videos", "chapter tests", "exam review", "credits", "photo credits", "sources", "for parents",
+    "lesson videos", "chapter tests", "exam review", "credits", "photo credits", "sources", "try a source check", "for parents",
     "picture credits", "more", "contents", "on this page", "what this page covers", "before & after", "get ready",
     "flashcards", "practice", "practice questions", "matching", "study sheet", "label it", "fix it", "press it!",
     "short answers", "word bank", "your results", "how these lessons work", "how the lab works", "how a repair works",
