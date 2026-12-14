@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="730" viewBox="0 0 1240 730" role="img" aria-labelledby="title desc">
+  <title id="title">How the 1951–52 separate-box voting method worked</title>
+  <desc id="desc">One blank ballot above three labeled candidate boxes. A dashed arrow leads toward one box. The sample symbols are not historical party emblems.</desc>
+  <rect width="1240" height="730" rx="28" fill="#f6eed9"/>
+  <rect x="30" y="30" width="1180" height="670" rx="22" fill="none" stroke="#b58943" stroke-width="3"/>
+  <path d="M62 166H1178" stroke="#b58943" stroke-width="2"/>
+  <text x="70" y="93" font-family="system-ui,sans-serif" font-weight="800" font-size="34" fill="#294d3c">INDIA’S FIRST GENERAL ELECTION</text>
+  <text x="70" y="140" font-family="Georgia,serif" font-size="49" fill="#152f3e">One ballot, separate boxes</text>
+  <g font-family="system-ui,sans-serif" text-anchor="middle">
+    <rect x="530" y="211" width="180" height="97" rx="10" fill="#fffdf4" stroke="#416455" stroke-width="3"/>
+    <path d="M557 246H683M557 266H656" stroke="#c2a06a" stroke-width="4"/>
+    <text x="620" y="337" font-size="25" font-weight="700" fill="#294d3c">Paper ballot</text>
+    <path d="M620 355v40" stroke="#496e58" stroke-width="6" stroke-dasharray="7 7" stroke-linecap="round"/>
+    <path d="m605 384 15 18 15-18" fill="none" stroke="#496e58" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(150 413)">
+      <rect width="252" height="154" rx="18" fill="#456957"/>
+      <rect x="34" y="13" width="184" height="9" rx="4" fill="#173e32"/>
+      <path d="m126 44 29 49H97Z" fill="#fff5d8"/>
+      <text x="126" y="129" font-size="26" font-weight="750" fill="#fff8e6">Candidate A</text>
+    </g>
+    <g transform="translate(494 413)">
+      <rect width="252" height="154" rx="18" fill="#345d53"/>
+      <rect x="34" y="13" width="184" height="9" rx="4" fill="#173e32"/>
+      <circle cx="126" cy="70" r="28" fill="#fff5d8"/>
+      <text x="126" y="129" font-size="26" font-weight="750" fill="#fff8e6">Candidate B</text>
+    </g>
+    <g transform="translate(838 413)">
+      <rect width="252" height="154" rx="18" fill="#456957"/>
+      <rect x="34" y="13" width="184" height="9" rx="4" fill="#173e32"/>
+      <path d="m126 43 29 27-29 27-29-27Z" fill="#fff5d8"/>
+      <text x="126" y="129" font-size="26" font-weight="750" fill="#fff8e6">Candidate C</text>
+    </g>
+    <text x="620" y="618" font-size="24" fill="#304739">A voter dropped the paper into the chosen candidate’s box.</text>
+    <text x="620" y="659" font-size="23" fill="#39484d">Classroom diagram • example symbols, not historical party marks</text>
+  </g>
+</svg>
