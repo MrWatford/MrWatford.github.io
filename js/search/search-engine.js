@@ -17,6 +17,8 @@
   var CATEGORIES = [
     { id: "science", label: "Science", icon: "🔬" },
     { id: "math", label: "Math", icon: "➗" },
+    { id: "english", label: "English", icon: "📚" },
+    { id: "history", label: "History", icon: "🧭" },
     { id: "technology", label: "Technology", icon: "💻" },
     { id: "museum", label: "Museum", icon: "🏛️" },
     { id: "movies", label: "Movies", icon: "🎬" },
@@ -32,7 +34,12 @@
   ("a an the of and or to in on for with my me i im is are was be how what whats where wheres who why do does did can " +
    "could about from at by it its this that these those show find search look looking page please want need help " +
    "wont dont doesnt cant isnt not will would should").split(" ").forEach(function (w) { STOP[w] = 1; });
-  var NUMWORD = { sixth: "6", seventh: "7", eighth: "8", six: "6", seven: "7", eight: "8" };
+  var GRADES = ["6", "7", "8", "9", "10"];
+  var NUMWORD = { sixth: "6", seventh: "7", eighth: "8", ninth: "9", tenth: "10",
+    six: "6", seven: "7", eight: "8", nine: "9", ten: "10" };
+  var GRADE_TOKEN = "(" + GRADES.concat(Object.keys(NUMWORD)).join("|") + ")(?:th)?";
+  var GRADE_BEFORE = new RegExp("\\s" + GRADE_TOKEN + "\\s*(?:grade|gr)\\s");
+  var GRADE_AFTER = new RegExp("\\sgrade\\s*" + GRADE_TOKEN + "\\s");
 
   function fold(s) {
     s = String(s == null ? "" : s).toLowerCase();
@@ -136,10 +143,10 @@
   /* ---------- reading the question ---------- */
   function parse(q) {
     var raw = String(q || "").slice(0, 120);
-    var f = " " + fold(raw).replace(/\b(sixth|seventh|eighth|six|seven|eight)\b/g, function (m) { return NUMWORD[m]; }) + " ";
+    var f = " " + fold(raw) + " ";
     var grade = 0, chapter = 0, m;
-    m = /\s([678])(?:th)?\s*(?:grade|gr)\s/.exec(f) || /\sgrade\s*([678])(?:th)?\s/.exec(f);
-    if (m) { grade = +m[1]; f = f.replace(m[0], " "); }
+    m = GRADE_BEFORE.exec(f) || GRADE_AFTER.exec(f);
+    if (m) { grade = +(NUMWORD[m[1]] || m[1]); f = f.replace(m[0], " "); }
     m = /\s(?:chapter|ch|chap)\s*(\d{1,2})\s/.exec(f);
     if (m) { chapter = +m[1]; f = f.replace(m[0], " "); }
     var all = f.trim() ? f.trim().split(/\s+/) : [];
@@ -213,7 +220,6 @@
       if (p.grade) {
         if (it.g && it.g.length) { if (it.g.indexOf(p.grade) < 0) return; score += 60; }
         else if (!p.terms.length) return;
-        else score *= 0.6;
       }
       if (p.chapter) {
         if (it.ch === p.chapter) score += 240 + (/^Chapter/.test(it.ty || "") ? 200 : 0);
@@ -237,6 +243,7 @@
         else if (it._T.indexOf(" " + phrase) > -1) score += 220;
         else if (it._K.indexOf(" " + phrase + " ") > -1) score += 110;
       }
+      if (p.grade && !(it.g && it.g.length)) score *= 0.6;
       if (it.soon) score *= 0.8;
       score *= it.p || 1;
       var rec = { it: it, score: score, hl: hl };
@@ -245,10 +252,17 @@
     });
     function byScore(a, b) { return b.score - a.score || a.it.i - b.it.i; }
     hits.sort(byScore); partial.sort(byScore);
-    // counts per category (before filtering) so filters can show numbers
-    hits.forEach(function (h) { (h.it.c || []).forEach(function (c) { out.counts[c] = (out.counts[c] || 0) + 1; }); });
+    // Count each filter within the other filter's current selection.
     out.gradeCounts = {};
-    hits.forEach(function (h) { (h.it.g || []).forEach(function (g) { out.gradeCounts[g] = (out.gradeCounts[g] || 0) + 1; }); });
+    hits.forEach(function (h) {
+      var cats = h.it.c || [], grades = h.it.g || [];
+      if (!opts.grade || grades.indexOf(+opts.grade) >= 0) {
+        cats.forEach(function (c) { out.counts[c] = (out.counts[c] || 0) + 1; });
+      }
+      if (!opts.cat || cats.indexOf(opts.cat) >= 0) {
+        grades.forEach(function (g) { out.gradeCounts[g] = (out.gradeCounts[g] || 0) + 1; });
+      }
+    });
     var filt = function (h) {
       if (opts.cat && (h.it.c || []).indexOf(opts.cat) < 0) return false;
       if (opts.grade && (h.it.g || []).indexOf(+opts.grade) < 0) return false;
@@ -361,7 +375,7 @@
   };
 
   window.SiteSearch = {
-    root: ROOT, categories: CATEGORIES, catLabel: CAT_LABEL,
+    root: ROOT, categories: CATEGORIES, catLabel: CAT_LABEL, grades: GRADES,
     load: load, search: search, parse: parse,
     isReady: function () { return !!state.items; },
     data: function () { return state.data; },

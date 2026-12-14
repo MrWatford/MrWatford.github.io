@@ -5,24 +5,16 @@
  const q=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
  const parts=all('[data-fw-part]'), slots=all('[data-fw-slot]'), mounted=new Set(), status=q('[data-fw-status]');
  const item=k=>q('#fw-'+k);
- const goalRows=all('[data-fw-goal]'), goalDone=new Set();
- const goalKey='history-explorer.first-flight-journal.v1';
- function renderGoals(){
+ const goalRows=all('[data-fw-goal]');
+ document.addEventListener('history:first-flight-journal-update',event=>{
+  const goalDone=new Set(event.detail);
   goalRows.forEach(row=>{
    const done=goalDone.has(row.dataset.fwGoal);
    row.dataset.goalState=done?'done':'waiting';
    row.querySelector('.tm-checkmark').textContent=done?'✓':'';
    row.querySelector('.tm-check-status').textContent=done?'Completed: ':'';
   });
- }
- function loadGoals(raw){
-  goalDone.clear();
-  try{const data=JSON.parse(raw||'{}');if(Array.isArray(data?.checkpoints))data.checkpoints.forEach(k=>goalDone.add(k));}catch{}
-  renderGoals();
- }
- try{loadGoals(localStorage.getItem(goalKey));}catch{renderGoals();}
- document.addEventListener('history:first-flight-checkpoint',event=>{goalDone.add(event.detail);renderGoals();});
- window.addEventListener('storage',event=>{if(event.key===goalKey)loadGoals(event.newValue);});
+ });
 
  let selected='';
  function paint(){
@@ -48,6 +40,6 @@
  }));
  function reset(){mounted.clear();selected='';paint();status.textContent='Workshop reset. Pick a part to start.';}
  q('[data-fw-reset]').addEventListener('click',()=>{reset();parts[0].focus();});
- document.addEventListener('history:first-flight-journal-reset',()=>{goalDone.clear();renderGoals();reset();});
+ document.addEventListener('history:first-flight-journal-reset',reset);
  paint();all('[data-fw-controls]').forEach(el=>el.hidden=false);
 })();

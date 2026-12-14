@@ -21,7 +21,7 @@
     var p = new URLSearchParams(location.search);
     state.q = (p.get("q") || "").slice(0, 120);
     state.cat = S.catLabel[p.get("cat")] ? p.get("cat") : "";
-    state.grade = /^[678]$/.test(p.get("grade") || "") ? p.get("grade") : "";
+    state.grade = S.grades.indexOf(p.get("grade")) >= 0 ? p.get("grade") : "";
     state.exact = p.get("exact") === "1";
     state.shown = STEP;
     input.value = state.q;
@@ -40,7 +40,8 @@
   }
 
   function shortcuts() {
-    var l = [["🔬", "Science Lab", "science/index.html"], ["💻", "Technology Academy", "typing/index.html"], ["➗", "Pre-Algebra", "math/index.html"],
+    var l = [["🔬", "Science Lab", "science/index.html"], ["🧭", "History Explorer", "history/index.html"], ["📚", "English Classroom", "english.html"],
+      ["💻", "Technology Academy", "typing/index.html"], ["➗", "Pre-Algebra", "math/index.html"],
       ["🏛️", "Virtual Science Museum", "science/museum/index.html"], ["🕹️", "Arcade", "arcade/index.html"]];
     return '<div class="wsx-shortcuts">' + l.map(function (s) {
       return '<a href="' + esc(ROOT + s[2]) + '"><span aria-hidden="true">' + s[0] + "</span>" + esc(s[1]) + "</a>";
@@ -91,10 +92,10 @@
       return chip("data-cat", c.id, c.label, all.counts[c.id], state.cat === c.id);
     }).join("");
     var gc = anyGrade.gradeCounts || {};
-    var gradeList = ["6", "7", "8"].filter(function (g) { return gc[g] || state.grade === g; });
+    var gradeList = S.grades.filter(function (g) { return gc[g] || state.grade === g; });
     grades.innerHTML = gradeList.length ? '<span class="sp-label" aria-hidden="true">Grade:</span>' + chip("data-grade", "", "Any", null, !state.grade) +
       gradeList.map(function (g) { return chip("data-grade", g, g + "th", gc[g] || 0, state.grade === g); }).join("") : "";
-    bar.hidden = !(cats.length > 1 || gradeList.length || state.cat || state.grade);
+    bar.hidden = !(cats.length || gradeList.length || state.cat || state.grade);
 
     var fixes = Object.keys(r.fixes);
     if (fixes.length && r.total) {

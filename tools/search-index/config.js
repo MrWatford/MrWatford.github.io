@@ -18,7 +18,7 @@ var SEARCH_CONFIG = {
     /^_backups\//, /^output\//, /^templates\//, /^ai-backend\//, /^blockhaven-relay\//,
     /^Teacher Resources/, /^tools\//, /^generated_images\//, /^videos\//, /^node_modules\//,
     /\/tools\//, /\/tests?\//, /(^|\/)test\.html$/, /\/(audio|career)-test\.html$/, /\/proof\//, /\/backups?\//,
-    /^history\/(?!(?:(?:index|timeline|reading-room|time-machine\/index)\.html|articles\/[a-z0-9-]+\.html)$)/, // Hub routes plus published Encyclopedia articles.
+    /^history\/(?!(?:index|atlas|timeline|reading-room|[a-z-]+\/index|(?:articles|time-machine|conflicts|figures)\/[a-z0-9-]+)\.html$)/,
     /^science\/odyssey\//,                    // Project Odyssey: not published yet
     /^typing\/games\/hero-clash-hd-demo\//,   // Hero Clash HD pilot: not published
     /^typing\/games\/turbo-league\/garage-lab\.html$/,
@@ -42,9 +42,12 @@ var SEARCH_CONFIG = {
 
   /* ---- Departments: which label, filter, icon, and grade each folder gets ----
      First match wins. c = filters it appears under:
-     science, math, technology, museum, movies, projects, games, assignments, guides */
+     science, math, english, history, technology, museum, movies, projects, games, assignments, guides */
   departments: [
-    { match: /^history\//, s: "History Explorer", c: [], icon: "🧭" },
+    { match: /^history\//, s: "History Explorer", c: ["history"], icon: "🧭" },
+    { match: /^english-9(?:-chapter-review)?\.html$/, s: "English 9", c: ["english"], g: [9], icon: "📚" },
+    { match: /^english-10(?:-semester-prep)?\.html$/, s: "English 10", c: ["english"], g: [10], icon: "📚" },
+    { match: /^english\.html$/, s: "English Classroom", c: ["english"], icon: "📚" },
     { match: /^science\/grade-6\.html$/, s: "6th Grade Science", c: ["science"], g: [6], icon: "🔬" },
     { match: /^science\/grade-7\.html$/, s: "7th Grade Science", c: ["science"], g: [7], icon: "🦋" },
     { match: /^science\/grade-8\.html$/, s: "8th Grade Science", c: ["science"], g: [8], icon: "🌎" },
@@ -81,8 +84,19 @@ var SEARCH_CONFIG = {
   pages: {
     "history/index.html": { title: "History Explorer", keywords: "history encyclopedia past civilizations field trails", aliases: ["history", "history explorer", "history room"], boost: 1.4 },
     "history/time-machine/index.html": { title: "Time Machine", keywords: "history explorer destinations guided walks field challenges", aliases: ["time machine", "history time machine"], boost: 1.3 },
+    "history/time-machine/berlin-wall.html": { aliases: ["berlin wall", "fall of the berlin wall"] },
+    "history/time-machine/first-flight.html": { title: "First Flights", keywords: "Wright brothers workshop logbook flying field", aliases: ["first flights", "first flight", "wright brothers time machine"] },
+    "history/time-machine/panama-locks.html": { title: "Panama Locks", aliases: ["panama locks", "panama canal locks"] },
     "history/timeline.html": { title: "History Timeline", keywords: "world history chronology scriptural record compare BC AD", aliases: ["history timeline", "timeline"], boost: 1.2 },
     "history/reading-room.html": { title: "Primary Source Reading Room", keywords: "history documents manuscripts records original primary sources", aliases: ["primary sources", "history sources"], boost: 1.2 },
+    "history/bookmarks/index.html": { aliases: ["my shelf", "my history shelf", "shelf", "history bookmarks", "bookmarks"] },
+    "history/atlas.html": { aliases: ["historical atlas", "history atlas"] },
+    "history/museum/index.html": { aliases: ["history museum"] },
+    "history/theater/index.html": { aliases: ["history theater", "history films"] },
+    "history/passport/index.html": { aliases: ["history passport", "explorer passport", "passport"] },
+    "english.html": { title: "English Classroom", aliases: ["english", "english classroom"] },
+    "english-9.html": { keywords: "ninth grade English 9th grade classroom", aliases: ["english 9", "grade 9 english"], boost: 1.3 },
+    "english-10.html": { keywords: "tenth grade English 10th grade classroom", aliases: ["english 10", "grade 10 english"], boost: 1.3 },
     "index.html": { title: "Home: Mr. Watford’s Classroom", keywords: "homepage start main classroom", aliases: ["home", "homepage"], boost: 1.1 },
     "ai-helper.html": { title: "AI Study Helper", keywords: "Mr. Watford AI chatbot ask a question homework help tutor artificial intelligence", aliases: ["ai", "ai helper", "chatbot", "mr watford ai"], boost: 1.2 },
     "science/index.html": { title: "Science Lab", keywords: "science home labs experiments science class", aliases: ["science", "science lab", "science class"], boost: 1.3 },
@@ -185,6 +199,8 @@ var SEARCH_CONFIG = {
      (each address must be a real page; missing ones are skipped) */
   suggestions: [
     { label: "Science Lab", url: "science/index.html", icon: "🔬" },
+    { label: "History Explorer", url: "history/index.html", icon: "🧭" },
+    { label: "English Classroom", url: "english.html", icon: "📚" },
     { label: "Typing assignments", url: "typing/assignments.html", icon: "📝" },
     { label: "Science projects", url: "science/project-center.html", icon: "🧪" },
     { label: "Virtual Science Museum", url: "science/museum/index.html", icon: "🏛️" },
@@ -207,5 +223,6 @@ var SEARCH_CONFIG = {
 
   /* Hub pages: their cards point to other pages, so their sections are not separate results */
   noSections: ["index.html", "science/index.html", "science/museum/index.html", "typing/index.html", "arcade/index.html",
-    "typing/games.html", "typing/academy/progress.html", "science/museum/dig.html"]
+    "typing/games.html", "typing/academy/progress.html", "science/museum/dig.html",
+    "history/figures/index.html", "history/conflicts/index.html"]
 };

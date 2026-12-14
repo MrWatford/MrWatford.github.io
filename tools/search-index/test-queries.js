@@ -28,6 +28,23 @@ var CASES = [
   ["museum", ["Virtual Science Museum"], 1],
   ["time machine", ["history/time-machine/index.html"], 1],
   ["history time machine", ["history/time-machine/index.html"], 1],
+  ["my shelf", ["history/bookmarks/index.html"], 1],
+  ["historical atlas", ["history/atlas.html"], 1],
+  ["history museum", ["history/museum/index.html"], 1],
+  ["history theater", ["history/theater/index.html"], 1],
+  ["history passport", ["history/passport/index.html"], 1],
+  ["berlin wall", ["history/time-machine/berlin-wall.html"], 1],
+  ["first flights", ["history/time-machine/first-flight.html"], 1],
+  ["civil war", ["history/conflicts/american-civil-war.html"], 1, { cat: "history" }],
+  ["ada lovelace", ["history/figures/ada-lovelace.html"], 1, { cat: "history" }],
+  ["ada lovelace note g", ["history/articles/ada-lovelace-note-g-1843.html"], 1, { cat: "history" }],
+  ["english", ["english.html"], 1],
+  ["9th grade english", ["english-9.html"], 1],
+  ["10th grade english", ["english-10.html"], 1],
+  ["grade nine english", ["english-9.html"], 1],
+  ["tenth grade english", ["english-10.html"], 1],
+  ["english", ["english-9.html"], 1, { cat: "english", grade: "9" }],
+  ["english", ["english-10.html"], 1, { cat: "english", grade: "10" }],
   ["wifi not working", ["Wi-Fi Is Not Working"], 1],
   ["spreadsheet", ["Google Sheets Academy"], 4],
   ["planetarium", ["Space"], 5],
@@ -48,7 +65,7 @@ var CASES = [
 ];
 var pass = 0;
 CASES.forEach(function (c) {
-  var r = S.search(c[0]);
+  var r = S.search(c[0], c[3]);
   var top = r.results.slice(0, c[2]).map(function (h) { return h.it.t + " <" + h.it.u + ">"; });
   var ok = c[1].some(function (w) { return top.join("\n").toLowerCase().indexOf(w.toLowerCase()) > -1; });
   if (ok) pass++;
@@ -56,3 +73,5 @@ CASES.forEach(function (c) {
   r.results.slice(0, Math.max(3, c[2])).forEach(function (h, i) { print("     " + (i + 1) + ". " + h.it.t + "  [" + (h.it.s || "") + "]  " + Math.round(h.score)); });
 });
 print(pass + " of " + CASES.length + " passed");
+if (pass !== CASES.length) throw new Error("Some search queries failed.");
+if (S.parse("Ten Commandments").terms[0] !== "ten") throw new Error("Number words outside grade phrases must remain searchable.");

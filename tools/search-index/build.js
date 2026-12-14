@@ -249,7 +249,7 @@ var __ARGS = (typeof process !== "undefined" && process.versions && process.vers
   }
   function isNavLike(x) {
     return x.tag === "nav" || x.tag === "header" && cls(x, "site-header") || x.tag === "footer" || cls(x, "site-footer") ||
-      cls(x, "skip-link") || cls(x, "chapter-jump") || cls(x, "breadcrumbs") || cls(x, "toc");
+      cls(x, "skip-link") || cls(x, "chapter-jump") || cls(x, "breadcrumbs") || cls(x, "toc") || cls(x, "shelf-bar");
   }
 
   /* ================= 5. The index we are building ================= */
