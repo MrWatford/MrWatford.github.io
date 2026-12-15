@@ -36,19 +36,54 @@ export class Input {
   _buildTouch(root) {
     if (!root) return; this.touchRoot = root;
     const stick = root.querySelector(".tc-stick"), knob = root.querySelector(".tc-knob"), look = root.querySelector(".tc-look");
-    let sid = null, sx = 0, sy = 0;
-    const R = 56;
-    stick.addEventListener("pointerdown", (e) => { sid = e.pointerId; const b = stick.getBoundingClientRect(); sx = b.left + b.width / 2; sy = b.top + b.height / 2; stick.setPointerCapture(e.pointerId); move(e); this.touch.active = true; });
-    const move = (e) => { if (e.pointerId !== sid) return; let dx = e.clientX - sx, dy = e.clientY - sy; const l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; } knob.style.transform = `translate(${dx}px, ${dy}px)`; this.touch.jx = dx / R; this.touch.jy = -dy / R; this.touch.sprint = l > R * 0.92; };
-    const end = (e) => { if (e.pointerId !== sid) return; sid = null; knob.style.transform = ""; this.touch.jx = this.touch.jy = 0; this.touch.sprint = false; };
-    stick.addEventListener("pointermove", move); stick.addEventListener("pointerup", end); stick.addEventListener("pointercancel", end);
-    let lid = null, llx = 0, lly = 0;
-    look.addEventListener("pointerdown", (e) => { lid = e.pointerId; llx = e.clientX; lly = e.clientY; look.setPointerCapture(e.pointerId); this.touch.active = true; });
+    let sid = null, sx = 0, sy = 0, radius = 56, lid = null, llx = 0, lly = 0;
+    const releases = [];
+    const clearStick = () => {
+      sid = null; knob.style.transform = ""; this.touch.jx = this.touch.jy = 0; this.touch.sprint = false;
+    };
+    const move = (e) => {
+      if (e.pointerId !== sid) return;
+      let dx = e.clientX - sx, dy = e.clientY - sy; const len = Math.hypot(dx, dy);
+      if (len > radius) { dx *= radius / len; dy *= radius / len; }
+      knob.style.transform = `translate(${dx}px, ${dy}px)`;
+      this.touch.jx = dx / radius; this.touch.jy = -dy / radius; this.touch.sprint = len > radius * 0.92;
+    };
+    stick.addEventListener("pointerdown", (e) => {
+      if (sid !== null) return;
+      sid = e.pointerId; const b = stick.getBoundingClientRect();
+      sx = b.left + b.width / 2; sy = b.top + b.height / 2; radius = Math.min(b.width, b.height) * .37;
+      stick.setPointerCapture(sid); move(e); this.touch.active = true;
+    });
+    stick.addEventListener("pointermove", move);
+    for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
+      stick.addEventListener(name, (e) => { if (e.pointerId === sid) clearStick(); });
+    look.addEventListener("pointerdown", (e) => {
+      if (lid !== null) return;
+      lid = e.pointerId; llx = e.clientX; lly = e.clientY; look.setPointerCapture(lid); this.touch.active = true;
+    });
     look.addEventListener("pointermove", (e) => { if (e.pointerId !== lid) return; this.camDX += (e.clientX - llx) * 1.3; this.camDY += (e.clientY - lly) * 1.3; llx = e.clientX; lly = e.clientY; });
-    const lend = (e) => { if (e.pointerId === lid) lid = null; }; look.addEventListener("pointerup", lend); look.addEventListener("pointercancel", lend);
-    const btn = (sel, down, upFn) => { const b = root.querySelector(sel); if (!b) return; b.addEventListener("pointerdown", (e) => { e.preventDefault(); b.classList.add("on"); down(); this.touch.active = true; }); const u = () => { b.classList.remove("on"); upFn && upFn(); }; b.addEventListener("pointerup", u); b.addEventListener("pointercancel", u); b.addEventListener("pointerleave", u); };
+    for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
+      look.addEventListener(name, (e) => { if (e.pointerId === lid) lid = null; });
+    const btn = (sel, down, upFn) => {
+      const b = root.querySelector(sel); if (!b) return;
+      let id = null;
+      const clear = () => { id = null; b.classList.remove("on"); if (upFn) upFn(); };
+      releases.push(() => { const held = id; clear(); if (held !== null && b.hasPointerCapture(held)) b.releasePointerCapture(held); });
+      b.addEventListener("pointerdown", (e) => {
+        e.preventDefault(); if (id !== null) return;
+        id = e.pointerId; b.setPointerCapture(id); b.classList.add("on"); down(); this.touch.active = true;
+      });
+      for (const name of ["pointerup", "pointercancel", "lostpointercapture"])
+        b.addEventListener(name, (e) => { if (e.pointerId === id) clear(); });
+    };
     btn(".tc-jump", () => { this.touch.jump = true; this.touch.jumpPressed = true; }, () => { this.touch.jump = false; });
     btn(".tc-act", () => { this.touch.interact = true; });
+    this.clearTouchPointers = () => {
+      const a = sid, b = lid; clearStick(); lid = null;
+      if (a !== null && stick.hasPointerCapture(a)) stick.releasePointerCapture(a);
+      if (b !== null && look.hasPointerCapture(b)) look.releasePointerCapture(b);
+      for (const release of releases) release();
+    };
   }
   // Called once per fixed step: returns movement intent and consumes one-shot presses.
   // Gamepad (standard mapping): left stick move, right stick camera, A jump, B/X interact, RT/LB run,
@@ -90,5 +125,5 @@ export class Input {
     return s;
   }
   takeCamera() { const d = { dx: this.camDX, dy: this.camDY, zoom: this.zoom }; this.camDX = this.camDY = 0; this.zoom = 0; return d; }
-  reset() { this.keys.clear(); this.pressed.clear(); this.dragging = false; Object.assign(this.touch, { jx: 0, jy: 0, jump: false, jumpPressed: false, sprint: false, interact: false }); this.camDX = this.camDY = 0; if (this.touchRoot) { const k = this.touchRoot.querySelector(".tc-knob"); if (k) k.style.transform = ""; } this._emit("reset"); }
+  reset() { this.keys.clear(); this.pressed.clear(); this.dragging = false; Object.assign(this.touch, { jx: 0, jy: 0, jump: false, jumpPressed: false, sprint: false, interact: false }); this.camDX = this.camDY = 0; if (this.clearTouchPointers) this.clearTouchPointers(); this._emit("reset"); }
 }

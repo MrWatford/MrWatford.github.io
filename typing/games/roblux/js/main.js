@@ -14,7 +14,7 @@ import * as K from "./engine/kit.js";
 import { setTextureQuality, glowSprite } from "./engine/textures.js";
 import { Avatar } from "./avatar/avatar.js";
 import { DEFAULT_LOOK } from "./avatar/catalog.js";
-import { SaveStore, SLOTS, newProfile, loadSettings, saveSettings, exportText, importText } from "./game/save.js";
+import { SaveStore, SLOTS, newProfile, loadSettings, saveSettings, exportText, importText, keyLabel } from "./game/save.js";
 import { GameState, levelInfo } from "./game/state.js";
 import { WORLDS, worldById, isUnlocked, portalEntries } from "./game/worlds.js";
 import { TRACKS } from "./race/tracks.js";
@@ -104,23 +104,29 @@ function onStateChange(kind, d) {
 const ctx = {
   get root() { return root; }, get physics() { return physics; }, get controller() { return controller; }, get avatar() { return avatar; }, get particles() { return particles; },
   get audio() { return audio; }, get ui() { return ui; }, get state() { return G.state; }, get input() { return input; }, get quality() { return renderer.q; }, get settings() { return settings; },
+  get wonderworksPreview() { return !!BRAND.wonderworksPreview; },
+  openWonderworks,
+  get parkSaveKey() { return wonderworksSaveKey(); },
+  enterWonderworks: () => travel("wonderworks-park"),
+  get rescuePreview() { return !!BRAND.rescuePreview; },
   get time() { return G.time; }, params: {}, get renderer() { return renderer; },
   addInteract(o) { G.interacts.push(o); return o; },
+  removeInteract(o) { const i=G.interacts.indexOf(o); if(i>=0)G.interacts.splice(i,1); if(G.near===o)G.near=null; },
   travel: (id, spawn, p) => travel(id, spawn, p),
   openPortal, openWardrobe: () => openCreator("wardrobe"), openAchievements: () => ui.openPanel("Trophy Gallery", ui.achievementsBody(G.state), { onClose: resume }) || pause(true, true),
   save, snapCamera: () => cam.snap(controller.pos, controller.yaw), runHud, showResults, flash,
   get camera() { return renderer.camera; },
   raceHud: (d) => raceHud(d),
-  pauseFor(on) { G.paused = !!on; audio.setPaused(!!on); },
+  pauseFor(on) { G.paused = !!on; if (on) input.reset(); audio.setPaused(!!on); },
   openPortalById(key) { const e = portalEntries().find((q) => q.key === key); if (e) { G.paused = false; openPortal(e); } },
   setMode(m) { G.mode = m; input.reset(); showHud(m === "play"); if (m === "play") { G.paused = false; audio.setPaused(false); } },
   hudAction(label, fn) { const b = $("#btnAction"); if (!label) { b.hidden = true; b.onclick = null; return; } b.textContent = label; b.hidden = false; b.onclick = fn; },
 };
 async function loadWorld(id, spawn, p = {}, progress) {
-  const def = worldById(id); if (!def || def.status !== "playable") { id = "hub"; spawn = "arrival"; }
+  const def = worldById(id); if (!def || def.status !== "playable" || (def.previewOnly && !(id === "wonderworks-park" ? BRAND.wonderworksPreview : BRAND.rescuePreview))) { id = "hub"; spawn = "arrival"; }
   if (G.world) { try { G.world.exit(); G.world.dispose(); } catch (e) { console.warn(e); } }
   if (root) { const seen = new Set(); root.traverse((o) => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m && m.userData && m.userData.own && !seen.has(m)) { seen.add(m); if (m.map) m.map.dispose(); m.dispose(); } }); }
-  physics.clear(); G.interacts = []; G.near = null; ui.prompt(null); K.resetKitAnim(); particles.clear(); K.clearProtos();
+  physics.clear(); G.interacts = []; G.near = null; G.nearLabel = null; ui.prompt(null); K.resetKitAnim(); particles.clear(); K.clearProtos();
   renderer.resetScene(); root = new THREE.Group(); root.name = "world"; renderer.scene.add(root, avatar.root, particles.pts, blob);
   progress && progress(0.1);
   const mod = await worldById(id).load(); progress && progress(0.4);
@@ -222,7 +228,7 @@ function pauseMenu() {
   const b = (icon, label, fn, cls = "") => el("button", { class: "btn " + cls, onclick: fn }, el("span", {}, icon), label);
   const grid = el("div", { class: "pause-grid" },
     b("▶", "Resume", () => pause(false), "primary"),
-    !inHub ? b("🏠", "Return to Hub", async () => { if (W.activeRun && W.activeRun() && !(await ui.confirm("Leave this run?", "Your current run's time won't count. Medallions you already found stay collected.", "Leave", "Keep playing"))) return pauseMenu(); travel("hub", "portal"); }) : null,
+    !inHub ? b("🏠", "Return to Hub", async () => { if (W.activeRun && W.activeRun() && !(await ui.confirm("Leave this run?", "Your current run's time won't count. Medallions you already found stay collected.", "Leave", "Keep playing"))) return pauseMenu(); travel("hub", W.id === "wonderworks-park" ? "wonderworks" : W.id === "summit-rescue" || W.id === "redbank-creek" ? "rescue-post" : "portal"); }) : null,
     W.isCourse ? b("↺", "Restart run", () => { W.restart(); pause(false); }) : null,
     W.isCourse ? b("⚑", "Back to checkpoint", () => { W.respawn(); pause(false); }) : null,
     W.isCourse ? b("🎯", W.practice ? "Switch to timed run" : "Practice mode (no timer)", () => { W.togglePractice(); pause(false); }) : null,
@@ -290,10 +296,10 @@ function mapPanel() {
   x.fillStyle = "#7fd0ff"; x.beginPath(); x.arc(ox, oz, 6.3 * S, 0, 7); x.fill();
   x.strokeStyle = "#b39f86"; x.lineWidth = 4 * S; for (const a of [-0.5, 0.5, 0.25, -0.25, 0.75]) { x.beginPath(); x.moveTo(ox, oz); x.lineTo(ox + Math.cos(a * Math.PI) * 44 * S, oz + Math.sin(a * Math.PI) * 44 * S); x.stroke(); }
   x.font = "bold 15px Nunito, sans-serif"; x.textAlign = "center";
-  for (const pl of W.places) { const found = P.progress.discovered.includes(pl.id); x.fillStyle = found ? "#ffd27a" : "#7a86a8"; x.beginPath(); x.arc(tx(pl.x), tz(pl.z), 9, 0, 7); x.fill(); x.fillStyle = "#fff4dc"; x.strokeStyle = "rgba(13,22,48,.9)"; x.lineWidth = 4; x.strokeText(found ? pl.name : "???", tx(pl.x), tz(pl.z) - 14); x.fillText(found ? pl.name : "???", tx(pl.x), tz(pl.z) - 14); }
+  for (const pl of W.places) { const found = pl.known || P.progress.discovered.includes(pl.id); x.fillStyle = found ? "#ffd27a" : "#7a86a8"; x.beginPath(); x.arc(tx(pl.x), tz(pl.z), 9, 0, 7); x.fill(); x.fillStyle = "#fff4dc"; x.strokeStyle = "rgba(13,22,48,.9)"; x.lineWidth = 4; x.strokeText(found ? pl.name : "???", tx(pl.x), tz(pl.z) - 14); x.fillText(found ? pl.name : "???", tx(pl.x), tz(pl.z) - 14); }
   x.fillStyle = "#37d6c6"; x.fillText("Portals", tx(0), tz(-23));
   const pp = controller.pos; x.save(); x.translate(tx(pp.x), tz(pp.z)); x.rotate(-controller.yaw + Math.PI); x.fillStyle = "#ff8a3a"; x.strokeStyle = "#fff"; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -11); x.lineTo(8, 8); x.lineTo(0, 4); x.lineTo(-8, 8); x.closePath(); x.fill(); x.stroke(); x.restore();
-  const travelBtns = el("div", { class: "row" }, ...W.places.filter((pl) => P.progress.discovered.includes(pl.id)).map((pl) => el("button", { class: "btn", onclick: () => { ui.closePanel(true); G.paused = false; audio.setPaused(false); audio.play("whoosh"); flash(); controller.teleport(pl.spawn.pos, pl.spawn.yaw); cam.snap(controller.pos, controller.yaw); } }, "→ " + pl.name)));
+  const travelBtns = el("div", { class: "row" }, ...W.places.filter((pl) => pl.known || P.progress.discovered.includes(pl.id)).map((pl) => el("button", { class: "btn", onclick: () => { ui.closePanel(true); G.paused = false; audio.setPaused(false); audio.play("whoosh"); flash(); controller.teleport(pl.spawn.pos, pl.spawn.yaw); cam.snap(controller.pos, controller.yaw); } }, "→ " + pl.name)));
   ui.openPanel("Aurora Junction map", el("div", {}, c, el("h3", {}, "Fast travel (places you've discovered)"), travelBtns, el("p", {}, `Lumen Shards found: ${P.progress.hubShards.length}/8`)), { onClose: () => pause(false) });
   G.paused = true;
 }
@@ -311,6 +317,11 @@ function openPortal(entry) {
       el("div", { class: "row" }, el("button", { class: "btn warm", autofocus: true, onclick: () => { ui.closePanel(true); travel("cove-life", "start"); } }, "▶ Visit Cove Life"))));
     body.append(el("div", { class: "row end" }, el("button", { class: "btn ghost", onclick: () => ui.closePanel() }, "Close")));
     ui.openPanel(entry.title, body, { onClose: resume }); return;
+  }
+  if(entry.lead.kind === "explore" && entry.lead.status === "playable") {
+    body.append(el("div", {class:"row end"}, el("button", {class:"btn ghost", onclick:()=>ui.closePanel()}, "Close"),
+      el("button", {class:"btn warm", autofocus:true, onclick:()=>{ui.closePanel(true);travel(entry.lead.id,"start");}}, "Explore Wildshore")));
+    ui.openPanel(entry.title, body, {onClose:resume}); return;
   }
   const racing = entry.lead.kind === "racing";
   if (racing) { body.firstChild.textContent = "Pick a track. Race 4 computer drivers, or do a time trial on your own. Each track unlocks after you finish the one before it."; body.append(el("div", { class: "row" }, el("button", { class: "btn", onclick: () => garagePanel(entry) }, "🔧 Garage — car, paint & wheels"))); }
@@ -387,7 +398,7 @@ function runHud(d) {
   $("#runTime").textContent = d.practice ? "Practice" : fmtTime(d.time); $("#runCp").textContent = `Checkpoint ${d.cp}/${d.cps}`; $("#runMed").textContent = `Medallions ${d.medals}/3`; $("#runGoal").textContent = d.goal;
 }
 function flash() { const f = $("#fade"); f.style.transition = "opacity .12s"; f.classList.add("on"); setTimeout(() => { f.classList.remove("on"); setTimeout(() => (f.style.transition = ""), 300); }, 140); }
-function showHud(on) { $("#hud").hidden = !on; $("#touch").hidden = !(on && input.isTouch); $("#fps").hidden = !(on && settings.showFps); if (!on) ui.prompt(null); }
+function showHud(on) { $("#hud").hidden = !on; $("#hud").classList.toggle("touch-hud", input.isTouch); $("#touch").hidden = !(on && input.isTouch); $("#fps").hidden = !(on && settings.showFps); if (!on) ui.prompt(null); }
 
 // ---------------------------------------------------------------- player events → sound & particles
 function onPlayerEvent(name, d) {
@@ -397,6 +408,39 @@ function onPlayerEvent(name, d) {
   else if (name === "bounce") { audio.play("bounce"); particles.sparkle(controller.pos.clone(), [0xffb04a, 0xfff2a8], 16); }
   else if (name === "fell") { if (G.world && G.world.onFall) G.world.onFall(); else { controller.respawn(); flash(); } }
   else if (name === "respawn") { audio.play("respawn"); cam.snap(controller.pos, controller.yaw); }
+}
+
+// The builder is optional: keep the walkable park loaded and return to the same spot.
+let parkOpen = false;
+function wonderworksSaveKey() {
+  return BRAND.storagePrefix + "-wonderworks-v1-" + G.slot + "-" + G.state.p.meta.created;
+}
+function openWonderworks(refreshPark) {
+  if (parkOpen || G.mode !== "play" || G.worldId !== "wonderworks-park") return;
+  const dialog = $("#wonderworks-overlay");
+  if (!dialog) return;
+  const holder = $("#wonderworks-holder"), exit = $("#wonderworks-return");
+  const frame = document.createElement("iframe");
+  frame.title = "Wonderworks Park builder";
+  frame.dataset.graphics = G.quality;
+  frame.dataset.saveKey = wonderworksSaveKey();
+  frame.src = "wonderworks/index.html";
+  parkOpen = true;
+  ctx.pauseFor(true);
+  holder.append(frame);
+  dialog.showModal();
+  exit.focus();
+  function leave() {
+    frame.remove();
+    if (dialog.open) dialog.close();
+    parkOpen = false;
+    input.reset();
+    ctx.pauseFor(false);
+    refreshPark?.();
+    $("#game").focus({preventScroll:true});
+  }
+  exit.onclick = leave;
+  dialog.oncancel = event => { event.preventDefault(); leave(); };
 }
 
 // ---------------------------------------------------------------- input wiring
@@ -411,6 +455,7 @@ function bindGlobal() {
   $("#btnMap").onclick = () => { pause(true, true); mapPanel(); };
   document.addEventListener("pointerdown", startAudio, { once: true });
   input.on("key", (e) => {
+    if (parkOpen) return;
     startAudio();
     if (G.mode === "decorate") { if (!ui.isOpen() && G.world && G.world.onKey) G.world.onKey(e); else if (e.code === "Escape" && ui.isOpen()) ui.closePanel(); return; }
     if (e.code === "Escape") {
@@ -436,7 +481,7 @@ let last = performance.now(), acc = 0, fpsT = 0, fpsN = 0;
 const _ray = new THREE.Vector3(), _down = new THREE.Vector3(0, -1, 0), _a = new THREE.Vector3(), _look = new THREE.Vector3();
 function loop(now) {
   requestAnimationFrame(loop);
-  let dt = (now - last) / 1000; last = now; if (dt > 0.25) dt = 0.25; if (dt <= 0) return;
+  const frameSeconds = (now - last) / 1000; let dt = frameSeconds; last = now; if (parkOpen) return; if (dt > 0.25) dt = 0.25; if (dt <= 0) return;
   G.time += dt; K.tickKit(dt);
   fpsT += dt; fpsN++; if (fpsT >= 0.5) { const f = fpsN / fpsT; G.fps = f; if (settings.showFps) $("#fps").textContent = `${f.toFixed(0)} fps · ${renderer.q.label}`; autoQuality(f, fpsT); fpsT = 0; fpsN = 0; }
   const W = G.world;
@@ -469,6 +514,7 @@ function loop(now) {
         acc -= STEP; steps++;
       }
       if (steps >= 5) acc = 0; // after a stall, don't try to catch up forever
+      W.presentationStep?.(frameSeconds);
       const d = input.takeCamera(); cam.input(d, settings); if (W.cameraMoved && (d.dx || d.dy)) W.cameraMoved(Math.hypot(d.dx, d.dy) * 0.004);
       findInteract();
     } else { input.takeCamera(); acc = 0; }
@@ -480,6 +526,8 @@ function loop(now) {
     let dy = controller.yaw - controller.prevYaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); avatar.root.rotation.y = controller.prevYaw + dy * alpha;
     if (!G.paused) avatar.animate(dt, { speed: controller.speed, grounded: controller.grounded || controller.airTime < 0.08, vy: controller.vel.y, landT: controller.landTimer, landImpact: controller.landImpact });
     cam.update(dt, avatar.root.position, controller.speed, controller.yaw, { autoCamera: settings.autoCamera && !settings.reducedMotion ? settings.autoCamera : settings.autoCamera });
+    const view = W.viewShot?.();
+    if (view) { renderer.camera.position.copy(view.eye); renderer.camera.lookAt(view.target); }
     // contact shadow under the player (helps judge jumps)
     _ray.copy(avatar.root.position).y += 0.3; const hit = physics.raycast(_ray, _down, 30, null);
     if (hit) { const h = hit.t - 0.3; blob.visible = true; blob.position.set(_ray.x, _ray.y - hit.t + 0.03, _ray.z); const k = Math.max(0, 1 - h / 12); blob.material.opacity = 0.42 * k; blob.scale.setScalar(0.8 + (1 - k) * 0.6); } else blob.visible = false;
@@ -492,7 +540,8 @@ function loop(now) {
 function findInteract() {
   const p = controller.pos; let best = null, bd = 1e9;
   for (const o of G.interacts) { if (o.enabled && !o.enabled()) continue; const d = Math.hypot(p.x - o.pos.x, p.z - o.pos.z); if (d < o.radius && Math.abs(p.y - o.pos.y) < 3 && d < bd) { bd = d; best = o; } }
-  if (best !== G.near) { G.near = best; ui.prompt(best ? best.label : null, input.isTouch ? "E" : "E"); }
+  const label = best ? best.label : null;
+  if (best !== G.near || label !== G.nearLabel) { G.near = best; G.nearLabel = label; ui.prompt(label, input.isTouch ? "Use" : keyLabel(settings.keys.interact)); }
 }
 function autoQuality(fps, span) {
   if (settings.quality !== "auto" || G.mode !== "play" || G.paused) { G.lowFpsT = 0; return; }
