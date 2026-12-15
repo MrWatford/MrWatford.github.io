@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Tech Support | Technology Academy</title>
+<meta name="description" content="A quiet, 15–20 minute typing and troubleshooting mini-game for Technology Academy.">
+<style>
+:root{color-scheme:dark;--ink:#f0f7f2;--muted:#b8d4c9;--gold:#fbd283;--line:#386b60;--panel:#152f2a;--mint:#99e5bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 6%,#245346 0,transparent 43%),linear-gradient(155deg,#102920,#0b1b1a 65%);min-height:100vh;color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(54rem,100% - 2rem);margin:auto;padding:1.3rem 0 3rem}a{color:var(--mint);text-underline-offset:.22em}header{padding:1.8rem 0 1.3rem}.eyebrow{color:var(--mint);font:700 .75rem/1.4 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin:0}.head{display:flex;gap:.9rem;align-items:center}.chip{display:grid;place-items:center;border:1px solid #ad8d53;background:#413722;color:var(--gold);width:2.75rem;height:2.75rem;flex:none;border-radius:.8rem;font-weight:900}
+h1{font-size:clamp(1.85rem,6vw,3.55rem);line-height:1.08;letter-spacing:-.037em;margin:.35rem 0}h2{line-height:1.19;margin:.2rem 0 .7rem;font-size:clamp(1.35rem,4vw,2rem)}p{margin:.45rem 0 .8rem}.muted{color:var(--muted)}.stats{display:flex;flex-wrap:wrap;gap:.45rem 1.1rem;margin:.85rem 0 0;padding:0;list-style:none;font-size:.85rem;color:var(--muted)}.stats li::before{content:"•";color:var(--gold);margin-right:.4rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(10rem,13rem);align-items:start;gap:.85rem}.panel,.side{padding:clamp(.9rem,3vw,1.45rem);border:1px solid var(--line);border-radius:1rem;background:var(--panel);box-shadow:0 .9rem 2.5rem #08191155}.panel{border-top:3px solid var(--gold)}.side{background:#132a25;color:var(--muted);font-size:.9rem}.side h2{color:var(--ink);font-size:1.04rem}.side ol{padding:0;margin:.65rem 0;list-style:none;display:grid;gap:.5rem}.side li{display:flex;align-items:flex-start;gap:.5rem;font-size:.84rem}.status-dot{flex:none;width:1.45rem;height:1.45rem;text-align:center;background:#27483c;border-radius:50%;color:var(--mint);font-weight:800}.side li[aria-current=step]{color:var(--ink);font-weight:800}.side li[aria-current=step] .status-dot{background:var(--gold);color:#21271b}
+progress{display:block;width:100%;height:.65rem;margin:.55rem 0 .8rem;accent-color:var(--mint)}figure{margin:.6rem 0 .8rem;padding:.7rem .85rem;border-radius:.65rem;border-left:3px solid var(--mint);background:#0c211b}figure blockquote{margin:.25rem 0;font:500 .97rem/1.65 ui-monospace,monospace;overflow-wrap:break-word}figcaption,label,legend{font-weight:800}textarea{width:100%;display:block;margin:.35rem 0 .65rem;padding:.72rem;border:1px solid #649584;border-radius:.55rem;background:#0c211b;color:var(--ink);font:1rem/1.55 ui-monospace,monospace;min-height:6.3rem;resize:vertical}
+fieldset{margin:.7rem 0;padding:.55rem .7rem;border:1px solid #649584;border-radius:.6rem;min-width:0}fieldset label{display:block;font-weight:600;padding:.24rem 0;cursor:pointer}input[type=radio]{accent-color:var(--mint);margin-right:.5rem}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+button{border-radius:.62rem;padding:.55rem .9rem;min-height:44px;border:1px solid var(--gold);background:var(--gold);color:#14251b;font:800 .96rem system-ui,sans-serif;cursor:pointer}button:hover{filter:brightness(1.1)}button.secondary{background:transparent;border-color:#649584;color:var(--ink)}:focus-visible{outline:3px solid #fff3bd;outline-offset:3px}
+#feedback{min-height:1.5rem;margin:.55rem 0 0;color:var(--gold);font-weight:650}#feedback.good{color:var(--mint)}.badge{background:#32452b;border:1px solid #a3955b;border-radius:.8rem;padding:.65rem .9rem;color:var(--gold);font-weight:800;margin:.8rem 0}.quiet{color:var(--muted);font-size:.85rem}.panel h2:focus{outline:none}details{margin:.8rem 0}details p{overflow-wrap:anywhere;white-space:pre-wrap} [hidden]{display:none!important}
+@media(max-width:640px){.layout{grid-template-columns:1fr}.side ol{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:1.1rem 0 .9rem}}@media(max-width:360px){main{width:calc(100% - 1rem)}.side ol{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<a href="./index.html#tc-week-h">← Technology Academy</a>
+<header>
+<p class="eyebrow">Technology Academy / Help desk simulator</p>
+<div class="head"><span class="chip" aria-hidden="true">&gt;_</span><h1>Student Tech Support</h1></div>
+<p class="muted">School computers are acting weird. You’re on the help desk.</p>
+<ul class="stats"><li>15–20 minutes</li><li>4 tickets + 1 final reply</li><li>No sound or countdown</li></ul>
+</header>
+<div class="layout">
+<section class="panel" aria-labelledby="title">
+<p class="eyebrow" id="phase">Start of shift</p>
+<h2 id="title" tabindex="-1">Your shift starts now</h2>
+<div id="scene">
+<p>Type the log entry for each strange tech problem, then choose a real fix. Finish by writing your own reply to one last ticket.</p>
+<div class="actions"><button id="start" type="button">Start my shift →</button></div>
+</div>
+<p id="feedback" role="status" aria-live="polite"></p>
+<noscript>Turn on JavaScript in your browser to play Student Tech Support.</noscript>
+</section>
+<aside class="side" aria-labelledby="shift-title">
+<h2 id="shift-title">Shift progress</h2>
+<p id="counter">0 of 5 complete</p>
+<progress id="progress" value="0" max="5" aria-labelledby="shift-title"></progress>
+<ol id="queue"></ol>
+<p class="quiet">Nothing is submitted or saved. Keep this tab open until you finish.</p>
+</aside>
+</div>
+</main>
+<script>
+"use strict";
+const tickets=[
+ {title:"The keyboard goblin",copy:"Every time I tap the space bar, the computer types MOO. The other keys seem fine. This started after my keyboard met a very sticky grape soda.",choices:["Test another keyboard and tell your teacher about the spill.","Shake the keyboard over your desk until it stops.","Keep pressing Space to see if it learns a new animal sound."],correct:0,why:"Another keyboard helps you tell whether the sticky keyboard is the problem."},
+ {title:"The frozen hamster",copy:"My browser is stuck on a picture of a hamster wearing sunglasses. The rest of the computer still works, but that tab will not scroll or let me type.",choices:["Turn the brightness all the way up.","Close the frozen tab and reopen the page.","Unplug every cable behind the computer."],correct:1,why:"If only one tab is frozen, try closing that tab before restarting the whole computer."},
+ {title:"The disappearing cursor",copy:"My cursor disappeared during class. I wiggled the wireless mouse, but nothing happened. The little switch on the bottom is off. I promise the mouse is not hiding under my desk.",choices:["Add more space between the keys on the keyboard.","Open five new tabs to search for the cursor.","Switch the mouse on and test it."],correct:2,why:"Start with the most obvious clue: the mouse needs power."},
+ {title:"The printer with a grudge",copy:"The printer says PAPER JAM. It stopped halfway through my poster about the lunch menu. I pressed Print three more times, but the printer still refuses to cooperate.",choices:["Stop sending print jobs and let the teacher know what the printer says.","Keep clicking Print until the printer changes its mind.","Grab the stuck paper and pull as hard as you can."],correct:0,why:"More print jobs won’t clear a jam. Report the exact message instead of pulling the paper."}
+];
+const bonus="My headphones only play in one ear. I turned up the volume, but now my left ear is having a party and my right ear wasn’t invited.";
+const $=id=>document.getElementById(id);
+let step=-1,draft="";
+function write(el,text){el.textContent=text;}
+function feedback(text,good=false){const status=$("feedback");write(status,text);status.classList.toggle("good",good);}
+function normalize(s){return s.trim().replace(/\s+/g," ");}
+function copyHint(want,got){
+ const a=normalize(want),b=normalize(got);let i=0;while(i<a.length&&a[i]===b[i])i++;
+ if(i===a.length&&i===b.length)return "";
+ if(!b)return "Type the log entry first.";
+ if(i===a.length)return "Everything matched up to the end. Remove the extra text after the last sentence.";
+ if(i===b.length)return "Keep going. Your next part starts with: "+a.slice(i,i+22).trim();
+ return "Check around character "+(i+1)+": look for “"+a.slice(Math.max(0,i-7),i+13).trim()+"”. Check spelling, capitals and punctuation.";
+}
+function countWords(s){return (s.trim().match(/[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu)||[]).length;}
+function render(moveFocus=true){
+ feedback("");
+ const done=Math.max(0,step);
+ $("progress").value=done;write($("counter"),done+" of 5 complete");
+ $("queue").replaceChildren(...[...tickets.map(t=>t.title),"Final reply"].map((name,i)=>{
+  const li=document.createElement("li"),dot=document.createElement("span");
+  dot.className="status-dot";write(dot,i<done?"✓":i+1);
+  if(i<done)dot.setAttribute("aria-label","Complete");
+  if(i===step)li.setAttribute("aria-current","step");
+  li.append(dot,document.createTextNode(name));return li;
+ }));
+ if(step<0)return;
+ const area=$("scene");
+ if(step<tickets.length){
+  const t=tickets[step];write($("phase"),"Ticket "+(step+1)+" / "+tickets.length);write($("title"),t.title);
+  area.innerHTML='<figure><figcaption>Type this log entry</figcaption><blockquote id="log"></blockquote></figure><form id="logForm"><label for="typed">Your log entry</label><textarea id="typed" aria-describedby="typeNote" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><p class="quiet" id="typeNote">Type the message exactly, including punctuation and capital letters.</p><div class="actions"><button type="submit">Check my typing</button></div></form><form id="repairForm" hidden><fieldset><legend>What should you try first?</legend><div id="options"></div></fieldset><div class="actions"><button type="submit">Check my fix</button></div></form><div class="actions"><button id="next" type="button" hidden>Next ticket →</button></div>';
+  write($("log"),t.copy);const box=$("typed");
+  box.addEventListener("paste",event=>{event.preventDefault();feedback("Type the log entry instead of pasting it.");});
+  $("logForm").addEventListener("submit",event=>{
+   event.preventDefault();const hint=copyHint(t.copy,box.value);
+   if(hint){feedback(hint);box.focus();return;}
+   $("logForm").hidden=true;$("repairForm").hidden=false;feedback("Log matched! Now choose a fix.",true);$("options").querySelector("input").focus();
+  });
+  t.choices.forEach((choice,i)=>{
+   const label=document.createElement("label"),input=document.createElement("input");
+   input.type="radio";input.name="repair";input.value=String(i);label.append(input,document.createTextNode(choice));$("options").append(label);
+  });
+  $("repairForm").addEventListener("submit",event=>{
+   event.preventDefault();const selected=$("options").querySelector("input:checked");
+   if(!selected){feedback("Choose a fix first.");return;}
+   if(Number(selected.value)!==t.correct){feedback("Try again. Look for the clue in the ticket and try the simplest safe fix first.");return;}
+   $("repairForm").hidden=true;feedback(t.why,true);$("next").hidden=false;
+   write($("next"),step===3?"Open final ticket →":"Next ticket →");$("next").focus();
+  });
+  $("next").addEventListener("click",()=>{step++;render();});
+ }else if(step===tickets.length){
+  write($("phase"),"Final ticket / write your reply");write($("title"),"Headphone dance party");
+  area.innerHTML='<figure><figcaption>New message</figcaption><blockquote id="bonus"></blockquote></figure><p>Write a reply of <strong>at least 40 words</strong>. Give <strong>two real checks</strong> to try first, then add <strong>one goofy line</strong> to make the student laugh. Read it once for spelling and punctuation.</p><details><summary>Need a hint?</summary><p>Think about the connection and the left/right sound balance. You don’t have to touch any real equipment.</p></details><form id="finalForm"><label for="reply">Your tech support reply</label><textarea id="reply" rows="6"></textarea><p id="words" class="quiet"></p><div class="actions"><button type="submit">Finish my shift</button></div></form>';
+  write($("bonus"),bonus);const reply=$("reply");
+  const update=()=>write($("words"),countWords(reply.value)+" / 40 words");reply.value=draft;update();reply.addEventListener("input",update);
+  $("finalForm").addEventListener("submit",event=>{
+   event.preventDefault();if(countWords(reply.value)<40){feedback("Add a little more to reach 40 words.");reply.focus();return;}
+   draft=reply.value;step++;render();
+  });
+ }else{
+  write($("phase"),"Shift complete");write($("title"),"Help Desk Hero");
+  area.innerHTML='<p class="badge">★ BADGE EARNED · 5/5 COMPLETE</p><p>Four logs matched, four fixes found, and one original reply written. Leave this screen up if your teacher wants to see it.</p><details><summary>Show my final reply</summary><p id="savedReply"></p></details><div class="actions"><button id="edit" class="secondary" type="button">Edit my final reply</button><a href="./index.html#tc-week-h">Back to This Week →</a></div>';
+  write($("savedReply"),draft);$("edit").addEventListener("click",()=>{step=4;render();});
+ }
+ if(moveFocus)$("title").focus();
+}
+$("start").addEventListener("click",()=>{step=0;render();});render(false);
+</script>
+</body>
+</html>
