@@ -30,7 +30,16 @@ button{border-radius:.58rem;padding:.56rem .91rem;min-height:44px;border:2px sol
 .arena::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 30px,#deffe51c 30px 31px),repeating-linear-gradient(90deg,transparent 0 34px,#deffe51b 34px 35px);z-index:-1}.arena::after{content:"";position:absolute;inset:41px auto 0 18px;width:2px;background:repeating-linear-gradient(var(--edge) 0 5px,transparent 5px 10px);opacity:.75}.arena-head{display:flex;justify-content:space-between;gap:.4rem;padding:.32rem .68rem;border-bottom:1px solid #acdfb43b;background:#13281f;min-height:31px;font:800 .73rem/1.5 "Nunito Sans",system-ui;letter-spacing:.11em;text-transform:uppercase}.arena-head span:last-child{color:#ffe39a}.lanes{position:relative;height:164px;overflow:hidden}.target{--target-x:100%;--target-y:0px;position:absolute;top:7px;left:0;transform:translate(var(--target-x),var(--target-y));border:1px solid var(--edge);background:#f5fff1;color:#163d24;border-radius:.47rem;padding:.36rem .55rem;white-space:nowrap;font:800 .93rem/1.2 ui-monospace,monospace;box-shadow:0 3px 0 #071c178f,0 0 14px #b2f5b541}.target[data-lane="1"]{background:#ffefa9}.target[data-lane="2"]{background:#e3f3ff}.target[data-boss]{background:#fff1d3;color:#532c25;border:2px solid #f6c174;padding:.5rem .65rem}.target.is-match{outline:3px solid #f5c431;outline-offset:2px}.target.is-match .target-label{color:#18498a}.target-icon{margin-right:.34rem;color:#256846;font-weight:900}.arena[data-steady] .lanes{height:80px}.arena[data-steady]::after{display:none}
 .glyph{position:absolute;right:.6rem;bottom:.15rem;font:900 6rem/1 Fredoka,system-ui;color:#edf5e91b;pointer-events:none}.glyph[data-boss]{letter-spacing:.04em;color:#f7d59c55}.typing-tray{display:flex;align-items:end;gap:.5rem;margin-top:.55rem}.typing-tray label{flex:1 1 0;min-width:0}.typing-tray input{width:100%;display:block;min-height:44px;font:750 1.05rem ui-monospace,monospace;border:2px solid #82a98a;border-radius:.55rem;padding:.48rem .63rem;background:#fffcf2;color:#1e3d29}.typing-tray input[aria-invalid=true]{border-color:#ae5345}.typing-tray button{flex:none}.reply-hint{margin:.25rem 0;min-height:1.45rem;color:#405a49;font-size:.86rem}.game-message{display:grid;place-items:center;text-align:center;min-height:135px;padding:1rem;border:2px dashed #86ab8e;border-radius:.72rem;background:#f3f8ee}.game-message p{margin:.32rem 0}.game-message strong{display:block;font:600 1.35rem Fredoka,system-ui;color:#163d24}.record{font-weight:800;font-size:.89rem;color:#4b3721;padding:.44rem .5rem;border-radius:.36rem;background:#fff8cf;margin:.5rem 0}.side-body li small{display:block;color:#415547;font-weight:700}.control-bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}.control-bar button{padding:.31rem .6rem;min-height:37px}.confetti{position:relative;overflow:hidden}.confetti::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 10% 18%,#f5c431 0 4px,transparent 5px),radial-gradient(circle at 88% 28%,#7fb28c 0 5px,transparent 6px),radial-gradient(circle at 75% 12%,#6c9eda 0 3px,transparent 4px),radial-gradient(circle at 22% 75%,#d29163 0 4px,transparent 5px)}
 @media(max-width:750px){.layout{grid-template-columns:minmax(0,1fr)}.arena{min-height:187px}.lanes{height:150px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
-.goblin{display:none;position:absolute;width:min(31%,230px);height:auto;right:4%;top:42px;opacity:.40;pointer-events:none;z-index:-1}.arena[data-room="3"] .goblin{display:block}.arena[data-room="3"] .glyph{display:none}</style>
+.goblin{display:none;position:absolute;width:min(31%,230px);height:auto;right:4%;top:42px;opacity:.40;pointer-events:none;z-index:-1}.arena[data-room="3"] .goblin{display:block}.arena[data-room="3"] .glyph{display:none}.powerbar{display:flex;align-items:center;gap:.42rem .65rem;flex-wrap:wrap;background:#fff5d1;border:1px solid #dabb62;border-radius:.54rem;padding:.38rem .53rem;margin:.46rem 0;font-size:.83rem;color:#513c12}
+.powerbar span{font-weight:850;margin-right:auto}.powerbar button{min-height:36px;padding:.32rem .56rem;border-color:#7e611c;background:#f5c431;color:#302610;box-shadow:none;font-size:.83rem}.powerbar button:hover{background:#ffdc68}.powerbar button:disabled{background:#f1ebd4;color:#6c6248;border-color:#d1c5a3;cursor:default}
+.power-coach{font-size:.84rem;color:#5d4d2a}.arena[data-freeze]{--zone:#1d6384;--edge:#b0f2ff;box-shadow:inset 0 0 55px #63e5ff63}.arena[data-surge]{box-shadow:inset 0 0 40px #ffd54d50}.target[data-gold]{background:#ffda64;color:#3e2700;border-color:#fff3b1;box-shadow:0 0 0 2px #8e6119,0 0 14px #ffdb63af}.target[data-gold] .target-icon{color:#6f4800}
+.spark{pointer-events:none;position:absolute;z-index:5;font:900 1rem/1 Fredoka,system-ui;color:#fff1a6;text-shadow:0 2px #473307;animation:spark-pop .62s ease-out both}
+@keyframes spark-pop{0%{opacity:1;transform:translateY(0) scale(.78)}30%{opacity:1;transform:translateY(-9px) scale(1.16)}100%{opacity:0;transform:translateY(-27px) scale(1)}}
+.power-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;width:min(100%,34rem);margin:.7rem auto .15rem}
+.power-choices button{display:grid;gap:.18rem;text-align:left;padding:.57rem .8rem;line-height:1.23;background:#fffefa;color:#1d4a2a;box-shadow:none;border-color:#87ae91}.power-choices button:hover{background:#fff0ae;border-color:#a37a24}.power-choices strong{font:600 1.11rem Fredoka,system-ui;color:#1d4a2a}.power-choices small{font-size:.8rem;font-weight:750}
+.arena[data-boss-phase="2"] .goblin{opacity:.60;filter:drop-shadow(0 0 8px #fbaa756b)}.arena[data-boss-phase="3"]{--edge:#ffb25c;--zone:#78313c}.arena[data-boss-phase="3"] .goblin{opacity:.78;filter:drop-shadow(0 0 10px #ffba6f85)}
+@media(max-width:420px){.power-choices{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.spark{animation:none;display:none}}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
@@ -67,7 +76,7 @@ button{border-radius:.58rem;padding:.56rem .91rem;min-height:44px;border:2px sol
 <h2 id="title" tabindex="-1">Glitch Patrol</h2>
 <section id="intro">
 <p>A keyboard goblin scrambled the Academy. Clear the three rooms, unlock the vault, and type fast enough to shut down the boss.</p>
-<div class="game-message"><div><strong>How to catch glitches</strong><p>Type any moving label exactly. It clears as soon as you match it. No Enter key needed.</p><p class="help">Clear several in a row to build a streak. If a glitch slips through, keep playing.</p></div></div>
+<div class="game-message"><div><strong>How to catch glitches</strong><p>Type any moving label exactly. It clears as soon as you match it. No Enter key needed.</p><p class="help">Catch a gold glitch for a bonus and a new power charge. Use your power tool when you need it.</p></div></div>
 <div class="arcade-controls"><button id="start" class="primary" type="button">Start Glitch Patrol →</button><label><input id="steady" type="checkbox"> Steady mode (no timers or moving cards)</label></div>
 <p class="help">Suggested class challenge: clear a shift, then try Turbo or beat your best score. No sound, sign-in or written report.</p>
 </section>
@@ -82,9 +91,11 @@ button{border-radius:.58rem;padding:.56rem .91rem;min-height:44px;border:2px sol
 <path d="m112 92 9-5 8 6 9-6 9 5" fill="none" stroke="#f1b17c" stroke-width="4" stroke-linecap="round"/>
 <path d="M116 126h28v9h-28z" fill="#f7d091"/><rect x="104" y="135" width="52" height="8" rx="4" fill="#e9ae6f"/></svg></div>
 <div class="typing-tray"><label for="code">Type a glitch label<input id="code" type="text" autocapitalize="off" autocomplete="off" spellcheck="false" aria-describedby="input-note" enterkeyhint="done"></label><button class="secondary" id="clear" type="button">Clear</button></div>
+<div class="powerbar"><span id="power-readout"></span><button id="power" type="button" aria-describedby="power-note">Use power</button></div>
+<p class="reply-hint power-coach" id="power-note"></p>
 <p class="reply-hint" id="input-note">Capital letters don’t matter. Use Backspace to fix mistakes.</p>
 </section>
-<section id="between" hidden class="game-message" aria-live="polite"><div><strong id="message-title"></strong><p id="message-body"></p><button id="next" type="button"></button></div></section>
+<section id="between" hidden class="game-message" aria-live="polite"><div><strong id="message-title"></strong><p id="message-body"></p><div id="power-choices" class="power-choices" hidden></div><button id="next" type="button"></button></div></section>
 <section id="results" hidden><div class="game-message confetti"><div><strong id="result-rank"></strong><p id="result-stats"></p><p id="result-best"></p></div></div>
 <div class="arcade-controls"><button id="replay" type="button">Play again →</button><button class="secondary" id="turbo" type="button">Try Turbo →</button><label><input id="steady-replay" type="checkbox"> Steady mode</label></div>
 <p class="help">Arcade, Turbo and Steady keep separate best scores on this browser. No student names or typed words are saved.</p></section>
@@ -105,6 +116,10 @@ const ROOMS=[
  {name:"Repair Bay",tag:"Room 3 · Match two-word labels",mark:"⚙",subtitle:"These glitches have two words. Type the space in the middle.",words:["clear cache","close tab","mute sound","press enter","check cable","clean screen","check power","save file","check volume","empty trash","restart app","turn off","switch tab","plug in","move mouse","copy text","print page","zoom out","check wifi","replace battery","open settings","change font","lock screen","undo change","back up","fix spacing","name file","select all","find text","tap space","shut down","scan page","fix page","test sound","find cursor","reopen tab"]},
  {name:"Goblin Vault",tag:"Boss · Shut down the Keyboard Goblin",mark:"✦ ✦",subtitle:"Type the boss’s code phrases. If one slips away, it comes back.",words:["stop the goblin","take back the keys","repair the keyboard","quiet the gremlins","reset the controls","save the academy","close the glitch gate","restore the network","shut down the goblin","finish the repair"]}
 ];
+const TOOLS={
+ freeze:{name:"Freeze Field",icon:"❄",detail:"Freeze moving glitches for 4 seconds."},
+ surge:{name:"Score Surge",icon:"⚡",detail:"Double the base points of your next 3 typed catches."}
+};
 const COUNTS=[34,32,30,7],GAPS=[3650,3420,3260],LIFE=[11000,9300,8300,15200],KEY="watford-tech-glitch-record-v1";
 const shuffle=(items,rng=Math.random)=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const normalize=s=>s.toLowerCase().replace(/^\s+|\s+(?=\s)/g,"");
@@ -118,11 +133,36 @@ const conceal=(id,on)=>{$(id).hidden=on;};
 let records={};
 try{const obj=JSON.parse(localStorage.getItem(KEY));for(const k of ["arcade","turbo","steady"])if(Number.isSafeInteger(obj?.[k])&&obj[k]>=0&&obj[k]<1e6)records[k]=obj[k];}catch{}
 let g=null,active=[],raf=0,last=0,mode="arcade",steady=false,phase="intro",frameWidth=750;
+function powerUI(){
+ const p=TOOLS[g.tool];
+ const readout=p.icon+" "+p.name+" · "+g.charge+" charge"+(g.charge===1?"":"s")+" · ★ "+g.gold+" rescued"; if($("power-readout").textContent!==readout)write("power-readout",readout);
+ const live=g.freeze>0?("Field holding for "+Math.ceil(g.freeze/1000)+"s"):g.surge>0?("Surge active · "+g.surge+" boosted catch"+(g.surge===1?"":"es")+" left"):p.detail+" Earn a charge from gold glitches or every 6 catches in a row.";
+ if($("power-note").textContent!==live)write("power-note",live);
+ const button=$("power"),title=g.freeze>0?"Freeze active":g.surge>0?"Surge active":"Use "+p.name;
+ if(button.textContent!==title)button.textContent=title;
+ button.disabled=(g.charge===0||g.freeze>0||g.surge>0||(g.tool==="freeze"&&!active.length));
+ $("arena").toggleAttribute("data-freeze",g.freeze>0);$("arena").toggleAttribute("data-surge",g.surge>0);
+}
+function usePower(){
+ if(phase!=="playing"||$("power").disabled)return;
+ g.charge--;if(g.tool==="freeze"){g.freeze=4000;mark("❄ Freeze Field! The glitches are holding still.");}
+ else {g.surge=3;mark("⚡ Score Surge! Your next 3 catches get a boost.");}
+ powerUI();$("code").focus();
+}
+function spark(target,points){
+ if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;
+ const node=document.createElement("span");
+ node.className="spark";node.setAttribute("aria-hidden","true");
+ node.textContent=(target.gold?"★ ":"")+"+"+points;
+ node.style.left=Math.max(22,target.el.offsetLeft+(target.x??20))+"px";
+ node.style.top=(target.lane*48+12)+"px";
+ $("lanes").append(node);setTimeout(()=>node.remove(),660);
+}
 if(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)$("steady").checked=true;
 function show(only){for(const id of ["intro","play","between","results"])conceal(id,id!==only);}
 function mark(text){write("feedback",text);}
 function hud(){
- if(g){write("score",g.score);write("streak",g.streak);write("missed",g.missed);}
+ if(g){write("score",g.score);write("streak",g.streak);write("missed",g.missed);powerUI();}
 }
 function map(){
  const done=g?.cleared??0;$("progress").value=done;write("counter",done+" of 4 rooms cleared");
@@ -139,16 +179,16 @@ function map(){
 }
 function setScreen(title,label){write("title",title);write("phase",label);}
 function offer(title,body,button,act){
- show("between");write("message-title",title);write("message-body",body);write("next",button);
+ show("between");conceal("power-choices",true);conceal("next",false);write("message-title",title);write("message-body",body);write("next",button);
  $("next").onclick=act;$("next").focus();
 }
 function begin(nextMode,s){
  mode=nextMode;steady=s;
- g={room:0,cleared:0,score:0,hit:0,missed:0,streak:0,bestStreak:0,beat:0,live:0,spawned:0,attempt:0,deck:[],next:0};
+ g={room:0,cleared:0,score:0,hit:0,missed:0,streak:0,bestStreak:0,beat:0,live:0,spawned:0,attempt:0,deck:[],next:0,tool:s?"surge":"freeze",charge:1,gold:0,surge:0,freeze:0};
  beginRoom();
 }
 function beginRoom(){
- cancelAnimationFrame(raf);last=0;active.forEach(t=>t.el.remove());active=[];
+ cancelAnimationFrame(raf);last=0;$("lanes").replaceChildren();active=[];g.freeze=0;g.surge=0;
  const r=ROOMS[g.room];g.deck=bankFor(g.room);g.spawned=0;g.beat=0;g.live=0;g.attempt=0;g.next=0;
  phase="playing";setScreen(r.name,r.tag);mark("");show("play");$("arena").dataset.room=g.room;
  $("arena").toggleAttribute("data-steady",steady);write("room-label",g.room===3?"Boss encounter":"Glitches incoming");write("glyph",r.mark);$("glyph").toggleAttribute("data-boss",g.room===3);
@@ -158,28 +198,32 @@ function beginRoom(){
 function progress(){
  const cleared=g.room===3?g.beat:g.beat+g.attempt;
  write("room-progress",g.room===3?("Boss hits "+g.beat+" / "+g.deck.length):("Processed "+cleared+" / "+g.deck.length));
+ if(g.room===3){const phaseNumber=g.beat<3?1:g.beat<5?2:3;
+  $("arena").dataset.bossPhase=phaseNumber;
+  write("room-label",["","Goblin shield","Glitch storm","Final showdown"][phaseNumber]);
+ }else $("arena").removeAttribute("data-boss-phase");
 }
-function spawn(label,lane){
+function spawn(label,lane,gold=false){
  const card=document.createElement("div"),icon=document.createElement("span"),name=document.createElement("span");
  card.className="target";card.dataset.lane=lane;
- if(g.room===3)card.setAttribute("data-boss","");
- icon.className="target-icon";icon.textContent=g.room===3?"✦":(["▧","◈","⚙"][g.room]);icon.setAttribute("aria-hidden","true");
+ if(g.room===3)card.setAttribute("data-boss","");if(gold){card.setAttribute("data-gold","");card.setAttribute("aria-label","Bonus glitch: "+label);}
+ icon.className="target-icon";icon.textContent=gold?"★":g.room===3?"✦":(["▧","◈","⚙"][g.room]);icon.setAttribute("aria-hidden","true");
  name.className="target-label";name.textContent=label;card.append(icon,name);
- $("lanes").append(card);const t={el:card,name:label,lane,start:g.live,w:card.offsetWidth||125};active.push(t);draw(t);return t;
+ $("lanes").append(card);const t={el:card,name:label,lane,gold,start:g.live,w:card.offsetWidth||125};active.push(t);draw(t);powerUI();return t;
 }
 function spawnIfDue(){
  const room=g.room,boss=room===3;
  if(boss){if(!active.length&&g.beat<g.deck.length&&g.live>=g.next)spawn(g.deck[g.beat],1);return;}
  if(steady&&active.length)return;
  if(g.spawned>=g.deck.length||g.live<g.next)return;
- const lane=steady?0:g.spawned%3;spawn(g.deck[g.spawned],lane);g.spawned++;
+ const lane=steady?0:g.spawned%3;spawn(g.deck[g.spawned],lane,g.spawned%7===3);g.spawned++;
  g.next=g.live+(steady?0:Math.round(GAPS[room]*(mode==="turbo"?.78:1)));
 }
 function draw(t){
  const lane=t.lane,age=g.live-t.start;
  const life=LIFE[g.room]*(mode==="turbo"?.78:1);
  const start=Math.max(20,frameWidth-t.w-12),x=steady?20:Math.max(18,start-(start-18)*age/life);
- t.el.style.setProperty("--target-x",x+"px");t.el.style.setProperty("--target-y",(steady?9:lane*48)+"px");
+ t.x=x;t.el.style.setProperty("--target-x",x+"px");t.el.style.setProperty("--target-y",(steady?9:lane*48)+"px");
 }
 function remove(t){t.el.remove();active=active.filter(o=>o!==t);}
 function missed(t){
@@ -190,7 +234,10 @@ function missed(t){
 }
 function tick(time){
  if(phase!=="playing")return;
- if(last)g.live+=Math.min(70,Math.max(0,time-last));last=time;
+ if(last){const dt=Math.min(70,Math.max(0,time-last));const stopped=Math.min(dt,g.freeze);
+  g.freeze-=stopped;g.live+=dt-stopped;
+  if(stopped)powerUI();
+ }last=time;
  const w=$("lanes").clientWidth;if(w>0)frameWidth=w;
  if(!steady){for(const t of active.slice())if(g.live-t.start>=LIFE[g.room]*(mode==="turbo"?.78:1))missed(t);for(const t of active)draw(t);}
  spawnIfDue();if(g.room<3&&g.spawned===g.deck.length&&!active.length){finishRoom();return;}
@@ -202,9 +249,14 @@ function handleInput(){
  const target=active.find(o=>o.name===value);
  if(target){
   remove(target);g.hit++;g.beat++;g.streak++;g.bestStreak=Math.max(g.streak,g.bestStreak);
-  const points=award(target.name,g.streak,g.room===3);g.score+=points;
+  const boosted=g.surge>0;
+  const points=award(target.name,g.streak,g.room===3)*(boosted?2:1)+(target.gold?25:0);
+  if(boosted)g.surge--;
+  if(target.gold)g.gold++;
+  if(target.gold||g.streak%6===0)g.charge=Math.min(3,g.charge+1);
+  g.score+=points;spark(target,points);
   input.value="";input.setAttribute("aria-invalid","false");hud();progress();
-  mark(g.streak%3===0?"Combo ×"+g.streak+"! +"+points:"Glitch cleared! +"+points);
+  mark(target.gold?"★ Gold glitch rescued! +"+points:g.streak%3===0?"Combo ×"+g.streak+"! +"+points:"Glitch cleared! +"+points);
   if(g.room===3){g.next=g.live+(steady?0:450);if(g.beat===g.deck.length){finishRoom();return;}}
   if(g.room<3&&g.spawned===g.deck.length&&!active.length){finishRoom();return;}
   spawnIfDue();return;
@@ -217,7 +269,19 @@ function finishRoom(){
  if(g.room===3){finishShift();return;}
  phase="between";const old=ROOMS[g.room].name;g.room++;
  setScreen(old+" cleared!","Mission checkpoint");mark("");map();
- offer(ROOMS[g.room].name+" unlocked",ROOMS[g.room].subtitle,g.room===3?"Face the Keyboard Goblin →":"Enter "+ROOMS[g.room].name+" →",beginRoom);
+ offer(ROOMS[g.room].name+" unlocked",ROOMS[g.room].subtitle+" "+(steady?"Your power recharge is ready.":"Pick a power for the next room."),g.room===3?"Face the Keyboard Goblin →":"Enter "+ROOMS[g.room].name+" →",()=>{
+  g.charge=Math.max(g.charge,1);beginRoom();
+ });
+ if(!steady){
+  const choice=$("power-choices");
+  choice.replaceChildren(...Object.entries(TOOLS).map(([id,p])=>{
+   const button=document.createElement("button"),strong=document.createElement("strong"),small=document.createElement("small");
+   button.type="button";strong.textContent=p.icon+" "+p.name;small.textContent=p.detail;
+   button.append(strong,small);button.onclick=()=>{g.tool=id;g.charge=Math.max(g.charge,1);beginRoom();};
+   return button;
+  }));
+  conceal("next",true);conceal("power-choices",false);choice.querySelector("button").focus();
+ }
 }
 function freeze(){
  if(phase!=="playing")return;
@@ -232,7 +296,7 @@ function finishShift(){
  setScreen("The Academy is back online","Mission complete");
  const grade=tally(g.hit,g.missed);
  write("result-rank",grade>=85?"★ Glitch Legend":grade>=60?"★ Help Desk Hero":"★ Glitch Rookie");
- write("result-stats",g.score+" points · "+g.hit+" caught · "+grade+"% captured · Best streak "+g.bestStreak);
+ write("result-stats",g.score+" points · "+g.hit+" caught · "+grade+"% captured · Best streak "+g.bestStreak+" · "+g.gold+" gold rescues");
  write("result-best",isBest?"New personal best!":"Your best for this mode: "+best);
  $("steady-replay").checked=steady;write("replay",mode==="turbo"?"Play Turbo again →":"Play again →");
  write("turbo",mode==="turbo"?"Back to Arcade →":"Try Turbo →");map();mark("");show("results");$("title").focus();
@@ -244,6 +308,7 @@ $("clear").onclick=()=>{$("code").value="";handleInput();$("code").focus();};
 $("code").addEventListener("input",handleInput);
 $("code").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();freeze();}});
 $("pause").onclick=freeze;
+$("power").onclick=usePower;
 document.addEventListener("visibilitychange",()=>{if(document.hidden)freeze();});
 map();
 </script>
