@@ -1,6 +1,6 @@
 import { gravityFieldAt, gravityMultiplier } from './hazards.js';
 import { CEILING, FLOOR, PLAYER_TOP, METERS_PER_UNIT, courseSpeed, createCourse } from './course.js';
-import { EJECTION_TIME, exitHeight, GRAVITY_SUIT, overlapsVehicle, ROBO_REX, TITAN } from './vehicles.js';
+import { EJECTION_TIME, exitHeight, GRAVITY_SUIT, overlapsVehicle, ROBO_REX, TITAN, WRECKING_POD } from './vehicles.js';
 import { compatibleGadgets, findGadget, GADGET_RULES as rules } from './gadgets.js';
 import { PROTOTYPE_DURATION } from './discoveries.js';
 
@@ -125,6 +125,12 @@ export function stepRun(run, thrust, events, dt = STEP, presses = 0) {
       run.vehicle.nextStep = run.time + (profile === ROBO_REX ? 0.28 : 0.22);
     }
     if (wasGrounded && !run.grounded) events?.(profile.id + '-jump', run);
+  } else if (profile === WRECKING_POD) {
+    if (run.grounded && !wasGrounded) {
+      run.vehicle.landedAt = run.time;
+      events?.('wrecking-pod-land', run);
+    }
+    if (wasGrounded && !run.grounded) events?.('wrecking-pod-jump', run);
   } else if (profile === GRAVITY_SUIT && run.vehicle.surface && run.vehicle.surface !== previousSurface) {
     events?.('suit-contact', run);
   } else if (!profile && run.grounded && !wasGrounded) {
@@ -192,6 +198,7 @@ export function stepRun(run, thrust, events, dt = STEP, presses = 0) {
       crate.collected = true;
       const profile = crate.vehicle;
       run.vehicle = { profile, startX: run.x, startTime: run.time, nextStep: run.time + profile.entryTime };
+      if (profile === WRECKING_POD) run.vy = Math.min(0, run.vy);
       if (profile.toggle) run.vehicle.direction = profile.startDirection ?? 1;
       const stats = run.vehicleStats[profile.id] ??= { rides: 0, distance: 0, longest: 0, coins: 0 };
       stats.rides++;

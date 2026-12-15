@@ -1,5 +1,5 @@
 import * as T from '../lib/three.module.min.js';
-import { ALIEN_PROTOTYPE, DRAGON_POWER_STROKE, GRAVITY_SUIT, MECHA_DRAGON, ROBO_REX, TITAN, VELOCITY } from './vehicles.js';
+import { AERO_ARMOR, ALIEN_PROTOTYPE, DRAGON_POWER_STROKE, GRAVITY_SUIT, MECHA_DRAGON, ROBO_REX, TITAN, VELOCITY, WRECKING_POD } from './vehicles.js';
 import { barrierAngle } from './hazards.js';
 import { createDroneFactory } from './drone.js';
 import { createSteamFactory } from './steam.js';
@@ -231,7 +231,9 @@ export function createParticles(kit, scene, texture) {
         'dragon-mount': 0xa5fff0, 'dragon-eject': 0xff5966, 'alien-mount': 0x55ffc1,
         'alien-eject': 0x9aff68, 'gravity-suit-mount': 0xd9beff, 'suit-flip': 0xae81ff,
         'suit-contact': 0xffd68f, 'gravity-suit-eject': 0xe1a8ff, 'robo-rex-mount': 0xd6ef9a,
-        'robo-rex-land': 0xcd9b5c, 'robo-rex-eject': 0xffbe60 }[type] ?? 0xff8139;
+        'robo-rex-land': 0xcd9b5c, 'robo-rex-eject': 0xffbe60, 'aero-armor-mount': 0xa2ffef,
+        'aero-armor-eject': 0x66cebc, 'wrecking-pod-mount': 0xffda79, 'wrecking-pod-land': 0xc7af83,
+        'wrecking-pod-eject': 0xffc958 }[type] ?? 0xff8139;
       for (let index = 0; index < amount; index++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 1.1 + Math.random() * (type === 'coin' ? 2.6 : 6.5);
@@ -242,7 +244,8 @@ export function createParticles(kit, scene, texture) {
     update(dt, thrust, x, y, quality, reducedMotion, vehicle, jetpack) {
       cooldown -= dt;
       const profile = vehicle?.profile;
-      if (dt > 0 && profile !== GRAVITY_SUIT && profile !== ROBO_REX && (thrust || profile === VELOCITY || profile === ALIEN_PROTOTYPE) && cooldown <= 0) {
+      if (dt > 0 && profile !== GRAVITY_SUIT && profile !== ROBO_REX && profile !== WRECKING_POD
+        && (thrust || profile === VELOCITY || profile === ALIEN_PROTOTYPE) && cooldown <= 0) {
         cooldown = quality === 'low' ? 0.043 : 0.018;
         const size = 0.27 + Math.random() * 0.24;
         if (profile === VELOCITY) {
@@ -260,6 +263,9 @@ export function createParticles(kit, scene, texture) {
         } else if (profile === TITAN) {
           emit(x - 0.57, y + 0.75, 0.31, 0xff922f, 0.30, size * 1.42, -2.6, -4.4);
           if (quality !== 'low' && !reducedMotion) emit(x - 0.57, y + 0.72, -0.24, 0xffdc8e, 0.26, size, -3.4, -3.5);
+        } else if (profile === AERO_ARMOR) {
+          emit(x - 0.19, y + 0.05, 0.18, 0x56eed5, 0.25, size * 0.77, -1.9, -4.2);
+          if (quality !== 'low' && !reducedMotion) emit(x - 0.30, y + 0.94, 0.39, 0xa2fff2, 0.20, size * 0.53, -2.8, -2.8);
         } else if (jetpack && jetpack.shape !== 'classic') {
           const vapor = jetpack.effect === 'vapor' || jetpack.effect === 'bubbles';
           emit(x - 0.35, y + 0.7, 0.04, jetpack.color, vapor ? 0.41 : 0.24, size * (vapor ? 1.16 : 0.81), -2.4, vapor ? -1.6 : -3.5);

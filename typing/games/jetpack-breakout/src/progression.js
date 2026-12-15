@@ -186,7 +186,7 @@ export const TROPHIES = [
   ]),
   ...VEHICLES.flatMap(({ id, name }, index) => trophy('Vehicles', 'ride-' + id, 'rides',
     () => `Complete a run after riding the ${name}.`, [[id + '-pilot',
-      ['Mechanical Master', 'Full Throttle', 'Dragon Rider', 'First Contact', 'Gravity Defier', 'Prehistoric Pilot'][index], 1]])),
+      ['Mechanical Master', 'Full Throttle', 'Dragon Rider', 'First Contact', 'Gravity Defier', 'Prehistoric Pilot', 'Precision Pilot', 'Rolling Debut'][index], 1]])),
   ...trophy('Vehicles', 'rides', 'rides', n => `Take ${number(n)} vehicle rides across completed runs.`, [
     ['rides-5', 'Test Fleet', 5], ['rides-20', 'Hangar Regular', 20],
     ['rides-75', 'Prototype Handler', 75], ['rides-200', 'Fleet Veteran', 200],

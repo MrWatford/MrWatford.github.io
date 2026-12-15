@@ -140,12 +140,13 @@ export function createAudio() {
       const dragon = vehicle === 'dragon';
       const alien = vehicle === 'alien';
       const suit = vehicle === 'gravity-suit';
-      if (vehicle === 'robo-rex') {
+      const aero = vehicle === 'aero-armor';
+      if (vehicle === 'robo-rex' || vehicle === 'wrecking-pod') {
         propulsion.gain.setTargetAtTime(0, context.currentTime, 0.075);
         return;
       }
-      filter.frequency.setTargetAtTime(bike ? (active ? 1460 : 940) : titan ? 480 : dragon ? 340 : alien ? 270 : suit ? 360 : pack?.cutoff ?? 610, now, 0.12);
-      const level = active ? (bike ? 0.22 : titan ? 0.29 : dragon ? 0.073 : alien ? 0.09 : suit ? 0.048 : 0.17) : (bike || alien) ? 0.055 : 0;
+      filter.frequency.setTargetAtTime(bike ? (active ? 1460 : 940) : titan ? 480 : dragon ? 340 : alien ? 270 : suit ? 360 : aero ? 1040 : pack?.cutoff ?? 610, now, 0.12);
+      const level = active ? (bike ? 0.22 : titan ? 0.29 : dragon ? 0.073 : alien ? 0.09 : suit ? 0.048 : aero ? 0.13 : 0.17) : (bike || alien) ? 0.055 : 0;
       propulsion.gain.setTargetAtTime(level, context.currentTime, 0.075);
     },
     play(event, combo = 0) {
@@ -297,6 +298,23 @@ export function createAudio() {
       } else if (event === 'robo-rex-eject') {
         tone(260, 50, 0.29, 0.17, 'sawtooth');
         tone(455, 931, 0.17, 0.079, 'triangle', 0.057);
+      } else if (event === 'aero-armor-mount') {
+        tone(188, 364, 0.23, 0.10, 'triangle');
+        tone(435, 965, 0.19, 0.085, 'sine', 0.102);
+      } else if (event === 'aero-armor-eject') {
+        tone(327, 102, 0.25, 0.11, 'triangle');
+        tone(934, 360, 0.17, 0.071, 'sine', 0.042);
+      } else if (event === 'wrecking-pod-mount') {
+        tone(214, 412, 0.19, 0.12, 'triangle');
+        tone(470, 754, 0.16, 0.079, 'sine', 0.10);
+      } else if (event === 'wrecking-pod-jump') {
+        tone(145, 378, 0.22, 0.115, 'triangle');
+        tone(648, 419, 0.12, 0.042, 'sine', 0.08);
+      } else if (event === 'wrecking-pod-land') {
+        tone(124, 55, 0.14, 0.10, 'triangle');
+      } else if (event === 'wrecking-pod-eject') {
+        tone(190, 60, 0.24, 0.14, 'triangle');
+        for (const [index, pitch] of [640, 438, 736].entries()) tone(pitch, pitch * 0.53, 0.14, 0.055, 'sine', index * 0.081);
       } else if (event === 'land') {
         tone(100, 42, 0.085, 0.08, 'triangle');
       } else if (event === 'record') {

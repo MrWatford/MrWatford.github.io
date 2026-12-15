@@ -1,7 +1,18 @@
 import { CEILING } from '../src/course.js';
 import { CRYO_HALF_WIDTH, DOOR_HALF_WIDTH, DRONE_HALF, STEAM_HALF_WIDTH, gravityFieldAt, gravityMultiplier } from '../src/hazards.js';
 import { STEP, stepRun } from '../src/run.js';
-import { ALIEN_PROTOTYPE, MECHA_DRAGON, nextRexJump, ROBO_REX, TITAN, VELOCITY } from '../src/vehicles.js';
+import { AERO_ARMOR, ALIEN_PROTOTYPE, MECHA_DRAGON, TITAN, VELOCITY } from '../src/vehicles.js';
+
+export const AERO_APPROACH_SWITCHES = [1030, 1135, 1233, 1544, 1961, 2069, 2433];
+export const POD_APPROACH_SWITCHES = [1030, 1135, 1233, 1544, 1961, 2069, 2652, 3014];
+
+export function approachAeroArmor(distance) {
+  return AERO_APPROACH_SWITCHES.findIndex(switchAt => distance < switchAt) % 2 === 0;
+}
+
+export function approachWreckingPod(distance) {
+  return distance >= POD_APPROACH_SWITCHES.at(-1) || POD_APPROACH_SWITCHES.findIndex(switchAt => distance < switchAt) % 2 === 0;
+}
 
 export function followClearance(run) {
   const profile = run.vehicle?.profile;
@@ -15,7 +26,7 @@ export function followClearance(run) {
   const target = profile ? profile.lane(gate, CEILING) : gate.coins.at(-1).y - 0.77;
   const gravity = gravityMultiplier(gravityFieldAt(run.gates, run.x), run.x);
 
-  if (profile === MECHA_DRAGON || profile?.toggle) {
+  if (profile === AERO_ARMOR || profile === MECHA_DRAGON || profile?.toggle) {
     const brake = { y: run.y, vy: run.vy, grounded: run.grounded, vehicle: { ...run.vehicle } };
     const rising = brake.vy >= 0;
     if (profile.toggle) brake.vehicle.direction = rising ? -1 : 1;
@@ -35,8 +46,8 @@ export function followClearance(run) {
 }
 
 export function stepClearance(run) {
-  if (run.vehicle?.profile === ROBO_REX) {
-    const cue = nextRexJump(run);
+  if (run.vehicle?.profile.jumpCue) {
+    const cue = run.vehicle.profile.jumpCue(run);
     stepRun(run, false, undefined, STEP, Number(run.grounded && cue !== null && run.x >= cue));
     return;
   }

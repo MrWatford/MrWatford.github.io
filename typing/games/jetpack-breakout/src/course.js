@@ -2,7 +2,7 @@ import { AEROSPACE_HANGAR, BIOLOGICAL_RESEARCH, CLASSIFIED_TECHNOLOGY, CRYOGENIC
   REACTOR_CORE, ROBOTICS, TRANSIT_NETWORK, createSectorRoute } from './sectors.js';
 import { CRYO_PERIOD, DOOR_PERIOD, HEAVY_GRAVITY, LASER_PERIOD, LIGHT_GRAVITY, PRESS_PERIOD, STEAM_PERIOD, SURGE_PERIOD } from './hazards.js';
 import { seededRandom } from './random.js';
-import { ALIEN_PROTOTYPE, GRAVITY_SUIT, MECHA_DRAGON, rexJumpHeight, ROBO_REX, TITAN, VELOCITY } from './vehicles.js';
+import { AERO_ARMOR, ALIEN_PROTOTYPE, GRAVITY_SUIT, MECHA_DRAGON, podBounceHeight, rexJumpHeight, ROBO_REX, TITAN, VELOCITY, WRECKING_POD } from './vehicles.js';
 import { GADGET_RULES } from './gadgets.js';
 import { encounterFor } from './discoveries.js';
 
@@ -43,8 +43,10 @@ const dragonCrate = { vehicle: MECHA_DRAGON, y: 3.11 };
 const alienCrate = { vehicle: ALIEN_PROTOTYPE, y: 3.02 };
 const suitCrate = { vehicle: GRAVITY_SUIT, y: 2.79 };
 const rexCrate = { vehicle: ROBO_REX, y: 2.76 };
+const aeroCrate = { vehicle: AERO_ARMOR, y: 3.82 };
+const podCrate = { vehicle: WRECKING_POD, y: 2.23 };
 const openingCrates = new Map([[4, bikeCrate], [8, dragonCrate], [10, alienCrate], [12, suitCrate], [16, rexCrate]]);
-const repeatCrates = new Map([[1, titanCrate], [8, suitCrate], [13, bikeCrate], [16, rexCrate], [20, dragonCrate], [23, alienCrate]]);
+const repeatCrates = new Map([[1, titanCrate], [4, podCrate], [8, suitCrate], [13, bikeCrate], [16, rexCrate], [20, dragonCrate], [23, alienCrate], [24, aeroCrate]]);
 const spareCrates = [titanCrate, bikeCrate, dragonCrate, alienCrate, suitCrate];
 
 export function createCourse(seed, gadgets = new Set(), discoveries = false, { vehicles = true, caches = true } = {}) {
@@ -74,6 +76,7 @@ export function createCourse(seed, gadgets = new Set(), discoveries = false, { v
       if (sector !== lastSector) sectorGate = 0;
       lastSector = sector;
       const turn = sectorGate++;
+      const groundVehicle = vehicle === ROBO_REX || vehicle === WRECKING_POD;
       const pattern = patterns[current === 0 ? 0 : Math.floor(random() * patterns.length)];
       // The first robotics gate demonstrates a full sweep with a permanent floor lane.
       const rotating = sector === ROBOTICS && turn % 3 === 0;
@@ -109,15 +112,15 @@ export function createCourse(seed, gadgets = new Set(), discoveries = false, { v
       }
       if (locking) {
         const gap = doorGaps[doorIndex++ % doorGaps.length];
-        hazard = { ...(vehicle === ROBO_REX ? doorGaps[0] : gap), door: true, ceiling: CEILING, phase: random() * DOOR_PERIOD };
+        hazard = { ...(groundVehicle ? doorGaps[0] : gap), door: true, ceiling: CEILING, phase: random() * DOOR_PERIOD };
       }
       if (beaming) {
         const nextLaser = laserPatterns[laserIndex++ % laserPatterns.length];
-        const laser = vehicle === ROBO_REX && nextLaser.heights.length > 1 ? laserPatterns[0] : nextLaser;
+        const laser = groundVehicle && nextLaser.heights.length > 1 ? laserPatterns[0] : nextLaser;
         hazard = { ...laser, heights: [...laser.heights], half: 2.84, laser: true, phase: random() * LASER_PERIOD };
       }
       if (pressing) {
-        const inverted = pressIndex++ % 2 === 1 && vehicle !== ROBO_REX;
+        const inverted = pressIndex++ % 2 === 1 && !groundVehicle;
         hazard = { press: true, inverted, ceiling: CEILING, half: 1.18, phase: random() * PRESS_PERIOD, route: inverted ? 7.17 : 0.92 };
       }
       if (intercepting) {
@@ -145,21 +148,33 @@ export function createCourse(seed, gadgets = new Set(), discoveries = false, { v
       const extra = lucky && current % GADGET_RULES.luckyInterval === 5
         ? spareCrates[((seed + Math.floor(current / GADGET_RULES.luckyInterval)) >>> 0) % spareCrates.length] : undefined;
       const crate = openingCrates.get(current) ?? repeatCrates.get(current % 25) ?? extra;
-      // Avoid placing Rex ahead of an already streamed obstacle that might require sustained flight.
-      const flightSection = crate?.vehicle === ROBO_REX
-        && [MAXIMUM_SECURITY, AEROSPACE_HANGAR, TRANSIT_NETWORK].includes(sectorRoute.sectorAt(nextX));
-      if (vehicles && crate && !flightSection) {
-        const crateX = x + (nextX - x) * 0.47;
-        gate.crate = { ...crate, x: crateX, collected: false, markerBroken: false };
+      if (vehicles && crate) {
+        const nextSector = sectorRoute.sectorAt(nextX);
+        const nextTurn = nextSector === sector ? turn + 1 : 0;
+        // Mount the pod early in the gap so only the first unadapted gate can be streamed ahead of it.
+        const podPickup = crate.vehicle === WRECKING_POD;
+        const blockedPod = podPickup && nextTurn % 2 === 0 && ((nextSector === MAXIMUM_SECURITY && doorIndex % doorGaps.length !== 0)
+          || (nextSector === TRANSIT_NETWORK && pressIndex % 2 !== 0));
+        const blockedRex = crate.vehicle === ROBO_REX && [MAXIMUM_SECURITY, AEROSPACE_HANGAR, TRANSIT_NETWORK].includes(nextSector);
+        if (!blockedRex && !blockedPod) {
+          const crateX = x + (nextX - x) * (podPickup ? 0.37 : 0.47);
+          gate.crate = { ...crate, x: crateX, collected: false, markerBroken: false };
+        }
       }
-      if (vehicle === ROBO_REX) {
-        const jumps = ROBO_REX.lane(gate) > 0;
-        const speed = courseSpeed(x);
+      if (groundVehicle) {
+        const jumps = vehicle.lane(gate) > 0;
+        const bounceHeight = vehicle === ROBO_REX ? rexJumpHeight : podBounceHeight;
+        const speed = courseSpeed(x) * vehicle.speedScale;
         const coins = Array.from({ length: 6 }, (_, index) => {
           const offset = -7.5 + index * 2.5;
-          const altitude = jumps ? rexJumpHeight(gate, offset, speed) : 0;
-          return { x: x + offset, y: ROBO_REX.coinCenter + altitude, collected: false };
+          const altitude = jumps ? bounceHeight(gate, offset, speed) : 0;
+          return { x: x + offset, y: vehicle.coinCenter + altitude, collected: false };
         });
+        return finishGate(gate, coins, current + 1, cacheInterval);
+      }
+      if (vehicle === AERO_ARMOR) {
+        const height = vehicle.lane(gate, CEILING) + vehicle.coinCenter;
+        const coins = Array.from({ length: 6 }, (_, index) => ({ x: x - 8.8 + 1.72 * index, y: height, collected: false }));
         return finishGate(gate, coins, current + 1, cacheInterval);
       }
       if (x >= FIRST_LAP_END && hazard === pattern) {

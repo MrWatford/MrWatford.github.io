@@ -84,10 +84,32 @@ export const ROBO_REX = Object.freeze({
     { x: 1.22, radius: 0.27, centers: [1.43, 1.68] },
   ],
   entryTime: 0.39, spacing: 0.62, speedScale: 1, coinCenter: 1.31, coinReach: 1.11,
-  advance: advanceRex, lane: rexLane,
+  advance: advanceRex, lane: rexLane, jumpCue: nextRexJump,
 });
 
-export const VEHICLES = [TITAN, VELOCITY, MECHA_DRAGON, ALIEN_PROTOTYPE, GRAVITY_SUIT, ROBO_REX];
+export const AERO_ARMOR = Object.freeze({
+  id: 'aero-armor', name: 'Aero Armor', label: 'AERO ARMOR', height: 1.94,
+  description: 'A precision flight suit with boot and wrist thrusters. Hold to climb. Release for a controlled descent.',
+  control: 'Hold to climb', release: 'Release to descend',
+  collider: { radius: 0.40, centers: [0.41, 0.92, 1.52] },
+  entryTime: 0.44, spacing: 0.20, speedScale: 1.04, coinCenter: 0.98, coinReach: 0.92,
+  advance: advanceAeroArmor, lane: aeroLane,
+});
+
+const POD_LAUNCH_SPEED = 14.6;
+const POD_GRAVITY = 24.5;
+const POD_BUFFER = 0.14;
+
+export const WRECKING_POD = Object.freeze({
+  id: 'wrecking-pod', name: 'Wrecking Pod', label: 'WRECKING POD', height: 1.58,
+  description: 'A rolling armored capsule with a stabilized glass cockpit. Press to bounce. A tap just before landing queues the next bounce.',
+  control: 'Press to bounce', release: 'Tap before landing to queue a bounce',
+  collider: { radius: 0.76, centers: [0.79] },
+  entryTime: 0.35, spacing: 0.35, speedScale: 1.09, coinCenter: 0.79, coinReach: 1.04,
+  advance: advanceWreckingPod, lane: podLane, jumpCue: nextPodBounce,
+});
+
+export const VEHICLES = [TITAN, VELOCITY, MECHA_DRAGON, ALIEN_PROTOTYPE, GRAVITY_SUIT, ROBO_REX, AERO_ARMOR, WRECKING_POD];
 export const EJECTION_TIME = 0.65;
 
 export function advanceTitan(body, thrust, dt, gravity, ceiling) {
@@ -234,6 +256,62 @@ function rexLane(gate) {
   if (gate.steam || gate.surge) return 4.7;
   if (gate.anomaly || gate.interceptor) return gate.y < 4 ? 4.5 : 0;
   return gate.y < 2 ? 4.7 : 0;
+}
+
+function advanceAeroArmor(body, thrust, dt, gravity, ceiling) {
+  const targetSpeed = (thrust ? 8.8 : -7.9) - (gravity - 1) * 2.7;
+  body.vy += (targetSpeed - body.vy) * (1 - Math.exp(-8.8 * dt));
+  const top = ceiling - AERO_ARMOR.height;
+  body.y = Math.max(0, Math.min(top, body.y + body.vy * dt));
+  body.grounded = body.y === 0;
+  if (body.grounded) body.vy = Math.max(0, body.vy);
+  if (body.y === top) body.vy = Math.min(0, body.vy);
+}
+
+function aeroLane(gate, ceiling) {
+  if (gate.door) return (gate.bottom + gate.top - AERO_ARMOR.height) / 2;
+  if (gate.press) return gate.inverted ? ceiling - AERO_ARMOR.height - 0.04 : 0.08;
+  return titanLane(gate, ceiling);
+}
+
+function podGravity(gravity) {
+  return POD_GRAVITY * (1 + (gravity - 1) * 0.65);
+}
+
+function advanceWreckingPod(body, thrust, dt, gravity, ceiling, presses) {
+  const pod = body.vehicle;
+  pod.bounceBuffer = presses > 0 ? POD_BUFFER : Math.max(0, (pod.bounceBuffer ?? 0) - dt);
+  if (body.grounded && pod.bounceBuffer > 0) {
+    body.vy = POD_LAUNCH_SPEED;
+    pod.bounceBuffer = 0;
+  }
+  body.vy = Math.max(-15.1, body.vy - podGravity(gravity) * dt);
+  const top = ceiling - WRECKING_POD.height;
+  body.y = Math.max(0, Math.min(top, body.y + body.vy * dt));
+  body.grounded = body.y === 0;
+  if (body.grounded) body.vy = 0;
+  if (body.y === top) body.vy = Math.min(0, body.vy);
+}
+
+function podLane(gate) {
+  if (gate.laser) return gate.heights.length === 1 && gate.heights[0] < 2.7 ? 4.2 : 0;
+  return rexLane(gate) ? 4.2 : 0;
+}
+
+function podBounceGravity(gate) {
+  return podGravity(gate.gravity ?? 1);
+}
+
+export function podBounceHeight(gate, offset, speed) {
+  const gravity = podBounceGravity(gate);
+  const airTime = Math.max(0, POD_LAUNCH_SPEED / gravity + offset / speed);
+  return Math.max(0, airTime * (POD_LAUNCH_SPEED - gravity * airTime / 2));
+}
+
+function nextPodBounce(run) {
+  const gate = run.gates.find(item => item.x > run.x + 2.1);
+  if (!gate || !podLane(gate)) return null;
+  return gate.x - run.speed * POD_LAUNCH_SPEED / podBounceGravity(gate);
 }
 
 function rexJumpGravity(gate) {

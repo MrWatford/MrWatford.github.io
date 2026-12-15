@@ -5,7 +5,7 @@
 | Three.js r160 | Copyright Three.js Authors. The MIT-licensed engine was copied from the site's existing Roblux vendor folder. See [included MIT license](lib/THREE-LICENSE.txt). |
 | Jetpack Breakout wordmark and NEXUS mark | Original artwork drawn in CSS and on the laboratory sign texture. |
 | Arcade cover | Original still rendered in Chrome from this game's 3D title scene with the wordmark. |
-| Jett Walker, Project Overdrive pack, Titan Mech, Velocity Bike, Mecha Dragon, Alien Prototype, Gravity Suit, Robo-Rex, vehicle pickups, facility rooms and foliage, aircraft and mechanics, maglev cars, freight equipment, test props, portals, hazards, coins, and visual effects | Original procedural meshes, textures, materials, and animation. See the asset specifications for prototype and final-art status. |
+| Jett Walker, Project Overdrive pack, Titan Mech, Velocity Bike, Mecha Dragon, Alien Prototype, Gravity Suit, Robo-Rex, Aero Armor, Wrecking Pod, vehicle pickups, facility rooms and foliage, aircraft and mechanics, maglev cars, freight equipment, test props, portals, hazards, coins, and visual effects | Original procedural meshes, textures, materials, and animation. See the asset specifications for prototype and final-art status. |
 | Jetpack Workshop collection, propulsion effects, and display platform | Original procedural models, materials, motion, and effects shared by the Workshop and Classic flight. |
 | Character Locker outfits | Original procedural clothing and accessories fitted to Jett's rig. The Mr. Watford outfit is an original faculty costume for Jett. |
 | Gadget Laboratory icons and protection effects | Original Canvas diagrams and procedural gameplay effects for the 15 gadgets. |

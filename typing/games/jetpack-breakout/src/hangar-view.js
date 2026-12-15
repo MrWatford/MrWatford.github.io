@@ -1,7 +1,7 @@
 import * as T from '../lib/three.module.min.js';
 import { batchStatic } from './kit.js';
 
-const accentColors = { titan: 0xffaa61, velocity: 0x77bcff, dragon: 0xc891ff, alien: 0x98fab4, 'gravity-suit': 0xae9aff, 'robo-rex': 0xd2eca3 };
+const accentColors = { titan: 0xffaa61, velocity: 0x77bcff, dragon: 0xc891ff, alien: 0x98fab4, 'gravity-suit': 0xae9aff, 'robo-rex': 0xd2eca3, 'aero-armor': 0x94f5e9, 'wrecking-pod': 0xffd878 };
 
 export function createHangarView(kit, texture, garage, gameplay) {
   const scene = new T.Scene();

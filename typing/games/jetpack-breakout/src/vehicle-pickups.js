@@ -1,6 +1,6 @@
 import * as T from '../lib/three.module.min.js';
 import { batchStatic } from './kit.js';
-import { ALIEN_PROTOTYPE, GRAVITY_SUIT, MECHA_DRAGON, nextRexJump, ROBO_REX, TITAN, VELOCITY } from './vehicles.js';
+import { AERO_ARMOR, ALIEN_PROTOTYPE, GRAVITY_SUIT, MECHA_DRAGON, ROBO_REX, TITAN, VELOCITY, WRECKING_POD } from './vehicles.js';
 
 export function createVehiclePickups(kit, scene, ceiling) {
   const { box, group, mesh, tube } = kit;
@@ -11,6 +11,8 @@ export function createVehiclePickups(kit, scene, ceiling) {
   const green = kit.material(0x398e71, { metalness: 0.44, roughness: 0.32 });
   const purple = kit.material(0x8270bb, { metalness: 0.37, roughness: 0.35 });
   const olive = kit.material(0x718648, { metalness: 0.36, roughness: 0.42 });
+  const ceramic = kit.material(0xd9e8df, { metalness: 0.28, roughness: 0.43 });
+  const ochre = kit.material(0xdab441, { metalness: 0.44, roughness: 0.35 });
   const amber = kit.unlit(0xffcc72);
   const signal = kit.unlit(0x9bf3fd);
   const jade = kit.unlit(0xa4ffca);
@@ -19,7 +21,7 @@ export function createVehiclePickups(kit, scene, ceiling) {
   const plate = kit.own(new T.PlaneGeometry(0.77, 0.39));
   const appearances = [[TITAN, orange, amber, '#d88c51'], [VELOCITY, blue, signal, '#3fa4f9'],
     [MECHA_DRAGON, plum, amber, '#d87e9b'], [ALIEN_PROTOTYPE, green, jade, '#70e5a9'], [GRAVITY_SUIT, purple, amber, '#ba9be8'],
-    [ROBO_REX, olive, amber, '#e4bf60']];
+    [ROBO_REX, olive, amber, '#e4bf60'], [AERO_ARMOR, ceramic, jade, '#90eee1'], [WRECKING_POD, ochre, signal, '#ffda68']];
   const crates = new Map(appearances.map(([profile, shellPaint, accent, border]) => {
     const map = kit.texture(232, 116, ctx => {
       ctx.fillStyle = '#101c2a';
@@ -86,12 +88,12 @@ export function createVehiclePickups(kit, scene, ceiling) {
         }
       }
       const profile = run?.vehicle?.profile;
-      const jumpAt = profile === ROBO_REX ? nextRexJump(run) : null;
+      const jumpAt = profile?.jumpCue?.(run) ?? null;
       jumpMarker.visible = jumpAt !== null && jumpAt > x - 3 && jumpAt < x + 36;
       if (jumpMarker.visible) jumpMarker.position.x = jumpAt;
       const next = profile && run.gates.find(gate => gate.x - x > 3.5 && gate.x - x <= 38);
-      guide.visible = Boolean(next && profile !== ROBO_REX);
-      if (next) {
+      guide.visible = Boolean(next && !profile.jumpCue);
+      if (guide.visible) {
         guide.position.set(next.x, profile.lane(next, ceiling) + profile.coinCenter, 0);
         guide.scale.x = profile === GRAVITY_SUIT ? 1.48 : profile === MECHA_DRAGON || profile === ALIEN_PROTOTYPE ? 1.35 : profile.speedScale;
       }

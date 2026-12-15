@@ -14,8 +14,10 @@ import { createMechaDragon } from './mecha-dragon.js';
 import { createAlienPrototype } from './alien-prototype.js';
 import { createGravitySuit } from './gravity-suit.js';
 import { createRoboRex } from './robo-rex.js';
+import { createAeroArmor } from './aero-armor.js';
+import { createWreckingPod } from './wrecking-pod.js';
 import { createVehiclePickups } from './vehicle-pickups.js';
-import { ALIEN_PROTOTYPE, GRAVITY_SUIT, MECHA_DRAGON, ROBO_REX, TITAN, VELOCITY } from './vehicles.js';
+import { AERO_ARMOR, ALIEN_PROTOTYPE, GRAVITY_SUIT, MECHA_DRAGON, ROBO_REX, TITAN, VELOCITY, WRECKING_POD } from './vehicles.js';
 import { createEmergencyView } from './emergency-view.js';
 import { createOpeningView } from './opening-view.js';
 import { createCrashEffects } from './crash-effects.js';
@@ -78,7 +80,8 @@ export function createView(canvas) {
   pilot.root.traverse(item => { if (item.isMesh && !item.material.transparent) item.castShadow = true; });
   const models = new Map([[TITAN, createTitanMech(kit, scene)], [VELOCITY, createVelocityBike(kit, scene)],
     [MECHA_DRAGON, createMechaDragon(kit, scene)], [ALIEN_PROTOTYPE, createAlienPrototype(kit, scene, texture)],
-    [GRAVITY_SUIT, createGravitySuit(kit, scene)], [ROBO_REX, createRoboRex(kit, scene)]]);
+    [GRAVITY_SUIT, createGravitySuit(kit, scene)], [ROBO_REX, createRoboRex(kit, scene)],
+    [AERO_ARMOR, createAeroArmor(kit, scene)], [WRECKING_POD, createWreckingPod(kit, scene)]]);
   for (const { root } of models.values()) {
     root.traverse(item => { if (item.isMesh && !item.material.transparent) item.castShadow = true; });
   }
@@ -239,15 +242,18 @@ export function createView(canvas) {
       const propulsion = vehicle?.profile.toggle ? active && vehicle.direction > 0 : thrust;
       const mount = vehicle && !options.reducedMotion ? Math.min(1, (run.time - vehicle.startTime) / profile.entryTime) : 1;
       const suitActive = vehicle?.profile === GRAVITY_SUIT;
+      const aeroActive = vehicle?.profile === AERO_ARMOR;
+      const podActive = vehicle?.profile === WRECKING_POD;
       const suitRoll = T.MathUtils.lerp(vehicle?.previousRoll ?? 0, vehicle?.roll ?? 0, alpha);
       ceilingTrack.visible = suitActive;
       if (suitActive) ceilingTrack.position.x = centerX;
-      pilot.root.visible = !suitActive;
+      pilot.root.visible = !suitActive && (!aeroActive || mount < 0.68);
       const flightPack = !menu && !vehicle && run.prototypeUntil > run.time ? prototypePack : jetpack;
       pilot.pose({ time, x, y, vy: run?.vy ?? 0, grounded: (opening ? opening.walking : run?.grounded) && !vehicle,
         active: active || Boolean(opening), thrust: thrust && !vehicle, menu, jetpack: flightPack, outfit,
         ridePose: vehicle?.profile.id, crashTime, frozen, shocked, knockedBack, shorted, crushed, intercepted,
-        drone: run?.crash?.drone, steam: run?.crash?.steam, warped: run?.crash?.anomaly, showJetpack: opening?.equipped,
+        drone: run?.crash?.drone, steam: run?.crash?.steam, warped: run?.crash?.anomaly,
+        showJetpack: aeroActive || podActive ? false : opening?.equipped,
         reach: opening?.reach, cinematicIdle: Boolean(opening && !opening.walking && !opening.ignite && y < 0.05),
         landingAge: time - (run?.landedAt ?? -Infinity), closeCallAge: time - (run?.closeCallAt ?? -Infinity),
         reducedMotion: options.reducedMotion, reducedFlashing: options.reducedFlashing });
@@ -267,6 +273,13 @@ export function createView(canvas) {
           pilot.root.scale.setScalar(T.MathUtils.lerp(1, 0.31, mount));
           pilot.root.position.set(x - pitch * 0.92 * mount, y + 0.88 * mount, 0.10 * mount);
           pilot.root.rotation.z = pitch;
+        } else if (profile === AERO_ARMOR) {
+          pilot.root.scale.setScalar(T.MathUtils.lerp(1, 0.79, mount));
+          pilot.root.position.x += 0.14 * (1 - mount);
+        } else if (profile === WRECKING_POD) {
+          pilot.root.scale.setScalar(T.MathUtils.lerp(1, 0.43, mount));
+          pilot.root.position.set(x - 0.13 * mount, y + 0.50 * mount, 0.10 * mount);
+          pilot.root.rotation.z = options.reducedMotion ? 0 : T.MathUtils.clamp(-run.vy * 0.017, -0.22, 0.22);
         } else if (profile === ROBO_REX) {
           pilot.root.scale.setScalar(T.MathUtils.lerp(1, 0.27, mount));
           pilot.root.position.set(x - 0.29 * mount, y + 1.41 * mount, 0.12 * mount);

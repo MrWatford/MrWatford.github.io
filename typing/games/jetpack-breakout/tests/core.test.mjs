@@ -1051,7 +1051,7 @@ test('missions rotate independently and only completed runs advance or reward an
   const store = openSave();
   const missions = MISSIONS.flat();
   assert.equal(new Set(missions.map(mission => mission.description)).size, 121);
-  assert.equal(new Set(TROPHIES.map(trophy => trophy.id)).size, 63);
+  assert.equal(new Set(TROPHIES.map(trophy => trophy.id)).size, 65);
   const abandoned = { distance: 200, coins: 20, obstacles: 4 };
   store.complete(abandoned, () => assert.fail('Abandoned run awarded progress'));
   assert.deepEqual(activeMissions(store.read().progression).map(mission => mission.progress), [0, 0, 0]);

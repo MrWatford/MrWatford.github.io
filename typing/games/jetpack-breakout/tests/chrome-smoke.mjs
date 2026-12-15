@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { AERO_APPROACH_SWITCHES, POD_APPROACH_SWITCHES } from './test-pilot.mjs';
 
 const gameUrl = new URL('typing/games/jetpack-breakout/', process.env.GAME_ORIGIN || 'http://127.0.0.1:8779/').href;
 const chrome = process.env.CHROME_BINARY;
@@ -96,6 +97,18 @@ const key = (type, code, autoRepeat = false) => send('Input.dispatchKeyEvent', {
   type, code, key: code === 'Space' ? ' ' : code, windowsVirtualKeyCode: code === 'Space' ? 32 : 27, autoRepeat,
 });
 
+async function flyToPrototype(switches, checkpoints, name) {
+  let held = true;
+  await key('keyDown', 'Space');
+  for (const point of [...checkpoints, ...switches].sort((a, b) => a - b)) {
+    await reachDistance(point, `the ${name} approach at ${point} m`, 20);
+    if (switches.includes(point)) {
+      held = !held;
+      await key(held ? 'keyDown' : 'keyUp', 'Space');
+    }
+  }
+}
+
 async function screenshot(label) {
   if (!process.env.SCREENSHOT_DIR) return;
   const { data } = await send('Page.captureScreenshot', { format: 'png' });
@@ -184,7 +197,7 @@ async function checkProgression() {
   await click('profile-missions-tab');
   assert.equal(await evaluate('document.getElementById("mission-list").children.length'), 3);
   await click('profile-trophies-tab');
-  assert.equal(await evaluate('document.getElementById("trophy-list").children.length'), 63);
+  assert.equal(await evaluate('document.getElementById("trophy-list").children.length'), 65);
   await key('keyDown', 'Escape');
   await key('keyUp', 'Escape');
   await gameState('title');
@@ -1559,7 +1572,7 @@ async function checkClassic() {
   await send('Page.reload');
   await gameState('error');
   assert.match(await evaluate('document.getElementById("error-message").textContent'), /needs WebGL/);
-  console.log('Chrome smoke test passed: Arcade launch, input, graphics, all six vehicles and Hangar records, Robo-Rex jumps and ejection, and five mounted facility laps with stable WebGL resources.');
+  console.log('Chrome smoke test passed: Arcade launch, input, graphics, the six original vehicles and Hangar records, Robo-Rex jumps and ejection, and five mounted facility laps with stable WebGL resources.');
 }
 
 async function checkCinematics() {
@@ -1783,7 +1796,7 @@ async function checkHangarAndCelebrations() {
     return { x: panel.left + 5, y: panel.top + 5, width: panel.width - 10, height: panel.height - 10, scale: 1 };
   })()`);
   const captureBay = async () => (await send('Page.captureScreenshot', { format: 'png', clip: bayClip })).data;
-  const vehicles = ['titan', 'velocity', 'dragon', 'alien', 'gravity-suit', 'robo-rex'];
+  const vehicles = ['titan', 'velocity', 'dragon', 'alien', 'gravity-suit', 'robo-rex', 'aero-armor', 'wrecking-pod'];
   const views = new Set();
   for (const id of vehicles) {
     await selectVehicle(id);
@@ -1869,7 +1882,7 @@ async function checkHangarAndCelebrations() {
   assert.equal(await evaluate(`${portrait}.toDataURL()`), salute);
   await screenshot('new-promotion-celebration');
   assert.deepEqual(errors, []);
-  console.log('Chrome hangar and celebration smoke passed: six previews, drag, rotation buttons, phone layout, record, promotion, and reduced motion.');
+  console.log('Chrome hangar and celebration smoke passed: eight previews, drag, rotation buttons, phone layout, record, promotion, and reduced motion.');
 }
 
 async function checkFlightGear() {
@@ -1984,6 +1997,149 @@ async function checkCloseCalls() {
   console.log('Chrome close call smoke passed: live feedback, XP, mission and trophy, and the profile total after reload.');
 }
 
+async function checkAeroArmor() {
+  await send('Page.navigate', { url: gameUrl });
+  await gameState('title');
+  await click('settings');
+  await setField('quality', 'low');
+  await setField('flashing', true);
+  await click('settings-back');
+  await click('hangar');
+  await gameState('hangar');
+  await selectVehicle('aero-armor');
+  await painted();
+  assert.equal(await evaluate('document.getElementById("hangar-title").textContent'), 'Aero Armor');
+  assert.match(await evaluate('document.getElementById("hangar-discovery").textContent'), /prototype crate/);
+  await screenshot('aero-armor-hangar');
+  const clip = await previewClip('hangar-drag');
+  const angle = (await send('Page.captureScreenshot', { format: 'png', clip })).data;
+  await click('hangar-right');
+  await painted();
+  assert.notEqual((await send('Page.captureScreenshot', { format: 'png', clip })).data, angle);
+  await click('hangar-back');
+
+  await evaluate('crypto.getRandomValues = values => { values[0] = 1378; return values; }');
+  await click('play');
+  await gameState('playing');
+  await flyToPrototype(AERO_APPROACH_SWITCHES, [240, 510, 790, 1375, 1790, 2260], 'Aero Armor');
+
+  const vehicleLabel = 'document.getElementById("vehicle-status")';
+  await until(`${vehicleLabel}.textContent.includes('Aero Armor crate ahead')`, 'Aero Armor crate', 16);
+  await screenshot('aero-armor-crate');
+  await until(`${vehicleLabel}.textContent.includes('Aero Armor · Controlled descent')`, 'Aero Armor pickup', 16);
+  await key('keyDown', 'Space');
+  await until(`${vehicleLabel}.textContent.includes('Aero Armor · Thrusters on')`, 'powered Aero Armor flight', 16);
+  await reachDistance(2490, 'full armor deployment');
+  await screenshot('aero-armor-flight');
+  await key('keyUp', 'Space');
+  await click('pause');
+  await gameState('paused');
+  await viewport(390, 844, true);
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  const touch = await evaluate(`(() => {
+    const stage = document.getElementById('stage').getBoundingClientRect();
+    return { x: stage.x + stage.width / 2, y: stage.y + stage.height / 2 };
+  })()`);
+  await click('resume');
+  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touch] });
+  await until(`${vehicleLabel}.textContent.includes('Aero Armor · Thrusters on')`, 'touch thrust at phone size', 16);
+  await reachDistance(2500, 'Aero Armor release point', 20);
+  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await until(`${vehicleLabel}.textContent.includes('Aero Armor · Controlled descent')`, 'controlled descent after touch release', 16);
+  await until(`${vehicleLabel}.textContent.includes('Ejected · Recovery active')`, 'Aero Armor ejection', 16);
+  await screenshot('aero-armor-ejection');
+  await reachDistance(2740, 'jetpack flight after ejection');
+  await gameState('results');
+  const saved = await getSave();
+  const record = saved.vehicles['aero-armor'];
+  assert.ok(record.firstDiscovery && record.distance >= 150 && record.longest === record.distance);
+  assert.equal(record.rides, 1);
+  assert.ok(saved.progression.earned['aero-armor-pilot']);
+
+  await send('Page.reload');
+  await gameState('title');
+  await click('hangar');
+  await selectVehicle('aero-armor');
+  assert.equal(await metric('hangar-distance'), record.distance);
+  assert.equal(await metric('hangar-rides'), 1);
+  await viewport(390, 844, true);
+  await painted();
+  assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
+  await screenshot('aero-armor-hangar-mobile');
+  assert.deepEqual(errors, []);
+  console.log('Chrome Aero Armor smoke passed: Hangar preview, seeded pickup, keyboard and touch thrust, controlled descent, ejection, first-ride trophy, and mobile Hangar record after reload.');
+}
+
+async function checkWreckingPod() {
+  await send('Page.navigate', { url: gameUrl });
+  await gameState('title');
+  await click('settings');
+  await setField('quality', 'low');
+  await click('settings-back');
+  await click('hangar');
+  await gameState('hangar');
+  await selectVehicle('wrecking-pod');
+  await painted();
+  assert.match(await evaluate('document.getElementById("hangar-description").textContent'), /glass cockpit/);
+  assert.equal(await metric('hangar-rides'), 0);
+  await screenshot('wrecking-pod-hangar');
+  await click('hangar-back');
+
+  await evaluate('crypto.getRandomValues = values => { values[0] = 1378; return values; }');
+  await click('play');
+  await gameState('playing');
+  await flyToPrototype(POD_APPROACH_SWITCHES, [230, 500, 780, 1390, 1800, 2310, 2520, 2860], 'Wrecking Pod');
+
+  const vehicleLabel = 'document.getElementById("vehicle-status")';
+  await until(`${vehicleLabel}.textContent.includes('Wrecking Pod crate ahead')`, 'Wrecking Pod crate', 16);
+  await screenshot('wrecking-pod-crate');
+  await until(`${vehicleLabel}.textContent.includes('Wrecking Pod · Airborne')`, 'Wrecking Pod pickup', 16);
+  await key('keyUp', 'Space');
+  await until(`${vehicleLabel}.textContent.includes('Wrecking Pod · Press to bounce')`, 'pod lands and rolls', 16);
+  await screenshot('wrecking-pod-rolling');
+  await reachDistance(3344, 'first bounce marker', 16);
+  await until(`${vehicleLabel}.textContent.includes('Bounce now')`, 'bounce cue at the floor marker', 16);
+  await key('keyDown', 'Space');
+  await until(`${vehicleLabel}.textContent.includes('Wrecking Pod · Airborne')`, 'single keyboard bounce', 16);
+  await reachDistance(3375, 'the pod clears the interceptor');
+  await screenshot('wrecking-pod-bounce');
+  await reachDistance(3432, 'the pod is rolling again with Space still held');
+  assert.match(await evaluate(vehicleLabel + '.textContent'), /Wrecking Pod · Press to bounce/);
+  await key('keyUp', 'Space');
+  await click('pause');
+  await gameState('paused');
+  await viewport(390, 844, true);
+  await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+  const touch = await evaluate(`(() => {
+    const stage = document.getElementById('stage').getBoundingClientRect();
+    return { x: stage.x + stage.width / 2, y: stage.y + stage.height / 2 };
+  })()`);
+  await click('resume');
+  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touch] });
+  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await until(`${vehicleLabel}.textContent.includes('Wrecking Pod · Airborne')`, 'a short touch starts a bounce', 16);
+  await reachDistance(3670, 'the pod rolls through the Defense Division');
+  await until(`${vehicleLabel}.textContent.includes('Ejected · Recovery active')`, 'Wrecking Pod ejection', 20);
+  await screenshot('wrecking-pod-ejection');
+  await reachDistance(4060, 'jetpack recovery after the pod breaks apart');
+  await gameState('results');
+  const saved = await getSave();
+  const record = saved.vehicles['wrecking-pod'];
+  assert.equal(record.rides, 1);
+  assert.ok(record.firstDiscovery && record.distance > 900 && record.longest === record.distance);
+  assert.ok(saved.progression.earned['wrecking-pod-pilot']);
+  await send('Page.reload');
+  await gameState('title');
+  await click('hangar');
+  await selectVehicle('wrecking-pod');
+  assert.equal(await metric('hangar-distance'), record.distance);
+  assert.equal(await metric('hangar-rides'), 1);
+  await painted();
+  await screenshot('wrecking-pod-hangar-mobile');
+  assert.deepEqual(errors, []);
+  console.log('Chrome Wrecking Pod smoke passed: Hangar, live crate, keyboard and touch bounces, holding cannot repeat a bounce, ejection, Rolling Debut, and saved ride stats.');
+}
+
 try {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   ({ sessionId } = await send('Target.attachToTarget', { targetId, flatten: true }));
@@ -1991,7 +2147,9 @@ try {
   await send('Page.enable');
   await send('Emulation.setFocusEmulationEnabled', { enabled: true });
   await viewport(1280, 800);
-  if (process.argv.includes('--close-calls')) await checkCloseCalls();
+  if (process.argv.includes('--wrecking-pod')) await checkWreckingPod();
+  else if (process.argv.includes('--aero-armor')) await checkAeroArmor();
+  else if (process.argv.includes('--close-calls')) await checkCloseCalls();
   else if (process.argv.includes('--flight-gear')) await checkFlightGear();
   else if (process.argv.includes('--hangar')) await checkHangarAndCelebrations();
   else if (process.argv.includes('--soundtrack')) await checkSoundtrack();

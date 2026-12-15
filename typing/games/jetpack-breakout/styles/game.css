@@ -296,6 +296,8 @@ canvas { display: block; outline: none !important; }
 .vehicle-status[data-vehicle="alien"] { background: #112c26; border-color: #7ce0aa; color: #c8ffdc; }
 .vehicle-status[data-vehicle="gravity-suit"] { background: #261c38; border-color: #c6a0ff; color: #ecddff; }
 .vehicle-status[data-vehicle="robo-rex"] { background: #282d1a; border-color: #d6bc69; color: #fff2b9; }
+.vehicle-status[data-vehicle="aero-armor"] { background: #142e2d; border-color: #72dfcd; color: #eafffa; }
+.vehicle-status[data-vehicle="wrecking-pod"] { background: #302917; border-color: #e4bf56; color: #fff1b7; }
 .metrics {
   display: flex;
   align-items: center;

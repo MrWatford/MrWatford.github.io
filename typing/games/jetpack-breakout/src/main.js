@@ -16,7 +16,7 @@ import { findGadget, GADGETS, GADGET_RULES } from './gadgets.js';
 import { PROTOTYPE_LAB } from './sectors.js';
 import { GRAVITY_FIELD_HALF_WIDTH, gravityFieldAt, interceptorWarning } from './hazards.js';
 import { CEILING } from './course.js';
-import { GRAVITY_SUIT, MECHA_DRAGON, nextRexJump, ROBO_REX, TITAN, VEHICLES } from './vehicles.js';
+import { AERO_ARMOR, GRAVITY_SUIT, MECHA_DRAGON, ROBO_REX, TITAN, VEHICLES, WRECKING_POD } from './vehicles.js';
 import { createEmergencyEscape, EMERGENCY_PACK, ESCAPE_DURATION, ESCAPE_RING_COUNT, stepEmergencyEscape } from './emergency-escape.js';
 import { createDailyRun, dailyChallenge, dailyProgress } from './daily-breakout.js';
 import { createDailyBoard } from './daily-board.js';
@@ -333,6 +333,7 @@ export function boot() {
     clock.reset();
     const profile = run.vehicle?.profile;
     $('pause-controls').textContent = profile === ROBO_REX ? 'Press at the cyan floor marker to jump.'
+      : profile === WRECKING_POD ? 'Press at the cyan floor marker to bounce. Tap just before landing to queue another bounce.'
       : profile?.toggle ? profile.control + '. Follow the cyan markers.'
       : profile ? profile.control + '. ' + profile.release + '. Follow the cyan markers.' : 'Hold to rise. Release to fall.';
     transition('paused', 'paused-title');
@@ -653,8 +654,14 @@ export function boot() {
       && crate.x - run.x <= 13 && crate.x - run.x >= -0.25)?.crate;
     let vehicleControl = profile?.control;
     if (profile === ROBO_REX) {
-      const jumpAt = nextRexJump(run);
+      const jumpAt = profile.jumpCue(run);
       vehicleControl = !run.grounded ? 'Airborne' : jumpAt !== null && Math.abs(run.x - jumpAt) < 2.2 ? 'Jump now' : 'Press to jump';
+    } else if (profile === WRECKING_POD) {
+      const bounceAt = profile.jumpCue(run);
+      if (!run.grounded) vehicleControl = run.vehicle.bounceBuffer > 0 ? 'Bounce queued' : 'Airborne';
+      else if (bounceAt !== null && Math.abs(run.x - bounceAt) < 2.2) vehicleControl = 'Bounce now';
+    } else if (profile === AERO_ARMOR && !run.grounded) {
+      vehicleControl = run.thrust ? 'Thrusters on' : 'Controlled descent';
     } else if (profile === GRAVITY_SUIT) {
       const { surface, direction } = run.vehicle;
       vehicleControl = surface === 'ceiling' ? 'Ceiling run' : surface === 'floor' ? 'Floor run'
@@ -778,13 +785,14 @@ export function boot() {
       const cue = profile.id + '-mount';
       save.transact(() => save.discoverVehicle(profile.id, undefined, object.saveGeneration));
       view.burst(cue, object.x, object.y + profile.coinCenter);
-      showNotice(profile === ROBO_REX ? 'Press at the cyan floor marker to jump.' : profile.toggle
+      showNotice(profile === ROBO_REX ? 'Press at the cyan floor marker to jump.' : profile === WRECKING_POD
+        ? 'Press at the cyan floor marker to bounce.' : profile.toggle
         ? profile.control + '. Follow the cyan markers.' : 'Follow the cyan markers for vehicle clearance.', 2.6);
       flightAudio.mount(object);
       audio.play(cue);
       return;
     }
-    if (event === 'titan-land' || event === 'titan-break' || event === 'robo-rex-land') view.burst(event, object.x, object.y + 0.22);
+    if (event === 'titan-land' || event === 'titan-break' || event === 'robo-rex-land' || event === 'wrecking-pod-land') view.burst(event, object.x, object.y + 0.22);
     if (event === 'vehicle-reverse') {
       const { profile, direction } = object.vehicle;
       if (profile === GRAVITY_SUIT) view.burst('suit-flip', object.x, object.y + profile.height / 2);

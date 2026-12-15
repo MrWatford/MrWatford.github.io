@@ -146,7 +146,7 @@ export function createPilot(kit, scene, palette) {
       shoulder.rotation.z -= adjustment * 0.36;
       elbow.rotation.x -= adjustment * 1.32;
     }
-    if (ridePose === 'velocity' || ridePose === 'dragon' || ridePose === 'alien') {
+    if (ridePose === 'velocity' || ridePose === 'dragon' || ridePose === 'alien' || ridePose === 'wrecking-pod') {
       lean.rotation.x = ridePose === 'velocity' ? 0.49 : 0.31;
       head.rotation.x = -0.32;
       for (const { shoulder, elbow } of armSegments) {
