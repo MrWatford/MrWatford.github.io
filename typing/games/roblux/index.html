@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roblux | Mr. Watford Arcade</title>
-<meta name="description" content="Roblux: an original single-player 3D universe of worlds to explore. Build your avatar, explore Aurora Junction, and take on Skybreak Trails.">
+<meta name="description" content="Roblux: an original single-player 3D universe of worlds to explore. Build your avatar, explore Aurora Junction, and discover Wildshore, Summit Rescue, Wonderworks Park, and more.">
 <meta name="theme-color" content="#0d1630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +103,7 @@
 <div id="touch" class="touch" hidden>
   <div class="tc-look"></div>
   <div class="tc-stick"><div class="tc-knob"></div></div>
-  <button class="tc-btn tc-act" aria-label="Interact">E</button>
+  <button class="tc-btn tc-act" aria-label="Interact">Use</button>
   <button class="tc-btn tc-jump" aria-label="Jump">⤒</button>
 </div>
 
@@ -136,6 +136,10 @@
 </svg>
 
 <script src="../../../js/play-counter.js"></script>
+<dialog id="wonderworks-overlay" aria-label="Wonderworks Park">
+  <div class="wonderworks-bar"><button id="wonderworks-return" type="button">← Back to boardwalk</button><span>Roblux · Wonderworks Park</span></div>
+  <div id="wonderworks-holder"></div>
+</dialog>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

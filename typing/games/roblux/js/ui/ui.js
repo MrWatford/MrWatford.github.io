@@ -26,7 +26,7 @@ export class UI {
   openPanel(title, body, opts = {}) {
     const p = $("#panel"), box = p.querySelector(".panel");
     box.classList.toggle("narrow", !!opts.narrow); box.className = "panel" + (opts.narrow ? " narrow" : "") + (opts.cls ? " " + opts.cls : "");
-    $("#panelTitle").textContent = title; const b = $("#panelBody"); b.innerHTML = ""; b.append(body);
+    $("#panelTitle").textContent = title; const b = $("#panelBody"); b.innerHTML = ""; b.append(body); box.scrollTop = 0;
     $("#panelClose").hidden = opts.closable === false;
     p.hidden = false; this.onPanelClose = opts.onClose || null; this.panelEsc = opts.closable !== false;
     requestAnimationFrame(() => { const f = b.querySelector("[autofocus]") || b.querySelector("button, input, select") || $("#panelClose"); f && f.focus({ preventScroll: true }); });
@@ -93,7 +93,7 @@ export class UI {
     const body = el("div", {},
       el("p", {}, "Explore Aurora Junction, step up to a glowing portal and press Interact to travel. Earn Lux Tokens by finishing courses and finding hidden shards, then spend them on new looks at the Wardrobe Pavilion."),
       el("h3", {}, isTouch ? "Touch" : "Keyboard and mouse"),
-      isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Move (push all the way to run)"), ...k(["Drag right side"], "Turn the camera"), ...k(["⤒"], "Jump"), ...k(["E"], "Interact / use portal"))
+      isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Move (push all the way to run)"), ...k(["Drag right side"], "Turn the camera"), ...k(["⤒"], "Jump"), ...k(["Use"], "Interact / use a portal"))
         : el("div", { class: "keys" }, ...k(["W", "A", "S", "D"], "Move (arrow keys work too)"), ...k([keyLabel(keys.jump)], "Jump — hold for a higher jump"), ...k([keyLabel(keys.run)], "Run"), ...k(["Drag mouse"], "Turn the camera (scroll wheel zooms)"), ...k([keyLabel(keys.interact)], "Interact / use a portal"), ...k(["R"], "Back to last checkpoint (courses)"), ...k([keyLabel(keys.map)], "Map"), ...k(["Esc"], "Pause menu")),
       isTouch ? null : el("p", {}, "Gamepad: left stick move · right stick camera · A jump · B interact · RT run · Start pause · Back map."),
       el("h3", {}, "Volt Circuit racing"),
@@ -101,7 +101,7 @@ export class UI {
         : el("div", { class: "keys" }, ...k(["W", "S"], "Gas and brake / reverse (arrow keys work too)"), ...k(["A", "D"], "Steer"), ...k([keyLabel(keys.jump)], "Hold while turning to drift"), ...k(["R"], "Put the car back on the road")),
       el("p", {}, "Drift around corners to fill the boost bar, then let go for a burst of speed. Glowing arrow pads on the road give a free boost."),
       el("h3", {}, "Cove Life"),
-      el("p", {}, `Walk up to anyone with a ! above their head and press ${isTouch ? "E" : keyLabel(keys.interact)} to talk. Pick a job: deliver parcels, tidy the park or stock the café. Your to-do list shows at the top of the screen and glowing markers point the way. One job at a time; leaving Cove Life cancels an unfinished job. Shells, favours and the decor shop are there too.`),
+      el("p", {}, `Walk up to anyone with a ! above their head and press ${isTouch ? "Use" : keyLabel(keys.interact)} to talk. Pick a job: deliver parcels, tidy the park or stock the café. Your to-do list shows at the top of the screen and glowing markers point the way. One job at a time; leaving Cove Life cancels an unfinished job. Shells, favours and the decor shop are there too.`),
       el("h3", {}, "Tips"), el("p", {}, "Jumping is forgiving: you can still jump a moment after running off an edge, and a jump pressed just before landing still counts. Fall off a course? You pop back at the last checkpoint — no long restart."),
       el("h3", {}, "Your progress"), el("p", {}, "Roblux saves automatically in this browser on this device only. Clearing site data or using another computer starts fresh, so use Save Backup in the pause menu to download a copy you can load later."));
     return body;

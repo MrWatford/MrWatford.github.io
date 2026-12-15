@@ -9,6 +9,8 @@ import { Avatar } from "../avatar/avatar.js";
 import { NPC } from "../engine/npc.js";
 import { ECONOMY } from "../config.js";
 import { fmtTime } from "../ui/ui.js";
+import { buildWonderworksGate } from "./wonderworks-gate.js";
+import { buildRescuePost } from "./rescue-post.js";
 import { ACHIEVEMENTS } from "../game/state.js";
 
 const V = THREE.Vector3;
@@ -363,6 +365,10 @@ export function create(ctx) {
     for (const [x, z] of [[-5, 16], [5, 16], [-5, -14], [5, -14]]) { const pole = mesh(new THREE.CylinderGeometry(0.1, 0.14, 7, 8), "iron", x, 3.5, z); void pole; cylC(x, 0, z, 0.18, 7); const b = K.bannerMesh(1.0, 2.4, z > 0 ? "#2a4aa8" : "#1f8f8a", "#f3c45a"); b.position.set(x, 6.7, z); b.rotation.y = x > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(b); mesh(new THREE.SphereGeometry(0.2, 10, 8), "gold", x, 7.1, z); }
   }
 
+  const rescue = ctx.rescuePreview ? buildRescuePost(ctx, {
+    ground: groundHeight, boxCollider: boxC, scatter, animate: fn => anims.push(fn)
+  }) : null;
+
   // ---------- Lumen Shards (hidden collectibles) ----------
   const SHARDS = [
     { id: "s1", pos: new V(-6, terraceY + 1.2, TZ + 5.5), hint: "Arrival Terrace" },
@@ -468,6 +474,8 @@ export function create(ctx) {
     { id: "lookout", name: "Observation Lookout", x: -30, z: 26, spawn: { pos: new V(-21, groundHeight(-21, 24.5) + 0.1, 24.5), yaw: Math.PI / 2 } },
     { id: "home", name: "Home District", x: 30, z: 28, spawn: { pos: homeDoor ? homeDoor.clone().add(new V(-1.6, 0, -1.6)).setY(groundHeight(homeDoor.x - 1.6, homeDoor.z - 1.6) + 0.1) : new V(22, 0.1, 20), yaw: Math.PI * 0.25 } },
   ];
+  if (rescue) places.push(rescue);
+  if (ctx.wonderworksPreview) places.push(buildWonderworksGate(ctx,{ground:groundHeight,boxCollider:boxC,scatter,animate:fn=>anims.push(fn)}));
 
   scatter.build();
 
@@ -502,7 +510,7 @@ export function create(ctx) {
     id: "hub", music: "hub", ambience: "hub",
     atmosphere: { top: 0x3f86e0, horizon: 0xcde8ff, bottom: 0x9fc0e0, sunColor: 0xffeccc, sunDir: [0.5, 0.55, 0.62], sunIntensity: 2.7, skyLight: 0xcfe6ff, groundLight: 0x8a8a6a, hemi: 0.95, fog: 0xcfe6ff, fogNear: 60, fogFar: 300, exposure: 0.98, bloom: 0.09, bloomThreshold: 1.4, saturation: 1.04, contrast: 1.06, clouds: 0.9, cloudShade: 0xb5c6e6, envIntensity: 0.6 },
     spawns: { arrival: spawnArrival, start: spawnArrival, portal: { pos: portals[0] ? portals[0].pos.clone().add(new V(0, 0.2, 0)).addScaledVector(new V(Math.sin(portals[0].ry), 0, Math.cos(portals[0].ry)), 2.2) : spawnArrival.pos, yaw: portals[0] ? portals[0].ry : 0 } },
-    places, wardrobe, tour,
+    places, wardrobe, tour, rescue,
     get discovered() { return ctx.state.p.progress.discovered; },
     enter(spawnId) {
       const sp = places.find((p) => p.id === spawnId)?.spawn || this.spawns[spawnId] || spawnArrival;

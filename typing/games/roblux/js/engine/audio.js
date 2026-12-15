@@ -63,6 +63,18 @@ const SFX = {
     k.tone(0.08, 0.28, { type: 'triangle', f: 988 * p, vol: 0.13 });
     k.tone(0.08, 0.28, { f: 1976 * p, vol: 0.03 });
   },
+  'summit-warning': (k,p) => {
+    k.tone(0,.22,{type:'triangle',f:440*p,vol:.081,a:.019});
+    k.tone(.21,.31,{type:'triangle',f:587*p,vol:.074,a:.026});
+  },
+  'wildshore-cast': (k,p) => {
+    k.noise(0,0.18,{filter:'bandpass',f:2100,f2:810,q:1.2,vol:.055,a:.025});
+    k.tone(.10,.19,{f:420*p,f2:156*p,glide:.13,vol:.074,a:.015});
+  },
+  'wildshore-bite': (k,p) => {
+    k.tone(0,.13,{type:'triangle',f:880*p,vol:.094,a:.007});
+    k.tone(.105,.20,{type:'triangle',f:1175*p,vol:.078,a:.007});
+  },
   'ui-back': (k, p) => {
     k.tone(0, 0.14, { type: 'triangle', f: 784 * p, vol: 0.12 });
     k.tone(0.07, 0.22, { type: 'triangle', f: 523 * p, vol: 0.12 });
@@ -257,6 +269,22 @@ const THEMES = {
     padType: 'triangle', padCut: 1200, padVol: 0.035,
     pluckVol: 0.08, bassPos: [0, 3, 4], bassLen: 1.8, bassVol: 0.09,
     perc: 'hub',
+  },
+  // Wildshore: slow, muted wooden-pluck sound over Dm9–Bbmaj7–Fadd9–Csus4.
+  wildshore: {
+    bpm: 74,
+    chords: [[50,57,60,64], [46,53,57,62], [41,48,57,67], [48,55,62,65]],
+    roots: [38,34,41,36],
+    scale: [62,64,65,67,69,72,74,76,77,79,81],
+    mel: .27, lens: [2,2,3,4], padType: 'triangle', padCut: 780, padVol: .024,
+    pluckVol: .047, bassPos: [0,4], bassLen: 3.2, bassVol: .056, perc: null,
+  },
+  // Summit Rescue: a restrained alpine theme with open fifths and soft glassy plucks.
+  summit: {
+    bpm: 64, chords: [[50,57,62,67], [48,55,62,64], [46,53,60,65], [43,50,57,62]],
+    roots: [38,36,34,31], scale: [62,65,67,69,72,74,77,79],
+    mel: .17, lens: [2,3,4], padType: 'sine', padCut: 1150, padVol: .028,
+    pluckVol: .056, bassPos: [0], bassLen: 4.4, bassVol: .047, perc: null,
   },
   // driving, upbeat racing theme: E minor - C - G - D, quicker bass
   volt: {
@@ -615,7 +643,7 @@ export class Audio {
 
   // ---------- ambience ----------
   setAmbience(kind) {
-    kind = kind === 'hub' || kind === 'sky' || kind === 'shore' ? kind : null;
+    kind = kind === 'hub' || kind === 'sky' || kind === 'shore' || kind === 'wildshore' || kind === 'creek' ? kind : null;
     if (kind === this._ambName) return;
     this._ambName = kind;
     if (!this._unlocked || !this.ctx) return;
@@ -662,7 +690,20 @@ export class Audio {
       inst.timers.push(setTimeout(go, rnd(min, max) * 1000));
     };
 
-    if (kind === 'shore') {
+    if (kind === 'creek') {
+      const brook = layer('bandpass', 1070, .68, .063);
+      lfo(.18, 240, brook.filter.frequency);
+      lfo(.46, .021, brook.gain.gain);
+      layer('lowpass', 430, .6, .034);
+    } else if (kind === 'wildshore') {
+      // Two quiet, continuous beds (no additional timers): beach surf and breeze through trees.
+      const tide=layer('lowpass',340,.7,.12);
+      lfo(.105,.055,tide.gain.gain);
+      lfo(.105,105,tide.filter.frequency);
+      const breeze=layer('bandpass',1280,.72,.021);
+      lfo(.067,.011,breeze.gain.gain);
+      lfo(.06,245,breeze.filter.frequency);
+    } else if (kind === 'shore') {
       // waves: low surf that swells in and out + a soft hiss, occasional gull calls
       const surf = layer('lowpass', 420, 0.6, 0.16);
       lfo(0.09, 0.09, surf.gain.gain);

@@ -3,11 +3,13 @@
 
 export const BRAND = {
   name: "Roblux",
+  wonderworksPreview: true, // Adds the boardwalk gate in Aurora Junction.
+  rescuePreview: true, // Show the Summit Rescue expansion and its hub outpost.
   tagline: "A universe of worlds to explore",
   storagePrefix: "roblux",          // IndexedDB name + localStorage keys (keep stable so saves survive a rename)
   backUrl: "../../../arcade/index.html",
   backLabel: "Back to the Arcade",
-  version: "0.5.0-m3c",
+  version: "0.7.0",
 };
 
 // Graphics presets. "auto" picks one from the device on first launch.
