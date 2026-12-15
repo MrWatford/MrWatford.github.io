@@ -103,6 +103,8 @@ export function boot() {
   let activeSector = PROTOTYPE_LAB;
   let controlProfile;
   let hintStarted = false;
+  // The site's shared play counter (js/play-counter.js): one "+1 for Jetpack Breakout" per visit.
+  let playCounted = false;
   let lastDistance = -1;
   let lastCoins = -1;
   let frameId = 0;
@@ -250,6 +252,10 @@ export function boot() {
     audio.unlock();
     flightAudio.reset();
     celebration = null;
+    if (!playCounted) {
+      playCounted = true;
+      try { if (window.PlayCount) window.PlayCount.hit('jetpack-breakout'); } catch (e) { /* counter is optional */ }
+    }
     if (challenge) {
       run = createDailyRun(challenge, data.daily.days[challenge.day]?.best ?? 0);
       $('daily-hud-bar').max = challenge.target;
