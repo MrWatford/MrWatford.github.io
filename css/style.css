@@ -1691,6 +1691,10 @@ a.pp-print-btn { text-decoration: none; }
 .a-stir { animation-name: pa-stir; transform-origin: 50% 0; animation-duration: 0.6s !important; animation-direction: alternate; }
 .a-fade { animation-name: pa-fade; animation-duration: 3s !important; }
 .a-wave { animation-name: pa-wave; transform-origin: 0% 50%; animation-duration: 1.6s !important; }
+.a-sink { animation-name: pa-sink; animation-direction: alternate; }
+.a-beat { animation-name: pa-beat; transform-origin: 50% 50%; animation-direction: alternate; }
+.a-shift { animation-name: pa-shift; animation-duration: 4s !important; animation-direction: alternate; }
+.a-shrink { animation-name: pa-shrink; transform-origin: 50% 50%; animation-duration: 4s !important; animation-direction: alternate; }
 @keyframes pa-drip { 0% { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(var(--dy, 30px)); opacity: 0; } }
 @keyframes pa-fly { 0% { transform: translate(0, 0); opacity: 1; } 90% { opacity: 1; } 100% { transform: translate(var(--dx, 200px), var(--dy, 40px)) rotate(18deg); opacity: 0; } }
 @keyframes pa-grow { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
@@ -1711,6 +1715,10 @@ a.pp-print-btn { text-decoration: none; }
 @keyframes pa-stir { from { transform: rotate(-10deg); } to { transform: rotate(10deg); } }
 @keyframes pa-fade { 0%, 20% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes pa-wave { 0% { transform: scale(0.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes pa-sink { from { transform: translateY(0); } to { transform: translateY(var(--dy, 8px)); } }
+@keyframes pa-beat { from { transform: scale(0.82); } to { transform: scale(1.08); } }
+@keyframes pa-shift { from { transform: translateX(0); } to { transform: translateX(var(--dx, 40px)); } }
+@keyframes pa-shrink { from { transform: scale(1); } to { transform: scale(0.5); } }
 @media print { .pc-art { display: none; } .pd-art { break-inside: avoid; max-width: 4.5in; } }
 
 /* =========================================================
