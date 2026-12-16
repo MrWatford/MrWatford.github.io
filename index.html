@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=df2">
   <link rel="stylesheet" href="css/cheeto.css?v=1">
+  <link rel="stylesheet" href="css/home-science-fair.css?v=1">
 
   <style>
     .home-start {position:relative;padding-block:clamp(14px,2.4vw,25px) 6px}
@@ -695,5 +696,24 @@
         }).catch(() => {});
     })();
   </script>
+  <!-- The homepage corner notice expires after March 9, 2027 (Central time). -->
+  <aside class="science-fair-notice" id="science-fair-notice" aria-labelledby="science-fair-title" hidden>
+    <div class="science-fair-paper">
+      <span class="science-fair-tape" aria-hidden="true"></span>
+      <button class="science-fair-close" type="button" aria-label="Dismiss Science Fair announcement">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>
+      </button>
+      <p class="science-fair-eyebrow">Upcoming event</p>
+      <div class="science-fair-info">
+        <div class="science-fair-date" aria-hidden="true"><span>MAR</span><strong>9</strong></div>
+        <div>
+          <h2 id="science-fair-title">Science Fair</h2>
+          <p><time datetime="2027-03-09">March 9</time><span aria-hidden="true"> · </span><span>Grades 6–8</span></p>
+        </div>
+      </div>
+      <a class="science-fair-link" href="science/project-center.html#ideas">Science Project Center <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </aside>
+  <script src="js/home-science-fair.js?v=1" defer></script>
 </body>
 </html>
