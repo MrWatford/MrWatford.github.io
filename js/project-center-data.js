@@ -5320,6 +5320,1773 @@ const PROJECTS = [
     ],
     extension: "Keep the spacing the same and compare surfaces (wood table, carpet, paper), or test a chain where each domino is a little larger than the one before.",
     note: "With only 28 dominoes, the whole chain may fall in about a second, which is too fast for accurate stopwatch timing. Use slow-motion video and read times from it. Calculate speed only if you measured the actual chain length, since small placement errors add up."
+  },
+
+  /* ===== Projects 76–100 (added 2026-12-16) ===== */
+
+  {
+    id: "aluminum-foil-boats",
+    title: "The Unsinkable Aluminum Boat",
+    difficulty: "Easy",
+    category: "Engineering / Buoyancy",
+    themes: ["engineering", "water"],
+    keywords: ["boat", "aluminum foil", "foil boat", "penny", "pennies", "buoyancy", "displacement", "float", "sink", "hull", "load", "cargo"],
+    summary: "Fold same-sized squares of aluminum foil into different hull shapes and add pennies one at a time to see which boat carries the most before it sinks.",
+    time: { active: "45–60 minutes", waiting: "None" },
+    supplies: "Aluminum foil, ruler, about 200 pennies, tub of water, kitchen scale",
+    question: "How does the shape of an aluminum foil boat's hull affect how many pennies it can hold before it sinks?",
+    investigating: "A boat floats when it pushes aside (displaces) enough water to balance its own weight plus its cargo. The bigger the space a hull encloses below the waterline, the more water it can push aside. You will build boats from identical foil squares, change only the hull shape, and count how many pennies each one carries before water pours in.",
+    materials: [
+      "Aluminum foil (regular kitchen foil, all from the same roll)",
+      "Ruler, pencil, and scissors",
+      "About 200 pennies (or identical metal washers)",
+      "A tub, sink, or baking dish filled with water at least 8 cm deep",
+      "Kitchen scale that measures in grams",
+      "Paper towels and a towel to dry the pennies",
+      "Masking tape and a marker for labels"
+    ],
+    safety: [
+      "Foil edges can be sharp. Fold them over and handle them gently.",
+      "Wipe up spilled water right away so no one slips.",
+      "Wash your hands after handling a lot of coins."
+    ],
+    independent: "Hull shape: flat raft, square box, round bowl, and long canoe",
+    dependent: "Maximum load before sinking: number of pennies and their mass in grams (g)",
+    controlled: [
+      "Foil square size (15 cm × 15 cm) and the same foil roll",
+      "Same type of pennies, added one at a time",
+      "Where each penny is placed (spread evenly across the bottom)",
+      "Same water tub, depth, and temperature",
+      "Gentle placement — never drop pennies in"
+    ],
+    comparison: "The flat raft (a foil square with only its edges turned up about 0.5 cm) is the baseline shape. Compare every other hull to it.",
+    repeat: "Build and test 3 new boats of each shape. Use fresh foil every time.",
+    procedure: [
+      "Measure and cut at least 12 foil squares, each 15 cm × 15 cm.",
+      "Before you start, weigh 10 dry pennies on the scale and divide by 10 to find the mass of one penny. Record it.",
+      "Fold one square into each hull shape. Sketch each shape in your notebook and measure its floor size and wall height in centimeters.",
+      "Gently set the first boat on the water and check that it floats level.",
+      "Add pennies one at a time, spreading them evenly across the bottom of the boat. Wait 2 seconds after each penny.",
+      "Stop when water comes over the side or the boat sinks. The last penny that sank it does not count — record the number of pennies the boat held just before it sank.",
+      "Dry the pennies and the boat area. Use a fresh foil square for every trial.",
+      "Test the shapes in a mixed order (raft, box, bowl, canoe, then repeat) until each shape has 3 trials.",
+      "Multiply each penny count by the mass of one penny to find the load in grams. Then find the average for each shape."
+    ],
+    tables: [
+      {
+        title: "Pennies held",
+        cols: ["Hull shape", "Floor size (cm × cm)", "Wall height (cm)", "Trial 1 (pennies)", "Trial 2 (pennies)", "Trial 3 (pennies)", "Average (pennies)", "Average load (g)"],
+        rows: ["Flat raft", "Square box", "Round bowl", "Long canoe"]
+      }
+    ],
+    graph: "Bar graph: hull shape on the x-axis and average load (g) on the y-axis.",
+    questions: [
+      "Which hull shape carried the most pennies? Which carried the fewest?",
+      "How did the floor size and wall height of the best boat compare with the others?",
+      "Where did the water first come in on each boat? What does that tell you about the walls or the load placement?",
+      "All the boats used the same amount of foil. Why could some hold far more than others?",
+      "How do you think the shape of a real cargo ship helps it carry heavy loads?"
+    ],
+    extension: "Keep the best hull shape, but compare spreading the pennies out with stacking them all in the center, or test the same shape in salt water.",
+    note: "Pennies made after 1982 have a mass of about 2.5 g, while older pennies are heavier. Weighing your own pennies keeps your load measurements accurate."
+  },
+
+  {
+    id: "disappearing-coin",
+    title: "The Disappearing Coin",
+    difficulty: "Easy",
+    category: "Physics / Light and Refraction",
+    themes: ["light", "water"],
+    keywords: ["coin", "refraction", "bending light", "water", "cup", "appear", "hidden", "optics", "illusion", "depth"],
+    summary: "Hide a coin behind the rim of a cup, then add water a little at a time and measure the depth at which the coin comes back into view.",
+    time: { active: "About 30 minutes", waiting: "None" },
+    supplies: "Opaque mug or cup, coin, ruler, measuring cup, water, a stand to rest your chin on",
+    question: "How deep must the water in a cup be before a coin hidden by the rim becomes visible?",
+    investigating: "Light bends (refracts) when it passes from water into air at a slant. Bending light can reach your eye from an object that a straight line would miss. You will keep your eye in exactly the same spot, add water in small steps, and record how much of a hidden coin you can see at each depth.",
+    materials: [
+      "An opaque (not clear) mug or cup with straight sides, about 8–10 cm tall",
+      "A coin (a penny or quarter)",
+      "A small piece of poster putty or tape to hold the coin in place",
+      "A ruler and a permanent marker",
+      "A measuring cup or graduated cylinder",
+      "Water (room temperature)",
+      "A chin rest: a stack of books or a box you can rest your chin on so your eye stays in one spot",
+      "A partner to pour the water"
+    ],
+    safety: [
+      "Wipe up spills right away.",
+      "Pour slowly so the coin does not move."
+    ],
+    independent: "Water depth in the cup, added in 0.5 cm steps",
+    dependent: "How much of the coin you can see, on a 0–4 scale (0 = hidden, 1 = just the edge, 2 = about half, 3 = most of it, 4 = the whole coin)",
+    controlled: [
+      "Same cup and coin, fixed in the same place near the far side of the bottom",
+      "Same eye position (chin on the rest, same distance and height)",
+      "Same lighting in the room",
+      "Water poured gently down the side so the coin never moves"
+    ],
+    comparison: "The empty cup (0 cm of water) is the control. With no water, the coin must be completely hidden from your viewing spot.",
+    repeat: "Repeat the whole test 3 times, emptying and drying the cup each time. If you can, have a second observer repeat it from their own chin rest.",
+    procedure: [
+      "Use the ruler and marker to draw a scale on the inside wall of the cup, every 0.5 cm from the bottom up.",
+      "Stick the coin to the bottom of the cup with a small piece of putty, close to the side farthest from you.",
+      "Set the cup on the table and build a chin rest in front of it. Rest your chin and look over the rim. Slide the cup back until the rim just barely hides the coin. Mark the cup's position on the table with tape.",
+      "Measure and record the distance from the chin rest to the cup and the height of your eye above the table.",
+      "Keep your chin on the rest. Your partner slowly pours water down the inside wall until it reaches the 0.5 cm mark.",
+      "Without moving your head, rate how much of the coin you can see (0–4). Record it.",
+      "Add water in 0.5 cm steps, rating the coin each time, until you can see the whole coin.",
+      "Record the first depth where you could see any part of the coin (a rating of 1 or more). This is the minimum depth.",
+      "Empty and dry the cup, check the coin and cup positions, and repeat for 3 trials. Find the average minimum depth."
+    ],
+    tables: [
+      {
+        title: "Coin visibility (0–4 scale)",
+        cols: ["Water depth (cm)", "Trial 1 rating", "Trial 2 rating", "Trial 3 rating"],
+        rows: ["0 (empty)", "0.5", "1.0", "1.5", "2.0", "2.5", "3.0", "3.5", "4.0", "4.5", "5.0"]
+      },
+      {
+        title: "Minimum depth to see the coin",
+        cols: ["Trial", "Minimum depth (cm)"],
+        rows: ["1", "2", "3", "Average"]
+      }
+    ],
+    graph: "Line graph: water depth (cm) on the x-axis and visibility rating (0–4) on the y-axis, with one line for each trial.",
+    questions: [
+      "At what average depth did the coin first appear?",
+      "Did the coin appear all at once or a little at a time as the water got deeper?",
+      "The coin never moved. Draw a diagram showing how light from the coin could reach your eye only after water was added.",
+      "Why was it important to keep your chin on the rest the whole time?",
+      "Where else have you seen water make something look closer to the surface or bent, like a straw in a glass?"
+    ],
+    extension: "Repeat the test with salt water or vegetable oil (with adult permission) and compare the minimum depth to plain water. Different liquids bend light by different amounts.",
+    note: "The rating scale depends on judgment, so decide before you start exactly what each number means and use the same observer for all trials if possible."
+  },
+
+  {
+    id: "plant-transpiration-bags",
+    title: "Do Plants Sweat?",
+    difficulty: "Easy",
+    category: "Plant Science / Transpiration",
+    themes: ["plants", "water"],
+    keywords: ["transpiration", "plant sweat", "leaves", "water vapor", "condensation", "plastic bag", "sun", "shade", "stomata", "tree"],
+    summary: "Tie clear plastic bags around leafy branches in the sun and in the shade and weigh how much water each one collects in a day.",
+    time: { active: "About 45 minutes", waiting: "About 6 hours (one sunny day)" },
+    supplies: "Clear zip-top bags, twist ties, kitchen scale, a leafy shrub or tree in sun and shade",
+    question: "Does a leafy branch in full sunlight give off more water than a similar branch in the shade?",
+    investigating: "Plants take in water through their roots and release water vapor through tiny pores in their leaves called stomata. This is called transpiration. You will trap that water vapor in clear bags around branches in sun and shade, then weigh the water the bags collect.",
+    materials: [
+      "6 clear plastic zip-top bags (same size, about 1 gallon)",
+      "Twist ties or soft string",
+      "A healthy leafy shrub or tree with branches in full sun and other branches in the shade (or two potted plants of the same kind, one moved into shade)",
+      "Kitchen scale that measures to 0.1 g (or 1 g if that is what you have)",
+      "Small pebble or washer for each bag (so water collects in one corner)",
+      "Masking tape and a marker",
+      "Notebook and a thermometer (optional, to record air temperature)"
+    ],
+    safety: [
+      "Get permission before using any plant, and choose one you know is not poisonous. Avoid poison ivy, poison oak, and thorny plants.",
+      "Do not pull hard on the branches or break them.",
+      "Plastic bags are not toys. Keep them away from young children and pets.",
+      "Wear sunscreen and a hat while working outside."
+    ],
+    independent: "Light condition: full sun or shade",
+    dependent: "Mass of water collected in each bag after 6 hours, in grams (g). 1 g of water is about 1 mL.",
+    controlled: [
+      "Same kind of plant (the same shrub, if possible)",
+      "Branches of similar size with about the same number of leaves (count them)",
+      "Same type and size of bag, closed the same way",
+      "Same start and end time",
+      "Same scale and the same way of drying the outside of the bag"
+    ],
+    comparison: "An empty bag with a pebble, closed and hung in the sun next to the sunny branch. It shows how much moisture collects from the air alone, without a plant.",
+    repeat: "Bag 3 branches in the sun and 3 branches in the shade, plus the empty control bag.",
+    procedure: [
+      "Choose a dry, sunny day. Pick 3 sunny branches and 3 shady branches that are about the same size. Count the leaves on each one and record it.",
+      "Label each bag (Sun 1, Sun 2, Sun 3, Shade 1, Shade 2, Shade 3, Empty). Put one pebble in each bag.",
+      "Weigh each dry, empty bag with its pebble and twist tie, and record the starting mass.",
+      "In the morning, slide each bag over the end of its branch so the leaves are inside. Close it around the stem with the twist tie, gently but snugly. Let the corner with the pebble hang lowest.",
+      "Close and hang the empty control bag near the sunny branches.",
+      "Record the time and the weather. Leave the bags on for 6 hours. Check them every 2 hours and write what you see on the inside of the bags.",
+      "After 6 hours, carefully remove each bag without spilling. Shake the water down into the pebble corner and close the bag right away.",
+      "Wipe the outside of each bag dry and weigh it with its pebble and twist tie. Subtract the starting mass to find the mass of water collected.",
+      "Find the average for the sun branches and the shade branches. Subtract the control bag's amount if it collected any water."
+    ],
+    tables: [
+      {
+        title: "Water collected",
+        cols: ["Bag", "Number of leaves", "Start mass (g)", "End mass (g)", "Water collected (g)"],
+        rows: ["Sun 1", "Sun 2", "Sun 3", "Shade 1", "Shade 2", "Shade 3", "Empty control"]
+      },
+      {
+        title: "Averages",
+        cols: ["Condition", "Average water collected (g)", "Average water per 10 leaves (g)"],
+        rows: ["Sun", "Shade"]
+      }
+    ],
+    graph: "Bar graph: light condition (sun, shade, empty control) on the x-axis and average water collected (g) on the y-axis.",
+    questions: [
+      "Which branches collected more water: the sunny ones or the shady ones?",
+      "How much water did the empty control bag collect? Why was it important to include it?",
+      "Did branches with more leaves collect more water? How did dividing by the number of leaves make the comparison fairer?",
+      "Besides sunlight, what other conditions in the sun could have increased the amount of water collected?",
+      "Where does the water that a plant releases come from, and why does transpiration matter to the plant?"
+    ],
+    extension: "Repeat the test on a cloudy day and a sunny day, or compare plants with large, thin leaves and plants with small, waxy leaves.",
+    note: "Sunny spots are also warmer, so this test cannot fully separate the effect of light from the effect of heat. Recording the air temperature in both places helps you discuss this."
+  },
+
+  {
+    id: "magnet-cardboard-distance",
+    title: "Magnetic Force Challenge",
+    difficulty: "Easy",
+    category: "Physics / Magnetism",
+    themes: ["electricity", "motion"],
+    keywords: ["magnet", "magnetic force", "paper clip", "distance", "cardboard", "attraction", "magnetic field", "layers", "strength"],
+    summary: "Stack layers of cardboard between a magnet and a chain of paper clips and find the thickest stack the magnet can still pull through.",
+    time: { active: "30–45 minutes", waiting: "None" },
+    supplies: "A strong magnet, cardboard squares, paper clips, ruler",
+    question: "How does the distance between a magnet and a paper clip affect how strongly the magnet pulls?",
+    investigating: "A magnet's pull gets weaker as you move farther away from it. You will place more and more layers of cardboard between a magnet and some paper clips. The cardboard works as a spacer, so each layer adds a measured amount of distance. You will count how many paper clips the magnet can hold through each thickness.",
+    materials: [
+      "1 strong magnet (a ceramic disc or bar magnet; keep the same magnet for the whole test)",
+      "20 squares of thin cardboard, about 8 cm × 8 cm (cereal-box cardboard works well)",
+      "About 30 identical small steel paper clips",
+      "A ruler that measures millimeters",
+      "Tape",
+      "A table edge or a stack of books to hold the setup"
+    ],
+    safety: [
+      "Keep strong magnets away from phones, credit cards, computers, and anyone with a pacemaker.",
+      "Do not let two strong magnets snap together near your fingers.",
+      "Keep small magnets away from young children. They are dangerous if swallowed."
+    ],
+    independent: "Distance between the magnet and the paper clips, set by the number of cardboard layers (0, 2, 4, 6, 8, 10, 12, 15, 20 layers), measured in millimeters",
+    dependent: "Number of paper clips the magnet holds in a hanging chain through the cardboard",
+    controlled: [
+      "Same magnet, held the same way (same side facing the cardboard)",
+      "Same size and type of paper clips",
+      "Same cardboard squares",
+      "Clips added one at a time to the bottom of the chain, without swinging"
+    ],
+    comparison: "Zero layers (the paper clips touching the magnet directly) is the control. It shows the magnet's full holding strength.",
+    repeat: "Do 3 trials at every thickness.",
+    procedure: [
+      "Stack 10 cardboard squares and measure their total thickness in millimeters. Divide by 10 to find the thickness of one square. Record it.",
+      "Tape the magnet flat to the underside of a book or tabletop edge so one face points straight down.",
+      "With no cardboard, hang one paper clip from the magnet, then hook more clips onto the bottom of the chain, one at a time. Stop when the chain falls. Record the most clips it held.",
+      "Hold 2 cardboard squares flat against the magnet's face with a strip of tape. Repeat the paper clip chain test.",
+      "Keep adding cardboard (4, 6, 8, 10, 12, 15, and 20 layers), testing each thickness 3 times.",
+      "When the magnet cannot hold even one paper clip, add or remove one layer at a time to find the greatest number of layers that still holds a single clip. This is the maximum distance.",
+      "Convert each number of layers to millimeters (layers × thickness of one square).",
+      "Find the average number of clips held at each distance."
+    ],
+    tables: [
+      {
+        title: "Paper clips held",
+        cols: ["Cardboard layers", "Distance (mm)", "Trial 1 (clips)", "Trial 2 (clips)", "Trial 3 (clips)", "Average (clips)"],
+        rows: ["0", "2", "4", "6", "8", "10", "12", "15", "20"]
+      },
+      {
+        title: "Maximum distance",
+        cols: ["Greatest number of layers that still held 1 clip", "Maximum distance (mm)"],
+        rows: [""]
+      }
+    ],
+    graph: "Line graph: distance (mm) on the x-axis and average paper clips held on the y-axis.",
+    questions: [
+      "How did the number of paper clips held change as the distance increased?",
+      "Did the pull drop by the same amount for each new layer, or did it change faster at some distances than others? Describe the shape of your graph.",
+      "What was the maximum distance at which the magnet still held a paper clip?",
+      "Do you think the cardboard blocked the magnetism, or was it just the distance? How could you test that?",
+      "Why do refrigerator magnets hold one sheet of paper easily but slide off when you add a thick stack?"
+    ],
+    extension: "Repeat the test using plastic spacers or air gaps (using a stand to hold the clips) of the same thickness to see if the material matters, or compare two different magnets.",
+    note: "Paper clips touching each other become weak magnets themselves, which is why a chain forms. Always hook new clips on the same gentle way so the test stays fair."
+  },
+
+  {
+    id: "chalk-weathering",
+    title: "Rock Weathering Simulator",
+    difficulty: "Easy",
+    category: "Earth Science / Weathering",
+    themes: ["earth", "water"],
+    keywords: ["weathering", "erosion", "chalk", "rock", "abrasion", "shaking", "rivers", "mechanical weathering", "mass", "breaking down"],
+    summary: "Shake identical pieces of chalk in jars of water for different amounts of time, dry them, and measure how much mass each piece lost.",
+    time: { active: "1–2 hours", waiting: "2–3 days for the chalk to dry" },
+    supplies: "Sidewalk or school chalk, jars with lids, water, kitchen scale, coffee filters",
+    question: "How does the length of time chalk is shaken in water affect how much of it wears away?",
+    investigating: "Rocks tumbling in rivers and crashing in waves are broken down by rubbing and bumping against each other and against hard surfaces. This is called mechanical weathering, or abrasion. You will use chalk as a soft model rock, shake it in water for different lengths of time, and measure how much mass it loses.",
+    materials: [
+      "1 box of chalk (all the same brand and size; school chalk or sidewalk chalk)",
+      "6 plastic jars or bottles with tight lids, all the same size (about 500 mL)",
+      "Water",
+      "Kitchen scale that measures to 0.1 g (or 1 g if that is what you have)",
+      "Timer or stopwatch",
+      "Coffee filters or paper towels and a strainer",
+      "6 paper plates, labeled",
+      "Masking tape and a marker",
+      "A metronome app (optional, to keep the shaking speed steady)"
+    ],
+    safety: [
+      "Use plastic jars, not glass, so nothing breaks if a jar is dropped.",
+      "Hold the lid tightly while shaking and check that it is closed.",
+      "Chalk dust can bother your eyes and nose. Weigh dry chalk gently and do not blow on it."
+    ],
+    independent: "Shaking time: 0, 1, 2, 4, and 8 minutes",
+    dependent: "Mass lost by each chalk piece after drying, in grams (g) and as a percent of the starting mass",
+    controlled: [
+      "Same brand, size, and starting mass of chalk (break pieces to about the same length)",
+      "Same jar type and amount of water (200 mL)",
+      "Same shaking speed and motion (for example, 2 shakes per second with a metronome)",
+      "Same soaking time for every piece (all pieces sit in water for 8 minutes total)",
+      "Same drying place and drying time"
+    ],
+    comparison: "A chalk piece that soaks in water for the same total time but is never shaken (0 minutes). It shows how much chalk is lost just from getting wet, without abrasion.",
+    repeat: "Test 3 pieces at each shaking time (a full test uses 15 pieces). If time is short, test one set of 5 first, then repeat it twice more.",
+    procedure: [
+      "Break chalk sticks so each piece is about 4 cm long. Label a paper plate for each piece.",
+      "Weigh each dry piece and record its starting mass.",
+      "Pour 200 mL of water into each jar and label the jars 0, 1, 2, 4, and 8 minutes.",
+      "Drop one chalk piece into each jar at the same time, close the lids, and start the timer.",
+      "Shake the 8-minute jar for the whole 8 minutes. Start shaking the 4-minute jar when 4 minutes are left, the 2-minute jar when 2 minutes are left, and the 1-minute jar for the last minute. A partner can help so every jar is shaken the same way. The 0-minute jar just sits.",
+      "When 8 minutes are up, pour each jar through a strainer and gently lift out the largest chalk piece. Put it on its labeled plate.",
+      "Let all the pieces dry indoors for 2–3 days, until their mass stops changing between two weighings a day apart.",
+      "Weigh each dry piece. Subtract to find the mass lost, then divide by the starting mass and multiply by 100 to find the percent lost.",
+      "Repeat with new chalk pieces until each shaking time has 3 trials. Find the averages."
+    ],
+    tables: [
+      {
+        title: "Chalk mass",
+        cols: ["Shaking time (min) & trial", "Starting mass (g)", "Dry mass after (g)", "Mass lost (g)", "Percent lost (%)"],
+        rows: ["0 – trial 1", "0 – trial 2", "0 – trial 3", "1 – trial 1", "1 – trial 2", "1 – trial 3", "2 – trial 1", "2 – trial 2", "2 – trial 3", "4 – trial 1", "4 – trial 2", "4 – trial 3", "8 – trial 1", "8 – trial 2", "8 – trial 3"]
+      },
+      {
+        title: "Averages",
+        cols: ["Shaking time (min)", "Average percent lost (%)"],
+        rows: ["0", "1", "2", "4", "8"]
+      }
+    ],
+    graph: "Line graph: shaking time (min) on the x-axis and average percent of mass lost (%) on the y-axis.",
+    questions: [
+      "How did the amount of chalk lost change as the shaking time increased?",
+      "How much did the unshaken control piece lose? What caused that loss?",
+      "Look at the shape of the pieces. How did their corners and edges change with more shaking?",
+      "Why did you need to dry the chalk completely before weighing it?",
+      "How is shaking chalk in a jar like what happens to rocks in a fast river or on a beach? How is it different?"
+    ],
+    extension: "Add a spoonful of small gravel to each jar and compare the mass lost with and without the gravel, or compare chalk with a harder material such as sugar cubes or soft rocks you collect.",
+    note: "Chalk is a simplified model. It is much softer than most natural rock, so it wears away in minutes instead of over long periods of time. Real rocks also break down from ice, plant roots, and chemical changes."
+  },
+
+  {
+    id: "cup-telephone-strings",
+    title: "Cup Telephone Challenge",
+    difficulty: "Easy",
+    category: "Physics / Sound",
+    themes: ["sound", "materials"],
+    keywords: ["cup telephone", "string phone", "sound", "vibration", "string", "fishing line", "yarn", "communication", "listening", "waves"],
+    summary: "Build cup telephones with different kinds of string and test what percent of a word list your partner hears correctly through each one.",
+    time: { active: "About 45 minutes", waiting: "None" },
+    supplies: "Paper cups, 3–4 kinds of string, paper clips, measuring tape, word cards",
+    question: "Which string material carries sound best in a cup telephone?",
+    investigating: "When you talk into a cup, your voice makes the bottom of the cup vibrate. A tight string carries those vibrations to the other cup, which vibrates the air near your partner's ear. You will build identical cup telephones with different strings and test how many words a listener understands through each one.",
+    materials: [
+      "8 identical paper cups (not waxed or foam)",
+      "4 kinds of string, each cut 6 m long: cotton string, yarn, fishing line, and dental floss",
+      "8 paper clips",
+      "A sharp pencil or pushpin (adult help)",
+      "Measuring tape",
+      "Two lists of 20 short words that are not related to each other, written on cards (make several different lists)",
+      "Earplug or cotton ball for the listener's other ear",
+      "A partner and a quiet hallway or yard"
+    ],
+    safety: [
+      "An adult should poke the holes in the cups.",
+      "Keep strings out of walkways so no one trips, and never wrap string around a neck or hand.",
+      "Fishing line can cut fingers when pulled tight. Hold the cups, not the line."
+    ],
+    independent: "String material: cotton string, yarn, fishing line, dental floss",
+    dependent: "Percent of words the listener understands correctly (words correct ÷ 20 × 100)",
+    controlled: [
+      "String length (6 m between the cups)",
+      "String tension (pulled straight and tight, not touching anything)",
+      "Same type of cup, hole size, and paper clip knot",
+      "Same speaker, speaking at a soft, steady whisper",
+      "Same listener, with one ear covered",
+      "Same number and kind of words, with a new word list each trial"
+    ],
+    comparison: "A trial with no string at all: the speaker whispers into an empty cup from the same 6 m distance. This shows how much the listener can hear through the air alone.",
+    repeat: "Do 3 trials with each string, using a different word list each time.",
+    procedure: [
+      "Have an adult poke a small hole in the center of the bottom of each cup.",
+      "For each string, thread one end through a cup from the outside and tie it to a paper clip inside so it cannot pull out. Do the same at the other end with a second cup.",
+      "Label each telephone with its string type.",
+      "Stand 6 m apart, measured with the tape. Pull the string straight and tight so it does not touch anything.",
+      "The listener holds the cup over one ear and covers the other ear. The speaker whispers one word every 3 seconds from a word list while the listener writes down each word they hear.",
+      "Count how many words the listener wrote correctly and calculate the percent.",
+      "Repeat with a new word list for 3 trials with each string. Test the strings in a mixed order.",
+      "Do the no-string comparison trials with the same distance and whisper.",
+      "Find the average percent correct for each string."
+    ],
+    tables: [
+      {
+        title: "Words understood (out of 20)",
+        cols: ["String", "Trial 1 (words)", "Trial 2 (words)", "Trial 3 (words)", "Average (words)", "Average percent correct (%)"],
+        rows: ["Cotton string", "Yarn", "Fishing line", "Dental floss", "No string (comparison)"]
+      }
+    ],
+    graph: "Bar graph: string material on the x-axis and average percent correct (%) on the y-axis.",
+    questions: [
+      "Which string carried the sound best? Which carried it worst?",
+      "How did the cup telephones compare with whispering through the air alone?",
+      "What did you notice about how stretchy or fuzzy each string was? How might that affect the vibrations?",
+      "What happened if someone pinched the string or let it touch something? Why?",
+      "What made this test hard to keep fair, and how did you deal with it?"
+    ],
+    extension: "Use the best string and test how length (2 m, 6 m, 10 m) or tension (loose, medium, tight) affects how many words get through.",
+    note: "People speak at slightly different volumes even when they try not to. Whispering, using the same speaker, and mixing the order of the strings all help reduce that problem."
+  },
+
+  {
+    id: "sundial-shadows",
+    title: "Build Your Own Sundial",
+    difficulty: "Easy",
+    category: "Earth and Space Science / Sun and Shadows",
+    themes: ["earth", "light"],
+    keywords: ["sundial", "shadow", "sun", "earth rotation", "time", "gnomon", "compass", "direction", "noon", "astronomy", "day"],
+    summary: "Build a simple sundial, then measure how the length and direction of its shadow change every hour throughout one sunny day.",
+    time: { active: "About 1 hour total, spread over the day", waiting: "One sunny day (about 9 a.m. to 3 p.m.)" },
+    supplies: "Stiff cardboard or a board, pencil or dowel, clay, ruler, compass, protractor",
+    question: "How do the length and direction of a sundial's shadow change during one day?",
+    investigating: "As Earth spins, the Sun appears to move across the sky from east to west. A stick's shadow points away from the Sun, so the shadow swings around and changes length as the day goes on. You will build a sundial, mark the tip of the shadow every hour, and measure its length and direction.",
+    materials: [
+      "A stiff square of cardboard or thin board, about 40 cm × 40 cm",
+      "A straight pencil or wooden dowel, exactly 10 cm tall when standing (the gnomon)",
+      "Modeling clay to hold the gnomon straight up",
+      "A compass (or a compass app) to find north",
+      "Ruler, protractor, and a fine marker",
+      "Small stones or tape to keep the board from moving",
+      "A flat, sunny spot that will not be shaded during the day",
+      "A watch or clock"
+    ],
+    safety: [
+      "Never look directly at the Sun, even for a second, and never look at it through anything.",
+      "Wear sunscreen and a hat, and drink water if you are outside for a long time.",
+      "Choose a safe spot away from traffic."
+    ],
+    independent: "Time of day (every hour from about 9:00 a.m. to 3:00 p.m.)",
+    dependent: "Shadow length (cm) and shadow direction (degrees from north)",
+    controlled: [
+      "Same gnomon height (10 cm) standing straight up",
+      "Board level and in the same position all day (tape its corners down)",
+      "Same way of marking the very tip of the shadow",
+      "Same location"
+    ],
+    comparison: "No separate control group is needed. Each hour is compared with the others. Your first reading at 9:00 a.m. is the starting point.",
+    repeat: "Mark the shadow every hour. If you can, repeat on a second sunny day within a week, or take readings every 30 minutes for more data.",
+    procedure: [
+      "Push the gnomon into a ball of clay in the center of the board. Use the protractor to check that it stands straight up (90°). Measure its height (10 cm).",
+      "Use the compass to draw a straight line from the gnomon toward north. Label it N. Label E, S, and W too.",
+      "Set the board on a flat, sunny spot early in the day. Turn it so the N line points north. Tape or weight the corners so it cannot move.",
+      "At the first reading, mark a dot at the very tip of the shadow and write the time beside it.",
+      "Measure the shadow length from the base of the gnomon to the dot. Use the protractor at the base to measure the shadow's direction in degrees from the N line, going clockwise.",
+      "Repeat every hour until about 3:00 p.m. Do not move the board between readings.",
+      "Connect the dots with a smooth line and draw a straight line from the gnomon to each dot.",
+      "Find the time when the shadow was shortest and the direction it pointed then."
+    ],
+    tables: [
+      {
+        title: "Shadow measurements",
+        cols: ["Clock time", "Shadow length (cm)", "Shadow direction (degrees from north)", "Notes (clouds, etc.)"],
+        rows: ["9:00 a.m.", "10:00 a.m.", "11:00 a.m.", "12:00 p.m.", "1:00 p.m.", "2:00 p.m.", "3:00 p.m."]
+      }
+    ],
+    graph: "Line graph: time of day on the x-axis and shadow length (cm) on the y-axis. Optional: a second line graph of shadow direction (degrees) vs. time.",
+    questions: [
+      "When was the shadow the shortest? Was that exactly 12:00 p.m. by the clock?",
+      "In which direction did the shadow point at its shortest? Why does it point that way?",
+      "Did the shadow move the same number of degrees every hour? What does that tell you about how the Sun appears to move?",
+      "What is actually moving: the Sun or Earth? Explain using your data.",
+      "Could your sundial tell time accurately on another day of the year? What might change?"
+    ],
+    extension: "Repeat the readings a month later at the same times and compare the shadow lengths, or use your hourly lines to label your board as a working sundial.",
+    note: "The shortest shadow happens at solar noon, when the Sun is highest. Solar noon is often not 12:00 on a clock because of time zones and daylight saving time."
+  },
+
+  {
+    id: "ramp-friction-angle",
+    title: "The Amazing Friction Test",
+    difficulty: "Easy",
+    category: "Physics / Friction",
+    themes: ["motion", "materials"],
+    keywords: ["friction", "static friction", "ramp", "angle", "slide", "surface", "sandpaper", "felt", "incline", "slip"],
+    summary: "Cover a ramp with different surfaces and slowly raise it to find the angle at which the same block starts to slide.",
+    time: { active: "About 45 minutes", waiting: "None" },
+    supplies: "Smooth board, books, protractor or ruler, small block, 4 surface materials",
+    question: "How does the type of surface affect the angle at which an object begins to slide down a ramp?",
+    investigating: "Friction is a force that resists sliding between two surfaces. Before an object starts to move, static friction holds it in place. The steeper a ramp gets, the harder gravity pulls the object down the slope. You will find the angle where gravity finally wins on each surface. A higher angle means more friction.",
+    materials: [
+      "A smooth, flat board about 60 cm long (a shelf board or a stiff clipboard)",
+      "4 surface materials big enough to cover the board: sandpaper, felt or cloth, wax paper, and aluminum foil",
+      "Tape (or binder clips) to attach each surface",
+      "A small wooden block or a sturdy closed box (the same object for every test)",
+      "A protractor, or a phone angle-measuring app",
+      "A ruler or meter stick",
+      "A stack of thin books or a jar to raise the ramp slowly"
+    ],
+    safety: [
+      "Keep fingers out from under the ramp when lowering it.",
+      "Work on a table or the floor where the block cannot fall far."
+    ],
+    independent: "Ramp surface: bare board, sandpaper, felt, wax paper, aluminum foil",
+    dependent: "Ramp angle (degrees) at which the block begins to slide",
+    controlled: [
+      "Same block, placed on the same face, at the same spot on the ramp",
+      "Same ramp board and ramp length",
+      "Raising the ramp slowly and steadily every time",
+      "Surfaces clean and attached flat with no wrinkles"
+    ],
+    comparison: "The bare board with no covering is the baseline. Compare each covered surface to it.",
+    repeat: "Do 5 trials on each surface.",
+    procedure: [
+      "Lay the board flat on a table. Tape the first surface material smoothly over the board.",
+      "Place the block on the ramp, 10 cm from the top end, always on the same face.",
+      "Slowly lift the top end of the board while the bottom end stays on the table. Raise it gradually so the angle increases a little at a time.",
+      "Stop the moment the block starts to slide. Hold the board still at that position.",
+      "Measure the angle with the protractor or angle app. If you do not have one, measure the height of the raised end and the length of the board along the table and record both.",
+      "Lower the board, put the block back at its starting spot, and repeat for 5 trials.",
+      "Change to the next surface and repeat. Test the bare board too.",
+      "Find the average sliding angle for each surface."
+    ],
+    tables: [
+      {
+        title: "Sliding angles",
+        cols: ["Surface", "Trial 1 (°)", "Trial 2 (°)", "Trial 3 (°)", "Trial 4 (°)", "Trial 5 (°)", "Average (°)"],
+        rows: ["Bare board", "Sandpaper", "Felt", "Wax paper", "Aluminum foil"]
+      }
+    ],
+    graph: "Bar graph: surface type on the x-axis and average sliding angle (°) on the y-axis.",
+    questions: [
+      "Which surface needed the steepest angle before the block slid? Which needed the smallest angle?",
+      "What does a larger sliding angle tell you about the friction between the block and that surface?",
+      "Were your 5 trials for each surface close together? What might have caused differences?",
+      "Once the block started sliding, did it slow down, keep the same speed, or speed up? What does that suggest about friction while sliding compared with friction before sliding?",
+      "Where would someone want high friction in real life? Where would they want low friction?"
+    ],
+    extension: "Keep the surface the same and test blocks covered with different materials (rubber, cloth, plastic), or add weight to the block to see if the sliding angle changes.",
+    note: "Scientists compare friction using a number called the coefficient of static friction. You can calculate it from your angle: it equals the tangent of the sliding angle (use the tan button on a calculator). On the table, it also equals the raised height ÷ the horizontal distance along the table."
+  },
+
+  {
+    id: "floating-egg-salt",
+    title: "The Floating Egg Experiment",
+    difficulty: "Easy",
+    category: "Chemistry / Density",
+    themes: ["chemistry", "water"],
+    keywords: ["egg", "float", "salt water", "density", "buoyancy", "salt", "concentration", "sink", "solution", "dissolve"],
+    summary: "Stir measured amounts of salt into water and find out how salty the water must be before a raw egg floats.",
+    time: { active: "About 30 minutes", waiting: "None" },
+    supplies: "Raw eggs, tall clear glass, salt, measuring spoons, kitchen scale, spoon",
+    question: "How much salt must be dissolved in water to make a raw egg float?",
+    investigating: "An object sinks if it is denser than the liquid around it and floats if it is less dense. A fresh egg is a little denser than tap water, so it sinks. Dissolving salt makes water denser. You will add salt in measured amounts and record the concentration at which the egg rises off the bottom and floats.",
+    materials: [
+      "3 raw eggs from the same carton",
+      "A tall, clear glass or jar that holds at least 600 mL",
+      "Measuring cup or graduated cylinder",
+      "Water (room temperature)",
+      "Table salt (about 150 g)",
+      "Kitchen scale that measures in grams (or measuring spoons)",
+      "A long spoon for stirring",
+      "Paper towels"
+    ],
+    safety: [
+      "Raw eggs can carry germs. Wash your hands with soap after touching them and wipe up any spills.",
+      "Do not eat the eggs used in this experiment.",
+      "Handle the eggs gently with a spoon so they do not crack."
+    ],
+    independent: "Amount of salt dissolved in 500 mL of water (added 10 g at a time)",
+    dependent: "Egg position: sinks and lies flat, tilts or stands up on the bottom, hovers in the middle, or floats at the top",
+    controlled: [
+      "Same volume of water (500 mL) at room temperature",
+      "Same glass",
+      "Same kind of salt, fully dissolved before each check",
+      "Eggs from the same carton",
+      "Same way of lowering the egg in with a spoon"
+    ],
+    comparison: "Fresh water with no salt is the control. Record what the egg does in plain water first.",
+    repeat: "Test 3 different eggs, each in a fresh glass of water.",
+    procedure: [
+      "Measure 500 mL of room-temperature water into the glass.",
+      "Gently lower an egg into the plain water with a spoon. Record its position. This is the control.",
+      "Lift the egg out with the spoon and set it on a paper towel.",
+      "Weigh 10 g of salt, add it to the water, and stir until you cannot see any grains.",
+      "Lower the egg back in and wait 10 seconds. Record its position using the four position words.",
+      "Keep adding 10 g of salt at a time, stirring and checking the egg after each addition, until the egg floats at the top.",
+      "Record the total salt added when the egg first rose off the bottom and when it first floated at the top.",
+      "Calculate the concentration: grams of salt ÷ 500 mL × 100 = grams of salt per 100 mL of water.",
+      "Repeat with the other two eggs in fresh water."
+    ],
+    tables: [
+      {
+        title: "Egg position as salt is added",
+        cols: ["Total salt added (g)", "Egg 1 position", "Egg 2 position", "Egg 3 position"],
+        rows: ["0 (control)", "10", "20", "30", "40", "50", "60", "70", "80", "90", "100"]
+      },
+      {
+        title: "Salt needed to float",
+        cols: ["Egg", "Salt when it first rose off the bottom (g)", "Salt when it floated at the top (g)", "Concentration to float (g per 100 mL)"],
+        rows: ["1", "2", "3", "Average"]
+      }
+    ],
+    graph: "Bar graph: egg number on the x-axis and concentration needed to float (g per 100 mL) on the y-axis, with a bar for the average.",
+    questions: [
+      "How much salt did it take to make the eggs float on average?",
+      "Did all three eggs float at the same concentration? What could explain any differences?",
+      "What happened between sinking and floating? Why might an egg hover in the middle for a while?",
+      "Why does adding salt change whether the egg floats, even though the egg did not change?",
+      "Why do people float more easily in the ocean than in a swimming pool?"
+    ],
+    extension: "Compare an egg from a fresh carton with an older egg, or try sugar instead of salt and compare the amounts needed.",
+    note: "An egg's density changes slightly as it ages because a small air pocket inside grows larger. That is why eggs from the same carton are used, and why your values may differ from a classmate's."
+  },
+
+  {
+    id: "sunscreen-uv-beads",
+    title: "Sunscreen vs. UV Radiation",
+    difficulty: "Easy",
+    category: "Physics / Light and Radiation",
+    themes: ["light", "chemistry"],
+    keywords: ["sunscreen", "uv", "ultraviolet", "uv beads", "spf", "sun", "radiation", "skin", "protection", "color change"],
+    summary: "Spread different sunscreens on clear plastic over UV-sensitive beads, set them in the sun, and rate how much each bead changes color.",
+    time: { active: "About 45 minutes", waiting: "None" },
+    supplies: "UV-sensitive beads, clear plastic sheets, 3 sunscreens (different SPF), cotton swabs, sunny day",
+    question: "How well do sunscreens with different SPF ratings block ultraviolet (UV) light from reaching UV-sensitive beads?",
+    investigating: "Sunlight contains ultraviolet (UV) light, which we cannot see but which can burn skin. UV beads are white indoors and turn colorful when UV light hits them. You will cover beads with clear plastic, spread a measured layer of sunscreen on the plastic, and see how much UV gets through by rating each bead's color.",
+    materials: [
+      "UV-sensitive color-changing beads (about 20, all the same color)",
+      "5 clear plastic sheets or zip-top bags (all the same kind), about 10 cm × 10 cm",
+      "3 sunscreens with different SPF ratings (for example, SPF 15, 30, and 50), plus a moisturizing lotion with no SPF if you have one",
+      "Cotton swabs",
+      "Kitchen scale that measures to 0.1 g (or a measuring spoon)",
+      "A sheet of dark paper and a white index card",
+      "Colored pencils to make a color chart",
+      "A timer",
+      "A shady place and a sunny place nearby"
+    ],
+    safety: [
+      "Never look directly at the Sun.",
+      "Check that no one in your group is allergic to the sunscreens. Wash your hands after handling them.",
+      "Wear sunscreen and a hat while you work outside."
+    ],
+    independent: "Barrier over the bead: clear plastic only, lotion with no SPF, SPF 15, SPF 30, SPF 50",
+    dependent: "Bead color after 30 seconds in the sun, rated on a 0–4 color scale (0 = white, 4 = darkest color)",
+    controlled: [
+      "Same kind and color of bead",
+      "Same plastic sheets",
+      "Same amount of sunscreen (0.2 g) spread over the same area (5 cm × 5 cm)",
+      "Same time in the sun (30 seconds) and same time of day",
+      "Same observer rating the colors indoors right away"
+    ],
+    comparison: "A bead under clear plastic with nothing spread on it (untreated). It shows how dark the bead turns when almost all the UV gets through.",
+    repeat: "Test 3 beads for each barrier, using a new sheet or fresh layer each trial.",
+    procedure: [
+      "Make a color chart: put one bead in the sun for 5 seconds, 15 seconds, and 60 seconds and draw its color each time with colored pencils. Label the colors 0 (white) to 4 (darkest).",
+      "Draw a 5 cm × 5 cm square on each plastic sheet with a marker and label the sheets: untreated, no-SPF lotion, SPF 15, SPF 30, SPF 50.",
+      "Weigh 0.2 g of each sunscreen or lotion and spread it evenly over its square with a cotton swab. Leave the untreated sheet bare.",
+      "In the shade, set one white bead on the dark paper under the center of each square.",
+      "Carry the paper and sheets into the sun together and start the timer.",
+      "After 30 seconds, move everything back into the shade and immediately rate each bead using your color chart.",
+      "Let the beads return to white indoors (a few minutes) before reusing them.",
+      "Repeat for 3 trials and find the average rating for each barrier."
+    ],
+    tables: [
+      {
+        title: "Bead color ratings (0–4)",
+        cols: ["Barrier", "Trial 1", "Trial 2", "Trial 3", "Average rating"],
+        rows: ["Clear plastic only (control)", "Lotion with no SPF", "SPF 15", "SPF 30", "SPF 50"]
+      }
+    ],
+    graph: "Bar graph: barrier type on the x-axis and average color rating (0–4) on the y-axis.",
+    questions: [
+      "Which barrier let the most UV light through? Which let the least?",
+      "Did a higher SPF always give a lower color rating? Describe any surprises.",
+      "How did the lotion with no SPF compare with the sunscreens and the untreated plastic?",
+      "Why was it important to use the same amount of sunscreen over the same area?",
+      "What do your results suggest about why people should reapply sunscreen and use enough of it?"
+    ],
+    extension: "Test whether sunscreen blocks less UV after it is rubbed with a damp cloth (like after swimming), or compare a cloudy day with a sunny day.",
+    note: "This is a simplified comparison, not a real SPF test. Real SPF ratings are measured on human skin under laboratory conditions. UV beads also reach their darkest color quickly, so small differences between strong sunscreens may not show up."
+  },
+
+  {
+    id: "spoon-heat-conduction",
+    title: "The Heat Transfer Challenge",
+    difficulty: "Easy",
+    category: "Thermal Science / Conduction",
+    themes: ["heat", "materials"],
+    keywords: ["heat", "conduction", "conductor", "insulator", "spoon", "metal", "plastic", "wood", "butter", "melt", "thermal energy"],
+    summary: "Stand metal, plastic, and wooden spoons in warm water and time how long it takes for a dab of butter on each handle to melt.",
+    time: { active: "About 45 minutes", waiting: "None" },
+    supplies: "Metal, plastic, and wooden spoons of similar size, butter, mug, warm water, timer",
+    question: "Which spoon material conducts heat fastest: metal, plastic, or wood?",
+    investigating: "Heat travels from warmer places to cooler places. In solids, it moves by conduction as fast-moving particles bump into their neighbors. Some materials (conductors) pass heat along quickly, and others (insulators) pass it slowly. You will time how long heat takes to travel up each spoon and melt a dab of butter.",
+    materials: [
+      "3 spoons of about the same length: stainless steel, plastic, and wood",
+      "A large heat-safe mug or bowl",
+      "Hot tap water or water warmed by an adult (about 60 °C — hot, not boiling)",
+      "A kitchen thermometer",
+      "Cold butter (or chocolate chips as a substitute)",
+      "A small measuring spoon (1/4 teaspoon) to make equal butter dabs",
+      "A ruler and a marker",
+      "A timer or stopwatch",
+      "A small plate and paper towels"
+    ],
+    safety: [
+      "An adult must heat and pour the water. Never use boiling water.",
+      "Do not touch the metal spoon until it has cooled — it can get hot.",
+      "Set the mug on a stable, flat surface where it cannot be knocked over.",
+      "Check for dairy allergies; use chocolate chips instead of butter if needed."
+    ],
+    independent: "Spoon material: metal, plastic, wood",
+    dependent: "Time (seconds) until the butter dab melts enough to slide",
+    controlled: [
+      "Starting water temperature (about 60 °C, measured each trial)",
+      "Same water depth in the mug",
+      "Butter dabs of equal size placed the same distance above the water (8 cm)",
+      "Spoons of similar length and thickness",
+      "Same room temperature and butter straight from the refrigerator"
+    ],
+    comparison: "A butter dab of the same size on a plate beside the mug. It shows whether the room air alone melts the butter during the test.",
+    repeat: "Do 3 trials. Let the spoons cool to room temperature and use fresh hot water each time.",
+    procedure: [
+      "Use the ruler to mark each spoon handle 8 cm above where the water level will be.",
+      "Place equal-sized dabs of cold butter (a level 1/4 teaspoon rolled into a ball) on each mark. Put one more dab on a plate as the comparison.",
+      "Have an adult fill the mug with hot water to the same depth each trial. Measure and record the water temperature.",
+      "Stand all three spoons in the mug at the same time so their bowls are under water. Start the timer.",
+      "Watch closely. Record the time when each butter dab slides or melts completely. If a dab has not melted after 15 minutes, record \"more than 900 s.\"",
+      "Remove the spoons carefully. Let them cool, and wipe them clean.",
+      "Repeat for 3 trials with fresh hot water and new butter dabs.",
+      "Find the average melting time for each spoon."
+    ],
+    tables: [
+      {
+        title: "Butter melting times",
+        cols: ["Spoon material", "Water start temp (°C)", "Trial 1 (s)", "Trial 2 (s)", "Trial 3 (s)", "Average (s)"],
+        rows: ["Metal", "Plastic", "Wood", "Plate (comparison)"]
+      }
+    ],
+    graph: "Bar graph: spoon material on the x-axis and average melting time (s) on the y-axis.",
+    questions: [
+      "Which spoon melted its butter first? Which was slowest?",
+      "Which materials are good conductors and which are good insulators, based on your data?",
+      "Did the butter on the plate melt? How does that help you trust your results?",
+      "Why do you think many cooking pots have metal bodies but plastic or wooden handles?",
+      "What else could have affected your results, such as spoon thickness or water cooling down?"
+    ],
+    extension: "Compare spoons made of different metals (stainless steel, aluminum, copper or silver-plated) to see whether all metals conduct heat at the same rate.",
+    note: "Stainless steel conducts heat more slowly than many other metals, such as aluminum or copper. Your results apply to your exact spoons, which may also differ in thickness."
+  },
+
+  {
+    id: "shock-absorber-clay",
+    title: "The Ultimate Shock Absorber",
+    difficulty: "Easy",
+    category: "Engineering / Impact and Energy",
+    themes: ["engineering", "materials", "motion"],
+    keywords: ["shock absorber", "cushion", "impact", "clay", "drop", "bubble wrap", "foam", "packaging", "energy", "deformation", "padding"],
+    summary: "Drop identical clay balls onto different cushioning materials from the same height and measure how much each ball flattens.",
+    time: { active: "About 1 hour", waiting: "None" },
+    supplies: "Modeling clay, kitchen scale, meter stick, ruler, 4–5 cushioning materials",
+    question: "Which cushioning material best protects an object from the force of an impact?",
+    investigating: "When a falling object stops suddenly, a large force acts on it. Cushioning materials make the stop happen more gradually, which lowers that force. Soft modeling clay keeps a dent showing how hard it hit. You will drop identical clay balls onto different materials and measure the size of each flattened spot.",
+    materials: [
+      "Modeling clay that does not dry out (about 150 g)",
+      "Kitchen scale that measures in grams",
+      "Meter stick and tape",
+      "A ruler that measures millimeters",
+      "Cushioning materials cut to 15 cm × 15 cm: bubble wrap, a kitchen sponge, a folded towel (4 layers), craft foam, and a layer of cotton balls",
+      "A hard floor or a cutting board (for the no-cushion comparison)",
+      "Plastic wrap (to keep the clay clean)",
+      "Notebook"
+    ],
+    safety: [
+      "Drop the clay from a stable position. Do not stand on chairs to drop it.",
+      "Keep the drop area clear so no one gets hit or trips.",
+      "Wash your hands after handling modeling clay."
+    ],
+    independent: "Cushioning material: none (hard floor), bubble wrap, sponge, folded towel, craft foam, cotton balls",
+    dependent: "Width of the flattened spot on the clay ball, in millimeters (mm)",
+    controlled: [
+      "Clay ball mass (20 g) and shape (rolled into a smooth ball)",
+      "Drop height (1 m, measured from the bottom of the ball)",
+      "Dropped, not thrown, with the same release",
+      "Same thickness and size of each material",
+      "Same hard floor under each material"
+    ],
+    comparison: "Dropping the clay ball directly onto the hard floor with no cushion. It shows the most flattening.",
+    repeat: "Do 3 drops onto each material, rolling a fresh 20 g ball for each drop.",
+    procedure: [
+      "Weigh 20 g of clay and roll it into a smooth, round ball. Measure its starting width (diameter) in millimeters.",
+      "Tape the meter stick to a wall or table leg so you can see the 1 m mark clearly.",
+      "Place the first material on the hard floor below the meter stick. Lay a small square of plastic wrap on top so the clay does not stick.",
+      "Hold the clay ball so its bottom is level with the 1 m mark. Let go without pushing.",
+      "Pick up the ball carefully without squeezing it. Measure the width of the flat spot in millimeters.",
+      "Roll a new 20 g ball for every drop (or re-roll the same clay into a perfect ball and check its mass).",
+      "Repeat for 3 drops on each material, testing the materials in a mixed order.",
+      "Do 3 drops onto the hard floor with no cushion.",
+      "Find the average flat-spot width for each material."
+    ],
+    tables: [
+      {
+        title: "Flat spot widths",
+        cols: ["Cushion material", "Trial 1 (mm)", "Trial 2 (mm)", "Trial 3 (mm)", "Average (mm)"],
+        rows: ["None (hard floor)", "Bubble wrap", "Sponge", "Folded towel", "Craft foam", "Cotton balls"]
+      }
+    ],
+    graph: "Bar graph: cushioning material on the x-axis and average flat-spot width (mm) on the y-axis.",
+    questions: [
+      "Which material protected the clay ball best? Which protected it least?",
+      "How much did each material reduce the flattening compared with the hard floor?",
+      "What did the best materials have in common? Think about how they squished or gave way on impact.",
+      "Why was it important to use a fresh, round clay ball for every drop?",
+      "Where are cushioning materials used to protect people or products in real life?"
+    ],
+    extension: "Test your best material at several thicknesses (1, 2, and 4 layers), or design a combination cushion that protects the clay even better.",
+    note: "A smaller flat spot means a gentler stop. Cushions work by spreading the stop over a longer time and distance, which lowers the force on the falling object."
+  },
+
+  {
+    id: "soil-pore-space",
+    title: "The Invisible Air in Soil",
+    difficulty: "Easy",
+    category: "Earth Science / Soil",
+    themes: ["earth", "water"],
+    keywords: ["soil", "porosity", "pore space", "gravel", "sand", "air", "water", "groundwater", "particles", "spaces"],
+    summary: "Fill cups with equal volumes of gravel, sand, and other materials and measure how much water it takes to fill the hidden spaces between the grains.",
+    time: { active: "About 45 minutes", waiting: "None" },
+    supplies: "Clear cups, gravel, sand, potting soil, dried beans, measuring cup or graduated cylinder",
+    question: "Which material has the most open space (porosity) between its grains: gravel, sand, potting soil, or dried beans?",
+    investigating: "Soil and gravel look solid, but there are tiny spaces filled with air between the grains. These spaces are called pores, and the percent of space they take up is called porosity. Pores hold water and air that plant roots need. You will measure how much water fills the pores in equal volumes of different materials.",
+    materials: [
+      "5 clear plastic cups, all the same size",
+      "A measuring cup or graduated cylinder (marked in mL)",
+      "Dry gravel or aquarium pebbles",
+      "Dry sand",
+      "Dry potting soil",
+      "Dried beans or marbles (a large-grain comparison)",
+      "Water",
+      "A permanent marker and a spoon",
+      "Paper towels and a tray to work on"
+    ],
+    safety: [
+      "Wash your hands after handling soil.",
+      "Work on a tray and wipe up spills so no one slips.",
+      "Do not eat the dried beans."
+    ],
+    independent: "Type of material: gravel, sand, potting soil, dried beans",
+    dependent: "Volume of water needed to fill the spaces in 200 mL of material, in mL, and porosity as a percent",
+    controlled: [
+      "Same volume of material in each cup (200 mL, filled to a line)",
+      "Material completely dry at the start",
+      "Material gently tapped down the same way (tap the cup 5 times on the table)",
+      "Water poured slowly until it just reaches the top of the material",
+      "Same type of cup"
+    ],
+    comparison: "An empty cup filled with water to the 200 mL line. It shows the volume of the cup with no material in it (100% open space).",
+    repeat: "Do 3 trials for each material using fresh, dry material each time.",
+    procedure: [
+      "Use the measuring cup to pour 200 mL of water into one cup. Mark the water line on the outside and use it as a guide to mark the same line on all five cups. Empty and dry the cups.",
+      "Fill a cup to the line with gravel. Tap it on the table 5 times and add more gravel if needed so the top is level with the line.",
+      "Measure 200 mL of water in the graduated cylinder.",
+      "Slowly pour water into the gravel until the water just reaches the top surface of the gravel. Pour slowly so air bubbles can escape.",
+      "Read how much water is left in the cylinder. Subtract from 200 mL to find the volume of water you poured in. Record it.",
+      "Calculate porosity: water poured in ÷ 200 mL × 100 = percent open space.",
+      "Repeat with sand, potting soil, and dried beans.",
+      "Repeat the whole test 3 times with fresh, dry material and find the averages."
+    ],
+    tables: [
+      {
+        title: "Water needed to fill the spaces (200 mL of material)",
+        cols: ["Material", "Trial 1 (mL)", "Trial 2 (mL)", "Trial 3 (mL)", "Average (mL)", "Porosity (%)"],
+        rows: ["Gravel", "Sand", "Potting soil", "Dried beans", "Empty cup (comparison)"]
+      }
+    ],
+    graph: "Bar graph: material on the x-axis and average porosity (%) on the y-axis.",
+    questions: [
+      "Which material had the highest porosity? Which had the lowest?",
+      "Did the materials with bigger grains always have more open space? Use your data to explain.",
+      "Some air bubbles may have stayed trapped between grains. Would that make your porosity too high or too low? Why?",
+      "Potting soil and beans can soak up water into the grains themselves. How could that affect your measurement?",
+      "Why is porosity important for plants, wells, and preventing floods?"
+    ],
+    extension: "Mix gravel and sand together in equal amounts and measure the porosity of the mixture. Predict first whether it will be higher or lower than each material alone.",
+    note: "This method gives an estimate. Trapped air bubbles make porosity look lower than it really is, and materials that absorb water (such as potting soil and beans) can make it look higher. Pouring slowly and testing quickly help reduce both problems."
+  },
+
+  {
+    id: "shadow-size-distance",
+    title: "The Shadow Size Experiment",
+    difficulty: "Easy",
+    category: "Physics / Light and Shadows",
+    themes: ["light"],
+    keywords: ["shadow", "light", "flashlight", "distance", "size", "screen", "straight lines", "geometry", "projection", "optics"],
+    summary: "Move a cardboard shape between a flashlight and a wall and measure how the shadow's height and width change with distance.",
+    time: { active: "About 30 minutes", waiting: "None" },
+    supplies: "Flashlight, cardboard cutout, meter stick or tape measure, wall or poster board, tape",
+    question: "How does the distance between an object and a light source affect the size of the object's shadow?",
+    investigating: "Light travels in straight lines. An object blocks some of those lines and makes a shadow on the screen behind it. You will keep the flashlight and the screen in the same places and move a cardboard shape between them, measuring how the shadow's size changes.",
+    materials: [
+      "A small, bright flashlight (an LED with a single small bulb works best)",
+      "A cardboard shape exactly 10 cm tall and 6 cm wide (a rectangle or simple figure)",
+      "A craft stick and clay to stand the shape upright",
+      "A white wall or poster board taped upright for a screen",
+      "A meter stick or tape measure taped to the table",
+      "Books or a box to hold the flashlight steady",
+      "A ruler and a pencil",
+      "A dark room"
+    ],
+    safety: [
+      "Do not shine the flashlight into anyone's eyes.",
+      "Move carefully in the dark room, and keep cords and books out of walkways."
+    ],
+    independent: "Distance from the flashlight to the cardboard shape (20, 30, 40, 50, 60, 70, and 80 cm)",
+    dependent: "Shadow height and width on the screen, in centimeters (cm)",
+    controlled: [
+      "Flashlight-to-screen distance stays 100 cm",
+      "Same flashlight, height, and battery",
+      "Same cardboard shape, kept facing the light straight on",
+      "Shape centered on the beam at the same height",
+      "Same dark room"
+    ],
+    comparison: "The real size of the shape (10 cm × 6 cm). Compare each shadow to it.",
+    repeat: "Measure the shadow 3 times at each distance (move the shape away and back between measurements).",
+    procedure: [
+      "Tape the meter stick to the table with its 0 mark at the flashlight lens. Set the screen 100 cm away.",
+      "Set the flashlight on books so its beam points straight at the center of the screen. Turn off the room lights.",
+      "Stand the cardboard shape on its stick in clay. Place it 20 cm from the flashlight, centered in the beam and facing the light.",
+      "Trace the top, bottom, and sides of the shadow lightly on the screen (or have a partner hold a ruler against it). Measure and record the height and width.",
+      "Move the shape away and back to 20 cm, then measure again. Repeat for 3 measurements.",
+      "Repeat at 30, 40, 50, 60, 70, and 80 cm.",
+      "Find the average shadow height and width at each distance.",
+      "Write down how blurry or sharp the shadow edges looked at each distance."
+    ],
+    tables: [
+      {
+        title: "Shadow size",
+        cols: ["Light-to-object distance (cm)", "Height 1 (cm)", "Height 2 (cm)", "Height 3 (cm)", "Average height (cm)", "Average width (cm)", "Edges (sharp or blurry)"],
+        rows: ["20", "30", "40", "50", "60", "70", "80"]
+      }
+    ],
+    graph: "Line graph: light-to-object distance (cm) on the x-axis and average shadow height (cm) on the y-axis. Add a second line for width.",
+    questions: [
+      "How did the shadow's size change as the shape moved away from the flashlight and closer to the screen?",
+      "Did the size change by the same amount every 10 cm? Describe the shape of your graph.",
+      "At which distance was the shadow closest to the shape's real size?",
+      "How did the sharpness of the shadow's edges change? Why might that happen?",
+      "Draw a diagram with straight lines from the flashlight past the top and bottom of the shape to the screen. How does your diagram explain your data?"
+    ],
+    extension: "Multiply the average shadow height by the light-to-object distance for each row. Is the result about the same each time? Use your answer to predict the shadow size at 90 cm, then test your prediction.",
+    note: "A flashlight with a large lens or several LEDs makes blurry shadow edges, which makes measuring harder. Measure to the middle of any fuzzy edge and do it the same way every time."
+  },
+
+  {
+    id: "lung-model",
+    title: "Build a Working Human Lung",
+    difficulty: "Medium",
+    category: "Human Body / Respiratory System",
+    themes: ["biology", "engineering"],
+    keywords: ["lung", "lungs", "breathing", "diaphragm", "respiratory system", "balloon", "air pressure", "human body", "anatomy", "model", "inhale"],
+    summary: "Build a bottle-and-balloon model of the chest and measure how far the balloon lungs inflate when you pull the rubber diaphragm down different distances.",
+    time: { active: "About 2 hours (including building)", waiting: "None" },
+    supplies: "Plastic bottle, 3 balloons, straws or Y-connector, clay, large balloon or rubber glove, ruler",
+    question: "How does the distance the diaphragm moves affect how much the model lungs inflate?",
+    investigating: "When you breathe in, your diaphragm (a dome-shaped muscle under your lungs) tightens and moves down. This makes more space in your chest, so the air pressure inside drops and outside air rushes into your lungs. You will build a model chest and measure how much the balloon lungs grow when the rubber diaphragm is pulled down different distances.",
+    materials: [
+      "A clear, smooth-sided plastic bottle (1–2 L) with the bottom cut off (adult help)",
+      "2 small balloons (the lungs) — use latex-free balloons if anyone has a latex allergy",
+      "1 large balloon or a piece cut from a rubber glove (the diaphragm)",
+      "A Y-shaped tube connector, or 3 flexible straws joined with tape (the windpipe and bronchi)",
+      "Modeling clay (to seal the bottle's neck around the tube)",
+      "Rubber bands and strong tape",
+      "A short piece of string and a small bead or button (a pull handle for the diaphragm)",
+      "A ruler, a strip of grid paper (1 cm squares), and a permanent marker",
+      "A phone camera (optional, to photograph the balloons)"
+    ],
+    safety: [
+      "An adult should cut the bottle. Cover the cut edge with tape so it is not sharp.",
+      "Check for latex allergies before using balloons or gloves.",
+      "Do not put the tubes in your mouth after others have used them."
+    ],
+    independent: "Distance the diaphragm is pulled down: 0, 1, 2, 3, and 4 cm",
+    dependent: "Width of each balloon lung, in centimeters (measured against grid paper)",
+    controlled: [
+      "Same bottle model, balloons, and diaphragm",
+      "Airtight seal at the neck (check the clay before each trial)",
+      "Diaphragm pulled straight down from its center",
+      "Measurement taken from the same viewing spot, level with the balloons",
+      "Balloons stretched the same way before the test"
+    ],
+    comparison: "A trial with a small hole poked in the side of the bottle (taped shut again afterward). With a leak, the air pressure inside cannot drop, so this shows what happens without an airtight chest.",
+    repeat: "Do 3 trials at each pull distance.",
+    procedure: [
+      "Have an adult cut the bottom off the bottle and tape the sharp edge.",
+      "Gently blow up and release the two small balloons a few times to stretch them. Attach one to each branch of the Y-connector with rubber bands.",
+      "Push the connector's single end up through the bottle's neck from the inside, so the balloons hang inside the bottle. Seal the neck all around the tube with clay so no air can leak.",
+      "Cut the neck off the large balloon, stretch it over the open bottom of the bottle, and hold it tight with tape and a rubber band. Tape a string with a bead to the center of the diaphragm as a handle.",
+      "Tape a strip of grid paper on the back of the bottle behind the balloons. Tape a ruler beside the bottom of the bottle to measure how far the diaphragm moves.",
+      "Check the seal: pull the diaphragm down and watch the balloons grow. If they do not, fix the clay.",
+      "With the diaphragm resting (0 cm), measure the width of each balloon against the grid. Record it.",
+      "Pull the diaphragm down 1 cm and hold it. Measure each balloon's width again. Let go.",
+      "Repeat for 2, 3, and 4 cm. Do 3 trials at each distance and find the average width.",
+      "Poke a small hole in the side of the bottle, repeat the 4 cm pull once, and record what happens. Then tape the hole shut."
+    ],
+    tables: [
+      {
+        title: "Balloon lung width",
+        cols: ["Diaphragm pulled down (cm)", "Left lung trial 1 (cm)", "Left lung trial 2 (cm)", "Left lung trial 3 (cm)", "Right lung trial 1 (cm)", "Right lung trial 2 (cm)", "Right lung trial 3 (cm)", "Average width (cm)"],
+        rows: ["0 (resting)", "1", "2", "3", "4"]
+      },
+      {
+        title: "Leak comparison",
+        cols: ["Condition", "Diaphragm pulled down (cm)", "Average balloon width (cm)", "What you observed"],
+        rows: ["Sealed bottle", "Bottle with a hole"]
+      }
+    ],
+    graph: "Line graph: diaphragm pull distance (cm) on the x-axis and average balloon width (cm) on the y-axis.",
+    questions: [
+      "How did the balloon lungs change as the diaphragm was pulled down farther?",
+      "Did each extra centimeter of pull make the balloons grow by the same amount?",
+      "What happened when the bottle had a hole? Why did the seal matter?",
+      "Which part of your model stands for the diaphragm, the windpipe (trachea), the bronchi, the lungs, and the chest? Make a labeled diagram.",
+      "In what ways is this model different from real lungs and a real chest?"
+    ],
+    extension: "Measure the volume of air moved instead of the balloon width: connect the top tube to a soft tube leading into an upside-down, water-filled measuring cup in a tub of water, and measure how much water is pushed out when you release the diaphragm.",
+    note: "Real lungs are not hollow balloons. They are spongy organs made of millions of tiny air sacs, and the ribs and chest muscles also help with breathing. The model shows only how the diaphragm changes the space and air pressure in the chest."
+  },
+
+  {
+    id: "ocean-currents-model",
+    title: "Ocean Currents in a Box",
+    difficulty: "Medium",
+    category: "Earth Science / Oceans",
+    themes: ["earth", "water", "heat"],
+    keywords: ["ocean currents", "density", "cold water", "warm water", "temperature", "convection", "food coloring", "sinking", "circulation", "ocean"],
+    summary: "Release colored water of different temperatures into a clear tank of room-temperature water and time how fast each one flows along the bottom.",
+    time: { active: "About 2 hours", waiting: "About 1 hour to chill water and let the tank settle" },
+    supplies: "Clear plastic storage box, food coloring, ice, thermometer, syringe or turkey baster, ruler, timer",
+    question: "How does the temperature of a water sample affect how quickly it sinks and flows along the bottom of a tank?",
+    investigating: "Cold water is denser than warm water, so it sinks and slides underneath. In the ocean, cold, dense water near the poles sinks and spreads along the sea floor, helping drive deep currents around the world. You will release colored water at different temperatures into a still tank and time how fast the colored water travels along the bottom.",
+    materials: [
+      "A clear plastic storage box or small aquarium (at least 40 cm long)",
+      "Room-temperature tap water to fill the box (let it sit for an hour so it is still and evenly warm)",
+      "Blue and red food coloring",
+      "4 cups for preparing water samples",
+      "Ice and a refrigerator",
+      "A kitchen thermometer",
+      "A 60 mL needle-free syringe, turkey baster, or squeeze bottle with a short tube",
+      "Masking tape, a ruler, and a marker",
+      "A timer or stopwatch, and a phone to film (optional)",
+      "White paper to tape behind the box so the colors show clearly"
+    ],
+    safety: [
+      "Set the box on a sturdy table before filling it — water is heavy.",
+      "Wipe up spills right away so no one slips.",
+      "Food coloring stains. Wear old clothes and cover the table.",
+      "An adult should handle any hot water."
+    ],
+    independent: "Temperature of the colored water sample: about 2 °C (ice water), 10 °C (cool), 22 °C (room temperature), and 40 °C (warm)",
+    dependent: "Time (s) for the front of the colored water to travel 30 cm along the bottom of the tank (or whether it sinks at all)",
+    controlled: [
+      "Same tank water depth and temperature (measured before each trial)",
+      "Same volume of colored water (50 mL) and same number of food coloring drops",
+      "Released at the same spot and depth, at the same slow speed (over about 5 seconds)",
+      "Tank water still before each trial (wait at least 5 minutes)",
+      "Fresh tank water when the colors make it too cloudy to see"
+    ],
+    comparison: "Colored water at the same temperature as the tank (about 22 °C). It shows how the color moves by mixing alone, without a temperature difference.",
+    repeat: "Do 3 trials at each temperature.",
+    procedure: [
+      "Tape white paper behind the box. Put a strip of tape on the side of the box along the bottom, with marks at the release spot and at 30 cm from it.",
+      "Fill the box with room-temperature water to about 10 cm deep. Let it sit until still. Measure and record its temperature.",
+      "Prepare 50 mL water samples: ice water (blue), cool water (blue), room-temperature water (red), and warm water (red, adult help). Add 5 drops of coloring to each and measure each temperature just before using it.",
+      "Fill the syringe with the first sample. Hold its tip just under the surface at the release mark at one end of the tank.",
+      "Push the sample out slowly over about 5 seconds and start the timer when you begin.",
+      "Watch from the side. Record whether the color sinks, spreads, or floats, and the time when the front of the colored water reaches the 30 cm mark. If it never reaches it within 2 minutes, record that.",
+      "Let the tank settle, or refill it with fresh room-temperature water if it gets too colorful.",
+      "Repeat for 3 trials at each temperature in a mixed order.",
+      "Find the average time for each temperature."
+    ],
+    tables: [
+      {
+        title: "Colored water travel",
+        cols: ["Sample temperature (°C)", "Tank temperature (°C)", "Sinks, spreads, or floats?", "Trial 1 (s)", "Trial 2 (s)", "Trial 3 (s)", "Average time to 30 cm (s)"],
+        rows: ["About 2 (ice water)", "About 10 (cool)", "About 22 (same as tank)", "About 40 (warm)"]
+      }
+    ],
+    graph: "Bar graph or line graph: sample temperature (°C) on the x-axis and average time to travel 30 cm (s) on the y-axis. Mark any sample that never reached the bottom mark.",
+    questions: [
+      "Which water samples sank, and which stayed near the top?",
+      "How did the temperature difference between the sample and the tank affect how fast the colored water moved along the bottom?",
+      "What did the room-temperature comparison sample do? Why is that important?",
+      "Draw a diagram of the tank showing how warm and cold water moved. How is this like currents in the real ocean?",
+      "What made this test hard to keep fair, and how could you improve it?"
+    ],
+    extension: "Keep the temperature the same and add salt instead (0, 5, 10, and 20 g per 100 mL of colored water) to see how saltiness affects sinking. Ocean currents depend on both temperature and salt.",
+    note: "Real ocean currents are also pushed by wind and steered by the shape of the coastlines and the rotation of Earth. This model shows only one cause: differences in density between warm and cold water."
+  },
+
+  {
+    id: "eye-model-lens",
+    title: "Build a Working Human Eye",
+    difficulty: "Medium",
+    category: "Human Body / Light and Lenses",
+    themes: ["light", "biology"],
+    keywords: ["eye", "lens", "retina", "focus", "convex lens", "magnifying glass", "image", "upside down", "vision", "human body", "optics", "focal length"],
+    summary: "Use a magnifying-glass lens and a paper screen as a model eye and measure where the image comes into focus for objects at different distances.",
+    time: { active: "About 2 hours", waiting: "None" },
+    supplies: "Magnifying glass, white card, flashlight, arrow cutout, meter stick, clay, dark room",
+    question: "How does the distance of an object from a lens affect where its sharp image forms?",
+    investigating: "In your eye, the cornea and lens bend light so that a sharp, upside-down image lands on the retina at the back of the eye. A magnifying glass is a convex lens that bends light in a similar way. You will build a model eye and measure how far behind the lens the image comes into focus as the object moves closer or farther away.",
+    materials: [
+      "A magnifying glass (a convex lens about 5–8 cm across)",
+      "A white index card or white cardboard for the screen (the retina)",
+      "Modeling clay or binder clips to stand the lens and screen upright",
+      "A small flashlight",
+      "Black cardstock with an arrow shape cut out (about 3 cm tall), taped over the flashlight (the object)",
+      "A meter stick or tape measure taped to a long table",
+      "A ruler for measuring image size",
+      "A dark room",
+      "A large paper or plastic bowl (optional, to build a model eyeball shell for display)"
+    ],
+    safety: [
+      "Never use a lens to look at the Sun or to focus sunlight. It can burn your eyes, skin, or start a fire.",
+      "Do not shine the flashlight into anyone's eyes.",
+      "Handle glass lenses carefully so they do not break."
+    ],
+    independent: "Distance from the arrow (object) to the lens: 30, 40, 60, 80, 120, and 200 cm",
+    dependent: "Distance from the lens to the screen when the image is sharpest (image distance, cm). Also record the image height and whether it is upright or upside down.",
+    controlled: [
+      "Same lens (the model eye's lens)",
+      "Same flashlight and arrow object",
+      "Lens, object, and screen lined up at the same height on the meter stick",
+      "Same dark room",
+      "Same person judging sharpness"
+    ],
+    comparison: "A far-away object, such as a window or a lamp across the room (more than 5 m away). The image distance for a very far object is close to the lens's focal length, which is a useful reference point.",
+    repeat: "Find the sharp image 3 times at each object distance. Move the screen away and back each time.",
+    procedure: [
+      "Find the reference point: in a room with one window, hold the lens toward the window and move the white card behind it until a sharp image of the window appears on the card. Measure the lens-to-card distance. This is about the focal length.",
+      "Tape the meter stick to the table. Stand the lens upright in clay at the 0 cm mark.",
+      "Turn off the room lights. Set the flashlight with the arrow cutout 30 cm in front of the lens, pointing at it.",
+      "Stand the white card behind the lens. Slide it slowly back and forth until the arrow's image is as sharp as possible.",
+      "Measure the distance from the lens to the card. Record it, measure the image's height, and note whether it is upside down.",
+      "Move the card away and find the sharp image again for 3 measurements.",
+      "Repeat with the arrow at 40, 60, 80, 120, and 200 cm from the lens.",
+      "If the image will not focus at 30 cm, the object is too close for your lens. Record that and move on.",
+      "Find the average image distance at each object distance."
+    ],
+    tables: [
+      {
+        title: "Where the image focuses",
+        cols: ["Object distance (cm)", "Image distance 1 (cm)", "Image distance 2 (cm)", "Image distance 3 (cm)", "Average image distance (cm)", "Image height (cm)", "Upright or upside down?"],
+        rows: ["30", "40", "60", "80", "120", "200", "Far window (reference)"]
+      }
+    ],
+    graph: "Line graph: object distance (cm) on the x-axis and average image distance (cm) on the y-axis.",
+    questions: [
+      "As the object moved closer to the lens, how did the image distance change?",
+      "Was the image upright or upside down? Your retina gets an upside-down image too. What do you think your brain does?",
+      "Your retina cannot move like the screen did. How do you think a real eye focuses on things at different distances?",
+      "How did the image size change as the object moved closer?",
+      "Why might some people need glasses to see near objects or far objects clearly?"
+    ],
+    extension: "Repeat the test with a second lens that is thicker or more curved (or a clear glass ball filled with water) and compare. A thicker lens bends light more, which is similar to how your eye's lens changes shape to focus on close objects.",
+    note: "Your eye focuses by changing the shape of its flexible lens instead of moving the retina. A camera focuses by moving its lens. The model shows the same light-bending idea, but your real eye is far more complex and wonderfully designed."
+  },
+
+  {
+    id: "tsunami-barriers",
+    title: "Tsunami Defense Challenge",
+    difficulty: "Medium",
+    category: "Engineering / Earth Science",
+    themes: ["engineering", "earth", "water"],
+    keywords: ["tsunami", "wave", "seawall", "barrier", "coast", "flood", "breakwater", "mangrove", "reef", "run-up", "natural disaster", "engineering"],
+    summary: "Make waves in a long tub with a sand beach and test which coastal barrier keeps the wave from running up the beach and reaching model houses.",
+    time: { active: "About 3 hours (including building)", waiting: "None" },
+    supplies: "Long plastic storage bin, sand, small board, rocks, craft sticks, clay, ruler, toy blocks",
+    question: "Which type of coastal barrier best reduces how far a wave runs up a model beach?",
+    investigating: "A tsunami is a series of powerful waves, usually caused by an undersea earthquake, that can rush far onto land. Coastal communities use seawalls, breakwaters, reefs, and coastal forests to protect themselves. You will build a model beach, make the same wave again and again, and measure how far it runs up the beach with different barriers in place.",
+    materials: [
+      "A long plastic storage bin, at least 60 cm long (longer is better)",
+      "Damp sand (enough to build a sloped beach at one end)",
+      "Water (about 3–5 cm deep in the open-water end)",
+      "A flat board or stiff plastic paddle as wide as the bin (the wave maker)",
+      "A wooden block taped to the bin floor as a stop for the paddle",
+      "Barrier materials: a strip of clay or a plastic ruler (seawall), a pile of pebbles (breakwater), craft sticks or straws pushed into clay (coastal forest), and small rocks placed offshore (reef)",
+      "10 small toy blocks or sugar cubes (model houses)",
+      "Ruler, masking tape, and a marker",
+      "A phone to film from the side (optional but helpful)"
+    ],
+    safety: [
+      "Work outside or on a floor that can get wet. Wipe up spills right away.",
+      "Do not fill the bin so full that it is too heavy to move — empty it before carrying it.",
+      "Wash your hands after handling sand and rocks."
+    ],
+    independent: "Barrier type: no barrier, seawall, rock breakwater, coastal forest, offshore reef",
+    dependent: "Wave run-up distance: how far up the beach the water reaches, in centimeters (cm). Also count the model houses that get wet or move.",
+    controlled: [
+      "Same beach slope and shape (rebuilt and smoothed to the same marks each trial)",
+      "Same water depth (measured each trial)",
+      "Same wave: paddle pushed the same distance, from the same starting line to the same stop block, at the same speed",
+      "Barriers placed at the same distance from the shoreline",
+      "Houses placed at the same spots each trial"
+    ],
+    comparison: "No barrier at all. It shows how far the wave runs up the beach when nothing protects the coast.",
+    repeat: "Make 3 waves for each barrier, rebuilding the beach and resetting the houses between waves.",
+    procedure: [
+      "Build a smooth sand slope at one end of the bin that rises from the bin floor to about 8 cm high. Mark the shoreline (where the water meets the sand) with tape on the bin's side.",
+      "Tape a ruler along the side of the beach, with 0 at the shoreline, so you can measure run-up distance.",
+      "Place 10 model houses in two rows on the beach at marked spots.",
+      "Pour water into the other end until it is about 4 cm deep. Measure and record the depth.",
+      "Set the paddle at its starting line at the open-water end. Push it smoothly forward until it hits the stop block. This makes one wave.",
+      "Watch the wave (film it if you can). Mark the farthest point the water reached on the beach and measure it. Count the houses that got wet or moved.",
+      "Rebuild and smooth the beach, reset the houses, and let the water settle. Make 3 waves with no barrier.",
+      "Build the first barrier at a marked spot just offshore from the shoreline. Make 3 waves and record the results.",
+      "Test each barrier the same way. Find the average run-up distance and houses affected for each."
+    ],
+    tables: [
+      {
+        title: "Wave run-up",
+        cols: ["Barrier", "Water depth (cm)", "Run-up trial 1 (cm)", "Run-up trial 2 (cm)", "Run-up trial 3 (cm)", "Average run-up (cm)", "Average houses wet or moved"],
+        rows: ["No barrier", "Seawall", "Rock breakwater", "Coastal forest", "Offshore reef"]
+      }
+    ],
+    graph: "Bar graph: barrier type on the x-axis and average run-up distance (cm) on the y-axis.",
+    questions: [
+      "Which barrier reduced the run-up the most? Which helped the least?",
+      "Did any barrier get damaged or knocked over? Is a strong barrier always the best one?",
+      "How did each barrier change the wave as it passed? Describe what you saw in your video.",
+      "Why was it important to make every wave the same way?",
+      "Real tsunami waves are far longer and more powerful than your model waves. How might that change which barrier works best?"
+    ],
+    extension: "Combine two barriers (such as a reef and a coastal forest) to see if they protect better together, or test the best barrier with bigger waves by pushing the paddle farther.",
+    note: "Real tsunami waves can be hundreds of kilometers long and travel as fast as a jet across the open ocean, so no tub model can copy them exactly. This model compares how barriers affect small waves. Engineers use much larger wave tanks and computer models to plan real coastal defenses."
+  },
+
+  {
+    id: "glacier-erosion",
+    title: "Glacier Engineering Lab",
+    difficulty: "Medium",
+    category: "Earth Science / Glaciers and Erosion",
+    themes: ["earth", "water"],
+    keywords: ["glacier", "ice", "erosion", "scratches", "striations", "sand", "gravel", "rock", "debris", "valley", "clay", "landforms"],
+    summary: "Freeze model glaciers with clean ice, sand, or gravel on the bottom, slide them across clay, and measure the depth of the grooves each one carves.",
+    time: { active: "About 2 hours", waiting: "Overnight to freeze the glaciers" },
+    supplies: "Small plastic containers, water, sand, gravel, modeling clay, rolling pin, toothpick, ruler",
+    question: "How does the type of rock material frozen into a glacier's bottom affect how much it erodes the ground beneath it?",
+    investigating: "A glacier is a huge, slowly moving body of ice. As it moves, rocks and sand frozen into its bottom scrape and grind the ground like sandpaper, leaving grooves called striations. You will engineer model glaciers with different materials frozen into them, slide each one across a clay surface the same way, and measure the grooves they carve.",
+    materials: [
+      "9 small, matching plastic containers (about 8 cm × 8 cm) to freeze the glaciers in",
+      "Water and a freezer",
+      "Fine sand, coarse sand, and small gravel (pea gravel or aquarium gravel)",
+      "Modeling clay (about 500 g) and a rolling pin",
+      "A tray or baking sheet to hold the clay surface",
+      "A ruler and two craft sticks taped down as guides (so each glacier follows the same path)",
+      "A toothpick and a ruler that measures millimeters (for measuring groove depth)",
+      "A 500 g weight to set on top of each glacier (a can of food in a plastic bag)",
+      "Oven mitts or gloves for handling ice",
+      "A magnifying glass (optional)"
+    ],
+    safety: [
+      "Wear gloves or use a towel when handling ice so your fingers do not get too cold.",
+      "Wipe up melted water so no one slips.",
+      "Wash your hands after handling sand, gravel, and clay."
+    ],
+    independent: "Material frozen into the glacier's bottom: none (clean ice), fine sand, coarse sand, gravel",
+    dependent: "Average groove depth in the clay after 20 slides, in millimeters (mm). Also count the number of visible grooves.",
+    controlled: [
+      "Same glacier size and amount of water",
+      "Same amount of each material (2 spoonfuls) frozen in the bottom layer",
+      "Same clay thickness (rolled to 1.5 cm) and smoothness",
+      "Same weight on top (500 g) and same number of slides (20) along the same 20 cm path",
+      "Same sliding speed (one slide every 2 seconds)",
+      "Glaciers tested straight from the freezer"
+    ],
+    comparison: "A glacier of clean ice with no rock material. It shows how much erosion the ice alone causes.",
+    repeat: "Make 3 glaciers of each type and test each on a fresh, smoothed section of clay.",
+    procedure: [
+      "Pour 2 spoonfuls of fine sand, coarse sand, or gravel into the bottom of the containers (3 of each). Leave 3 containers empty for clean-ice glaciers.",
+      "Add 2 cm of water to each container, label it, and freeze it overnight. The material should be frozen into the bottom of each glacier.",
+      "Roll the clay to an even 1.5 cm thickness on the tray and smooth the top. Tape two craft sticks along the clay as guides to make a lane 9 cm wide and 20 cm long.",
+      "Take one glacier out of its container (run warm water over the outside of the container for a few seconds if it sticks). Place it in the lane with the material side down.",
+      "Set the 500 g weight on top. Slide the glacier forward 20 cm and back again — that is one slide. Do 20 slides at a steady pace.",
+      "Remove the glacier. Count the visible grooves. Measure the depth of the 3 deepest grooves by standing a toothpick in each one, marking where the clay surface meets the toothpick, and measuring that length with the ruler.",
+      "Smooth the clay or move to a fresh lane. Test the other glaciers in a mixed order.",
+      "Find the average groove depth for each glacier type.",
+      "Look at the bottom of each glacier when you finish. Record what happened to the frozen material."
+    ],
+    tables: [
+      {
+        title: "Glacier grooves",
+        cols: ["Glacier type & trial", "Number of grooves", "Groove depth 1 (mm)", "Groove depth 2 (mm)", "Groove depth 3 (mm)", "Average depth (mm)"],
+        rows: ["Clean ice – 1", "Clean ice – 2", "Clean ice – 3", "Fine sand – 1", "Fine sand – 2", "Fine sand – 3", "Coarse sand – 1", "Coarse sand – 2", "Coarse sand – 3", "Gravel – 1", "Gravel – 2", "Gravel – 3"]
+      },
+      {
+        title: "Averages",
+        cols: ["Glacier type", "Average number of grooves", "Average groove depth (mm)"],
+        rows: ["Clean ice", "Fine sand", "Coarse sand", "Gravel"]
+      }
+    ],
+    graph: "Bar graph: glacier type on the x-axis and average groove depth (mm) on the y-axis.",
+    questions: [
+      "Which glacier carved the deepest grooves? Which carved the shallowest?",
+      "How did the clean-ice glacier compare with the ones carrying rock material?",
+      "How did the size of the frozen material affect the number and shape of the grooves?",
+      "Real glaciers leave long scratches on bedrock. What could a geologist learn by studying those scratches?",
+      "How is your model different from a real glacier, which moves on its own under its huge weight?"
+    ],
+    extension: "Use the gravel glacier and test how the weight on top (0 g, 500 g, and 1,000 g) affects groove depth. A thicker glacier presses down harder on the ground.",
+    note: "Real glaciers move by slowly flowing under their own enormous weight, often only a few centimeters to a few meters per day. Glaciers in places like Alaska, Greenland, and the Alps still shape valleys and leave scratched rock today."
+  },
+
+  {
+    id: "heart-pump-model",
+    title: "Build a Working Human Heart",
+    difficulty: "Medium",
+    category: "Human Body / Circulatory System",
+    themes: ["biology", "engineering"],
+    keywords: ["heart", "pump", "valve", "blood flow", "circulatory system", "heart rate", "beats per minute", "human body", "anatomy", "model", "pulse"],
+    summary: "Build a jar-and-balloon heart pump with a one-way valve and measure how much colored water it pumps at different heart rates.",
+    time: { active: "About 2 hours (including building)", waiting: "None" },
+    supplies: "Plastic jar, 2 large balloons, 2 bendable straws, red food coloring, measuring cup, metronome app",
+    question: "How does the pumping rate (heart rate) of a model heart affect how much fluid it pumps in one minute?",
+    investigating: "Your heart is a muscle that squeezes about once every second, pushing blood out through your body. One-way valves inside it keep the blood flowing in only one direction. You will build a model heart chamber with a valve, pump it at different rates, and measure how much colored water it moves in one minute.",
+    materials: [
+      "A plastic jar with a wide mouth (about 500 mL)",
+      "2 large balloons (use latex-free balloons if anyone has a latex allergy)",
+      "2 bendable plastic straws",
+      "Scissors and a pushpin (adult help)",
+      "Tape and rubber bands",
+      "Water with red food coloring (the blood)",
+      "A large bowl (the body's supply of blood)",
+      "A measuring cup or graduated cylinder to catch and measure the water pumped out",
+      "A metronome app (to set the beat)",
+      "A timer",
+      "A tray or towel to catch spills"
+    ],
+    safety: [
+      "An adult should cut the balloons and poke the holes.",
+      "Check for latex allergies before using balloons.",
+      "Food coloring stains — cover the table and wear old clothes.",
+      "Do not drink the colored water."
+    ],
+    independent: "Pumping rate: 30, 60, 90, and 120 beats per minute (set with a metronome)",
+    dependent: "Volume of water pumped out in 1 minute, in milliliters (mL)",
+    controlled: [
+      "Same model heart, jar, and straws",
+      "Same starting water level in the jar (refilled before each trial)",
+      "Same press depth on each beat (press the balloon down to a mark)",
+      "Same person pressing, with the same hand",
+      "Outlet straw always pointed into the measuring cup at the same height"
+    ],
+    comparison: "The model pumped at 60 beats per minute with the valve flap removed. It shows what happens to the flow direction without a one-way valve.",
+    repeat: "Do 3 one-minute trials at each pumping rate.",
+    procedure: [
+      "Fill the jar about three-quarters full with red water.",
+      "Cut the neck off one balloon and stretch the round part tightly over the jar's mouth. Hold it with a rubber band. This is the heart muscle.",
+      "Have an adult poke two small holes in the balloon, about 3 cm apart. Push one straw through each hole so they reach into the water. The holes should fit tightly around the straws.",
+      "Make a valve: cut a 3 cm piece from the neck of the second balloon. Slip it over the top end of the outlet straw so it hangs past the end like a floppy flap. Water can push out through it, but air and water cannot easily flow back in.",
+      "Bend both straws over the edge of the tray. Put the outlet straw (with the valve) into the measuring cup. Put the other straw (the inlet) into the bowl of red water.",
+      "Mark a press depth: put a ruler beside the jar and choose how far down you will press the balloon each time (for example, 2 cm).",
+      "Set the metronome to 30 beats per minute. Press the balloon down to the mark on each beat and let it spring back. Pump for exactly 1 minute.",
+      "Measure and record the water pumped into the measuring cup. Pour it back into the jar so the level matches the starting line.",
+      "Repeat for 3 trials at 30, 60, 90, and 120 beats per minute.",
+      "Remove the valve flap and run 3 trials at 60 beats per minute. Watch which way the water moves."
+    ],
+    tables: [
+      {
+        title: "Water pumped in 1 minute",
+        cols: ["Pumping rate (beats per minute)", "Trial 1 (mL)", "Trial 2 (mL)", "Trial 3 (mL)", "Average (mL)", "Average per beat (mL)"],
+        rows: ["30", "60", "90", "120", "60 without valve"]
+      }
+    ],
+    graph: "Line graph: pumping rate (beats per minute) on the x-axis and average volume pumped per minute (mL) on the y-axis. Show the no-valve result as a separate bar or point.",
+    questions: [
+      "How did the volume pumped per minute change as the heart rate increased?",
+      "Did the amount pumped per beat stay the same at faster rates? Why might it change?",
+      "What happened without the valve? What job do the valves in your real heart do?",
+      "Your heart beats faster when you exercise. Use your data to explain why that helps your body.",
+      "How is your model different from a real heart, which has four chambers and two sides?"
+    ],
+    extension: "Find your own resting pulse and your pulse after one minute of jumping jacks. Compare how your real heart rate changes with the rates you tested on your model.",
+    note: "A real heart has four chambers and four valves and works as two pumps side by side: one sends blood to the lungs, and the other sends it to the rest of the body. An adult's heart pumps about 5 liters of blood every minute while resting."
+  },
+
+  {
+    id: "mars-rover-wheels",
+    title: "Mars Rover Challenge",
+    difficulty: "Hard",
+    category: "Engineering / Space Exploration",
+    themes: ["engineering", "electricity", "motion"],
+    keywords: ["mars", "rover", "wheels", "terrain", "motor", "space", "nasa", "robot", "traction", "sand", "rocks", "planet", "vehicle"],
+    summary: "Build a battery-powered rover and test which wheel design crosses a rocky, sandy model of Mars fastest without getting stuck.",
+    time: { active: "6–8 hours (including building)", waiting: "None" },
+    supplies: "Cardboard or foam board, 2 small gear motors, AA battery holder with switch, wheels, bottle caps, sand, rocks",
+    question: "How does wheel design affect a model rover's ability to cross rough, sandy terrain?",
+    investigating: "Rovers sent to Mars must cross loose sand, rocks, and slopes with no one nearby to push them out if they get stuck. Engineers test many wheel designs on model terrain before launch. You will build a small motorized rover, give it different wheels, and measure how quickly and reliably it crosses a model Mars course.",
+    materials: [
+      "Stiff cardboard or foam board for the chassis (about 15 cm × 20 cm)",
+      "2 small DC gear motors (the yellow \"TT\" hobby motors work well) — or a rover kit",
+      "A 2 × AA or 4 × AA battery holder with an on/off switch, and batteries",
+      "Hookup wire and electrical tape (or the motor kit's connectors)",
+      "A free-turning caster wheel or bead for the front (if using 2 motors)",
+      "Wheel sets to compare (4 sets): smooth plastic wheels, wheels wrapped with rubber bands, wheels with cardboard paddles (grousers) glued around the rim, and larger-diameter wheels made from lids",
+      "Hot glue (adult use) and craft sticks",
+      "A long shallow box or tray (about 1 m long) for the terrain",
+      "Sand, small rocks, and gravel to build the Mars course",
+      "Masking tape, a meter stick, and a stopwatch",
+      "Kitchen scale"
+    ],
+    safety: [
+      "An adult should use the hot glue gun.",
+      "Never connect a battery's + and − ends directly with a wire. It can get very hot.",
+      "Take batteries out when you are not testing. Do not mix old and new batteries.",
+      "Keep sand out of eyes. Work outside or over a tarp."
+    ],
+    independent: "Wheel design: smooth, rubber-band treads, paddle grousers, large-diameter",
+    dependent: "Time (s) to cross the 1 m Mars course, and whether the rover finished or got stuck (success rate out of 5)",
+    controlled: [
+      "Same chassis, motors, batteries (fresh), and wiring",
+      "Same total rover mass (add washers to make all designs equal, and record the mass)",
+      "Same terrain layout, rebuilt to the same marks each trial",
+      "Same start line and straight starting direction",
+      "Same number of wheels and wheel width"
+    ],
+    comparison: "The smooth plastic wheels on a flat, hard surface (no sand or rocks). This shows the rover's top speed when nothing slows it down. Also compare every wheel design to the smooth wheels on the Mars course.",
+    repeat: "Do 5 runs with each wheel design on the Mars course.",
+    procedure: [
+      "Build the chassis: glue the two motors under the back of the board, one on each side, with their shafts pointing out. Add a caster or bead under the front.",
+      "Mount the battery holder on top. Connect each motor to the battery holder so both wheels turn forward when the switch is on. Test it on the floor.",
+      "Build the terrain: fill the tray with 3 cm of sand. Add a field of small rocks in the middle third and a gentle sand ramp near the end. Mark the rock and ramp positions with tape so you can rebuild the course the same way.",
+      "Attach the smooth wheels. Weigh the rover. Add washers so that every design will have the same total mass.",
+      "Run the comparison test: time the rover across 1 m of flat floor, 3 times.",
+      "Set the rover at the start line of the Mars course, switch it on, and start the stopwatch. Stop timing when its front crosses the finish. If it is stuck for 10 seconds or turns into a wall, record \"stuck\" and the distance it traveled.",
+      "Smooth the sand and reset the rocks after each run. Do 5 runs with each wheel design, in a mixed order.",
+      "Replace the batteries with fresh ones halfway through testing.",
+      "For each design, find the average time for successful runs and the success rate (finished runs out of 5)."
+    ],
+    tables: [
+      {
+        title: "Mars course runs",
+        cols: ["Wheel design", "Rover mass (g)", "Run 1 (s or stuck)", "Run 2 (s or stuck)", "Run 3 (s or stuck)", "Run 4 (s or stuck)", "Run 5 (s or stuck)", "Success rate (out of 5)", "Average time of successful runs (s)"],
+        rows: ["Smooth", "Rubber-band treads", "Paddle grousers", "Large-diameter"]
+      },
+      {
+        title: "Flat floor comparison",
+        cols: ["Wheel design", "Trial 1 (s)", "Trial 2 (s)", "Trial 3 (s)", "Average (s)"],
+        rows: ["Smooth (flat floor)"]
+      }
+    ],
+    graph: "Double bar graph: wheel design on the x-axis, with one bar for success rate (out of 5) and one bar for average crossing time (s). Or make two separate bar graphs.",
+    questions: [
+      "Which wheel design crossed the Mars course most reliably? Which was fastest?",
+      "Was the fastest design also the most reliable? Which would you choose for a real Mars mission, and why?",
+      "Where on the course did rovers most often get stuck: the sand, the rocks, or the ramp?",
+      "Why did you keep the total mass the same for every design?",
+      "Real Mars rovers are controlled from Earth with a radio delay of several minutes. How would that change the way engineers design them?"
+    ],
+    extension: "Build a six-wheel rover with a flexible frame (like the rocker-bogie design used on real Mars rovers) and compare it with your best four-wheel design on the same course.",
+    note: "Gravity on Mars is only about 38% as strong as on Earth, and Mars dust behaves differently from beach sand, so real rovers act differently than models. NASA's rovers Curiosity and Perseverance use six aluminum wheels with grousers to grip the ground."
+  },
+
+  {
+    id: "weather-station",
+    title: "Build a Functioning Weather Station",
+    difficulty: "Hard",
+    category: "Weather / Earth Science",
+    themes: ["water", "earth", "engineering"],
+    keywords: ["weather", "weather station", "anemometer", "barometer", "rain gauge", "wind vane", "thermometer", "forecast", "air pressure", "wind speed", "meteorology", "instruments"],
+    summary: "Build a rain gauge, anemometer, wind vane, and jar barometer, record the weather twice a day for two weeks, and compare your readings with an official weather station.",
+    time: { active: "4–5 hours to build + about 10 minutes twice a day", waiting: "14 days of weather readings" },
+    supplies: "Plastic bottles, paper cups, straws, pencil, pushpin, glass jar, balloon, ruler, outdoor thermometer, compass",
+    question: "How closely do homemade weather instruments match official weather data, and can changes in air pressure help predict rain?",
+    investigating: "Meteorologists measure temperature, air pressure, wind, and rainfall to understand and forecast the weather. You will build your own set of instruments, take careful readings twice each day for two weeks, compare them with data from an official weather station, and look for patterns, such as whether falling air pressure comes before rain.",
+    materials: [
+      "Rain gauge: a clear, straight-sided plastic bottle with the top cut off and turned upside down as a funnel, a ruler, and tape",
+      "Anemometer: 4 small paper cups, 2 straws, a pencil with an eraser, a pushpin, and a marker",
+      "Wind vane: a straw, cardstock for the tail and point, a pushpin, and a pencil with an eraser",
+      "Barometer: a glass jar, a large balloon, a rubber band, a straw, tape, and an index card with a scale marked in millimeters",
+      "An outdoor thermometer",
+      "A compass (or compass app)",
+      "A shaded post, fence, or stake to mount the instruments, and a sturdy box or stand",
+      "A stopwatch and a weather notebook",
+      "Internet access (with permission) to look up official readings from the National Weather Service for your town"
+    ],
+    safety: [
+      "An adult should cut bottles and help with pushpins.",
+      "Never take readings during thunderstorms or high winds. Go inside if you hear thunder.",
+      "Place instruments where no one will trip on them or be poked by them.",
+      "Get permission before using the internet to look up weather data."
+    ],
+    independent: "Time — 14 days of changing weather (this is an observational study, so you do not control the weather)",
+    dependent: "Temperature (°C), rainfall (mm), wind speed (rotations per minute, then estimated km/h), wind direction, and barometer pointer position (mm on the scale)",
+    controlled: [
+      "Instruments in the same locations the whole time",
+      "Readings at the same two times each day (for example, 7:30 a.m. and 4:00 p.m.)",
+      "Same method for every reading, written in your notebook before you start",
+      "Thermometer always in the shade, about 1.5 m above the ground",
+      "Barometer kept indoors in a spot with steady temperature, away from windows and heaters"
+    ],
+    comparison: "Official readings from the nearest National Weather Service station for the same days and times. They let you check how accurate your homemade instruments are.",
+    repeat: "Take readings twice a day for 14 days (28 sets of readings).",
+    procedure: [
+      "Build the rain gauge: cut the top off the bottle, turn it upside down inside the bottom as a funnel, and tape a ruler along the side with 0 at the flat level of the bottom water. Pour in a little water to level the bottom and mark the new 0.",
+      "Build the anemometer: cross two straws and pin them through their centers to the pencil's eraser so they spin freely. Tape a cup to each straw end, all facing the same way around. Color one cup so you can count turns.",
+      "Build the wind vane: cut a cardstock arrow point and a larger tail, tape them to the ends of a straw, and pin the straw at its balance point to a pencil eraser. Mount it with a compass so you can mark N, E, S, and W below it.",
+      "Build the barometer: stretch a piece of balloon tightly over the jar's mouth and seal it with a rubber band. Tape a straw flat on the balloon so it points sideways. Stand an index card scale beside the straw's tip.",
+      "Mount the outdoor instruments in an open spot away from buildings and trees, with the thermometer in the shade.",
+      "Twice a day: read the temperature, measure rainfall (then empty the gauge), count how many times the colored cup passes in 30 seconds and double it for rotations per minute, record the wind direction, and read the barometer pointer.",
+      "Write a short description of the sky (sunny, cloudy, rain) with each reading.",
+      "Each evening, look up and record the official temperature, rainfall, wind speed, and air pressure for your town at about the same times.",
+      "After 14 days, make graphs and compare your readings with the official data.",
+      "Look for patterns, such as what the barometer did in the 12–24 hours before each rainfall."
+    ],
+    tables: [
+      {
+        title: "Daily weather log (make one row for each reading)",
+        cols: ["Date & time", "Sky", "Temperature (°C)", "Official temp (°C)", "Rainfall (mm)", "Official rainfall (mm)", "Anemometer (rotations/min)", "Official wind speed (km/h)", "Wind direction", "Barometer pointer (mm)", "Official pressure (hPa)"],
+        rows: ["Day 1 a.m.", "Day 1 p.m.", "Day 2 a.m.", "Day 2 p.m.", "Day 3 a.m.", "Day 3 p.m.", "Day 4 a.m.", "Day 4 p.m.", "Day 5 a.m.", "Day 5 p.m.", "Day 6 a.m.", "Day 6 p.m.", "Day 7 a.m.", "Day 7 p.m."]
+      },
+      {
+        title: "Instrument accuracy summary",
+        cols: ["Instrument", "Average difference from official data", "Notes"],
+        rows: ["Thermometer", "Rain gauge", "Anemometer", "Barometer (did it rise and fall with official pressure?)"]
+      }
+    ],
+    graph: "Line graphs over the 14 days: your temperature and the official temperature on the same graph; your barometer reading and the official pressure on separate y-axes; and a bar graph of daily rainfall. Optional: a scatter plot of anemometer rotations per minute vs. official wind speed.",
+    questions: [
+      "Which of your instruments matched the official data most closely? Which matched least?",
+      "Did your barometer pointer rise and fall at the same times as the official air pressure?",
+      "What usually happened to the air pressure before it rained? How could this help you forecast the weather?",
+      "Use your anemometer data and the official wind speeds to estimate how many km/h one rotation per minute stands for.",
+      "What problems did your instruments have (such as leaks, sticking, or shade), and how could you improve them?"
+    ],
+    extension: "Use your data to make your own forecast for the next day each evening, then score how often you were right, or build a hygrometer to measure humidity.",
+    note: "A jar barometer also responds to temperature changes because warm air inside the jar expands. Keeping it indoors where the temperature stays steady makes its readings more useful. Official stations use carefully calibrated instruments placed in standard ways."
+  },
+
+  {
+    id: "robotic-hand",
+    title: "Robotic Prosthetic Hand",
+    difficulty: "Hard",
+    category: "Engineering / Biomedical Design",
+    themes: ["engineering", "biology", "materials"],
+    keywords: ["prosthetic", "robotic hand", "hand", "fingers", "tendons", "joints", "grip", "biomedical engineering", "string", "straws", "human body", "design"],
+    summary: "Build a cardboard hand with string tendons, give its fingertips different grip pads, and measure the heaviest cup each version can lift and hold.",
+    time: { active: "5–6 hours (including building)", waiting: "None" },
+    supplies: "Cardboard, straws, string, tape, hot glue, rubber bands, foam, plastic cup, washers, kitchen scale",
+    question: "How does the material on the fingertips of a model prosthetic hand affect how much weight it can grip and lift?",
+    investigating: "Your fingers bend when muscles in your forearm pull on tendons, which work like strings running through guides along your fingers. Engineers design prosthetic hands using similar ideas, along with grip surfaces that keep objects from slipping. You will build a cardboard hand with string tendons and test which fingertip material lets it hold the heaviest load.",
+    materials: [
+      "Stiff cardboard (cereal box or corrugated) for the hand",
+      "Plastic straws cut into short pieces (tendon guides)",
+      "Strong string or fishing line (5 pieces, about 40 cm each)",
+      "Hot glue (adult use) and strong tape",
+      "5 small beads or rings (finger pulls for each string)",
+      "A cardboard tube (the forearm)",
+      "Grip pad materials, cut to fingertip size: none (bare cardboard), rubber bands, craft foam, and lines of dried hot glue",
+      "A lightweight plastic cup with a string handle",
+      "Metal washers or coins (the load) and a kitchen scale",
+      "A ruler, a marker, and a timer"
+    ],
+    safety: [
+      "An adult should use the hot glue gun and help with cutting thick cardboard.",
+      "Fishing line can cut fingers when pulled hard. Tie it to beads or rings and pull those instead.",
+      "Keep the load cup low over a table so nothing falls far."
+    ],
+    independent: "Fingertip grip pad material: bare cardboard, rubber bands, craft foam, hot-glue ridges",
+    dependent: "Greatest load mass (g) the hand can grip, lift 10 cm, and hold for 10 seconds",
+    controlled: [
+      "Same hand, joints, and tendon strings for every test (only the fingertip pads change)",
+      "Same cup, gripped at the same height",
+      "Same pull distance on the tendons (pulled to a marked line)",
+      "Same person operating the hand",
+      "Grip pads the same size and placed on the same part of each finger"
+    ],
+    comparison: "The bare cardboard fingertips with no grip pads. Compare every pad material to them.",
+    repeat: "Do 3 trials for each grip pad material.",
+    procedure: [
+      "Trace your own hand on cardboard and cut it out. Mark three joints on each finger and two on the thumb, in the same places as your own knuckles.",
+      "Score (lightly cut) a line across each joint on the back of the hand and gently bend each joint so it folds forward.",
+      "Glue short straw pieces between the joints on the palm side of each finger, lined up from the fingertip down to the wrist.",
+      "Tie a string to the tip of each finger and thread it down through its straw pieces to the wrist. Attach the hand to the cardboard tube and run the strings down through the tube. Tie a bead on the end of each string.",
+      "Test it: pull each string and check that its finger curls. Fix any guides that bend the wrong way. Draw a line on the tube to mark how far you will pull the strings each time.",
+      "Weigh the empty cup. Set the cup on the table and position the hand around it. Pull all strings together to the marked line to grip the cup.",
+      "Lift the hand 10 cm and hold for 10 seconds. If it holds, add washers (10 g at a time) and try again.",
+      "Record the greatest load (cup + washers, in grams) that was held for the full 10 seconds.",
+      "Attach the next grip pad material to all five fingertips and repeat. Do 3 trials for each material, in a mixed order.",
+      "Find the average greatest load for each material."
+    ],
+    tables: [
+      {
+        title: "Greatest load held for 10 seconds",
+        cols: ["Grip pad material", "Trial 1 (g)", "Trial 2 (g)", "Trial 3 (g)", "Average (g)", "How did the cup slip or fall?"],
+        rows: ["Bare cardboard", "Rubber bands", "Craft foam", "Hot-glue ridges"]
+      }
+    ],
+    graph: "Bar graph: grip pad material on the x-axis and average greatest load held (g) on the y-axis.",
+    questions: [
+      "Which grip pad material let the hand hold the heaviest load? Which held the least?",
+      "When the cup fell, did it slip out of the fingers or did the fingers straighten out? What does that tell you?",
+      "How do the straw guides and strings in your model work like the tendons in your own hand?",
+      "What everyday tasks would be hard to do with your model hand? How could you improve it?",
+      "Why do you think engineers study the human hand when designing prosthetic hands?"
+    ],
+    extension: "Add elastic bands on the back of each finger so the fingers spring open when you release the strings, or try connecting the strings to a servo motor controlled by a simple microcontroller (with adult help).",
+    note: "Modern prosthetic hands can use small motors controlled by sensors that detect electrical signals from the muscles in a person's arm. Even so, engineers still find it very hard to match the strength, speed, and gentle touch of a real human hand."
+  },
+
+  {
+    id: "light-spectrometer",
+    title: "Build a Light Spectrometer",
+    difficulty: "Hard",
+    category: "Physics / Light and Color",
+    themes: ["light", "engineering"],
+    keywords: ["spectrometer", "spectroscope", "spectrum", "rainbow", "light", "color", "diffraction", "cd", "dvd", "led", "fluorescent", "wavelength"],
+    summary: "Build a cardboard spectrometer with a slit and a piece of a DVD, then compare the color patterns made by different light bulbs and screens.",
+    time: { active: "About 4 hours (including building)", waiting: "None" },
+    supplies: "Cereal box or cardboard tube, old DVD or CD, foil, tape, black paper, ruler, several kinds of light bulbs",
+    question: "How do the color spectra of different light sources compare?",
+    investigating: "White light is actually a mix of many colors. A spectrometer spreads light out into its colors so you can see which ones are present. Some light sources make a smooth, continuous rainbow, while others make separate bright bands. You will build a spectrometer and compare the spectra of different lights by recording which colors appear and where they fall on a scale.",
+    materials: [
+      "A cereal box or a long cardboard tube (about 30 cm)",
+      "An old DVD or CD you are allowed to cut (a DVD gives a wider, clearer spectrum)",
+      "Scissors and a craft knife (adult use)",
+      "Aluminum foil or two razor-edged pieces of black tape (to make a narrow slit)",
+      "Black paper or black marker (to darken the inside of the box)",
+      "Tape and glue",
+      "A clear plastic scale: millimeter marks printed or drawn on a strip of clear transparency (or on thin white paper)",
+      "Light sources to compare: an incandescent or halogen bulb, an LED bulb, a fluorescent or compact fluorescent (CFL) bulb, a phone or computer screen showing all white, and daylight reflected from a white sheet of paper",
+      "A phone camera (optional, to photograph the spectra through the viewing hole)",
+      "Colored pencils"
+    ],
+    safety: [
+      "Never point your spectrometer at the Sun or look at the Sun. Use only daylight reflected off white paper.",
+      "An adult should cut the disc and use the craft knife. Cut discs can have sharp edges.",
+      "Fluorescent bulbs contain a small amount of mercury. Do not handle them or let them break; leave them in their fixtures.",
+      "Do not touch hot bulbs."
+    ],
+    independent: "Type of light source: incandescent, LED, fluorescent, phone screen, reflected daylight",
+    dependent: "Which colors appear, whether the spectrum is continuous or has separate bright bands, and the position (mm on the scale) of each bright band",
+    controlled: [
+      "Same spectrometer, slit width, and scale",
+      "Same viewing distance from each light source (about 1 m)",
+      "Same room darkness (lights off except the source being tested)",
+      "Spectrometer slit lined up the same way with each source",
+      "Same observer"
+    ],
+    comparison: "Reflected daylight is the reference spectrum. Use its colors to check that your scale lines up the same way each time you view a new source.",
+    repeat: "View each source 3 times, recording the band positions each time. Have a second observer check one source.",
+    procedure: [
+      "With an adult, cut a piece of DVD about 2 cm × 2 cm. If using a DVD, peel apart the two layers to get the clear plastic layer, which spreads light best. Handle it by the edges.",
+      "At one end of the box, cut a small window and cover it with two pieces of foil whose straight edges are almost touching, leaving a slit about 1 mm wide.",
+      "At the other end, cut a viewing hole and tape the DVD piece over it at an angle (about 45°). Darken the inside of the box with black paper or marker.",
+      "Look through the viewing hole toward a light. Turn the disc piece until you see a bright spectrum off to one side. Tape it in place.",
+      "Tape the clear scale where you see the spectrum (inside the box beside the viewing hole) so the colors fall across the millimeter marks.",
+      "Point the slit at white paper lit by daylight (never at the Sun). Draw the spectrum with colored pencils and record where violet, blue, green, yellow, orange, and red appear on the scale.",
+      "Turn off the room lights. View each other light source from 1 m away. Draw its spectrum, describe it as continuous or banded, and record the position of each bright band.",
+      "Repeat each viewing 3 times and photograph the spectra through the viewing hole if you can.",
+      "Find the average position of each bright band for each source."
+    ],
+    tables: [
+      {
+        title: "Spectrum observations",
+        cols: ["Light source", "Continuous or bright bands?", "Colors seen", "Band positions trial 1 (mm)", "Band positions trial 2 (mm)", "Band positions trial 3 (mm)", "Average band positions (mm)"],
+        rows: ["Reflected daylight (reference)", "Incandescent or halogen", "LED bulb", "Fluorescent or CFL", "Phone screen (all white)"]
+      }
+    ],
+    graph: "Make a spectrum chart: draw a horizontal scale (mm) for each light source, stacked one above another, and color in where each light's colors and bright bands appear so they can be compared side by side.",
+    questions: [
+      "Which light sources made a smooth, continuous rainbow? Which made separate bright bands?",
+      "Did all the \"white\" lights have the same colors in them? What was different?",
+      "How did the phone screen's spectrum compare with the others? What might that tell you about how a screen makes white?",
+      "Why was it important to use the same slit and scale for every source?",
+      "Scientists use spectra to learn what faraway stars are made of. Why would the bands in a spectrum be useful for that?"
+    ],
+    extension: "Calibrate your scale using a fluorescent bulb, which has a bright green band at about 546 nanometers and a blue band at about 436 nanometers. Use those to estimate the wavelengths of bands in your other sources.",
+    note: "A homemade spectrometer is not as precise as a laboratory instrument. Band positions may shift if the box bends or the scale moves, so check the reference spectrum often and handle the spectrometer gently."
+  },
+
+  {
+    id: "seismograph-model",
+    title: "Build a Working Seismograph",
+    difficulty: "Hard",
+    category: "Earth Science / Earthquakes",
+    themes: ["earth", "engineering", "motion"],
+    keywords: ["seismograph", "seismometer", "earthquake", "vibration", "waves", "pendulum", "amplitude", "shaking", "seismic", "geology", "recording"],
+    summary: "Build a box-frame seismograph with a hanging marker pen, then measure how the recorded wave height changes when you drop a weight from different heights nearby.",
+    time: { active: "About 5 hours (including building)", waiting: "None" },
+    supplies: "Sturdy cardboard box, string, paper cup, washers or sand, felt-tip marker, adding-machine paper roll, ruler, a heavy book",
+    question: "How does the strength of a model earthquake affect the height (amplitude) of the waves recorded by a homemade seismograph?",
+    investigating: "A seismograph records ground shaking. A heavy weight hangs so that it tends to stay still while the frame and paper move with the ground. A pen on the weight draws the motion as a wavy line. You will build a seismograph, make controlled \"earthquakes\" by dropping a weight from different heights onto a table, and measure the size of the recorded waves.",
+    materials: [
+      "A sturdy cardboard box (about 30 cm tall), with one side cut open (adult help)",
+      "A paper cup filled with sand or washers (the heavy mass), about 300 g",
+      "String",
+      "A felt-tip marker",
+      "A roll of adding-machine paper (or long strips of paper taped end to end)",
+      "Two cardboard tubes or dowels (to guide the paper)",
+      "A sturdy table that can be shaken safely",
+      "A heavy book or a 1 kg bag of rice (the earthquake source)",
+      "A meter stick and a ruler that measures millimeters",
+      "Tape, scissors, a pencil, and a metronome app",
+      "Kitchen scale"
+    ],
+    safety: [
+      "An adult should cut the box.",
+      "Drop the weight only onto the table, never near fingers or feet. Keep hands clear.",
+      "Use a small, sturdy table and do not drop the weight from higher than 40 cm."
+    ],
+    independent: "Drop height of the 1 kg weight: 5, 10, 20, 30, and 40 cm",
+    dependent: "Amplitude of the recorded wave: the height of the largest wiggle from the center line, in millimeters (mm)",
+    controlled: [
+      "Same seismograph, mass (300 g), and string length",
+      "Same dropped weight (1 kg) landing at the same spot (30 cm from the seismograph)",
+      "Same table and the same paper speed (pulled 2 cm per metronome beat at 60 beats per minute)",
+      "Marker touching the paper with the same light pressure",
+      "No one bumping the table except the dropped weight"
+    ],
+    comparison: "A recording with no weight dropped (a quiet table). It shows the background line your seismograph draws when the ground is still.",
+    repeat: "Record 3 drops at each height.",
+    procedure: [
+      "Have an adult cut one large side off the box so it stands open like a frame.",
+      "Poke a hole in the center of the top. Hang the sand-filled cup from a string through the hole so it hangs about 2 cm above the box floor.",
+      "Poke a small hole in the bottom of the cup and push the marker through so its tip just touches the floor of the box. Adjust the string so the tip barely touches.",
+      "Lay the paper strip across the floor of the box, under the marker, so it can be pulled straight through. Use tubes or dowels at each side as guides.",
+      "Set the box on the table and tape it down so it moves with the table. Mark the drop spot on the table 30 cm away.",
+      "Make a quiet recording: start the metronome and pull the paper 2 cm on each beat for 10 beats. This is your background line.",
+      "Hold the 1 kg weight 5 cm above the drop spot. Start pulling the paper, and on the third beat let the weight drop. Keep pulling for 7 more beats.",
+      "Label the recording with the drop height and trial number.",
+      "Repeat 3 times at each drop height (5, 10, 20, 30, and 40 cm).",
+      "For each recording, draw a straight center line through the quiet part of the trace. Measure the height of the largest wiggle above the line in millimeters. Find the average for each drop height."
+    ],
+    tables: [
+      {
+        title: "Recorded wave amplitude",
+        cols: ["Drop height (cm)", "Trial 1 (mm)", "Trial 2 (mm)", "Trial 3 (mm)", "Average amplitude (mm)", "How long the shaking lasted (beats)"],
+        rows: ["0 (quiet table)", "5", "10", "20", "30", "40"]
+      }
+    ],
+    graph: "Line graph: drop height (cm) on the x-axis and average wave amplitude (mm) on the y-axis.",
+    questions: [
+      "How did the wave amplitude change as the drop height increased?",
+      "Did doubling the drop height double the amplitude? What does the shape of your graph show?",
+      "Why does the heavy cup stay fairly still while the box moves? How does that let the pen record the shaking?",
+      "How did the quiet-table recording help you measure the earthquake waves?",
+      "Real seismographs record earthquakes from thousands of kilometers away. What does a seismograph need to be very sensitive?"
+    ],
+    extension: "Keep the drop height the same and move the drop spot farther away (30, 60, 90, and 120 cm) to see how distance from the source affects the recorded amplitude, or compare your recordings with a free seismometer app on a phone resting on the table.",
+    note: "Your model records mostly side-to-side shaking of the table, not real ground motion. Scientific seismographs use very heavy or electronic sensors and record motion in three directions. Earthquake magnitudes are based on carefully measured amplitudes, and each step up on the scale stands for much stronger shaking."
   }
 
 ];

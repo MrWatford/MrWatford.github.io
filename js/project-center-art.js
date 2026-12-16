@@ -1014,6 +1014,430 @@ const PROJECT_ART = (function () {
         }
         return s + '<rect x="268" y="80" width="30" height="48" rx="4" fill="#26292b"/><circle cx="276" cy="90" r="4" fill="#5aa6dd"/><path d="M283 128v12" stroke="#5c6a60" stroke-width="3"/>' + t(140, 160, "spacing", 8, "#fff");
       }
+    },
+
+    /* ---------- Projects 76–100 (added 2026-12-16) ---------- */
+    "aluminum-foil-boats": {
+      alt: "A foil boat floats in a clear tub of water with pennies spread across its floor. Another penny drops in from above, and the boat rides a little lower. A scale with a stack of pennies sits beside the tub.",
+      draw: function () {
+        return WALL + TABLE +
+          '<path d="M30 66h190l-8 74H38z" fill="#eef6fb" stroke="#8fb6cf" stroke-width="2"/><path d="M33 96h184l-5 42H38z" fill="#8fcbec" opacity=".85"/><path d="M33 96h184" stroke="#5aa6dd" stroke-width="1.5"/>' +
+          anim("a-sink", '<path d="M92 82h64l-8 16h-48z" fill="#c9d1d8" stroke="#7d8a94" stroke-width="1.5"/><path d="M96 84h56" stroke="#eef2f4"/>' +
+            '<g fill="#c87533" stroke="#8a4f1f" stroke-width=".6"><ellipse cx="108" cy="92" rx="5" ry="1.8"/><ellipse cx="122" cy="92" rx="5" ry="1.8"/><ellipse cx="136" cy="92" rx="5" ry="1.8"/><ellipse cx="115" cy="89.5" rx="5" ry="1.8"/><ellipse cx="129" cy="89.5" rx="5" ry="1.8"/></g>', "--dy:5px") +
+          anim("a-fall", '<ellipse cx="122" cy="34" rx="5" ry="1.8" fill="#c87533" stroke="#8a4f1f" stroke-width=".6"/>', "--dy:50px") +
+          t(122, 26, "add 1 penny at a time", 7) + t(196, 90, "waterline", 7) + t(124, 122, "foil boat", 8) +
+          '<rect x="238" y="96" width="62" height="12" rx="6" fill="#c9d1d8" stroke="#9aa3ad"/>' + t(269, 90, "foil", 7) +
+          scale(270, 140, "2.5 g") + '<g fill="#c87533" stroke="#8a4f1f" stroke-width=".6"><ellipse cx="270" cy="124" rx="7" ry="2.2"/><ellipse cx="270" cy="121" rx="7" ry="2.2"/><ellipse cx="270" cy="118" rx="7" ry="2.2"/></g>';
+      }
+    },
+    "disappearing-coin": {
+      alt: "A side view of a mug with a coin on the bottom near the far wall. A dashed straight line from an eye passes over the rim and misses the coin. When water fills the mug, a yellow light ray from the coin bends at the water's surface and reaches the eye.",
+      draw: function () {
+        return WALL + TABLE +
+          '<rect x="142.5" y="70" width="105" height="67" fill="#f6efe6"/>' +
+          anim("a-fill", '<rect x="142.5" y="100" width="105" height="37" fill="#8fcbec" opacity=".9"/>', "animation-duration:5s!important") +
+          '<path d="M140 70v68h110V70" fill="none" stroke="#b5523b" stroke-width="5"/><path d="M250 86q22 0 22 20t-22 20" fill="none" stroke="#b5523b" stroke-width="5"/>' +
+          '<path d="M143 128h5M143 118h5M143 108h5M143 98h5M143 88h5M143 78h5" stroke="#26292b"/>' +
+          '<ellipse cx="223" cy="134" rx="9" ry="2.5" fill="#c99a2e" stroke="#8a6a12"/>' +
+          '<path d="M94 42L246 133" stroke="#9aa3ad" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+          '<path d="M194 88v24" stroke="#2f6fc4" stroke-dasharray="2 2"/>' +
+          anim("a-pulse", '<path d="M223 133L194 100L94 42" fill="none" stroke="#f5c431" stroke-width="2.5" stroke-linejoin="round"/>') +
+          '<path d="M70 40q12-12 24 0q-12 12-24 0z" fill="#fff" stroke="#26292b" stroke-width="1.5"/><circle cx="82" cy="40" r="4" fill="#2f6fc4"/>' +
+          t(82, 62, "eye stays still", 7) + t(222, 126, "coin", 7) + t(172, 124, "water", 7) + t(226, 94, "ray bends", 7) + t(195, 160, "opaque mug", 8, "#fff");
+      }
+    },
+    "plant-transpiration-bags": {
+      alt: "Outdoors, a leafy shrub in full sun and another under a shade cloth each have a clear bag tied around one branch. Water vapor rises from the leaves and collects as drops in the bottom of each bag. An empty control bag hangs on a stake in the sun.",
+      draw: function () {
+        function shrub(x) {
+          return '<path d="M' + x + ' 140v-24" stroke="#7a4b2a" stroke-width="4"/><g fill="#43a267"><circle cx="' + x + '" cy="104" r="20"/><circle cx="' + (x - 16) + '" cy="114" r="14"/><circle cx="' + (x + 16) + '" cy="114" r="14"/><circle cx="' + x + '" cy="88" r="13"/></g>' +
+            '<g fill="#2f7a35" opacity=".5"><circle cx="' + (x + 6) + '" cy="98" r="5"/><circle cx="' + (x - 8) + '" cy="110" r="5"/></g>';
+        }
+        function leafBag(x, y, water) {
+          return '<path d="M' + (x + 22) + " " + (y + 6) + "H" + (x + 6) + '" stroke="#7a4b2a" stroke-width="2.5"/>' +
+            '<g fill="#43a267"><ellipse cx="' + (x - 2) + '" cy="' + (y + 2) + '" rx="6" ry="3" transform="rotate(-30 ' + (x - 2) + " " + (y + 2) + ')"/><ellipse cx="' + (x - 3) + '" cy="' + (y + 12) + '" rx="6" ry="3" transform="rotate(25 ' + (x - 3) + " " + (y + 12) + ')"/><ellipse cx="' + (x + 4) + '" cy="' + (y + 6) + '" rx="5" ry="2.5"/></g>' +
+            vapor(x - 4, y - 2, 0) + vapor(x + 3, y, 1.1) +
+            '<path d="M' + (x + 8) + " " + (y - 8) + "q-22 2-24 22q0 16 12 18q12-2 12-18" + '" fill="#fff" fill-opacity=".3" stroke="#9cc7e0" stroke-width="1.5"/>' +
+            '<path d="M' + (x - 13) + " " + (y + 26) + "q7 6 14 0" + '" fill="#4a9fd8" opacity="' + water + '" stroke="#4a9fd8" stroke-width="3"/>' +
+            '<g fill="#4a9fd8" opacity=".6"><circle cx="' + (x - 12) + '" cy="' + (y + 4) + '" r="1.2"/><circle cx="' + (x - 9) + '" cy="' + (y + 16) + '" r="1.4"/><circle cx="' + (x + 3) + '" cy="' + (y + 20) + '" r="1.2"/></g>' +
+            '<rect x="' + (x + 6) + '" y="' + (y + 3) + '" width="3" height="7" fill="#f5c431"/>';
+        }
+        return OUTSIDE + '<rect y="140" width="320" height="40" fill="#8bc47a"/>' + sun(42, 36) +
+          '<path d="M200 140V34M300 140V34" stroke="#8a5a2b" stroke-width="3"/><path d="M192 30h116l-6 8H198z" fill="#2e7d4a"/><rect x="198" y="38" width="104" height="102" fill="#163d24" opacity=".12"/>' +
+          shrub(110) + leafBag(76, 96, 0.9) + shrub(262) + leafBag(228, 96, 0.9) +
+          '<path d="M160 140V74" stroke="#8a5a2b" stroke-width="2.5"/><path d="M160 78h8" stroke="#8a5a2b" stroke-width="2"/><path d="M172 80q-12 2-12 18q0 12 8 14q8-2 8-14q0-14-4-18z" fill="#fff" fill-opacity=".3" stroke="#9cc7e0" stroke-width="1.5"/>' +
+          t(96, 158, "full sun", 8, "#163d24") + t(250, 158, "shade", 8, "#163d24") + t(182, 134, "empty bag", 7);
+      }
+    },
+    "magnet-cardboard-distance": {
+      alt: "A magnet is taped under a board that sticks out from a stack of books. Layers of cardboard are taped under the magnet, and a chain of paper clips hangs below them. Dashed magnetic field lines pulse around the magnet, and a bracket marks the distance.",
+      draw: function () {
+        function clip(x, y) {
+          return '<path d="M' + (x - 3) + " " + (y + 3) + "v9a3 3 0 0 0 6 0v-11a2.5 2.5 0 0 0-5 0v9" + '" fill="none" stroke="#5c6a60" stroke-width="1.4"/>';
+        }
+        return WALL + TABLE + books(70, 140, 7) +
+          '<rect x="48" y="69" width="150" height="8" fill="#c8a06a" stroke="#8a5a2b"/>' +
+          anim("a-pulse", '<g fill="none" stroke="#d6372e" stroke-width="1.2" stroke-dasharray="3 3"><path d="M138 82q-24 14 0 28"/><path d="M166 82q24 14 0 28"/><path d="M134 80q-40 22 2 44"/><path d="M170 80q40 22-2 44"/></g>') +
+          '<rect x="140" y="77" width="24" height="6" fill="#d6372e"/><rect x="140" y="83" width="24" height="6" fill="#2f6fc4"/>' +
+          '<rect x="138" y="89" width="28" height="3" fill="#d9b98a"/><rect x="138" y="92" width="28" height="3" fill="#c8a06a"/><rect x="138" y="95" width="28" height="3" fill="#d9b98a"/><rect x="138" y="98" width="28" height="3" fill="#c8a06a"/>' +
+          anim("a-swing", clip(152, 101) + clip(152, 115) + clip(152, 129), "animation-duration:2.4s!important;--x:0") +
+          '<path d="M176 89v12M172 89h8M172 101h8" stroke="#26292b" stroke-width="1.2"/>' + t(206, 98, "distance", 7) + t(152, 64, "magnet", 7) +
+          '<rect x="230" y="128" width="60" height="3" fill="#d9b98a"/><rect x="232" y="131" width="60" height="3" fill="#c8a06a"/><rect x="230" y="134" width="60" height="3" fill="#d9b98a"/><rect x="232" y="137" width="60" height="3" fill="#c8a06a"/>' +
+          t(262, 122, "cardboard squares", 7) + t(152, 160, "paper clip chain", 8, "#fff");
+      }
+    },
+    "chalk-weathering": {
+      alt: "A capped plastic jar of water with a piece of chalk inside shakes back and forth while tiny chalk bits break off and settle. Beside it, a long unshaken chalk piece and a shorter, rounded shaken piece sit on paper plates, with a timer nearby.",
+      draw: function () {
+        return WALL + TABLE +
+          '<path d="M58 78q-7 12 0 24M48 74q-9 16 0 32M142 78q7 12 0 24M152 74q9 16 0 32" stroke="#9aa3ad" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+          anim("a-shake",
+            '<rect x="70" y="58" width="60" height="82" rx="10" fill="#fff" fill-opacity=".4" stroke="#8fb6cf" stroke-width="2"/><rect x="74" y="48" width="52" height="12" rx="3" fill="#2f6fc4"/>' +
+            '<rect x="72" y="82" width="56" height="56" rx="8" fill="#8fcbec" opacity=".7"/>' +
+            '<rect x="88" y="100" width="26" height="9" rx="4" fill="#fff" stroke="#c9d3cc" transform="rotate(-18 101 104)"/>' +
+            anim("a-fall", '<g fill="#fff"><circle cx="92" cy="112" r="1.6"/><circle cx="108" cy="110" r="1.3"/><circle cx="100" cy="116" r="1.5"/></g>', "--dy:18px") +
+            '<g fill="#f4f4f4" stroke="#c9d3cc" stroke-width=".5"><circle cx="84" cy="134" r="1.6"/><circle cx="96" cy="135" r="1.3"/><circle cx="110" cy="134" r="1.8"/><circle cx="118" cy="135" r="1.2"/></g>') +
+          t(100, 160, "shake in water", 8, "#fff") +
+          '<ellipse cx="206" cy="134" rx="30" ry="6" fill="#fff" stroke="#c9d3cc"/><rect x="186" y="124" width="40" height="9" rx="2" fill="#fff" stroke="#c9d3cc"/>' +
+          '<ellipse cx="274" cy="134" rx="30" ry="6" fill="#fff" stroke="#c9d3cc"/><rect x="261" y="124" width="26" height="9" rx="4.5" fill="#fff" stroke="#c9d3cc"/>' +
+          t(206, 154, "before", 8, "#fff") + t(274, 154, "after drying", 8, "#fff") + timer(238, 88) + t(238, 116, "time", 7);
+      }
+    },
+    "cup-telephone-strings": {
+      alt: "Two paper cups are joined by a long, tight string across a hallway. Sound waves spread from the speaker's cup, red pulses travel along the string, and waves leave the listener's cup. A tape measure on the floor shows the cups are 6 meters apart.",
+      draw: function () {
+        return WALL + FLOOR +
+          '<path d="M30 66L54 72V88L30 94Z" fill="#fff" stroke="#9aa3ad" stroke-width="2"/><path d="M290 66L266 72V88L290 94Z" fill="#fff" stroke="#9aa3ad" stroke-width="2"/>' +
+          '<path d="M54 80H266" stroke="#8a5a2b" stroke-width="1.5"/>' +
+          anim("a-roll", '<circle cx="60" cy="80" r="2.6" fill="#d6372e"/>', "--dx:200px") +
+          anim("a-roll", '<circle cx="60" cy="80" r="2.6" fill="#d6372e"/>', "--dx:200px;animation-delay:1s") +
+          anim("a-roll", '<circle cx="60" cy="80" r="2.6" fill="#d6372e"/>', "--dx:200px;animation-delay:2s") +
+          anim("a-wave", '<path d="M22 70q-8 10 0 20M16 66q-12 14 0 28" fill="none" stroke="#2f6fc4" stroke-width="2" stroke-linecap="round"/>', "transform-origin:100% 50%") +
+          anim("a-wave", '<path d="M298 70q8 10 0 20M304 66q12 14 0 28" fill="none" stroke="#2f6fc4" stroke-width="2" stroke-linecap="round"/>', "animation-delay:.8s") +
+          t(36, 112, "speaker", 8) + t(284, 112, "listener", 8) + t(160, 70, "tight string", 8) +
+          t(160, 40, "cotton • yarn • fishing line • floss", 8, "#2f6fc4") +
+          '<rect x="30" y="156" width="260" height="8" fill="#f5d76e"/>' +
+          (function () { let s = ""; for (let i = 0; i <= 260; i += 26) s += '<path d="M' + (30 + i) + ' 156v4" stroke="#5c4a12"/>'; return s; })() + t(160, 151, "6 m apart", 8);
+      }
+    },
+    "sundial-shadows": {
+      alt: "Outdoors, a pencil stands straight up in the center of a round cardboard board. Its shadow slowly swings across the board past hour marks labeled 9 through 3, while a dashed arc shows the Sun's path across the sky. A warning says never look at the Sun.",
+      draw: function () {
+        let marks = "";
+        const hours = ["9", "10", "11", "12", "1", "2", "3"];
+        for (let i = 0; i < 7; i++) {
+          const a = (200 + i * 23.3) * Math.PI / 180;
+          const x = 150 + 78 * Math.cos(a), y = 148 + 17 * Math.sin(a);
+          marks += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="1.8" fill="#26292b"/>' + t((x + (i === 3 ? 8 : 0)).toFixed(1), (y - 5).toFixed(1), hours[i], 6.5);
+        }
+        return OUTSIDE + '<rect y="140" width="320" height="40" fill="#8bc47a"/>' +
+          '<path d="M24 80Q160 -14 300 80" stroke="#f5c431" stroke-width="2" stroke-dasharray="5 5" fill="none"/>' + sun(258, 50) +
+          t(70, 24, "Never look at the Sun!", 8, "#d6372e") +
+          '<ellipse cx="150" cy="150" rx="104" ry="24" fill="#d9b98a" stroke="#8a5a2b" stroke-width="2"/>' + marks +
+          anim("a-swing", '<path d="M150 150L92 145L92 148Z" fill="#26292b" opacity=".55"/>', "transform-origin:100% 50%;animation-duration:4s!important") +
+          '<ellipse cx="150" cy="150" rx="6" ry="3" fill="#e0a84a"/><path d="M150 150V106" stroke="#f5c431" stroke-width="4"/><path d="M148 106l2-5 2 5z" fill="#26292b"/>' +
+          '<path d="M282 166l6-14 6 14-6-4z" fill="#d6372e"/>' + t(288, 149, "N", 7) + t(110, 168, "shadow", 7);
+      }
+    },
+    "ramp-friction-angle": {
+      alt: "A board ramp covered in sandpaper rests with its high end on a stack of books. A block slides down it from near the top. A curved mark at the bottom shows the ramp angle, and squares of sandpaper, felt, wax paper, and foil wait to be tested.",
+      draw: function () {
+        return WALL + TABLE + books(205, 140, 8) +
+          '<g transform="rotate(-23 40 138)"><rect x="40" y="132" width="180" height="6" fill="#c98a4b" stroke="#8a5a2b"/><rect x="40" y="129" width="180" height="3" fill="#c9a36b"/>' +
+          anim("a-roll", '<rect x="176" y="113" width="28" height="16" rx="2" fill="#2f6fc4" stroke="#1f4c8a"/>', "--dx:-110px") + "</g>" +
+          '<path d="M80 138A40 40 0 0 0 76.8 122.4" fill="none" stroke="#d6372e" stroke-width="2"/>' + t(98, 132, "angle", 8) +
+          '<rect x="236" y="84" width="22" height="16" fill="#c9a36b"/><rect x="282" y="84" width="22" height="16" fill="#7a4b9a"/><rect x="236" y="112" width="22" height="16" fill="#f6f1e2" stroke="#c9d3cc"/><rect x="282" y="112" width="22" height="16" fill="#c9d1d8" stroke="#9aa3ad"/>' +
+          '<g fill="#8a6a3a"><circle cx="241" cy="89" r=".9"/><circle cx="248" cy="94" r=".9"/><circle cx="254" cy="88" r=".9"/><circle cx="245" cy="97" r=".9"/></g>' +
+          t(247, 108, "sandpaper", 6) + t(293, 108, "felt", 6) + t(247, 136, "wax paper", 6) + t(293, 136, "foil", 6) +
+          t(120, 160, "raise slowly until it slides", 8, "#fff");
+      }
+    },
+    "floating-egg-salt": {
+      alt: "Two tall glasses of water. In the fresh-water glass an egg rests on the bottom. In the salt-water glass, salt pours in from a spoon and the egg slowly rises toward the top. A salt container stands nearby.",
+      draw: function () {
+        return WALL + TABLE +
+          cup(70, 140, 60, 92, 0.82) + '<ellipse cx="70" cy="127" rx="8" ry="10.5" fill="#fbf3e2" stroke="#c9b38a" stroke-width="1.2"/>' +
+          cup(170, 140, 60, 92, 0.82, "#b9dcef") +
+          anim("a-lift", '<ellipse cx="170" cy="127" rx="8" ry="10.5" fill="#fbf3e2" stroke="#c9b38a" stroke-width="1.2"/>', "animation-duration:4s!important") +
+          '<path d="M200 36h40" stroke="#9aa3ad" stroke-width="3" stroke-linecap="round"/><ellipse cx="192" cy="38" rx="10" ry="5" fill="#d9e6ef" stroke="#9aa3ad" transform="rotate(25 192 38)"/>' +
+          anim("a-fall", '<g fill="#fff" stroke="#9aa3ad" stroke-width=".4"><rect x="184" y="46" width="2" height="2"/><rect x="188" y="50" width="2" height="2"/><rect x="181" y="52" width="2" height="2"/></g>', "--dy:26px") +
+          '<rect x="246" y="92" width="34" height="48" rx="3" fill="#2f6fc4"/><rect x="250" y="86" width="26" height="8" rx="2" fill="#9aa3ad"/>' + t(263, 120, "SALT", 8, "#fff") +
+          t(70, 158, "fresh water", 8, "#fff") + t(170, 158, "salt water", 8, "#fff") + t(220, 26, "10 g at a time", 7);
+      }
+    },
+    "sunscreen-uv-beads": {
+      alt: "Outdoors, violet UV rays from the Sun fall on three clear plastic sheets over white beads on dark paper. On the bare sheet the rays reach the bead, which turns purple. The sheets with SPF 15 and SPF 50 sunscreen catch the rays, and their beads are marked with question marks. A color chart from 0 to 4 stands to the side.",
+      draw: function () {
+        function ray(x, dy, delay) {
+          return anim("a-fall", '<path d="M' + x + ' 46v12" stroke="#7a4b9a" stroke-width="2.5" stroke-linecap="round"/>', "--dy:" + dy + "px;animation-delay:" + delay + "s");
+        }
+        let chart = "";
+        for (let i = 0; i < 5; i++) chart += '<rect x="282" y="' + (54 + i * 14) + '" width="14" height="12" fill="#c03fb5" fill-opacity="' + (i * 0.22 + 0.04) + '" stroke="#9aa3ad"/>' + t(304, 63 + i * 14, String(i), 7);
+        return OUTSIDE + TABLE + sun(40, 34) + t(84, 30, "UV", 9, "#7a4b9a") +
+          ray(112, 76, 0) + ray(112, 76, 0.8) + ray(172, 66, 0.3) + ray(172, 66, 1.1) + ray(232, 66, 0.5) + ray(232, 66, 1.3) +
+          '<rect x="84" y="132" width="176" height="8" fill="#2b2f33"/>' +
+          anim("a-pulse", '<circle cx="112" cy="131" r="5" fill="#c03fb5"/>') +
+          '<circle cx="172" cy="131" r="5" fill="#fff" stroke="#c9d3cc"/><circle cx="232" cy="131" r="5" fill="#fff" stroke="#c9d3cc"/>' +
+          '<rect x="88" y="122" width="48" height="3" fill="#dff1fb" stroke="#8fb6cf"/><rect x="148" y="122" width="48" height="3" fill="#dff1fb" stroke="#8fb6cf"/><rect x="208" y="122" width="48" height="3" fill="#dff1fb" stroke="#8fb6cf"/>' +
+          '<rect x="152" y="119" width="40" height="3" rx="1.5" fill="#fff" opacity=".9"/><rect x="212" y="119" width="40" height="3" rx="1.5" fill="#fff" opacity=".9"/>' +
+          t(172, 114, "?", 9) + t(232, 114, "?", 9) +
+          t(112, 156, "bare plastic", 7, "#fff") + t(172, 156, "SPF 15", 7, "#fff") + t(232, 156, "SPF 50", 7, "#fff") +
+          '<rect x="278" y="48" width="36" height="78" rx="3" fill="#fff" stroke="#c9d3cc"/>' + chart + t(296, 44, "chart", 7);
+      }
+    },
+    "spoon-heat-conduction": {
+      alt: "Metal, plastic, and wooden spoons stand in a mug of hot water with heat rising from it. A dab of butter sits at the same height on each handle. A warm glow creeps up the metal handle and its butter begins to melt. A comparison dab of butter sits on a plate beside a timer.",
+      draw: function () {
+        return WALL + TABLE +
+          '<path d="M135 94L95 30" stroke="#9aa3ad" stroke-width="5" stroke-linecap="round"/>' +
+          anim("a-pulse", '<path d="M135 94L113 59" stroke="#e8462e" stroke-width="5" stroke-linecap="round" opacity=".55"/>') +
+          '<path d="M155 94V22" stroke="#2f6fc4" stroke-width="6" stroke-linecap="round"/><path d="M175 94L215 30" stroke="#c8a06a" stroke-width="7" stroke-linecap="round"/>' +
+          '<path d="M103 47l6-3M150 42h10M198 44l6 3" stroke="#26292b" stroke-width="1"/>' +
+          anim("a-melt", '<rect x="102" y="43" width="10" height="7" rx="3" fill="#f7dc6f" stroke="#d9b13a"/>') +
+          '<rect x="150" y="37" width="10" height="7" rx="3" fill="#f7dc6f" stroke="#d9b13a"/><rect x="198" y="40" width="10" height="7" rx="3" fill="#f7dc6f" stroke="#d9b13a"/>' +
+          '<path d="M116 88h78v48a4 4 0 0 1-4 4h-70a4 4 0 0 1-4-4z" fill="#e8eef2" stroke="#5c6a60" stroke-width="2"/><ellipse cx="155" cy="94" rx="36" ry="4" fill="#8fcbec"/>' +
+          heat(136, 84) + heat(176, 84, 0.8) +
+          t(84, 26, "metal", 8) + t(155, 14, "plastic", 8) + t(228, 26, "wood", 8) + t(155, 120, "hot water", 8) +
+          '<ellipse cx="262" cy="136" rx="26" ry="5" fill="#fff" stroke="#c9d3cc"/><rect x="257" y="126" width="10" height="7" rx="3" fill="#f7dc6f" stroke="#d9b13a"/>' +
+          t(262, 154, "plate", 8, "#fff") + timer(270, 86);
+      }
+    },
+    "shock-absorber-clay": {
+      alt: "A clay ball drops from the 1 meter mark beside an upright meter stick onto a square of bubble wrap. Nearby, a dropped clay ball with a flat bottom has its flat spot measured. Squares of sponge, folded towel, and foam wait to be tested.",
+      draw: function () {
+        let bubbles = "";
+        for (let x = 60; x < 104; x += 8) bubbles += '<circle cx="' + x + '" cy="134" r="3" fill="#fff" stroke="#9cc7e0"/>';
+        return WALL + FLOOR + ruler(36, 140, 100, true) +
+          '<path d="M50 38h50" stroke="#d6372e" stroke-width="1.5" stroke-dasharray="4 3"/>' + t(76, 32, "1 m drop", 7) +
+          anim("a-fall", '<circle cx="80" cy="46" r="8" fill="#e0a84a" stroke="#b5823a"/>', "--dy:76px") +
+          '<rect x="56" y="136" width="50" height="4" fill="#dff1fb" stroke="#9cc7e0"/>' + bubbles +
+          '<rect x="144" y="136" width="64" height="4" fill="#9aa3ad"/><path d="M164 136q0-13 12-13t12 13z" fill="#e0a84a" stroke="#b5823a"/>' +
+          '<path d="M164 116h24M164 113v6M188 113v6" stroke="#26292b" stroke-width="1.2"/>' + t(176, 108, "flat spot width", 7) +
+          '<rect x="222" y="124" width="28" height="16" fill="#f5d76e" stroke="#d9a90f"/><g fill="#d9a90f"><circle cx="229" cy="130" r="1.5"/><circle cx="240" cy="134" r="1.5"/><circle cx="244" cy="128" r="1.2"/></g>' +
+          '<rect x="256" y="128" width="28" height="4" fill="#8fcbec"/><rect x="256" y="132" width="28" height="4" fill="#5aa6dd"/><rect x="256" y="136" width="28" height="4" fill="#8fcbec"/>' +
+          '<rect x="290" y="130" width="24" height="10" fill="#7ac27a" stroke="#4f9a54"/>' +
+          t(236, 152, "sponge", 7) + t(270, 152, "towel", 7) + t(302, 152, "foam", 7) + t(80, 152, "bubble wrap", 7);
+      }
+    },
+    "soil-pore-space": {
+      alt: "Three clear cups filled to the same line hold gravel, sand, and dried beans. Water pours from a tilted beaker into the gravel cup and fills the spaces between the stones. A yellow line on each cup marks 200 milliliters.",
+      draw: function () {
+        let gravel = "", sand = "", beans = "";
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) gravel += '<circle cx="' + (62 + c * 10.5 + (r % 2) * 4) + '" cy="' + (133 - r * 10) + '" r="5.4" fill="#9aa3ad" stroke="#6f7a82"/>';
+        for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) sand += '<circle cx="' + (128 + c * 5.2 + (r % 2) * 2.4) + '" cy="' + (135 - r * 5) + '" r="1" fill="#b8954f"/>';
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) beans += '<ellipse cx="' + (204 + c * 11 + (r % 2) * 4) + '" cy="' + (133 - r * 9) + '" rx="5" ry="3.2" fill="#8a3f2a" transform="rotate(' + ((r + c) % 2 ? 25 : -20) + " " + (204 + c * 11 + (r % 2) * 4) + " " + (133 - r * 9) + ')"/>';
+        function glass(x) {
+          return '<path d="M' + (x - 26) + ' 78v58a4 4 0 0 0 4 4h44a4 4 0 0 0 4-4V78" fill="none" stroke="#8fb6cf" stroke-width="2"/><path d="M' + (x - 28) + " 90h56" + '" stroke="#f5c431" stroke-width="2"/>';
+        }
+        return WALL + TABLE +
+          anim("a-fill", '<rect x="56" y="90" width="48" height="48" fill="#8fcbec"/>', "animation-duration:5s!important") + gravel +
+          '<rect x="126" y="90" width="48" height="48" fill="#e3c98f"/>' + sand +
+          '<rect x="196" y="90" width="48" height="48" fill="#f3ead8"/>' + beans +
+          glass(80) + glass(150) + glass(220) +
+          '<g transform="rotate(40 66 46)"><path d="M54 30h24v30H54z" fill="#fff" fill-opacity=".5" stroke="#8fb6cf" stroke-width="2"/><rect x="55" y="46" width="22" height="13" fill="#8fcbec"/></g>' +
+          drop(80, 70, 0, 18) + drop(80, 70, 0.7, 18) +
+          t(80, 158, "gravel", 8, "#fff") + t(150, 158, "sand", 8, "#fff") + t(220, 158, "beans", 8, "#fff") + t(282, 93, "200 mL line", 7);
+      }
+    },
+    "shadow-size-distance": {
+      alt: "A flashlight on a stack of books shines a cone of light across the table at a white screen. A small cardboard figure on a stick slides between them, and its dark shadow on the screen shrinks as the figure moves closer to the screen. A meter stick runs along the table.",
+      draw: function () {
+        return WALL + TABLE + books(36, 140, 4) +
+          '<path d="M60 98L262 34V140H160z" fill="#fff3c4" opacity=".6"/>' +
+          '<rect x="262" y="24" width="44" height="116" fill="#fff" stroke="#c9d3cc"/>' +
+          anim("a-shrink", '<rect x="274" y="56" width="20" height="84" rx="2" fill="#26292b" opacity=".75"/>') +
+          '<rect x="20" y="92" width="32" height="12" rx="3" fill="#2b2f33"/><path d="M52 90h8v16h-8z" fill="#5c6a60"/>' +
+          anim("a-shift", '<rect x="126" y="84" width="10" height="28" fill="#c8a06a" stroke="#8a5a2b"/><path d="M131 112v24" stroke="#8a5a2b" stroke-width="2"/><ellipse cx="131" cy="137" rx="7" ry="3" fill="#d6372e"/>', "--dx:70px") +
+          ruler(60, 156, 200) + t(160, 172, "distance from the light", 8, "#fff") + t(284, 18, "screen", 7) + t(36, 84, "flashlight", 7);
+      }
+    },
+
+    "lung-model": {
+      alt: "A clear bottle held by a clamp has a tube through its clay-sealed neck that splits into two pink balloon lungs. A rubber sheet stretched over the open bottom is pulled down by a string, and the balloons swell as it moves down. A grid behind the balloons helps measure their width.",
+      draw: function () {
+        let grid = "";
+        for (let x = 118; x <= 202; x += 8) grid += '<path d="M' + x + ' 56v52" stroke="#cfe0d6"/>';
+        for (let y = 56; y <= 108; y += 8) grid += '<path d="M118 ' + y + 'h84" stroke="#cfe0d6"/>';
+        return WALL + TABLE +
+          '<path d="M250 140V30M250 64h-38" stroke="#5c6a60" stroke-width="4"/><rect x="204" y="58" width="12" height="12" rx="2" fill="#5c6a60"/>' +
+          grid +
+          '<path d="M145 22h30v12q35 6 35 26v58h-100V60q0-20 35-26z" fill="#fff" fill-opacity=".35" stroke="#8fb6cf" stroke-width="2"/>' +
+          '<rect x="145" y="22" width="30" height="9" rx="2" fill="#e0a84a"/>' +
+          '<path d="M160 8V52M160 52L142 66M160 52L178 66" fill="none" stroke="#9aa3ad" stroke-width="4" stroke-linejoin="round"/>' +
+          anim("a-beat", '<ellipse cx="140" cy="80" rx="14" ry="16" fill="#f29bb0" stroke="#c8607a" stroke-width="1.5"/>', "transform-origin:50% 0") +
+          anim("a-beat", '<ellipse cx="180" cy="80" rx="14" ry="16" fill="#f29bb0" stroke="#c8607a" stroke-width="1.5"/>', "transform-origin:50% 0") +
+          anim("a-sink", '<path d="M110 118q50 10 100 0" fill="none" stroke="#d6608a" stroke-width="4"/><path d="M160 123v9" stroke="#26292b" stroke-width="1.5"/><circle cx="160" cy="134" r="3.5" fill="#2f6fc4"/>', "--dy:7px") +
+          t(184, 12, "windpipe", 7) + t(96, 82, "lung", 7) + t(80, 120, "diaphragm", 7) + t(160, 160, "pull down", 8, "#fff");
+      }
+    },
+    "ocean-currents-model": {
+      alt: "A clear tank of room-temperature water. A syringe releases blue cold water at the left end, which sinks and slides along the bottom, while red warm water drifts along the surface the other way. Dashed arrows show the water circling, and tape marks on the bottom are 30 centimeters apart.",
+      draw: function () {
+        return WALL + TABLE +
+          '<rect x="30" y="62" width="260" height="76" rx="3" fill="#fff" fill-opacity=".4" stroke="#8fb6cf" stroke-width="2"/><rect x="32" y="72" width="256" height="65" fill="#cfe9f8"/>' +
+          '<path d="M48 80q-6 30 10 48h40" stroke="#2f6fc4" opacity=".3" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+          anim("a-roll", '<ellipse cx="74" cy="129" rx="13" ry="5" fill="#2f6fc4" opacity=".75"/>', "--dx:180px") +
+          anim("a-roll", '<ellipse cx="74" cy="129" rx="13" ry="5" fill="#2f6fc4" opacity=".75"/>', "--dx:180px;animation-delay:1.5s") +
+          anim("a-roll", '<ellipse cx="262" cy="78" rx="13" ry="4" fill="#d6372e" opacity=".6"/>', "--dx:-170px;animation-delay:.6s") +
+          '<path d="M276 120V90M272 96l4-8 4 8M44 92v22M40 108l4 8 4-8" fill="none" stroke="#5c6a60" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+          '<rect x="42" y="24" width="10" height="42" rx="2" fill="#fff" stroke="#9aa3ad" stroke-width="1.5"/><rect x="43.5" y="44" width="7" height="20" fill="#2f6fc4"/><path d="M47 66v14" stroke="#9aa3ad" stroke-width="2"/><rect x="40" y="18" width="14" height="5" fill="#5c6a60"/>' +
+          thermo(250, 128, 44, 0.5) +
+          '<path d="M64 138v7M214 138v7" stroke="#f5c431" stroke-width="3"/>' + t(139, 156, "30 cm", 8, "#fff") +
+          t(104, 112, "cold sinks", 7) + t(186, 92, "warm stays on top", 7) + t(76, 18, "cold, blue", 7);
+      }
+    },
+    "eye-model-lens": {
+      alt: "A flashlight with an arrow-shaped cutout shines toward a magnifying-glass lens standing in clay. Three yellow light rays from the tip of the arrow pass through the lens and meet on a white screen behind it, where the arrow's image appears upside down. The screen stands for the retina.",
+      draw: function () {
+        return WALL + TABLE + ruler(24, 156, 270) +
+          '<rect x="24" y="100" width="30" height="16" rx="3" fill="#2b2f33"/><rect x="54" y="84" width="6" height="48" fill="#26292b"/><path d="M57 110V92M53 97l4-6 4 6" stroke="#f5c431" stroke-width="2" fill="none"/>' +
+          anim("a-pulse", '<g fill="none" stroke="#f5c431" stroke-width="1.6" stroke-linejoin="round" opacity=".9"><path d="M60 90H150L240 130"/><path d="M60 90L240 130"/><path d="M60 90L150 130H240"/></g>') +
+          '<ellipse cx="150" cy="110" rx="5" ry="28" fill="#cfe9f8" fill-opacity=".7" stroke="#26292b" stroke-width="3"/><ellipse cx="150" cy="138" rx="10" ry="3" fill="#e0a84a"/>' +
+          '<rect x="232" y="72" width="24" height="68" fill="#fff" stroke="#c9d3cc"/><path d="M244 110V128M240 123l4 6 4-6" stroke="#e0a020" stroke-width="2" fill="none"/>' +
+          t(150, 74, "lens", 8) + t(244, 66, "screen = retina", 7) + t(48, 78, "object", 7) + t(195, 172, "lens-to-screen distance", 7, "#fff");
+      }
+    },
+    "tsunami-barriers": {
+      alt: "A long clear bin holds water at one end and a sloping sand beach with small block houses at the other. A paddle at the left pushes forward to send a wave across the water toward a pile of rocks offshore that acts as a breakwater.",
+      draw: function () {
+        return WALL + TABLE +
+          '<rect x="14" y="68" width="292" height="70" rx="3" fill="#fff" fill-opacity=".35" stroke="#8fb6cf" stroke-width="2"/>' +
+          '<rect x="16" y="104" width="224" height="34" fill="#8fcbec"/><path d="M16 104H238" stroke="#5aa6dd" stroke-width="1.5"/>' +
+          '<path d="M150 138L290 84H304V138Z" fill="#e3c98f"/><path d="M150 138L290 84" stroke="#c9a96a" stroke-width="1.5"/>' +
+          '<g fill="#8a8f94" stroke="#5c6a60" stroke-width=".8"><circle cx="198" cy="114" r="5"/><circle cx="208" cy="112" r="5.5"/><circle cx="203" cy="105" r="4.5"/><circle cx="214" cy="106" r="4"/></g>' +
+          anim("a-roll", '<path d="M40 104q14-16 28 0z" fill="#5aa6dd"/>', "--dx:160px") +
+          anim("a-shift", '<rect x="26" y="58" width="6" height="78" rx="2" fill="#8a5a2b"/>', "--dx:16px;animation-duration:1.5s!important") +
+          '<rect x="54" y="128" width="8" height="10" fill="#5c6a60"/>' +
+          '<g><rect x="252" y="87" width="9" height="8" fill="#fff" stroke="#9aa3ad"/><path d="M251 87l5.5-5 5.5 5z" fill="#d6372e"/><rect x="270" y="80" width="9" height="8" fill="#fff" stroke="#9aa3ad"/><path d="M269 80l5.5-5 5.5 5z" fill="#d6372e"/><rect x="288" y="73" width="9" height="8" fill="#fff" stroke="#9aa3ad"/><path d="M287 73l5.5-5 5.5 5z" fill="#d6372e"/></g>' +
+          t(30, 52, "wave maker", 7) + t(206, 96, "breakwater", 7) + t(274, 62, "houses", 7) + t(255, 116, "run-up", 7) + t(160, 160, "beach slope", 8, "#fff");
+      }
+    },
+    "glacier-erosion": {
+      alt: "A block of ice with gravel frozen into its bottom and a weight on top slides back and forth along a lane on a slab of clay. It leaves long scratches in the clay. A toothpick stands in one groove to measure its depth.",
+      draw: function () {
+        return WALL + TABLE +
+          '<rect x="28" y="130" width="272" height="10" rx="2" fill="#9aa3ad"/>' +
+          '<path d="M40 128h240l20-24H60z" fill="#e0a070"/><rect x="40" y="128" width="240" height="8" fill="#c9814f"/>' +
+          '<path d="M50 126h228M64 108h228" stroke="#c8a06a" stroke-width="3"/>' +
+          '<g stroke="#9c5a33" stroke-width="1.2"><path d="M66 112h150M60 116h160M58 120h150M62 123h140"/></g>' +
+          '<path d="M78 104v14" stroke="#c8a06a" stroke-width="2"/><path d="M78 104v3" stroke="#26292b" stroke-width="2"/>' +
+          anim("a-shift",
+            '<path d="M140 88h50l10-8h-50z" fill="#e6f6ff" stroke="#9cc7e0"/><rect x="140" y="88" width="50" height="30" fill="#cfe9f8" fill-opacity=".9" stroke="#9cc7e0"/><path d="M190 88l10-8v30l-10 8z" fill="#b8ddf2" stroke="#9cc7e0"/>' +
+            '<g fill="#6f7a82"><circle cx="146" cy="115" r="2.4"/><circle cx="155" cy="116" r="2"/><circle cx="164" cy="115" r="2.6"/><circle cx="174" cy="116" r="2"/><circle cx="184" cy="115" r="2.4"/></g>' +
+            '<rect x="156" y="64" width="22" height="22" rx="2" fill="#9aa3ad"/><ellipse cx="167" cy="64" rx="11" ry="3" fill="#c9d1d8"/>' + t(167, 79, "500 g", 6.5, "#fff"),
+            "--dx:70px") +
+          t(190, 40, "ice block with gravel frozen in", 8) + t(92, 98, "grooves", 7) + t(160, 152, "modeling clay", 8, "#fff");
+      }
+    },
+    "heart-pump-model": {
+      alt: "A jar of red water is capped with a stretched balloon that is pressed down and springs back like a heartbeat. One straw carries red water out through a floppy one-way valve into a measuring cup, and another straw draws water in from a bowl. A metronome keeps the beat.",
+      draw: function () {
+        return WALL + TABLE +
+          '<rect x="100" y="72" width="70" height="68" rx="8" fill="#fff" fill-opacity=".4" stroke="#8fb6cf" stroke-width="2"/><rect x="103" y="88" width="64" height="49" rx="6" fill="#d6372e" opacity=".75"/>' +
+          anim("a-sink", '<path d="M98 70q37 8 74 0" fill="none" stroke="#f29bb0" stroke-width="5"/><path d="M135 46v12M131 54l4 6 4-6" stroke="#26292b" stroke-width="1.5" fill="none"/>', "--dy:4px;animation-duration:1s!important") +
+          '<path d="M150 130V36H232V76" fill="none" stroke="#f5f5f5" stroke-width="5" stroke-linejoin="round"/><path d="M150 130V36H232V76" fill="none" stroke="#c9d3cc" stroke-width="1"/>' +
+          '<path d="M118 130V36H50V108" fill="none" stroke="#f5f5f5" stroke-width="5" stroke-linejoin="round"/><path d="M118 130V36H50V108" fill="none" stroke="#c9d3cc" stroke-width="1"/>' +
+          anim("a-roll", '<circle cx="156" cy="36" r="2.5" fill="#d6372e"/>', "--dx:70px") +
+          anim("a-roll", '<circle cx="58" cy="36" r="2.5" fill="#d6372e"/>', "--dx:54px;animation-delay:.8s") +
+          anim("a-stir", '<path d="M229 76h6l2 8h-10z" fill="#f29bb0"/>') + drop(232, 92, 0, 24, "#d6372e") +
+          '<path d="M216 90h32l-3 50h-26z" fill="#fff" fill-opacity=".5" stroke="#8fb6cf" stroke-width="2"/><rect x="220" y="124" width="25" height="15" fill="#d6372e" opacity=".7"/><path d="M216 110h6M216 120h6M216 130h6" stroke="#5c6a60"/>' +
+          '<path d="M22 112h56q-4 28-28 28t-28-28z" fill="#d6372e" opacity=".75" stroke="#9aa3ad" stroke-width="2"/>' +
+          '<path d="M272 140l12-46 12 46z" fill="#8a5a2b"/>' + anim("a-swing", '<path d="M284 132V98" stroke="#26292b" stroke-width="2"/><rect x="281" y="104" width="6" height="5" fill="#f5c431"/>', "transform-origin:50% 100%") +
+          t(254, 74, "one-way valve", 7) + t(50, 104, "blood supply", 7) + t(135, 160, "heart pump", 8, "#fff") + t(232, 160, "mL pumped", 8, "#fff") + t(284, 160, "beat", 8, "#fff");
+      }
+    },
+    "mars-rover-wheels": {
+      alt: "On a reddish, rocky model of the Mars surface, a small cardboard rover with a battery pack and camera mast drives toward a checkered finish flag. Its wheels have paddle-like grousers and spin as it rolls.",
+      draw: function () {
+        function wheel(x, y) {
+          let g = "";
+          for (let i = 0; i < 8; i++) g += '<rect x="' + (x - 2) + '" y="' + (y - 13) + '" width="4" height="4" fill="#5c6a60" transform="rotate(' + i * 45 + " " + x + " " + y + ')"/>';
+          return anim("a-spin-slow", '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#2b2f33"/>' + g + '<circle cx="' + x + '" cy="' + y + '" r="3" fill="#f5c431"/><path d="M' + x + " " + (y - 9) + "v18" + '" stroke="#9aa3ad"/>');
+        }
+        return '<rect width="320" height="180" fill="#f6d9c4"/><circle cx="270" cy="30" r="8" fill="#fbe9d8"/>' +
+          '<path d="M0 132q40-8 80-2t80 0t80-4t80 4V180H0z" fill="#c96a3e"/><path d="M0 150q60-6 120 0t120-2t80 2" stroke="#a9542e" fill="none"/>' +
+          '<g fill="#8a4a2c"><ellipse cx="150" cy="134" rx="9" ry="5"/><ellipse cx="190" cy="132" rx="6" ry="4"/><ellipse cx="212" cy="136" rx="10" ry="5"/><ellipse cx="128" cy="138" rx="5" ry="3"/></g>' +
+          '<path d="M290 136V86" stroke="#5c6a60" stroke-width="2.5"/><rect x="290" y="86" width="22" height="14" fill="#fff" stroke="#26292b"/><path d="M290 86h5.5v7h-5.5zM301 86h5.5v7h-5.5zM295.5 93h5.5v7h-5.5zM306.5 93h5.5v7h-5.5z" fill="#26292b"/>' +
+          anim("a-roll",
+            '<rect x="38" y="106" width="64" height="12" rx="2" fill="#c8a06a" stroke="#8a5a2b"/><rect x="50" y="96" width="32" height="10" rx="2" fill="#2b2f33"/><rect x="74" y="98" width="5" height="5" fill="#7ac27a"/>' +
+            '<path d="M94 106V82" stroke="#5c6a60" stroke-width="2.5"/><rect x="88" y="76" width="14" height="8" rx="2" fill="#5c6a60"/><circle cx="99" cy="80" r="2" fill="#5aa6dd"/>' +
+            '<rect x="42" y="118" width="12" height="6" fill="#f5c431"/><rect x="84" y="118" width="12" height="6" fill="#f5c431"/>' +
+            wheel(48, 126) + wheel(92, 126), "--dx:160px;animation-duration:4s!important") +
+          t(160, 24, "model Mars course", 8) + t(300, 78, "finish", 7) + t(70, 160, "start", 8, "#fff");
+      }
+    },
+    "weather-station": {
+      alt: "An outdoor weather station on the grass: a spinning cup anemometer on a pole, a wind vane that swings with the wind, a rain gauge bottle with a ruler slowly filling, and a white slatted box in the shade holding a thermometer. A cloud drifts by.",
+      draw: function () {
+        return OUTSIDE + '<rect y="140" width="320" height="40" fill="#8bc47a"/>' +
+          anim("a-roll", '<g fill="#fff"><circle cx="40" cy="26" r="10"/><circle cx="54" cy="22" r="13"/><circle cx="68" cy="27" r="9"/><rect x="40" y="26" width="28" height="9"/></g>', "--dx:120px;animation-duration:8s!important") +
+          '<path d="M70 140V92" stroke="#5c6a60" stroke-width="3"/><path d="M48 90h44" stroke="#5c6a60" stroke-width="2"/><path d="M48 90a5 5 0 0 1-5-5h5zM92 90a5 5 0 0 0 5-5h-5z" fill="#fff" stroke="#5c6a60" stroke-width="1.2"/><path d="M70 90v-4" stroke="#5c6a60" stroke-width="2"/>' +
+          '<circle cx="70" cy="52" r="26" fill="#fff" fill-opacity=".85" stroke="#9aa3ad" stroke-width="1.5"/><path d="M62 77l8 7 8-7" fill="none" stroke="#9aa3ad" stroke-width="1.5"/>' +
+          anim("a-spin-slow", '<path d="M52 52h36M70 34v36" stroke="#5c6a60" stroke-width="2"/><g fill="#fff" stroke="#5c6a60" stroke-width="1.5"><path d="M50 46a6 6 0 0 0 0 12z"/><path d="M90 58a6 6 0 0 0 0-12z"/><path d="M64 32a6 6 0 0 0 12 0z"/></g><path d="M64 72a6 6 0 0 1 12 0z" fill="#d6372e" stroke="#5c6a60" stroke-width="1.5"/>') + t(70, 22, "top view", 6.5) +
+          '<path d="M140 140V66" stroke="#5c6a60" stroke-width="3"/><path d="M126 84h28M140 76v16" stroke="#9aa3ad" stroke-width="1.5"/>' + t(124, 86, "W", 6) + t(157, 86, "E", 6) + t(140, 74, "N", 6) +
+          anim("a-swing", '<path d="M118 62h44" stroke="#26292b" stroke-width="2"/><path d="M162 62l-8-5v10z" fill="#d6372e"/><path d="M118 56l8 6-8 6z" fill="#2f6fc4"/>', "transform-origin:50% 50%;animation-duration:2.4s!important") +
+          '<path d="M196 98h22v42h-22z" fill="#fff" fill-opacity=".5" stroke="#8fb6cf" stroke-width="2"/><path d="M194 98l12 10 12-10" fill="none" stroke="#8fb6cf" stroke-width="2"/>' +
+          anim("a-fill", '<rect x="198" y="118" width="18" height="20" fill="#8fcbec"/>', "animation-duration:6s!important") +
+          ruler(220, 138, 40, true) +
+          '<path d="M270 140V94" stroke="#8a5a2b" stroke-width="3"/><rect x="250" y="56" width="40" height="38" fill="#fff" stroke="#9aa3ad" stroke-width="2"/><path d="M254 64h32M254 72h32M254 80h32M254 88h32" stroke="#c9d3cc" stroke-width="2"/>' +
+          thermo(270, 88, 26, 0.6) +
+          t(70, 104, "anemometer", 7) + t(140, 104, "wind vane", 7) + t(207, 92, "rain gauge", 7) + t(270, 50, "thermometer", 7) + t(270, 112, "(in shade)", 6.5);
+      }
+    },
+    "robotic-hand": {
+      alt: "A cardboard hand with straw-piece guides on each finger and strings running from the fingertips down into a cardboard tube. When the strings are pulled, the finger tips curl forward. Red grip pads cover the fingertips, and a plastic cup with washers waits to be lifted.",
+      draw: function () {
+        function finger(x, delay) {
+          return '<rect x="' + x + '" y="52" width="12" height="20" rx="3" fill="#c8a06a" stroke="#8a5a2b"/><rect x="' + (x + 4) + '" y="56" width="4" height="12" fill="#e8eef2" stroke="#9aa3ad" stroke-width=".6"/>' +
+            anim("a-melt", '<rect x="' + x + '" y="30" width="12" height="22" rx="3" fill="#c8a06a" stroke="#8a5a2b"/><rect x="' + (x + 1.5) + '" y="30" width="9" height="6" rx="2" fill="#d6372e"/><rect x="' + (x + 4) + '" y="38" width="4" height="10" fill="#e8eef2" stroke="#9aa3ad" stroke-width=".6"/>', "animation-duration:2.4s!important;animation-delay:" + delay + "s");
+        }
+        return WALL + TABLE +
+          '<rect x="124" y="104" width="34" height="36" fill="#b8925e" stroke="#8a5a2b"/>' +
+          '<rect x="110" y="70" width="62" height="38" rx="7" fill="#c8a06a" stroke="#8a5a2b"/>' +
+          finger(112, 0) + finger(127, 0.1) + finger(142, 0.2) + finger(157, 0.3) +
+          '<g transform="rotate(-48 112 98)"><rect x="100" y="76" width="12" height="24" rx="4" fill="#c8a06a" stroke="#8a5a2b"/><rect x="101.5" y="76" width="9" height="6" rx="2" fill="#d6372e"/></g>' +
+          '<g fill="none" stroke="#2f6fc4" stroke-width="1"><path d="M118 76V102l20 8M133 76v26l6 8M148 76v26l-6 8M163 76v26l-20 8"/></g>' +
+          '<path d="M158 124h18M158 128h22" stroke="#2f6fc4" stroke-width="1"/><circle cx="178" cy="124" r="2.5" fill="#f5c431"/><circle cx="182" cy="128" r="2.5" fill="#f5c431"/>' +
+          cup(250, 140, 40, 42, 0) + '<g fill="#9aa3ad" stroke="#5c6a60" stroke-width=".6"><ellipse cx="250" cy="134" rx="8" ry="2.5"/><ellipse cx="250" cy="130" rx="8" ry="2.5"/><ellipse cx="250" cy="126" rx="8" ry="2.5"/></g><path d="M232 98q18-22 36 0" fill="none" stroke="#8a5a2b" stroke-width="1.2"/>' +
+          t(196, 34, "grip pads", 7) + t(206, 92, "string tendons", 7) + t(80, 58, "straw guides", 7) + t(250, 160, "load cup", 8, "#fff") + t(141, 160, "cardboard tube", 8, "#fff");
+      }
+    },
+    "light-spectrometer": {
+      alt: "A lamp shines toward the narrow slit at one end of a cereal-box spectrometer lying on a table. A piece of a DVD inside the far end spreads the light into colors, shown in a viewing bubble as a band of violet, blue, green, yellow, orange, and red across a millimeter scale.",
+      draw: function () {
+        const colors = ["#7a4b9a", "#2f6fc4", "#2e9a5a", "#f5c431", "#f08a24", "#d6372e"];
+        let band = "", ticks = "";
+        colors.forEach(function (c, i) { band += '<rect x="' + (227 + i * 8) + '" y="42" width="8" height="14" fill="' + c + '"/>'; });
+        for (let x = 227; x <= 275; x += 4) ticks += '<path d="M' + x + ' 58v' + ((x - 227) % 16 ? 3 : 5) + '" stroke="#26292b" stroke-width=".8"/>';
+        return WALL + TABLE +
+          '<rect x="22" y="134" width="36" height="6" rx="2" fill="#5c6a60"/><path d="M40 134V74l14-10" stroke="#5c6a60" stroke-width="3" fill="none"/>' +
+          anim("a-pulse", '<circle cx="58" cy="62" r="12" fill="#ffe27a" opacity=".55"/>') + '<circle cx="58" cy="62" r="7" fill="#fff6c9" stroke="#9aa3ad" stroke-width="1.5"/>' +
+          '<path d="M64 66L90 108" stroke="#f5c431" stroke-width="2" stroke-dasharray="4 3"/>' +
+          '<path d="M90 98h140v30H90z" fill="#f5c431" stroke="#c99a2e" stroke-width="2"/><path d="M90 98l14-12h140l-14 12z" fill="#f7d35c" stroke="#c99a2e" stroke-width="2"/><path d="M230 98l14-12v30l-14 12z" fill="#e3b520" stroke="#c99a2e" stroke-width="2"/>' +
+          '<path d="M108 106h60M108 112h44" stroke="#d6372e" stroke-width="3"/><rect x="88" y="104" width="4" height="16" fill="#c9d1d8" stroke="#5c6a60" stroke-width=".8"/><path d="M90 106v12" stroke="#26292b" stroke-width="1"/>' +
+          '<path d="M234 112l6-6v10z" fill="#9aa3ad" stroke="#5c6a60" stroke-width=".6"/>' +
+          '<path d="M240 104L232 72" stroke="#9aa3ad" stroke-dasharray="2 2"/>' +
+          '<circle cx="251" cy="52" r="32" fill="#fff" stroke="#9aa3ad" stroke-width="2"/><rect x="227" y="42" width="48" height="14" fill="#26292b"/>' +
+          anim("a-pulse", band) + ticks + t(251, 74, "mm scale", 6.5) +
+          '<path d="M262 106q12-12 24 0q-12 12-24 0z" fill="#fff" stroke="#26292b" stroke-width="1.5"/><circle cx="274" cy="106" r="3.5" fill="#2f6fc4"/>' +
+          t(78, 92, "slit", 7) + t(160, 124, "cereal box", 8) + t(48, 32, "light source", 7) + t(274, 126, "view here", 7) + t(160, 160, "DVD piece spreads the colors", 8, "#fff");
+      }
+    },
+    "seismograph-model": {
+      alt: "A cardboard box frame with one open side holds a sand-filled cup hanging by a string, with a marker poking out of its bottom. The box and the paper strip under the marker shake while the heavy cup stays nearly still, drawing a wavy line. A book drops onto the table nearby to make the shaking.",
+      draw: function () {
+        return WALL + TABLE +
+          anim("a-shake",
+            '<rect x="96" y="38" width="108" height="100" fill="#c8a06a" stroke="#8a5a2b" stroke-width="2"/><rect x="104" y="46" width="92" height="88" fill="#ead6b2"/>' +
+            '<rect x="50" y="128" width="210" height="8" fill="#fff" stroke="#c9d3cc"/>' +
+            anim("a-roll", '<path d="M150 132h-8l-3-3-3 5-3-6-3 6-3-4-3 3-3-2h-60" fill="none" stroke="#26292b" stroke-width="1.2"/>', "--dx:-40px")) +
+          '<path d="M150 42V84" stroke="#5c6a60" stroke-width="1.5"/>' +
+          '<path d="M136 84h28l-4 30h-20z" fill="#fff" stroke="#9aa3ad" stroke-width="1.5"/><rect x="139" y="96" width="22" height="16" fill="#e3c98f"/>' +
+          '<rect x="147.5" y="112" width="5" height="16" fill="#26292b"/><path d="M148 128l2 4 2-4z" fill="#26292b"/>' +
+          anim("a-fall", '<rect x="246" y="56" width="40" height="12" rx="2" fill="#2f6fc4" stroke="#1f4c8a"/>', "--dy:70px") +
+          '<path d="M260 140l-4-6M272 140l4-6" stroke="#e8462e" stroke-width="1.5"/>' +
+          t(150, 30, "box frame", 7) + '<path d="M166 96h44" stroke="#5c6a60" stroke-width="1"/>' + t(232, 99, "heavy cup", 7) + t(266, 48, "dropped book", 7) + t(150, 160, "moving paper strip", 8, "#fff");
+      }
     }
   };
 })();
