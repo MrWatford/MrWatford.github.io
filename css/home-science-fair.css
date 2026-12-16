@@ -1,0 +1,64 @@
+.science-fair-notice[hidden] { display: none; }
+.science-fair-notice {
+  position: fixed; z-index: 70;
+  right: calc(22px + env(safe-area-inset-right, 0px));
+  top: calc(var(--science-fair-header-height, 130px) + 25px);
+  width: min(286px, calc(100% - 44px)); color: #163d24;
+}
+.science-fair-paper {
+  position: relative; padding: 16px 13px 12px;
+  background: repeating-linear-gradient(90deg, #fff9e8 0 13px, #f9efd5 13px 18px);
+  border: 1px solid #c5a356; border-bottom: 4px solid #1f5131; border-radius: 9px;
+  box-shadow: 2px 9px 22px #12301e38, 0 2px 4px #3c341828;
+  transform: rotate(-4deg);
+  animation: science-fair-in .32s ease-out both;
+}
+.science-fair-tape {
+  pointer-events: none; position: absolute; left: 40%; top: -9px;
+  height: 18px; width: 64px; background: #f5c431; opacity: .87;
+  transform: rotate(10deg);
+  clip-path: polygon(0 0,100% 0,96% 26%,100% 51%,96% 76%,100% 100%,0 100%,4% 72%,0 45%,4% 21%);
+}
+.science-fair-eyebrow {
+  display: table; margin: 0 44px 7px 0; padding: 3px 8px; border-radius: 4px;
+  background: #f5c431; color: #163d24; font-size: .67rem; line-height: 1.3;
+  font-weight: 800; text-transform: uppercase; letter-spacing: .09em;
+}
+.science-fair-info { display: flex; gap: 10px; align-items: center; margin-bottom: 9px; }
+.science-fair-date {
+  width: 46px; min-height: 48px; flex: none; display: grid; place-items: center;
+  align-content: center; gap: 1px; padding-bottom: 2px; background: #e6f2e9;
+  border: 1px solid #90b49a; border-radius: 6px; line-height: 1;
+}
+.science-fair-date span { font-size: .63rem; font-weight: 800; letter-spacing: .07em; }
+.science-fair-date strong, .science-fair-info h2 { font-family: Fredoka, "Nunito Sans", system-ui, sans-serif; font-weight: 600; }
+.science-fair-date strong { font-size: 1.55rem; }
+.science-fair-info h2 { margin: 0 0 2px; font-size: clamp(1.23rem, 4.7vw, 1.65rem); line-height: 1.05; color: #163d24; }
+.science-fair-info p { margin: 0; font-size: .78rem; font-weight: 800; line-height: 1.32; }
+.science-fair-link {
+  display: flex; align-items: center; justify-content: space-between; gap: .35rem; min-height: 44px;
+  padding: 5px 10px; border-radius: 6px; background: #1f5131; text-decoration: none;
+  color: #fff; font-weight: 800; font-size: .82rem; line-height: 1.25;
+}
+.science-fair-link:hover { background: #163d24; color: #fff; text-decoration: underline; }
+.science-fair-close {
+  display: grid; place-items: center; position: absolute; top: 2px; right: 2px;
+  width: 44px; height: 44px; color: #163d24; background: transparent; border: 0;
+  border-radius: 7px; cursor: pointer;
+}
+.science-fair-close svg { padding: 3px; box-sizing: content-box; background: #fffdf3; border: 1px solid #c7b37c; border-radius: 50%; }
+.science-fair-close:hover svg { background: #f9e8a7; }
+@keyframes science-fair-in {
+  from { opacity: 0; transform: translateY(-8px) rotate(-6deg) scale(.98); }
+  to { opacity: 1; transform: rotate(-4deg); }
+}
+@media (max-width: 540px) {
+  .science-fair-notice {
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    top: calc(var(--science-fair-header-height, 140px) + 22px);
+    width: min(248px, calc(100% - 28px));
+  }
+  .science-fair-paper { padding: 12px 10px 9px; transform: rotate(-3deg); animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .science-fair-paper { animation: none; } }
+@media print { .science-fair-notice { display: none; } }
