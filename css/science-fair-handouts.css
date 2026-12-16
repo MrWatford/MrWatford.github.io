@@ -1,0 +1,28 @@
+.project-center .pc-fair-handouts {
+  margin: 1rem 0; padding: .8rem; border: 1px solid #d8bf70;
+  border-radius: 12px; background: #fff8e4; color: #163d24;
+}
+.project-center .pc-fair-handouts h2 {
+  display: flex; flex-wrap: wrap; gap: .35rem .65rem; align-items: center;
+  margin: 0 0 .6rem; font-size: 1.15rem; line-height: 1.22;
+}
+.project-center .pc-fair-handouts h2 span {
+  padding: .18rem .48rem; border-radius: 20px; background: #f5c431;
+  font: 800 .75rem/1.25 "Nunito Sans", sans-serif;
+}
+.project-center .pc-fair-handouts-grid {display: grid; gap: .45rem}
+.project-center .pc-fair-handouts-grid a {
+  min-height: 46px; display: flex; gap: .6rem; align-items: center;
+  padding: .45rem .55rem; border: 1px solid #cbdccd; border-radius: 8px;
+  background: white; color: #163d24; text-decoration: none;
+}
+.project-center .pc-fair-pdf {
+  flex: none; background: #e6f1e8; border-radius: 5px; padding: .35rem;
+  font-size: .73rem; font-weight: 900; letter-spacing: .035em;
+}
+.project-center .pc-fair-handouts-grid strong,
+.project-center .pc-fair-handouts-grid small {display: block; line-height: 1.25}
+.project-center .pc-fair-handouts-grid small {margin-top: .15rem; color: #4f6255}
+.project-center .pc-fair-handouts-grid a:hover strong,
+.project-center .pc-fair-handouts-grid a:focus-visible strong {text-decoration: underline}
+.project-center .pc-fair-handouts-grid a:focus-visible {outline: 2px solid #2e7d4a; outline-offset: 2px}
