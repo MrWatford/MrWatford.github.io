@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css?v=science-doors">
+  <link rel="stylesheet" href="../css/road-to-fair.css?v=1">
 </head>
 <body data-tips="Pick your grade to find your chapter videos and labs.|Every lab page has a materials list and safety notes.">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,6 +69,9 @@
 
     <div class="page-body">
       <div class="container">
+        <!-- ROAD TO THE SCIENCE FAIR teaser: drawn by js/road-to-fair.js, links to the full map in the Project Center -->
+        <section class="road road-teaser" id="road-teaser" data-road="teaser" aria-labelledby="road-teaser-title"></section>
+
         <nav class="doors science-doors" aria-label="Science classes and resources">
           <a class="door" href="grade-6.html" aria-labelledby="science-grade-6">
             <div class="door-top" aria-hidden="true">
@@ -207,6 +211,7 @@
   </footer>
 
   <script src="../js/site.js"></script>
+  <script src="../js/road-to-fair.js?v=1" defer></script>
   <script src="../js/discovery/calendar.js?v=1"></script>
   <script src="../js/discovery/science-facts-data.js?v=2"></script>
   <script src="../js/discovery/daily-cards.js?v=2"></script>

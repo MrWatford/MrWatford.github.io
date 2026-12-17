@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Science Fair Board Studio | Science | Mr. Watford</title>
+  <meta name="description" content="Design, decorate, and practice your science fair trifold board. Everything stays on your device.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- The 15 board fonts (all free, open-license Google Fonts). Only this page loads them. -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,600;0,800;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Roboto+Slab:wght@400;700&family=Baloo+2:wght@400;600;800&family=Comfortaa:wght@400;700&family=Oswald:wght@400;600&family=Bebas+Neue&family=Patrick+Hand&family=Patrick+Hand+SC&family=Kalam:wght@400;700&family=Caveat:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/board-studio.css?v=3">
+</head>
+<!--
+  SCIENCE FAIR BOARD STUDIO
+  One app for all 100 projects. Open it with:
+    board-studio.html?project=<project id>   (loads that project)
+    board-studio.html?custom=<title>          (a project that isn't on the list)
+    board-studio.html?start=1                 (shows the project picker)
+  The app lives in js/board-studio/ (studio.js is the starting point).
+  Boards are saved only in this browser (IndexedDB). Nothing is uploaded.
+-->
+<body class="bs-app bs-loading">
+  <a class="skip-link" href="#bs-stage">Skip to the board</a>
+
+  <header class="bs-top">
+    <a class="bs-brand" href="../index.html" title="Mr. Watford home">
+      <img src="../images/mr-watford/face.png" alt="" width="34" height="34">
+      <span><strong>Board Studio</strong><small>Science Fair 2027</small></span>
+    </a>
+    <a class="bs-btn ghost bs-return" id="bs-return" href="project-center.html#board"><svg viewBox="0 0 24 24" aria-hidden="true" class="bs-ic"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Return to Project</span></a>
+    <div class="bs-namebox">
+      <label class="sr-only" for="bs-board-name">Board name</label>
+      <input id="bs-board-name" type="text" maxlength="80" value="" autocomplete="off" spellcheck="false">
+      <small id="bs-project-label"></small>
+    </div>
+    <div class="bs-tools" role="toolbar" aria-label="Board tools">
+      <button type="button" class="bs-tbtn" id="bs-file" aria-haspopup="menu" aria-expanded="false" title="New board, my boards, open, reset"><span data-ic="folder"></span><span class="bs-lbl">File</span></button>
+      <button type="button" class="bs-tbtn" id="bs-undo" title="Undo (Ctrl+Z)" disabled><span data-ic="undo"></span><span class="sr-only">Undo</span></button>
+      <button type="button" class="bs-tbtn" id="bs-redo" title="Redo (Ctrl+Shift+Z)" disabled><span data-ic="redo"></span><span class="sr-only">Redo</span></button>
+      <button type="button" class="bs-tbtn" id="bs-save" title="Save a restore point (Ctrl+S)"><span data-ic="save"></span><span class="bs-lbl">Save</span></button>
+      <span class="bs-status" id="bs-status" role="status" data-state="idle"></span>
+      <span class="bs-sep" aria-hidden="true"></span>
+      <div class="bs-zoom" role="group" aria-label="Zoom">
+        <button type="button" class="bs-tbtn" id="bs-zoom-out" title="Zoom out"><span data-ic="minus"></span><span class="sr-only">Zoom out</span></button>
+        <button type="button" class="bs-tbtn bs-zoomval" id="bs-zoom-fit" title="Fit the whole board (Ctrl+0)">100%</button>
+        <button type="button" class="bs-tbtn" id="bs-zoom-in" title="Zoom in"><span data-ic="plus"></span><span class="sr-only">Zoom in</span></button>
+      </div>
+      <div class="bs-modes" role="radiogroup" aria-label="Mode">
+        <button type="button" class="bs-mode" role="radio" data-mode="guided" aria-checked="true" title="Keeps the 13 required sections in the official layout">Guided</button>
+        <button type="button" class="bs-mode" role="radio" data-mode="creative" aria-checked="false" title="Move and resize anything">Creative</button>
+        <button type="button" class="bs-mode" role="radio" data-mode="showcase" aria-checked="false" title="See your board in 3D">Showcase 3D</button>
+      </div>
+      <span class="bs-sep" aria-hidden="true"></span>
+      <button type="button" class="bs-tbtn accent" id="bs-check" title="Check My Board"><span data-ic="check"></span><span class="bs-lbl">Check</span></button>
+      <button type="button" class="bs-tbtn" id="bs-plan" title="Physical Board Planner"><span data-ic="planner"></span><span class="bs-lbl">Planner</span></button>
+      <button type="button" class="bs-tbtn" id="bs-export" title="Export pictures, PDF, or board file"><span data-ic="export"></span><span class="bs-lbl">Export</span></button>
+      <button type="button" class="bs-tbtn" id="bs-full" aria-pressed="false" title="Full screen"><span data-ic="full"></span><span class="sr-only">Full screen</span></button>
+      <button type="button" class="bs-tbtn" id="bs-help" aria-haspopup="menu" aria-expanded="false" title="Help"><span data-ic="help"></span><span class="bs-lbl">Help</span></button>
+    </div>
+  </header>
+
+  <main class="bs-main" id="main">
+    <nav class="bs-rail" id="bs-rail" role="tablist" aria-label="Add to your board" aria-orientation="vertical"></nav>
+    <section class="bs-drawer" id="bs-drawer" role="tabpanel" tabindex="-1"></section>
+    <button type="button" class="bs-drawer-toggle" id="bs-drawer-toggle" title="Show or hide the drawer"><span data-ic="back"></span><span class="sr-only">Show or hide the drawer</span></button>
+
+    <section class="bs-stage" id="bs-stage" tabindex="0" aria-label="Your trifold board. Use Tab to select items, arrow keys to move them, Enter to type.">
+      <canvas id="bs-canvas" aria-hidden="true"></canvas>
+      <div class="bs-overlay" id="bs-overlay"></div>
+    </section>
+
+    <aside class="bs-props" id="bs-props" aria-label="Properties"></aside>
+    <button type="button" class="bs-props-toggle" id="bs-props-toggle" title="Show or hide the properties"><span data-ic="sliders"></span><span class="bs-lbl">Edit</span></button>
+  </main>
+
+  <div class="bs-loader" id="bs-loader" role="status">
+    <div class="bs-loader-card">
+      <div class="bs-loader-board" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p>Opening Board Studio…</p>
+    </div>
+  </div>
+
+  <div class="bs-menu" id="bs-menu" role="menu" hidden></div>
+  <div class="bs-menu" id="bs-ctx" role="menu" hidden></div>
+  <div class="bs-toasts" id="bs-toasts" aria-live="polite"></div>
+  <div class="sr-only" id="bs-live" aria-live="polite"></div>
+  <div id="bs-print" aria-hidden="true"></div>
+  <input type="file" id="bs-file-photo" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <input type="file" id="bs-file-import" accept=".sfboard,.json,application/json" hidden>
+
+  <noscript><p class="bs-noscript">Board Studio needs JavaScript turned on.</p></noscript>
+
+  <footer class="site-footer bs-footer">
+    <div class="container">
+      <p>Board Studio is a practice design tool. Follow your teacher's handouts for the real requirements. Boards and photos stay in this browser on this device. Nothing is uploaded, and no accounts are needed.</p>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script src="../js/project-center-data.js"></script>
+  <script type="module" src="../js/board-studio/studio.js?v=3"></script>
+</body>
+</html>
