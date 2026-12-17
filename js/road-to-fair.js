@@ -610,7 +610,7 @@
     // roof banner
     s += '<path d="M-84 -222 Q0 -238 84 -222 L80 -202 Q0 -218 -80 -202 Z" fill="#c6362c"' + O + '/>' +
       '<path d="M-84 -222 L-98 -216 L-90 -210 L-100 -202 L-80 -202 Z M84 -222 L98 -216 L90 -210 L100 -202 L80 -202 Z" fill="#a82d24"' + O1 + '/>' +
-      '<text x="0" y="-208" text-anchor="middle" font-family="' + FONT + '" font-weight="600" font-size="14" letter-spacing="2" fill="#ffffff">SCIENCE FAIR</text>';
+      '<text x="0" y="-212" text-anchor="middle" font-family="' + FONT + '" font-weight="600" font-size="14" letter-spacing="2" fill="#ffffff">SCIENCE FAIR</text>';
     // scalloped valance
     var val = "";
     for (var k = 0; k < 15; k++) {
@@ -653,13 +653,13 @@
       '</g>';
     // ELEGANT DATE SIGN
     if (!opts.noSign) {
-      s += '<rect x="-96" y="0" width="8" height="34" fill="#8a5a2c"' + O1 + '/><rect x="88" y="0" width="8" height="34" fill="#8a5a2c"' + O1 + '/>' +
-        '<rect x="-128" y="-60" width="256" height="72" rx="10" fill="#12301e"' + O + '/>' +
-        '<rect x="-121" y="-53" width="242" height="58" rx="7" fill="none" stroke="#f5c431" stroke-width="2"/>' +
-        '<text x="0" y="-34" text-anchor="middle" font-family="' + FONT + '" font-weight="600" font-size="14" letter-spacing="3" fill="#f5c431">THE SCIENCE FAIR</text>' +
-        '<text x="0" y="-12" text-anchor="middle" font-family="' + FONT + '" font-weight="600" font-size="20" letter-spacing="1" fill="#ffffff">MARCH 9, 2027</text>' +
-        '<text x="0" y="2" text-anchor="middle" font-family="' + FONT + '" font-weight="500" font-size="8.6" letter-spacing=".6" fill="#cfe6d6">LIGHTHOUSE BAPTIST ACADEMY — GRADES 6–8</text>' +
-        '<path d="M-104 -24 l3 -6 3 6 -3 6 Z M104 -24 l3 -6 3 6 -3 6 Z" fill="#f5c431" transform="translate(-3 0)"/>';
+      s += '<g class="road-fair-sign"><rect x="-96" y="0" width="8" height="34" fill="#8a5a2c"' + O1 + '/><rect x="88" y="0" width="8" height="34" fill="#8a5a2c"' + O1 + '/>' +
+        '<rect class="road-fair-plaque" x="-132" y="-74" width="264" height="86" rx="10" fill="#12301e"' + O + '/>' +
+        '<rect class="road-fair-trim" x="-125" y="-67" width="250" height="72" rx="7" fill="none" stroke="#f5c431" stroke-width="2"/>' +
+        '<text x="0" y="-45" text-anchor="middle" font-family="' + FONT + '" font-weight="600" font-size="14" letter-spacing="3" fill="#f5c431">THE SCIENCE FAIR</text>' +
+        '<text x="0" y="-22" text-anchor="middle" font-family="' + FONT + '" font-weight="600" font-size="20" letter-spacing="1" fill="#ffffff">MARCH 9, 2027</text>' +
+        '<text class="road-fair-school" x="0" y="-5" text-anchor="middle" font-family="' + FONT + '" font-weight="500" font-size="8.6" letter-spacing=".6" fill="#cfe6d6">LIGHTHOUSE BAPTIST ACADEMY — GRADES 6–8</text>' +
+        '<path d="M-104 -24 l3 -6 3 6 -3 6 Z M104 -24 l3 -6 3 6 -3 6 Z" fill="#f5c431" transform="translate(-3 -8)"/></g>';
     }
     // celebratory sparkles
     s += sparkle(-118, -250, 9, 0) + sparkle(120, -262, 11, 0.8) + sparkle(-196, -200, 7, 1.5) +
@@ -874,7 +874,7 @@
       var left = (p[0] - hw) / L.W * 100, tp = (p[1] - top) / L.H * 100;
       var w = hw * 2 / L.W * 100, h = (top + below) / L.H * 100;
       btns += '<button type="button" class="road-stop road-stop--' + st.key + '" data-i="' + i + '" aria-expanded="false" aria-controls="road-card-' + kind + '"' +
-        ' style="left:' + left.toFixed(3) + '%;top:' + tp.toFixed(3) + '%;width:' + w.toFixed(3) + '%;height:' + h.toFixed(3) + '%">' +
+        ' style="left:' + left.toFixed(3) + '%;top:' + tp.toFixed(3) + '%;width:' + w.toFixed(3) + '%;--road-stop-height:' + h.toFixed(3) + '%;height:calc(var(--road-stop-height) + var(--road-stop-extra, 0px))">' +
         '<span class="road-pill"><span class="road-num" aria-hidden="true">' + (i + 1) + '</span><span class="road-pill-name">' + esc(st.name) + '</span></span></button>';
     });
     return '<div class="road-map road-map--' + kind + '" data-kind="' + kind + '">' +

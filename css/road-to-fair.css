@@ -192,6 +192,8 @@
   font-size: 13px;
   color: #12301e;
 }
+.road .road-map--wide .road-stop--fair { --road-stop-extra: 12px; }
+.road .road-map--tall .road-stop--fair { --road-stop-extra: 9px; }
 .road .road-stop--fair .road-pill { background: #163d24; color: #fff; border-color: #f5c431; }
 .road .road-stop--fair .road-num { background: #f5c431; }
 .road .road-stop:hover .road-pill,
@@ -390,6 +392,8 @@
   .road .road-head { grid-template-columns: minmax(0, 1fr) auto; }
   .road .road-count { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
   .road .road-count-label { text-align: left; }
+  /* The SVG shrinks with the map, but the destination button stays readable at a fixed size. */
+  .road .road-map--wide .road-stop--fair { --road-stop-extra: 22px; }
   .road .road-pill { font-size: 14px; padding-right: 10px; gap: 5px; }
   .road .road-num { width: 22px; height: 22px; font-size: 12px; }
   .road.road-teaser .road-tshell { grid-template-columns: 220px minmax(0, 1fr); }
