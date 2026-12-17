@@ -1,0 +1,69 @@
+/* =========================================================
+   Science Fair Board Studio — launch banner (project-center.html #board)
+   and the "Practice Your Display Board" links on project cards and details.
+   ========================================================= */
+.bsl {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: center;
+  margin: 6px 0 26px; padding: clamp(18px, 3vw, 30px);
+  border-radius: 22px; color: #fff;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(245,196,49,.28), transparent 42%),
+    radial-gradient(circle at 8% 100%, rgba(47,111,196,.35), transparent 45%),
+    linear-gradient(135deg, #1c4a2c 0%, #163d24 55%, #0f2c1a 100%);
+  box-shadow: 0 14px 34px rgba(22,61,36,.28);
+}
+.bsl::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09;
+  background-image: linear-gradient(rgba(255,255,255,.8) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.8) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+.bsl > * { position: relative; }
+.bsl-kicker { display: inline-block; margin: 0 0 8px; padding: 3px 12px; border-radius: 999px; background: #f5c431; color: #2a2000; font-weight: 800; font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+.bsl h3 { margin: 0; color: #fff; font-family: Fredoka, "Nunito Sans", sans-serif; font-weight: 600; font-size: clamp(1.55rem, 3.4vw, 2.35rem); letter-spacing: .02em; line-height: 1.05; }
+.bsl-tag { margin: 6px 0 8px; font-family: Fredoka, sans-serif; font-size: clamp(1.05rem, 2vw, 1.3rem); color: #ffe38a; }
+.bsl-desc { margin: 0 0 14px; color: #e3efe6; max-width: 46ch; }
+.bsl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.bsl .btn { text-decoration: none; }
+.bsl-launch { background: #f5c431 !important; color: #2a2000 !important; border-color: #f5c431 !important; font-weight: 800; }
+.bsl-launch:hover { background: #ffd54f !important; }
+.bsl-resume { background: rgba(255,255,255,.1) !important; color: #fff !important; border: 2px solid rgba(255,255,255,.45) !important; display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.bsl-resume[hidden] { display: none; }
+.bsl-resume-name { font-size: .78rem; font-weight: 600; opacity: .85; max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bsl-pick { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 10px 12px; max-width: 520px; }
+.bsl-pick label { display: block; font-weight: 800; font-size: .92rem; margin-bottom: 5px; }
+.bsl-row { display: flex; gap: 8px; }
+.bsl-pick select, .bsl-pick input { flex: 1; min-width: 0; width: 100%; padding: 9px 10px; border-radius: 10px; border: 2px solid transparent; font: 600 1rem "Nunito Sans", sans-serif; color: #1f2a22; background: #fff; }
+.bsl-pick select:focus, .bsl-pick input:focus { outline: 3px solid #f5c431; outline-offset: 1px; }
+.bsl-custom { margin-top: 8px; }
+.bsl-custom[hidden] { display: none; }
+.bsl-note { margin: 10px 0 0; font-size: .84rem; color: #c7dccd; max-width: 52ch; }
+.bsl-visual { display: grid; place-items: center; }
+.bsl-art { width: 100%; max-width: 420px; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+.bsl-spark path { transform-box: fill-box; transform-origin: center; animation: bsl-twinkle 2.6s ease-in-out infinite; }
+.bsl-spark path:nth-child(2) { animation-delay: .8s; }
+.bsl-spark path:nth-child(3) { animation-delay: 1.6s; }
+@keyframes bsl-twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.55); opacity: .55; } }
+@media (max-width: 760px) {
+  .bsl { grid-template-columns: 1fr; }
+  .bsl-visual { order: -1; }
+  .bsl-art { max-width: 300px; }
+}
+@media (prefers-reduced-motion: reduce) { .bsl-spark path { animation: none; } }
+@media print { .bsl { display: none !important; } }
+
+/* "Practice Your Display Board" on every project card and in the project details */
+.pc-practice, .pd-practice {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 800; text-decoration: none; border-radius: 12px; line-height: 1.2;
+  color: #163d24; background: #fff8dc; border: 2px solid #f5c431;
+}
+.pc-practice { margin-top: 8px; padding: 8px 12px; font-size: .95rem; align-self: flex-start; }
+.pd-practice { margin-top: 10px; padding: 8px 14px; font-size: 1rem; }
+.pc-practice::before, .pd-practice::before {
+  content: ""; width: 22px; height: 16px; flex: none;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16'%3E%3Cpath d='M1 2l5-1v14l-5 1z' fill='%232f6fc4'/%3E%3Cpath d='M6 1h10v14H6z' fill='%23fff' stroke='%23163d24' stroke-width='1.2'/%3E%3Cpath d='M16 1l5 1v14l-5-1z' fill='%23e94f37'/%3E%3Cpath d='M8 3h6v2H8z' fill='%232e7d4a'/%3E%3C/svg%3E");
+}
+.pc-practice:hover, .pd-practice:hover { background: #f5c431; color: #2a2000; }
+.pc-practice:focus-visible, .pd-practice:focus-visible { outline: 3px solid #2f6fc4; outline-offset: 2px; }
+@media print { .pc-practice, .pd-practice { display: none !important; } }
