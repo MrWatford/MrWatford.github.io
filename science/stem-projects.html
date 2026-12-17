@@ -44,8 +44,8 @@
             <p class="st-subtitle">Design it. Build it. Test it. Improve it.</p>
             <p class="lead">STEM combines science, technology, engineering, and math to solve problems, test ideas, and build useful things. In these projects, you will use everyday materials to create a solution, measure how well it works, and improve your design. Some challenges are perfect for beginners, while others require more advanced planning and building.</p>
             <ul class="facts">
-              <li><small>STEM projects</small><strong>25</strong></li>
-              <li><small>Levels</small><strong>12 Easy • 8 Medium • 5 Hard</strong></li>
+              <li><small>STEM projects</small><strong id="st-total">40</strong></li>
+              <li><small>Levels</small><strong id="st-levels">19 Easy • 13 Medium • 8 Hard</strong></li>
               <li><small>Guide</small><strong>8 steps</strong></li>
             </ul>
           </div>
@@ -108,7 +108,7 @@
         <div class="pc-tabs three" role="tablist" aria-label="STEM Project Center sections">
           <button type="button" class="pc-tab" role="tab" id="tab-projects" aria-controls="projects" aria-selected="true">
             <span class="ic" aria-hidden="true">🛠️</span>
-            <span><strong>Explore STEM Projects</strong><small>Browse 25 challenges</small></span>
+            <span><strong>Explore STEM Projects</strong><small id="st-tab-count">Browse 40 challenges</small></span>
           </button>
           <button type="button" class="pc-tab" role="tab" id="tab-guide" aria-controls="guide" aria-selected="false" tabindex="-1">
             <span class="ic" aria-hidden="true">🧭</span>
@@ -516,6 +516,8 @@
 
   <script src="../js/site.js"></script>
   <script src="../js/stem-projects-data.js"></script>
+  <script src="../js/stem-art.js"></script>
+  <script src="../js/stem-demos.js"></script>
   <script src="../js/stem-projects.js"></script>
 </body>
 </html>
