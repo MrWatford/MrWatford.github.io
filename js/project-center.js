@@ -97,6 +97,8 @@
           '<div><dt><span aria-hidden="true">🧰</span> Basic supplies</dt><dd>' + esc(p.supplies) + "</dd></div>" +
         "</dl>" +
         '<button type="button" class="btn pc-view" data-id="' + esc(p.id) + '" aria-haspopup="dialog">View Project<span class="sr-only">: ' + esc(p.title) + "</span></button>" +
+        // Science Fair Board Studio: practice this project's trifold board (science/board-studio.html)
+        '<a class="pc-practice" href="board-studio.html?project=' + encodeURIComponent(p.id) + '&amp;from=project">Practice Your Display Board<span class="sr-only">: ' + esc(p.title) + "</span></a>" +
       "</article>"
     );
   }).join("");
@@ -172,6 +174,7 @@
         '<p class="pd-kicker"><span aria-hidden="true">' + theme.icon + "</span> " + esc(p.category) + "</p>" +
         '<h2 id="pd-title">' + esc(p.title) + "</h2>" +
         '<div class="pd-tags">' + levelLabel(p.difficulty) + '<span class="tag">' + esc(theme.label) + "</span></div>" +
+        '<a class="pd-practice" href="board-studio.html?project=' + encodeURIComponent(p.id) + '&amp;from=project">Practice Your Display Board</a>' +
       "</header>" +
 
       (typeof projectArt === "function" && PROJECT_ART[p.id]
