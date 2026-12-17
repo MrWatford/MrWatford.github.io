@@ -24,6 +24,10 @@
      plan[], build[], testing[], tables[ { title, cols[], rows[] } ],
      math { intro, steps[], frame }, improve[], retest, reflection[],
      extension, safety[], note (optional "good to know")
+     demo         (optional) name of an interactive demo in js/stem-demos.js: "gears", "traffic", or "robot"
+     electronics  (optional, for coding projects) { intro, wiring[ [pin, part, notes] ],
+                  code[ { title, level, explain[], text[] } ], troubleshoot[] }
+   Each project also has a drawing in js/stem-art.js with the same id.
    In tables, each word in rows[] fills the first box of a blank row.
    Any target number must be called a "suggested challenge goal."
    ========================================================= */
@@ -52,7 +56,7 @@ function stemRows(trials, versions) {
 
 const STEM_PROJECTS = [
 
-  /* ===================== EASY (12) ===================== */
+  /* ===================== EASY (19) ===================== */
 
   {
     id: "index-card-tower",
@@ -1276,7 +1280,774 @@ const STEM_PROJECTS = [
     ]
   },
 
-  /* ===================== MEDIUM (8) ===================== */
+  {
+    id: "precision-balance-scale",
+    title: "Build a Precision Balance Scale",
+    difficulty: "Easy",
+    category: "Measurement Technology / Mechanical Engineering",
+    themes: ["measure", "machines"],
+    keywords: ["balance", "scale", "mass", "lever", "torque", "equilibrium", "fulcrum", "grams", "weigh", "nickels", "calibrate", "measurement", "percent error"],
+    challenge: "Engineer a homemade balance scale that can compare small objects and estimate their mass in grams.",
+    time: { active: "About 1–2 hours", waiting: "None" },
+    supplies: "Wooden ruler, string, 2 light cups, cardboard, nickels as reference masses",
+    format: "Individual or pairs",
+    adult: "",
+    problem: "Long before digital scales, merchants, pharmacists, and scientists measured mass with balances. A balance compares an unknown object with known masses, and a well-built one can be surprisingly accurate without any batteries.",
+    mission: "Build a balance scale with a reliable zero position, then use known reference masses to measure the mass of several small objects as accurately as you can.",
+    criteria: [
+      "The empty balance settles level (at zero) on its own.",
+      "Both cups hang at measured, equal distances from the pivot (or you have calibrated the difference).",
+      "Measures at least 3 objects of known mass and 3 objects of unknown mass.",
+      "Suggested challenge goal: measure known masses within 5% of their true value after improving your scale."
+    ],
+    constraints: [
+      "Use a ruler or craft-stick beam no longer than 40 cm.",
+      "Use only the listed materials plus tape and string.",
+      "Reference masses must be identical objects whose mass you know (for example, U.S. nickels at 5.0 g each).",
+      "Measure each object at least 3 times."
+    ],
+    materials: [
+      "A 30 cm wooden or plastic ruler with a center hole (or several craft sticks taped into a stiff beam)",
+      "String (about 1 m)",
+      "2 identical lightweight paper or plastic cups",
+      "A pencil or dowel and a sturdy cardboard stand (or two stacks of books) to hang the beam from",
+      "A paper clip (for a sliding zero-adjuster)",
+      "Tape and scissors",
+      "Reference masses: 10–20 U.S. nickels (5.0 g each) or other identical objects with a known mass",
+      "Small objects to measure: an eraser, a key, a glue stick, a few paper clips, a marker",
+      "A kitchen scale (optional, to check your answers)",
+      "Ruler or measuring tape"
+    ],
+    toolNote: "No nickels? U.S. pennies made after 1982 are 2.5 g each, and standard small paper clips are about 1 g each (weigh 10 together on a kitchen scale to find their exact mass).",
+    stem: {
+      science: "A balance is a lever. Each cup's weight creates a turning effect called torque, which equals the force times its distance from the pivot (the fulcrum). When the torques on both sides are equal, the beam is in equilibrium and stays level.",
+      technology: "A balance is a measurement tool. You will calibrate it (set its zero and check it against known masses), the same way scientists calibrate lab equipment.",
+      engineering: "You decide where the pivot goes, how the cups hang, and how to make the beam settle quickly and level. Small design choices, like a sharp pivot and equal arm lengths, change the scale's precision.",
+      math: "You will compare measured masses with true masses using averages, absolute error, and percent error."
+    },
+    plan: [
+      "Where exactly will the pivot be, and how will you make it as low-friction as possible?",
+      "How will you make sure both cups hang the same distance from the pivot?",
+      "How will you tell when the beam is exactly level? (A pointer? A mark on the stand?)",
+      "How could you adjust the zero if the empty beam tilts to one side?",
+      "Sketch two balance designs before you build."
+    ],
+    build: [
+      "Hang the beam: tie a loop of string through the ruler's center hole (or tape a string loop at the exact center of your craft-stick beam) and hang it from a pencil resting across your stand.",
+      "Tape a paper-straw or index-card pointer to the beam at the pivot so it points down at a scale you draw on the stand. Mark the level position as 0.",
+      "Make two cup hangers: poke 3 small holes evenly around each cup's rim, tie 3 strings to a single knot, and hang each cup from the beam at the same distance from the pivot (for example, 12 cm). Measure carefully.",
+      "Let the empty balance settle. If it tilts, slide a paper clip along the high side until the pointer rests at 0. Tape the paper clip in place. This is your zero adjustment.",
+      "Test with known masses: put 2 nickels in one cup and add nickels to the other until the pointer returns to 0."
+    ],
+    testing: [
+      "Check the zero before every measurement. Re-adjust it if needed.",
+      "Known-mass test: put a known mass (for example, 4 nickels = 20.0 g) in the left cup. Add reference masses to the right cup until the pointer returns to 0. Record the measured mass.",
+      "Repeat each known mass 3 times, removing everything between trials.",
+      "Unknown-mass test: put an object in the left cup and balance it with reference masses. If it falls between two whole numbers of nickels, record the closest balance and note which side was heavier.",
+      "Measure each unknown object 3 times.",
+      "Optional: check your unknown objects on a kitchen scale and record that value as the reference."
+    ],
+    tables: [
+      {
+        title: "Known masses",
+        cols: ["Version & known mass", "True mass (g)", "Trial 1 (g)", "Trial 2 (g)", "Trial 3 (g)", "Average (g)", "Absolute error (g)", "Percent error (%)"],
+        rows: ["Original – 10 g", "Original – 20 g", "Original – 40 g", "Improved – 10 g", "Improved – 20 g", "Improved – 40 g"]
+      },
+      {
+        title: "Unknown objects",
+        cols: ["Object", "Trial 1 (g)", "Trial 2 (g)", "Trial 3 (g)", "Average (g)", "Kitchen scale (g, optional)"],
+        rows: ["Object 1", "Object 2", "Object 3"]
+      }
+    ],
+    math: {
+      intro: "Errors show how close your scale is to the true value. Smaller error means a more accurate scale.",
+      steps: [
+        "Average = (trial 1 + trial 2 + trial 3) ÷ 3.",
+        "Absolute error = |average − true mass|. The bars mean you always write the difference as a positive number.",
+        "Percent error = absolute error ÷ true mass × 100. Only calculate percent error when the true mass is not zero.",
+        "Torque check: torque = force × distance from the pivot. If one cup hangs 12 cm from the pivot and the other 10 cm, which side needs more mass to balance?"
+      ],
+      frame: "Absolute error = |___ g − ___ g| = ___ g.   Percent error = ___ ÷ ___ × 100 = ___%."
+    },
+    improve: [
+      "Make the pivot sharper or smoother (for example, a needle-free straight pin through the beam instead of a string loop) so the beam turns more easily.",
+      "Re-measure and adjust the arm lengths so they are exactly equal.",
+      "Lengthen the pointer so small tilts are easier to see.",
+      "Use smaller reference masses (such as paper clips) to measure between whole nickels."
+    ],
+    retest: "Make one main change, re-set the zero, and repeat the known-mass test with the same masses. Compare your average percent error before and after the change.",
+    reflection: [
+      "Which part of your design had the biggest effect on accuracy?",
+      "Was your scale more accurate for light or heavy objects? Why might that be?",
+      "Why was it important to check the zero before every measurement?",
+      "How is your balance like a seesaw with two people of different weights?"
+    ],
+    extension: "Build an unequal-arm balance: hang the object 5 cm from the pivot and the reference cup 10 cm from the pivot. Use torque (mass × distance) to calculate the object's mass, and compare it with your equal-arm result.",
+    safety: [
+      "Keep coins and small objects away from young children (choking hazard), and wash your hands after handling coins.",
+      "Make sure the stand cannot tip over onto anyone."
+    ],
+    note: "A balance compares masses, so it gives the same answer anywhere, even on the Moon. A spring scale measures weight (the pull of gravity), which would change on the Moon."
+  },
+
+  {
+    id: "spinning-top-challenge",
+    title: "Ultimate Spinning Top Challenge",
+    difficulty: "Easy",
+    category: "Motion, Machines & Mechanisms",
+    themes: ["machines", "design"],
+    keywords: ["spinning top", "top", "spin", "rotation", "rotational inertia", "center of mass", "friction", "washers", "disc", "wobble", "stability", "toy"],
+    challenge: "Design a spinning top that stays upright and spinning for as long as possible.",
+    time: { active: "About 1 hour", waiting: "None" },
+    supplies: "Cardboard discs, short pencils or dowels, washers, tape, stopwatch",
+    format: "Individual or pairs",
+    adult: "",
+    problem: "Toy makers, engineers who design flywheels, and even spacecraft designers care about how spinning objects stay stable. How mass is spread out on a spinning object changes how long it keeps turning and how steady it is.",
+    mission: "Design and build a spinning top, then change its diameter, mass, or the way its mass is spread out to make it spin longer and wobble less.",
+    criteria: [
+      "The top can be launched by twisting it with your fingers on a flat surface.",
+      "It spins on its point, not lying on its side.",
+      "Spin time is measured from release until any part other than the tip touches the surface.",
+      "Suggested challenge goal: improve your average spin time by at least 25% compared with your original top."
+    ],
+    constraints: [
+      "Disc diameter no larger than 12 cm.",
+      "Use no more than 4 washers.",
+      "Launch by finger twist only (no string or launcher), on the same smooth surface every time.",
+      "Test each design at least 5 times."
+    ],
+    materials: [
+      "Corrugated cardboard or old CDs/DVDs (for discs)",
+      "A compass or round objects to trace circles (lids, cups)",
+      "Short pencils with sharpened points, or wooden dowels (about 8–10 cm) sharpened by an adult",
+      "4 identical metal washers",
+      "Tape and white glue",
+      "Scissors",
+      "Ruler",
+      "Stopwatch",
+      "A smooth, hard testing surface (a table or a baking sheet)",
+      "Kitchen scale (optional)"
+    ],
+    stem: {
+      science: "A spinning top stays upright because of its rotation. Friction at the tip and air resistance slowly take away its energy. Mass placed far from the center gives the top more rotational inertia, which makes it harder to slow down, and a low center of mass helps it stay balanced.",
+      technology: "Tops are an early example of a flywheel, a spinning wheel that stores energy. Flywheels are used in engines, some exercise machines, and some energy-storage systems.",
+      engineering: "You will choose the disc size, where the axle sits, how far the disc sits from the tip, and where to put extra mass. Each choice affects spin time and wobble.",
+      math: "You will calculate average spin time, percent improvement, and compare the diameters and radii of your discs."
+    },
+    plan: [
+      "Where should the disc sit on the axle: close to the tip or higher up?",
+      "If you add washers, should they go near the center or near the edge? Predict which will spin longer.",
+      "How will you make sure the axle goes through the exact center of the disc?",
+      "How will you launch the top the same way every time?",
+      "Sketch two top designs with measurements."
+    ],
+    build: [
+      "Trace and cut a cardboard disc 8 cm in diameter. Find the exact center by drawing two lines across the circle through its widest points.",
+      "Poke the pencil through the center so about 1.5 cm sticks out below the disc. The pencil point is the tip.",
+      "Glue the disc in place so it is flat and at a right angle (90°) to the pencil.",
+      "Measure and record the diameter, radius, and (optional) mass of your top.",
+      "Practice launching: hold the top above the surface, twist the pencil quickly between your fingers, and let go."
+    ],
+    testing: [
+      "Choose one launcher for all trials, and practice 3 times before recording.",
+      "Launch the top on the testing surface. Start the stopwatch when you let go.",
+      "Stop the stopwatch when any part besides the tip touches the surface.",
+      "Rate the wobble on a 1–3 scale (1 = steady, 2 = some wobble, 3 = lots of wobble).",
+      "Do 5 trials for each design.",
+      "Change one feature (for example, add 4 washers taped evenly near the edge) and test 5 more times."
+    ],
+    tables: [
+      {
+        title: "Top designs",
+        cols: ["Design", "Diameter (cm)", "Radius (cm)", "Washers and where", "Mass (g, optional)"],
+        rows: ["Original", "Improved"]
+      },
+      {
+        title: "Spin times",
+        cols: ["Version & trial", "Spin time (s)", "Wobble (1–3)"],
+        rows: stemRows(5)
+      }
+    ],
+    math: {
+      intro: "Averages make your comparison fair, and percent improvement shows how much better your new design is.",
+      steps: [
+        "Radius = diameter ÷ 2.",
+        "Average spin time = sum of the 5 trials ÷ 5.",
+        "Percent improvement = (improved average − original average) ÷ original average × 100.",
+        "Range = longest time − shortest time. A smaller range means a more consistent top."
+      ],
+      frame: "Percent improvement = (___ s − ___ s) ÷ ___ s × 100 = ___%."
+    },
+    improve: [
+      "Move the washers from the center toward the edge (or the reverse).",
+      "Change the disc diameter (6 cm, 8 cm, 10 cm).",
+      "Lower the disc closer to the tip to lower the center of mass.",
+      "Make the tip sharper or smoother to reduce friction."
+    ],
+    retest: "Change only one feature at a time. Run 5 more trials with the same launcher and surface, then compare the average spin time and wobble ratings with your earlier designs.",
+    reflection: [
+      "Which change made the biggest difference in spin time?",
+      "Did the longest-spinning top also wobble the least?",
+      "Why did you need several trials for each design?",
+      "Where do you see spinning objects keeping things steady in real life (bicycle wheels, gyroscopes, flywheels)?"
+    ],
+    extension: "Build a string-launched top (wrap string around the axle and pull) and compare its spin time with your finger-launched design, or test the same top on three different surfaces.",
+    safety: [
+      "An adult should sharpen any dowels. Point sharp tips down and away from faces.",
+      "Do not spin tops near the edge of a table where they can fly off.",
+      "Keep washers away from young children (choking hazard)."
+    ],
+    note: "Trial-to-trial differences are normal because every twist is a little different. That is why you repeat each test 5 times and compare averages."
+  },
+
+  {
+    id: "better-megaphone",
+    title: "Build a Better Megaphone",
+    difficulty: "Easy",
+    category: "Sound & Communication Technology",
+    themes: ["sound", "design"],
+    keywords: ["megaphone", "cone", "sound", "sound waves", "voice", "loud", "direction", "acoustics", "communication", "cardstock", "decibels", "listening"],
+    challenge: "Engineer a paper megaphone that helps a listener understand spoken words from far away.",
+    time: { active: "About 1–2 hours", waiting: "None" },
+    supplies: "Cardstock or poster board, tape, ruler, word lists, measuring tape",
+    format: "Teams of 2–3",
+    adult: "",
+    problem: "Coaches, lifeguards, and people giving directions during emergencies need to be heard without electricity. A simple cone can direct sound toward listeners so a normal speaking voice carries farther and more clearly.",
+    mission: "Design and build megaphones with different cone shapes, then test which design helps a listener correctly understand the most words at the same distance and speaking volume.",
+    criteria: [
+      "The megaphone is handheld and made only from paper, cardstock, and tape.",
+      "The speaker uses the same normal speaking voice for every test (no shouting).",
+      "Listener accuracy is measured as the percent of words written down correctly.",
+      "Suggested challenge goal: your improved megaphone raises the listener's average word accuracy by at least 20 percentage points compared with no megaphone."
+    ],
+    constraints: [
+      "Cone length no more than 50 cm.",
+      "Use no more than 2 sheets of cardstock or 1 sheet of poster board per megaphone.",
+      "Test outdoors or in a long hallway at the same distance (for example, 15 m) every time.",
+      "Use a new list of 10 words for each trial."
+    ],
+    materials: [
+      "Cardstock or thin poster board",
+      "Paper (for test cones)",
+      "Masking tape",
+      "Ruler and measuring tape",
+      "Scissors",
+      "A compass or string-and-pencil to draw arcs",
+      "Lists of 10 simple, unrelated words (make at least 12 different lists)",
+      "Clipboard and pencil for the listener",
+      "A sound-level meter app on a phone or tablet (optional, with permission)"
+    ],
+    stem: {
+      science: "Your voice makes the air vibrate, sending out sound waves in all directions. A cone guides more of those waves in one direction and helps match your mouth's small opening to the open air, so more sound energy reaches the listener.",
+      technology: "Megaphones were used long before electric loudspeakers. Today's electric megaphones still use a cone-shaped horn to direct sound.",
+      engineering: "You will choose the cone's length, the size of its mouth (wide end) and throat (narrow end), and how stiff it is. You must balance size, weight, and performance.",
+      math: "You will measure cone dimensions, calculate percent of words understood, and compare designs using averages."
+    },
+    plan: [
+      "Predict: will a longer cone or a wider mouth help more? Why?",
+      "How big should the narrow end be so it fits around your mouth without touching it?",
+      "How will you keep the speaking volume the same every time?",
+      "How will you make sure the listener cannot see the speaker's lips?",
+      "Sketch two cone designs with their length and both diameters."
+    ],
+    build: [
+      "Roll a test cone from paper to find a shape you like. Tape it and measure its length, throat diameter, and mouth diameter.",
+      "Copy the shape onto cardstock: roll the cardstock into a cone with a throat about 4–5 cm across and a mouth about 20 cm across. Tape the seam inside and out.",
+      "Trim the wide end so the mouth is flat and even.",
+      "Wrap tape around the narrow end so its edge is smooth.",
+      "Build a second design that changes only one measurement, such as the length or the mouth diameter."
+    ],
+    testing: [
+      "Mark the speaker's spot and the listener's spot 15 m apart. The listener faces away from the speaker.",
+      "Practice the speaking volume: the speaker reads in a normal classroom voice. If you have a sound meter, check that the speaker's voice measures about the same each time at 1 m.",
+      "No-megaphone test: the speaker reads a 10-word list, one word every 3 seconds. The listener writes down every word they hear.",
+      "Megaphone test: the speaker reads a new 10-word list through the megaphone, pointed at the listener, in the same voice.",
+      "Do 3 trials for each condition, using a new word list each time.",
+      "Count the words written correctly and record them."
+    ],
+    tables: [
+      {
+        title: "Megaphone designs",
+        cols: ["Design", "Length (cm)", "Throat diameter (cm)", "Mouth diameter (cm)", "Material"],
+        rows: ["Original", "Improved"]
+      },
+      {
+        title: "Words understood (out of 10)",
+        cols: ["Condition & trial", "Words correct", "Percent correct (%)", "Sound level at listener (dB, optional)"],
+        rows: stemRows(3, ["No megaphone", "Original", "Improved"])
+      }
+    ],
+    math: {
+      intro: "Percent correct lets you compare trials fairly.",
+      steps: [
+        "Percent correct = words correct ÷ 10 × 100.",
+        "Average percent = sum of the 3 trials ÷ 3.",
+        "Improvement (percentage points) = megaphone average − no-megaphone average.",
+        "Mouth area (optional) = 3.14 × radius × radius. Compare mouth areas with your results."
+      ],
+      frame: "Percent correct = ___ ÷ 10 × 100 = ___%.   Improvement = ___% − ___% = ___ percentage points."
+    },
+    improve: [
+      "Change the cone length while keeping the mouth the same size.",
+      "Change the mouth diameter while keeping the length the same.",
+      "Stiffen the cone with a second layer or a rim of folded cardstock.",
+      "Add a curved (flared) mouth instead of a straight cone."
+    ],
+    retest: "Change one measurement at a time, then run 3 new trials with fresh word lists. Compare the average percent correct with your earlier designs and with no megaphone.",
+    reflection: [
+      "Which design helped the listener the most? Use your data.",
+      "Was a bigger megaphone always better? Why might that be?",
+      "Why did the listener face away from the speaker?",
+      "What else besides loudness affects whether someone can understand speech from far away?"
+    ],
+    extension: "Use a sound-level meter app to measure the sound level at 5 m, 10 m, and 15 m with and without your best megaphone, and graph sound level against distance.",
+    safety: [
+      "Never point a megaphone into someone's ear or shout through it at close range.",
+      "Speak in a normal voice. Shouting can strain your voice and hurt others' hearing.",
+      "Test away from traffic, and stay where an adult can see you."
+    ],
+    note: "Word-understanding tests depend on the speaker, the listener, and background noise. Use the same people, the same spot, and similar quiet conditions for every trial."
+  },
+
+  {
+    id: "all-terrain-shoe-sole",
+    title: "All-Terrain Shoe Design",
+    difficulty: "Easy",
+    category: "Product Design / Materials Engineering",
+    themes: ["design", "materials"],
+    keywords: ["shoe", "sole", "tread", "traction", "friction", "grip", "slip", "ramp", "angle", "rubber", "foam", "felt", "product design", "surfaces"],
+    challenge: "Engineer a miniature shoe sole that grips well on several different surfaces.",
+    time: { active: "About 1–2 hours", waiting: "About 1 hour for glue to dry (optional)" },
+    supplies: "Small wooden blocks, craft foam, rubber bands, felt, cardboard, a board ramp, protractor",
+    format: "Individual or pairs",
+    adult: "",
+    problem: "Hikers, athletes, and workers need shoes that do not slip on wet tile, smooth floors, or rough ground. Shoe designers test different materials and tread patterns to find soles that grip well in many places.",
+    mission: "Design miniature shoe soles on identical blocks, test how steep a ramp can get before each one slips on different surfaces, and improve your design so it performs well across all of them.",
+    criteria: [
+      "Each sole is attached to an identical block with the same load on top.",
+      "Each sole is tested on at least 3 different ramp surfaces.",
+      "Grip is measured as the ramp angle at which the block starts to slide.",
+      "Suggested challenge goal: your improved sole has a higher average slip angle than your original across all 3 surfaces combined."
+    ],
+    constraints: [
+      "Sole size: 4 cm × 8 cm.",
+      "Every test block carries the same load (for example, 100 g of washers taped on top).",
+      "Use only the provided sole materials, glue, and tape.",
+      "Raise the ramp slowly and the same way every time."
+    ],
+    materials: [
+      "3–4 identical small wooden blocks or sturdy cardboard boxes (about 4 cm × 8 cm on the bottom)",
+      "Sole materials: craft foam, felt, rubber bands or a cut bicycle inner tube, corrugated cardboard, sandpaper",
+      "White glue or double-sided tape",
+      "Washers or coins (to make a 100 g load) and tape",
+      "A smooth board about 60 cm long for a ramp",
+      "Ramp surfaces to tape on: smooth plastic or laminated paper, a piece of carpet or towel, and sandpaper",
+      "A protractor or a phone angle app",
+      "Ruler",
+      "Scissors",
+      "Kitchen scale"
+    ],
+    stem: {
+      science: "Traction comes from friction between the sole and the ground. Friction depends on the two materials touching and on how their surfaces fit together. Tread patterns can grip bumps on rough surfaces, while soft rubber can grip smooth ones.",
+      technology: "Shoe companies use test ramps and slip-testing machines to rate their soles before selling them.",
+      engineering: "You will choose materials and tread patterns (grooves, dots, zigzags) and find the trade-off between grip on smooth surfaces and grip on rough ones.",
+      math: "You will measure ramp angles, calculate averages, rank designs, and calculate percent improvement."
+    },
+    plan: [
+      "Which material do you predict will grip best on smooth plastic? On carpet? Why?",
+      "What tread pattern will you cut or build? Draw it from below.",
+      "How will you make sure every block carries the same load?",
+      "How will you raise the ramp slowly and steadily?",
+      "Sketch two sole designs."
+    ],
+    build: [
+      "Cut sole pieces 4 cm × 8 cm from your chosen material.",
+      "For tread, cut grooves into foam with scissors or glue strips of rubber band in a pattern.",
+      "Glue or tape each sole to the bottom of an identical block. Let glue dry if needed.",
+      "Tape washers on top so each block has a total mass of 100 g. Check with the kitchen scale.",
+      "Tape the first test surface smoothly onto the ramp board."
+    ],
+    testing: [
+      "Lay the ramp flat. Place the block at the same marked spot near the top end, with the toe pointing downhill.",
+      "Slowly lift the top end of the ramp until the block just begins to slide.",
+      "Hold the ramp still and measure the angle. Record it.",
+      "Do 3 trials for each sole on each surface.",
+      "Change the ramp surface and repeat.",
+      "Test a plain block with no sole as a comparison."
+    ],
+    tables: [
+      {
+        title: "Slip angles (°)",
+        cols: ["Sole & trial", "Smooth plastic (°)", "Carpet or towel (°)", "Sandpaper (°)", "Average of all 3 surfaces (°)"],
+        rows: ["No sole – trial 1", "No sole – trial 2", "No sole – trial 3"].concat(stemRows(3))
+      },
+      {
+        title: "Rankings",
+        cols: ["Surface", "Best sole", "Worst sole"],
+        rows: ["Smooth plastic", "Carpet or towel", "Sandpaper"]
+      }
+    ],
+    math: {
+      intro: "A higher slip angle means more grip. Averaging across surfaces shows which sole is the best all-around design.",
+      steps: [
+        "Average for one surface = sum of 3 trials ÷ 3.",
+        "All-surface average = (smooth average + carpet average + sandpaper average) ÷ 3.",
+        "Percent improvement = (improved average − original average) ÷ original average × 100.",
+        "Optional: grip number (coefficient of friction) = tan(slip angle). Use the tan button on a calculator."
+      ],
+      frame: "Percent improvement = (___° − ___°) ÷ ___° × 100 = ___%."
+    },
+    improve: [
+      "Change the tread pattern but keep the same material.",
+      "Combine materials, such as rubber strips on top of foam.",
+      "Make the grooves deeper, wider, or closer together.",
+      "Design a sole with a smooth area for smooth floors and a tread area for rough ground."
+    ],
+    retest: "Change one feature, re-check the block's mass, and repeat 3 trials on all 3 surfaces. Compare the all-surface average with your original design.",
+    reflection: [
+      "Which sole worked best on smooth surfaces, and which worked best on rough ones? Were they the same?",
+      "Why might a sole that grips very well on carpet do poorly on smooth plastic?",
+      "What makes your best design a good all-around sole?",
+      "What would you need to test before calling a real shoe slip-resistant?"
+    ],
+    extension: "Test your best sole on a slightly damp smooth surface (wipe it with a damp cloth) and compare the slip angle with the dry surface.",
+    safety: [
+      "Test soles on blocks only. Never wear experimental soles or test slipping with your own feet.",
+      "Keep fingers out from under the ramp when lowering it.",
+      "Use scissors carefully when cutting tread, and cut away from your hand."
+    ],
+    note: "A tabletop slip test is a simplified model. Real shoes bend, carry much more weight, and meet water, mud, and ice, so real slip-resistance testing uses special machines and standards."
+  },
+
+  {
+    id: "waterproof-container",
+    title: "Waterproof Container Challenge",
+    difficulty: "Easy",
+    category: "Materials & Packaging Engineering",
+    themes: ["materials", "water"],
+    keywords: ["waterproof", "container", "leak", "seal", "seam", "packaging", "foil", "plastic", "water resistance", "dry", "paper towel", "permeability"],
+    challenge: "Build a lightweight container that keeps a paper towel dry while it sits in shallow water and gets sprinkled from above.",
+    time: { active: "About 1–2 hours", waiting: "None" },
+    supplies: "Aluminum foil, plastic sheet, cardboard, tape, paper towels, a water basin, kitchen scale",
+    format: "Individual or pairs",
+    adult: "",
+    problem: "Packages ship through rain, and campers, scientists, and rescuers need to keep supplies dry. Engineers design waterproof packaging that blocks water while staying light and using as little material as possible.",
+    mission: "Using limited materials, build a small container that protects a folded paper towel from water during a controlled shallow-water test, then redesign it to leak less while using less material.",
+    criteria: [
+      "The container holds a folded paper towel (the test contents) and closes completely.",
+      "The container survives a 2-minute shallow-water test plus a 10-second sprinkle.",
+      "Water reaching the contents is measured by weighing the paper towel before and after.",
+      "Suggested challenge goal: the paper towel gains less than 0.5 g of water, using the least material you can."
+    ],
+    constraints: [
+      "Materials budget: one 30 cm × 30 cm sheet of aluminum foil, one 30 cm × 30 cm plastic sheet (a cut zip-top bag or plastic wrap), one 15 cm × 15 cm piece of cardboard, and 60 cm of tape.",
+      "No pre-made zip-top bags or containers.",
+      "Water depth 2 cm in the basin, the same every test.",
+      "The container must be opened and closed by hand (no tape over the opening during testing, unless the tape is part of a reusable flap)."
+    ],
+    materials: [
+      "Aluminum foil",
+      "Plastic sheets (cut from a clean zip-top bag) or plastic wrap",
+      "Thin cardboard",
+      "Masking tape or clear packing tape",
+      "Paper towels (test contents, folded into 5 cm × 5 cm squares)",
+      "A shallow basin or baking dish",
+      "A ruler",
+      "A small cup with holes poked in the bottom (sprinkler)",
+      "Kitchen scale that measures to 0.1 g",
+      "Timer",
+      "Paper towels and a cloth for drying"
+    ],
+    stem: {
+      science: "Water can pass through permeable materials like paper and cardboard and through tiny gaps in seams. Water pressure pushes harder the deeper it gets, so seams near the bottom are the most likely to leak. Foil and plastic are nearly impermeable, so leaks usually happen at folds and seams.",
+      technology: "Packaging engineers use sealed seams, folded closures, and coatings to keep products dry during shipping.",
+      engineering: "You will decide which materials to use, where to put seams, and how to design a closure that seals well but still opens, all while staying within a materials budget.",
+      math: "You will measure the container's mass, the water absorbed by the paper towel, the material used, and the percent reduction in leaking."
+    },
+    plan: [
+      "Which material will form the main body, and which will reinforce weak spots?",
+      "Where will your seams be? How can you keep them out of the water?",
+      "How will your container open and close without leaking?",
+      "How can you use less material without making it leak?",
+      "Sketch two container designs, showing the seams."
+    ],
+    build: [
+      "Fold a 5 cm × 5 cm paper towel square. Weigh it dry and record the mass. Put it in a small cup so it stays dry until testing.",
+      "Shape your container body. For example, fold foil into a box or pouch with the seams on top.",
+      "Line or wrap it with plastic in places where you think leaks may happen.",
+      "Design a closure, such as a folded-over flap held by a tape tab that can open and close.",
+      "Weigh the empty container and record how much of each material you used."
+    ],
+    testing: [
+      "Fill the basin with water exactly 2 cm deep.",
+      "Put the dry, weighed paper towel inside the container and close it.",
+      "Set the container in the water and start the timer. Leave it for 2 minutes without pushing it.",
+      "At 1 minute 50 seconds, hold the sprinkler cup 20 cm above the container and pour 100 mL of water through it.",
+      "At 2 minutes, lift the container out, dry the outside completely with a cloth, and open it.",
+      "Weigh the paper towel right away. Record the mass gained. Note where any water got in.",
+      "Do 3 trials with a fresh, dry paper towel each time."
+    ],
+    tables: [
+      {
+        title: "Container designs",
+        cols: ["Design", "Container mass (g)", "Foil used (cm²)", "Plastic used (cm²)", "Tape used (cm)"],
+        rows: ["Original", "Improved"]
+      },
+      {
+        title: "Water test",
+        cols: ["Version & trial", "Towel dry mass (g)", "Towel after (g)", "Water absorbed (g)", "Where it leaked"],
+        rows: stemRows(3)
+      }
+    ],
+    math: {
+      intro: "Weighing the paper towel turns leaking into a number you can compare.",
+      steps: [
+        "Water absorbed = towel mass after − towel dry mass.",
+        "Average water absorbed = sum of 3 trials ÷ 3.",
+        "Leak reduction (%) = (original average − improved average) ÷ original average × 100. Use this only if the original absorbed some water.",
+        "Material area = length × width of each piece you used. Add the pieces together."
+      ],
+      frame: "Water absorbed = ___ g − ___ g = ___ g.   Leak reduction = (___ − ___) ÷ ___ × 100 = ___%."
+    },
+    improve: [
+      "Move seams higher, above the water line.",
+      "Double-fold seams instead of just taping them.",
+      "Change the closure flap so it overlaps more.",
+      "Remove material that does not help, so the container gets lighter without leaking more."
+    ],
+    retest: "Make one main change, then repeat 3 trials with the same water depth, time, and sprinkle. Compare the average water absorbed and the container's mass with your original.",
+    reflection: [
+      "Where did water get into your original container? How did you know?",
+      "Which change reduced leaking the most?",
+      "Did using more material always reduce leaking? Explain.",
+      "Why is it important for real packages to be both waterproof and light?"
+    ],
+    extension: "Add a durability test: open and close your container 10 times, then repeat the water test to see whether the closure still seals.",
+    safety: [
+      "Wipe up spilled water right away so no one slips.",
+      "Foil edges can be sharp. Fold them over before handling.",
+      "Do not use your container to protect real electronics, phones, or valuables. It is a model for testing only."
+    ],
+    note: "Your container is a classroom model tested in 2 cm of water for 2 minutes. It is not designed or tested to protect electronics or valuables in real conditions."
+  },
+
+  {
+    id: "miniature-weaving-loom",
+    title: "Build a Miniature Weaving Machine",
+    difficulty: "Easy",
+    category: "Manufacturing Technology / Mechanical Engineering",
+    themes: ["machines", "materials", "design"],
+    keywords: ["loom", "weaving", "weave", "yarn", "thread", "fabric", "warp", "weft", "heddle", "shed", "manufacturing", "textile", "tension"],
+    challenge: "Engineer a cardboard loom that weaves an even fabric sample, then improve it to weave faster and more consistently.",
+    time: { active: "About 1–2 hours", waiting: "None" },
+    supplies: "Cardboard, yarn, craft sticks, ruler, tape, a blunt plastic needle",
+    format: "Individual",
+    adult: "Cutting thick cardboard (optional)",
+    problem: "Almost all cloth, from T-shirts to bandages, is made on looms. Early looms were slow, and inventors kept improving them so that weavers could make even fabric faster. Even modern factory looms use the same over-and-under idea.",
+    mission: "Build a miniature loom that holds lengthwise threads (the warp) under even tension, weave a small fabric sample, measure your speed and consistency, and then add an improvement that makes weaving faster or more even.",
+    criteria: [
+      "The loom holds at least 10 warp threads under steady tension.",
+      "It produces a woven sample at least 5 cm × 5 cm.",
+      "Production speed (rows per minute) and consistency (rows per cm) are measured.",
+      "Suggested challenge goal: your improved loom weaves at least 30% more rows per minute than the original, with even spacing."
+    ],
+    constraints: [
+      "Loom base no larger than 20 cm × 25 cm.",
+      "Use cardboard, craft sticks, yarn, and tape only (plus a blunt needle).",
+      "Use the same yarn for every test.",
+      "Weave for exactly 3 minutes in each timed test."
+    ],
+    materials: [
+      "Sturdy corrugated cardboard (about 20 cm × 25 cm)",
+      "Yarn in two colors (one for the warp, one for the weft)",
+      "4–6 craft sticks",
+      "A blunt plastic yarn needle (or a craft stick with a notch cut in the end)",
+      "Ruler",
+      "Scissors",
+      "Masking tape",
+      "Pencil",
+      "Timer"
+    ],
+    stem: {
+      science: "Weaving works because of tension and friction. The tight warp threads press on the weft threads where they cross, and friction holds the fabric together. If tension is uneven, the fabric becomes loose or bunched.",
+      technology: "A loom is a manufacturing machine. Adding a heddle or shed stick, which lifts every other warp thread at once, was one of the most important improvements in weaving technology.",
+      engineering: "You will design how the warp is held, how evenly it is spaced, and how the weft passes through. Then you will engineer a mechanism that makes the weaving process faster.",
+      math: "You will calculate rows per minute, thread spacing (threads per cm), fabric dimensions, and percent improvement in speed."
+    },
+    plan: [
+      "How far apart should the warp threads be? What happens if they are too close or too far apart?",
+      "How will you keep every warp thread at the same tension?",
+      "What could lift every other warp thread at once so you do not have to go over and under by hand?",
+      "How will you push each new row tightly against the last one?",
+      "Sketch your loom from the front with measurements."
+    ],
+    build: [
+      "On both short ends of the cardboard, mark notches every 0.5 cm across a 6 cm wide section. Cut short slits (about 1 cm deep) at each mark.",
+      "Wind the warp yarn around the loom through the notches, from top to bottom and back, so you have at least 12 tight, parallel threads. Tape the ends to the back.",
+      "Check the tension: pluck each warp thread. They should all feel about equally tight.",
+      "Thread the weft yarn onto the blunt needle.",
+      "Weave by hand: pass the needle over one warp thread and under the next across the whole row. On the next row, go under the threads you went over before.",
+      "After each row, push it down gently with a craft stick (your beater) so the rows sit close together."
+    ],
+    testing: [
+      "Weave 3 practice rows, then start the timer.",
+      "Weave for exactly 3 minutes. Count the rows you completed.",
+      "Measure the height of the woven section in cm, and count the warp threads across 2 cm.",
+      "Look for gaps, bunching, and pulled edges. Rate evenness from 1 (very uneven) to 3 (very even).",
+      "Do 2 more timed trials (you can keep weaving on the same sample)."
+    ],
+    tables: [
+      {
+        title: "Weaving tests",
+        cols: ["Version & trial", "Rows in 3 min", "Rows per minute", "Woven height (cm)", "Rows per cm", "Evenness (1–3)"],
+        rows: stemRows(3)
+      },
+      {
+        title: "Fabric sample",
+        cols: ["Version", "Warp threads", "Warp threads per cm", "Sample width (cm)", "Sample height (cm)"],
+        rows: ["Original", "Improved"]
+      }
+    ],
+    math: {
+      intro: "Rates and spacing turn your weaving into data you can compare.",
+      steps: [
+        "Rows per minute = rows woven ÷ 3 minutes.",
+        "Rows per cm = rows woven ÷ woven height (cm). Similar numbers across trials mean consistent weaving.",
+        "Warp threads per cm = threads counted ÷ 2 cm.",
+        "Percent improvement in speed = (improved rows per minute − original rows per minute) ÷ original × 100."
+      ],
+      frame: "Rows per minute = ___ ÷ 3 = ___.   Improvement = (___ − ___) ÷ ___ × 100 = ___%."
+    },
+    improve: [
+      "Add a shed stick: weave a flat craft stick over-and-under through the warp, then turn it on its edge to lift every other thread at once.",
+      "Add a heddle: tie loops from a second craft stick to the other set of warp threads so you can lift them for the return row.",
+      "Make a wide craft-stick beater that presses a whole row evenly.",
+      "Adjust the notch spacing or tighten the warp for more even fabric."
+    ],
+    retest: "Add one improvement, then do 3 new timed trials of 3 minutes with the same yarn. Compare rows per minute and evenness with your original loom.",
+    reflection: [
+      "Which improvement saved the most time? Why?",
+      "Did weaving faster make your fabric less even? How did you balance speed and quality?",
+      "Why does warp tension matter so much?",
+      "How do you think factories make cloth so quickly?"
+    ],
+    extension: "Design a pattern (such as stripes or a checkerboard) using two weft colors, and calculate how many rows of each color you need to make it exactly 5 cm tall.",
+    safety: [
+      "Use a blunt needle only.",
+      "Use scissors carefully, and have an adult cut thick cardboard if it is hard to cut.",
+      "Keep yarn away from your neck and away from young children and pets."
+    ],
+    note: "Your speed will naturally get faster with practice. To keep the comparison fair, practice before your original test too, and do not count practice rows."
+  },
+
+  {
+    id: "maximum-airflow-fan",
+    title: "Maximum Airflow Fan",
+    difficulty: "Easy",
+    category: "Energy & Systems / Product Engineering",
+    themes: ["energy", "design"],
+    keywords: ["fan", "hand fan", "airflow", "air", "wind", "streamer", "folded", "curved", "surface area", "fluid", "breeze", "cooling", "paper"],
+    challenge: "Design a handheld fan that moves the most air using a limited amount of material.",
+    time: { active: "About 1 hour", waiting: "None" },
+    supplies: "Cardstock, paper, craft sticks, tape, tissue-paper streamer, ruler, protractor",
+    format: "Pairs",
+    adult: "",
+    problem: "On hot days, people without electricity still need to cool off. A good hand fan moves a lot of air with each stroke without bending or tearing, and it should not take much material to make.",
+    mission: "Build fans with flat, folded, and curved designs, measure how much air each one moves using a hanging paper streamer, and improve the best design so it moves more air per amount of material.",
+    criteria: [
+      "The fan is handheld and waved by hand.",
+      "Airflow is measured by how far a hanging streamer is pushed (or with an optional anemometer).",
+      "Every fan is waved with the same number of strokes, speed, and stroke size.",
+      "Suggested challenge goal: your improved fan pushes the streamer farther than your original fan, without bending out of shape."
+    ],
+    constraints: [
+      "Fan surface no larger than one sheet of cardstock (21.5 cm × 28 cm) plus 2 craft sticks for a handle.",
+      "Fan from exactly 30 cm away from the streamer.",
+      "10 strokes in 10 seconds (use a metronome or count), moving the fan through the same arc each time.",
+      "No motors or batteries."
+    ],
+    materials: [
+      "Cardstock and printer paper",
+      "Craft sticks",
+      "Tape and glue",
+      "Ruler and scissors",
+      "A tissue-paper or crepe-paper streamer (2 cm × 20 cm) taped to the edge of a shelf or a ruler held in a stack of books",
+      "A protractor (or a paper angle scale drawn behind the streamer)",
+      "A metronome app or a timer",
+      "A small anemometer (optional) or a kitchen scale (optional, to weigh fans)"
+    ],
+    stem: {
+      science: "A fan pushes on air, giving it momentum. A larger, stiffer surface can push more air per stroke, but air also spills around the edges. Folds and curves can trap and direct air instead of letting it slip off the sides.",
+      technology: "Electric fan blades, airplane propellers, and wind turbines are all shaped to move air efficiently. Engineers test their shapes in wind tunnels.",
+      engineering: "You will balance surface area, stiffness, weight, and shape. A big fan that bends will not push much air, and a heavy fan is tiring to use.",
+      math: "You will calculate surface area, average streamer deflection (angle), and airflow per square centimeter of material."
+    },
+    plan: [
+      "Predict which will move more air: a flat, a folded (accordion), or a curved fan. Why?",
+      "How will you keep the fan stiff so it does not flop during strokes?",
+      "How will you keep the stroke the same every time?",
+      "How will you read the streamer angle accurately? (Video can help.)",
+      "Sketch three fan shapes with dimensions."
+    ],
+    build: [
+      "Flat fan: cut a 15 cm × 20 cm piece of cardstock and tape it to a craft-stick handle.",
+      "Folded fan: accordion-fold a 15 cm × 28 cm strip (1.5 cm folds), pinch one end, and tape it to a handle so it spreads into a fan shape about 15 cm × 20 cm.",
+      "Curved fan: gently curve a 15 cm × 20 cm piece of cardstock into a shallow scoop and hold the curve with two craft sticks taped across the back.",
+      "Measure each fan's surface area.",
+      "Set up the streamer so it hangs straight down in front of a paper angle scale, with no wind from vents or windows."
+    ],
+    testing: [
+      "Mark a spot 30 cm from the streamer for the fan.",
+      "Hold the fan facing the streamer. Wave it 10 times in 10 seconds through the same arc (for example, from straight up to 45° forward).",
+      "A partner reads the largest angle the streamer reaches during strokes 6–10 (after the airflow has built up). Video in slow motion makes this easier.",
+      "Let the streamer settle, then repeat for 3 trials.",
+      "Test all three fan designs the same way, and use the same person to wave every fan."
+    ],
+    tables: [
+      {
+        title: "Fan designs",
+        cols: ["Design", "Shape", "Surface area (cm²)", "Mass (g, optional)", "Did it bend? (yes/no)"],
+        rows: ["Flat", "Folded", "Curved", "Improved"]
+      },
+      {
+        title: "Streamer deflection",
+        cols: ["Design & trial", "Largest angle (°)", "Airspeed (m/s, optional)"],
+        rows: stemRows(3, ["Flat", "Folded", "Curved", "Improved"])
+      }
+    ],
+    math: {
+      intro: "Comparing airflow to material used shows which design is the most efficient.",
+      steps: [
+        "Surface area of a rectangle = length × width.",
+        "Average angle = sum of 3 trials ÷ 3.",
+        "Airflow per material = average angle ÷ surface area × 100 (degrees per 100 cm²).",
+        "Percent improvement = (improved average − best original average) ÷ best original average × 100."
+      ],
+      frame: "Airflow per material = ___° ÷ ___ cm² × 100 = ___ degrees per 100 cm²."
+    },
+    improve: [
+      "Add stiffeners (craft sticks or folded edges) so the fan does not bend.",
+      "Turn up the side edges to keep air from spilling off the sides.",
+      "Change the fold size or curve depth.",
+      "Remove material from places that do not push much air to save weight."
+    ],
+    retest: "Make one change to your best design, then run 3 more trials with the same stroke, distance, and person. Compare the average angle and the airflow per material.",
+    reflection: [
+      "Which shape moved the most air? Which moved the most air for its size?",
+      "How did bending affect your results?",
+      "Why did you need the same person and the same stroke for every test?",
+      "How are the shapes of real fan blades and propellers like your best design?"
+    ],
+    extension: "Make a fan from half the material that still moves at least 75% as much air as your best full-size fan, and calculate its airflow per material.",
+    safety: [
+      "Keep a safe distance from your partner while waving the fan.",
+      "Use scissors carefully.",
+      "Do not use the fan near open flames or candles."
+    ],
+    note: "A streamer's angle is a simple way to compare airflow, not an exact airspeed measurement. Strokes vary a little each time, so average several trials and use the same tester."
+  },
+
+  /* ===================== MEDIUM (13) ===================== */
 
   {
     id: "hand-crank-rescue-winch",
@@ -2124,7 +2895,558 @@ const STEM_PROJECTS = [
     note: "A tabletop shake table moves in one direction with a simple rhythm. Real earthquakes shake in several directions with changing speeds, and real buildings are far larger and made of different materials. Your results show how isolation can work, not exactly how a real building will behave."
   },
 
-  /* ===================== HARD (5) ===================== */
+  {
+    id: "mechanical-vending-machine",
+    title: "Build a Mechanical Vending Machine",
+    difficulty: "Medium",
+    category: "Robotics & Automation / Mechanical Engineering",
+    themes: ["robotics", "machines"],
+    keywords: ["vending machine", "dispenser", "dispense", "automation", "mechanism", "slider", "gravity feed", "jam", "reliability", "tokens", "rubber band", "plunger"],
+    challenge: "Build a cardboard machine that releases exactly one token every time you pull its lever or slider.",
+    time: { active: "About 2–3 hours", waiting: "About 30 minutes for glue to dry (optional)" },
+    supplies: "Cardboard, craft sticks, rubber bands, straws, tape, identical tokens",
+    format: "Pairs or teams of 3",
+    adult: "Cutting thick cardboard with a craft knife",
+    problem: "Vending machines, gumball machines, and factory feeders must hand out exactly one item at a time, thousands of times, without jamming or giving away two items at once. Engineers solve this with simple mechanisms that use gravity and a carefully sized moving part.",
+    mission: "Build a machine with a storage column of tokens and a mechanism that dispenses one token each time it is activated. Test it many times, count the problems, and improve its reliability.",
+    criteria: [
+      "Stores at least 10 identical tokens.",
+      "Each pull or push of the mechanism releases one token, and the mechanism returns on its own (a rubber band or gravity) or with one push back.",
+      "Jams and double releases are counted.",
+      "Suggested challenge goal: dispense exactly one token in at least 9 out of 10 attempts."
+    ],
+    constraints: [
+      "No electricity or batteries.",
+      "Footprint no larger than 20 cm × 20 cm, and no taller than 35 cm.",
+      "Tokens must be identical (for example, cardboard discs 3 cm across, metal washers, or checkers).",
+      "Tokens may only be loaded from the top. You may not reach inside during a test."
+    ],
+    materials: [
+      "Corrugated cardboard and thin cardboard (cereal box)",
+      "Craft sticks",
+      "Rubber bands",
+      "Drinking straws (paper or plastic)",
+      "Masking tape and white glue (hot glue only with an adult)",
+      "Ruler, pencil, scissors",
+      "Craft knife (adult only)",
+      "20 identical tokens: checkers, washers, or 3 cm cardboard discs",
+      "Small cup or box to catch dispensed tokens"
+    ],
+    toolNote: "Cardboard tokens are easy to make: trace a bottle cap 20 times on thick cardboard and cut out the circles. Stack two glued together if they are too light to fall smoothly.",
+    stem: {
+      science: "Gravity pulls the stack of tokens down the storage column. Friction between tokens and the walls can slow them or make them stick. A slider pushes with a force that must overcome friction to move only the bottom token.",
+      technology: "This is automation: a machine performs a task the same way every time without a person guiding each item. Real vending machines use spirals, sliders, or rotating wheels driven by motors.",
+      engineering: "You must size the slider so it pushes exactly one token. If it is thicker than a token, it may catch two; if it is too thin, it can slide under the token without moving it. This allowed size difference is called tolerance.",
+      math: "You will calculate success rate, jam rate, double-release rate, and how much your reliability improved."
+    },
+    plan: [
+      "Measure a token's diameter and thickness. How wide should the storage column be? How thick should the slider be?",
+      "What will stop the token above from coming out with the bottom one?",
+      "How will the slider return to its starting place after each pull?",
+      "Where might tokens jam? How could you prevent that?",
+      "Sketch a cutaway (side view) of your machine showing the column, slider, and exit."
+    ],
+    build: [
+      "Measure one token. Build a square storage column from cardboard with an inside width about 3–4 mm larger than the token's diameter. Make it at least 15 cm tall.",
+      "Glue the column upright onto a cardboard base, leaving a gap at the bottom just slightly taller than one token's thickness on the front and back sides.",
+      "Make a slider from stacked craft sticks or cardboard that is a little thinner than one token. It must slide through the gap and push the bottom token out the front.",
+      "Build guide rails from craft sticks on both sides of the slider so it moves straight.",
+      "Add a rubber band that pulls the slider back to its start position after you push it.",
+      "Add an exit ramp that carries the released token into the catch cup."
+    ],
+    testing: [
+      "Load 10 tokens into the column.",
+      "Push the slider once, at a steady speed, and let it return.",
+      "Record what happened: one token (success), no token (jam or miss), or two or more tokens (double release).",
+      "If a jam happens, record it, then clear it and continue.",
+      "Repeat until you have made 20 activations (reload as needed).",
+      "Run the full 20-activation test 2 more times."
+    ],
+    tables: [
+      {
+        title: "Dispensing tests (20 activations each)",
+        cols: ["Version & trial", "Successes (exactly 1)", "Jams or misses", "Double releases", "Success rate (%)"],
+        rows: stemRows(3)
+      },
+      {
+        title: "Measurements",
+        cols: ["Version", "Token thickness (mm)", "Slider thickness (mm)", "Gap height (mm)", "Column inside width (mm)"],
+        rows: ["Original", "Improved"]
+      }
+    ],
+    math: {
+      intro: "Rates let you compare tests even if you use a different number of activations.",
+      steps: [
+        "Success rate = successes ÷ total activations × 100.",
+        "Jam rate = jams ÷ total activations × 100.",
+        "Double-release rate = double releases ÷ total activations × 100.",
+        "Reliability improvement = improved average success rate − original average success rate (in percentage points)."
+      ],
+      frame: "Success rate = ___ ÷ ___ × 100 = ___%.   Improvement = ___% − ___% = ___ percentage points."
+    },
+    improve: [
+      "Adjust the gap height or slider thickness by adding or removing a layer of thin cardboard.",
+      "Line the column with smooth paper or tape to reduce friction.",
+      "Add a gate (a small flap) that holds back the second token while the bottom one leaves.",
+      "Make the guide rails tighter so the slider cannot twist."
+    ],
+    retest: "Make one change, then run three more 20-activation tests. Compare success rate, jam rate, and double-release rate with the original.",
+    reflection: [
+      "What caused most of your failures: jams or double releases?",
+      "Which measurement mattered most for reliability?",
+      "Did fixing one problem ever cause another?",
+      "Why do real machines need to work thousands of times in a row?"
+    ],
+    extension: "Add a coin-operated lock: design a second slider that cannot move until a specific token is dropped into a slot. Test how often it rejects the wrong token.",
+    safety: [
+      "Only an adult uses the craft knife or hot glue.",
+      "Rubber bands can snap. Keep faces away when stretching them.",
+      "Washers and small tokens are a choking hazard for young children."
+    ],
+    note: "Your machine is tested with identical tokens. Real vending machines also check the shape and weight of coins and must work with items of different sizes, which makes their design much more complex."
+  },
+
+  {
+    id: "gearbox-engineering",
+    title: "Gearbox Engineering Challenge",
+    difficulty: "Medium",
+    category: "Motion, Machines & Mechanisms",
+    themes: ["machines", "energy"],
+    keywords: ["gears", "gear ratio", "gearbox", "teeth", "torque", "speed", "mechanical advantage", "rotation", "crank", "lift", "spur gear", "gear train", "transmission"],
+    challenge: "Engineer a gear train with one setting for speed and another for lifting heavier loads.",
+    time: { active: "About 2–3 hours", waiting: "None" },
+    supplies: "Plastic or cardboard gears, wooden dowels, cardboard frame, string, small loads",
+    format: "Pairs or teams of 3",
+    demo: "gears",
+    adult: "Cutting dowels and making holes in thick cardboard",
+    problem: "Bicycles, cars, clocks, and cranes all use gears. A gearbox lets the same motor or the same person's hand either spin something fast or lift something heavy. Choosing the right gear ratio is a key engineering decision.",
+    mission: "Build a gearbox with a hand crank. Make one gear setup that turns the output faster than the input (speed setting) and one that turns it slower but stronger (lifting setting). Measure the rotations and the heaviest load each setting can lift.",
+    criteria: [
+      "The gear train turns smoothly with a hand crank.",
+      "It has a speed setup (output turns more than the input) and a lifting setup (output turns less).",
+      "Gear ratios are calculated from tooth counts and checked by counting rotations.",
+      "Suggested challenge goal: the lifting setup raises at least twice as much load as the speed setup, using the same gentle crank force."
+    ],
+    constraints: [
+      "Use no more than 4 gears at a time.",
+      "Frame no larger than 30 cm × 30 cm.",
+      "The load hangs from a string wound on a spool on the output shaft. The spool size stays the same for every test.",
+      "Turn the crank by hand with a gentle, steady force. Never force a jammed gear."
+    ],
+    materials: [
+      "A set of plastic educational gears with different tooth counts (for example, 10, 20, and 40 teeth), or gears printed on paper and glued to cardboard",
+      "Wooden dowels or pencils to use as axles",
+      "Straws (as bearings, slightly wider than the axles)",
+      "A sturdy cardboard or foam-board frame",
+      "A thread spool or bottle cap for the winding spool",
+      "String (about 1 m)",
+      "A small cup or bag for the load",
+      "Washers or coins as loads (and a kitchen scale)",
+      "Tape and glue",
+      "A paper flag or marker to count rotations",
+      "Stopwatch"
+    ],
+    toolNote: "No gear kit? Print gear outlines with a free online gear-template generator, glue them to corrugated cardboard, and cut carefully. Cardboard gears with large teeth (about 1 cm apart) mesh most reliably.",
+    stem: {
+      science: "When a small gear drives a big one, the big gear turns more slowly but with more turning force (torque). When a big gear drives a small one, the small gear spins faster but with less torque. Energy is not created; it is traded between speed and force, and some is lost to friction.",
+      technology: "Gearboxes are found in bicycles, cars, clocks, mixers, and robots. A car's transmission changes gears so the engine can start the car moving and also cruise at high speed.",
+      engineering: "You will choose which gears to combine, line up axles so teeth mesh without binding, and reduce friction. Good alignment is the difference between a smooth gearbox and one that jams.",
+      math: "Gear ratio = teeth on the driven (output) gear ÷ teeth on the driving (input) gear. You will predict output rotations and check them by counting."
+    },
+    plan: [
+      "Which gear should be on the crank for speed? Which for lifting?",
+      "Predict: if a 10-tooth gear drives a 40-tooth gear, how many times must you turn the crank for the output to turn once?",
+      "How far apart must the axles be so the teeth mesh without binding?",
+      "How will you count the output's rotations accurately?",
+      "Sketch your gearbox from the front, showing each gear's tooth count."
+    ],
+    build: [
+      "Count and label the teeth on each gear.",
+      "Push straw pieces through the frame as bearings. Space the holes so two chosen gears mesh: the distance between axles is about half of each gear's diameter added together.",
+      "Fix the input gear and a crank handle (a bent craft stick or a bottle cap with a dowel handle) on the first axle.",
+      "Fix the output gear and the winding spool on the second axle. Tape a paper flag to the output gear for counting.",
+      "Tie the string to the spool and hang the load cup from it.",
+      "Make both setups: speed (big gear on the crank driving a small gear) and lifting (small gear on the crank driving a big gear)."
+    ],
+    testing: [
+      "Rotation test: turn the crank exactly 5 times. Count the output gear's rotations using the flag. Repeat 3 times for each setup.",
+      "Lifting test: start with an empty cup. Add 2 washers at a time and gently crank until the cup rises 10 cm or the crank becomes too hard to turn with a gentle force.",
+      "Record the heaviest load each setup lifted 10 cm.",
+      "Time how long it takes to lift a 20 g load 10 cm with each setup (5 crank turns per 3 seconds if you can keep a steady pace).",
+      "Do 3 trials of each test for each setup."
+    ],
+    tables: [
+      {
+        title: "Gear ratios and rotations",
+        cols: ["Setup & trial", "Input teeth", "Output teeth", "Gear ratio (output ÷ input)", "Crank turns", "Output turns counted", "Output turns predicted"],
+        rows: stemRows(3, ["Speed", "Lifting"])
+      },
+      {
+        title: "Lifting performance",
+        cols: ["Setup & trial", "Heaviest load lifted 10 cm (g)", "Time to lift 20 g 10 cm (s)"],
+        rows: stemRows(3, ["Speed", "Lifting", "Improved lifting"])
+      }
+    ],
+    math: {
+      intro: "The gear ratio predicts how the gearbox trades speed for force.",
+      steps: [
+        "Gear ratio = output (driven) gear teeth ÷ input (driving) gear teeth.",
+        "Predicted output turns = crank turns ÷ gear ratio.",
+        "A ratio greater than 1 means slower output with more torque (lifting). Less than 1 means faster output (speed).",
+        "For two gear pairs in a row (a compound train), multiply the two ratios.",
+        "Percent difference between counted and predicted turns = |counted − predicted| ÷ predicted × 100."
+      ],
+      frame: "Gear ratio = ___ ÷ ___ = ___.   Predicted output turns = ___ ÷ ___ = ___."
+    },
+    improve: [
+      "Re-drill or re-tape axle holes so gears mesh without binding or slipping.",
+      "Add washers or straw spacers so gears do not rub against the frame.",
+      "Build a compound gear train (two gear pairs) for an even larger lifting ratio.",
+      "Brace the frame so it does not flex under load."
+    ],
+    retest: "After one improvement, repeat the lifting test 3 times and compare the heaviest load and the time with your first lifting setup.",
+    reflection: [
+      "Which setup lifted more? Which was faster? Explain the trade-off.",
+      "How close were your counted rotations to the predictions? What caused any difference?",
+      "Why might a bicycle need both low and high gears?",
+      "What did you change to reduce friction, and did it help?"
+    ],
+    extension: "Use the interactive gear demo above to test other gear pairs, then build a three-gear train with an idler gear in the middle. Does the idler change the ratio or only the direction?",
+    safety: [
+      "Keep fingers, hair, and loose sleeves away from meshing gears.",
+      "An adult cuts dowels and makes holes in thick cardboard.",
+      "Lift only light loads (under 500 g) and keep feet out from under the hanging cup."
+    ],
+    note: "Real gearboxes lose some energy to friction, so the lifting setup will not reach the full ideal advantage. Comparing your measured results to the ideal ratio shows how efficient your gearbox is."
+  },
+
+  {
+    id: "evaporative-cooler",
+    title: "Electricity-Free Refrigerator",
+    difficulty: "Medium",
+    category: "Energy & Systems / Environmental Engineering",
+    themes: ["energy", "earth"],
+    keywords: ["evaporative cooling", "refrigerator", "cooler", "pot-in-pot", "zeer", "evaporation", "terracotta", "clay pot", "sand", "humidity", "temperature", "heat transfer", "thermometer"],
+    challenge: "Engineer a clay-pot cooler that lowers its inside temperature using only water and moving air.",
+    time: { active: "About 2–3 hours", waiting: "About 3–6 hours of observation (or overnight)" },
+    supplies: "2 unglazed clay pots, sand, water, cloth, 2 thermometers",
+    format: "Pairs or teams of 3",
+    adult: "Handling heavy clay pots and plugging holes",
+    problem: "In hot, dry places without dependable electricity, people have long used evaporating water to keep vegetables cooler. When water evaporates from a wet surface, it carries heat energy away. Engineers still study these coolers as low-cost tools for farmers.",
+    mission: "Build a pot-in-pot evaporative cooler, compare its inside temperature with an identical dry control setup, and test ways to improve its cooling, such as better airflow or more wet surface.",
+    criteria: [
+      "The cooler uses no electricity, ice, or chemicals.",
+      "Its inside temperature is compared with a control pot setup that has dry sand.",
+      "Temperature is recorded every 30 minutes for at least 3 hours.",
+      "Suggested challenge goal: the inside of the wet cooler stays at least 3 °C cooler than the control by the end of the test (results depend a lot on humidity)."
+    ],
+    constraints: [
+      "Use unglazed (plain, unpainted) clay or terracotta pots so water can pass through them.",
+      "The control is built exactly the same way, but with dry sand.",
+      "Both setups sit in the same place, with the same sunlight and air movement.",
+      "Use no more than 1.5 L of water per test."
+    ],
+    materials: [
+      "4 unglazed terracotta pots: 2 large (about 25 cm) and 2 small (about 18 cm) that fit inside the large ones with about 2–3 cm of space around",
+      "Clean sand (play sand works)",
+      "Water and a measuring cup",
+      "2 pieces of cotton cloth or towel to cover the inner pots",
+      "Modeling clay or tape to plug the drainage holes",
+      "2 thermometers (digital probe thermometers work best)",
+      "Trays to set the pots on",
+      "A small battery-free hand fan or a shady, breezy spot (optional, for the airflow test)",
+      "A humidity reading from a weather app or a hygrometer (optional)"
+    ],
+    stem: {
+      science: "Evaporation needs energy. When water molecules leave the wet sand and clay as water vapor, they take thermal energy with them, so the pot cools down. Evaporation is faster in dry air and with moving air, and slower when the air is humid.",
+      technology: "Pot-in-pot coolers (sometimes called zeer pots) are used in some hot, dry regions to help vegetables last longer. Evaporative 'swamp coolers' use the same idea to cool buildings.",
+      engineering: "You will decide on sand thickness, how much water to add, how to cover the inner pot, and where to place the cooler for good airflow. You must also design a fair control to prove the cooling comes from evaporation.",
+      math: "You will calculate temperature differences, average cooling, and make temperature-versus-time line graphs."
+    },
+    plan: [
+      "Why do you need a control pot with dry sand?",
+      "Where should the coolers sit: in sun or shade? Indoors or outdoors? Why?",
+      "How will you keep the sand wet during the test without flooding the inner pot?",
+      "How will you place the thermometer so it measures the air inside, not the pot wall?",
+      "Sketch a cross-section of your cooler with labels."
+    ],
+    build: [
+      "Plug the drainage hole of each pot with modeling clay or tape.",
+      "Pour about 3 cm of sand into each large pot. Set a small pot inside so its rim is level with the big pot's rim.",
+      "Fill the space between the pots with sand.",
+      "Wet setup: slowly pour water into the sand until it is damp all the way through but not puddled (about 0.5–1 L). Control setup: leave the sand dry.",
+      "Put a thermometer inside each inner pot and cover each inner pot with a cloth. Dampen the cloth on the wet setup only.",
+      "Place both setups side by side in a shaded spot with some air movement."
+    ],
+    testing: [
+      "Record the starting temperature inside both pots and the room or outdoor air temperature.",
+      "Record all three temperatures every 30 minutes for at least 3 hours.",
+      "Add a little water to the wet sand if it starts to look dry. Record how much water you add.",
+      "Record the humidity at the start and end if you can.",
+      "Repeat the full test on another day (a second trial) in the same spot."
+    ],
+    tables: [
+      {
+        title: "Temperature over time",
+        cols: ["Time", "Air temperature (°C)", "Control inside (°C)", "Wet cooler inside (°C)", "Cooling: control − wet (°C)"],
+        rows: ["Start", "30 min", "60 min", "90 min", "120 min", "150 min", "180 min"]
+      },
+      {
+        title: "Test summary",
+        cols: ["Version & trial", "Humidity (%)", "Water used (mL)", "Final cooling (°C)", "Average cooling (°C)"],
+        rows: stemRows(2)
+      }
+    ],
+    math: {
+      intro: "Comparing to the control shows how much cooling came from evaporation.",
+      steps: [
+        "Cooling = control temperature − wet cooler temperature, at the same time.",
+        "Average cooling = add all cooling values after the start ÷ number of readings.",
+        "Graph time (x-axis) against temperature (y-axis) with three lines: air, control, and wet cooler.",
+        "Improvement = improved average cooling − original average cooling (°C)."
+      ],
+      frame: "Cooling at 180 min = ___ °C − ___ °C = ___ °C."
+    },
+    improve: [
+      "Increase airflow (move to a breezier shady place, or fan the cooler gently for 1 minute every 10 minutes).",
+      "Change the sand thickness or the amount of water.",
+      "Add a wet cloth wrapped around the outside of the big pot for more evaporating surface.",
+      "Add a shade cover so sunlight does not heat the pot."
+    ],
+    retest: "Make one change, then run the 3-hour test again with a new control at the same time. Compare average cooling. Because humidity changes daily, always compare the cooler with a control tested at the same time.",
+    reflection: [
+      "Where did the heat energy go when the cooler got colder?",
+      "How did humidity or airflow seem to affect your results?",
+      "Why was the dry control necessary?",
+      "Why might this cooler work well in some places and poorly in others?"
+    ],
+    extension: "Test the same cooler on a humid day and a dry day (or with a bowl of water evaporating next to it to add humidity) and graph cooling against humidity.",
+    safety: [
+      "Clay pots are heavy and break easily. Lift them with two hands, and have an adult move large pots.",
+      "Wipe up spills right away.",
+      "Do not store food, drinks, medicine, or anything perishable in your cooler. It is not a food-safe refrigerator."
+    ],
+    note: "Evaporative cooling works best in hot, dry air with a breeze, and much less in humid weather. This model is not a substitute for a refrigerator and cannot keep perishable foods safe."
+  },
+
+  {
+    id: "pinhole-camera",
+    title: "Build a Working Pinhole Camera",
+    difficulty: "Medium",
+    category: "Optical Engineering / Technology",
+    themes: ["design", "measure"],
+    keywords: ["pinhole camera", "camera obscura", "optics", "light", "image", "inverted", "aperture", "pinhole", "lens", "tracing paper", "brightness", "sharpness", "box"],
+    challenge: "Construct a lens-free camera that projects a clear, upside-down image onto a tracing-paper screen.",
+    time: { active: "About 2–3 hours", waiting: "None" },
+    supplies: "Cardboard boxes, foil, tracing paper, black paper, tape, a pin",
+    format: "Individual or pairs",
+    adult: "Making pinholes with a sharp pin and cutting box openings",
+    problem: "Every camera, from phone cameras to telescope cameras, forms an image by controlling how light enters a dark box. Before lenses were common, people used a tiny hole in a dark room (a camera obscura) to project images for drawing and studying.",
+    mission: "Build a light-tight viewing box with a pinhole on one end and a tracing-paper screen inside. Test different pinhole sizes and box lengths to make the clearest, brightest image you can.",
+    criteria: [
+      "The camera projects a recognizable image of a bright scene (like a sunny window or a lamp) onto the screen.",
+      "The image is upside down and reversed left to right, as predicted.",
+      "At least 3 pinhole sizes are tested and scored for sharpness and brightness.",
+      "Suggested challenge goal: your improved camera earns a total score of at least 8 out of 10 from 3 different viewers."
+    ],
+    constraints: [
+      "No lenses or electronics.",
+      "Make pinholes in aluminum foil taped over an opening, so you can swap sizes.",
+      "View the same scene, from the same spot, at about the same time of day for every test.",
+      "Never point the camera at the Sun."
+    ],
+    materials: [
+      "A long cardboard box (a shoebox or a tube 30–60 cm long works well)",
+      "A second, slightly smaller box or tube that slides inside the first (optional, for adjustable length)",
+      "Aluminum foil squares (5 cm × 5 cm)",
+      "Tracing paper or wax paper (the screen)",
+      "Black construction paper",
+      "Dark tape (electrical or black duct tape)",
+      "Straight pins or needles of different sizes (adult use), and a sharpened pencil",
+      "Ruler with millimeters",
+      "Scissors and a craft knife (adult only)",
+      "A dark towel or jacket to cover your head while viewing",
+      "A magnifying glass (optional, to measure pinholes)"
+    ],
+    stem: {
+      science: "Light travels in straight lines. Light from the top of an object passes through the pinhole and lands on the bottom of the screen, and light from the left side lands on the right, so the image is inverted. A smaller pinhole makes a sharper but dimmer image; a larger pinhole lets in more light but blurs the image.",
+      technology: "Camera lenses do the same job as a pinhole but gather much more light. The aperture setting on a camera changes the size of the opening, just like your different pinholes.",
+      engineering: "You will design a light-tight box, choose the pinhole size and screen distance, and balance brightness against sharpness.",
+      math: "You will measure aperture diameter and camera length, calculate image size with similar triangles, and score image quality."
+    },
+    plan: [
+      "Where could light leak into your box? How will you block it?",
+      "Predict: which pinhole size will give the sharpest image? The brightest?",
+      "How far should the screen be from the pinhole?",
+      "How will you make your scoring fair when you compare images?",
+      "Sketch the path of two light rays from the top and bottom of a tree, through the pinhole, to the screen."
+    ],
+    build: [
+      "Line the inside of the box with black paper, or paint it with black poster paint and let it dry.",
+      "An adult cuts a 2 cm square window in the center of one end. Tape a foil square over it.",
+      "An adult pokes a tiny hole in the center of the foil with a straight pin.",
+      "Tape tracing paper across the box 20 cm from the pinhole (or across the end of an inner tube that slides) to make the screen.",
+      "Cut a viewing opening at the back end so you can see the screen. Tape all seams with dark tape.",
+      "Make two more foil squares with a larger needle hole and a pencil-point hole (about 1–2 mm)."
+    ],
+    testing: [
+      "Stand inside a room and aim the pinhole at a bright window or an outdoor scene (never at the Sun). Cover your head and the viewing end with the dark towel.",
+      "Let your eyes adjust for 30 seconds. Observe the image on the screen.",
+      "Measure the height of a tall object's image (such as a window frame) in mm.",
+      "Score the image: sharpness 1–5 and brightness 1–5 (use a key: 5 = details like branches are easy to see).",
+      "Have 3 different viewers score each pinhole.",
+      "Swap in each foil square and repeat. Then try a longer or shorter screen distance with the best pinhole."
+    ],
+    tables: [
+      {
+        title: "Pinhole tests",
+        cols: ["Pinhole", "Hole diameter (mm)", "Screen distance (cm)", "Image height (mm)", "Sharpness (1–5)", "Brightness (1–5)", "Total (out of 10)"],
+        rows: ["Small – viewer 1", "Small – viewer 2", "Small – viewer 3", "Medium – viewer 1", "Medium – viewer 2", "Medium – viewer 3", "Large – viewer 1", "Large – viewer 2", "Large – viewer 3", "Improved – viewer 1", "Improved – viewer 2", "Improved – viewer 3"]
+      }
+    ],
+    math: {
+      intro: "Similar triangles connect the object, the pinhole, and the image.",
+      steps: [
+        "Image height ÷ screen distance = object height ÷ object distance.",
+        "So image height = object height × screen distance ÷ object distance (use the same units).",
+        "Average score = sum of the 3 viewers' totals ÷ 3.",
+        "Measure hole size by poking the same pin through graph paper or comparing with a millimeter ruler under a magnifier."
+      ],
+      frame: "Predicted image height = ___ cm × ___ cm ÷ ___ cm = ___ cm."
+    },
+    improve: [
+      "Seal light leaks with more dark tape.",
+      "Make a smoother, rounder pinhole (twist the pin as you push it through foil placed on cardboard).",
+      "Change the screen distance with a sliding inner tube.",
+      "Add a dark hood around the viewing opening."
+    ],
+    retest: "Change one feature, then have the same 3 viewers score the image of the same scene. Compare the average total score with your original camera.",
+    reflection: [
+      "Why is the image upside down? Use a drawing of light rays.",
+      "What happened to sharpness and brightness as the pinhole got bigger?",
+      "How did screen distance change the image size?",
+      "How is your eye like a pinhole camera, and what does its lens add?"
+    ],
+    extension: "Turn your camera into a photograph-making camera by using light-sensitive paper (photo paper or sun-print paper) with a teacher's help, or calculate the best pinhole size for your camera length and test whether it really is sharpest.",
+    safety: [
+      "Never look at the Sun through or with the camera, and never aim it at the Sun.",
+      "An adult makes pinholes and cuts openings. Keep pins in a pin cushion when not in use.",
+      "Stay still while your head is covered, and never walk while viewing."
+    ],
+    note: "Sharpness and brightness scores are opinions, so having several viewers and averaging their scores makes the comparison more trustworthy."
+  },
+
+  {
+    id: "rescue-stretcher",
+    title: "Emergency Rescue Stretcher Challenge",
+    difficulty: "Medium",
+    category: "Human-Centered Design / Structural Engineering",
+    themes: ["design", "structures"],
+    keywords: ["stretcher", "rescue", "litter", "load", "strength", "strength-to-weight", "bending", "deflection", "fabric", "craft sticks", "emergency", "structure", "first responders"],
+    challenge: "Engineer a lightweight model stretcher that carries a weighted toy figure without sagging or tipping.",
+    time: { active: "About 2–3 hours", waiting: "About 30 minutes for glue to dry" },
+    supplies: "Craft sticks, cardboard, fabric, string, tape, a small toy figure, washers",
+    format: "Pairs or teams of 3",
+    adult: "Hot glue (if used)",
+    problem: "Rescue teams carry injured people over rough ground, up stairs, and through narrow spaces. A good stretcher must be strong and stable but also light enough to carry for a long time.",
+    mission: "Build a tabletop model stretcher that two people can lift by its handles while it carries a toy figure plus added weights. Measure how much it bends, find the most load it can carry, and improve its strength-to-weight ratio.",
+    criteria: [
+      "The stretcher is lifted only by its 4 handle ends.",
+      "The toy figure stays secured during a 10-second carry and tilt test.",
+      "The middle sags no more than 2 cm with the test load.",
+      "Suggested challenge goal: supports at least 20 times its own mass while sagging less than 2 cm."
+    ],
+    constraints: [
+      "Stretcher size: 25–30 cm long and 8–10 cm wide (a model about 1/7 scale).",
+      "Materials: up to 20 craft sticks, one 30 cm × 15 cm piece of fabric, string, tape, and cardboard.",
+      "The stretcher must be tested on a model only, never with people or animals.",
+      "Load is added in washers in a cup or bag that sits on the stretcher bed."
+    ],
+    materials: [
+      "Craft sticks (jumbo and regular)",
+      "Corrugated cardboard",
+      "Cotton fabric scraps",
+      "String or yarn",
+      "Masking tape and white glue (hot glue only with an adult)",
+      "A small toy figure (about 10–15 cm)",
+      "Washers or coins (for load) in a small cup or bag",
+      "Two stacks of books the same height (supports for the sag test)",
+      "Ruler with millimeters",
+      "Kitchen scale"
+    ],
+    stem: {
+      science: "The load pushes down on the stretcher bed, which bends and pulls on the side rails. The top of each rail is squeezed (compression) and the bottom is stretched (tension). A low, centered load and a wider base keep the center of mass stable so the stretcher does not tip.",
+      technology: "Real rescue stretchers use aluminum frames, strong fabrics, and straps. Some fold or roll up so they can be carried to the scene.",
+      engineering: "You will design the frame shape, how the bed attaches, and how the figure is secured. Stacking sticks, adding cross braces, and turning sticks on edge can make the frame stiffer without adding much mass.",
+      math: "You will measure sag (deflection), calculate the load-to-mass ratio, and find percent improvement."
+    },
+    plan: [
+      "What shape will the side rails be, and how will you join them?",
+      "Should the bed be fabric (like a sling) or cardboard (like a board)? What are the trade-offs?",
+      "Where will you add cross braces?",
+      "How will you secure the figure so it does not slide during the tilt test?",
+      "Sketch your stretcher from the top and from the side."
+    ],
+    build: [
+      "Make two side rails: glue 2–3 craft sticks end to end with overlapping joints so each rail is about 28 cm long. Let the glue dry.",
+      "Connect the rails with 3–4 cross pieces so the frame is 9 cm wide.",
+      "Wrap the fabric around the rails and tape or glue it, making a bed between them.",
+      "Leave about 3 cm at each end of the rails as handles.",
+      "Add string straps across the bed to hold the figure.",
+      "Weigh the empty stretcher and record its mass."
+    ],
+    testing: [
+      "Sag test: set the stretcher's 4 handles on two book stacks so the middle hangs freely. Measure the bed height in the middle.",
+      "Place the figure and load cup in the middle. Add washers 20 g at a time. Measure the sag after each addition.",
+      "Stop when the sag reaches 2 cm or something starts to fail. Record the heaviest load that kept sag under 2 cm.",
+      "Carry and tilt test: two people lift the stretcher by the handles, walk 2 m, and tilt it about 15° to each side. Record whether the figure stayed secure.",
+      "Do 3 trials of each test, letting the stretcher rest between trials."
+    ],
+    tables: [
+      {
+        title: "Sag test",
+        cols: ["Version & trial", "Stretcher mass (g)", "Max load with sag under 2 cm (g)", "Sag at that load (mm)", "Load-to-mass ratio", "Figure stayed secure? (yes/no)"],
+        rows: stemRows(3)
+      },
+      {
+        title: "Sag at each load (trial 1)",
+        cols: ["Load on bed (g)", "Original sag (mm)", "Improved sag (mm)"],
+        rows: ["0", "20", "40", "60", "80", "100", "120", "140", "160"]
+      }
+    ],
+    math: {
+      intro: "A strong stretcher that is also light has a high load-to-mass ratio.",
+      steps: [
+        "Sag = height of the empty bed − height with load.",
+        "Load-to-mass ratio = maximum load ÷ stretcher mass.",
+        "Percent improvement = (improved ratio − original ratio) ÷ original ratio × 100.",
+        "Graph load (x-axis) against sag (y-axis) for both versions."
+      ],
+      frame: "Load-to-mass ratio = ___ g ÷ ___ g = ___.   Improvement = (___ − ___) ÷ ___ × 100 = ___%."
+    },
+    improve: [
+      "Turn the side rails on edge or double them for stiffness.",
+      "Add diagonal braces under the bed.",
+      "Tighten the fabric so it sags less.",
+      "Remove material that does not carry load to reduce mass."
+    ],
+    retest: "Make one change, weigh the stretcher again, and repeat the sag and carry tests 3 times. Compare the load-to-mass ratio and the sag at the same load.",
+    reflection: [
+      "Where did your stretcher bend or fail first?",
+      "Which change improved the load-to-mass ratio the most?",
+      "Why is a light stretcher important for rescuers?",
+      "What would a full-size stretcher need that your model does not?"
+    ],
+    extension: "Design a folding stretcher that collapses to half its length for carrying, and test whether the folding joint weakens it.",
+    safety: [
+      "This is a tabletop model only. Never test it with people, pets, or other animals.",
+      "Only an adult uses hot glue.",
+      "Keep feet clear when adding weights, and keep loads under 500 g."
+    ],
+    note: "Your model is about 1/7 the size of a real stretcher, but real loads do not scale the same way as size. Real rescue equipment must meet strict safety standards."
+  },
+
+  /* ===================== HARD (8) ===================== */
 
   {
     id: "cardboard-robotic-hand",
@@ -2668,5 +3990,648 @@ const STEM_PROJECTS = [
     ],
     note: "Adding more stages often creates more opportunities for failure. A reliable 5-stage machine shows better engineering than an unreliable 15-stage machine."
   },
+
+  {
+    id: "smart-traffic-control",
+    title: "Smart Traffic Control System",
+    difficulty: "Hard",
+    category: "Robotics & Automation / Computer Science / Civil Engineering",
+    themes: ["robotics", "structures"],
+    keywords: ["traffic light", "traffic", "intersection", "arduino", "microcontroller", "programming", "code", "coding", "LED", "resistor", "breadboard", "sensor", "button", "timing", "city", "civil engineering", "automation"],
+    challenge: "Program a model intersection's traffic lights so cars move safely and wait as little as possible.",
+    time: { active: "About 4–6 hours (over several sessions)", waiting: "None" },
+    supplies: "Arduino Uno (or compatible), 6 LEDs, 220 Ω resistors, breadboard, jumper wires, cardboard, toy cars",
+    format: "Teams of 2–3",
+    demo: "traffic",
+    adult: "Checking the wiring before power is connected; using the computer to upload code",
+    problem: "Traffic engineers program signals so that crossing roads never get green lights at the same time, while keeping drivers from waiting longer than necessary. Some modern signals use sensors to notice waiting cars and change timing automatically.",
+    mission: "Build a model four-way intersection with two sets of traffic lights controlled by a microcontroller. Program a safe light sequence, test how long model cars wait under different traffic patterns, and improve the timing, with optional car detection.",
+    criteria: [
+      "Both directions (North–South and East–West) have working red, yellow, and green lights.",
+      "Crossing directions never show green (or yellow) at the same time, and there is a short all-red pause between changes.",
+      "Waiting time and cars passed per minute are measured for at least 2 timing plans.",
+      "Suggested challenge goal: your improved timing reduces the average waiting time by at least 20% for the same traffic pattern."
+    ],
+    constraints: [
+      "Low-voltage electronics only: the board is powered by a USB cable from a computer or a USB power bank.",
+      "Every LED must have its own resistor (220 Ω–330 Ω).",
+      "Yellow lights stay on for at least 3 seconds (model time).",
+      "Intersection model no larger than 60 cm × 60 cm."
+    ],
+    materials: [
+      "Arduino Uno or a compatible board, with its USB cable",
+      "A computer with the free Arduino IDE (or the online Arduino editor), with teacher permission to install or use it",
+      "Half-size breadboard",
+      "2 red, 2 yellow, and 2 green 5 mm LEDs",
+      "6 resistors, 220 Ω (red-red-brown bands) or 330 Ω (orange-orange-brown)",
+      "Male-to-male jumper wires (about 15)",
+      "1 push button (optional car sensor)",
+      "Cardboard, markers, and tape for the road model",
+      "Straws or craft sticks for light poles",
+      "6–10 small toy cars",
+      "Stopwatch (two if possible)"
+    ],
+    toolNote: "Using a micro:bit instead? Use 3 LEDs per direction on pins P0–P2 and P8, P12, P13 with an edge-connector breakout, and rebuild the same sequence with MakeCode blocks: \"digital write pin\" and \"pause (ms)\".",
+    stem: {
+      science: "A complete loop of wire (a circuit) lets electric current flow from a pin, through a resistor and LED, and back to ground. The resistor limits the current so the LED and the board are not damaged. A button sensor closes a circuit when pressed, which the board reads as LOW or HIGH.",
+      technology: "A microcontroller is a tiny computer that runs one program over and over. Real traffic controllers do the same job and read sensors buried in the road or mounted on poles.",
+      engineering: "You will design the intersection layout, the wiring, the light sequence, and the timing plan. The most important design requirement is safety: conflicting directions must never get green together.",
+      math: "You will calculate cycle length, average waiting time, cars processed per minute, and percent reduction in delay."
+    },
+    plan: [
+      "Draw the intersection from above. Where will each light face?",
+      "Write the full light sequence as a table: which lights are on in each step, and for how long?",
+      "How long should each green be if one road has more traffic than the other?",
+      "How will you add cars at a steady, fair rate during testing?",
+      "Plan your breadboard layout: which pin controls which LED?"
+    ],
+    build: [
+      "Make the road model: draw two crossing roads on cardboard with stop lines. Stand a light pole on one corner for North–South and one for East–West.",
+      "With the board unplugged, place the 6 LEDs on the breadboard. The long leg (+) of each LED connects to a jumper wire from its pin. The short leg (−) connects through a resistor to the ground (GND) rail.",
+      "Wire North–South red, yellow, and green to pins 2, 3, and 4. Wire East–West red, yellow, and green to pins 5, 6, and 7. Connect the breadboard's ground rail to a GND pin on the board.",
+      "Have an adult check the wiring against the wiring diagram before you plug in the USB cable.",
+      "Open the Arduino IDE, choose Tools → Board → Arduino Uno and the correct port, paste the beginner code, and click Upload.",
+      "Watch one full cycle and check it against your sequence table. Mount the LEDs (or run longer wires) so they show on the light poles."
+    ],
+    testing: [
+      "Choose a traffic pattern, for example: add one car to the North–South queue every 4 seconds and one car to the East–West queue every 8 seconds, for 2 minutes.",
+      "A car may cross only on green (and one car per 2 seconds of green). Move cars by hand.",
+      "Using a stopwatch, record each car's waiting time from when it reaches the stop line until it crosses.",
+      "Count how many cars crossed in the 2 minutes.",
+      "Test your first timing plan (equal greens) 2 times.",
+      "Change the timing in the code (for example, longer North–South green), upload, and repeat with the same traffic pattern."
+    ],
+    tables: [
+      {
+        title: "Timing plans",
+        cols: ["Plan", "N–S green (s)", "N–S yellow (s)", "E–W green (s)", "E–W yellow (s)", "All-red (s each)", "Full cycle (s)"],
+        rows: ["Original", "Improved", "Sensor (optional)"]
+      },
+      {
+        title: "Traffic tests (2 minutes each)",
+        cols: ["Plan & trial", "Cars crossed", "Cars per minute", "Total waiting time (s)", "Average wait (s)", "Safety check passed? (yes/no)"],
+        rows: stemRows(2, ["Original", "Improved", "Sensor (optional)"])
+      }
+    ],
+    math: {
+      intro: "These calculations show how efficient each timing plan is.",
+      steps: [
+        "Full cycle = N–S green + N–S yellow + all-red + E–W green + E–W yellow + all-red.",
+        "Cars per minute = cars crossed ÷ 2 (for a 2-minute test).",
+        "Average wait = total waiting time of all cars that crossed ÷ number of cars that crossed.",
+        "Percent reduction in delay = (original average wait − improved average wait) ÷ original average wait × 100.",
+        "Code time is in milliseconds: 1 second = 1000 ms."
+      ],
+      frame: "Full cycle = ___ + ___ + ___ + ___ + ___ + ___ = ___ s.   Reduction = (___ − ___) ÷ ___ × 100 = ___%."
+    },
+    electronics: {
+      intro: "This wiring and code is for an Arduino Uno (or compatible board) programmed in the Arduino IDE. All parts run on 5 volts from the USB cable.",
+      wiring: [
+        ["Pin 2", "North–South RED LED (long leg)", "Short leg → 220 Ω resistor → GND rail"],
+        ["Pin 3", "North–South YELLOW LED (long leg)", "Short leg → 220 Ω resistor → GND rail"],
+        ["Pin 4", "North–South GREEN LED (long leg)", "Short leg → 220 Ω resistor → GND rail"],
+        ["Pin 5", "East–West RED LED (long leg)", "Short leg → 220 Ω resistor → GND rail"],
+        ["Pin 6", "East–West YELLOW LED (long leg)", "Short leg → 220 Ω resistor → GND rail"],
+        ["Pin 7", "East–West GREEN LED (long leg)", "Short leg → 220 Ω resistor → GND rail"],
+        ["Pin 8", "Push button, one leg (optional car sensor)", "Other leg → GND rail. The code turns on the board's built-in pull-up resistor."],
+        ["GND", "Breadboard ground (−) rail", "One wire from any GND pin"]
+      ],
+      code: [
+        {
+          title: "Beginner code: fixed-time traffic lights",
+          level: "Required",
+          explain: [
+            "Part 1 names each pin so the code is easy to read.",
+            "Part 2 holds the timing plan in milliseconds. Change these numbers to test new plans.",
+            "setLights() turns all six lights on or off at once. Its built-in safety check turns everything red if both directions would ever get green or yellow together.",
+            "loop() runs the sequence forever: N–S green, N–S yellow, all red, E–W green, E–W yellow, all red."
+          ],
+          text: [
+            "// Smart Traffic Control System — beginner code",
+            "// Board: Arduino Uno. Two directions: North–South (NS) and East–West (EW).",
+            "",
+            "// ----- Part 1: pin numbers -----",
+            "const int NS_RED = 2;",
+            "const int NS_YELLOW = 3;",
+            "const int NS_GREEN = 4;",
+            "const int EW_RED = 5;",
+            "const int EW_YELLOW = 6;",
+            "const int EW_GREEN = 7;",
+            "",
+            "// ----- Part 2: timing plan (1000 ms = 1 second) -----",
+            "unsigned long nsGreenTime = 10000;",
+            "unsigned long ewGreenTime = 10000;",
+            "const unsigned long YELLOW_TIME = 3000;",
+            "const unsigned long ALL_RED_TIME = 1000;",
+            "",
+            "void setup() {",
+            "  for (int pin = 2; pin <= 7; pin++) {",
+            "    pinMode(pin, OUTPUT);",
+            "  }",
+            "}",
+            "",
+            "// ----- Part 3: set all six lights (1 = on, 0 = off) -----",
+            "void setLights(int nsR, int nsY, int nsG, int ewR, int ewY, int ewG) {",
+            "  // Safety check: crossing roads must never move at the same time.",
+            "  if ((nsG || nsY) && (ewG || ewY)) {",
+            "    nsR = 1; nsY = 0; nsG = 0;",
+            "    ewR = 1; ewY = 0; ewG = 0;",
+            "  }",
+            "  digitalWrite(NS_RED, nsR);",
+            "  digitalWrite(NS_YELLOW, nsY);",
+            "  digitalWrite(NS_GREEN, nsG);",
+            "  digitalWrite(EW_RED, ewR);",
+            "  digitalWrite(EW_YELLOW, ewY);",
+            "  digitalWrite(EW_GREEN, ewG);",
+            "}",
+            "",
+            "// ----- Part 4: the light sequence, repeated forever -----",
+            "void loop() {",
+            "  setLights(0, 0, 1,  1, 0, 0);  // NS green, EW red",
+            "  delay(nsGreenTime);",
+            "  setLights(0, 1, 0,  1, 0, 0);  // NS yellow",
+            "  delay(YELLOW_TIME);",
+            "  setLights(1, 0, 0,  1, 0, 0);  // all red",
+            "  delay(ALL_RED_TIME);",
+            "  setLights(1, 0, 0,  0, 0, 1);  // EW green, NS red",
+            "  delay(ewGreenTime);",
+            "  setLights(1, 0, 0,  0, 1, 0);  // EW yellow",
+            "  delay(YELLOW_TIME);",
+            "  setLights(1, 0, 0,  1, 0, 0);  // all red",
+            "  delay(ALL_RED_TIME);",
+            "}"
+          ]
+        },
+        {
+          title: "Optional advanced code: car-detection button",
+          level: "Optional advanced",
+          explain: [
+            "Replace only the loop() in the beginner code with this version, and add the two new lines at the top.",
+            "North–South stays green until a car waits on East–West (someone presses the button).",
+            "MIN_GREEN makes sure North–South still gets a fair, minimum green time.",
+            "INPUT_PULLUP means the pin reads HIGH normally and LOW while the button is pressed."
+          ],
+          text: [
+            "// Add these two lines near the top, after the other pin numbers:",
+            "const int CAR_SENSOR = 8;",
+            "const unsigned long MIN_GREEN = 5000;",
+            "",
+            "// Add this line inside setup():",
+            "//   pinMode(CAR_SENSOR, INPUT_PULLUP);",
+            "",
+            "void loop() {",
+            "  setLights(0, 0, 1,  1, 0, 0);  // NS green",
+            "  delay(MIN_GREEN);                // guaranteed minimum green",
+            "  // Wait here until a car is detected on East–West",
+            "  while (digitalRead(CAR_SENSOR) == HIGH) {",
+            "    delay(20);",
+            "  }",
+            "  setLights(0, 1, 0,  1, 0, 0);  // NS yellow",
+            "  delay(YELLOW_TIME);",
+            "  setLights(1, 0, 0,  1, 0, 0);  // all red",
+            "  delay(ALL_RED_TIME);",
+            "  setLights(1, 0, 0,  0, 0, 1);  // EW green",
+            "  delay(ewGreenTime);",
+            "  setLights(1, 0, 0,  0, 1, 0);  // EW yellow",
+            "  delay(YELLOW_TIME);",
+            "  setLights(1, 0, 0,  1, 0, 0);  // all red",
+            "  delay(ALL_RED_TIME);",
+            "}"
+          ]
+        }
+      ],
+      troubleshoot: [
+        "An LED never lights: turn it around (the long leg goes toward the pin), and make sure its resistor reaches the ground rail.",
+        "The wrong light turns on: check which pin that LED's wire is in, and compare it with Part 1 of the code.",
+        "Upload fails: check Tools → Board (Arduino Uno) and Tools → Port, and try a different USB cable (some cables only charge).",
+        "\"was not declared in this scope\" error: check spelling and capital letters. NS_GREEN and ns_green are different names in code.",
+        "The button does nothing: make sure the button's legs cross the middle gap of the breadboard and that pinMode(CAR_SENSOR, INPUT_PULLUP) is in setup()."
+      ]
+    },
+    improve: [
+      "Give the busier road a longer green time.",
+      "Shorten the all-red pause slightly (but keep it at least 1 second).",
+      "Add the optional car-detection button so East–West turns green only when a car is waiting.",
+      "Add a pedestrian button and a 'walk' light that only turns on when both directions are red."
+    ],
+    retest: "Change one timing value at a time. Re-upload the code and run the same 2-minute traffic pattern twice. Compare cars per minute and average wait with your original plan, and confirm the safety check never failed.",
+    reflection: [
+      "Which timing plan moved the most cars? Which had the shortest wait? Were they the same?",
+      "Why do real signals include a yellow light and an all-red pause?",
+      "How did car detection change waiting times when one road was empty?",
+      "What other information could a smart traffic light use to make better decisions?"
+    ],
+    extension: "Use the interactive intersection simulator to test timing plans quickly, then compare its prediction with your model's measured results. Next, program a left-turn arrow phase, or link two intersections so a car can catch green lights in a row (a 'green wave').",
+    safety: [
+      "Use only the USB cable or a USB power bank. Never connect anything to a wall outlet or household wiring.",
+      "Unplug the board before changing any wires.",
+      "If anything gets hot, smells like burning, or smokes, unplug it right away and tell an adult.",
+      "Keep drinks and water away from the electronics."
+    ],
+    note: "The on-screen simulator is a simplified model with made-up arrival rates, not real traffic data. Your own measurements from the model intersection are your results."
+  },
+
+  {
+    id: "combination-lock",
+    title: "Mechanical Combination Lock",
+    difficulty: "Hard",
+    category: "Precision Mechanical Engineering / Product Design",
+    themes: ["machines", "design"],
+    keywords: ["combination lock", "lock", "safe", "dial", "disc", "wheel", "notch", "gate", "fence", "latch", "tolerance", "precision", "rotation", "degrees", "combinations", "probability"],
+    challenge: "Engineer a cardboard lock that opens only when three numbered discs are set to the correct combination.",
+    time: { active: "About 4–6 hours (over several sessions)", waiting: "About 1 hour for glue to dry" },
+    supplies: "Cardboard, wooden dowel, washers, craft sticks, rubber bands, a small box",
+    format: "Pairs or teams of 3",
+    adult: "Cutting thick cardboard and drilling or punching holes for the axle",
+    problem: "Combination locks keep lockers, safes, and bike chains closed without keys. Inside, several wheels each have a small notch (a gate). Only when every gate lines up can a metal bar (the fence) drop in and let the lock open. Precise parts are the secret to a lock that opens with the right code and stays shut for the wrong ones.",
+    mission: "Build a model safe with a three-disc combination mechanism. Each numbered disc has a notch. A latch bar rests on the discs and can drop into the notches only when all three line up, allowing the door to open. Test your lock with correct and incorrect combinations, then improve its precision and reliability.",
+    criteria: [
+      "The lock has 3 discs, each numbered 0–9.",
+      "The door opens when the correct combination is set.",
+      "The door stays locked for incorrect combinations, including ones that are off by only one number on one disc.",
+      "Suggested challenge goal: opens in at least 9 of 10 correct tries and rejects at least 18 of 20 incorrect combinations."
+    ],
+    constraints: [
+      "Discs no larger than 8 cm across, on one shared axle.",
+      "No metal locks, keys, or electronic parts.",
+      "Cardboard, craft sticks, dowels, washers, rubber bands, glue, and tape only.",
+      "This is an original educational model, not a tool for opening real locks."
+    ],
+    materials: [
+      "Thick corrugated cardboard and thin cardboard (cereal box)",
+      "A small cardboard box with a lid that can be a hinged door (a shoebox or gift box)",
+      "A wooden dowel or pencil (axle), about 6 mm thick",
+      "Metal washers or cardboard rings (spacers between discs)",
+      "Craft sticks",
+      "Rubber bands",
+      "A compass, protractor, and ruler with millimeters",
+      "White glue and masking tape",
+      "Scissors and a craft knife (adult only)",
+      "Fine-tip marker"
+    ],
+    stem: {
+      science: "The discs turn on an axle (rotational motion). Friction between discs must be low enough to turn easily but high enough that a disc does not drift once set. The latch only moves when every notch is aligned, so the lock depends on precise mechanical alignment.",
+      technology: "Mechanical locks have used wheels and gates for well over a century. Engineers still use the same ideas of tolerance and alignment when designing machine parts that must fit together precisely.",
+      engineering: "The key design decision is tolerance: the notch must be wide enough for the latch to drop in reliably, but not so wide that a disc set one number off still lets it drop. You will also design the door latch and keep the discs from rubbing together.",
+      math: "Each disc has 10 positions, so each number is 360° ÷ 10 = 36° apart. Three discs give 10 × 10 × 10 = 1,000 possible combinations. You will also calculate success and rejection rates."
+    },
+    plan: [
+      "How many degrees apart are the numbers on each disc?",
+      "How wide should each notch be compared with the latch bar?",
+      "How will the latch hold the door closed, and how will it release when it drops?",
+      "How will you keep each disc from turning the others?",
+      "Sketch a cutaway side view showing the discs, the latch bar, and the door."
+    ],
+    build: [
+      "Cut three identical 7 cm cardboard discs (glue 2 layers each for strength). Punch a centered hole for the axle in each disc.",
+      "Use a protractor to mark 10 lines around each disc, 36° apart. Write the numbers 0–9 on the edge.",
+      "Choose a secret combination. Draw a pointer line on the box where the latch will rest on top of the discs. On each disc, an adult cuts a notch 6 mm wide and 8 mm deep in the edge right at your secret number, so that when that number is turned to the pointer, the notch sits directly under the latch.",
+      "Mount the discs on the axle inside the box, with a washer or cardboard ring between each disc so they turn separately. Let a small part of each disc stick out through a slot in the box so you can turn it with a finger.",
+      "Make the latch: glue craft sticks into a bar a little narrower than the notches (about 4 mm). Hinge it so it rests across the tops of all three discs, and add a light rubber band that pulls it down.",
+      "Attach a hook from the latch bar to the door: when the bar drops into all three notches, the hook moves out of the way and the door can open."
+    ],
+    testing: [
+      "Correct-combination test: scramble the discs, then set the correct combination and try to open the door. Repeat 10 times.",
+      "Incorrect-combination test: try 20 wrong combinations. Include 10 'near misses' (one disc off by one number) and 10 random wrong combinations.",
+      "For each try, record whether the door opened.",
+      "Measure how much the latch drops (in mm) when all notches line up.",
+      "Note any problems: discs drifting, rubbing, or the latch sticking."
+    ],
+    tables: [
+      {
+        title: "Lock tests",
+        cols: ["Version", "Correct tries opened (out of 10)", "Opening success rate (%)", "Wrong combinations rejected (out of 20)", "Rejection rate (%)", "Near misses that opened"],
+        rows: ["Original", "Improved"]
+      },
+      {
+        title: "Measurements",
+        cols: ["Version", "Notch width (mm)", "Latch bar width (mm)", "Clearance (mm)", "Latch drop (mm)"],
+        rows: ["Original", "Improved"]
+      }
+    ],
+    math: {
+      intro: "Angles, combinations, and rates describe how your lock works and how well it works.",
+      steps: [
+        "Angle between numbers = 360° ÷ number of positions on a disc.",
+        "Possible combinations = (positions on disc 1) × (positions on disc 2) × (positions on disc 3).",
+        "Opening success rate = correct tries opened ÷ 10 × 100.",
+        "Rejection rate = wrong combinations rejected ÷ 20 × 100.",
+        "Notch arc check: the edge distance between numbers = 3.14 × disc diameter ÷ 10. Your notch must be narrower than this so a one-number miss is rejected."
+      ],
+      frame: "Angle = 360° ÷ ___ = ___°.   Combinations = ___ × ___ × ___ = ___.   Edge distance = 3.14 × ___ cm ÷ 10 = ___ cm."
+    },
+    improve: [
+      "Narrow the notches (or widen the latch) to reject near misses.",
+      "Add friction washers or a light tension band so discs do not drift once set.",
+      "Smooth the latch bar's edge so it drops cleanly into aligned notches.",
+      "Increase the positions per disc from 10 to 12 or 16 and recalculate the combinations."
+    ],
+    retest: "Make one change, then repeat the 10 correct tries and the same 20 wrong combinations. Compare the success rate, rejection rate, and near misses with the original.",
+    reflection: [
+      "Which was harder to achieve: opening reliably or rejecting near misses? Why?",
+      "How did notch width affect your results?",
+      "How does adding one more disc change the number of possible combinations?",
+      "Why do real lock makers need such precise parts?"
+    ],
+    extension: "Redesign your lock so a single dial turns all three discs using drive pins (like a real safe dial), or calculate how long it would take to try every combination at 5 seconds per try.",
+    safety: [
+      "Only an adult uses a craft knife or makes axle holes in thick cardboard.",
+      "Keep washers and small parts away from young children.",
+      "Use your lock only on your own model. Never try to open other people's locks."
+    ],
+    note: "This cardboard lock is a model for learning about precision and tolerance. It is not secure enough to protect anything valuable."
+  },
+
+  {
+    id: "autonomous-navigation-robot",
+    title: "Autonomous Navigation Robot",
+    difficulty: "Hard",
+    category: "Robotics & Automation / Computer Programming",
+    themes: ["robotics", "machines", "energy"],
+    keywords: ["robot", "line follower", "line following", "autonomous", "arduino", "programming", "code", "coding", "sensor", "infrared", "TCRT5000", "motor driver", "L298N", "DC motor", "feedback", "electrical tape", "navigation"],
+    challenge: "Build and program a small robot car that follows a taped line on its own.",
+    time: { active: "About 5–8 hours (over several sessions)", waiting: "None" },
+    supplies: "Arduino Uno, robot car chassis with 2 motors, L298N motor driver, 2 line sensors, AA battery pack, electrical tape",
+    format: "Teams of 2–3",
+    demo: "robot",
+    adult: "Checking all wiring and battery connections before power is turned on; using the computer to upload code",
+    problem: "Warehouse robots, hospital delivery carts, and self-driving vehicles all need to navigate without a person steering. The simplest autonomous robots follow a painted or taped line, constantly checking their sensors and correcting their steering.",
+    mission: "Build a two-wheeled robot car with two downward-facing line sensors. Calibrate the sensors, program the robot to follow a black tape line, test it on straight and curved courses, and improve its speed and reliability.",
+    criteria: [
+      "The robot starts on its own after a 2-second delay and follows the line with no one touching it.",
+      "It completes a course with straight sections and curves.",
+      "Completion time and the number of times it loses the line are recorded.",
+      "Suggested challenge goal: complete the course in at least 4 out of 5 attempts."
+    ],
+    constraints: [
+      "Low-voltage parts only: 4 AA batteries (6 V) for the motors and USB power (or a USB power bank) for the board.",
+      "Use a motor driver between the board and the motors. Never connect motors directly to the board's pins.",
+      "Course: black electrical tape (about 1.9 cm wide) on white poster board, with curves no tighter than a 15 cm radius.",
+      "No remote control. The robot must navigate using its own sensors and code."
+    ],
+    materials: [
+      "Arduino Uno (or compatible) with USB cable",
+      "A computer with the free Arduino IDE (with teacher permission)",
+      "2-wheel robot car chassis kit with 2 DC gear motors (3–6 V \"TT\" motors), wheels, and a caster wheel",
+      "L298N dual motor driver module",
+      "2 TCRT5000 infrared line-tracking sensor modules (with digital output DO)",
+      "4 × AA battery holder with an on/off switch, and 4 AA batteries",
+      "USB power bank (to power the board on the course)",
+      "Male-to-female and male-to-male jumper wires",
+      "Small screwdriver (for the motor-driver terminals and sensor dials)",
+      "Black electrical tape and white poster board (2 sheets)",
+      "Double-sided foam tape or zip ties to mount parts",
+      "Stopwatch and measuring tape"
+    ],
+    toolNote: "Using a different robot kit (such as a micro:bit robot car)? Follow its own wiring guide and use the same two-sensor steering rules shown in the code. The logic is the same on every platform.",
+    stem: {
+      science: "Each sensor shines invisible infrared light at the floor. White surfaces reflect a lot of it back; black tape absorbs most of it. The sensor measures the reflected light and reports 'line' or 'no line.' The robot uses this feedback to correct its steering many times per second.",
+      technology: "The microcontroller reads the sensors and sends speed and direction signals to the motor driver. The motor driver acts like a power switch, using the battery's energy to run the motors, which need more current than the board's pins can provide.",
+      engineering: "You will decide where to mount the sensors, how far apart they are, how fast the robot drives, and how sharply it turns. Faster is not always better: a robot that is too fast can overshoot curves and lose the line.",
+      math: "You will measure the course length and calculate average speed, success rate, error counts, and percent improvement."
+    },
+    plan: [
+      "How far apart should the two sensors be compared with the tape's width?",
+      "How high above the floor should the sensors be? (Check your sensor's guide; often 3–10 mm.)",
+      "What should the robot do when the left sensor sees the line? The right? Both? Neither?",
+      "How will you design a fair course with straight sections and curves?",
+      "Sketch the robot from above, showing the wheels, sensors, board, and batteries."
+    ],
+    build: [
+      "Assemble the chassis, motors, wheels, and caster following the kit's instructions.",
+      "Mount the two sensors at the front, facing down, about 5 mm above the floor and about 2.5–3 cm apart so the tape fits between them.",
+      "Mount the board, motor driver, and battery pack with foam tape. Keep the battery switch OFF.",
+      "Wire everything exactly as shown in the wiring diagram and table: motor driver to pins 5–10, sensors to pins 2 and 3, and all grounds (GND) connected together.",
+      "On the L298N, remove the two small ENA and ENB jumper caps so pins 5 and 6 can control speed.",
+      "Have an adult check every connection, especially the battery's + and − wires, before turning anything on.",
+      "Upload the calibration code first, then the beginner line-following code."
+    ],
+    testing: [
+      "Make Course A: an oval about 1.2 m × 0.8 m. Make Course B: Course A plus one S-curve. Mark a start/finish line with a short crosswise strip of tape.",
+      "Set the robot on the start line, switch on the battery pack, and plug in the power bank. Start the stopwatch when the wheels begin to turn.",
+      "Stop the stopwatch when the robot crosses the finish line (it stops when both sensors see the crosswise tape).",
+      "Count each time the robot loses the line. If it leaves the line completely, record the attempt as incomplete.",
+      "Do 5 attempts on each course.",
+      "Measure the course length along the tape with a measuring tape or string."
+    ],
+    tables: [
+      {
+        title: "Navigation attempts",
+        cols: ["Version, course & attempt", "Completed? (yes/no)", "Time (s)", "Times line was lost", "Average speed (cm/s)"],
+        rows: stemRows(5, ["Original – Course A", "Original – Course B", "Improved – Course A", "Improved – Course B"])
+      },
+      {
+        title: "Settings and sensor calibration",
+        cols: ["Version", "baseSpeed", "turnSpeed", "Sensor gap (cm)", "Left reads on tape", "Left reads on white", "Right reads on tape", "Right reads on white"],
+        rows: ["Original", "Improved"]
+      }
+    ],
+    math: {
+      intro: "These calculations measure how fast and how reliably your robot navigates.",
+      steps: [
+        "Average speed = course length (cm) ÷ completion time (s).",
+        "Success rate = completed attempts ÷ total attempts × 100.",
+        "Average errors = total times the line was lost ÷ number of attempts.",
+        "Percent improvement in time = (original average time − improved average time) ÷ original average time × 100.",
+        "The code's speed values go from 0 (stopped) to 255 (full speed). 140 is about 140 ÷ 255 × 100 ≈ 55% power."
+      ],
+      frame: "Average speed = ___ cm ÷ ___ s = ___ cm/s.   Success rate = ___ ÷ 5 × 100 = ___%."
+    },
+    electronics: {
+      intro: "This wiring and code is for an Arduino Uno, an L298N motor driver, two TT gear motors, and two TCRT5000 line-sensor modules with digital outputs. The motors run on 4 AA batteries (6 V); the board runs on USB power. All grounds must be connected together.",
+      wiring: [
+        ["Pin 5", "L298N ENA", "Left motor speed (remove the ENA jumper cap)"],
+        ["Pin 7", "L298N IN1", "Left motor direction"],
+        ["Pin 8", "L298N IN2", "Left motor direction"],
+        ["Pin 9", "L298N IN3", "Right motor direction"],
+        ["Pin 10", "L298N IN4", "Right motor direction"],
+        ["Pin 6", "L298N ENB", "Right motor speed (remove the ENB jumper cap)"],
+        ["Pin 2", "Left sensor DO", "Left sensor VCC → 5V, GND → GND"],
+        ["Pin 3", "Right sensor DO", "Right sensor VCC → 5V, GND → GND"],
+        ["GND", "L298N GND terminal", "Also connect the battery pack's − (black) wire here"],
+        ["—", "L298N +12V terminal", "Battery pack + (red) wire, 4 × AA = 6 V. Leave the 5V-enable jumper in place but do not use the L298N's 5V terminal."],
+        ["—", "L298N OUT1 and OUT2", "Left motor's two wires"],
+        ["—", "L298N OUT3 and OUT4", "Right motor's two wires"]
+      ],
+      code: [
+        {
+          title: "Step 1: Sensor calibration code",
+          level: "Required",
+          explain: [
+            "Upload this first, then open Tools → Serial Monitor (set to 9600 baud).",
+            "Hold the robot so the sensors are over white board, then over the black tape. Record what each sensor prints.",
+            "Turn the small dial on each sensor module with a screwdriver until its little light turns on over white and off over the tape (or the reverse), switching clearly at the tape's edge.",
+            "Most TCRT5000 modules print 1 over black tape and 0 over white. If yours print the opposite, change ON_LINE to LOW in the line-following code."
+          ],
+          text: [
+            "// Calibration: shows what each line sensor reads",
+            "const int LEFT_SENSOR = 2;",
+            "const int RIGHT_SENSOR = 3;",
+            "",
+            "void setup() {",
+            "  pinMode(LEFT_SENSOR, INPUT);",
+            "  pinMode(RIGHT_SENSOR, INPUT);",
+            "  Serial.begin(9600);",
+            "}",
+            "",
+            "void loop() {",
+            "  Serial.print(\"Left: \");",
+            "  Serial.print(digitalRead(LEFT_SENSOR));",
+            "  Serial.print(\"   Right: \");",
+            "  Serial.println(digitalRead(RIGHT_SENSOR));",
+            "  delay(200);",
+            "}"
+          ]
+        },
+        {
+          title: "Step 2: Beginner line-following code",
+          level: "Required",
+          explain: [
+            "Part 1 names the pins. Part 2 holds the settings you will change while improving the robot.",
+            "drive() sets both motors to go forward at the speeds you give it.",
+            "loop() reads both sensors about 100 times per second and chooses one of four actions: straight, steer left, steer right, or stop at the finish line.",
+            "To steer left, the left wheel slows down while the right wheel keeps going, so the robot curves back toward the line."
+          ],
+          text: [
+            "// Autonomous Navigation Robot — beginner line follower",
+            "// Board: Arduino Uno + L298N motor driver + 2 TCRT5000 sensors",
+            "",
+            "// ----- Part 1: pin numbers -----",
+            "const int ENA = 5;   // left motor speed",
+            "const int IN1 = 7;   // left motor direction",
+            "const int IN2 = 8;",
+            "const int IN3 = 9;   // right motor direction",
+            "const int IN4 = 10;",
+            "const int ENB = 6;   // right motor speed",
+            "const int LEFT_SENSOR = 2;",
+            "const int RIGHT_SENSOR = 3;",
+            "",
+            "// ----- Part 2: settings to test and improve -----",
+            "int baseSpeed = 140;       // 0-255: speed on straight sections",
+            "int turnSpeed = 50;        // 0-255: inside wheel's speed while steering",
+            "const int ON_LINE = HIGH;  // what a sensor reads over black tape",
+            "",
+            "void setup() {",
+            "  pinMode(ENA, OUTPUT);  pinMode(ENB, OUTPUT);",
+            "  pinMode(IN1, OUTPUT);  pinMode(IN2, OUTPUT);",
+            "  pinMode(IN3, OUTPUT);  pinMode(IN4, OUTPUT);",
+            "  pinMode(LEFT_SENSOR, INPUT);",
+            "  pinMode(RIGHT_SENSOR, INPUT);",
+            "  delay(2000);  // 2 seconds to set the robot down",
+            "}",
+            "",
+            "// ----- Part 3: motor helpers -----",
+            "void drive(int leftSpeed, int rightSpeed) {",
+            "  digitalWrite(IN1, HIGH);  digitalWrite(IN2, LOW);   // left forward",
+            "  digitalWrite(IN3, HIGH);  digitalWrite(IN4, LOW);   // right forward",
+            "  analogWrite(ENA, leftSpeed);",
+            "  analogWrite(ENB, rightSpeed);",
+            "}",
+            "",
+            "void stopMotors() {",
+            "  analogWrite(ENA, 0);",
+            "  analogWrite(ENB, 0);",
+            "}",
+            "",
+            "// ----- Part 4: read sensors and steer, over and over -----",
+            "void loop() {",
+            "  bool leftOnLine = digitalRead(LEFT_SENSOR) == ON_LINE;",
+            "  bool rightOnLine = digitalRead(RIGHT_SENSOR) == ON_LINE;",
+            "",
+            "  if (!leftOnLine && !rightOnLine) {",
+            "    drive(baseSpeed, baseSpeed);   // line is between sensors: go straight",
+            "  } else if (leftOnLine && !rightOnLine) {",
+            "    drive(turnSpeed, baseSpeed);   // line drifted left: steer left",
+            "  } else if (!leftOnLine && rightOnLine) {",
+            "    drive(baseSpeed, turnSpeed);   // line drifted right: steer right",
+            "  } else {",
+            "    stopMotors();                  // both see tape: finish line",
+            "    while (true) { }               // stay stopped until reset",
+            "  }",
+            "  delay(10);",
+            "}"
+          ]
+        },
+        {
+          title: "Optional advanced: remember the last turn",
+          level: "Optional advanced",
+          explain: [
+            "Sometimes a fast robot overshoots a curve and neither sensor sees the line. The beginner code then drives straight and gets lost.",
+            "This version remembers which way it last steered. If the line disappears, it turns in place that way to search for it.",
+            "Replace Part 4 of the beginner code with this version. Keep Parts 1–3. The finish-line stop works the same way."
+          ],
+          text: [
+            "int lastTurn = 0;  // -1 = last steered left, 1 = last steered right, 0 = straight",
+            "",
+            "void spinSearch(int direction) {",
+            "  if (direction < 0) {   // left wheel backward, right forward",
+            "    digitalWrite(IN1, LOW);   digitalWrite(IN2, HIGH);",
+            "    digitalWrite(IN3, HIGH);  digitalWrite(IN4, LOW);",
+            "  } else {               // left forward, right backward",
+            "    digitalWrite(IN1, HIGH);  digitalWrite(IN2, LOW);",
+            "    digitalWrite(IN3, LOW);   digitalWrite(IN4, HIGH);",
+            "  }",
+            "  analogWrite(ENA, turnSpeed + 40);",
+            "  analogWrite(ENB, turnSpeed + 40);",
+            "}",
+            "",
+            "void loop() {",
+            "  bool leftOnLine = digitalRead(LEFT_SENSOR) == ON_LINE;",
+            "  bool rightOnLine = digitalRead(RIGHT_SENSOR) == ON_LINE;",
+            "",
+            "  if (leftOnLine && rightOnLine) {",
+            "    stopMotors();",
+            "    while (true) { }",
+            "  } else if (leftOnLine) {",
+            "    drive(turnSpeed, baseSpeed);",
+            "    lastTurn = -1;",
+            "  } else if (rightOnLine) {",
+            "    drive(baseSpeed, turnSpeed);",
+            "    lastTurn = 1;",
+            "  } else if (lastTurn != 0) {",
+            "    spinSearch(lastTurn);           // line lost: search the way we last turned",
+            "    delay(30);",
+            "    drive(baseSpeed, baseSpeed);    // nudge forward, then check again",
+            "    delay(20);",
+            "  } else {",
+            "    drive(baseSpeed, baseSpeed);",
+            "  }",
+            "  delay(10);",
+            "}"
+          ]
+        }
+      ],
+      troubleshoot: [
+        "A wheel spins backward: switch off the batteries, then swap that motor's two wires at the L298N's OUT terminals.",
+        "The robot turns the wrong way at curves: the left and right sensor wires are swapped. Switch the wires on pins 2 and 3.",
+        "The robot drives straight off the line: check the calibration. The sensors must clearly read differently over tape and over white. Lower the sensors or adjust their dials.",
+        "The robot wiggles or overshoots curves: lower baseSpeed, or raise turnSpeed a little so turns are gentler.",
+        "The motors do not move but the board is on: make sure the battery switch is on, the ENA/ENB jumper caps are removed and wires are on pins 5 and 6, and the battery − wire and the board's GND both go to the L298N's GND terminal.",
+        "The robot slows down over time: the batteries are getting weak. Use fresh AA batteries for every testing session so trials are fair."
+      ]
+    },
+    improve: [
+      "Change baseSpeed in steps of 20 and find the fastest speed that still completes the course reliably.",
+      "Change turnSpeed to make steering corrections gentler or sharper.",
+      "Move the sensors farther forward or change the gap between them.",
+      "Add the optional 'remember the last turn' code."
+    ],
+    retest: "Change one setting or feature at a time, upload the code, and run 5 more attempts on each course with fresh batteries. Compare success rate, average time, and errors with your original.",
+    reflection: [
+      "What was the trade-off between speed and reliability for your robot?",
+      "How does the robot use feedback to stay on the line?",
+      "Which problem was hardest to fix: wiring, sensors, or code? How did you solve it?",
+      "What would a real delivery robot need that yours does not have?"
+    ],
+    extension: "Try the interactive line-following simulator to predict how speed and steering affect reliability, then test the same settings on your robot. For a bigger challenge, add a third sensor in the middle or use the sensors' analog outputs to steer smoothly in proportion to how far the line has drifted.",
+    safety: [
+      "Use only AA batteries in a holder with a switch, and USB power for the board. Never connect anything to a wall outlet.",
+      "Switch the batteries off and unplug USB before changing any wires.",
+      "Never connect the battery's + and − wires directly together. If wires or parts get hot, switch off right away and tell an adult.",
+      "Keep fingers and hair away from spinning wheels, and test the robot on the floor or a large table with edges blocked.",
+      "Remove batteries when you are done, and recycle used batteries properly."
+    ],
+    note: "The on-screen simulator is a simplified model of a two-sensor robot, not real measurements. Your own robot's results depend on its motors, batteries, floor, and lighting, so test it yourself."
+  }
 
 ];

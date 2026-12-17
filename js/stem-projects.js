@@ -4,7 +4,8 @@
    2. Project cards with search and filters (they all work together).
    3. Full project details in a pop-up window.
    4. Printing one project, the design guide, or the sheets.
-   The projects themselves live in js/stem-projects-data.js.
+   The projects themselves live in js/stem-projects-data.js, their
+   drawings in js/stem-art.js, and the "try it" demos in js/stem-demos.js.
    Styles reuse the Science Project Center's pc-/pd- classes.
    Nothing here saves or sends any student information.
    ========================================================= */
@@ -22,6 +23,10 @@
   function levelLabel(level) {
     return '<span class="level-label ' + level.toLowerCase() + '"><span class="stars" aria-hidden="true">' +
       LEVELS[level] + "</span> " + level + "</span>";
+  }
+  // The animated drawing for a project (from js/stem-art.js), if it has one
+  function art(p) {
+    return typeof stemArt === "function" ? stemArt(p.id) : "";
   }
   function adultBadge(p) {
     return p.adult ? '<span class="st-adult"><span aria-hidden="true">🧑‍🏫</span> Adult help</span>' : "";
@@ -55,6 +60,16 @@
       history.replaceState(null, "", "#" + panels[next].id);
     });
   });
+
+  /* ---------- Counts at the top come from the project list, so they stay correct ---------- */
+  (function () {
+    const n = { Easy: 0, Medium: 0, Hard: 0 };
+    STEM_PROJECTS.forEach(function (p) { n[p.difficulty] += 1; });
+    const set = function (id, text) { const e = document.getElementById(id); if (e) e.textContent = text; };
+    set("st-total", STEM_PROJECTS.length);
+    set("st-levels", n.Easy + " Easy • " + n.Medium + " Medium • " + n.Hard + " Hard");
+    set("st-tab-count", "Browse " + STEM_PROJECTS.length + " challenges");
+  })();
 
   /* ---------- 2. Project cards, search, and filters ---------- */
   const grid = document.getElementById("pc-grid");
@@ -92,6 +107,7 @@
           '<span class="pc-card-icon" aria-hidden="true">' + theme.icon + "</span>" +
           '<span class="st-card-badges">' + levelLabel(p.difficulty) + adultBadge(p) + "</span>" +
         "</div>" +
+        (art(p) ? '<div class="pc-art">' + art(p) + "</div>" : "") +
         '<p class="st-num">Project ' + (i + 1) + "</p>" +
         '<h3 id="card-' + esc(p.id) + '">' + esc(p.title) + "</h3>" +
         '<p class="pc-cat"><span class="sr-only">Category: </span>' + esc(p.category) + "</p>" +
@@ -151,6 +167,17 @@
   const content = document.getElementById("pd-content");
   let openProject = null;
   let opener = null;
+  let demo = null; // the running "try it" demo, so it can be stopped
+
+  function startDemo() {
+    const hostEl = content.querySelector(".st-demo-host");
+    if (!hostEl || typeof STEM_DEMOS === "undefined" || !STEM_DEMOS[hostEl.dataset.demo]) return;
+    demo = STEM_DEMOS[hostEl.dataset.demo](hostEl);
+  }
+  function stopDemo() {
+    if (demo) demo.stop();
+    demo = null;
+  }
 
   function list(items, tag, cls) {
     return "<" + (tag || "ul") + (cls ? ' class="' + cls + '"' : "") + ">" +
@@ -160,6 +187,30 @@
     return '<ol class="steps">' + items.map(function (s) { return "<li><span>" + esc(s) + "</span></li>"; }).join("") + "</ol>";
   }
   function head(n, text) { return '<h3><span class="pd-num">' + n + "</span> " + text + "</h3>"; }
+
+  // Wiring table, wiring diagram, sample code, and troubleshooting (coding projects only)
+  function electronicsHTML(p, h) {
+    const e = p.electronics;
+    return (
+      '<section class="st-electronics">' + h("Wiring &amp; sample code") +
+        "<p>" + esc(e.intro) + "</p>" +
+        (typeof stemWiring === "function" ? stemWiring(p.id) : "") +
+        '<div class="pd-table-wrap"><table class="pd-table st-wiring-table"><caption>Wiring table</caption>' +
+          '<thead><tr><th scope="col">Board pin</th><th scope="col">Connects to</th><th scope="col">Notes</th></tr></thead><tbody>' +
+          e.wiring.map(function (w) { return '<tr><th scope="row">' + esc(w[0]) + "</th><td>" + esc(w[1]) + "</td><td>" + esc(w[2]) + "</td></tr>"; }).join("") +
+        "</tbody></table></div>" +
+        e.code.map(function (c) {
+          return '<div class="st-code-block">' +
+            '<p class="st-code-title"><span class="st-code-level' + (c.level === "Required" ? "" : " optional") + '">' + esc(c.level) + "</span> " + esc(c.title) + "</p>" +
+            list(c.explain) +
+            '<pre class="st-code" tabindex="0"><code>' + esc(c.text.join("\n")) + "</code></pre>" +
+            '<button type="button" class="btn ghost small st-copy">Copy code</button>' +
+          "</div>";
+        }).join("") +
+        "<h4>Troubleshooting</h4>" + list(e.troubleshoot) +
+      "</section>"
+    );
+  }
 
   function dataTable(t) {
     return (
@@ -183,8 +234,10 @@
   ];
 
   // Builds the full write-up for one project (used on screen and when printing)
-  function detailsHTML(p) {
+  function detailsHTML(p, forPrint) {
     const theme = themeOf(p);
+    let n = 0;
+    function h(text) { n += 1; return head(n, text); } // numbers the sections in order
     return (
       '<header class="pd-head">' +
         '<p class="pd-kicker"><span aria-hidden="true">' + theme.icon + "</span> " + esc(p.category) + "</p>" +
@@ -199,20 +252,22 @@
         "</ul>" +
       "</header>" +
 
-      '<section class="pd-question">' + head(1, "The problem") + "<p>" + esc(p.problem) + "</p></section>" +
+      (art(p) ? '<figure class="pd-art">' + art(p) + "<figcaption>A drawing of one way to build and test this project. Yours may look different.</figcaption></figure>" : "") +
 
-      "<section>" + head(2, "Your mission") + "<p>" + esc(p.mission) + "</p></section>" +
+      '<section class="pd-question">' + h("The problem") + "<p>" + esc(p.problem) + "</p></section>" +
+
+      "<section>" + h("Your mission") + "<p>" + esc(p.mission) + "</p></section>" +
 
       '<div class="pd-two">' +
-        "<section>" + head(3, "Success criteria") + list(p.criteria, "ul", "checklist") +
+        "<section>" + h("Success criteria") + list(p.criteria, "ul", "checklist") +
           '<p class="pd-small">Any target number is a <strong>suggested challenge goal</strong>, not a guaranteed result or an official grading requirement. Your teacher may set different goals.</p></section>' +
-        "<section>" + head(4, "Constraints") + list(p.constraints) + "</section>" +
+        "<section>" + h("Constraints") + list(p.constraints) + "</section>" +
       "</div>" +
 
-      "<section>" + head(5, "Materials") + list(p.materials) +
+      "<section>" + h("Materials") + list(p.materials) +
         (p.toolNote ? '<p class="pd-small"><strong>Special tool?</strong> ' + esc(p.toolNote) + "</p>" : "") + "</section>" +
 
-      '<section class="st-connect">' + head(6, "How STEM connects") +
+      '<section class="st-connect">' + h("How STEM connects") +
         '<div class="st-connect-grid">' +
           AREAS.map(function (a) {
             return '<div class="st-area ' + a[1] + '"><span class="st-letter" aria-hidden="true">' + a[2] + "</span><div><strong>" + a[3] + "</strong><p>" + esc(p.stem[a[0]]) + "</p></div></div>";
@@ -220,34 +275,38 @@
         "</div>" +
       "</section>" +
 
-      "<section>" + head(7, "Plan first") + list(p.plan) +
+      "<section>" + h("Plan first") + list(p.plan) +
         '<p class="pd-small">Sketch at least two ideas on the <a href="#sheets">design-sketch page</a> before you build.</p></section>' +
 
-      "<section>" + head(8, "Starter build") +
+      "<section>" + h("Starter build") +
         '<p class="pd-small">This is one workable starting design. You decide how to change and improve it.</p>' + steps(p.build) + "</section>" +
 
-      "<section>" + head(9, "Testing procedure") + steps(p.testing) + "</section>" +
+      (p.electronics ? electronicsHTML(p, h) : "") +
 
-      '<section class="pd-data">' + head(10, "Data table") +
+      "<section>" + h("Testing procedure") + steps(p.testing) + "</section>" +
+
+      '<section class="pd-data">' + h("Data table") +
         '<p class="pd-small">Fill in the blank boxes as you test. Always include units.</p>' +
         p.tables.map(dataTable).join("") +
       "</section>" +
 
-      '<section class="st-math">' + head(11, "Math connection") +
+      '<section class="st-math">' + h("Math connection") +
         "<p>" + esc(p.math.intro) + "</p>" +
         list(p.math.steps, "ol") +
         (p.math.frame ? '<p class="m-frame"><span class="m-frame-label">Use your numbers</span>' + esc(p.math.frame) + "</p>" : "") +
       "</section>" +
 
-      "<section>" + head(12, "Improve it") + "<p>Choose one change to investigate. Try to change one main feature at a time.</p>" + list(p.improve) + "</section>" +
+      (p.demo && !forPrint ? '<section class="st-demo-section">' + h("Try it on screen") + '<div class="st-demo-host" data-demo="' + esc(p.demo) + '"></div></section>' : "") +
 
-      "<section>" + head(13, "Retest") + "<p>" + esc(p.retest) + "</p></section>" +
+      "<section>" + h("Improve it") + "<p>Choose one change to investigate. Try to change one main feature at a time.</p>" + list(p.improve) + "</section>" +
 
-      "<section>" + head(14, "Reflection questions") + list(p.reflection, "ol") + "</section>" +
+      "<section>" + h("Retest") + "<p>" + esc(p.retest) + "</p></section>" +
 
-      '<section class="pd-extension">' + head(15, "Optional advanced extension") + "<p>" + esc(p.extension) + "</p></section>" +
+      "<section>" + h("Reflection questions") + list(p.reflection, "ol") + "</section>" +
 
-      '<section class="pd-safety">' + head(16, "Safety") + list(p.safety) +
+      '<section class="pd-extension">' + h("Optional advanced extension") + "<p>" + esc(p.extension) + "</p></section>" +
+
+      '<section class="pd-safety">' + h("Safety") + list(p.safety) +
         '<p class="pd-small">Get teacher approval before you begin, and follow the STEM Project Safety rules for every project.</p></section>' +
 
       (p.note ? '<section class="pd-note"><h3>💡 Good to know</h3><p>' + esc(p.note) + "</p></section>" : "")
@@ -259,7 +318,9 @@
     if (!p) return;
     openProject = p;
     opener = trigger || null;
+    stopDemo();
     content.innerHTML = detailsHTML(p);
+    startDemo();
     if (!dialog.open) dialog.showModal();
     content.scrollTop = 0;
     dialog.scrollTop = 0;
@@ -269,6 +330,7 @@
   }
 
   dialog.addEventListener("close", function () {
+    stopDemo();
     document.body.classList.remove("dialog-open");
     if (location.hash.indexOf("#project-") === 0) history.replaceState(null, "", "#projects");
     // Put keyboard focus back on the button that opened it
@@ -279,6 +341,15 @@
   document.getElementById("pd-close").addEventListener("click", function () { dialog.close(); });
   // Clicking the dark area outside the window closes it
   dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+  // "Copy code" buttons under the sample code
+  content.addEventListener("click", function (e) {
+    const btn = e.target.closest(".st-copy");
+    if (!btn) return;
+    const code = btn.previousElementSibling.textContent;
+    const done = function () { btn.textContent = "Copied!"; setTimeout(function () { btn.textContent = "Copy code"; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () { btn.textContent = "Select the code and copy it"; });
+    else btn.textContent = "Select the code and copy it";
+  });
   // The "design-sketch page" link inside a project jumps to the Sheets tab
   content.addEventListener("click", function (e) {
     const link = e.target.closest('a[href="#sheets"]');
@@ -321,7 +392,7 @@
   }
 
   document.getElementById("pd-print").addEventListener("click", function () {
-    if (openProject) printOnly('<article class="print-project">' + detailsHTML(openProject).replace('id="pd-title"', "") + "</article>");
+    if (openProject) printOnly('<article class="print-project">' + detailsHTML(openProject, true).replace('id="pd-title"', "") + "</article>");
   });
 
   document.getElementById("print-guide").addEventListener("click", function () {
