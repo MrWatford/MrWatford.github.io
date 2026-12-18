@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daredevil | Mr. Watford's Arcade</title>
+<meta name="description" content="Daredevil: an original minimalist trap platformer. Expect the unexpected. Progress saves on your own device.">
+<meta name="theme-color" content="#2b3a4e">
+<link rel="stylesheet" href="css/daredevil.css">
+</head>
+<body class="booting">
+<div id="stage">
+  <div id="frame">
+    <canvas id="view" aria-label="Daredevil game room" role="img"></canvas>
+
+    <!-- In-game HUD (sits in the room's top border) -->
+    <div id="hud" hidden>
+      <div class="hud-left"><span id="hud-level">1-01</span><span id="hud-name">Hello, Jump</span></div>
+      <div class="hud-mid"><span id="hud-attempt">Attempt 1</span><span id="hud-practice" class="chip alt" hidden>Practice · slow</span><button id="hud-hint" class="chip" hidden>Hint <kbd>H</kbd></button></div>
+      <div class="hud-right">
+        <button id="hud-restart" class="icon" aria-label="Restart room (R)" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+        <button id="hud-pause" class="icon" aria-label="Pause (Esc)" title="Pause (Esc)"><svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      </div>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+    <div id="hintbox" hidden></div>
+
+    <!-- Touch controls -->
+    <div id="touch" hidden>
+      <div class="tpad left"><button data-k="left" aria-label="Move left">◀</button><button data-k="right" aria-label="Move right">▶</button></div>
+      <div class="tpad right"><button data-k="jump" class="jump" aria-label="Jump">JUMP</button></div>
+    </div>
+
+    <!-- Screens -->
+    <section id="s-title" class="screen">
+      <div class="title-wrap">
+        <h1 class="wordmark" aria-label="Daredevil"><span>DARE</span><span>DEVIL</span></h1>
+        <p class="tagline">Expect the unexpected.</p>
+        <nav class="menu" aria-label="Main menu">
+          <button class="btn primary" data-go="play">Play</button>
+          <button class="btn" data-go="worlds">Worlds</button>
+          <button class="btn" data-go="modes">Modes</button>
+          <button class="btn" data-go="cosmetics">Cosmetics</button>
+          <button class="btn" data-go="achievements">Achievements</button>
+          <button class="btn" data-go="creator">Level Creator</button>
+          <button class="btn" data-go="settings">Settings</button>
+          <a class="btn ghost" href="../../../arcade/index.html">Return to Arcade</a>
+        </nav>
+        <p class="build-note">Preview build · Worlds 1–3 of 10 playable · all modes</p>
+      </div>
+    </section>
+
+    <section id="s-worlds" class="screen">
+      <div class="panel wide">
+        <header class="phead"><h2>Worlds</h2><button class="btn small" data-go="title">Back</button></header>
+        <div id="world-tabs" class="world-tabs" role="tablist"></div>
+        <div id="level-grid" class="level-grid"></div>
+        <p id="world-note" class="note"></p>
+      </div>
+    </section>
+
+    <section id="s-info" class="screen">
+      <div class="panel">
+        <header class="phead"><h2 id="info-title">Modes</h2><button class="btn small" data-go="title">Back</button></header>
+        <div id="info-body"></div>
+      </div>
+    </section>
+
+    <section id="s-modes" class="screen">
+      <div class="panel wide">
+        <header class="phead"><h2>Modes</h2><button class="btn small" data-go="title">Back</button></header>
+        <div id="mode-grid" class="mode-grid"></div>
+        <p class="note">Modes reuse the rooms of Worlds 1–3 and keep their own records. They never change your campaign progress.</p>
+      </div>
+    </section>
+
+    <section id="s-mode" class="screen">
+      <div class="panel wide">
+        <header class="phead"><h2 id="md-title">Mode</h2><button class="btn small" id="md-back">Back</button></header>
+        <div id="md-body"></div>
+      </div>
+    </section>
+
+    <section id="s-results" class="screen dim">
+      <div class="panel results">
+        <p class="kicker" id="rs-kicker"></p>
+        <h2 id="rs-title"></h2>
+        <dl class="stats" id="rs-stats"></dl>
+        <div id="rs-extra"></div>
+        <p class="note" id="rs-note"></p>
+        <div class="menu row" id="rs-buttons"></div>
+      </div>
+    </section>
+
+    <section id="s-creator" class="screen">
+      <div class="panel wide">
+        <header class="phead"><h2>Level Creator</h2><button class="btn small" data-go="title">Back</button></header>
+        <div class="menu row cr-top"><button class="btn small" id="cr-import">Import a room…</button><button class="btn small" id="cr-tutorial">Tutorial</button></div>
+        <h3 class="md-sub">Your rooms</h3>
+        <div id="cr-list" class="cr-list"></div>
+        <h3 class="md-sub">Start a new room</h3>
+        <div id="cr-templates" class="mode-grid"></div>
+        <p class="note">Rooms are saved in this browser only. Templates are starting points, not campaign rooms. To share a room, copy its level code; nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <section id="s-editor" class="screen editor" aria-label="Level editor">
+      <div class="ed-top">
+        <input id="ed-name" maxlength="40" aria-label="Room name" spellcheck="false">
+        <select id="ed-theme" aria-label="Theme"></select>
+        <select id="ed-width" aria-label="Room width"></select>
+        <select id="ed-grid" aria-label="Grid snap"><option value="10">Snap 10</option><option value="20">Snap 20</option><option value="40">Snap 40</option></select>
+        <button id="ed-undo" class="btn small" title="Undo (Ctrl/Cmd+Z)">Undo</button><button id="ed-redo" class="btn small" title="Redo (Ctrl/Cmd+Shift+Z)">Redo</button>
+        <span id="ed-status" role="status"></span>
+        <button id="ed-test" class="btn small primary" title="Play this room (T)">Test</button><button id="ed-save" class="btn small" title="Save (Ctrl/Cmd+S)">Save</button><button id="ed-share" class="btn small">Share</button><button id="ed-help" class="btn small" aria-label="Tutorial">?</button><button id="ed-close" class="btn small">Close</button>
+      </div>
+      <div class="ed-body">
+        <div id="ed-palette" class="ed-palette" role="toolbar" aria-label="Tools"></div>
+        <div class="ed-stage">
+          <canvas id="ed-canvas" tabindex="0" aria-label="Room being edited. Use the tools to place objects; with something selected, arrow keys move it and Delete removes it."></canvas>
+          <input type="range" id="ed-scroll" min="0" value="0" aria-label="Scroll along the room" hidden>
+          <div id="ed-tut" class="ed-tut" hidden role="dialog" aria-label="Tutorial"></div>
+        </div>
+        <div class="ed-side"><div id="ed-tabs" class="world-tabs" role="tablist"></div><div id="ed-inspector" class="ed-inspector"></div></div>
+      </div>
+    </section>
+
+    <section id="s-edcode" class="screen dim">
+      <div class="panel">
+        <h2 id="ec-title">Level code</h2>
+        <p class="note" id="ec-note"></p>
+        <textarea id="ec-text" rows="6" spellcheck="false" aria-label="Level code"></textarea>
+        <p class="note" id="ec-msg" role="status"></p>
+        <div class="menu row"><button class="btn primary" id="ec-go">Copy</button><button class="btn" id="ec-extra" hidden>Download</button>
+          <label class="btn" id="ec-file" hidden>Choose file…<input type="file" id="ec-fileinput" accept=".json,application/json" hidden></label><button class="btn" id="ec-close">Close</button></div>
+      </div>
+    </section>
+
+    <section id="s-cosmetics" class="screen">
+      <div class="panel wide">
+        <header class="phead"><h2>Cosmetics</h2><button class="btn small" data-go="title">Back</button></header>
+        <div class="cos-top">
+          <canvas id="cos-preview" width="240" height="160" aria-label="Preview of your runner"></canvas>
+          <div><p class="kicker" id="cos-count">0 of 75 unlocked</p><p id="cos-sel" class="cos-sel">Classic</p><p id="cos-req" class="note"></p>
+            <p class="note">Skins and effects are only looks: every one has the same size, hitbox and speed.</p></div>
+        </div>
+        <div class="world-tabs" id="cos-tabs" role="tablist"></div>
+        <div id="cos-grid" class="cos-grid"></div>
+      </div>
+    </section>
+
+    <section id="s-achievements" class="screen">
+      <div class="panel wide">
+        <header class="phead"><h2>Achievements</h2><button class="btn small" data-go="title">Back</button></header>
+        <div class="world-tabs" id="ach-tabs" role="tablist"></div>
+        <div id="ach-body"></div>
+      </div>
+    </section>
+
+    <section id="s-finish" class="screen">
+      <div class="panel finish">
+        <p class="kicker">You reached the end of the preview</p>
+        <h2 id="fin-title">Worlds 1–3 cleared</h2>
+        <p id="fin-body"></p>
+        <dl class="stats" id="fin-stats"></dl>
+        <div class="credits">
+          <p><b>Daredevil</b> · an original game for the arcade.</p>
+          <p>Design, code, art, sound and music made for this game. No outside assets.</p>
+          <p>Thanks for playing. Secret rooms and achievements are still waiting if you want them.</p>
+        </div>
+        <div class="menu row"><button class="btn primary" id="fin-ok">Continue</button></div>
+      </div>
+    </section>
+
+    <section id="s-savecode" class="screen dim">
+      <div class="panel">
+        <h2 id="sc-title">Save code</h2>
+        <p class="note" id="sc-note"></p>
+        <textarea id="sc-text" rows="6" spellcheck="false" aria-label="Save code"></textarea>
+        <p class="note" id="sc-msg" role="status"></p>
+        <div class="menu row"><button class="btn primary" id="sc-go">Copy</button><button class="btn" id="sc-close">Close</button></div>
+      </div>
+    </section>
+
+    <section id="s-settings" class="screen">
+      <div class="panel">
+        <header class="phead"><h2>Settings</h2><button class="btn small" id="settings-back">Back</button></header>
+        <div class="settings">
+          <label>Sound effects <input type="range" id="set-sfx" min="0" max="1" step="0.05"></label>
+          <label>Music <input type="range" id="set-music" min="0" max="1" step="0.05"></label>
+          <label class="tog"><input type="checkbox" id="set-muted"> Mute everything</label>
+          <label class="tog"><input type="checkbox" id="set-reduce"> Reduced motion</label>
+          <label class="tog"><input type="checkbox" id="set-shake"> Screen shake</label>
+          <label class="tog"><input type="checkbox" id="set-particles"> Particles</label>
+          <label class="tog"><input type="checkbox" id="set-humor"> Funny messages</label>
+          <label class="tog"><input type="checkbox" id="set-hints"> Offer hints, practice and skip after repeated tries</label>
+          <label class="tog"><input type="checkbox" id="set-fx"> Cosmetic effects (trails, pops, bursts)</label>
+          <label>Touch buttons <select id="set-touch"><option value="auto">Automatic</option><option value="on">Always show</option><option value="off">Hide</option></select></label>
+          <label>Touch button size <select id="set-tsize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label>
+          <label class="tog"><input type="checkbox" id="set-tswap"> Touch: jump on the left, move buttons on the right</label>
+          <label>High contrast <select id="set-contrast"><option value="auto">Match device setting</option><option value="on">On</option><option value="off">Off</option></select></label>
+          <div class="menu row"><button class="btn small" id="set-keys">Keyboard controls…</button><button class="btn small" id="set-full">Full screen</button></div>
+          <p class="note" id="set-pad" aria-live="polite"></p>
+          <div class="menu row"><button class="btn small" id="set-export">Export save…</button><button class="btn small" id="set-import">Import save…</button></div>
+          <button class="btn small danger" id="set-reset">Erase saved progress…</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-keys" class="screen">
+      <div class="panel">
+        <header class="phead"><h2>Keyboard controls</h2><button class="btn small" id="keys-back">Back</button></header>
+        <p class="note">Choose a key, then press the new one. Esc cancels; Delete or Backspace removes a key. Each action can have up to three keys. Esc always pauses and Tab always moves between buttons.</p>
+        <table class="keys-table" id="keys-table"></table>
+        <p class="note" id="keys-msg" aria-live="polite"></p>
+        <div class="menu row"><button class="btn small" id="keys-reset">Reset to defaults</button></div>
+        <p class="note">Controller: A or X jumps, Start pauses, Select (Back/View) restarts, Y shows a hint, B goes back. D-pad or left stick moves and picks menu items.</p>
+      </div>
+    </section>
+
+    <section id="s-pause" class="screen dim">
+      <div class="panel narrow">
+        <h2>Paused</h2>
+        <div class="menu">
+          <button class="btn primary" id="p-resume">Resume</button>
+          <button class="btn" id="p-restart">Restart room</button>
+          <button class="btn" id="p-hint">Show hint</button>
+          <button class="btn" id="p-practice" hidden>Practice in slow motion</button>
+          <button class="btn" id="p-skip" hidden>Skip this room</button>
+          <button class="btn" id="p-levels">Level select</button>
+          <button class="btn" id="p-full">Full screen</button>
+          <button class="btn" id="p-settings">Settings</button>
+          <button class="btn ghost" id="p-quit">Title screen</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-clear" class="screen dim">
+      <div class="panel narrow clear">
+        <p class="kicker" id="c-kicker">Room clear</p>
+        <h2 id="c-name">Hello, Jump</h2>
+        <dl class="stats"><div><dt>Time</dt><dd id="c-time">0.00</dd></div><div><dt>Attempts</dt><dd id="c-att">1</dd></div><div><dt>Best</dt><dd id="c-best">0.00</dd></div></dl>
+        <div class="menu">
+          <p class="note" id="c-note" hidden></p>
+          <button class="btn primary" id="c-next">Next room <kbd>Enter</kbd></button>
+          <button class="btn" id="c-replay">Replay</button>
+          <button class="btn ghost" id="c-levels">Level select</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="s-confirm" class="screen dim">
+      <div class="panel narrow"><h2 id="cf-title">Are you sure?</h2><p id="cf-body"></p>
+        <div class="menu row"><button class="btn danger" id="cf-yes">Yes</button><button class="btn" id="cf-no">Cancel</button></div></div>
+    </section>
+
+    <div id="rotate" hidden>Turn your device sideways for the best view.</div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
