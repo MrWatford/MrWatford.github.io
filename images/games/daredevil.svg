@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <title>Daredevil cover: a tiny geometric runner leaps a gap toward a chamfered gate while a bridge folds away behind it.</title>
+  <rect width="1280" height="720" fill="#2b3a4e"/>
+  <rect x="40" y="80" width="1200" height="600" fill="#d8e6f1"/>
+  <!-- floors -->
+  <rect x="40" y="520" width="360" height="200" fill="#2b3a4e"/><rect x="40" y="520" width="360" height="5" fill="#40546e"/>
+  <rect x="880" y="480" width="360" height="240" fill="#2b3a4e"/><rect x="880" y="480" width="360" height="5" fill="#40546e"/>
+  <!-- folding bridge sections hinging away -->
+  <rect x="402" y="520" width="38" height="20" fill="#2b3a4e"/>
+  <rect x="442" y="520" width="38" height="20" fill="#2b3a4e"/><rect x="442" y="520" width="38" height="3" fill="#f2802a"/>
+  <rect x="482" y="520" width="38" height="20" fill="#2b3a4e" transform="rotate(35 482 520)" opacity=".8"/>
+  <rect x="522" y="520" width="38" height="20" fill="#2b3a4e" transform="rotate(70 522 520)" opacity=".55"/>
+  <!-- spikes -->
+  <g fill="#f2802a"><path d="M400 680 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20 l10 -20 l10 20z"/></g>
+  <rect x="400" y="680" width="480" height="40" fill="#2b3a4e"/>
+  <!-- gate -->
+  <path d="M1080 424 h20 l12 12 v44 h-64 v-44 z" fill="#2b3a4e"/>
+  <path d="M1066 432 h28 l8 8 v40 h-44 v-40 z" fill="#fffaf0"/>
+  <rect x="1058" y="452" width="44" height="6" fill="#22a99a"/>
+  <!-- runner (scaled up for the cover) -->
+  <g transform="translate(640 330) rotate(-8) scale(4)">
+    <path d="M-9 0 L-7 -18 Q-7 -23 -2 -23 L2 -23 Q7 -23 7 -18 L9 0 Z" fill="#17202c"/>
+    <rect x="-3" y="-18" width="10" height="4" fill="#f2802a"/>
+    <rect x="-8" y="0" width="5" height="4" fill="#17202c"/><rect x="3" y="-2" width="5" height="4" fill="#17202c"/>
+  </g>
+  <g fill="#40546e" opacity=".5"><rect x="560" y="400" width="6" height="6"/><rect x="540" y="420" width="5" height="5"/><rect x="522" y="436" width="4" height="4"/></g>
+  <!-- wordmark -->
+  <text x="640" y="190" text-anchor="middle" font-family="Arial Black, Helvetica, Arial, sans-serif" font-weight="900" font-size="132" letter-spacing="-2"><tspan fill="#2b3a4e">DARE</tspan><tspan fill="#f2802a">DEVIL</tspan></text>
+  <text x="640" y="240" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="9" fill="#40546e">EXPECT THE UNEXPECTED.</text>
+</svg>
