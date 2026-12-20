@@ -1,9 +1,8 @@
 // =====================================================================
 // Roblux audio engine
 // ---------------------------------------------------------------------
-// Every sound in this file is ORIGINAL and made live with the Web Audio
-// API: oscillators, filtered noise, and envelopes. There are no audio
-// files, no samples, and no network requests.
+// Sound effects, ambience, and fallback music are synthesized with Web Audio.
+// Three Skybreak courses lazily load their original recorded soundtracks.
 //
 // Signal flow:
 //   one-shot voices -> sfxBus ---------\
@@ -338,6 +337,12 @@ function makePhrase(def) {
 }
 
 // =====================================================================
+export const COURSE_TRACKS = Object.freeze({
+  "meadow-run": "Meadow Run.mp3",
+  "canyon-crossing": "Canyon Crossing.mp3",
+  "stormspire-summit": "Stormspire Summit.mp3",
+});
+
 export class Audio {
   constructor(settings) {
     this.settings = normalizeSettings(settings);
@@ -347,6 +352,8 @@ export class Audio {
     this._voices = 0;
     this._musicName = null;     // theme asked for (remembered even before unlock)
     this._music = null;         // running theme instance
+    this._track = null;
+    this._trackLoad = null;
     this._ambName = null;
     this._amb = null;
     this._paused = false;
@@ -379,7 +386,7 @@ export class Audio {
       if (this.ctx.state === 'suspended' && !hidden) this.ctx.resume().catch(() => {});
       if (!this._unlocked) {
         this._unlocked = true;
-        if (this._musicName) this._startMusic(this._musicName);
+        if (this._musicName) this._startRequestedMusic();
         if (this._ambName) this._startAmbience(this._ambName);
         if (this._paused) this.setPaused(true);
       }
@@ -536,12 +543,45 @@ export class Audio {
   }
 
   // ---------- music ----------
-  setMusic(theme) {
+  setMusic(theme, worldId) {
     theme = theme && THEMES[theme] ? theme : null;
-    if (theme === this._musicName) return;
+    const track = Object.hasOwn(COURSE_TRACKS, worldId) ? COURSE_TRACKS[worldId] : null;
+    if (theme === this._musicName && track === this._track) return;
     this._musicName = theme;
-    if (!this._unlocked || !this.ctx) return;   // will start on unlock
-    try { this._startMusic(theme); } catch (e) { /* ignore */ }
+    this._track = track;
+    if (!this._unlocked || !this.ctx) return;
+    try { this._startRequestedMusic(); } catch (e) { /* ignore */ }
+  }
+
+  _startRequestedMusic() {
+    this._trackLoad?.abort();
+    this._trackLoad = null;
+    // Keep the built-in theme playing if the recording is unavailable.
+    this._startMusic(this._musicName);
+    if (!this._track) return;
+    const c = this.ctx, controller = new AbortController();
+    this._trackLoad = controller;
+    const url = new URL("../../assets/music/" + encodeURIComponent(this._track), import.meta.url);
+    void (async () => {
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) return;
+        const buffer = await c.decodeAudioData(await response.arrayBuffer());
+        if (controller.signal.aborted || this._disposed || this._trackLoad !== controller) return;
+        const now = c.currentTime, gain = c.createGain(), source = c.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        source.connect(gain);
+        gain.connect(this.musicBus);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(1, now + FADE);
+        try { source.start(now); }
+        catch (err) { source.disconnect(); gain.disconnect(); throw err; }
+        if (this._music) this._stopMusicInst(this._music);
+        this._music = { gain, source, alive: true };
+      } catch (e) { /* leave the built-in theme playing */ }
+      finally { if (this._trackLoad === controller) this._trackLoad = null; }
+    })();
   }
 
   _startMusic(name) {
@@ -573,6 +613,10 @@ export class Audio {
       g.cancelScheduledValues(now);
       g.setValueAtTime(g.value, now);
       g.linearRampToValueAtTime(0, now + FADE);
+      if (inst.source) {
+        inst.source.onended = () => inst.source.disconnect();
+        inst.source.stop(now + FADE);
+      }
     } catch (e) { /* ignore */ }
     // notes already scheduled ring out into the fading gain, then we unplug it
     setTimeout(() => { try { inst.gain.disconnect(); } catch (e) { /* ignore */ } }, 7000);
@@ -816,6 +860,8 @@ export class Audio {
   dispose() {
     if (this._disposed) return;
     this._disposed = true;
+    this._trackLoad?.abort();
+    this._trackLoad = null;
     try { if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', this._onVis); } catch (e) { /* ignore */ }
     if (this._music) { this._music.alive = false; clearTimeout(this._music.timer); }
     if (this._amb) { this._amb.alive = false; this._amb.timers.forEach(clearTimeout); }
