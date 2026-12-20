@@ -9,7 +9,7 @@ import { PhysicsWorld } from "./engine/physics.js";
 import { Controller } from "./engine/controller.js";
 import { FollowCamera } from "./engine/camera.js";
 import { Particles } from "./engine/fx.js";
-import { Audio } from "./engine/audio.js";
+import { Audio } from "./engine/audio.js?v=skybreak-soundtracks";
 import * as K from "./engine/kit.js";
 import { setTextureQuality, glowSprite } from "./engine/textures.js";
 import { Avatar } from "./avatar/avatar.js";
@@ -137,7 +137,7 @@ async function loadWorld(id, spawn, p = {}, progress) {
   controller.extForce.set(0, 0, 0); controller.frozen = false;
   G.world.enter(spawn);
   cam.snap(controller.pos, controller.yaw);
-  audio.setMusic(G.world.music); audio.setAmbience(G.world.ambience);
+  audio.setMusic(G.world.music, id); audio.setAmbience(G.world.ambience);
   if (G.profileActive) { const P = G.state.p; P.world.last = id; if (!P.progress.visited.includes(id)) P.progress.visited.push(id); save(); }
 }
 let traveling = false;
