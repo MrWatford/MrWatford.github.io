@@ -23,4 +23,4 @@ export function sanitizeGarage(sel, owned) {
 }
 // race rewards: first completion of a track pays by finishing place (30–60); later races pay a small fixed amount
 export const RACE_FIRST = [60, 45, 38, 32, 30];
-export const RACE_REPEAT = [15, 10, 8, 6, 6];
+export const RACE_REPEAT = [20, 16, 14, 12, 10];

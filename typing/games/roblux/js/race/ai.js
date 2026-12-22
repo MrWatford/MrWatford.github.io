@@ -3,8 +3,9 @@
 // rubber-banding: their pace comes only from their skill number, so a good clean run can beat them.
 
 export class Driver {
-  constructor(car, skill = 0.9, lane = 0, seed = 1) {
-    this.car = car; this.skill = skill; this.lane = lane; this.baseLane = lane; this.stuckT = 0; this.seed = seed; this.t = seed * 3.1;
+  // grip = how fast this driver dares to take corners (tuned per track in tracks.js; about 6 = careful, 14 = bold)
+  constructor(car, skill = 0.9, lane = 0, seed = 1, grip = 0) {
+    this.car = car; this.skill = skill; this.grip = grip || 9 * Math.pow(0.85 + skill * 0.25, 2); this.lane = lane; this.baseLane = lane; this.stuckT = 0; this.seed = seed; this.t = seed * 3.1;
   }
   input(dt, others) {
     const c = this.car, T = c.track; this.t += dt;
@@ -19,7 +20,7 @@ export class Driver {
     const steer = Math.max(-1, Math.min(1, -d * 2.4));
     // corner speed from how sharp the road gets over the next stretch
     const sharp = T.sharpness(c.s + 4, 26 + sp * 1.1);
-    const cornerV = Math.sqrt(9.0 / Math.max(0.004, sharp)) * (0.85 + this.skill * 0.25);
+    const cornerV = Math.sqrt(this.grip / Math.max(0.004, sharp));
     const targetV = Math.min(c.stats.top * this.skill, cornerV);
     const throttle = sp < targetV - 0.5 ? 1 : 0, brake = sp > targetV + 2.5 ? Math.min(1, (sp - targetV) / 8) : 0;
     // stuck recovery is done by the world (respawn on the road) when stuckT grows
