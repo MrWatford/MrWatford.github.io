@@ -17,6 +17,7 @@ for (const [id, hook] of Object.entries(SECRET_HOOKS)) {
   const L = ALL_LEVELS.find(l => l.id === id); if (!L) continue;
   if (hook.solids) L.solids = [...L.solids, ...hook.solids];
   if (hook.entities) L.entities = [...L.entities, ...hook.entities];
+  if (hook.route) L.secretRoute = hook.route;                       // waypoints for the room checker only
   L.secret = hook.entities.find(e => e.type === 'secret').bonus;
 }
 

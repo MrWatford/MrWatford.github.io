@@ -1,279 +1,257 @@
-// WORLD 1 — FIRST STEPS. Original rooms authored for Daredevil. Logical room 1280 x 720, tile = 40.
-// Each record: id, world, num, name, difficulty (1-5), camera, bounds, spawn, solids, entities, triggers, hints, solution.
-
-const FRAME = (w = 1280) => [[0, 0, 40, 720], [w - 40, 0, 40, 720], [0, 0, w, 80]];
-const floor = (x0, x1, top) => [x0, top, x1 - x0, 720 - top];
-const pit = (x0, x1) => [[x0, 680, x1 - x0, 40]];
-const pitSpikes = (x0, x1, id) => ({ type: 'spikes', id, x: x0, y: 660, w: x1 - x0 });
-const exitAt = (x, top, extra = {}) => ({ type: 'exit', id: 'exit', x, y: top - 56, ...extra });
-const spawnAt = (x, top) => ({ x, y: top - 24 });
-const zone = (x, y, w, h) => [x, y, w, h];
-
-const base = (o) => ({ world: 1, camera: 'fixed', width: 1280, height: 720, triggers: [], ...o });
+// WORLD 1 — FIRST STEPS. Original rooms authored for Daredevil.
+// Design rule since 2026-12-22: a room looks simple, nothing announces a trap, and dodging one trap leads into the next.
+// Every trap behaves identically on every attempt, so what beat you once can always be learned. See kit.js for the pieces.
+import { room } from './kit.js';
+const r = (num, name, diff, build, hints, solution, extra) => room(1, 'w1-' + String(num).padStart(2, '0'), num, name, diff, build, hints, solution, extra);
 
 export const WORLD1 = {
   id: 1, name: 'First Steps', tag: 'Clean daylight',
   palette: { bg: '#d8e6f1', bg2: '#cbdcea', terrain: '#2b3a4e', edge: '#40546e', ink: '#17202c', hazard: '#f2802a', hazardDark: '#b85414', goal: '#fffaf0', band: '#22a99a', text: '#17202c' },
   levels: [
-  base({
-    id: 'w1-01', num: 1, name: 'Hello, Jump', difficulty: 1,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 520, 560), ...pit(520, 640), floor(640, 1240, 560), floor(920, 1240, 520)],
-    entities: [pitSpikes(520, 640), exitAt(1120, 520)],
-    hints: ['Hold right, then jump just before the edge.', 'Jump while you are still on the floor, not after you start to fall.'],
-    solution: 'Run right, jump the 3-tile gap, step up, enter the gate.',
-  }),
-  base({
-    id: 'w1-02', num: 2, name: 'Small Print', difficulty: 1,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 400, 560), ...pit(400, 640), floor(640, 1240, 560)],
-    entities: [pitSpikes(400, 640),
-      { type: 'sink', id: 'tile', x: 480, y: 560, w: 80, depth: 200, fastDepth: 30, fast: 140, speed: 26 },
-      exitAt(1120, 560)],
-    hints: ['That tile settles when you stand on it. It keeps going if you stay.', 'Land on the tile and hop straight off to the right.'],
-    solution: 'Hop onto the sinking tile, then jump again to the far floor before it lowers into the spikes.',
-  }),
-  base({
-    id: 'w1-03', num: 3, name: 'Loose Tile', difficulty: 1,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 360, 560), ...pit(360, 960), [440, 520, 80, 20], [760, 520, 120, 20], floor(960, 1240, 560)],
-    entities: [pitSpikes(360, 960), { type: 'collapse', id: 'loose', x: 600, y: 520, w: 80, delay: 0.5 }, exitAt(1120, 560)],
-    hints: ['The wide middle panel cracks the moment you land on it.', 'Land on the cracked panel and jump right away to the small high ledge.'],
-    solution: 'Floor -> small panel -> loose panel (jump immediately) -> refuge ledge -> exit floor.',
-  }),
-  base({
-    id: 'w1-04', num: 4, name: 'Step Aside', difficulty: 2,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 520, 560), ...pit(520, 840), floor(840, 1240, 560)],
-    entities: [pitSpikes(520, 840),
-      { type: 'slider', id: 'ledge', x: 580, y: 560, w: 120, h: 20, to: [860, 560], dur: 0.22, back: 1.0, backDur: 0.5 },
-      { type: 'mark', kind: 'edge', x: 490, y: 560, w: 30 },
-      exitAt(1100, 560)],
-    triggers: [{ id: 'shy', when: { type: 'enter', rect: zone(490, 500, 30, 60), grounded: true }, ifHome: 'ledge', rearm: true, do: [{ t: 'ledge', a: 'go' }] }],
-    hints: ['The ledge is shy. It moves when your feet reach the last floor tile.', 'Jump one tile before the edge so you never touch the marked tile.'],
-    solution: 'Take off before the striped last tile; the ledge stays put and you land on it, then hop to the right floor.',
-  }),
-  base({
-    id: 'w1-05', num: 5, name: 'The Bounce', difficulty: 1,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 1240, 560), [640, 240, 80, 320]],
-    entities: [{ type: 'spring', id: 'spring', x: 520, y: 546, w: 40, power: 1200 }, exitAt(1100, 560)],
-    hints: ['The pad by the wall is a spring. Step on it.', 'Hold right while you fly so you clear the top of the wall.'],
-    solution: 'Walk onto the spring, hold right through the launch, land past the wall.',
-  }),
-  base({
-    id: 'w1-06', num: 6, name: 'Pocket Bridge', difficulty: 2,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 320, 560), ...pit(320, 1000), floor(1000, 1240, 560)],
-    entities: [pitSpikes(320, 1000),
-      { type: 'fold', id: 'bridge', x: 320, y: 560, segW: 40, count: 17, interval: 0.2, warn: 0.14 },
-      exitAt(1120, 560)],
-    triggers: [
-      { id: 'step', when: { type: 'enter', rect: zone(330, 500, 30, 60), grounded: true }, do: [{ t: 'bridge', a: 'start', d: 0.35 }] },
-      { id: 'pocket', when: { type: 'enter', rect: zone(560, 480, 40, 80) }, do: [{ t: 'bridge', a: 'fold', p: { i: [9, 10] } }] },
-    ],
-    hints: ['The bridge folds up behind you. Keep moving.', 'Two pieces ahead fold too. Jump that small gap without slowing down.'],
-    solution: 'Run straight across without stopping and jump the two-section pocket that opens mid-bridge.',
-  }),
-  base({
-    id: 'w1-07', num: 7, name: 'Slow and Steady', difficulty: 2,
-    spawn: spawnAt(200, 560),
-    solids: [...FRAME(), ...pit(40, 120), floor(120, 1240, 560), [1040, 320, 200, 40]],
-    entities: [{ type: 'spikes', x: 40, y: 660, w: 80 },
-      { type: 'roller', id: 'roller', x: 1060, y: 284, size: 36, vx: -230 },
-      exitAt(1120, 560)],
-    triggers: [{ id: 'rush', when: { type: 'enter', rect: zone(520, 400, 40, 160) }, do: [{ t: 'roller', a: 'release' }] }],
-    hints: ['Something on the high shelf starts rolling once you cross the middle.', 'It rolls along the floor. Jump over it when it gets close.'],
-    solution: 'Cross the middle, watch the block drop from the shelf, jump over it as it rolls past, walk to the exit.',
-  }),
-  base({
-    id: 'w1-08', num: 8, name: 'One-Way Welcome', difficulty: 2,
-    spawn: spawnAt(120, 560),
-    solids: [...FRAME(), floor(40, 1240, 560), [40, 400, 440, 40], [640, 400, 600, 40]],
-    entities: [
-      { type: 'oneway', x: 480, y: 400, w: 160 },
-      { type: 'oneway', x: 500, y: 480, w: 120 },
-      exitAt(1140, 400)],
-    hints: ['Dashed edges are platforms you can jump up through.', 'Stand on the low dashed platform, then jump straight up through the dashed part of the ceiling.'],
-    solution: 'Jump up through the low dashed ledge, then up through the dashed section of the slab, walk right to the gate.',
-  }),
-  base({
-    id: 'w1-09', num: 9, name: 'Back Pocket', difficulty: 2,
-    spawn: spawnAt(480, 560),
-    solids: [...FRAME(), floor(40, 1240, 560), [40, 360, 120, 200], [760, 480, 40, 80]],
-    entities: [
-      { type: 'block', id: 'stepA', x: 280, y: 480, w: 120, h: 80, hidden: true },
-      { type: 'block', id: 'stepB', x: 160, y: 440, w: 120, h: 120, hidden: true },
-      { type: 'plate', id: 'pad', x: 1140, y: 552, w: 40 },
-      exitAt(80, 360)],
-    triggers: [{ id: 'pad', when: { type: 'press', id: 'pad' }, do: [{ t: 'stepA', a: 'show', d: 0.2 }, { t: 'stepB', a: 'show', d: 0.45 }, { cue: 'unlock', t: 'stepA', d: 0.2 }] }],
-    hints: ['The gate is out of reach for now. Explore the other side of the room.', 'Press the pad on the far right, then come back. Something changed near the start.'],
-    solution: 'Hop the low wall, step on the far-right pad, return left and climb the two new steps to the gate.',
-  }),
-  base({
-    id: 'w1-10', num: 10, name: 'Corner Surprise', difficulty: 2,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 1240, 560), [480, 80, 400, 360]],
-    entities: [
-      { type: 'pivot', id: 'arm', px: 500, py: 452, len: 104, thick: 18, a0: -90, a1: -270, windup: 0.3, swing: 0.24, hold: 0.9, ret: 0.45 },
-      { type: 'pivot', id: 'decoy', px: 860, py: 452, len: 104, thick: 18, a0: -90, a1: -75, windup: 0.3, swing: 0.2, hold: 0.25, ret: 0.2, harmless: true },
-      exitAt(1120, 560)],
-    triggers: [
-      { id: 'arm', when: { type: 'enter', rect: zone(300, 440, 40, 120) }, do: [{ t: 'arm', a: 'trigger' }] },
-      { id: 'decoy', when: { type: 'enter', rect: zone(700, 440, 40, 120) }, do: [{ t: 'decoy', a: 'trigger' }] },
-    ],
-    hints: ['The little square at the corner swings down when you get close.', 'Walk up, let it swing, wait for it to fold back up, then go under.'],
-    solution: 'Trigger the corner arm, pause before the overhang until it returns, then walk under. The second corner is a harmless wiggle.',
-  }),
-  base({
-    id: 'w1-11', num: 11, name: 'The Tall Step', difficulty: 2,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 440, 560), ...pit(440, 920), floor(920, 1240, 320)],
-    entities: [pitSpikes(440, 920),
-      { type: 'mover', id: 'lift', x: 480, y: 560, w: 120, path: [[480, 560], [760, 560], [760, 400]], speed: 150, backSpeed: 300, after: 'return', endWait: 1.0 },
-      exitAt(1120, 320)],
-    triggers: [{ id: 'ride', when: { type: 'landOn', id: 'lift' }, ifStart: 'lift', rearm: true, do: [{ t: 'lift', a: 'go', d: 0.15 }] }],
-    hints: ['The step carries you across and up, but it only waits at the top for a moment.', 'Jump to the high ledge as soon as the step stops rising.'],
-    solution: 'Ride the step across and up; when it stops, jump right onto the high ledge before it drops back.',
-  }),
-  base({
-    id: 'w1-12', num: 12, name: 'Early Bird', difficulty: 2,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 640, 560), ...pit(640, 800), floor(800, 1240, 560)],
-    entities: [pitSpikes(640, 800),
-      { type: 'slider', id: 'crate', x: 600, y: 520, w: 40, h: 40, to: [600, 562], dur: 0.6, style: 'crate' },
-      { type: 'trapdoor', id: 'door', x: 640, y: 560, w: 160, time: 1.6 },
-      exitAt(1120, 560)],
-    triggers: [
-      { id: 'early', when: { type: 'jump', rect: zone(360, 380, 320, 180) }, rearm: true, do: [{ t: 'door', a: 'open' }] },
-      { id: 'patience', when: { type: 'stand', rect: zone(540, 500, 60, 60), time: 0.6 }, do: [{ t: 'crate', a: 'go' }] },
-    ],
-    hints: ['Jumping near the crate opens the floor beyond it.', 'Stand still right next to the crate with the clock. It will make room for you.'],
-    solution: 'Walk up to the crate and wait a moment without jumping; it sinks into the floor and you walk across the closed trapdoor.',
-  }),
-  base({
-    id: 'w1-13', num: 13, name: 'Two Choices', difficulty: 2,
-    spawn: spawnAt(100, 560),
-    solids: [...FRAME(), floor(40, 400, 560), ...pit(400, 1000), [480, 240, 480, 40], floor(1000, 1240, 560)],
-    entities: [pitSpikes(400, 1000),
-      { type: 'spring', id: 'spring', x: 240, y: 546, w: 40, power: 1200 },
-      { type: 'oneway', x: 360, y: 240, w: 120 },
-      { type: 'collapse', id: 'c1', x: 480, y: 560, w: 80, delay: 0.3 },
-      { type: 'collapse', id: 'c2', x: 640, y: 560, w: 80, delay: 0.3 },
-      { type: 'collapse', id: 'c3', x: 800, y: 560, w: 80, delay: 0.3 },
-      exitAt(1120, 560)],
-    hints: ['Low road: the panels crack, so never stop. High road: the spring and the dashed edge.', 'Either way works. On the high road, hold right after the bounce and walk off the far end.'],
-    solution: 'Either bounce up through the dashed ledge and walk the high road, or hop the three cracking panels without pausing.',
-  }),
-  base({
-    id: 'w1-14', num: 14, name: 'Follow Through', difficulty: 2,
-    spawn: spawnAt(120, 560),
-    solids: [...FRAME(), floor(40, 360, 560), ...pit(360, 1000), floor(1000, 1240, 560), [560, 80, 320, 360]],
-    entities: [pitSpikes(360, 1000),
-      { type: 'spikes', x: 560, y: 440, w: 320, dir: 'down' },
-      { type: 'plate', id: 'pad', x: 240, y: 552, w: 40 },
-      { type: 'mover', id: 'ferry', x: 920, y: 560, w: 80, path: [[920, 560], [360, 560]], speed: 260, after: 'stay' },
-      exitAt(1120, 560)],
-    triggers: [
-      { id: 'call', when: { type: 'press', id: 'pad' }, do: [{ t: 'ferry', a: 'go', d: 0.8 }] },
-      { id: 'board', when: { type: 'landOn', id: 'ferry' }, ifAtEnd: 'ferry', do: [{ t: 'ferry', a: 'back', d: 0.3 }] },
-    ],
-    hints: ['The pad calls a ferry. It arrives after a short delay.', 'Once aboard, stay still under the low spikes. No jumping until you reach the far side.'],
-    solution: 'Press the pad, wait for the ferry to dock, step on, ride without jumping under the spikes, step off right.',
-  }),
-  base({
-    id: 'w1-15', num: 15, name: 'Safe Landing', difficulty: 3,
-    spawn: spawnAt(120, 480),
-    solids: [...FRAME(), floor(40, 240, 480), ...pit(240, 900), [600, 480, 120, 20], [640, 500, 40, 180], [712, 456, 8, 24], floor(900, 1240, 480)],
-    entities: [pitSpikes(240, 900),
-      { type: 'collapse', id: 'h1', x: 320, y: 480, w: 80, delay: 0.38, style: 'hang' },
-      { type: 'collapse', id: 'h2', x: 480, y: 480, w: 80, delay: 0.38, style: 'hang' },
-      { type: 'collapse', id: 'h3', x: 780, y: 480, w: 80, delay: 0.5, style: 'hang' },
-      { type: 'piston', id: 'press', x: 732, y: -340, w: 30, h: 420, travel: 420, rest: 1.3, down: 0.32, hold: 0.45, up: 0.6 },
-      exitAt(1140, 480)],
-    hints: ['Platforms on strings drop. The one on a post is safe to wait on.', 'Wait on the post platform until the press starts rising, then hop across quickly.'],
-    solution: 'Hop the two hanging platforms without stopping, wait on the supported one, cross under the press as it rises, hop the last hanger to the exit.',
-  }),
-  base({
-    id: 'w1-16', num: 16, name: 'Pause Button?', difficulty: 2,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 480, 560), ...pit(480, 960), floor(960, 1240, 560)],
-    entities: [pitSpikes(480, 960),
-      { type: 'slider', id: 'bridge', x: 0, y: 560, w: 480, h: 20, to: [480, 560], dur: 0.9 },
-      { type: 'mark', kind: 'pause', x: 400, y: 560, w: 40 },
-      exitAt(1120, 560)],
-    triggers: [{ id: 'still', when: { type: 'stand', rect: zone(390, 500, 60, 60), time: 1.0 }, do: [{ t: 'bridge', a: 'go' }] }],
-    hints: ['The gap is too wide to jump. Look at the floor near the edge.', 'Stand still on the two bars for a second.'],
-    solution: 'Stand still on the painted pause bars; a bridge slides out; walk across.',
-  }),
-  base({
-    id: 'w1-17', num: 17, name: 'Step Sequence', difficulty: 2,
-    spawn: spawnAt(420, 560),
-    solids: [...FRAME(), floor(40, 1240, 560)],
-    entities: [
-      { type: 'plate', id: 'p1', n: 1, x: 960, y: 552, w: 40 },
-      { type: 'plate', id: 'p2', n: 2, x: 200, y: 552, w: 40 },
-      { type: 'plate', id: 'p3', n: 3, x: 620, y: 392, w: 40 },
-      { type: 'oneway', x: 500, y: 480, w: 60 },
-      { type: 'oneway', x: 600, y: 400, w: 80 },
-      { type: 'sequence', id: 'seq', pads: ['p1', 'p2', 'p3'], target: 'exit' },
-      exitAt(1160, 560, { locked: true })],
-    hints: ['Each pad shows a number of dots. Press them in order.', 'One dot is on the right, two on the left, three up on the shelf.'],
-    solution: 'Press the 1-dot pad (right), then the 2-dot pad (left), then climb to the 3-dot pad; the gate opens.',
-  }),
-  base({
-    id: 'w1-18', num: 18, name: 'Friendly Obstacle', difficulty: 3,
-    spawn: spawnAt(160, 560),
-    solids: [...FRAME(), floor(40, 480, 560), ...pit(480, 800), floor(800, 1240, 560)],
-    entities: [pitSpikes(480, 800),
-      { type: 'friend', id: 'friend', x: 480, y: 456, w: 320, h: 80, zone: [340, 500, 140, 60], need: 0.9, to: [480, 560] },
-      exitAt(1120, 560)],
-    hints: ['Rushing it is a bad idea. What happens if you wait near it?', 'Stand still near the edge until its spikes fold away.'],
-    solution: 'Stand still near the edge; the spiky block calms, folds its spikes and settles into the gap as a bridge.',
-  }),
-  base({
-    id: 'w1-19', num: 19, name: 'Short and Sweet', difficulty: 3,
-    spawn: spawnAt(120, 480),
-    solids: [...FRAME(), floor(40, 320, 480), ...pit(320, 1240), [700, 560, 100, 160], [800, 320, 40, 400], [1000, 240, 240, 40]],
-    entities: [pitSpikes(320, 1240),
-      { type: 'sink', id: 'sink', x: 400, y: 480, w: 80, depth: 200, speed: 55 },
-      { type: 'collapse', id: 'crack', x: 560, y: 480, w: 80, delay: 0.3 },
-      { type: 'spring', id: 'spring', x: 700, y: 546, w: 100, power: 1200 },
-      { type: 'oneway', x: 840, y: 240, w: 160 },
-      exitAt(1140, 240)],
-    hints: ['Sinking tile, cracking tile, spring. You have met all three.', 'Do not stop on either tile. Drop onto the spring and hold right.'],
-    solution: 'Hop sink -> crack -> spring without pausing, hold right through the launch, land on the high ledge.',
-  }),
-  base({
-    id: 'w1-20', num: 20, name: 'The Collapsing Course', difficulty: 3, camera: 'scroll', width: 3840, finale: true,
-    spawn: spawnAt(140, 560),
-    solids: [...FRAME(3840), floor(40, 320, 560), ...pit(320, 3520), floor(800, 1040, 560),
-      [1560, 560, 200, 160], floor(2020, 2240, 560), [2960, 520, 160, 200], floor(3480, 3800, 400)],
-    entities: [pitSpikes(320, 800), pitSpikes(1040, 1560), pitSpikes(1760, 2020), pitSpikes(2240, 2960), pitSpikes(3120, 3480),
-      // stage 1: folding bridge with a pocket
-      { type: 'fold', id: 'fa', x: 320, y: 560, segW: 40, count: 12, interval: 0.22, warn: 0.14 },
-      { type: 'checkpoint', id: 'cp1', x: 960, y: 512 },
-      // stage 2: loose tiles, then the shy ledge
-      { type: 'collapse', x: 1120, y: 520, w: 80, delay: 0.28 },
-      { type: 'collapse', x: 1280, y: 480, w: 80, delay: 0.28 },
-      { type: 'collapse', x: 1440, y: 520, w: 80, delay: 0.28 },
-      { type: 'slider', id: 'shy', x: 1820, y: 560, w: 120, h: 20, to: [2030, 560], dur: 0.22, back: 1.0, backDur: 0.5 },
-      { type: 'mark', kind: 'edge', x: 1730, y: 560, w: 30 },
-      { type: 'checkpoint', id: 'cp2', x: 2160, y: 512 },
-      // stage 3: the long fold, then the climb
-      { type: 'fold', id: 'fc', x: 2240, y: 560, segW: 40, count: 18, interval: 0.19, warn: 0.14 },
-      { type: 'collapse', x: 3200, y: 480, w: 80, delay: 0.3 },
-      { type: 'collapse', x: 3360, y: 440, w: 80, delay: 0.3 },
-      exitAt(3680, 400)],
-    triggers: [
-      { id: 'go1', when: { type: 'enter', rect: zone(330, 500, 30, 60), grounded: true }, do: [{ t: 'fa', a: 'start', d: 0.3 }, { cue: 'rumble', t: 'fa' }] },
-      { id: 'pocket1', when: { type: 'enter', rect: zone(360, 480, 40, 80) }, do: [{ t: 'fa', a: 'fold', p: { i: [6, 7] } }] },
-      { id: 'shy', when: { type: 'enter', rect: zone(1730, 500, 30, 60), grounded: true }, ifHome: 'shy', rearm: true, do: [{ t: 'shy', a: 'go' }] },
-      { id: 'go3', when: { type: 'enter', rect: zone(2250, 500, 30, 60), grounded: true }, do: [{ t: 'fc', a: 'start', d: 0.25 }, { cue: 'rumble', t: 'fc' }] },
-      { id: 'pocket3', when: { type: 'enter', rect: zone(2480, 480, 40, 80) }, do: [{ t: 'fc', a: 'fold', p: { i: [9, 10] } }] },
-    ],
-    hints: ['Three short stages, each with a checkpoint flag. Nothing here is new.', 'Bridges: keep running and jump the pockets. The shy ledge: take off before the striped tile.'],
-    solution: 'Stage 1 run the folding bridge and jump its pocket; stage 2 hop three loose tiles and jump early to the shy ledge; stage 3 outrun the long fold, jump its pocket, climb the step and two loose tiles to the gate.',
-  }),
+  r(1, 'Hello, Jump', 1, k => {
+    k.start(160); k.floor(40, 1240); k.exit(1120);
+    k.drop(540, 640, 520);
+    k.drop(880, 990, 850);
+    k.pop(1035, 1085, { land: [970, 1070] }, { d: 0.2 });
+  }, ['The floor is not as solid as it looks. Jump before it opens.', 'Jump at the first gap, jump the second, then hop the spikes in front of the gate.'],
+  'Jump the first collapsing stretch, then the second, clearing the spikes that pop up before the gate.'),
+
+  r(2, 'Small Print', 2, k => {
+    k.start(160); k.floor(40, 400); k.pit(400, 640); k.floor(640, 1240); k.exit(1120);
+    k.slab(480, 560, 80, { jump: [280, 420] }, { to: [540, 560], dur: 0.25 });
+    k.pop(650, 740, { land: [500, 640] });
+    k.drop(900, 1010, 870);
+    k.rise(1050, 30, 70, { land: [990, 1050] });
+  }, ['The tile slides away as you jump for it. Jump from the very edge.', 'From the tile, jump long: spikes come up on the near side.'],
+  'Jump late to the moving tile, jump long over the spikes, jump the falling floor, then over the wall.'),
+
+  r(3, 'Loose Tile', 2, k => {
+    k.start(160); k.floor(40, 360); k.pit(360, 960); k.floor(960, 1240); k.exit(1120);
+    k.slab(440, 520, 80, { on: 'a' }, { id: 'a', d: 0.18 });
+    k.slab(600, 520, 90, { on: 'b' }, { id: 'b', to: [600, 60], dur: 0.7, d: 0.12 });
+    k.slab(770, 520, 90, { jump: [590, 700], y: [80, 540] }, { id: 'c', to: [810, 520], dur: 0.2 });
+    k.spikes(560, 720, { dir: 'down' });
+    k.pop(960, 1040, { x: 780, y: [300, 540] }, { d: 0.35 });
+    k.drop(1062, 1118, 1050);
+  }, ['The first slab falls. The second one goes up, and there are spikes up there.', 'Never stand still. Jump the moment you land, and land deep on the far side.'],
+  'Hop the falling slab, leave the rising slab at once, catch the shifting slab, and jump past the spikes on the far edge.'),
+
+  r(4, 'Step Aside', 2, k => {
+    k.start(120); k.floor(40, 1240); k.exit(1140);
+    k.rise(540, 40, 80, 490);
+    k.pop(590, 700, { jump: [380, 540] });
+    k.drop(820, 930, { land: [700, 830] }, { d: 0.05 });
+    k.slam(1010, 90, 960, { back: 0.5 });
+  }, ['Land on top of the wall, not behind it.', 'From the wall, jump over the spikes. Then wait for the ceiling block to go back up.'],
+  'Jump onto the wall, over the spikes, over the falling floor, then bait the ceiling block and pass after it rises.'),
+
+  r(5, 'The Bounce', 2, k => {
+    k.start(160); k.floor(40, 1240); k.box(640, 240, 80, 320); k.exit(1100);
+    k.spring(520);
+    k.pop(720, 850, { x: 640, y: [80, 240] });
+    k.drop(960, 1070, 930);
+    k.flee(860, 560, { x: 1050, id: 'run' }, { dur: 0.35 });
+    k.roll(1200, 520, -380, { x: 1050 }, { d: 0.3 });
+  }, ['Hold right the whole way over the wall. The near side has spikes.', 'The gate runs away from you. Turn around in time.'],
+  'Bounce over the wall holding right, jump the falling floor, then come back for the gate that slid behind you.', { route: [[690, 190]] }),
+
+  r(6, 'Pocket Bridge', 3, k => {
+    k.start(160); k.floor(40, 320); k.pit(320, 1000); k.floor(1000, 1240); k.exit(1140);
+    k.ent({ type: 'fold', id: 'bridge', x: 320, y: 560, segW: 40, count: 17, interval: 0.165, warn: 0.1 });
+    k.on(330, { t: 'bridge', a: 'start', d: 0.15 });
+    k.on(520, { t: 'bridge', a: 'fold', p: { i: [7, 8] } });
+    k.on({ land: [640, 800] }, { t: 'bridge', a: 'fold', p: { i: [13, 14] } });
+    k.rise(1010, 30, 80, 930);
+    k.pop(1040, 1090, { x: 930 }, { d: 0.35 });
+    k.drop(1092, 1138, 1020, { d: 0.1 });
+  }, ['Run and never stop. Two holes open in front of you, not behind.', 'The wall at the end is low enough to jump from the bridge.'],
+  'Outrun the folding bridge, jump both holes, then leap the wall and the spikes behind it.'),
+
+  r(7, 'Slow and Steady', 3, k => {
+    k.start(200); k.floor(40, 1240); k.exit(1140);
+    k.roll(1200, 520, -300, 380);
+    k.roll(44, 520, 420, 640);
+    k.drop(900, 1000, 860);
+    k.roll(1200, 520, -340, { x: 860, after: 'back' }, { d: 0.25 });
+    k.on({ x: 640, id: 'back' }, { cue: 'rumble' });
+    k.pop(1060, 1120, 1010, { d: 0.12 });
+  }, ['One comes from the front. The next one comes from behind.', 'Clear the hole high, because another block is rolling at you as you land.'],
+  'Jump the first block, let the fast one catch up and jump it, then jump the hole and the last block.'),
+
+  r(8, 'One-Way Welcome', 3, k => {
+    k.start(120); k.floor(40, 1240); k.exit(1140, 400);
+    k.box(40, 400, 440, 40); k.box(640, 400, 320, 40); k.box(1070, 400, 170, 40);
+    k.oneway(480, 400, 160); k.oneway(500, 480, 120);
+    k.pop(330, 410, { x: 300, y: [470, 560] });
+    k.pop(660, 760, { x: 620, y: [300, 402] }, { top: 400 });
+    k.pop(780, 850, { land: [755, 870], y: [380, 402] }, { top: 400, d: 0.08, off: 0.7 });
+    k.slab(960, 400, 110, { x: 930, y: [300, 402] }, { h: 40, to: [960, 900] });
+    k.flee(1140, 560, { x: 1060, y: [300, 402] }, { dur: 0.3 });
+    k.pop(1060, 1120, { x: 1000, y: [470, 560] }, { d: 0.15 });
+  }, ['Going up is the easy part. The upper floor bites back.', 'The gate drops to the bottom floor. Go back to the hole and follow it down.'],
+  'Climb through the dashed gap, jump the spikes and the falling slab, then drop through the hole after the gate and hop the last spikes.', { route: [[560, 456], [560, 376], [1080, 376], [1000, 536]] }),
+
+  r(9, 'Back Pocket', 3, k => {
+    k.start(480); k.floor(40, 1240); k.box(40, 360, 120, 200); k.box(760, 480, 40, 80); k.exit(80, 360);
+    k.ent({ type: 'block', id: 'stepA', x: 280, y: 480, w: 120, h: 80, hidden: true });
+    k.ent({ type: 'block', id: 'stepB', x: 160, y: 440, w: 120, h: 120, hidden: true });
+    k.plate('pad', 1140);
+    k.on({ land: [160, 285], y: [380, 442], after: 'pad' }, { t: 'stepB', a: 'hide', d: 0.4 });
+    k.on({ press: 'pad', honest: true, id: 'pad' }, { t: 'stepA', a: 'show', d: 0.2 }, { t: 'stepB', a: 'show', d: 0.4 }, { cue: 'unlock', t: 'stepA', d: 0.2 });
+    k.drop(920, 1020, { x: 890, dir: 1 }, { back: 0.5 });
+    k.pop(1050, 1110, { x: 1035, dir: 1 }, { off: 0.9 });
+    k.pop(280, 325, { x: 430, dir: -1, after: 'pad' }, { top: 480 });
+    k.pop(665, 745, { x: 830, dir: -1, after: 'pad' });
+    k.drop(450, 590, { x: 640, dir: -1, after: 'pad' });
+    k.teeth(1240, 480, 24, 80, 'left', [-40, 480], 5.2, { press: 'pad' }, { d: 0.9 });
+  }, ['The pad on the far right builds steps by the gate. Then run.', 'Something is chasing you back. Clear the low wall and the spikes in one jump.'],
+  'Press the pad, outrun the spike wall, jump the low wall, the spikes and the hole, and climb the new steps.', { route: [[1160, 528], [340, 456], [220, 416]] }),
+
+  r(10, 'Corner Surprise', 3, k => {
+    k.start(160); k.floor(40, 1240); k.exit(1140); k.box(480, 80, 400, 360);
+    k.ent({ type: 'pivot', id: 'arm', px: 500, py: 452, len: 104, thick: 18, a0: -90, a1: -270, windup: 0.12, swing: 0.16, hold: 0.5, ret: 0.3 });
+    k.ent({ type: 'pivot', id: 'arm2', px: 860, py: 452, len: 104, thick: 18, a0: -90, a1: 90, windup: 0.1, swing: 0.16, hold: 0.45, ret: 0.3 });
+    k.on(400, { t: 'arm', a: 'trigger' });
+    k.drop(620, 720, 600);
+    k.on(790, { t: 'arm2', a: 'trigger' });
+    k.pop(970, 1070, { x: 900 });
+    k.drop(1080, 1130, { land: [1060, 1140] }, { d: 0.12 });
+  }, ['Bait each corner arm, step back, and go once it lifts.', 'Short jump under the low ceiling, and land right against the gate at the end.'],
+  'Bait the first arm, hop the hole, bait the second arm, then clear the last spikes and touch the gate before the floor goes.'),
+
+  r(11, 'The Tall Step', 3, k => {
+    k.start(160); k.floor(40, 440); k.pit(440, 920); k.floor(920, 1240, 320); k.exit(1140, 320);
+    k.ent({ type: 'mover', id: 'lift', x: 480, y: 560, w: 120, path: [[480, 560], [760, 560], [760, 330]], speed: 230, backSpeed: 300, after: 'return', endWait: 0.5 });
+    k.on({ on: 'lift', id: 'ride', honest: true }, { t: 'lift', a: 'go', d: 0.1 });
+    k.teeth(760, 516, 24, 44, 'left', [420, 516], 1.1, { on: 'lift', id: 'tt' }, { d: 0.2, off: 1.15 });
+    k.pop(920, 990, { x: 880, y: [80, 330] }, { top: 320 });
+    k.drop(1030, 1120, { x: 1000, y: [80, 330] }, { top: 320 });
+  }, ['Something flies at you while you ride. Jump it and land back on the step.', 'Leave the step early and jump far onto the high ledge.'],
+  'Ride the step, jump the flying spikes, then leap over the spiky lip and the falling ledge to the gate.', { route: [[540, 536], [820, 306]] }),
+
+  r(12, 'Early Bird', 2, k => {
+    k.start(160); k.floor(40, 1240); k.exit(1140);
+    k.rise(560, 40, 70, 480, { back: 0.35 });
+    k.drop(620, 730, { jump: [360, 600] });
+    k.slam(800, 80, 760, { back: 0.4 });
+    k.drop(960, 1060, { jump: [800, 1000] }, { d: 0.05 });
+    k.pop(900, 950, { stand: [700, 960], t: 0.4 });
+    k.pop(1070, 1130, 1020, { off: 0.7 });
+  }, ['This room punishes jumping. Do you need to jump at all?', 'Stop, let each thing finish, then walk.'],
+  'Do not jump: wait for the wall to sink, wait for the ceiling block to lift, and simply walk to the gate.'),
+
+  r(13, 'Two Choices', 3, k => {
+    k.start(100); k.floor(40, 400); k.pit(400, 1000); k.floor(1000, 1240); k.box(480, 240, 480, 40); k.exit(1140);
+    k.spring(240); k.oneway(360, 240, 120);
+    for (const [i, x] of [480, 640, 800].entries()) k.slab(x, 560, 80, { on: 'c' + i }, { id: 'c' + i, d: 0.12 });
+    k.teeth(960, 210, 24, 30, 'left', [440, 210], 1.6, { x: 470, y: [80, 242] });
+    k.slab(800, 560, 80, { land: [620, 730] }, { id: 'x', d: 0, to: [845, 560], dur: 0.2 });
+    k.pop(1000, 1070, { x: 860, y: [300, 600] });
+    k.drop(1085, 1138, 1072);
+  }, ['Low road: never stop, and the last slab moves. High road: something is waiting up there.', 'On the low road, jump late from the last slab to clear the spikes.'],
+  'Low road: hop the three slabs without pausing and jump long over the spikes. High road: jump the spike wall and walk off the end.'),
+
+  r(14, 'Follow Through', 3, k => {
+    k.start(120); k.floor(40, 360); k.pit(360, 1000); k.floor(1000, 1240); k.exit(1140); k.box(560, 80, 320, 360);
+    k.ent({ type: 'spikes', x: 560, y: 440, w: 320, dir: 'down' });
+    k.plate('pad', 240);
+    k.ent({ type: 'mover', id: 'ferry', x: 920, y: 560, w: 80, path: [[920, 560], [360, 560]], speed: 280, after: 'stay' });
+    k.on({ press: 'pad', id: 'call', honest: true }, { t: 'ferry', a: 'go', d: 0.2 });
+    k.on({ on: 'ferry', id: 'board', honest: true }, { t: 'ferry', a: 'back', d: 0.2 });
+    k.drop(290, 360, { stand: [270, 370], t: 0.5 });
+    k.teeth(470, 538, 24, 22, 'left', [330, 538], 0.6, { on: 'ferry', id: 'hop' }, { d: 0.1, off: 0.65 });
+    k.pop(1000, 1060, { x: 900, y: [440, 620] });
+    k.drop(1080, 1138, 1064);
+  }, ['Do not wait at the edge of the pit. Wait further back.', 'Hop once right after boarding, stay down under the spikes, then jump off early.'],
+  'Call the ferry, wait back from the edge, hop the spikes that skim the deck, ride low, and leap over the landing spikes.', { route: [[250, 536], [400, 536], [960, 536]] }),
+
+  r(15, 'Safe Landing', 3, k => {
+    k.start(120, 480); k.floor(40, 240, 480); k.pit(240, 900); k.floor(900, 1240, 480); k.exit(1150, 480);
+    k.slab(320, 480, 80, { on: 'h1' }, { id: 'h1', d: 0.12 });
+    k.slab(480, 480, 80, { on: 'h2' }, { id: 'h2', d: 0.12, to: [380, 480], dur: 0.25 });
+    k.slab(620, 480, 100, { stand: [610, 730], t: 0.35 }, { id: 'h3' });
+    k.bonk(770, 340, 40, 60, { jump: [640, 740] });
+    k.slab(790, 480, 70, { on: 'h4' }, { id: 'h4', d: 0.1 });
+    k.pop(900, 960, { x: 790, y: [300, 500] }, { top: 480, d: 0.1 });
+    k.drop(1030, 1130, { x: 990 }, { top: 480 });
+  }, ['Nothing here is safe to rest on.', 'From the wide slab, use a small hop: a block appears where a full jump would go.'],
+  'Hop slab to slab without resting, use a short hop under the hidden block, jump long over the spikes and over the falling floor.'),
+
+  r(16, 'Pause Button?', 3, k => {
+    k.start(160); k.floor(40, 480); k.pit(480, 960); k.floor(960, 1240); k.exit(1140);
+    k.ent({ type: 'slider', id: 'bridge', x: 0, y: 560, w: 480, h: 20, to: [480, 560], dur: 0.7, back: 1.7, backDur: 0.7 });
+    k.ent({ type: 'mark', kind: 'pause', x: 400, y: 560, w: 40 });
+    k.on({ stand: [390, 450], t: 0.8, id: 'still', honest: true }, { t: 'bridge', a: 'go' });
+    k.slam(390, 60, { stand: [390, 450], t: 0.8 }, { d: 0.35, back: 0.3 });
+    k.pop(680, 760, 600);
+    k.pop(960, 1020, 890);
+  }, ['Pausing calls the bridge. It also calls something else.', 'Step off the bars as soon as the bridge moves, and do not stop on it.'],
+  'Stand on the bars until the bridge moves, get out from under the ceiling block, then run and jump both sets of spikes before the bridge leaves.', { route: [[420, 536], [420, 536, 'bridge', 'p', 0.01]] }),
+
+  r(17, 'Step Sequence', 3, k => {
+    k.start(420); k.floor(40, 1240); k.exit(1180, 560, { locked: true });
+    k.ent({ type: 'plate', id: 'p1', n: 1, x: 960, y: 552, w: 40 });
+    k.ent({ type: 'plate', id: 'p2', n: 2, x: 200, y: 552, w: 40 });
+    k.ent({ type: 'plate', id: 'p3', n: 3, x: 620, y: 392, w: 40 });
+    k.oneway(500, 480, 60); k.oneway(600, 400, 80);
+    k.ent({ type: 'sequence', id: 'seq', pads: ['p1', 'p2', 'p3'], target: 'exit' });
+    k.drop(780, 880, 750, { back: 0.4 });
+    k.pop(840, 920, { x: 940, dir: -1 }, { off: 1.2 });
+    k.rise(300, 30, 80, { x: 420, dir: -1 }, { back: 0.8 });
+    k.teeth(40, 440, 24, 120, 'right', [470, 440], 1.7, { press: 'p2' }, { d: 0.25 });
+    k.pop(700, 780, { press: 'p3' });
+    k.drop(1040, 1140, { x: 1010, after: 'third' });
+    k.on({ press: 'p3', id: 'third', honest: true }, { cue: 'good', t: 'p3' });
+  }, ['One dot, two dots, three dots, in that order. Expect company after each one.', 'After the third pad, jump far to the right, then jump the last hole.'],
+  'Press the pads in order, dodging the trap each one sets off, then leap past the spikes and the hole to the open gate.', { route: [[970, 528], [210, 528], [530, 456], [632, 368], [900, 536]] }),
+
+  r(18, 'Friendly Obstacle', 3, k => {
+    k.start(160); k.floor(40, 480); k.pit(480, 800); k.floor(800, 1240); k.exit(1140);
+    k.ent({ type: 'friend', id: 'friend', x: 480, y: 456, w: 320, h: 80, zone: [340, 500, 140, 60], need: 0.9, to: [480, 560] });
+    k.roll(44, 520, 330, { stand: [340, 480], t: 0.35 });
+    k.drop(400, 470, { x: 400, dir: 1 }, { back: 0.3 });
+    k.pop(800, 870, 760);
+    k.slam(960, 90, 910, { back: 0.35 });
+  }, ['It calms down if you wait near it. Something else hates waiting.', 'Stop just before the hole, jump the rolling block, then finish waiting.'],
+  'Wait by the spiky block, jumping the roller when it arrives; once it becomes a bridge, cross, jump the spikes and bait the ceiling block.', { route: [[370, 536, 'friend', 'calm', 1], [560, 536]] }),
+
+  r(19, 'Short and Sweet', 3, k => {
+    k.start(120, 480); k.floor(40, 320, 480); k.pit(320, 1240); k.box(700, 560, 100, 160); k.box(800, 320, 40, 400); k.box(1000, 240, 240, 40);
+    k.exit(1170, 240);
+    k.slab(400, 480, 80, { on: 's1' }, { id: 's1', d: 0.1, to: [400, 380], dur: 0.3 });
+    k.slab(560, 480, 80, { jump: [395, 490], y: [250, 500] }, { id: 's2', to: [590, 480], dur: 0.2 });
+    k.on({ on: 's2' }, { t: 's2', a: 'back', d: 0.1 });
+    k.spring(700, 100); k.oneway(840, 240, 160);
+    k.pop(870, 960, { x: 800, y: [80, 242] }, { top: 240, d: 0.25 });
+    k.slab(1060, 238, 80, { x: 1010, y: [80, 242] }, { h: 44 });
+    k.pop(1142, 1166, { x: 1080, y: [80, 242] }, { top: 240, d: 0.1 });
+    k.bonk(700, 200, 60, 40, { jump: [580, 660] }, { off: 0.9 });
+  }, ['The first slab goes up, the second goes down.', 'Off the spring, hold right all the way. The dashed ledge is not a place to stop.'],
+  'Hop both slabs, bounce over the wall, carry past the spikes on the dashed ledge, and run to the gate.'),
+
+  r(20, 'The Collapsing Course', 4, k => {
+    k.start(140); k.floor(40, 1040); k.pit(1040, 1560); k.floor(1560, 2240); k.pit(2240, 2960); k.floor(2960, 3120, 520); k.pit(3120, 3480); k.floor(3480, 3800, 400);
+    k.exit(3720, 400);
+    // stage 1: a floor that will not stay
+    k.drop(330, 430, 300); k.drop(520, 620, { land: [420, 530] }, { d: 0.06 }); k.rise(700, 40, 80, 650); k.pop(745, 840, { jump: [580, 720] });
+    k.flag(970);
+    // stage 2: slabs that disagree with you
+    k.slab(1120, 520, 80, { on: 'q1' }, { id: 'q1', d: 0.1 });
+    k.slab(1280, 480, 80, { jump: [1100, 1220], y: [300, 540] }, { id: 'q2', to: [1310, 480], dur: 0.2 });
+    k.slab(1440, 520, 80, { on: 'q3' }, { id: 'q3', d: 0.1, to: [1440, 400], dur: 0.3 });
+    k.pop(1560, 1640, { x: 1430, y: [300, 540] }, { d: 0.2 });
+    k.drop(1740, 1850, 1710); k.slam(1920, 90, 1870, { back: 0.35 });
+    k.flag(2150);
+    // stage 3: the long fold, then the climb
+    k.ent({ type: 'fold', id: 'fc', x: 2240, y: 560, segW: 40, count: 18, interval: 0.165, warn: 0.1 });
+    k.on(2250, { t: 'fc', a: 'start', d: 0.15 }, { cue: 'rumble', t: 'fc' });
+    k.on(2400, { t: 'fc', a: 'fold', p: { i: [6, 7] } });
+    k.on({ land: [2520, 2700] }, { t: 'fc', a: 'fold', p: { i: [12, 13] } });
+    k.pop(3060, 3120, { x: 2990 }, { top: 520 });
+    k.slab(3200, 480, 80, { on: 'q4' }, { id: 'q4', d: 0.1 });
+    k.slab(3360, 440, 80, { on: 'q5' }, { id: 'q5', d: 0.1, to: [3300, 440], dur: 0.25 });
+    k.drop(3560, 3660, { x: 3530 }, { top: 400 });
+  }, ['Three stages, each with a flag. Every trick here is one you have met.', 'Bridge: run and jump both holes. End: keep hopping and never land short.'],
+  'Stage 1 jump two falling floors and the wall; stage 2 hop the shifting slabs, clear the spikes and bait the ceiling block; stage 3 outrun the fold and hop to the gate.', { width: 3840, finale: true, route: [[990, 536], [1160, 496], [1480, 480], [1700, 536], [2190, 536], [2600, 536], [3000, 496], [3240, 456]] }),
   ],
 };
