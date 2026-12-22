@@ -45,16 +45,22 @@ export function choice(label, options, value, onPick) {
 /* A demonstration: a drawing, controls, and a sentence that explains what is on the screen.
    build(d) adds controls and sets d.draw, which returns SVG (or HTML) for the stage. */
 export function demo(host, def, opt = {}) {
-  const stage = el("div", { class: "ml-stage" }), controls = el("div", { class: "ml-controls" }), say = el("p", { class: "ml-say", "aria-live": "polite" });
+  const stage = el("div", { class: "ml-stage" }), controls = el("div", { class: "ml-controls" }), says = el("p", { class: "ml-says" }), eqs = el("p", { class: "ml-eq" }), say = el("div", { class: "ml-say", "aria-live": "polite" }, says, eqs), whyText = el("p", {}), why = el("details", { class: "ml-why" }, el("summary", {}, "Why?"), whyText);
+  const extraBox = el("div", { class: "ml-extra" }), extra = el("details", { class: "ml-more" }, el("summary", {}, def.more || "Change the numbers"), extraBox); let into = controls;
+  const of = (v) => (typeof v === "function" ? v(opt) : v);
   const d = { host, stage, controls, s: {}, opt, W: 640, H: 260, handles: {}, cleanup: [], run: 0 };
   d.size = () => { const w = stage.clientWidth || 640; d.W = d.big ? 760 : Math.max(300, Math.min(720, w)); };
-  d.say = (t) => { const h = rich(t); if (say.innerHTML !== h) say.innerHTML = h; };
-  d.svg = (body, label, h = d.H, w = d.W) => '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + String(label || def.title).replace(/"/g, "") + '">' + body + "</svg>";
+  /* One plain sentence, then the math on its own line. The longer reason waits behind "Why?" */
+  const put = (box, t, host = box) => { const h = t ? t.split("\n").map(rich).join("<br>") : ""; if (box.innerHTML !== h) box.innerHTML = h; host.hidden = !t; };
+  d.say = (t, eq, reason) => { put(says, t); put(eqs, eq); put(whyText, reason, why); };
+  /* Controls added after d.more() are tucked away. d.main() goes back to the ones that always show. */
+  d.more = () => { into = extraBox; }; d.main = () => { into = controls; };
+  d.svg = (body, label, h = d.H, w = d.W) => '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + String(label || of(def.title)).replace(/"/g, "") + '">' + body + "</svg>";
   d.update = () => { const f = document.activeElement && stage.contains(document.activeElement) ? document.activeElement.getAttribute("data-h") : null; d.size(); const out = d.draw(); if (typeof out === "string") stage.innerHTML = out; fit(stage.querySelector(":scope > svg")); if (f) { const n = stage.querySelector('[data-h="' + f + '"]'); if (n) n.focus({ preventScroll: true }); } };
-  d.slider = (name, label, min, max, value, step = 1, show) => { d.s[name] = value; const x = slider(label, min, max, value, step, (v) => { d.s[name] = v; d.stop(); if (d.changed) d.changed(name); d.update(); }, show); (d.s$ = d.s$ || {})[name] = x; controls.append(x); return x; };
+  d.slider = (name, label, min, max, value, step = 1, show) => { d.s[name] = value; const x = slider(label, min, max, value, step, (v) => { d.s[name] = v; d.stop(); if (d.changed) d.changed(name); d.update(); }, show); (d.s$ = d.s$ || {})[name] = x; into.append(x); return x; };
   d.set = (name, v) => { d.s[name] = v; if (d.s$ && d.s$[name]) d.s$[name].set(v); };
-  d.choice = (name, label, options, value) => { d.s[name] = value; const c = choice(label, options, value, (v) => { d.s[name] = v; d.stop(); if (d.changed) d.changed(name); d.update(); }); (d.s$ = d.s$ || {})[name] = c; controls.append(c); return c; };
-  d.button = (label, fn, cls) => { const b = button(label, fn, cls); controls.append(b); return b; };
+  d.choice = (name, label, options, value) => { d.s[name] = value; const c = choice(label, options, value, (v) => { d.s[name] = v; d.stop(); if (d.changed) d.changed(name); d.update(); }); (d.s$ = d.s$ || {})[name] = c; into.append(c); return c; };
+  d.button = (label, fn, cls) => { const b = button(label, fn, cls); into.append(b); return b; };
   /* t runs from 0 to 1 */
   d.animate = (ms, fn, done) => { const id = ++d.run, t0 = performance.now(); if (calm()) { fn(1); if (done) done(); return; } const tick = (now) => { if (id !== d.run || !stage.isConnected) return; const t = Math.min(1, (now - t0) / ms); fn(t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2); if (t < 1) requestAnimationFrame(tick); else if (done) done(); }; requestAnimationFrame(tick); };
   d.stop = () => { d.run++; };
@@ -68,14 +74,14 @@ export function demo(host, def, opt = {}) {
   stage.addEventListener("pointerup", drop); stage.addEventListener("pointercancel", drop);
   stage.addEventListener("keydown", (e) => { const h = e.target.getAttribute && e.target.getAttribute("data-h"), k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (h && k && d.handles[h] && d.handles[h].nudge) { e.preventDefault(); d.handles[h].nudge(...k); d.update(); } else if (e.target.getAttribute && e.target.getAttribute("data-tap") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); d.tap(e.target.getAttribute("data-tap")); } });
   stage.addEventListener("click", (e) => { const t = e.target.closest("[data-tap]"); if (t && d.tap) d.tap(t.getAttribute("data-tap"), t); });
-  const full = el("button", { type: "button", class: "ml-full", "aria-label": "Show this demonstration full screen", title: "Full screen", html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' });
-  const card = el("div", { class: "ml-demo" }, el("div", { class: "ml-head" }, el("h4", {}, def.title), full), def.task ? el("p", { class: "ml-task", html: "<b>Try this:</b> " + rich(opt.task || def.task) }) : null, stage, say, controls);
-  const wide = (on) => { d.big = on; card.classList.toggle("is-full", on); full.setAttribute("aria-label", on ? "Leave full screen" : "Show this demonstration full screen"); document.documentElement.classList.toggle("ml-lock", on); d.update(); };
+  const full = el("button", { type: "button", class: "ml-full", "aria-label": "Show this activity full screen", title: "Full screen", html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' });
+  const card = el("div", { class: "ml-demo" }, el("div", { class: "ml-head" }, el("h4", {}, of(def.title)), full), el("ol", { class: "ml-do" }, of(def.steps).map((t) => el("li", {}, el("span", { rich: t })))), stage, say, controls, extra, why);
+  const wide = (on) => { d.big = on; card.classList.toggle("is-full", on); full.setAttribute("aria-label", on ? "Leave full screen" : "Show this activity full screen"); document.documentElement.classList.toggle("ml-lock", on); d.update(); };
   full.addEventListener("click", () => { if (d.big) { if (document.fullscreenElement) document.exitFullscreen(); wide(false); } else { wide(true); if (card.requestFullscreen) card.requestFullscreen().catch(() => {}); } });
   card.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && d.big) wide(false); else d.update(); });
   card.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.big) wide(false); });
   host.append(card);
-  def.build(d, opt);
+  def.build(d, opt); extra.hidden = !extraBox.children.length;
   let last = 0; new ResizeObserver(() => { const w = stage.clientWidth; if (w && Math.abs(w - last) > 3) { last = w; d.update(); } }).observe(stage);
   d.update();
   return d;
