@@ -158,7 +158,7 @@ export function create(ctx) {
     // back hedge wall + trees behind the portals
     for (let i = 0; i <= 14; i++) { const a = arcA0 - 0.05 + (arcA1 - arcA0 + 0.1) * i / 14; scatter.add(i % 2 ? "tree-oak2" : "tree-blossom3", () => K.treeParts(i % 2 ? "oak" : "blossom", i % 2 ? 2 : 3), Math.cos(a) * (PORTAL_R + 8), groundHeight(Math.cos(a) * (PORTAL_R + 8), Math.sin(a) * (PORTAL_R + 8)), Math.sin(a) * (PORTAL_R + 8), a * 5, 0.9 + (i % 3) * 0.12); cylC(Math.cos(a) * (PORTAL_R + 8), 0, Math.sin(a) * (PORTAL_R + 8), 0.45, 5); }
     // four themed portals
-    const list = portalEntries().slice(0, 4);
+    const list = portalEntries().slice(0, 5);
     list.forEach((e, i) => {
       const w = e.lead;
       const a = arcA0 + (arcA1 - arcA0) * (i + 0.5) / list.length, x = Math.cos(a) * PORTAL_R, z = Math.sin(a) * PORTAL_R, ry = -a - Math.PI / 2;
@@ -168,7 +168,7 @@ export function create(ctx) {
       const pm = portalMaterial(w.color, playable); const inner = new THREE.Mesh(portalShape(3.6, 5.2), pm); inner.position.z = 0.02; g.add(inner);
       if (playable) { const back = inner.clone(); back.rotation.y = Math.PI; g.add(back); }
       // plinth + name plaque
-      const plaque = K.signpost([e.short, playable ? (e.worlds.length > 1 ? `${e.worlds.filter((q) => q.status === "playable").length} courses · Press E` : w.difficulty + " · Press E") : "Coming Later", playable ? (e.worlds.length > 1 ? "Beginner to Advanced" : (w.objective || "").slice(0, 42)) : "Not playable yet"], { w: 3.0, h: 1.1, postH: 1.15, bg: playable ? "#183056" : "#2a2f45", trim: playable ? w.color : "#8a90a8", sizes: [44, 26, 20] });
+      const plaque = K.signpost([e.short, playable ? (e.worlds.length > 1 ? `${e.worlds.filter((q) => q.status === "playable").length} courses · Press E` : w.difficulty + " · Press E") : "Coming Later", playable ? (e.worlds.length > 1 ? "Beginner to Advanced" : (w.objective || "").split(/[:,.]/)[0].slice(0, 42)) : "Not playable yet"], { w: 3.0, h: 1.1, postH: 1.15, bg: playable ? "#183056" : "#2a2f45", trim: playable ? w.color : "#8a90a8", sizes: [44, 26, 20] });
       plaque.position.set(2.7, 0, 2.1); plaque.rotation.y = -0.35; g.add(plaque);
       if (!playable) { const bar = new THREE.Mesh(K.roundBox(3.8, 0.25, 0.25, 0.08, 1, 1), K.mat("woodDark")); bar.position.set(0, 1.6, 0.5); bar.rotation.z = 0.18; g.add(bar); const bar2 = bar.clone(); bar2.rotation.z = -0.18; bar2.position.y = 2.4; g.add(bar2); }
       // colliders for the arch legs + plaque
