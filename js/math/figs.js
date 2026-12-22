@@ -1,0 +1,36 @@
+/* Small original drawings used by the problem generators and demonstrations.
+   Everything returns an SVG (or table) string. */
+const f = (n) => Math.round(n * 100) / 100;
+export const svg = (w, h, body, label, cls = "") => '<svg class="mfig ' + cls + '" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + String(label).replace(/"/g, "&quot;") + '">' + body + "</svg>";
+export const text = (x, y, s, o = {}) => '<text x="' + f(x) + '" y="' + f(y) + '" text-anchor="' + (o.a || "middle") + '" class="' + (o.c || "mf-t") + '"' + (o.r ? ' transform="rotate(' + o.r + " " + f(x) + " " + f(y) + ')"' : "") + ">" + String(s).replace(/-(?=\d)/g, "−") + "</text>";
+export const line = (x1, y1, x2, y2, c = "mf-l") => '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" class="' + c + '"/>';
+export const poly = (pts, c = "mf-s") => '<polygon points="' + pts.map((p) => f(p[0]) + "," + f(p[1])).join(" ") + '" class="' + c + '"/>';
+export const dot = (x, y, r = 5, c = "mf-d") => '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + r + '" class="' + c + '"/>';
+
+/* A square coordinate grid with equal scales. body(X, Y) draws on it. */
+export function grid(body, label, max = 6, size = 260) {
+  const u = size / (2 * max + 1), o = size / 2, X = (x) => o + x * u, Y = (y) => o - y * u;
+  let s = '<rect width="' + size + '" height="' + size + '" class="mf-bg"/>';
+  for (let i = -max; i <= max; i++) s += line(X(i), 0, X(i), size, i ? "mf-g" : "mf-ax") + line(0, Y(i), size, Y(i), i ? "mf-g" : "mf-ax");
+  const step = max > 7 ? 2 : 1, small = "mf-n";
+  for (let i = step; i <= max; i += step) if (max <= 7 ? i % 2 === 0 : true) s += text(X(i), Y(0) + 12, i, { c: small }) + text(X(-i), Y(0) + 12, -i, { c: small }) + text(X(0) - 9, Y(i) + 4, i, { c: small }) + text(X(0) - 9, Y(-i) + 4, -i, { c: small });
+  return svg(size, size, s + body(X, Y, u), label, "sq");
+}
+export const graphLine = (m, b, label, max = 6) => grid((X, Y) => {
+  const L = max + 0.5; let pts = [[-L, m * -L + b], [L, m * L + b]];
+  pts = pts.map(([x, y]) => (y > L ? [(L - b) / m, L] : y < -L ? [(-L - b) / m, -L] : [x, y]));
+  return line(X(pts[0][0]), Y(pts[0][1]), X(pts[1][0]), Y(pts[1][1]), "mf-line");
+}, label, max);
+
+export const rect = (w, h, unit = "") => { const W = 150, H = Math.max(36, Math.min(110, (150 * h) / w)); return svg(230, H + 50, '<rect x="30" y="12" width="' + W + '" height="' + f(H) + '" class="mf-s"/>' + text(105, H + 34, w + unit) + text(190, 16 + H / 2, h + unit, { a: "start" }), "Rectangle, " + w + " by " + h); };
+export const rightTri = (a, b, c) => { const k = 130 / Math.max(a.n, b.n), W = b.n * k, H = a.n * k; return svg(230, H + 50, poly([[50, 10], [50, 10 + H], [50 + W, 10 + H]]) + '<path d="M50 ' + f(H - 4) + "h14v14" + '" class="mf-l"/>' + text(42, 14 + H / 2, a.t, { a: "end" }) + text(50 + W / 2, H + 32, b.t) + text(62 + W / 2, 6 + H / 2, c.t, { a: "start" }), "Right triangle with sides " + [a, b, c].map((s) => s.t).join(", ")); };
+export const tri = (b, h) => svg(230, 150, poly([[25, 120], [195, 120], [80, 15]]) + line(80, 15, 80, 120, "mf-dash") + '<path d="M80 108h12v12" class="mf-l"/>' + text(110, 142, b) + text(90, 80, h, { a: "start" }), "Triangle with base " + b + " and height " + h);
+export const circle = (r) => svg(170, 150, '<circle cx="85" cy="75" r="62" class="mf-s"/>' + line(85, 75, 147, 75) + dot(85, 75, 3.5) + text(114, 67, "r = " + r), "Circle with radius " + r);
+export const box = (l, w, h) => { const k = 90 / Math.max(l, w, h), L = Math.max(34, l * k), H = Math.max(26, h * k), D = Math.max(16, w * k * 0.5); return svg(230, H + D + 50, poly([[40, 12 + D], [40 + L, 12 + D], [40 + L, 12 + D + H], [40, 12 + D + H]]) + poly([[40, 12 + D], [40 + D, 12], [40 + D + L, 12], [40 + L, 12 + D]], "mf-s2") + poly([[40 + L, 12 + D], [40 + D + L, 12], [40 + D + L, 12 + H], [40 + L, 12 + D + H]], "mf-s3") + text(40 + L / 2, 32 + D + H, l) + text(34, 17 + D + H / 2, h, { a: "end" }) + text(46 + L + D / 2, 26 + H + D / 2, w, { a: "start" }), "Box, " + l + " by " + w + " by " + h); };
+export const cylinder = (r, h) => svg(190, 170, '<path d="M35 35v95a50 16 0 0 0 100 0v-95z" class="mf-s"/><ellipse cx="85" cy="35" rx="50" ry="16" class="mf-s2"/>' + line(85, 35, 135, 35) + dot(85, 35, 3) + text(110, 30, "r = " + r) + text(145, 90, "h = " + h, { a: "start" }), "Cylinder with radius " + r + " and height " + h);
+export const cone = (r, t, name = "h") => svg(200, 170, '<path d="M85 12L35 130a50 16 0 0 0 100 0z" class="mf-s"/>' + (name === "h" ? line(85, 12, 85, 130, "mf-dash") : "") + line(85, 130, 135, 130) + text(110, 126, "r = " + r) + text(name === "h" ? 80 : 118, name === "h" ? 85 : 66, name + " = " + t, { a: name === "h" ? "end" : "start" }), "Cone with radius " + r + " and " + (name === "h" ? "height " : "slant height ") + t);
+export const pyramid = (b, t, name = "h") => svg(210, 170, poly([[95, 12], [30, 125], [120, 148]]) + poly([[95, 12], [120, 148], [172, 112]], "mf-s3") + (name === "h" ? line(95, 12, 100, 128, "mf-dash") : line(95, 12, 146, 130, "mf-dash")) + text(68, 156, b) + text(name === "h" ? 88 : 140, name === "h" ? 95 : 70, name + " = " + t, { a: name === "h" ? "end" : "start" }), "Square pyramid, base edge " + b + ", " + (name === "h" ? "height " : "slant height ") + t);
+export const sphere = (r) => svg(170, 150, '<circle cx="85" cy="75" r="62" class="mf-s"/><path d="M23 75a62 18 0 0 0 124 0" class="mf-l"/><path d="M23 75a62 18 0 0 1 124 0" class="mf-dash"/>' + line(85, 75, 147, 75) + dot(85, 75, 3.5) + text(114, 68, "r = " + r), "Sphere with radius " + r);
+export const boxPlot = (five, lo, hi) => { const X = (v) => 20 + ((v - lo) / (hi - lo)) * 280, step = Math.max(1, Math.round((hi - lo) / 10)); let s = line(20, 78, 300, 78, "mf-ax"); for (let v = lo; v <= hi; v += step) s += line(X(v), 74, X(v), 82, "mf-ax") + text(X(v), 96, v, { c: "mf-n" }); const [a, b, c, d, e] = five.map(X); s += line(a, 38, b, 38) + line(d, 38, e, 38) + line(a, 28, a, 48) + line(e, 28, e, 48) + '<rect x="' + f(b) + '" y="20" width="' + f(d - b) + '" height="36" class="mf-s"/>' + line(c, 20, c, 56, "mf-line"); return svg(320, 104, s, "Box plot: minimum " + five[0] + ", first quartile " + five[1] + ", median " + five[2] + ", third quartile " + five[3] + ", maximum " + five[4], "wide"); };
+export const bars = (labels, counts, cap) => { const m = Math.max(...counts), w = 260 / counts.length; let s = ""; for (let i = 0; i <= m; i += Math.max(1, Math.ceil(m / 6))) s += line(34, 130 - (i / m) * 112, 300, 130 - (i / m) * 112, "mf-g") + text(28, 134 - (i / m) * 112, i, { a: "end", c: "mf-n" }); counts.forEach((c, i) => { s += '<rect x="' + f(37 + i * w) + '" y="' + f(130 - (c / m) * 112) + '" width="' + f(w) + '" height="' + f((c / m) * 112) + '" class="mf-s"/>' + text(37 + (i + 0.5) * w, 146, labels[i], { c: "mf-n" }); }); return svg(310, 156, s + line(34, 130, 300, 130, "mf-ax"), cap + ": " + labels.map((l, i) => l + ", " + counts[i]).join("; "), "wide"); };
+export const table = (head, rows) => '<table class="mtable"><thead><tr>' + head.map((h) => "<th>" + h + "</th>").join("") + "</tr></thead><tbody>" + rows.map((r) => "<tr><th>" + r[0] + "</th>" + r.slice(1).map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
