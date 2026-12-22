@@ -6,6 +6,43 @@
 <title>Daredevil | Mr. Watford's Arcade</title>
 <meta name="description" content="Daredevil: an original minimalist trap platformer. Expect the unexpected. Progress saves on your own device.">
 <meta name="theme-color" content="#2b3a4e">
+<script>
+// Load guard: if a game file fails to arrive, reload up to 3 times, then offer a button.
+// main.js removes body.booting once the game has started.
+(function () {
+  var KEY = 'daredevil.retry', WAITS = [800, 2000, 4000], done = false, box, slow;
+  function count(v) {   // null = storage blocked, so never reload automatically (it could loop)
+    try { if (v === 0) sessionStorage.removeItem(KEY); else if (v) sessionStorage.setItem(KEY, v); return +sessionStorage.getItem(KEY) || 0; } catch (e) { return null; }
+  }
+  function say(text, button) {
+    if (!document.body) return addEventListener('DOMContentLoaded', function () { say(text, button); });
+    if (!box) {
+      box = document.createElement('div'); box.id = 'load-guard'; box.setAttribute('role', 'alert');
+      box.style.cssText = 'position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center;background:#2b3a4e;color:#fffaf0;font:700 20px/1.4 system-ui,Arial,sans-serif';
+      document.body.appendChild(box);
+    }
+    box.textContent = text;
+    if (!button) return;
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Reload the game';
+    b.style.cssText = 'border:0;border-radius:4px;padding:14px 24px;min-height:48px;background:#f2802a;color:#17202c;font:800 20px system-ui,Arial,sans-serif;cursor:pointer';
+    b.onclick = function () { count(0); location.reload(); };
+    box.appendChild(b); b.focus();
+  }
+  function fail() {
+    if (done) return; done = true; clearTimeout(slow);
+    var n = count();
+    if (n !== null && n < WAITS.length && count(n + 1) === n + 1) { say('Loading again…'); setTimeout(function () { location.reload(); }, WAITS[n]); }
+    else say('The game didn’t load all the way. Your progress is safe.', true);
+  }
+  addEventListener('error', fail, true);   // capture: also hears scripts and styles that fail to download
+  addEventListener('load', function () {
+    if (document.body.classList.contains('booting')) return fail();
+    if (done) return;
+    done = true; clearTimeout(slow); removeEventListener('error', fail, true); count(0); if (box) box.remove();
+  });
+  slow = setTimeout(function () { if (!done) say('This is taking a while. You can keep waiting or reload.', true); }, 20000);
+})();
+</script>
 <link rel="stylesheet" href="css/daredevil.css">
 </head>
 <body class="booting">
