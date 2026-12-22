@@ -103,6 +103,8 @@ export class UI {
       el("p", {}, "Drift around corners to fill the boost bar, then let go for a burst of speed. Glowing arrow pads on the road give a free boost."),
       el("h3", {}, "Cove Life"),
       el("p", {}, `Walk up to anyone with a ! above their head and press ${isTouch ? "Use" : keyLabel(keys.interact)} to talk. Pick a job: deliver parcels, tidy the park or stock the café. Your to-do list shows at the top of the screen and glowing markers point the way. One job at a time; leaving Cove Life cancels an unfinished job. Shells, favours and the decor shop are there too.`),
+      el("h3", {}, "Crownvale Expedition"),
+      el("p", {}, "Talk to Captain Elowen, then win three Crown Gems in any order and answer the riddles at the old keep. The Quest log button at the top right explains every puzzle. Nothing there can hurt you, and each new expedition mixes up the puzzles."),
       el("h3", {}, "Tips"), el("p", {}, "Jumping is forgiving: you can still jump a moment after running off an edge, and a jump pressed just before landing still counts. Fall off a course? You pop back at the last checkpoint — no long restart."),
       el("h3", {}, "Your progress"), el("p", {}, "Roblux saves automatically in this browser on this device only. Clearing site data or using another computer starts fresh, so use Save Backup in the pause menu to download a copy you can load later."));
     return body;
