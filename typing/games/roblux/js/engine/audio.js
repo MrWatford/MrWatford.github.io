@@ -278,6 +278,15 @@ const THEMES = {
     mel: .27, lens: [2,2,3,4], padType: 'triangle', padCut: 780, padVol: .024,
     pluckVol: .047, bassPos: [0,4], bassLen: 3.2, bassVol: .056, perc: null,
   },
+  // Crownvale: a storybook march, D – G – Bm – A, with a singing melody.
+  crownvale: {
+    bpm: 92,
+    chords: [[50, 57, 62, 66], [43, 50, 59, 62], [47, 54, 59, 66], [45, 52, 57, 64]],
+    roots: [38, 31, 35, 33],
+    scale: [66, 69, 71, 74, 76, 78, 81, 83],
+    mel: .46, lens: [1, 2, 2, 3], padType: 'triangle', padCut: 1150, padVol: .034,
+    pluckVol: .078, bassPos: [0, 4], bassLen: 2.4, bassVol: .09, perc: 'hub',
+  },
   // Summit Rescue: a restrained alpine theme with open fifths and soft glassy plucks.
   summit: {
     bpm: 64, chords: [[50,57,62,67], [48,55,62,64], [46,53,60,65], [43,50,57,62]],
