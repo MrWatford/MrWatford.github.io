@@ -232,6 +232,12 @@ export class Avatar {
       }
       return;
     }
+    if (id === "back-cape") { // Crownvale Cape: a flared cloth panel with gold trim and a clasp
+      const cloth = std(0x7a2f8a, { roughness: 0.75, side: THREE.DoubleSide }), gold = std(0xf2c14e, { metalness: 0.8, roughness: 0.3 });
+      const g = new THREE.PlaneGeometry(0.46, 0.86, 8, 10), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = (0.43 - p.getY(i)) / 0.86, x = p.getX(i) * (1 + k * 0.55); p.setXYZ(i, x, p.getY(i), -0.17 - k * 0.2 + Math.cos(x * 22) * 0.022 * k + x * x * 0.7); } g.computeVertexNormals(); g.translate(0, 0.05, 0); M(g, cloth, spine);
+      M(place(roundBox(0.7, 0.035, 0.03, 0.01, 1, 1), 0, -0.37, -0.35), gold, spine, false); M(new THREE.TorusGeometry(0.17, 0.028, 6, 20).rotateX(Math.PI / 2).translate(0, 0.49, -0.01), gold, spine, false);
+      return;
+    }
     if (id === "back-pack" || id === "back-glow") {
       M(place(roundBox(0.32, 0.38, 0.16, 0.07, 2, 1), 0, 0.27, -0.21), m, spine);
       M(place(roundBox(0.24, 0.14, 0.06, 0.04, 1, 1), 0, 0.17, -0.3), m, spine);

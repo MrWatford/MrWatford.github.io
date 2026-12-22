@@ -65,6 +65,7 @@ export const ITEMS = [
   { id: "back-explorer", cat: "back", name: "Explorer Pack", price: 100 },
   { id: "back-glow", cat: "back", name: "Glow Pack", price: 220 },
   { id: "back-glider", cat: "back", name: "Glider Wings", price: 0, unlock: "stormspire-gold" },
+  { id: "back-cape", cat: "back", name: "Crownvale Cape", price: 0, unlock: "crownvale-crown" },
   // neck
   { id: "neck-none", cat: "neck", name: "Nothing", price: 0 },
   { id: "neck-scarf", cat: "neck", name: "Cozy Scarf", price: 30 },
