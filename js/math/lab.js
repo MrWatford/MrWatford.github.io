@@ -21,5 +21,12 @@ if (nav && sections.length) {
   nav.before(sec); const toc = document.querySelector(".toc ol"); if (toc) toc.append(el("li", {}, el("a", { href: "#math-games" }, "Math Games")));
   const host = el("div", {}); later(host, async () => { const { GAMES } = await import("./games.js"); grid.replaceChildren(...GAMES(page, topics).map(([ic, t, d, go]) => card(ic, t, d, () => go(topics, page))), card("🖥️", "Classroom Board", "A full-screen board with problems, hidden answers, tiles, and drawing tools.", () => board(topics[0][0]), "wide")); }); sec.append(host);
 }
-/* A link such as #slope should still land in the right place after the tools are added */
-if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) requestAnimationFrame(() => t.scrollIntoView()); }
+/* A link such as #slope should land in the right place. Tools above it grow as they load, so hold the spot until things settle or the reader scrolls. */
+let letGo = () => {};
+const land = () => {
+  letGo(); const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!t) return;
+  const go = () => t.scrollIntoView({ behavior: "instant" }), watch = new ResizeObserver(go), signs = ["wheel", "touchstart", "pointerdown", "keydown"];
+  const stop = () => { watch.disconnect(); clearTimeout(timer); signs.forEach((k) => removeEventListener(k, stop, true)); }, timer = setTimeout(stop, 8000);
+  letGo = stop; signs.forEach((k) => addEventListener(k, stop, { capture: true, passive: true })); watch.observe(document.querySelector("main"));
+};
+addEventListener("hashchange", land); land();
