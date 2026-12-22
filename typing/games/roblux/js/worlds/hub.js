@@ -147,7 +147,7 @@ export function create(ctx) {
     // raised crescent platform with two steps
     const plat = K.lathe([[PORTAL_R - 5, 0], [PORTAL_R + 5, 0], [PORTAL_R + 5, platY], [PORTAL_R - 5, platY]], 64);
     void plat;
-    const arcA0 = -Math.PI * 0.82, arcA1 = -Math.PI * 0.18;
+    const arcA0 = -Math.PI * 0.86, arcA1 = -Math.PI * 0.14;
     const ringGeo = (r0, r1, y0, y1) => { const g = new THREE.RingGeometry(r0, r1, 48, 1, arcA0, arcA1 - arcA0); g.rotateX(Math.PI / 2); g.scale(1, -1, 1); g.translate(0, y1, 0); const u = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / 3, p.getZ(i) / 3); return g; };
     // top surface (flagstone) + front faces drawn as a cylinder band
     const topG = ringGeo(PORTAL_R - 4.5, PORTAL_R + 5.5, 0, platY); mesh(topG, "flagWarm").castShadow = false;
@@ -158,7 +158,7 @@ export function create(ctx) {
     // back hedge wall + trees behind the portals
     for (let i = 0; i <= 14; i++) { const a = arcA0 - 0.05 + (arcA1 - arcA0 + 0.1) * i / 14; scatter.add(i % 2 ? "tree-oak2" : "tree-blossom3", () => K.treeParts(i % 2 ? "oak" : "blossom", i % 2 ? 2 : 3), Math.cos(a) * (PORTAL_R + 8), groundHeight(Math.cos(a) * (PORTAL_R + 8), Math.sin(a) * (PORTAL_R + 8)), Math.sin(a) * (PORTAL_R + 8), a * 5, 0.9 + (i % 3) * 0.12); cylC(Math.cos(a) * (PORTAL_R + 8), 0, Math.sin(a) * (PORTAL_R + 8), 0.45, 5); }
     // four themed portals
-    const list = portalEntries().slice(0, 5);
+    const list = portalEntries().slice(0, 6);
     list.forEach((e, i) => {
       const w = e.lead;
       const a = arcA0 + (arcA1 - arcA0) * (i + 0.5) / list.length, x = Math.cos(a) * PORTAL_R, z = Math.sin(a) * PORTAL_R, ry = -a - Math.PI / 2;
