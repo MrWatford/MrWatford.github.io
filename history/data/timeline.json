@@ -1011,6 +1011,771 @@
           "url": "https://www.bcb.gov.br/en/monetarypolicy/realplan"
         }
       ]
+    },
+    {
+      "id": "egypt-unified",
+      "title": "Egypt is joined under one king",
+      "start": [
+        -3100
+      ],
+      "end": [
+        -3000
+      ],
+      "precision": "approx",
+      "layer": "Civilizations",
+      "region": "Egypt",
+      "summary": "Upper and Lower Egypt come under one ruler. The exact years are still debated.",
+      "article": "egypt-old-to-new-kingdom",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "sumer-royal-tombs",
+      "title": "Royal tombs are dug at Ur",
+      "start": [
+        -2600
+      ],
+      "end": [
+        -2500
+      ],
+      "precision": "approx",
+      "layer": "Archaeology",
+      "region": "Mesopotamia",
+      "summary": "The graves held gold, music instruments, and evidence of hard questions about power.",
+      "article": "sumer-city-states",
+      "sources": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "hittite-treaty",
+      "title": "Hittites and Egyptians make peace",
+      "start": [
+        -1259
+      ],
+      "end": null,
+      "precision": "approx",
+      "layer": "Government",
+      "region": "Middle East",
+      "summary": "Two rival empires make a written peace treaty years after their battle at Kadesh.",
+      "article": "hittite-empire-hattusa",
+      "sources": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "nineveh-falls",
+      "title": "Nineveh falls",
+      "start": [
+        -612
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Civilizations",
+      "region": "Mesopotamia",
+      "summary": "Babylonians and Medes destroy the great Assyrian city.",
+      "article": "assyria-nineveh",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "marathon-battle",
+      "title": "Greeks win at Marathon",
+      "start": [
+        -490
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Civilizations",
+      "region": "Greece",
+      "summary": "Athenians and Plataeans defeat a Persian landing force.",
+      "article": "greco-persian-wars",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "alexander-gaugamela",
+      "title": "Alexander defeats Darius III",
+      "start": [
+        -331
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Historical figures",
+      "region": "Middle East",
+      "summary": "Victory at Gaugamela opens the heart of the Persian Empire to the Macedonian army.",
+      "article": "alexander-the-great",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "qin-unites-china",
+      "title": "Qin unites China",
+      "start": [
+        -221
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Civilizations",
+      "region": "East Asia",
+      "summary": "The ruler of Qin finishes conquering his rivals and calls himself First Emperor.",
+      "article": "qin-han-china",
+      "sources": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "hannibal-alps",
+      "title": "Hannibal crosses the Alps",
+      "start": [
+        -218
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Historical figures",
+      "region": "Italy",
+      "summary": "A Carthaginian army enters Italy from the north and stays for years.",
+      "article": "punic-wars-hannibal",
+      "sources": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "western-empire-ends",
+      "title": "The last western emperor is removed",
+      "start": [
+        476
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Civilizations",
+      "region": "Europe",
+      "summary": "Odoacer sets aside Romulus Augustulus. The eastern empire continues for nearly a thousand years.",
+      "article": "fall-of-western-rome",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "council-nicaea",
+      "title": "The Council of Nicaea meets",
+      "start": [
+        325
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Christian history",
+      "region": "Middle East",
+      "summary": "Bishops gather to answer a dispute about who Jesus Christ is.",
+      "article": "constantine-nicaea",
+      "sources": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "charlemagne-crowned",
+      "title": "Charlemagne is crowned emperor",
+      "start": [
+        800,
+        12,
+        25
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Historical figures",
+      "region": "Europe",
+      "summary": "The pope crowns the Frankish king in Rome.",
+      "article": "charlemagne-empire",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "hastings-1066",
+      "title": "William of Normandy wins at Hastings",
+      "start": [
+        1066,
+        10,
+        14
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "One day of fighting gives England a new king and a new ruling class.",
+      "article": "norman-conquest-parliament",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "first-crusade-jerusalem",
+      "title": "Crusaders capture Jerusalem",
+      "start": [
+        1099
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Christian history",
+      "region": "Middle East",
+      "summary": "The First Crusade ends in the city with a massacre that Christians should not excuse.",
+      "article": "crusades",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "genghis-khan-named",
+      "title": "Temujin is named Genghis Khan",
+      "start": [
+        1206
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Civilizations",
+      "region": "East Asia",
+      "summary": "Mongol nobles accept one leader. Their armies will soon cross Asia.",
+      "article": "mongol-empire",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "black-death-europe",
+      "title": "Plague arrives in the Mediterranean",
+      "start": [
+        1347
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Civilizations",
+      "region": "Europe",
+      "summary": "Ships carry the Black Death to ports from Constantinople to Italy.",
+      "article": "black-death",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "hus-burned",
+      "title": "Jan Hus is burned at Constance",
+      "start": [
+        1415,
+        7,
+        6
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Christian history",
+      "region": "Europe",
+      "summary": "The Bohemian preacher refuses to give up beliefs he thinks Scripture teaches.",
+      "article": "wycliffe-and-hus",
+      "sources": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "florence-dome",
+      "title": "Work begins on the dome of Florence",
+      "start": [
+        1420
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Inventions",
+      "region": "Italy",
+      "summary": "Brunelleschi starts closing the huge gap over the cathedral.",
+      "article": "renaissance-florence",
+      "sources": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "da-gama-calicut",
+      "title": "Vasco da Gama reaches India by sea",
+      "start": [
+        1498,
+        5,
+        20
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Exploration",
+      "region": "South Asia",
+      "summary": "Portuguese ships anchor near Calicut after rounding Africa.",
+      "article": "da-gama-sea-route",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "erasmus-1516",
+      "title": "Erasmus prints a Greek New Testament",
+      "start": [
+        1516
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Christian history",
+      "region": "Europe",
+      "summary": "The Basel edition gives translators a printed Greek text to work from.",
+      "article": "erasmus-greek-new-testament",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "luther-worms",
+      "title": "Luther answers at Worms",
+      "start": [
+        1521,
+        4,
+        18
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Christian history",
+      "region": "Europe",
+      "summary": "Asked to take back his books, he says his conscience is bound by Scripture.",
+      "article": "luther-diet-of-worms",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "tenochtitlan-falls",
+      "title": "Tenochtitlan falls",
+      "start": [
+        1521
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Civilizations",
+      "region": "Central America",
+      "summary": "Spanish soldiers and thousands of Native allies take the Aztec capital after a long siege.",
+      "article": "cortes-pizarro-conquest",
+      "sources": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "zurich-baptisms",
+      "title": "Believers are baptized in Zurich",
+      "start": [
+        1525,
+        1,
+        21
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Christian history",
+      "region": "Europe",
+      "summary": "A small group baptizes adults who confess their own faith.",
+      "article": "anabaptists-believers-baptism",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "armada-gravelines",
+      "title": "The Armada fights off Gravelines",
+      "start": [
+        1588,
+        8,
+        8
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "English guns damage the Spanish fleet the day after a fireship attack.",
+      "article": "spanish-armada-1588",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "edict-of-nantes",
+      "title": "Henry IV issues the Edict of Nantes",
+      "start": [
+        1598,
+        4
+      ],
+      "end": null,
+      "precision": "month",
+      "layer": "Christian history",
+      "region": "France",
+      "summary": "French Protestants receive limited protection after decades of war.",
+      "article": "huguenots-edict-of-nantes",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "westphalia-1648",
+      "title": "The Peace of Westphalia is signed",
+      "start": [
+        1648,
+        10,
+        24
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "Two treaties end thirty years of fighting in central Europe.",
+      "article": "thirty-years-war-westphalia",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "principia-1687",
+      "title": "Newton publishes the Principia",
+      "start": [
+        1687
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Inventions",
+      "region": "Europe",
+      "summary": "One set of laws describes falling objects, tides, and the paths of planets.",
+      "article": "newton-principia",
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": "watt-condenser",
+      "title": "Watt works out a separate condenser",
+      "start": [
+        1765
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Inventions",
+      "region": "Europe",
+      "summary": "Keeping the cylinder hot saves a great deal of coal.",
+      "article": "watt-steam-engine",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bastille-1789",
+      "title": "A Paris crowd storms the Bastille",
+      "start": [
+        1789,
+        7,
+        14
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "France",
+      "summary": "The attack on an old fortress becomes a symbol of revolution.",
+      "article": "french-revolution",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "carey-reaches-india",
+      "title": "William Carey reaches Bengal",
+      "start": [
+        1793
+      ],
+      "end": null,
+      "precision": "year",
+      "layer": "Christian history",
+      "region": "South Asia",
+      "summary": "A Baptist shoemaker and pastor begins decades of work in India.",
+      "article": "william-carey-india",
+      "sources": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "slave-trade-act-1807",
+      "title": "Britain outlaws its slave trade",
+      "start": [
+        1807,
+        3,
+        25
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "Slavery itself remains legal in most British colonies until the 1830s.",
+      "article": "wilberforce-slave-trade",
+      "sources": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "napoleon-moscow",
+      "title": "Napoleon enters Moscow",
+      "start": [
+        1812,
+        9,
+        14
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "The French find a nearly empty city, and fires soon break out.",
+      "article": "napoleon-russia-1812",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "german-empire-1871",
+      "title": "The German Empire is proclaimed",
+      "start": [
+        1871,
+        1,
+        18
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "Prussia’s king becomes emperor in a ceremony at Versailles.",
+      "article": "italy-germany-unification",
+      "sources": [
+        2
+      ]
+    },
+    {
+      "id": "adwa-1896",
+      "title": "Ethiopia defeats Italy at Adwa",
+      "start": [
+        1896,
+        3,
+        1
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Ethiopia",
+      "summary": "An African kingdom keeps its independence while Europe divides the continent.",
+      "article": "scramble-for-africa",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bolsheviks-1917",
+      "title": "Bolsheviks seize Petrograd",
+      "start": [
+        1917,
+        11
+      ],
+      "end": null,
+      "precision": "month",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "Lenin’s party takes power in Russia’s second revolution of the year.",
+      "article": "russian-revolution-1917",
+      "sources": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "salt-march-dandi",
+      "title": "Gandhi reaches the sea at Dandi",
+      "start": [
+        1930,
+        4,
+        5
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "South Asia",
+      "summary": "Picking up a lump of natural salt breaks a British law and begins a wide protest.",
+      "article": "gandhi-indian-independence",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "stalingrad-surrender",
+      "title": "German forces surrender at Stalingrad",
+      "start": [
+        1943,
+        2,
+        2
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "The defeat is one of the great turning points of World War II.",
+      "article": "turning-points-1942",
+      "sources": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "nuremberg-opens",
+      "title": "The Nuremberg trial opens",
+      "start": [
+        1945,
+        11,
+        20
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "Leaders of Nazi Germany face judges and evidence of their crimes.",
+      "article": "holocaust-nuremberg",
+      "sources": [
+        1
+      ]
+    },
+    {
+      "id": "israel-declared",
+      "title": "Israel declares independence",
+      "start": [
+        1948,
+        5,
+        14
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Middle East",
+      "summary": "War with neighboring Arab states begins at once.",
+      "article": "israel-1948-six-day-war",
+      "sources": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "berlin-airlift-begins",
+      "title": "The Berlin Airlift begins",
+      "start": [
+        1948,
+        6,
+        26
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "American planes start carrying food and coal into a blockaded city.",
+      "article": "berlin-airlift",
+      "sources": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "mao-proclaims-prc",
+      "title": "Mao proclaims the People’s Republic",
+      "start": [
+        1949,
+        10,
+        1
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "East Asia",
+      "summary": "The Communist victory in China’s civil war changes life for hundreds of millions of people.",
+      "article": "mao-china-1949",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "cuban-missiles",
+      "title": "Missile sites are photographed in Cuba",
+      "start": [
+        1962,
+        10,
+        14
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Caribbean",
+      "summary": "The pictures begin the most dangerous two weeks of the Cold War.",
+      "article": "cuban-missile-crisis",
+      "sources": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "soviet-flag-lowered",
+      "title": "The Soviet flag is lowered",
+      "start": [
+        1991,
+        12,
+        25
+      ],
+      "end": null,
+      "precision": "day",
+      "layer": "Government",
+      "region": "Europe",
+      "summary": "Gorbachev resigns, and fifteen countries stand where one had been.",
+      "article": "soviet-union-collapse",
+      "sources": [
+        0,
+        3
+      ]
     }
   ],
   "scripture": [
