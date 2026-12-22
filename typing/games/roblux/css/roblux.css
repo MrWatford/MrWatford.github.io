@@ -117,7 +117,8 @@ kbd { display: inline-block; min-width: 30px; padding: 3px 8px; border-radius: 8
 .nick-row input { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 8px 12px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .15); background: var(--navy); color: var(--cream); -webkit-user-select: text; user-select: text; }
 .hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; font-weight: 600; }
 .hint.bad { color: var(--danger); }
-.tabs { display: flex; gap: 6px; padding: 8px 16px; overflow-x: auto; scrollbar-width: none; flex: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px; flex: none; }
+@media (max-width: 700px), (max-height: 620px) { .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } }
 .tabs button { flex: none; padding: 8px 13px; border-radius: 12px; background: rgba(255, 255, 255, .06); font-size: 15px; }
 .tabs button[aria-selected=true] { background: var(--teal2); color: #062a2a; }
 .cr-body { flex: 1; overflow-y: auto; padding: 6px 16px 12px; }
@@ -179,6 +180,11 @@ kbd { display: inline-block; min-width: 30px; padding: 3px 8px; border-radius: 8
 .tc-btn.on { background: rgba(55, 214, 198, .6); }
 .tc-jump { right: max(26px, env(safe-area-inset-right)); bottom: max(34px, env(safe-area-inset-bottom)); width: 92px; height: 92px; }
 .tc-act { right: max(130px, env(safe-area-inset-right)); bottom: max(46px, env(safe-area-inset-bottom)); width: 66px; height: 66px; font-size: 20px; }
+.tc-reset { right: max(40px, env(safe-area-inset-right)); bottom: 146px; width: 60px; height: 60px; font-size: 24px; }
+.tc-btn[hidden] { display: none; }
+.tc-jump.word { font-size: 20px; font-weight: 800; }
+/* controller highlight (a controller press doesn't count as "keyboard focus" in every browser) */
+html.pad-nav :is(button, a, input, select):focus { outline: 4px solid var(--gold); outline-offset: 3px; }
 @media (max-width: 700px) {
   .hud-obj { top: 70px; max-width: 92vw; font-size: 14px; }
   .hud-run { top: 118px; } .run-time { font-size: 34px; }
@@ -348,3 +354,18 @@ html.big-text .set-row label { font-size: 18px; }
 #wonderworks-return:focus-visible{outline:3px solid #ffc66c;outline-offset:2px}
 #wonderworks-holder iframe{display:block;width:100%;height:100%;border:0}
 @media(max-width:430px){.wonderworks-bar span{display:none}}
+
+/* touch screens: the speedometer moves to the middle so it never covers the Drift and reset buttons */
+html.touch-on .speedo { right: auto; top: auto; left: 50%; bottom: 14px; transform: translateX(-50%); text-align: center; min-width: 120px; padding: 6px 14px; }
+html.touch-on .speedo b { font-size: 26px; } html.touch-on .speedo .charge ~ span { display: none; }
+@media (max-width: 480px) { html.touch-on .speedo { bottom: 212px; } }
+/* short screens (phones held sideways): a compact title menu that always fits */
+@media (max-height: 520px) and (min-width: 701px) {
+  .title-panel { width: min(560px, 80vw); } .title-panel .emblem { width: 40px; height: 40px; } .title-panel .logo { font-size: 34px; } .title-panel .tagline, .title-panel .mbtn small { display: none; }
+  .title-panel .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .title-panel .mbtn, .title-panel .mbtn.primary { font-size: 17px; padding: 6px 12px; } .title-panel .fine { font-size: 12px; margin: 6px 0 0; }
+}
+html.touch-on .toasts { top: 142px; } /* below the to-do list */
+@media (pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-height: 460px) {
+  .tc-reset { width: 50px; height: 50px; right: calc(var(--thumb-gutter) + 9px + env(safe-area-inset-right)); bottom: calc(98px + env(safe-area-inset-bottom)); }
+  .tc-jump.word { font-size: 17px; }
+}
