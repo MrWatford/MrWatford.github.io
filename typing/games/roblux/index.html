@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roblux | Mr. Watford Arcade</title>
-<meta name="description" content="Roblux: an original single-player 3D universe of worlds to explore. Build your avatar, explore Aurora Junction, and discover Wildshore, Summit Rescue, Wonderworks Park, and more.">
+<meta name="description" content="Roblux: an original single-player 3D universe of worlds to explore. Build your avatar, run parkour courses, race cars, help out in a seaside town, and discover Wildshore, Summit Rescue, Wonderworks Park, and more.">
 <meta name="theme-color" content="#0d1630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="css/roblux.css">
 </head>
 <body>
@@ -103,8 +105,9 @@
 <div id="touch" class="touch" hidden>
   <div class="tc-look"></div>
   <div class="tc-stick"><div class="tc-knob"></div></div>
+  <button class="tc-btn tc-reset" id="tcReset" aria-label="Back to the last checkpoint" hidden>↺</button>
   <button class="tc-btn tc-act" aria-label="Interact">Use</button>
-  <button class="tc-btn tc-jump" aria-label="Jump">⤒</button>
+  <button class="tc-btn tc-jump" id="tcJump" aria-label="Jump">⤒</button>
 </div>
 
 <!-- Generic panel layer (pause, settings, help, achievements, map, portal, results, profiles, saves, dialog) -->
@@ -140,6 +143,6 @@
   <div class="wonderworks-bar"><button id="wonderworks-return" type="button">← Back to boardwalk</button><span>Roblux · Wonderworks Park</span></div>
   <div id="wonderworks-holder"></div>
 </dialog>
-<script type="module" src="js/main.js?v=skybreak-soundtracks"></script>
+<script type="module" src="js/main.js?v=0.8.0"></script>
 </body>
 </html>
