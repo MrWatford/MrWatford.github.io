@@ -278,6 +278,15 @@ const THEMES = {
     mel: .27, lens: [2,2,3,4], padType: 'triangle', padCut: 780, padVol: .024,
     pluckVol: .047, bassPos: [0,4], bassLen: 3.2, bassVol: .056, perc: null,
   },
+  // Discovery District: bright and curious, C – Em – F – G, bubbly plucks.
+  discovery: {
+    bpm: 104,
+    chords: [[48, 55, 64, 67], [52, 55, 59, 67], [53, 57, 60, 65], [55, 59, 62, 67]],
+    roots: [36, 40, 41, 43],
+    scale: [67, 69, 72, 74, 76, 79, 81, 84],
+    mel: .5, lens: [1, 1, 2, 2], padType: 'triangle', padCut: 1500, padVol: .03,
+    pluckVol: .07, bassPos: [0, 3, 6], bassLen: 1.4, bassVol: .085, perc: 'hub',
+  },
   // Crownvale: a storybook march, D – G – Bm – A, with a singing melody.
   crownvale: {
     bpm: 92,
