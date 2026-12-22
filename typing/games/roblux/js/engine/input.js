@@ -7,9 +7,13 @@ export class Input {
     this.canvas = canvas; this.keys = new Set(); this.pressed = new Set();
     this.camDX = 0; this.camDY = 0; this.zoom = 0; this.enabled = true;
     this.touch = { active: false, jx: 0, jy: 0, jump: false, jumpPressed: false, sprint: false, interact: false };
-    this.handlers = {}; this.dragging = false; this.isTouch = matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+    this.handlers = {}; this.dragging = false;
+    // "touch" | "keys" | "pad": whatever the player used last. Touch-screen laptops start on keys and switch if tapped.
+    this.device = matchMedia("(pointer: coarse)").matches ? "touch" : "keys";
     this._bind(); this._buildTouch(touchRoot);
   }
+  get isTouch() { return this.device === "touch"; }
+  setDevice(d) { if (d === this.device) return; this.device = d; this._emit("device", d); }
   on(name, fn) { this.handlers[name] = fn; }
   _emit(name, e) { const f = this.handlers[name]; if (f) f(e); }
   _bind() {
@@ -17,11 +21,13 @@ export class Input {
       const k = e.code;
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
       if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(k) && this.enabled) e.preventDefault();
+      this.setDevice("keys"); document.documentElement.classList.remove("pad-nav");
       if (!this.keys.has(k)) this.pressed.add(k);
       this.keys.add(k); this._emit("key", e);
     };
     const ku = (e) => { this.keys.delete(e.code); };
     window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
+    window.addEventListener("pointerdown", (e) => { document.documentElement.classList.remove("pad-nav"); this.setDevice(e.pointerType === "touch" ? "touch" : "keys"); }, true);
     window.addEventListener("blur", () => this.reset());
     document.addEventListener("visibilitychange", () => { if (document.hidden) this.reset(); });
     // mouse drag orbit (left or right button) on the game canvas
@@ -78,6 +84,7 @@ export class Input {
     };
     btn(".tc-jump", () => { this.touch.jump = true; this.touch.jumpPressed = true; }, () => { this.touch.jump = false; });
     btn(".tc-act", () => { this.touch.interact = true; });
+    btn(".tc-reset", () => { this.touch.reset = true; });
     this.clearTouchPointers = () => {
       const a = sid, b = lid; clearStick(); lid = null;
       if (a !== null && stick.hasPointerCapture(a)) stick.releasePointerCapture(a);
@@ -85,23 +92,35 @@ export class Input {
       for (const release of releases) release();
     };
   }
+  // Controller input for menus (called once per frame while a menu is showing): one-shot A / B / tabs, and a
+  // repeating direction while the stick or d-pad is held.
+  uiPad(dt) {
+    const P = this.pollPad(), o = { nx: 0, ny: 0, a: P.jumpPressed, b: P.back, x: P.x2, y: P.reset, tab: P.tab, scroll: 0, ax: P.x, ay: P.y };
+    P.jumpPressed = P.interact = P.back = P.x2 = P.reset = false; P.tab = 0;
+    const sx = P.dx || (Math.abs(P.x) > 0.55 && Math.abs(P.x) >= Math.abs(P.y) ? Math.sign(P.x) : 0), sy = P.dy || (Math.abs(P.y) > 0.55 && Math.abs(P.y) > Math.abs(P.x) ? -Math.sign(P.y) : 0), dir = sx + "," + sy;
+    if (!sx && !sy) { P.navT = 0; P.navDir = dir; } else { P.navT = (P.navDir === dir ? P.navT || 0 : 0) - dt; if (P.navDir !== dir || P.navT <= 0) { o.nx = sx; o.ny = sx ? 0 : sy; P.navT = P.navDir === dir ? 0.13 : 0.38; } P.navDir = dir; }
+    if (P.camY) { o.scroll = P.camY * 1.4; this.camDY -= P.camY; } // right stick scrolls long menus
+    return o;
+  }
   // Called once per fixed step: returns movement intent and consumes one-shot presses.
   // Gamepad (standard mapping): left stick move, right stick camera, A jump, B/X interact, RT/LB run,
   // Start pause, Back map. Polled each step; button presses become one-shot "pressed" events.
   pollPad() {
     const pads = navigator.getGamepads ? navigator.getGamepads() : []; let p = null;
     for (const g of pads) if (g && g.connected && g.mapping === "standard") { p = g; break; }
-    const P = this.pad || (this.pad = { x: 0, y: 0, jump: false, run: false, prev: [] });
-    if (!p) { P.x = P.y = 0; P.jump = P.run = false; P.active = false; return P; }
+    const P = this.pad || (this.pad = { x: 0, y: 0, dx: 0, dy: 0, gas: 0, brake: 0, tab: 0, jump: false, run: false, prev: [] });
+    if (!p) { P.x = P.y = P.camY = P.dx = P.dy = P.gas = P.brake = P.tab = 0; P.jump = P.run = P.jumpPressed = P.interact = P.back = P.x2 = P.reset = false; P.prev = []; return P; }
     const dz = (v) => (Math.abs(v) < 0.18 ? 0 : (v - Math.sign(v) * 0.18) / 0.82);
     const b = (i) => !!(p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > 0.5));
-    P.x = dz(p.axes[0] || 0); P.y = -dz(p.axes[1] || 0);
-    const cx = dz(p.axes[2] || 0), cy = dz(p.axes[3] || 0); this.camDX += cx * 14; this.camDY += cy * 10;
+    P.x = dz(p.axes[0] || 0); P.y = -dz(p.axes[1] || 0); P.dx = (b(15) ? 1 : 0) - (b(14) ? 1 : 0); P.dy = (b(13) ? 1 : 0) - (b(12) ? 1 : 0);
+    P.gas = p.buttons[7] ? p.buttons[7].value : 0; P.brake = p.buttons[6] ? p.buttons[6].value : 0;
+    const cx = dz(p.axes[2] || 0), cy = dz(p.axes[3] || 0); this.camDX += cx * 14; this.camDY += cy * 10; P.camY = cy * 10;
     P.jump = b(0); P.run = b(7) || b(4) || Math.hypot(P.x, P.y) > 0.95;
     const edge = (i) => b(i) && !P.prev[i];
-    P.jumpPressed = edge(0); P.interact = edge(1) || edge(2);
-    if (edge(9)) this._emit("pad", "pause"); if (edge(8)) this._emit("pad", "map");
-    P.prev = p.buttons.map((q) => q.pressed); P.active = P.active || Math.abs(P.x) + Math.abs(P.y) + (P.jump ? 1 : 0) > 0;
+    P.jumpPressed = edge(0); P.interact = edge(1) || edge(2); P.back = edge(1); P.x2 = edge(2); P.reset = edge(3); P.tab = (edge(5) ? 1 : 0) - (edge(4) ? 1 : 0);
+    const start = edge(9), sel = edge(8); P.prev = p.buttons.map((q) => q.pressed || q.value > 0.5);
+    if (Math.abs(P.x) + Math.abs(P.y) + Math.abs(cx) + Math.abs(cy) > 0.05 || P.prev.some(Boolean)) this.setDevice("pad");
+    if (start) this._emit("pad", "pause"); if (sel) this._emit("pad", "map");
     return P;
   }
   bound(settings, action, fallback) { const k = settings && settings.keys && settings.keys[action]; return k || fallback; }
@@ -119,11 +138,12 @@ export class Input {
       jumpPressed: this.enabled && (this.pressed.has(J) || T.jumpPressed || P.jumpPressed),
       sprint: this.enabled && (k.has(R) || (R === "ShiftLeft" && k.has("ShiftRight")) || T.sprint || P.run || (settings && settings.autoRun && (Math.abs(x) + Math.abs(y) > 0))),
       interact: this.enabled && (this.pressed.has(I) || this.pressed.has("Enter") || T.interact || P.interact),
-      reset: this.enabled && this.pressed.has("KeyR"),
+      reset: this.enabled && (this.pressed.has("KeyR") || !!T.reset || !!P.reset),
+      gas: this.enabled ? P.gas : 0, brake: this.enabled ? P.brake : 0, // controller triggers (racing)
     };
-    this.pressed.clear(); T.jumpPressed = false; T.interact = false; P.jumpPressed = false; P.interact = false;
+    this.pressed.clear(); T.jumpPressed = false; T.interact = false; T.reset = false; P.jumpPressed = false; P.interact = false; P.reset = false;
     return s;
   }
   takeCamera() { const d = { dx: this.camDX, dy: this.camDY, zoom: this.zoom }; this.camDX = this.camDY = 0; this.zoom = 0; return d; }
-  reset() { this.keys.clear(); this.pressed.clear(); this.dragging = false; Object.assign(this.touch, { jx: 0, jy: 0, jump: false, jumpPressed: false, sprint: false, interact: false }); this.camDX = this.camDY = 0; if (this.clearTouchPointers) this.clearTouchPointers(); this._emit("reset"); }
+  reset() { this.keys.clear(); this.pressed.clear(); this.dragging = false; Object.assign(this.touch, { jx: 0, jy: 0, jump: false, jumpPressed: false, sprint: false, interact: false, reset: false }); this.camDX = this.camDY = 0; if (this.clearTouchPointers) this.clearTouchPointers(); this._emit("reset"); }
 }

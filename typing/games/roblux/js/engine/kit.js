@@ -366,11 +366,19 @@ export function cliffRock(r, h, seed = 1, segs = 20) {
 // into one mesh, cutting draw calls a lot (important for Chromebooks). Anything that moves, toggles or sways must
 // be inside an object with userData.anim = true (or use its own material) so it is left alone.
 export function batchStatic(root) {
-  const kit = new Set(mats.values()), groups = new Map(), victims = [];
+  const kit = new Set(mats.values()), groups = new Map(), victims = [], flats = new Map();
+  // Plain one-colour materials marked userData.batch: their colour is baked into the mesh so they can all share one material.
+  const flat = (m) => {
+    if (!m.userData.batch || !m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || m.map || m.normalMap || m.vertexColors || m.transparent || m.emissive.getHex() !== 0) return null;
+    const k = `${m.roughness.toFixed(1)}/${m.metalness.toFixed(1)}/${m.side}`;
+    if (!flats.has(k)) { const f = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: Number(m.roughness.toFixed(1)), metalness: Number(m.metalness.toFixed(1)), side: m.side }); f.userData.own = true; flats.set(k, f); }
+    return flats.get(k);
+  };
   root.updateMatrixWorld(true);
   root.traverse((o) => {
     if (!o.isMesh || o.isInstancedMesh || !o.visible) return;
-    const m = o.material; if (Array.isArray(m) || !kit.has(m) || m.transparent || m.onBeforeCompile && m.customProgramCacheKey && /sway/.test(m.customProgramCacheKey())) return;
+    let m = o.material; if (Array.isArray(m)) return; const fm = flat(m), tint = fm ? m.color : null; if (fm) m = fm;
+    if (!(fm || kit.has(m) || m.userData.batch) || m.transparent || m.onBeforeCompile && m.customProgramCacheKey && /sway/.test(m.customProgramCacheKey())) return;
     for (let p = o; p && p !== root; p = p.parent) if (p.userData.anim || !p.visible) return;
     const g = o.geometry; if (!g.attributes.position || !g.attributes.normal) return;
     const wp = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), cell = Math.floor(wp.x / 45) + ":" + Math.floor(wp.z / 45);
@@ -379,6 +387,7 @@ export function batchStatic(root) {
     if (!groups.has(key)) groups.set(key, { m, cast: o.castShadow, list: [] });
     const geo = g.clone().applyMatrix4(o.matrixWorld); if (!geo.attributes.uv) geo.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 2), 2));
     for (const k of Object.keys(geo.attributes)) if (!["position", "normal", "uv", "color"].includes(k)) geo.deleteAttribute(k);
+    if (tint) { const n = geo.attributes.position.count, col = new Float32Array(n * 3); for (let i = 0; i < n; i++) { col[i * 3] = tint.r; col[i * 3 + 1] = tint.g; col[i * 3 + 2] = tint.b; } geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); }
     groups.get(key).list.push(geo); victims.push(o);
   });
   let before = victims.length, after = 0;

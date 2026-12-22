@@ -16,6 +16,7 @@ export class Controller {
     this.coyote = 0; this.buffer = 0; this.jumping = false; this.airTime = 0; this.landTimer = 0; this.landImpact = 0;
     this.stepDist = 0; this.surface = "stone"; this.extForce = new THREE.Vector3(); this.frozen = false;
     this.speed = 0; this.moveAmount = 0; this.sprint = false; this.respawnPoint = { pos: new THREE.Vector3(), yaw: 0 };
+    this.carryX = 0; this.carryZ = 0; // speed borrowed from a moving platform when you jump off it
     this.fallTimer = 0; this.lastSafe = new THREE.Vector3(); this.jumpCount = 0; this.blocked = 0;
   }
   teleport(p, yaw = this.yaw) {
@@ -52,8 +53,9 @@ export class Controller {
       const rate = (amt > 0.01 ? M.accel : M.decel) * dt;
       if (dl <= rate) { v.x = tx; v.z = tz; } else { v.x += dx / dl * rate; v.z += dz / dl * rate; }
     } else {
-      if (amt > 0.01) { v.x += _wish.x * M.airAccel * amt * dt; v.z += _wish.z * M.airAccel * amt * dt; const cap = Math.max(top, hv, M.walk); const n = Math.hypot(v.x, v.z); if (n > cap) { v.x *= cap / n; v.z *= cap / n; } }
-      else { const k = Math.max(0, 1 - M.airDrag * dt); v.x *= k; v.z *= k; }
+      if (amt > 0.01) { const back = v.x * _wish.x + v.z * _wish.z < 0, acc = (back ? M.airTurn : M.airAccel) * amt * dt; v.x += _wish.x * acc; v.z += _wish.z * acc; const cap = Math.max(top, hv, M.walk); const n = Math.hypot(v.x, v.z); if (n > cap) { v.x *= cap / n; v.z *= cap / n; } }
+      else if (this.extForce.x || this.extForce.z) { const k = Math.max(0, 1 - M.airDrag * dt); v.x *= k; v.z *= k; } // wind still pushes you
+      else { const dx = this.carryX - v.x, dz = this.carryZ - v.z, dl = Math.hypot(dx, dz), r = M.airBrake * dt; if (dl <= r) { v.x = this.carryX; v.z = this.carryZ; } else { v.x += dx / dl * r; v.z += dz / dl * r; } }
     }
     // face the movement direction
     if (amt > 0.05) { let d = Math.atan2(_wish.x, _wish.z) - this.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); this.yaw += d * Math.min(1, M.turnRate * dt); }
@@ -63,7 +65,8 @@ export class Controller {
     this.coyote = this.grounded ? M.coyote : Math.max(0, this.coyote - dt);
     if (this.buffer > 0 && this.coyote > 0) {
       v.y = M.jump; this.buffer = 0; this.coyote = 0; this.grounded = false; this.jumping = true; this.jumpCount++;
-      if (this.ground && this.ground.moving) { v.x += this.ground.vel.x * 0.8; v.z += this.ground.vel.z * 0.8; }
+      this.carryX = this.carryZ = 0;
+      if (this.ground && this.ground.moving) { this.carryX = this.ground.vel.x * 0.8; this.carryZ = this.ground.vel.z * 0.8; v.x += this.carryX; v.z += this.carryZ; }
       this.ground = null; this.emit("jump");
     }
     if (this.jumping && !input.jump && v.y > 0) { v.y *= M.jumpCut; this.jumping = false; }
@@ -99,7 +102,7 @@ export class Controller {
       this.grounded = true; this.ground = hitGround === "ground" ? null : hitGround;
       this.surface = hitGround === "ground" ? this.phys.groundSurface(this.pos.x, this.pos.z) : hitGround.surface;
       if (!wasGrounded && this.airTime > 0.12) { this.landImpact = Math.min(1, fallSpeed / 22); this.landTimer = 0.22; this.emit("land", { speed: fallSpeed, surface: this.surface }); }
-      this.airTime = 0; this.fallTimer = 0;
+      this.airTime = 0; this.fallTimer = 0; this.carryX = this.carryZ = 0;
       if (!this.ground || !this.ground.moving) this.lastSafe.copy(this.pos);
     } else { this.ground = null; this.airTime += dt; }
     if (bounce) { v.y = bounce; this.grounded = false; this.ground = null; this.jumping = false; this.coyote = 0; this.emit("bounce"); }

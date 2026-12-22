@@ -79,7 +79,7 @@ export class Renderer {
   }
   applyGrade() {
     if (!this.post || !this.atmo) return; const c = this.post.mComp.uniforms, a = this.atmo;
-    c.exposure.value = a.exposure ?? 1.0; c.bloomStr.value = a.bloom ?? 0.08; c.sat.value = a.saturation ?? 1.12; c.contrast.value = a.contrast ?? 1.04; c.vignette.value = a.vignette ?? 0.4;
+    c.exposure.value = (a.exposure ?? 1.0) * 1.15; c.bloomStr.value = a.bloom ?? 0.08; c.sat.value = a.saturation ?? 1.12; c.contrast.value = a.contrast ?? 1.04; c.vignette.value = a.vignette ?? 0.4;
     this.post.mPre.uniforms.threshold.value = a.bloomThreshold ?? 1.6;
   }
   makeEnvironment(a) {
@@ -107,7 +107,7 @@ export class Renderer {
     this.time += dt; this.skyMat.uniforms.time.value = this.time;
     this.sky.position.copy(this.camera.position);
     if (this.post) this.post.render(this.scene, this.camera, this.time);
-    else { this.r.setRenderTarget(null); this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.toneMappingExposure = (this.atmo && this.atmo.exposure) || 1; this.r.render(this.scene, this.camera); }
+    else { this.r.setRenderTarget(null); this.r.toneMapping = THREE.ACESFilmicToneMapping; this.r.toneMappingExposure = ((this.atmo && this.atmo.exposure) || 1) * 0.78; /* three.js brightens ACES by 1/0.6; this matches Medium/High */ this.r.render(this.scene, this.camera); }
     if (this.post) this.r.toneMapping = THREE.NoToneMapping;
   }
 }

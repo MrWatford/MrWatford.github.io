@@ -232,7 +232,11 @@ export function signTexture(lines, opt = {}) {
   x.strokeStyle = opt.trim || "#f3c45a"; x.lineWidth = 10; x.strokeRect(12, 12, W - 24, H - 24);
   x.fillStyle = opt.fg || "#fff4dc"; x.textAlign = "center"; x.textBaseline = "middle";
   const k = H / 256, sizes = (opt.sizes || [64, 34, 30]).map((s) => s * Math.max(0.8, k) * 1.55);
-  lines.forEach((l, i) => { let fs = sizes[i] || 28; x.font = `${i ? 700 : 800} ${fs}px "Baloo 2", "Trebuchet MS", system-ui, sans-serif`; while (x.measureText(l).width > W - 50 && fs > 12) { fs -= 2; x.font = `${i ? 700 : 800} ${fs}px "Baloo 2", "Trebuchet MS", system-ui, sans-serif`; } x.fillText(l, W / 2, H * (lines.length === 1 ? 0.5 : 0.28 + i * (0.48 / Math.max(1, lines.length - 1)))); });
+  // shrink each line to the sign width, then shrink the whole stack if it is too tall, and centre it
+  const font = (i, fs) => `${i ? 700 : 800} ${fs}px "Baloo 2", "Trebuchet MS", system-ui, sans-serif`;
+  let fit = lines.map((l, i) => { let fs = sizes[i] || 28; x.font = font(i, fs); while (x.measureText(l).width > W - 60 && fs > 12) { fs -= 2; x.font = font(i, fs); } return fs; });
+  const tall = fit.reduce((a, fs) => a + fs * 0.98, 0), room = H - 44; if (tall > room) fit = fit.map((fs) => fs * room / tall);
+  let y = H / 2 - fit.reduce((a, fs) => a + fs * 0.98, 0) / 2; lines.forEach((l, i) => { const h = fit[i] * 0.98; x.font = font(i, fit[i]); x.fillText(l, W / 2, y + h / 2 + fit[i] * 0.05); y += h; });
   const t = tex(c, { clamp: true }); return t;
 }
 // Soft round sprite for particles/glows

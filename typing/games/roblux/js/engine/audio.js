@@ -400,7 +400,8 @@ export class Audio {
     const comp = c.createDynamicsCompressor();
     comp.threshold.value = -14; comp.knee.value = 12; comp.ratio.value = 3;
     comp.attack.value = 0.01; comp.release.value = 0.25;
-    this.master.connect(comp); comp.connect(c.destination);
+    const out = c.createGain(); out.gain.value = 1.7; // overall level (measured peaks stay under 0.4, so nothing distorts)
+    this.master.connect(comp); comp.connect(out); out.connect(c.destination);
     this._comp = comp;
 
     this.musicBus = c.createGain(); this.musicBus.gain.value = s.music * 0.6;

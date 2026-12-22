@@ -45,10 +45,10 @@ void main(){
   c *= exposure;
   c = aces(c);
   float lum = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(mix(vec3(lum), c, sat), 0.0); // colour grading: richer colours
-  c = clamp((c - 0.5) * contrast + 0.5, 0.0, 1.0);
   c *= mix(1.0, smoothstep(0.85, 0.2, r2 * 1.6), vignette);
   c = mix(c, vec3(1.0, 0.97, 0.9), flash);
-  c = srgb(c);
+  c = srgb(clamp(c, 0.0, 1.0));
+  c = clamp((c - 0.5) * contrast + 0.5, 0.0, 1.0); // contrast on display colours, so shadows stay readable instead of going black
   c += (hash(vUv * res) - 0.5) * 0.018;
   gl_FragColor = vec4(c, 1.0); }`;
 const FXAA = `uniform sampler2D src; uniform vec2 texel; varying vec2 vUv;
