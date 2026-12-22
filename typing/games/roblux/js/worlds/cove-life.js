@@ -33,7 +33,7 @@ const onSand = (x, z) => x >= -12 && z > 29.5;
 
 export function create(ctx) {
   const root = ctx.root, phys = ctx.physics, Q = ctx.quality, state = ctx.state;
-  const own = [], keep = (m) => (own.push(m), m);
+  const own = [], keep = (m) => { own.push(m); if (m.isMaterial) m.userData.batch = true; return m; };
   const T = townKit(ctx, own), scatter = new K.Scatter(root, { shadows: Q.shadows });
   const anims = [], ground = groundHeight, lighthouseParts = {};
   let refreshMarkersAcc = 0, markerTargets = [];
@@ -309,7 +309,7 @@ export function create(ctx) {
   const portalPos = new V(0, 0, -56);
   {
     const arch = K.archFrame(4.2, 5.8, 1.0, { stone: "ashlar", gem: 0x37d6c6 }); arch.position.copy(portalPos); root.add(arch);
-    const glowMat = keep(new THREE.MeshBasicMaterial({ color: 0x7ff2ff, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+    const glowMat = keep(new THREE.MeshBasicMaterial({ color: 0x7ff2ff, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending })); // seen from the town side only, so it never hazes the view from behind
     const s = new THREE.Shape(); s.moveTo(-2.1, 0); s.lineTo(2.1, 0); s.lineTo(2.1, 3.7); s.absarc(0, 3.7, 2.1, 0, Math.PI, false); s.lineTo(-2.1, 0);
     const glow = new THREE.Mesh(new THREE.ShapeGeometry(s, 24), glowMat); glow.position.set(0, 0.05, -56); glow.userData.anim = true; root.add(glow);
     anims.push((t) => { glowMat.opacity = 0.45 + Math.sin(t * 2.4) * 0.12; });
@@ -532,7 +532,7 @@ export function create(ctx) {
   }
 
   const places = [
-    { id: "cove-arrival", name: "Cove Portal", x: 0, z: -52, spawn: { pos: new V(0, 0.1, -51), yaw: 0 } },
+    { id: "cove-arrival", name: "Cove Portal", x: 0, z: -52, spawn: { pos: new V(0, 0.1, -47.5), yaw: 0 } },
     { id: "cove-square", name: "Town Square", x: 0, z: 5, spawn: { pos: new V(0, 0.1, -6.5), yaw: 0 } },
     { id: "cove-post", name: "Cove Post", x: -17, z: -4, spawn: { pos: new V(-10.5, 0.1, -4), yaw: -Math.PI / 2 } },
     { id: "cove-cafe", name: "Tidepool Café", x: 17, z: -4, spawn: { pos: new V(10.2, 0.1, -4), yaw: Math.PI / 2 } },
@@ -588,7 +588,7 @@ export function create(ctx) {
     titleCamera(t) { return { pos: new V(-6 + Math.sin(t * 0.05) * 6, 9, 26), look: new V(4, 2, 0) }; },
     exit() {
       ctx.ui.objective(""); dropCarry(); ctx.avatar.carry = false;
-      can.removeFromParent(); grab.removeFromParent();
+      for (const o of [can, grab]) { o.removeFromParent(); o.traverse((q) => q.geometry && q.geometry.dispose()); }
       K.mat("lampGlass").emissiveIntensity = lampBase; K.mat("windowGlow").emissiveIntensity = winBase;
       job = null;
     },

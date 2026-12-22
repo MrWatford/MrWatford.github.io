@@ -137,7 +137,7 @@ export function create(ctx) {
     const tray = D2.tray || (D2.tray = el("section", { class: "decor-tray", id: "decorTray" }));
     tray.innerHTML = "";
     const items = DECOR.filter((d) => state.decorFree(d.id) > 0);
-    tray.append(el("div", { class: "dt-head" }, el("b", {}, D2.carry ? `Placing: ${decorById(D2.carry.id).name}` : "Storage tray"), el("span", { class: "hint" }, D2.carry ? (ctx.input.isTouch ? "Tap the floor to place it." : "Move the mouse to aim, click to place. R rotates.") : (ctx.input.isTouch ? "Tap furniture in the room to move it, or pick from storage." : "Click furniture in the room to move it, or pick something from storage."))));
+    tray.append(el("div", { class: "dt-head" }, el("b", {}, D2.carry ? `Placing: ${decorById(D2.carry.id).name}` : "Storage tray"), el("span", { class: "hint" }, D2.carry ? (ctx.input.device === "pad" ? "Left stick moves it. A places, X rotates, Y puts it in storage, B cancels." : ctx.input.isTouch ? "Tap the floor to place it." : "Move the mouse to aim, click to place. R rotates.") : (ctx.input.device === "pad" ? "LB / RB pick up furniture in the room, or choose from storage with A." : ctx.input.isTouch ? "Tap furniture in the room to move it, or pick from storage." : "Click furniture in the room to move it, or pick something from storage."))));
     const list = el("div", { class: "dt-items" });
     if (!items.length) list.append(el("p", { class: "hint" }, "Storage is empty. Buy decor in the Decor Catalog."));
     for (const d of items) list.append(el("button", { class: "item", "aria-pressed": String(!!D2.carry && D2.carry.id === d.id && D2.carry.index < 0), onclick: () => pick(d.id, -1) }, el("img", { src: thumb(d.id), alt: "" }), `${d.name} ×${state.decorFree(d.id)}`));
@@ -202,6 +202,15 @@ export function create(ctx) {
     frame(dt, t) { for (const f of ticks) f(t); },
     decorating: () => D2.on,
     cameraShot() { const a = innerWidth / Math.max(1, innerHeight), k = a < 1 ? Math.min(1.9, 1.15 / a) : 1; return { pos: new V(0, 8.2 * k, 6.6 * k), look: new V(0, 0, -0.2 + (a < 1 ? 0.8 : 0)) }; },
+    // controller: returns true when it used this frame's input (otherwise the tray buttons get it)
+    onPad(p, dt) {
+      if (!D2.on) return false;
+      if (!D2.carry) { const L = state.p.home.layout; if (p.tab && L.length) { D2.cycle = ((D2.cycle ?? (p.tab > 0 ? -1 : 0)) + p.tab + L.length) % L.length; pick(L[D2.cycle].id, D2.cycle); return true; } return false; }
+      if (p.tab && D2.carry.index >= 0) { const L = state.p.home.layout, i = (D2.carry.index + p.tab + L.length) % L.length; D2.cycle = i; pick(L[i].id, i); return true; }
+      if (p.ax || p.ay) { D2.x = Math.max(ROOM.minX, Math.min(ROOM.maxX, D2.x + p.ax * 4 * dt)); D2.z = Math.max(ROOM.minZ, Math.min(ROOM.maxZ, D2.z - p.ay * 4 * dt)); updateGhost(); }
+      if (p.a) place(); else if (p.b) cancel(); else if (p.x) rotate(); else if (p.y) putAway();
+      return true;
+    },
     onKey(e) { if (!D2.on) return; if (e.code === "KeyR") rotate(); else if (e.code === "Escape") { if (D2.carry) cancel(); else endDecorate(); } else if (e.code === "Delete" || e.code === "Backspace") putAway(); else if (e.code === "Enter") place(); },
     exit() { if (D2.on) endDecorate(); ctx.hudAction(null); ctx.ui.objective(""); },
     dispose() { clearGhost(); for (const f of furniture) if (f.collider) phys.remove(f.collider); for (const x of own) x.dispose && x.dispose(); },

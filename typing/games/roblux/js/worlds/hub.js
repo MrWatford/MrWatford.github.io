@@ -514,7 +514,10 @@ export function create(ctx) {
     get discovered() { return ctx.state.p.progress.discovered; },
     enter(spawnId) {
       const sp = places.find((p) => p.id === spawnId)?.spawn || this.spawns[spawnId] || spawnArrival;
-      if (spawnId === "portal" && portals[0]) { const p = portals[0]; const fwd = new V(Math.sin(p.ry), 0, Math.cos(p.ry)); const pos = p.pos.clone().addScaledVector(fwd, 2.5); pos.y = 0.95; ctx.controller.teleport(pos, p.ry); }
+      if (spawnId === "portal" && portals[0]) { // step out of the portal you left through, far enough that the camera is in front of it too
+        const from = ctx.state.p.world.last, p = portals.find((q) => q.entry.worlds.some((w) => w.id === from)) || portals[0];
+        const pos = p.pos.clone().addScaledVector(new V(Math.sin(p.ry), 0, Math.cos(p.ry)), 6.4); pos.y = 0.2; ctx.controller.teleport(pos, p.ry);
+      }
       else ctx.controller.teleport(sp.pos, sp.yaw);
       ctx.controller.setCheckpoint(spawnArrival.pos, spawnArrival.yaw);
       const P = ctx.state.p;

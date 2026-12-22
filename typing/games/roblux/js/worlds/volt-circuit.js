@@ -146,13 +146,14 @@ export function create(ctx) {
   // ---------- cars ----------
   const P = ctx.state.p, sel = P.garage.sel, myBody = garageById(sel.car)?.value || "comet";
   const entrants = [{ me: true, name: P.nickname, body: myBody, paint: garageById(sel.paint)?.value ?? 0, wheels: garageById(sel.wheels)?.value || "classic" }];
-  if (mode === "race") RIVALS.slice(0, Q.npc < 1 ? 3 : 4).forEach((r) => entrants.push(Object.assign({}, r, { wheels: "classic" })));
+  // Low graphics races 3 rivals: keep the fastest, a middle one and the easy one so every driver has someone to race
+  if (mode === "race") RIVALS.forEach((r, k) => { if (Q.npc < 1 && k === 1) return; entrants.push(Object.assign({ grip: def.rivalGrip[k] }, r, { wheels: "classic" })); });
   const cars = entrants.map((e, i) => {
-    const car = new Car(T, { body: e.body, speedScale: e.me ? 1 : (def.rivalPace || 1) }); const model = buildCar(e.body, e.paint, e.wheels); model.userData.anim = true; add(model);
+    const car = new Car(T, { body: e.body, speedScale: 1 }); const model = buildCar(e.body, e.paint, e.wheels); model.userData.anim = true; add(model);
     let av = null;
     if (e.me) { av = ctx.avatar; } else { av = new Avatar({ body: "standard", skin: (i * 3) % SKIN_TONES.length, face: ["grin", "determined", "joy", "smile"][i % 4], hairColor: i % 8, hair: ["hair-curly", "hair-short", "hair-bun", "hair-spiky"][i % 4], top: "top-jacket", topColor: (i * 2 + 1) % 12, bottom: "bottom-joggers", bottomColor: 8, shoes: "shoes-sneakers", shoesColor: 7, hat: "hat-none", hatColor: 0, glasses: i % 2 ? "glasses-shades" : "glasses-none", back: "back-none", backColor: 0, neck: "neck-none" }); }
     model.userData.seat.add(av.root); av.root.position.set(0, -0.25, 0); av.root.rotation.set(0, 0, 0); av.root.scale.setScalar(0.85);
-    return { e, car, model, av, drv: e.me ? null : new Driver(car, e.skill || 0.88, i % 2 ? 2.6 : -2.6, i + 1), lap: null, name: e.name, own: !e.me };
+    return { e, car, model, av, drv: e.me ? null : new Driver(car, 1, i % 2 ? 2.6 : -2.6, i + 1, e.grip), lap: null, name: e.name, own: !e.me };
   });
   const playerSlot = mode === "race" ? 2 : 0; // start the player mid-grid in a race (fair: not first, not last)
   const order = cars.slice(); if (mode === "race") { const me = order.shift(); order.splice(Math.min(playerSlot, order.length), 0, me); }
@@ -164,7 +165,7 @@ export function create(ctx) {
   // ---------- race state ----------
   const st = { phase: "grid", t: 0, countdown: 3.6, runId: null, finishedAt: null, wrong: 0, camPos: new V(), camLook: new V(), fov: 60, lastLapBanner: 0, shownResults: false };
   function newRun() { st.runId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-  function reset() { grid(); st.phase = "grid"; st.countdown = 3.6; st.finishedAt = null; st.shownResults = false; newRun(); for (const l of lights) l.emissiveIntensity = 0; snapCam(); }
+  function reset() { grid(); st.phase = "grid"; st.countdown = 3.6; st.finishedAt = null; st.shownResults = false; newRun(); for (const l of lights) { l.color.set(0x331a1a); l.emissive.set(0xff2a2a); l.emissiveIntensity = 0; } snapCam(); }
   function snapCam() { const c = me.car, fx = Math.sin(c.heading), fz = Math.cos(c.heading); st.camPos.set(c.x - fx * 8, c.y + 3.2, c.z - fz * 8); st.camLook.set(c.x + fx * 4, c.y + 1, c.z + fz * 4); }
   const raceHud = () => {
     const rk = rank(cars.map((c) => c.lap)), pos = rk.indexOf(0) + 1, l = me.lap;
@@ -217,7 +218,11 @@ export function create(ctx) {
         if (racing) {
           if (c === me) {
             if (st.phase === "done") ci = { steer: 0, throttle: 0, brake: 0.3, drift: false };
-            else ci = { steer: inp.x, throttle: inp.y > 0.1 ? inp.y : (touch && inp.y > -0.3 ? 1 : 0), brake: inp.y < -0.1 ? -inp.y : 0, drift: inp.jump };
+            else {
+              const gas = inp.gas || 0, brk = inp.brake || 0, dead = touch ? 0.3 : 0.1; // touch: small downward wobbles don't brake
+              const brake = Math.max(brk, inp.y < -dead ? -inp.y : 0);
+              ci = { steer: inp.x, throttle: Math.max(gas, inp.y > 0.1 ? inp.y : 0, touch && !brake ? 1 : 0), brake, drift: inp.jump };
+            }
             if (inp.reset && st.phase === "race") this.respawn();
           } else ci = c.drv.input(dt, cars.map((q) => q.car));
         }

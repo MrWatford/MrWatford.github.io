@@ -232,7 +232,7 @@ export function create(ctx){
  opening.absarc(0,2,1.20,0,Math.PI,false);opening.lineTo(-1.20,0);
  const gateSurface=mesh(new T.ShapeGeometry(opening,20),gateLight);gateSurface.castShadow=false;gate.add(gateSurface);
  sign(-2.7,-36.6,['AURORA JUNCTION','Return portal']);
- interact(0,-36.5,'Return to Aurora Junction',()=>ctx.travel('hub','arrival'),3.4);
+ interact(0,-36.5,'Return to Aurora Junction',()=>ctx.travel('hub','portal'),3.4);
  const start=point(0,-30);
  function objective(){
    const s=!e.camp?`Build camp · Wood ${e.wood}/4 · Stone ${e.stones}/3\n${e.wood===4&&e.stones===3?'Return to the camp workbench.':'Follow the trail or open Map to find supplies.'}`:!e.upgraded?`Upgrade camp · Fishing ${e.fish?'1':'0'}/1 · Wildlife ${e.sightings}/2\n${e.fish&&e.sightings===2?'Return to the camp workbench.':!e.fish?'Try the dock south of camp.':'Open Map to find wildlife observation spots.'}`:'Expedition complete · Explore or return to Aurora Junction';
