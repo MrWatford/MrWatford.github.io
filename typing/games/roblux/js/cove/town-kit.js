@@ -20,7 +20,7 @@ export function signMesh(lines, w, h, opts = {}) {
 // Kit bound to one world: root group, physics, owned-material list.
 export function townKit(ctx, own) {
   const root = ctx.root, phys = ctx.physics;
-  const keep = (m) => (own.push(m), m);
+  const keep = (m) => { own.push(m); if (m.isMaterial) m.userData.batch = true; return m; }; // batch: K.batchStatic may merge these
   const plaster = new Map();
   const plasterMat = (hex) => { if (!plaster.has(hex)) plaster.set(hex, keep(new THREE.MeshStandardMaterial({ color: hex, roughness: 0.85 }))); return plaster.get(hex); };
   const ceilMat = keep(new THREE.MeshStandardMaterial({ color: 0xf6efe2, roughness: 0.9, side: THREE.BackSide }));
