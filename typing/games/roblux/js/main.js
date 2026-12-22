@@ -9,12 +9,12 @@ import { PhysicsWorld } from "./engine/physics.js";
 import { Controller } from "./engine/controller.js";
 import { FollowCamera } from "./engine/camera.js";
 import { Particles } from "./engine/fx.js";
-import { Audio } from "./engine/audio.js?v=skybreak-soundtracks";
+import { Audio } from "./engine/audio.js?v=0.8.0";
 import * as K from "./engine/kit.js";
 import { setTextureQuality, glowSprite } from "./engine/textures.js";
 import { Avatar } from "./avatar/avatar.js";
 import { DEFAULT_LOOK } from "./avatar/catalog.js";
-import { SaveStore, SLOTS, newProfile, loadSettings, saveSettings, exportText, importText, keyLabel } from "./game/save.js";
+import { SaveStore, SLOTS, newProfile, keyLabel, loadSettings, saveSettings, exportText, importText } from "./game/save.js";
 import { GameState, levelInfo } from "./game/state.js";
 import { WORLDS, worldById, isUnlocked, portalEntries } from "./game/worlds.js";
 import { TRACKS } from "./race/tracks.js";
@@ -22,10 +22,11 @@ import { GARAGE, garageById } from "./race/garage-data.js";
 import { CAR_BODIES } from "./race/car-physics.js";
 import { UI, $, el, fmtTime } from "./ui/ui.js";
 import { Creator } from "./ui/creator.js";
+import { PadNav } from "./ui/pad-nav.js";
 
 const STEP = 1 / 60, params = new URLSearchParams(location.search);
 const G = { mode: "boot", world: null, worldId: null, paused: false, state: null, slot: "slot1", time: 0, interacts: [], near: null, runData: null, fpsAcc: [], lowFpsT: 0 };
-let settings, renderer, input, audio, ui, store, physics, controller, cam, avatar, particles, creator, root, blob;
+let settings, renderer, input, audio, ui, store, physics, controller, cam, avatar, particles, creator, root, blob, padNav;
 
 // ---------------------------------------------------------------- boot
 const setLoad = (k, msg) => { $("#loadBar").style.width = Math.round(k * 100) + "%"; $("#loadMsg").textContent = msg; };
@@ -124,7 +125,8 @@ const ctx = {
 };
 async function loadWorld(id, spawn, p = {}, progress) {
   const def = worldById(id); if (!def || def.status !== "playable" || (def.previewOnly && !(id === "wonderworks-park" ? BRAND.wonderworksPreview : BRAND.rescuePreview))) { id = "hub"; spawn = "arrival"; }
-  if (G.world) { try { G.world.exit(); G.world.dispose(); } catch (e) { console.warn(e); } }
+  // G.world stays empty until the new one is ready, so the old world can't keep running while files download
+  if (G.world) { const old = G.world; G.world = null; try { old.exit(); old.dispose(); } catch (e) { console.warn(e); } }
   if (root) { const seen = new Set(); root.traverse((o) => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m && m.userData && m.userData.own && !seen.has(m)) { seen.add(m); if (m.map) m.map.dispose(); m.dispose(); } }); }
   physics.clear(); G.interacts = []; G.near = null; G.nearLabel = null; ui.prompt(null); K.resetKitAnim(); particles.clear(); K.clearProtos();
   renderer.resetScene(); root = new THREE.Group(); root.name = "world"; renderer.scene.add(root, avatar.root, particles.pts, blob);
@@ -143,9 +145,9 @@ async function loadWorld(id, spawn, p = {}, progress) {
 let traveling = false;
 async function travel(id, spawn = "start", p = {}) {
   if (traveling) return; traveling = true;
-  ui.closePanel(true); G.paused = false; input.reset();
+  ui.closePanel(true); G.paused = false; audio.setPaused(false); input.reset();
   audio.play("portal-enter"); $("#fade").classList.add("on");
-  await new Promise((r) => setTimeout(r, 480));
+  await new Promise((r) => setTimeout(r, 480)); ui.clearBanner();
   try { await loadWorld(id, spawn, p); }
   catch (e) { console.error(e); ui.toast("⚠️", "Couldn't open that world", "Returning to Aurora Junction."); await loadWorld("hub", "arrival"); }
   G.mode = "play"; showHud(true);
@@ -154,7 +156,7 @@ async function travel(id, spawn = "start", p = {}) {
 
 // ---------------------------------------------------------------- title / profiles / creator
 function showTitle() {
-  G.mode = "title"; G.profileActive = false; showHud(false); $("#title").hidden = false; ui.closePanel(true);
+  G.mode = "title"; G.profileActive = false; audio.setPaused(false); showHud(false); $("#title").hidden = false; ui.closePanel(true);
   avatar.root.visible = false; blob.visible = false;
   const last = G.slotInfo[settings.lastSlot]?.profile, any = SLOTS.some((s) => G.slotInfo[s]?.profile);
   $("#btnContinue").hidden = !last; $("#btnPlayNew").hidden = !!last;
@@ -217,7 +219,7 @@ function profilesPanel() {
 
 // ---------------------------------------------------------------- pause & panels
 function pause(on, keepPanel) {
-  if (G.mode !== "play") return;
+  if (G.mode !== "play" || !G.world || (on && traveling)) return;
   G.paused = on; audio.setPaused(on); input.reset();
   if (!on) { ui.closePanel(true); return; }
   if (!keepPanel) pauseMenu();
@@ -229,9 +231,9 @@ function pauseMenu() {
   const grid = el("div", { class: "pause-grid" },
     b("▶", "Resume", () => pause(false), "primary"),
     !inHub ? b("🏠", "Return to Hub", async () => { if (W.activeRun && W.activeRun() && !(await ui.confirm("Leave this run?", "Your current run's time won't count. Medallions you already found stay collected.", "Leave", "Keep playing"))) return pauseMenu(); travel("hub", W.id === "wonderworks-park" ? "wonderworks" : W.id === "summit-rescue" || W.id === "redbank-creek" ? "rescue-post" : "portal"); }) : null,
-    W.isCourse ? b("↺", "Restart run", () => { W.restart(); pause(false); }) : null,
-    W.isCourse ? b("⚑", "Back to checkpoint", () => { W.respawn(); pause(false); }) : null,
-    W.isCourse ? b("🎯", W.practice ? "Switch to timed run" : "Practice mode (no timer)", () => { W.togglePractice(); pause(false); }) : null,
+    W.isCourse ? b("↺", W.isRace ? "Restart race" : "Restart run", () => { W.restart(); pause(false); }) : null,
+    W.isCourse && !(W.isRace && !W.activeRun()) ? b("⚑", W.isRace ? "Put car back on the road" : "Back to checkpoint", () => { W.respawn(); pause(false); }) : null,
+    W.isCourse && !W.isRace ? b("🎯", W.practice ? "Switch to timed run" : "Practice mode (no timer)", () => { W.togglePractice(); pause(false); }) : null,
     inHub ? b("👕", "Wardrobe", () => openCreator("wardrobe")) : null,
     inHub ? b("🏠", "Go to my home", () => travel("home", "door")) : null,
     inHub && G.state.p.progress.tutorial === "pending" ? b("⏭", "Skip the tour", () => { W.skipTour(); pause(false); }) : null,
@@ -281,7 +283,8 @@ function savesPanel() {
   ui.openPanel("Save Backup", body, { onClose: pauseMenu });
 }
 function mapPanel() {
-  if (G.world && G.world.mapPanel) { G.world.mapPanel(); return; }
+  if (!G.world || traveling) return;
+  if (G.world.mapPanel) { G.world.mapPanel(); return; }
   if (G.worldId !== "hub") {
     const W = G.world, wd = worldById(G.worldId) || {}; const SECTIONS = { "meadow-run": ["Stepping stones", "Balance beams", "Moving platforms", "Bounce pad to the high meadow", "Crumbly bridge", "Sweeper log + updraft fan", "Spiral climb to the Summit Bell"], "canyon-crossing": ["Glow bridge (panels vanish in a wave)", "Spinning stones", "Swing bridge", "Windy steps", "Cross sweeper + lift", "Crumbling stairs to the Sunset Bell"], "stormspire-summit": ["Gusty beams", "Vanishing panels + slider", "Storm wheel", "Swing bridge", "Updraft ladder", "Crumbling stairs + lift to the Storm Bell"] };
     const body = el("div", {}, el("p", {}, `${wd.short || "This course"}: follow the glowing arrows. Each flag is a checkpoint — fall off and you'll pop back at the last one.`),
@@ -398,7 +401,13 @@ function runHud(d) {
   $("#runTime").textContent = d.practice ? "Practice" : fmtTime(d.time); $("#runCp").textContent = `Checkpoint ${d.cp}/${d.cps}`; $("#runMed").textContent = `Medallions ${d.medals}/3`; $("#runGoal").textContent = d.goal;
 }
 function flash() { const f = $("#fade"); f.style.transition = "opacity .12s"; f.classList.add("on"); setTimeout(() => { f.classList.remove("on"); setTimeout(() => (f.style.transition = ""), 300); }, 140); }
-function showHud(on) { $("#hud").hidden = !on; $("#hud").classList.toggle("touch-hud", input.isTouch); $("#touch").hidden = !(on && input.isTouch); $("#fps").hidden = !(on && settings.showFps); if (!on) ui.prompt(null); }
+function showHud(on) {
+  const W = G.world, race = !!(W && W.isRace), rs = $("#tcReset"), jb = $("#tcJump");
+  rs.hidden = !(W && W.isCourse); rs.setAttribute("aria-label", race ? "Put the car back on the road" : "Back to the last checkpoint");
+  jb.textContent = race ? "Drift" : "⤒"; jb.setAttribute("aria-label", race ? "Drift" : "Jump"); jb.classList.toggle("word", race);
+  $(".tc-act").hidden = race; document.documentElement.classList.toggle("touch-on", input.isTouch);
+  $("#hud").hidden = !on; $("#hud").classList.toggle("touch-hud", input.isTouch); $("#touch").hidden = !(on && input.isTouch); $("#fps").hidden = !(on && settings.showFps); if (!on) { ui.prompt(null); G.near = null; }
+}
 
 // ---------------------------------------------------------------- player events → sound & particles
 function onPlayerEvent(name, d) {
@@ -450,7 +459,11 @@ function bindGlobal() {
   $("#btnProfiles").onclick = () => { startAudio(); profilesPanel(); };
   $("#btnSettings").onclick = () => { startAudio(); settingsPanel(); };
   $("#btnHelp").onclick = () => { startAudio(); ui.openPanel("How to Play", ui.helpBody(input.isTouch, settings.keys)); };
-  input.on("pad", (what) => { startAudio(); if (G.mode !== "play") return; if (what === "pause") { if (ui.isOpen()) ui.closePanel(); else pause(!G.paused); } if (what === "map" && !G.paused && !ui.isOpen()) { pause(true, true); mapPanel(); } });
+  input.on("pad", (what) => { startAudio(); if (G.mode !== "play" || parkOpen) return; if (what === "pause") { if (ui.isOpen()) { if (ui.panelEsc !== false) ui.closePanel(); } else pause(!G.paused); } if (what === "map" && !G.paused && !ui.isOpen()) { pause(true, true); mapPanel(); } });
+  input.on("device", () => { if (G.mode === "play") showHud(true); G.near = G.nearLabel = null; });
+  padNav = new PadNav(() => { // B button: back out of whatever is open
+    if (ui.isOpen()) { if (ui.panelEsc !== false) ui.closePanel(); } else if (G.mode === "decorate") G.world.onKey({ code: "Escape" });
+  });
   $("#btnPause").onclick = () => pause(true);
   $("#btnMap").onclick = () => { pause(true, true); mapPanel(); };
   document.addEventListener("pointerdown", startAudio, { once: true });
@@ -481,10 +494,13 @@ let last = performance.now(), acc = 0, fpsT = 0, fpsN = 0;
 const _ray = new THREE.Vector3(), _down = new THREE.Vector3(0, -1, 0), _a = new THREE.Vector3(), _look = new THREE.Vector3();
 function loop(now) {
   requestAnimationFrame(loop);
-  const frameSeconds = (now - last) / 1000; let dt = frameSeconds; last = now; if (parkOpen) return; if (dt > 0.25) dt = 0.25; if (dt <= 0) return;
+  const frameSeconds = (now - last) / 1000; let dt = frameSeconds; last = now;
+  if (parkOpen) { if (input.uiPad(0).b) $("#wonderworks-return").click(); return; } // B leaves the park builder
+  if (dt > 0.25) dt = 0.25; if (dt <= 0) return;
   G.time += dt; K.tickKit(dt);
   fpsT += dt; fpsN++; if (fpsT >= 0.5) { const f = fpsN / fpsT; G.fps = f; if (settings.showFps) $("#fps").textContent = `${f.toFixed(0)} fps · ${renderer.q.label}`; autoQuality(f, fpsT); fpsT = 0; fpsN = 0; }
   const W = G.world;
+  menuPad(dt);
   if (G.mode === "title" && W) {
     const shot = W.titleCamera(G.time, settings.reducedMotion);
     if (shot) { renderer.camera.position.copy(shot.pos); renderer.camera.lookAt(shot.look); }
@@ -507,6 +523,7 @@ function loop(now) {
       while (acc >= STEP && steps < 5) {
         const inp = input.sample(settings);
         if (inp.reset && W.isCourse && !W.isRace) W.respawn();
+        if (inp.reset && !W.isCourse && input.device === "pad" && !$("#btnAction").hidden) { $("#btnAction").click(); acc = 0; break; } // Y = the button at the top right
         controller.step(STEP, inp, cam.yaw);
         W.update(STEP, inp);
         if (W.killY != null && controller.pos.y < W.killY && !controller.frozen) onPlayerEvent("fell");
@@ -537,14 +554,21 @@ function loop(now) {
   particles.update(dt);
   renderer.render(dt);
 }
+// While a menu is up, the controller moves around the menu instead of the character.
+function menuPad(dt) {
+  const open = ui.isOpen(); if (G.mode === "play" && !open && !G.paused) return;
+  const p = input.uiPad(dt); if (input.device === "pad") document.documentElement.classList.add("pad-nav");
+  if (!open && G.mode === "decorate" && G.world.onPad && G.world.onPad(p, dt)) return;
+  padNav.update(open ? $("#panel") : G.mode === "title" ? $("#title") : G.mode === "creator" ? $("#creator") : G.mode === "decorate" ? $("#decorTray") : null, p);
+}
 function findInteract() {
   const p = controller.pos; let best = null, bd = 1e9;
   for (const o of G.interacts) { if (o.enabled && !o.enabled()) continue; const d = Math.hypot(p.x - o.pos.x, p.z - o.pos.z); if (d < o.radius && Math.abs(p.y - o.pos.y) < 3 && d < bd) { bd = d; best = o; } }
   const label = best ? best.label : null;
-  if (best !== G.near || label !== G.nearLabel) { G.near = best; G.nearLabel = label; ui.prompt(label, input.isTouch ? "Use" : keyLabel(settings.keys.interact)); }
+  if (best !== G.near || label !== G.nearLabel) { G.near = best; G.nearLabel = label; ui.prompt(label, input.device === "pad" ? "B" : input.isTouch ? "Use" : keyLabel(settings.keys.interact)); }
 }
 function autoQuality(fps, span) {
-  if (settings.quality !== "auto" || G.mode !== "play" || G.paused) { G.lowFpsT = 0; return; }
+  if (settings.quality !== "auto" || G.mode !== "play" || G.paused || !G.world) { G.lowFpsT = 0; return; }
   if (fps < 26) G.lowFpsT += span; else G.lowFpsT = Math.max(0, G.lowFpsT - span);
   if (G.lowFpsT > 6) { const order = ["low", "medium", "high"], i = order.indexOf(G.quality); if (i > 0) { G.qualityOverride = order[i - 1]; applyQuality(); renderer.setAtmosphere(G.world.atmosphere); ui.toast("⚙", "Graphics set to " + renderer.q.label, "To keep the game smooth. Change it any time in Settings."); } G.lowFpsT = -1e9; }
 }

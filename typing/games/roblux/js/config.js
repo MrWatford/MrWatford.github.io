@@ -9,7 +9,7 @@ export const BRAND = {
   storagePrefix: "roblux",          // IndexedDB name + localStorage keys (keep stable so saves survive a rename)
   backUrl: "../../../arcade/index.html",
   backLabel: "Back to the Arcade",
-  version: "0.7.0",
+  version: "0.8.0",
 };
 
 // Graphics presets. "auto" picks one from the device on first launch.
@@ -24,6 +24,7 @@ export const MOVE = {
   walk: 4.6, run: 7.4,              // max ground speeds
   accel: 38, decel: 30,             // ground acceleration / braking
   airAccel: 14, airDrag: 0.6,       // air control
+  airBrake: 13, airTurn: 26,        // letting go in the air slows you to a stop; pushing back slows you faster
   jump: 8.4, gravity: 24, fallGravity: 31, maxFall: 40,
   jumpCut: 0.55,                    // releasing jump early shortens the jump
   coyote: 0.12, buffer: 0.14,       // forgiving jump timing
@@ -47,9 +48,9 @@ export const ECONOMY = {
   hubCollectible: { tokens: 5, xp: 5 },
   hubAllCollectibles: { tokens: 40, xp: 60 },
   parkour: {
-    "meadow-run": { finish: { tokens: 30, xp: 50 }, bronze: { tokens: 10, xp: 10 }, silver: { tokens: 15, xp: 15 }, gold: { tokens: 25, xp: 25 }, medals: { tokens: 5, xp: 5 }, allMedals: { tokens: 20, xp: 20 }, pbBonus: { tokens: 10, xp: 10 }, repeat: { tokens: 8, xp: 12 } },
-    "canyon-crossing": { finish: { tokens: 45, xp: 70 }, bronze: { tokens: 12, xp: 12 }, silver: { tokens: 18, xp: 18 }, gold: { tokens: 30, xp: 30 }, medals: { tokens: 6, xp: 6 }, allMedals: { tokens: 25, xp: 25 }, pbBonus: { tokens: 12, xp: 12 }, repeat: { tokens: 10, xp: 15 } },
-    "stormspire-summit": { finish: { tokens: 60, xp: 90 }, bronze: { tokens: 15, xp: 15 }, silver: { tokens: 22, xp: 22 }, gold: { tokens: 40, xp: 40 }, medals: { tokens: 8, xp: 8 }, allMedals: { tokens: 30, xp: 30 }, pbBonus: { tokens: 15, xp: 15 }, repeat: { tokens: 12, xp: 18 } },
+    "meadow-run": { finish: { tokens: 30, xp: 50 }, bronze: { tokens: 10, xp: 10 }, silver: { tokens: 15, xp: 15 }, gold: { tokens: 25, xp: 25 }, medals: { tokens: 5, xp: 5 }, allMedals: { tokens: 20, xp: 20 }, pbBonus: { tokens: 10, xp: 10 }, repeat: { tokens: 12, xp: 15 } },
+    "canyon-crossing": { finish: { tokens: 45, xp: 70 }, bronze: { tokens: 12, xp: 12 }, silver: { tokens: 18, xp: 18 }, gold: { tokens: 30, xp: 30 }, medals: { tokens: 6, xp: 6 }, allMedals: { tokens: 25, xp: 25 }, pbBonus: { tokens: 12, xp: 12 }, repeat: { tokens: 16, xp: 20 } },
+    "stormspire-summit": { finish: { tokens: 60, xp: 90 }, bronze: { tokens: 15, xp: 15 }, silver: { tokens: 22, xp: 22 }, gold: { tokens: 40, xp: 40 }, medals: { tokens: 8, xp: 8 }, allMedals: { tokens: 30, xp: 30 }, pbBonus: { tokens: 15, xp: 15 }, repeat: { tokens: 20, xp: 25 } },
   },
   // Cove Life: each finished job pays (repeatable — every job is a fresh run with new addresses/litter);
   // the first time you finish each job type adds a one-time bonus.
