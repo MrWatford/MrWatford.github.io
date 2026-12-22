@@ -9,7 +9,7 @@ export const BRAND = {
   storagePrefix: "roblux",          // IndexedDB name + localStorage keys (keep stable so saves survive a rename)
   backUrl: "../../../arcade/index.html",
   backLabel: "Back to the Arcade",
-  version: "0.8.0",
+  version: "0.9.0",
 };
 
 // Graphics presets. "auto" picks one from the device on first launch.
@@ -59,6 +59,12 @@ export const ECONOMY = {
     firstBonus: { tokens: 10, xp: 15 },
     shell: { tokens: 5, xp: 5 }, allShells: { tokens: 30, xp: 40 },
     quest: { tokens: 20, xp: 30 },
+  },
+  // Crownvale Expedition: the first expedition pays the most; replays (new puzzles) pay a smaller fixed amount.
+  crownvale: {
+    friend: { tokens: 10, xp: 15 }, gem: { tokens: 15, xp: 25 }, gemAgain: { tokens: 5, xp: 10 },
+    treasure: { tokens: 60, xp: 90 }, treasureAgain: { tokens: 20, xp: 30 },
+    chest: { tokens: 8, xp: 8 }, allChests: { tokens: 30, xp: 40 },
   },
   xpPerLevel: (lvl) => 100 + (lvl - 1) * 60,
   maxTokens: 999999,

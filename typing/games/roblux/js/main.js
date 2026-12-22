@@ -9,7 +9,7 @@ import { PhysicsWorld } from "./engine/physics.js";
 import { Controller } from "./engine/controller.js";
 import { FollowCamera } from "./engine/camera.js";
 import { Particles } from "./engine/fx.js";
-import { Audio } from "./engine/audio.js?v=0.8.0";
+import { Audio } from "./engine/audio.js?v=0.9.0";
 import * as K from "./engine/kit.js";
 import { setTextureQuality, glowSprite } from "./engine/textures.js";
 import { Avatar } from "./avatar/avatar.js";
@@ -323,7 +323,7 @@ function openPortal(entry) {
   }
   if(entry.lead.kind === "explore" && entry.lead.status === "playable") {
     body.append(el("div", {class:"row end"}, el("button", {class:"btn ghost", onclick:()=>ui.closePanel()}, "Close"),
-      el("button", {class:"btn warm", autofocus:true, onclick:()=>{ui.closePanel(true);travel(entry.lead.id,"start");}}, "Explore Wildshore")));
+      el("button", {class:"btn warm", autofocus:true, onclick:()=>{ui.closePanel(true);travel(entry.lead.id,"start");}}, "▶ Explore " + entry.lead.short)));
     ui.openPanel(entry.title, body, {onClose:resume}); return;
   }
   const racing = entry.lead.kind === "racing";
