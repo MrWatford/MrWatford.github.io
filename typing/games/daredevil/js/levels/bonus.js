@@ -1,4 +1,4 @@
-// SECRET BONUS ROOMS for Worlds 1–3 (two per world, spec §5.2). Original rooms for Daredevil.
+// SECRET BONUS ROOMS for Worlds 1–5 (two per world, spec §5.2). Original rooms for Daredevil.
 // Each is reached through an optional secret hatch in a main room (see `host`), and is never needed to finish the campaign.
 // Same design rule as the campaign: nothing announces a trap. The one exception is The Honest Room, where nothing is a trick at all.
 import { room } from './kit.js';
@@ -78,6 +78,60 @@ export const BONUS_LEVELS = [
     k.drop(1120, 1180, { x: 1112 });
   }, ['Four slow presses. The gaps between them are the problem.', 'Leap from under each press as it lifts. The third one speeds up.'],
   'Time each press, leaping the hole, spikes and roller between them, then clear the last hole, spikes and drop.'),
+
+  r(4, 'A', 'Snowglobe', 4, 'w4-04', 'In Falling Frost, two steps behind the start climb to a hatch.', k => {
+    k.start(560); k.ice(40, 1240); k.box(500, 480, 20, 80); k.exit(452);
+    k.ent({ type: 'ice', x: 440, y: 240, w: 400, h: 240 });
+    k.box(930, 480, 90, 20); k.box(930, 320, 90, 20);
+    k.slab(1090, 400, 150, { on: 'step' }, { id: 'step', d: 0.55 });
+    k.pop(700, 760, 660, { off: 1.3 });
+    k.pop(1190, 1238, { x: 1020, y: [300, 482] }, { top: 400 });
+    k.pop(640, 700, { x: 790, dir: -1, y: [80, 242] }, { top: 240 });
+    k.pop(200, 330, { x: 425, dir: -1, y: [80, 300] });
+    k.pop(380, 425, { land: [330, 450], y: [500, 562] }, { d: 0.12, off: 0.8 });
+  }, ['The gate is right behind you, on the other side of the wall. Go all the way around.', 'Up the right side, back over the top, and drop close to the block.'],
+  'Go right over the spikes, climb the three ledges, slide left across the top over the spikes, drop close to the block and step back to the gate.', { route: [[960, 456], [1130, 376], [980, 296], [800, 216], [400, 536]] }),
+
+  r(4, 'B', 'Warm Welcome', 4, 'w4-10', 'In Penguin Logic, two thin ledges over the right side lead up to a hatch.', k => {
+    k.start(120); k.floor(40, 700); k.pit(700, 900); k.floor(900, 1240); k.exit(1184);
+    k.block('w1', 520, 80, 40, 480, { time: 1.3 }); k.block('span', 700, 560, 200, 120, { time: 0.7 }); k.block('w2', 1000, 80, 50, 480, { time: 1.1 });
+    k.plate('hot', 280); k.plate('cold', 590);
+    k.on({ press: 'hot', id: 'hot', honest: true }, { t: 'w1', a: 'melt' }, { t: 'span', a: 'melt', d: 0.3 });
+    k.on({ press: 'cold', id: 'cold', honest: true }, { t: 'span', a: 'freeze' }, { t: 'w2', a: 'melt', d: 0.5 });
+    k.ball(44, 560, 300, { press: 'hot' }, { d: 0.4, size: 30, grow: 6 });
+    k.pop(340, 400, { press: 'hot' }, { d: 0.25, off: 1.0 });
+    k.drop(638, 698, { press: 'cold' }, { d: 0.35 });
+    k.on({ x: 740, y: [400, 562], after: 'cold' }, { t: 'span', a: 'melt', d: 0.15 });
+    k.pop(900, 950, { x: 800, y: [300, 600] }, { off: 1.2 });
+    k.drop(1080, 1170, 1062);
+  }, ['The first pad warms everything up, including the bridge. The second one cools it down.', 'Hop the snowball at the wall. After the second pad, count to one and jump.'],
+  'Melt the wall with the first pad, hop the snowball, refreeze the bridge with the second, cross before it goes, and leap the last drop.', { route: [[290, 528], [465, 536, 'w1', 'gone', 1], [600, 528]] }),
+
+  r(5, 'A', 'Zero-G Garden', 4, 'w5-05', 'In Heavy Step, two steps behind the start climb to a hatch.', k => {
+    k.start(100); k.floor(40, 260); k.pit(260, 1040); k.floor(1040, 1240); k.exit(1184);
+    k.box(400, 500, 90, 180); k.box(620, 380, 90, 300); k.box(850, 480, 90, 200);
+    k.ent({ type: 'spikes', dir: 'down', x: 500, y: 80, w: 100 }); k.ent({ type: 'spikes', dir: 'down', x: 740, y: 80, w: 100 });
+    k.pop(190, 240, 150, { off: 1.4 });
+    k.pop(400, 435, 320, { top: 500, off: 1.6 });
+    k.slab(620, 360, 90, { land: [610, 720], y: [200, 380] }, { to: [620, 340], h: 20, dur: 0.5, back: 0.2 });
+    k.teeth(1216, 300, 24, 50, 'left', [500, 300], 2.2, { land: [610, 720], y: [200, 385] }, { d: 0.35 });
+    k.pop(850, 885, 770, { top: 480, off: 1.6 });
+    k.pop(1040, 1100, 970, { off: 1.5 });
+    k.drop(1112, 1180, { land: [1095, 1200] }, { d: 0.05 });
+  }, ['You weigh almost nothing. Small taps are enough for most of this.', 'Aim for the far half of every planter.'],
+  'Float from planter to planter, landing on the far half each time, hop the teeth, and leap the last drop.', { gravityScale: 0.42 }),
+
+  r(5, 'B', 'Four-Way Labyrinth', 5, 'w5-01', 'In Up Is Down, run back left along the ceiling after the first line.', k => {
+    k.start(630); k.floor(40, 1240); k.roof(0, 1280); k.box(460, 260, 360, 30); k.cexit(680, 290);
+    k.field('r', 980, 80, 260, 480, 'r'); k.field('l', 40, 80, 260, 480, 'l', { on: false }); k.field('m', 440, 290, 400, 270, 'u', { on: false });
+    k.on({ x: 1190, w: 50, y: [80, 150], id: 'one', honest: true }, { t: 'r', a: 'off' }, { t: 'l', a: 'on' });
+    k.on({ x: 40, w: 50, y: [80, 150], id: 'two', after: 'one', honest: true }, { t: 'l', a: 'off' }, { t: 'm', a: 'on' });
+    k.drop(850, 930, 820); k.wpop('r', 360, 410, { x: 1190, w: 50, y: [430, 460] }); k.wpop('r', 200, 250, { x: 1190, w: 50, y: [275, 305] });
+    k.pop(420, 480, { x: 520, dir: -1, after: 'one' }, { off: 1.2 }); k.wpop('l', 330, 380, { x: 40, w: 50, y: [410, 440], after: 'one' }); k.wpop('l', 180, 230, { x: 40, w: 50, y: [255, 285], after: 'one' });
+    k.drop(330, 410, { x: 300, dir: 1, after: 'two' });
+    k.cpop(560, 640, { x: 445, dir: 1, after: 'two' }, { top: 290 });
+  }, ['The arrows on the right come first. Their top switches on the arrows on the left.', 'On the right wall, right is up. On the left wall, left is up. The gate hangs in the middle.'],
+  'Climb the right wall, then the left wall, then fall up under the middle shelf and hop its spikes to the gate.', { route: [[1216, 500], [1216, 130], [1216, 536], [64, 500], [64, 130], [150, 536], [500, 290]] }),
 ];
 
 // Secret hatches added to the host rooms. Kept here so the main room files stay readable;
@@ -89,4 +143,8 @@ export const SECRET_HOOKS = {
   'w2-10': { solids: [[40, 480, 40, 80]], entities: [{ type: 'secret', id: 'hatch', bonus: 'b2-b', x: 46, y: 444 }] },
   'w3-10': { solids: [[240, 240, 140, 20]], entities: [{ type: 'secret', id: 'hatch', bonus: 'b3-a', x: 270, y: 204 }], route: [[500, 536, 'lift', 'dir', 1], [500, 340], [480, 216]] },
   'w3-02': { solids: [[40, 460, 40, 100], [80, 510, 30, 50]], entities: [{ type: 'secret', id: 'hatch', bonus: 'b3-b', x: 46, y: 424 }] },
+  'w4-04': { solids: [[40, 460, 40, 100], [80, 510, 30, 50]], entities: [{ type: 'secret', id: 'hatch', bonus: 'b4-a', x: 46, y: 424 }] },
+  'w4-10': { entities: [{ type: 'oneway', x: 960, y: 480, w: 80 }, { type: 'oneway', x: 1110, y: 410, w: 130 }, { type: 'secret', id: 'hatch', bonus: 'b4-b', x: 1196, y: 374 }] },
+  'w5-05': { solids: [[40, 460, 40, 100], [80, 510, 30, 50]], entities: [{ type: 'secret', id: 'hatch', bonus: 'b5-a', x: 46, y: 424 }] },
+  'w5-01': { entities: [{ type: 'secret', id: 'hatch', bonus: 'b5-b', x: 46, y: 80 }], route: [[560, 80], [300, 80], [100, 80]] },
 };
