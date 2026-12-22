@@ -89,7 +89,7 @@ export function readPad() {
 }
 
 // ---- high contrast: one palette for every world. Black terrain on white, a strong red for hazards, blue for signals.
-export const HC_PALETTE = Object.freeze({ bg: '#ffffff', bg2: '#e6e6e6', terrain: '#000000', edge: '#7f7f7f', ink: '#000000', hazard: '#d0021b', hazardDark: '#6e0010', goal: '#ffffff', band: '#0047bb', text: '#000000' });
+export const HC_PALETTE = Object.freeze({ bg: '#ffffff', bg2: '#e6e6e6', terrain: '#000000', edge: '#7f7f7f', ink: '#000000', hazard: '#d0021b', hazardDark: '#6e0010', goal: '#ffffff', band: '#0047bb', text: '#000000', ice: '#5b8def', snow: '#b5b5b5' });
 
 // WCAG relative-luminance contrast ratio between two #rrggbb colours (used by the tests).
 export function contrast(c1, c2) {

@@ -54,6 +54,10 @@ export class Audio {
       case 'doorShut': this.noise(0.08, 0.22, 220); this.tone(140, 90, 0.1, 'square', 0.15); break;
       case 'lever': this.tone(820, 620, 0.04, 'square', 0.14); break;
       case 'phase': this.tone(380, 760, 0.1, 'sine', 0.2); break;
+      case 'flip': this.tone(300, 760, 0.16, 'sine', 0.3); this.tone(760, 300, 0.2, 'triangle', 0.16); break;
+      case 'field': this.tone(140, 240, 0.25, 'sine', 0.25); break;
+      case 'gust': this.noise(0.5, 0.16, 500); break;
+      case 'shatter': this.noise(0.12, 0.22, 3200); this.tone(1500, 900, 0.07, 'triangle', 0.12); break;
       case 'secret': [784, 988, 1175, 1568].forEach((f, i) => this.tone(f, f, 0.1, 'triangle', 0.28, this.sfx, i * 0.05)); break;
       case 'achieve': this.tone(880, 880, 0.07, 'triangle', 0.22); this.tone(1320, 1320, 0.12, 'triangle', 0.22, this.sfx, 0.07); break;
       case 'jam': this.noise(0.1, 0.25, 600); this.tone(160, 120, 0.2, 'square', 0.2); this.tone(500, 500, 0.06, 'square', 0.15, this.sfx, 0.12); break;
@@ -90,4 +94,8 @@ const MUSIC = [
     lead: [72, 0, 76, 0, 79, 76, 0, 72, 74, 0, 77, 0, 81, 0, 79, 0, 76, 0, 74, 72, 0, 74, 76, 0, 72, 0, 0, 67, 0, 69, 72, 0] },
   { bpm: 138, key: -5, wave: 'square', tick: true, bass: [45, 0, 45, 45, 48, 0, 45, 0, 43, 0, 43, 43, 46, 0, 43, 0],
     lead: [69, 69, 0, 72, 0, 69, 0, 0, 67, 67, 0, 70, 0, 67, 0, 0, 69, 0, 72, 0, 74, 0, 75, 74, 72, 0, 70, 0, 69, 0, 0, 0] },
+  { bpm: 104, key: 2, wave: 'sine', tick: true, bass: [45, 0, 52, 0, 41, 0, 48, 0, 43, 0, 50, 0, 40, 0, 47, 0],
+    lead: [81, 0, 0, 76, 0, 0, 79, 0, 77, 0, 0, 72, 0, 0, 76, 0, 79, 0, 0, 74, 0, 0, 77, 0, 76, 0, 71, 0, 68, 0, 0, 0] },
+  { bpm: 116, key: 0, wave: 'triangle', tick: true, bass: [41, 0, 0, 48, 0, 0, 53, 0, 39, 0, 0, 46, 0, 0, 51, 0],
+    lead: [72, 0, 77, 0, 80, 0, 0, 79, 0, 0, 75, 0, 70, 0, 0, 0, 68, 0, 72, 0, 77, 0, 0, 75, 0, 0, 82, 0, 79, 0, 0, 0] },
 ];

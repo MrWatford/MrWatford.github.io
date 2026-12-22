@@ -1,4 +1,4 @@
-// Daredevil — reward registry: 50 skins, 25 effects, 60 achievements, and the rules that unlock them.
+// Daredevil — reward registry: 50 skins, 25 effects, 56 achievements, and the rules that unlock them.
 // Everything here is data plus pure functions over the save. Unlocks are computed from real progress;
 // nothing is random and nothing is bought. Cosmetics never change the hitbox or gameplay.
 
@@ -85,12 +85,12 @@ export const EFFECTS = [
 ];
 export const EFFECT_SLOTS = [['trail', 'Trail'], ['respawn', 'Respawn'], ['land', 'Landing'], ['victory', 'Victory']];
 
-// ------------------------------------------------------------------ achievements (60)
+// ------------------------------------------------------------------ achievements (56)
 // needs: what must exist in this build for the achievement to be earnable ({ world: n } or { mode: 'daily' } ...).
 // Achievements whose needs are not met are listed honestly as "arrives with ...", never as earnable.
 const A = (id, cat, name, desc, test, extra = {}) => ({ id, cat, name, desc, test, ...extra });
-const worldNames = ['First Steps', 'Trust Issues', 'Mechanical Mayhem', 'Frozen Footing', 'Gravity Gone Wrong', 'The Laboratory', 'The Forgotten Ruins', 'System Error', 'Mind Games', 'The Final Dare'];
-const worldTitles = ['Steps Taken', 'Trust Earned', 'Clocked Out', 'Thawed Out', 'Feet Back Down', 'Lab Results', 'Ruin Runner', 'Rebooted', 'Clear Head', 'Dare Accepted'];
+const worldNames = ['First Steps', 'Trust Issues', 'Mechanical Mayhem', 'Frozen Footing', 'Gravity Gone Wrong'];
+const worldTitles = ['Steps Taken', 'Trust Earned', 'Clocked Out', 'Thawed Out', 'Feet Back Down'];
 
 export const ACHIEVEMENTS = [
   // progression (10)
@@ -100,11 +100,11 @@ export const ACHIEVEMENTS = [
   A('quarter', 'Progress', 'Getting Somewhere', 'Clear 25 rooms.', s => s.clears >= 25, { prog: s => [s.clears, 25] }),
   A('forty', 'Progress', 'Forty Rooms Later', 'Clear 40 rooms.', s => s.clears >= 40, { prog: s => [s.clears, 40] }),
   A('sixty', 'Progress', 'Sixty and Counting', 'Clear 60 rooms.', s => s.clears >= 60, { prog: s => [s.clears, 60] }),
+  A('eighty', 'Progress', 'Long Haul', 'Clear 80 rooms.', s => s.clears >= 80, { needs: { world: 4 }, prog: s => [s.clears, 80] }),
   A('century', 'Progress', 'Century', 'Clear 100 rooms.', s => s.clears >= 100, { needs: { world: 5 }, prog: s => [s.clears, 100] }),
-  A('one-fifty', 'Progress', 'Long Haul', 'Clear 150 rooms.', s => s.clears >= 150, { needs: { world: 8 }, prog: s => [s.clears, 150] }),
-  A('the-daredevil', 'Progress', 'The Daredevil', 'Clear all 200 main rooms without assistance or skips.', s => s.normalClears >= 200, { needs: { world: 10 }, prog: s => [s.normalClears, 200] }),
+  A('the-daredevil', 'Progress', 'The Daredevil', 'Clear all 100 main rooms without assistance or skips.', s => s.normalClears >= 100, { needs: { world: 5 }, prog: s => [s.normalClears, 100] }),
   A('unfinished-business', 'Progress', 'Unfinished Business', 'Go back and clear a room you skipped.', s => s.t.unskipped >= 1),
-  // worlds and finales (10)
+  // worlds (5)
   ...worldNames.map((n, i) => A('world-' + (i + 1), 'Worlds', worldTitles[i], `Clear every room in World ${i + 1}, ${n}.`, s => s.worldDone[i + 1] >= 20,
     { needs: { world: i + 1 }, prog: s => [s.worldDone[i + 1] || 0, 20] })),
   // persistence and discovery (10)
@@ -118,7 +118,7 @@ export const ACHIEVEMENTS = [
   A('practice-run', 'Discovery', 'Practice Run', 'Clear a room in practice mode.', s => s.t.practiceClears >= 1),
   A('hands-on', 'Discovery', 'Hands On', 'Flip 10 levers.', s => s.t.levers >= 10, { prog: s => [s.t.levers || 0, 10] }),
   A('now-you-know', 'Discovery', 'Well, Now You Know', 'Fail in 20 different rooms, then keep going.', s => s.failedRooms >= 20, { prog: s => [s.failedRooms, 20] }),
-  // mastery and speed (10)
+  // mastery and speed (11)
   A('first-try', 'Mastery', 'Natural', 'Clear a room on your very first attempt.', s => s.firstTries >= 1),
   A('steady', 'Mastery', 'Steady Hands', 'Clear 10 rooms on your very first attempt.', s => s.firstTries >= 10, { prog: s => [s.firstTries, 10] }),
   A('unshaken', 'Mastery', 'Unshaken', 'Clear 25 rooms on your very first attempt.', s => s.firstTries >= 25, { prog: s => [s.firstTries, 25] }),
@@ -126,6 +126,7 @@ export const ACHIEVEMENTS = [
   A('quick-feet', 'Mastery', 'Quick Feet', 'Clear any room in under 4 seconds.', s => s.fastest < 4),
   A('brisk', 'Mastery', 'Brisk', 'Clear 20 different rooms in under 6 seconds each.', s => s.under6 >= 20, { prog: s => [s.under6, 20] }),
   A('jammed-it', 'Mastery', 'Jammed It', 'Clear The Crusher (3-20) without failing.', s => !!s.flawless['w3-20'], { needs: { world: 3 } }),
+  A('snowed-under', 'Mastery', 'Not Snowed Under', 'Clear Avalanche Escape (4-20) without failing.', s => !!s.flawless['w4-20'], { needs: { world: 4 } }),
   A('clean-escape', 'Mastery', 'Clean Escape', 'Clear the World 1 or World 2 finale without failing.', s => !!(s.flawless['w1-20'] || s.flawless['w2-20'])),
   A('pace-setter', 'Mastery', 'Pace Setter', 'Get your World 1 best times to add up to under 2:30.', s => s.w1Total != null && s.w1Total < 150),
   A('split-second', 'Mastery', 'Split Second', 'Set a personal best in Speedrun mode.', s => (s.t.speedPB || 0) >= 1, { needs: { mode: 'Speedrun' } }),
@@ -136,8 +137,8 @@ export const ACHIEVEMENTS = [
   A('explorer', 'Secrets', 'Explorer', 'Find 3 secret rooms.', s => s.found >= 3, { prog: s => [s.found, 3] }),
   A('cartographer', 'Secrets', 'Cartographer', 'Find 6 secret rooms.', s => s.found >= 6, { needs: { world: 3 }, prog: s => [s.found, 6] }),
   A('hidden-talent', 'Secrets', 'Hidden Talent', 'Clear a secret room on your first attempt.', s => s.bonusFirstTry >= 1),
-  A('deep-cuts', 'Secrets', 'Deep Cuts', 'Find 10 secret rooms.', s => s.found >= 10, { needs: { world: 5 }, prog: s => [s.found, 10] }),
-  A('secret-agent', 'Secrets', 'Secret Agent', 'Find all 20 secret rooms.', s => s.found >= 20, { needs: { world: 10 }, prog: s => [s.found, 20] }),
+  A('deep-cuts', 'Secrets', 'Deep Cuts', 'Find 8 secret rooms.', s => s.found >= 8, { needs: { world: 4 }, prog: s => [s.found, 8] }),
+  A('secret-agent', 'Secrets', 'Secret Agent', 'Find all 10 secret rooms.', s => s.found >= 10, { needs: { world: 5 }, prog: s => [s.found, 10] }),
   // daily dare and survival (6)
   A('daily-first', 'Challenges', 'Daily Habit', 'Finish a Daily Dare.', s => (s.t.dailyDone || 0) >= 1, { needs: { mode: 'Daily Dare' } }),
   A('daily-3', 'Challenges', 'Three in a Row', 'Finish the Daily Dare three days running.', s => (s.t.dailyStreakBest || 0) >= 3, { needs: { mode: 'Daily Dare' }, prog: s => [s.t.dailyStreakBest || 0, 3] }),

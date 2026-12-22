@@ -12,6 +12,8 @@ export const PHYS = {
   run: 260,                         // u/s top speed
   accelGround: 3000, decelGround: 3800, turnGround: 5200,
   accelAir: 2100, decelAir: 1300,
+  accelIce: 700, decelIce: 150, turnIce: 900,   // slippery ground: slow to start, slower to stop
+  snowRun: 0.45, snowJump: 0.84,                // deep snow: share of normal running speed and jump speed
   gravity: 2 * JUMP_H / (JUMP_T * JUMP_T),   // ~1953 u/s^2
   jumpV: 2 * JUMP_H / JUMP_T,                // 625 u/s
   jumpCut: 0.45,                    // vertical speed kept when jump is released early
@@ -36,6 +38,7 @@ class Entity {
     this.id = d.id || null; this.type = d.type; this.d = d;
     this.x = d.x || 0; this.y = d.y || 0; this.w = d.w || T; this.h = d.h || T;
     this.px = this.x; this.py = this.y; this.dx = 0; this.dy = 0;
+    this.slick = !!d.ice; this.deep = !!d.snow;   // surface: ice is slippery, deep snow is slow
   }
   begin() { this.px = this.x; this.py = this.y; }
   end() { this.dx = this.x - this.px; this.dy = this.y - this.py; }
@@ -167,13 +170,14 @@ class Roller extends Entity {
   act(a) { if (a === 'release' && !this.live) { this.live = true; this.vx = this.vx0; } }
   update(dt, rt) {
     if (!this.live || this.gone) return;
-    this.vy = Math.min(this.vy + PHYS.gravity * dt, PHYS.maxFall);
+    this.vy = this.d.up ? Math.max(this.vy - PHYS.gravity * dt, -PHYS.maxFall) : Math.min(this.vy + PHYS.gravity * dt, PHYS.maxFall);
+    if (this.d.grow && this.w < (this.d.max || 90)) { const q = Math.min(this.d.grow * dt, (this.d.max || 90) - this.w); this.w += q; this.h += q; this.x -= q / 2; this.y -= q + 0.001; }  // a snowball
     this.x += this.vx * dt;
     for (const s of rt.terrain) if (overlap(this, s)) { this.x = this.vx > 0 ? s.x - this.w : s.x + s.w; this.vx = 0; }
     this.y += this.vy * dt;
     for (const s of rt.terrain) if (overlap(this, s)) { if (this.vy > 0) this.y = s.y - this.h; else this.y = s.y + s.h; this.vy = 0; }
     this.rot += (this.vx * dt) / (this.w / 2);
-    if (this.y > ROOM_H + 100) this.gone = true;
+    if (this.y > ROOM_H + 100 || this.y < -140) this.gone = true;
   }
   hurts(r) { return this.live && !this.gone && overlap(r, { x: this.x + 4, y: this.y + 4, w: this.w - 8, h: this.h - 8 }); }
   solids(out) { if (!this.live && !this.d.sneak) out.push({ x: this.x, y: this.y, w: this.w, h: this.h, ent: this }); }
@@ -510,6 +514,67 @@ class Weight extends Entity {
   solids(out) { out.push({ x: this.x, y: this.y, w: this.w, h: this.h, ent: this }); }
 }
 
+// Frozen ground or a free-standing ice block (melts: true). act melt / freeze.
+// Ground keeps its shape and only loses its slipperiness; a melting block shrinks from the top until it is gone.
+class Ice extends Entity {
+  constructor(d) { super(d); this.hy = this.y; this.hh = this.h; this.melts = !!d.melts; this.flush = !this.melts; this.slick = !d.snow && !d.wet; this.k = 1; this.goal = 1; this.time = d.time ?? 0.8; }
+  get home() { return true; }
+  get gone() { return this.k <= 0.04; }
+  act(a, p, rt) {
+    if (a === 'melt') { if (this.melts) { if (this.goal) rt && rt.cue('drop', this); this.goal = 0; } else this.slick = false; }
+    if (a === 'freeze') { if (this.melts) this.goal = 1; else if (!this.deep) this.slick = true; }
+  }
+  update(dt) { if (!this.melts) return; this.k = approach(this.k, this.goal, dt / this.time); this.y = this.hy + this.hh * (1 - this.k); this.h = this.hh * this.k; }
+  solids(out) { if (this.k > 0.04) out.push({ x: this.x, y: this.y, w: this.w, h: this.h, ent: this }); }
+}
+
+// A gust: pushes the runner sideways at `force` u/s while on. act on / off / set {force}.
+class Wind extends Entity {
+  constructor(d) { super(d); this.on = !!d.on; this.force = d.force ?? 120; this.flow = 0; }
+  act(a, p, rt) { if (a === 'on' && !this.on) { this.on = true; rt && rt.cue('gust', this); } if (a === 'off') this.on = false; if (a === 'set') { this.force = p.force; if (!this.on) { this.on = true; } rt && rt.cue('gust', this); } }
+  update(dt) { if (this.on) this.flow += this.force * dt; }
+}
+
+// Icicle: hangs until act 'fall', then drops and shatters on the ground. Deadly either way.
+class Icicle extends Entity {
+  constructor(d) { super(d); this.w = d.w || 24; this.h = d.h || 56; this.live = false; this.vy = 0; this.gone = false; }
+  act(a, p, rt) { if (a === 'fall' && !this.live) { this.live = true; rt && rt.cue('crack', this); } }
+  update(dt, rt) {
+    if (!this.live || this.gone) return;
+    this.vy = Math.min(this.vy + PHYS.gravity * dt, PHYS.maxFall); this.y += this.vy * dt;
+    for (const s of rt.terrain) if (s.y > 80 && overlap(this, s)) { this.gone = true; rt.cue('shatter', { x: this.x, y: s.y, w: this.w }); return; }
+    if (this.y > ROOM_H + 60) this.gone = true;
+  }
+  hurts(r) { return !this.gone && overlap(r, { x: this.x + 6, y: this.y, w: this.w - 12, h: this.h - 6 }); }
+}
+
+// Gravity field: while the runner's centre is inside, gravity points `dir` (d/u/l/r) at strength `scale`. act on / off / set.
+class Field extends Entity {
+  constructor(d) { super(d); this.on = d.on !== false; this.dir = d.dir || null; this.scale = d.scale ?? 1; }
+  act(a, p, rt) { const was = this.on; if (a === 'on') this.on = true; if (a === 'off') this.on = false; if (a === 'set') { if (p.dir) this.dir = p.dir; if (p.scale) this.scale = p.scale; this.on = true; } if (was !== this.on || a === 'set') rt && rt.cue('field', this); }
+  has(p) { const x = p.x + p.w / 2, y = p.y + p.h / 2; return this.on && x >= this.x && x < this.x + this.w && y >= this.y && y < this.y + this.h; }
+}
+// Flip line: passing through it changes the runner's gravity until something else does. to: d/u/l/r, or 'flip' to swap up and down.
+class Flip extends Entity {
+  constructor(d) { super(d); this.w = d.w || 12; this.to = d.to || 'flip'; this.hidden = !!d.hidden; this.inside = false; }
+  act(a, p) { if (a === 'show') this.hidden = false; if (a === 'hide') this.hidden = true; if (a === 'set') this.to = p.to; }
+  update(dt, rt) {
+    const now = !this.hidden && overlap(rt.player, this);
+    if (now && !this.inside) rt.setGravity(this.to === 'flip' ? (rt.base === 'u' ? 'd' : 'u') : this.to);
+    this.inside = now;
+  }
+}
+// A shelf that circles a hub.
+class Orbit extends Entity {
+  constructor(d) { super(d); this.h = d.h || 20; this.a = (d.phase || 0) * Math.PI / 180; this.speed = d.speed ?? 1; this.place(); this.begin(); }
+  act(a, p) { if (a === 'set') this.speed = p.speed; }
+  place() { this.x = this.d.cx + Math.cos(this.a) * this.d.r - this.w / 2; this.y = this.d.cy + Math.sin(this.a) * this.d.r - this.h / 2; }
+  update(dt) { this.a += this.speed * dt; this.place(); }
+  solids(out) { out.push({ x: this.x, y: this.y, w: this.w, h: this.h, ent: this }); }
+}
+// Field emitter: the Gravity Engine's machinery. Scenery only; act calm shows it has been stabilized.
+class Core extends Entity { constructor(d) { super(d); this.calm = false; } act(a, p, rt) { if (a === 'calm' && !this.calm) { this.calm = true; rt && rt.cue('unlock', this); } } }
+
 class Checkpoint extends Entity {
   constructor(d) { super(d); this.w = 20; this.h = 48; this.on = false; }
 }
@@ -522,7 +587,7 @@ class Mark extends Entity { constructor(d) { super(d); this.kind = d.kind; } }
 const TYPES = { spikes: Spikes, sink: Sink, collapse: Collapse, slider: Slider, spring: Spring, oneway: OneWay, block: Block,
   fold: Fold, roller: Roller, pivot: Pivot, mover: Mover, piston: Piston, plate: Plate, sequence: Sequence, friend: Friend,
   trapdoor: Trapdoor, exit: Exit, checkpoint: Checkpoint, mark: Mark, sign: Sign, gate: Gate, lever: Lever, phase: Phase,
-  conveyor: Conveyor, crate: Crate, cylinder: Cylinder, ratchet: Ratchet, weight: Weight, secret: Secret };
+  conveyor: Conveyor, crate: Crate, cylinder: Cylinder, ratchet: Ratchet, weight: Weight, secret: Secret, ice: Ice, wind: Wind, icicle: Icicle, field: Field, flip: Flip, orbit: Orbit, core: Core };
 export const ENTITY_TYPES = Object.keys(TYPES);
 
 // =====================================================================
@@ -533,8 +598,18 @@ class Player {
     this.x = x; this.y = y; this.w = PHYS.w; this.h = PHYS.h; this.vx = 0; this.vy = 0;
     this.grounded = false; this.ground = null; this.coyote = 0; this.buffer = 0; this.cut = false;
     this.face = 1; this.jumped = false; this.landed = false; this.landSpeed = 0; this.airTime = 0; this.px = x; this.py = y;
+    this.g = 'd'; this.gs = 1;   // gravity direction and strength
   }
 }
+
+// Gravity directions. The movement code always runs in a frame where gravity points down: these turn boxes and speeds
+// into that frame and back. Running "right" on the right wall is up, and on the left wall is down, as if the runner had turned with it.
+const TURN = {
+  u: { box: s => [s.x, -(s.y + s.h), s.w, s.h], back: p => [p.x, -(p.y + p.h)], v: (x, y) => [x, -y], vb: (x, y) => [x, -y] },
+  r: { box: s => [-(s.y + s.h), s.x, s.h, s.w], back: p => [p.y, -(p.x + p.w)], v: (x, y) => [-y, x], vb: (x, y) => [y, -x] },
+  l: { box: s => [s.y, -(s.x + s.w), s.h, s.w], back: p => [-(p.y + p.h), p.x], v: (x, y) => [y, -x], vb: (x, y) => [-y, x] },
+};
+export const localSpeed = p => (TURN[p.g] ? TURN[p.g].v(p.vx, p.vy) : [p.vx, p.vy]);
 
 // =====================================================================
 // Room runtime
@@ -554,7 +629,7 @@ export class Room {
     this.byId = new Map(); for (const e of this.ents) if (e.id) this.byId.set(e.id, e);
     this.exit = this.ents.find(e => e.type === 'exit' && !e.decoy); this.phase = L.phase || 'a';
     const sp = this.checkpoint || L.spawn;
-    this.player = new Player(sp.x, sp.y);
+    this.player = new Player(sp.x, sp.y); this.base = L.gravity || 'd'; this.baseScale = L.gravityScale || 1;
     if (this.checkpoint) for (const e of this.ents) if (e.type === 'checkpoint' && e.x <= this.checkpoint.x + 40) e.on = true;
     this.trig = (L.triggers || []).map(t => ({ def: t, fired: false, inside: false, stand: 0 }));
     this.prevInput = { left: false, right: false, jump: false };
@@ -595,7 +670,8 @@ export class Room {
     }
     const solids = this.collectSolids();
     // 4. player physics
-    this.movePlayer(input, solids);
+    this.applyGravity();
+    if (p.g === 'd') this.movePlayer(input, solids); else this.moveTurned(input, solids);
     // 5. crush check
     for (const s of solids) {
       if (s.oneway) continue;
@@ -606,7 +682,7 @@ export class Room {
       const hurt = { x: p.x + 2, y: p.y + 3, w: p.w - 4, h: p.h - 4 };
       for (const e of this.ents) if (e.hurts(hurt)) { this.die(e.type); break; }
     }
-    if (this.state === 'play' && p.y > this.level.height + 40) this.die('fall');
+    if (this.state === 'play' && (p.y > this.level.height + 40 || p.y < -80 || p.x < -80 || p.x > this.level.width + 80)) this.die('fall');
     // 7. triggers & events
     if (this.state === 'play') this.runTriggers(input);
     let guard = 0;
@@ -628,6 +704,24 @@ export class Room {
     this.prevInput = { ...input };
   }
 
+  setGravity(to, scale) { if (to) { if (to !== this.base) this.cue('flip'); this.base = to; } if (scale) this.baseScale = scale; }
+  applyGravity() {
+    const p = this.player; let g = this.base, k = this.baseScale;
+    for (const e of this.ents) if (e.type === 'field' && e.has(p)) { if (e.dir) g = e.dir; k = e.scale; }
+    p.gs = k; if (g === p.g) return;
+    const side = q => q === 'l' || q === 'r';
+    if (side(g) !== side(p.g)) { const cx = p.x + p.w / 2, cy = p.y + p.h / 2; [p.w, p.h] = [p.h, p.w]; p.x = cx - p.w / 2; p.y = cy - p.h / 2; }
+    p.g = g; p.grounded = false; p.ground = null; p.coyote = 0; p.cut = true; p.launched = false;
+  }
+  moveTurned(input, solids) {
+    const p = this.player, t = TURN[p.g], n = this.cues.length;
+    const put = ([x, y, w, h]) => { p.x = x; p.y = y; p.w = w; p.h = h; };
+    put(t.box(p)); [p.vx, p.vy] = t.v(p.vx, p.vy);
+    this.movePlayer(input, solids.map(s => { const [x, y, w, h] = t.box(s); return { ...s, x, y, w, h }; }), true);
+    const [x, y] = t.back(p), w = p.w; if (p.g !== 'u') { p.w = p.h; p.h = w; } p.x = x; p.y = y; [p.vx, p.vy] = t.vb(p.vx, p.vy);
+    for (let i = n; i < this.cues.length; i++) if (this.cues[i].name !== 'spring') { this.cues[i].x = p.x; this.cues[i].y = p.y; }
+  }
+
   pushOut(p, s, solids) {
     // resolve along the smallest axis; fail if it pushes into another solid
     const dl = p.x + p.w - s.x, dr = s.x + s.w - p.x, du = p.y + p.h - s.y, dd = s.y + s.h - p.y;
@@ -642,7 +736,7 @@ export class Room {
     return true;
   }
 
-  movePlayer(input, solids) {
+  movePlayer(input, solids, turned = false) {
     const p = this.player, P = PHYS;
     p.jumped = false; p.landed = false; p.prevGround = p.ground;
     const wasGrounded = p.grounded;
@@ -652,23 +746,26 @@ export class Room {
     // horizontal
     const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
     if (dir) p.face = dir;
-    const target = dir * P.run;
+    const on = p.grounded && p.ground ? p.ground : null, slick = on && on.slick, deep = on && on.deep;
+    const target = dir * P.run * (deep ? P.snowRun : 1);
     let rate;
-    if (p.grounded) rate = dir === 0 ? P.decelGround : (Math.sign(p.vx) && Math.sign(p.vx) !== dir ? P.turnGround : P.accelGround);
+    if (slick) rate = dir === 0 ? P.decelIce : (Math.sign(p.vx) && Math.sign(p.vx) !== dir ? P.turnIce : P.accelIce);
+    else if (p.grounded) rate = dir === 0 ? P.decelGround : (Math.sign(p.vx) && Math.sign(p.vx) !== dir ? P.turnGround : P.accelGround);
     else rate = dir === 0 ? P.decelAir : P.accelAir;
     p.vx = approach(p.vx, target, rate * DT);
     // jump
     if (p.buffer > 0 && (p.grounded || p.coyote > 0)) {
-      p.vy = -P.jumpV; p.grounded = false; p.ground = null; p.coyote = 0; p.buffer = 0; p.cut = false; p.jumped = true;
+      p.vy = -P.jumpV * (deep ? P.snowJump : 1); p.grounded = false; p.ground = null; p.coyote = 0; p.buffer = 0; p.cut = false; p.jumped = true;
       this.cue('jump');
     }
     if (!input.jump && p.vy < 0 && !p.cut && !p.launched) { p.vy *= P.jumpCut; p.cut = true; }
     // gravity
-    p.vy = Math.min(p.vy + P.gravity * DT, P.maxFall);
+    p.vy = Math.min(p.vy + P.gravity * p.gs * DT, P.maxFall);
     if (p.vy >= 0) p.launched = false;
     // swept move, X then Y, in small sub-steps
     const belt = p.grounded && p.ground && p.ground.belt ? p.ground.belt * DT : 0;
-    const mx = p.vx * DT + belt, my = p.vy * DT;
+    let gust = 0; if (!turned) for (const e of this.ents) if (e.type === 'wind' && e.on && overlap(p, e)) gust += e.force * DT;
+    const mx = p.vx * DT + belt + gust, my = p.vy * DT;
     const n = Math.max(1, Math.ceil(Math.max(Math.abs(mx), Math.abs(my)) / P.maxMove));
     let hitGround = null;
     for (let i = 0; i < n; i++) {
@@ -756,6 +853,7 @@ export class Room {
     if (a.emit) { this.emit(a.emit); return; }
     if (a.cue) { this.cue(a.cue, this.ent(a.t)); return; }
     if (a.t === '@phase') { this.phase = a.p?.to || (this.phase === 'a' ? 'b' : 'a'); this.cue('phase'); return; }
+    if (a.t === '@grav') { this.setGravity(a.p?.to, a.p?.scale); return; }
     const e = this.ent(a.t); if (e) e.act(a.a, a.p, this);
   }
 
@@ -786,7 +884,7 @@ export function validateLevel(L) {
   if (exits !== 1) errs.push('needs exactly one exit, has ' + exits);
   for (const s of L.solids) if (s.length !== 4 || !s.every(fin)) errs.push('bad solid ' + s);
   for (const t of L.triggers || []) {
-    for (const a of t.do) if (a.t && a.t !== '@phase' && !ids.has(a.t)) errs.push(`trigger ${t.id} -> missing ${a.t}`);
+    for (const a of t.do) if (a.t && a.t !== '@phase' && a.t !== '@grav' && !ids.has(a.t)) errs.push(`trigger ${t.id} -> missing ${a.t}`);
     if (t.when.id && !ids.has(t.when.id)) errs.push(`trigger ${t.id} watches missing ${t.when.id}`);
   }
   for (const e of L.entities) if (e.type === 'sequence') { for (const p of e.pads) if (!ids.has(p)) errs.push('sequence pad missing ' + p); if (!ids.has(e.target)) errs.push('sequence target missing'); }

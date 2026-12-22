@@ -15,7 +15,7 @@ export function challengeLevel(id) {
 
 // ------------------------------------------------------------------ Daily Dare
 // Curated pool: excludes the opening rooms, finales and secret rooms.
-// One room from each world, so every Daily Dare is a three-room tour from easy to harder.
+// One room from each of the first three worlds, so every Daily Dare is a three-room tour from easy to harder.
 export const DAILY_POOL = [
   ['w1-04', 'w1-05', 'w1-06', 'w1-07', 'w1-08', 'w1-09', 'w1-10', 'w1-11', 'w1-12', 'w1-13', 'w1-14', 'w1-16', 'w1-17', 'w1-18', 'w1-19'],
   ['w2-01', 'w2-02', 'w2-03', 'w2-04', 'w2-06', 'w2-07', 'w2-08', 'w2-09', 'w2-10', 'w2-11', 'w2-12', 'w2-13', 'w2-14', 'w2-15', 'w2-16', 'w2-17', 'w2-18', 'w2-19'],
@@ -122,6 +122,7 @@ export function cleanModes(m) {
   if (m.speed && typeof m.speed === 'object') for (const [k, r] of Object.entries(m.speed)) {
     if (!/^(level:[wb]\d{1,2}-[0-9a-z]{1,3}|world:\d{1,2}|campaign)$/.test(k) || !r || typeof r !== 'object' || !(num(r.best) > 0)) continue;
     d.speed[k] = { best: num(r.best), splits: Array.isArray(r.splits) ? r.splits.slice(0, 220).map(x => num(x)) : [], date: typeof r.date === 'string' ? r.date.slice(0, 30) : null };
+    if (k === 'campaign' && d.speed[k].splits.length !== ALL_LEVELS.length) { delete d.speed[k]; continue; }   // set when the campaign had fewer rooms
     if (typeof r.trace === 'string' && decodeTrace(r.trace)) d.speed[k].trace = r.trace;   // re-verified before any ghost is shown
   }
   if (m.daily && typeof m.daily === 'object') {

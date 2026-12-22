@@ -156,7 +156,7 @@ function openInfo(key) {
     const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = name;
     const s = document.createElement('span'); s.className = 'tag' + (ok ? ' ok' : ''); s.textContent = status; li.append(b, s); ul.append(li);
   }
-  const p = document.createElement('p'); p.className = 'note'; p.textContent = 'This is a preview build. Only what is marked playable works today.';
+  const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Every trap repeats exactly. If it got you once, you know where it is.';
   $('#info-body').replaceChildren(ul, p); show('info');
 }
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -436,7 +436,7 @@ function renderAchievements() {
   const d = store.data, s = summarize(d, ALL_LEVELS, BONUS_LEVELS);
   if (state.achTab === 'stats') return renderStats(body, s);
   const avail = ACHIEVEMENTS.filter(a => available(a, BUILT)), got = ACHIEVEMENTS.filter(a => d.ach[a.id]);
-  body.append(el('p', 'ach-sum', `${got.length} of ${ACHIEVEMENTS.length} earned · ${avail.length} can be earned in this build; the rest arrive with later worlds and modes.`));
+  body.append(el('p', 'ach-sum', `${got.length} of ${ACHIEVEMENTS.length} earned.` + (avail.length < ACHIEVEMENTS.length ? ` ${avail.length} can be earned in this build.` : '')));
   const ul = el('ul', 'ach-list');
   s.skinsOwned = SKINS.filter(k => reqMet(k.req, s, d)).length; s.cosmeticsOwned = s.skinsOwned + EFFECTS.filter(e => reqMet(e.req, s, d)).length;
   for (const a of ACHIEVEMENTS.filter(a => state.achTab === 'all' || a.cat === state.achTab)) {
@@ -586,34 +586,36 @@ function onWin() {
     state.mode = 'clear';
     $('#c-kicker').textContent = L.bonus ? 'Secret room clear' : L.finale ? 'World complete' : firstClear ? 'Room clear' : 'Room clear again';
     $('#c-name').textContent = L.name; $('#c-time').textContent = t.toFixed(2) + 's'; $('#c-att').textContent = String(state.attempt); $('#c-best').textContent = rec.best != null ? rec.best.toFixed(2) + 's' : '—';
-    const note = state.practice ? 'Cleared in practice (slow motion). It counts as an assisted clear; times are not recorded.' : L.bonus ? 'Secret rooms are counted apart from the 60 campaign rooms.' : '';
+    const note = state.practice ? 'Cleared in practice (slow motion). It counts as an assisted clear; times are not recorded.' : L.bonus ? 'Secret rooms are counted apart from the campaign rooms.' : '';
     $('#c-note').textContent = note; $('#c-note').hidden = !note;
-    $('#c-next').hidden = !n && !(isLastRoom(L) && !store.data.seenFinish);
+    $('#c-next').hidden = !n && !(isLastRoom(L) && !seenFinish());
     $('#c-next').firstChild.textContent = n ? 'Next room ' : 'Continue ';
     show('clear');
   }, 650);
 }
+// seenFinish holds how many worlds existed when the ending was last shown (true = the three-world build)
+const seenFinish = () => { const v = store.data.seenFinish; return (v === true ? 3 : +v || 0) >= WORLDS.length; };
 const isLastRoom = L => L.id === ALL_LEVELS[ALL_LEVELS.length - 1].id;
 function goNext() {
   const L = state.level, n = L.bonus ? null : nextLevel(L.id);
   if (n) return startLevel(n.id);
-  if (isLastRoom(L) && !store.data.seenFinish) return showFinish();
+  if (isLastRoom(L) && !seenFinish()) return showFinish();
   state.mode = 'worlds'; state.worldTab = L.world; renderWorlds(); show('worlds');
 }
 $('#c-next').onclick = goNext; $('#c-replay').onclick = () => startLevel(state.level.id); $('#c-levels').onclick = () => { state.mode = 'worlds'; state.worldTab = state.level.world; renderWorlds(); show('worlds'); };
 
-// end of the preview: shown once after the last built room, and again from Stats on request
+// the ending: shown once after the last built room, and again from Stats on request
 function showFinish() {
   const d = store.data, s = summarize(d, ALL_LEVELS, BONUS_LEVELS);
   const dl = $('#fin-stats'); dl.replaceChildren();
   for (const [k, v] of [['Rooms', `${s.clears}/${ALL_LEVELS.length}`], ['Secrets', `${s.found}/${BONUS_LEVELS.length}`], ['Failures', String(d.stats.deaths)], ['Time', fmtTime(d.stats.playTime)]]) { const x = el('div'); x.append(el('dt', null, k), el('dd', null, v)); dl.append(x); }
   const all = s.clears === ALL_LEVELS.length;
-  $('#fin-title').textContent = all ? `Worlds 1–${WORLDS.length} cleared` : `${s.clears} of ${ALL_LEVELS.length} rooms cleared`;
-  $('#fin-body').textContent = (all ? 'Every room of trick floors, honest gates, cardboard lies and very large machines.' : 'You made it to the last room. Skipped rooms are still waiting in level select.') + ` Worlds ${WORLDS.length + 1}–10 are still being built.`;
+  $('#fin-title').textContent = all ? 'You beat Daredevil' : `${s.clears} of ${ALL_LEVELS.length} rooms cleared`;
+  $('#fin-body').textContent = (all ? 'Every room of trick floors, honest gates, cardboard lies, very large machines, thin ice and unreliable gravity. All 100 of them, and you are still standing. Dare accepted.' : 'You made it to the last room. Skipped rooms are still waiting in level select.') + (WORLDS.length < WORLD_PLAN.length ? ` World ${WORLD_PLAN.length}, the last one, is still being built.` : '');
   state.mode = 'finish'; show('finish'); audio.play('win');
-  R.winFx(640, 300, palette(), R.skin);
+  R.winFx(640, 300, palette(), R.skin); if (all) for (const [x, y] of [[380, 240], [900, 240], [640, 180]]) R.fx(x, y, { kind: 'confetti', n: 30, life: 1.4, speed: 320, up: true });
 }
-function finishDone() { store.data.seenFinish = true; store.save(); state.mode = 'worlds'; state.worldTab = 1; renderWorlds(); show('worlds'); }
+function finishDone() { store.data.seenFinish = WORLDS.length; store.save(); state.mode = 'worlds'; state.worldTab = 1; renderWorlds(); show('worlds'); }
 $('#fin-ok').onclick = finishDone;
 
 // ---------------------------------------------------------------- challenge runs
@@ -837,7 +839,7 @@ function openModes() {
   const d = store.data, m = d.modes, today = utcDay();
   const cards = [
     ['Classic Adventure', `Worlds 1–${WORLDS.length} · ${summarize(d, ALL_LEVELS, BONUS_LEVELS).clears} of ${ALL_LEVELS.length} rooms cleared`, 'The campaign. Unlimited retries.', () => route('worlds')],
-    ['Daily Dare', m.daily.days[today] ? `Finished today · ${fmtClock(m.daily.days[today].time)}` : 'Today’s Dare is waiting', 'Three rooms, one per world. New every day at 00:00 UTC.', () => openMode('daily')],
+    ['Daily Dare', m.daily.days[today] ? `Finished today · ${fmtClock(m.daily.days[today].time)}` : 'Today’s Dare is waiting', 'Three rooms from Worlds 1–3. New every day at 00:00 UTC.', () => openMode('daily')],
     ['Speedrun', (n => n === 1 ? '1 record' : `${n} records`)(Object.keys(m.speed).length), 'Level, world and full-campaign runs with splits and a ghost.', () => openMode('speed')],
     ['Survival Challenge', m.survival.best ? `High score ${m.survival.best}` : 'No runs yet', 'Ten lives, fifteen rooms. A failure or a restart costs a life.', () => openMode('survival')],
     ['Level Creator', 'Build, test and share rooms', 'Make your own room, verify it, and swap level codes.', () => route('creator')],

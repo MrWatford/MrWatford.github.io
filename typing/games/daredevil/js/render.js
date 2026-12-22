@@ -1,4 +1,8 @@
 import { HC_PALETTE } from './controls.js';
+import { localSpeed } from './sim.js';
+// gravity direction: the runner's drawing angle, and which way is down
+const ANG = { d: 0, u: Math.PI, r: -Math.PI / 2, l: Math.PI / 2 }, DOWN = { d: [0, 1], u: [0, -1], r: [1, 0], l: [-1, 0] };
+const feet = p => { const d = DOWN[p.g || 'd']; return [p.x + p.w / 2 + d[0] * 12, p.y + p.h / 2 + d[1] * 12]; };
 // Daredevil — Canvas 2D renderer. Reads simulation state; never changes it.
 import { ROOM_W, ROOM_H, PHYS } from './sim.js';
 
@@ -33,8 +37,10 @@ export class Renderer {
 
   handleCues(cues, room, pal) {
     for (const c of cues) {
-      if (c.name === 'land') { this.burst(room.player.x + 9, room.player.y + 24, pal.edge, 5, 90, 0.25, 'dust'); this.anim.squash = 1; this.landFx(room, pal, this.skin); }
-      else if (c.name === 'jump') { this.burst(room.player.x + 9, room.player.y + 24, pal.edge, 3, 60, 0.2, 'dust'); this.anim.squash = -1; }
+      if (c.name === 'land') { this.burst(...feet(room.player), pal.edge, 5, 90, 0.25, 'dust'); this.anim.squash = 1; this.landFx(room, pal, this.skin); }
+      else if (c.name === 'shatter') { this.burst(c.x, c.y - 8, pal.hazard, 9, 170, 0.4); this.burst(c.x, c.y - 8, pal.ice || pal.goal, 6, 130, 0.35); }
+      else if (c.name === 'flip') { this.burst(room.player.x + 9, room.player.y + 12, pal.band, 10, 170, 0.35); }
+      else if (c.name === 'jump') { this.burst(...feet(room.player), pal.edge, 3, 60, 0.2, 'dust'); this.anim.squash = -1; }
       else if (c.name === 'die') { this.burst(room.player.x + 9, room.player.y + 12, pal.ink, 14, 260, 0.45); this.burst(room.player.x + 9, room.player.y + 12, pal.hazard, 6, 200, 0.4); this.kick(6); }
       else if (c.name === 'spring') { this.burst(c.x, c.y, pal.hazard, 6, 140, 0.3); }
       else if (c.name === 'drop' || c.name === 'fold') { this.burst(c.x, c.y + 10, pal.edge, 4, 70, 0.3, 'dust'); }
@@ -66,6 +72,14 @@ export class Renderer {
     // terrain edges land on whole screen pixels, so neighbouring pieces never show a hairline between them
     const off = Math.round((-this.camX + sx) * s), offY = Math.round(sy * s), qx = v => (Math.round(v * s + off) - off) / s, qy = v => (Math.round(v * s + offY) - offY) / s;
     this.solid = (x, y, w, h) => { const a = qx(x), b = qy(y); g.fillRect(a, b, qx(x + w) - a, qy(y + h) - b); };
+    // the top of icy or snowy ground. Glints sit on a fixed grid, so a loose piece of ice shows no seam.
+    this.lip = (e, x, y, w) => {
+      if (e.slick) { g.fillStyle = pal.ice || pal.edge; this.solid(x, y, w, 8); g.fillStyle = pal.goal; for (let q = Math.floor(e.x / 64) * 64 + 12; q < e.x + w; q += 64) { const a = Math.max(q, e.x), b = Math.min(q + 26, e.x + w); if (b > a) this.solid(x + a - e.x, y + 2, b - a, 2); } }
+      else if (e.deep) { g.fillStyle = pal.snow || pal.goal; this.solid(x, y, w, 14); g.fillStyle = pal.edge; this.solid(x, y, w, 2); for (let q = Math.floor(e.x / 40) * 40 + 20; q < e.x + w - 3; q += 40) if (q >= e.x) this.solid(x + q - e.x, y + 8, 3, 3); }
+      else { g.fillStyle = pal.edge; this.solid(x, y, w, 4); }
+    };
+    // gravity fields sit behind everything: a tint, a dashed edge and arrows drifting the way you will fall
+    for (const e of room.ents) if (e.type === 'field' && e.on) this.field(e, room, pal);
     // entities that sit "behind" terrain (sliders tucked into walls etc.)
     for (const e of room.ents) if (e.type === 'slider' || e.type === 'block' || e.type === 'piston') this.ent(e, room, pal, alpha);
     // static terrain
@@ -122,24 +136,25 @@ export class Renderer {
     const x = lerp(p.px, p.x, alpha), y = lerp(p.py, p.y, alpha);
     a.squash = a.squash > 0 ? Math.max(0, a.squash - dt * 7) : Math.min(0, a.squash + dt * 6);
     if (this.settings.reduceMotion) a.squash = 0;
-    const running = p.grounded && Math.abs(p.vx) > 20;
-    a.runT = running ? a.runT + dt * Math.abs(p.vx) / 22 : 0;
+    const [lvx, lvy] = localSpeed(p), running = p.grounded && Math.abs(lvx) > 20;
+    a.runT = running ? a.runT + dt * Math.abs(lvx) / 22 : 0;
     const inp = room.input || {};
     const want = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
-    const skid = p.grounded && Math.abs(p.vx) > 90 && want !== 0 && Math.sign(want) !== Math.sign(p.vx);
-    if (skid) { a.skidT = (a.skidT || 0) + dt; if (a.skidT > 0.06) { a.skidT = 0; this.burst(x + 9 + Math.sign(p.vx) * 8, y + 24, pal.edge, 1, 50, 0.22, 'dust'); } }
+    const skid = p.grounded && Math.abs(lvx) > 90 && want !== 0 && Math.sign(want) !== Math.sign(lvx);
+    if (skid) { a.skidT = (a.skidT || 0) + dt; if (a.skidT > 0.06) { a.skidT = 0; this.burst(...feet(p), pal.edge, 1, 50, 0.22, 'dust'); } }
     let sq = a.squash > 0 ? 1 - a.squash * 0.18 : 1 + -a.squash * 0.12;   // vertical scale
-    if (!p.grounded) sq = p.vy < 0 ? 1.08 : 1.02;
+    if (!p.grounded) sq = lvy < 0 ? 1.08 : 1.02;
     if (skid) sq = 0.9;
     let pop = 1, hop = 0;
     if (a.spawnT < 0.2 && !this.settings.reduceMotion) { a.spawnT += dt; const k = Math.min(1, a.spawnT / 0.2); pop = k < 0.7 ? k / 0.7 * 1.12 : 1.12 - (k - 0.7) / 0.3 * 0.12; }
     if (room.state === 'won') { a.winT = (a.winT || 0) + dt; if (!this.settings.reduceMotion) hop = Math.abs(Math.sin(a.winT * 9)) * 7 * Math.max(0, 1 - a.winT * 0.8); }
     else a.winT = 0;
-    const cx = x + PHYS.w / 2, by = y + PHYS.h - hop;
-    this.trail(cx, by - 10, dt, pal, skin, room.state === 'play' && (Math.abs(p.vx) > 40 || !p.grounded));
-    g.save(); g.translate(cx, by); g.scale(pop, pop);
-    if (skid) g.transform(1, 0, p.vx / 900, 1, 0, 0);                                   // lean back against the slide
-    else if (Math.abs(p.vx) > 30 && p.grounded) g.transform(1, 0, -p.vx / 2600, 1, 0, 0); // slight lean
+    const cx = x + p.w / 2, cy = y + p.h / 2;
+    const goal = ANG[p.g] || 0; a.turn = a.turn === undefined || this.settings.reduceMotion || room.frame < 2 ? goal : a.turn + Math.sign(goal - a.turn) * Math.min(Math.abs(goal - a.turn), dt * 18);
+    this.trail(cx, cy + 2, dt, pal, skin, room.state === 'play' && (Math.abs(p.vx) > 40 || !p.grounded));
+    g.save(); g.translate(cx, cy); g.rotate(a.turn); g.translate(0, PHYS.h / 2 - hop); g.scale(pop, pop); if (Math.abs(a.turn) > 2) g.scale(-1, 1);   // upside down: still faces the way it runs
+    if (skid) g.transform(1, 0, lvx / 900, 1, 0, 0);                                   // lean back against the slide
+    else if (Math.abs(lvx) > 30 && p.grounded) g.transform(1, 0, -lvx / 2600, 1, 0, 0); // slight lean
     if (p.face < 0) g.scale(-1, 1);
     drawAvatar(g, skin, pal, { sq, grounded: p.grounded, step: running ? Math.sin(a.runT) * 3 : 0, win: room.state === 'won' });
     g.restore();
@@ -186,7 +201,7 @@ export class Renderer {
   }
   landFx(room, pal, skin) {
     const kind = this.cos.land; if (!kind || kind === 'none' || !this.settings.cosmeticsFx) return;
-    const p = room.player, x = p.x + 9, y = p.y + 24, c = skinColor(skin, pal).visor;
+    const p = room.player, [x, y] = feet(p), c = skinColor(skin, pal).visor;
     if (kind === 'l-wave') this.fx(x, y, { kind: 'flatring', n: 1, life: 0.3, color: c, size: 26 });
     else if (kind === 'l-puff') this.burst(x, y, pal.edge, 10, 130, 0.35, 'dust');
     else if (kind === 'l-sparks') this.fx(x, y, { kind: 'sq', n: 8, life: 0.3, color: c, speed: 170, up: true });
@@ -251,7 +266,7 @@ export class Renderer {
           g.fillRect(x + ox + e.w * 0.33, y + 6, 2, e.h - 8); g.fillRect(x + ox + e.w * 0.66, y + 8, 2, e.h - 10); g.globalAlpha = 1;
         }
         if (e.type === 'sink') { g.fillStyle = pal.bg; g.globalAlpha = 0.5; g.fillRect(x + 6, y + e.h - 6, e.w - 12, 2); g.globalAlpha = 1; }
-        if (e.type === 'mover') { g.fillStyle = pal.band; g.fillRect(x + e.w / 2 - 8, y + 8, 16, 4); }
+        if (e.type === 'mover') { if (e.slick) this.lip(e, x, y, e.w); g.fillStyle = pal.band; g.fillRect(x + e.w / 2 - 8, y + 11, 16, 4); }
         break;
       }
       case 'slider': {
@@ -262,8 +277,19 @@ export class Renderer {
           g.moveTo(x + e.w / 2, y + e.h / 2 + 2); g.lineTo(x + e.w / 2, y + e.h / 2 - 4); g.moveTo(x + e.w / 2, y + e.h / 2 + 2); g.lineTo(x + e.w / 2 + 5, y + e.h / 2 + 2); g.stroke();
           break;
         }
+        if (e.style === 'float') {   // openly loose: a banded block with an up-and-down mark
+          g.fillStyle = pal.terrain; g.fillRect(x, y, e.w, e.h); g.strokeStyle = pal.band; g.lineWidth = 3; g.strokeRect(x + 3, y + 3, e.w - 6, e.h - 6);
+          if (e.h > 60) { this.arrow(x + e.w / 2, y + e.h / 2 - 16, 'u', 9, pal.band); this.arrow(x + e.w / 2, y + e.h / 2 + 16, 'd', 9, pal.band); } break;
+        }
+        if (e.style === 'avalanche') {   // a churning wall of snow with a hard red front edge
+          const right = e.d.dir !== 'left', front = right ? x + e.w : x, t = this.settings.reduceMotion ? 0 : room.time * 5, back = right ? Math.min(x, this.camX) - 12 : Math.max(x + e.w, this.camX + ROOM_W) + 12;
+          const edge = (inset, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(back, y); for (let i = 0; i <= 16; i++) { const yy = y + e.h * i / 16, b = 10 * Math.sin(i * 1.7 + t) - 10 - inset; g.lineTo(front + (right ? b : -b), yy); } g.lineTo(back, y + e.h); g.closePath(); g.fill(); };
+          edge(0, pal.hazard); edge(8, pal.snow || pal.goal);
+          g.fillStyle = pal.bg2 || pal.bg; for (let i = 0; i < 9; i++) { const yy = y + 40 + (i * 97) % (e.h - 80), xx = front - (right ? 1 : -1) * (46 + (i * 53) % 110); g.beginPath(); g.arc(xx, yy, 12 + (i * 7) % 14, 0, 7); g.fill(); }
+          break;
+        }
         if (e.style === 'teeth') { this.teeth(x, y, e.w, e.h, e.d.dir || 'up', pal); break; }
-        g.fillStyle = pal.terrain; this.solid(x, y, e.w, e.h); if (!e.d.plain) { g.fillStyle = pal.edge; this.solid(x, y, e.w, 4); } break;
+        g.fillStyle = pal.terrain; this.solid(x, y, e.w, e.h); if (!e.d.plain) this.lip(e, x, y, e.w); break;
       }
       case 'block': {
         if (e.a <= 0.01) {
@@ -375,7 +401,12 @@ export class Renderer {
         g.stroke(); g.fillStyle = pal.hazard; g.fillRect(x + 2, y - 1 + c, e.w - 4, 5); g.globalAlpha = 1; break;
       }
       case 'roller': {
-        if (e.gone || (e.d.sneak && !e.live)) return; g.save(); g.translate(x + e.w / 2, y + e.h / 2); g.rotate(e.rot);
+        if (e.gone || (e.d.sneak && !e.live)) return;
+        if (e.d.snow) { // snowball: white, with a red rim because it is deadly
+          g.save(); g.translate(x + e.w / 2, y + e.h / 2); g.rotate(e.rot); g.fillStyle = pal.hazard; g.beginPath(); g.arc(0, 0, e.w / 2, 0, 7); g.fill(); g.fillStyle = pal.snow || pal.goal; g.beginPath(); g.arc(0, 0, e.w / 2 - 4, 0, 7); g.fill();
+          g.fillStyle = pal.hazard; g.fillRect(-e.w / 4, -e.w / 6, e.w / 5, 3); g.fillRect(e.w / 12, e.w / 8, e.w / 5, 3); g.restore(); break;
+        }
+        g.save(); g.translate(x + e.w / 2, y + e.h / 2); g.rotate(e.rot);
         g.fillStyle = pal.hazard; g.fillRect(-e.w / 2, -e.h / 2, e.w, e.h);
         g.fillStyle = pal.hazardDark; g.fillRect(-e.w / 2, -3, e.w, 6); g.fillRect(-3, -e.h / 2, 6, e.h); g.restore(); break;
       }
@@ -418,12 +449,46 @@ export class Renderer {
         g.fillRect(x + e.w / 2 - 34, vy - 3 + k * 3, 24, 6 - k * 3); g.fillRect(x + e.w / 2 + 10, vy - 3 + k * 3, 24, 6 - k * 3);
         break;
       }
-      case 'exit': this.gate(e, room, pal); break;
+      case 'ice': {
+        if (e.k <= 0.04) return;
+        if (!e.melts) { g.fillStyle = pal.terrain; this.solid(x, y, e.w, e.h); this.lip(e, x, y, e.w); break; }
+        g.fillStyle = pal.ice || pal.edge; g.fillRect(x, y, e.w, e.h); g.fillStyle = pal.terrain; g.globalAlpha = 0.35; g.fillRect(x, y, 4, e.h); g.fillRect(x + e.w - 4, y, 4, e.h); g.globalAlpha = 1;
+        g.fillStyle = pal.goal; g.fillRect(x + 4, y + 3, e.w - 8, 3); for (let q = 18; q < e.h - 24; q += 56) g.fillRect(x + 12 + (q % 3) * 6, y + q, 4, 20);
+        if (e.k < 1 && e.goal === 0) { g.fillStyle = pal.ice || pal.edge; for (let i = 8; i < e.w; i += 22) g.fillRect(x + i, y + e.h, 3, 6 + ((room.time * 40 + i * 7) % 14)); }
+        break;
+      }
+      case 'wind': { // streaks show where a gust blows and which way
+        if (!e.on) return; const s = Math.sign(e.force); g.fillStyle = pal.edge; g.globalAlpha = 0.45;
+        for (let i = 0; i < 14; i++) { const len = 26 + (i * 17) % 34, yy = Math.max(e.y, 80) + 24 + (i * 83) % (560 - Math.max(e.y, 80) - 40), sp = this.settings.reduceMotion ? 0 : e.flow * 3; const xx = e.x + ((((i * 131) + sp) % e.w) + e.w) % e.w; g.fillRect(xx, yy, Math.min(len, e.x + e.w - xx), 2); if (len > 40) g.fillRect(xx + (s > 0 ? 6 : 0), yy + 6, Math.min(len / 2, Math.max(0, e.x + e.w - xx - 6)), 2); }
+        g.globalAlpha = 1; break;
+      }
+      case 'icicle': {
+        if (e.gone) return; g.fillStyle = pal.hazard; g.beginPath(); g.moveTo(x, y); g.lineTo(x + e.w, y); g.lineTo(x + e.w / 2, y + e.h); g.closePath(); g.fill();
+        g.fillStyle = pal.snow || pal.goal; g.globalAlpha = 0.75; g.beginPath(); g.moveTo(x + 5, y); g.lineTo(x + 10, y); g.lineTo(x + e.w / 2 - 1, y + e.h * 0.7); g.closePath(); g.fill(); g.globalAlpha = 1; break;
+      }
+      case 'field': break;   // drawn first, see draw()
+      case 'flip': {
+        if (e.hidden) return; const cx = x + e.w / 2, to = e.to === 'flip' ? (room.base === 'u' ? 'd' : 'u') : e.to, t = this.settings.reduceMotion ? 0 : room.time * 60;
+        g.fillStyle = pal.band; g.globalAlpha = 0.25; g.fillRect(x - 4, y, e.w + 8, e.h); g.globalAlpha = 1; g.fillRect(cx - 2, y, 4, e.h);
+        for (let q = 0; q < e.h; q += 80) { const s = to === 'u' ? -1 : 1, yy = y + ((q + s * t) % e.h + e.h) % e.h; if (yy > y + 14 && yy < y + e.h - 14) this.arrow(cx, yy, to, 11, pal.band); }
+        break;
+      }
+      case 'orbit': {
+        g.strokeStyle = pal.edge; g.globalAlpha = 0.35; g.lineWidth = 2; g.beginPath(); g.arc(e.d.cx, e.d.cy, e.d.r, 0, 7); g.stroke(); g.globalAlpha = 1;
+        g.fillStyle = pal.edge; g.beginPath(); g.arc(e.d.cx, e.d.cy, 9, 0, 7); g.fill(); g.fillStyle = pal.terrain; g.fillRect(x, y, e.w, e.h); g.fillStyle = pal.band; g.fillRect(x, y, e.w, 4); break;
+      }
+      case 'core': {
+        const cx = x + e.w / 2, cy = y + e.h / 2, t = this.settings.reduceMotion ? 0 : room.time * (e.calm ? 0.8 : 5), col = e.calm ? pal.band : pal.hazard;
+        g.fillStyle = pal.terrain; g.beginPath(); g.arc(cx, cy, e.w / 2, 0, 7); g.fill(); g.strokeStyle = col; g.lineWidth = 4;
+        for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(cx, cy, e.w / 2 - 9 - i * 9, t * (i % 2 ? -1 : 1) + i, t * (i % 2 ? -1 : 1) + i + (e.calm ? 5 : 2.6)); g.stroke(); }
+        g.fillStyle = col; g.beginPath(); g.arc(cx, cy, 7, 0, 7); g.fill(); break;
+      }
+      case 'exit': if (e.d.flip) { g.save(); g.translate(0, 2 * y + e.h); g.scale(1, -1); this.gate(e, room, pal); g.restore(); } else this.gate(e, room, pal); break;
       case 'secret': {   // a small recess with a dashed frame and a diamond over it: findable, never required
         g.fillStyle = pal.bg2 || pal.bg; g.fillRect(e.x, e.y, e.w, e.h);
         g.strokeStyle = pal.edge; g.lineWidth = 2; g.setLineDash([5, 4]); g.strokeRect(e.x + 1, e.y + 1, e.w - 2, e.h - 2); g.setLineDash([]);
         const bob = this.settings.reduceMotion ? 0 : Math.sin(room.time * 3) * 2;
-        g.fillStyle = pal.band; g.save(); g.translate(e.x + e.w / 2, e.y - 10 + bob); g.rotate(Math.PI / 4); g.fillRect(-4, -4, 8, 8); g.restore(); break;
+        g.fillStyle = pal.band; g.save(); g.translate(e.x + e.w / 2, (e.y < 100 ? e.y + e.h + 10 : e.y - 10) + bob); g.rotate(Math.PI / 4); g.fillRect(-4, -4, 8, 8); g.restore(); break;
       }
       case 'checkpoint': {
         g.fillStyle = pal.terrain; g.fillRect(e.x + 8, e.y, 4, e.h);
@@ -453,6 +518,20 @@ export class Renderer {
   }
 
   // Original exit: chamfered gate with a scrolling activation band. Locked = bars + no band.
+  arrow(x, y, to, s, color) {
+    const g = this.g, [dx, dy] = DOWN[to] || DOWN.d; g.fillStyle = color; g.beginPath();
+    g.moveTo(x + dx * s, y + dy * s); g.lineTo(x - dx * s * 0.5 - dy * s * 0.8, y - dy * s * 0.5 + dx * s * 0.8); g.lineTo(x - dx * s * 0.5 + dy * s * 0.8, y - dy * s * 0.5 - dx * s * 0.8); g.closePath(); g.fill();
+  }
+  field(e, room, pal) {
+    const g = this.g, to = e.dir || room.base, [dx, dy] = DOWN[to], t = this.settings.reduceMotion ? 0 : room.time * 50 * e.scale, light = e.scale < 1, heavy = e.scale > 1;
+    g.save(); g.fillStyle = pal.band; g.globalAlpha = heavy ? 0.26 : 0.14; g.fillRect(e.x, e.y, e.w, e.h);
+    g.globalAlpha = 0.8; g.strokeStyle = pal.band; g.lineWidth = 2; g.setLineDash([10, 8]); g.strokeRect(e.x + 1, e.y + 1, e.w - 2, e.h - 2); g.setLineDash([]);
+    g.beginPath(); g.rect(e.x, e.y, e.w, e.h); g.clip(); g.globalAlpha = 0.5;
+    const n = heavy ? 60 : 90, wrap = (v, m) => ((v % m) + m) % m, W = Math.ceil(e.w / n) * n, H = Math.ceil(e.h / n) * n;
+    for (let a = n / 2; a < W; a += n) for (let b = n / 2; b < H; b += n) { const xx = e.x + wrap(a + dx * t, W), yy = e.y + wrap(b + dy * t, H);
+      if (light) { g.strokeStyle = pal.band; g.beginPath(); g.arc(xx, yy, 6, 0, 7); g.stroke(); } else this.arrow(xx, yy, to, heavy ? 10 : 8, pal.band); }
+    g.restore();
+  }
   gate(e, room, pal) {
     const g = this.g, x = e.x, y = e.y, w = e.w, c = 10;
     if (e.decoy && e.real && e.flat > 0 && e.flat >= 1) return;
