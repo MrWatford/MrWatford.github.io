@@ -9,7 +9,7 @@ import { PhysicsWorld } from "./engine/physics.js";
 import { Controller } from "./engine/controller.js";
 import { FollowCamera } from "./engine/camera.js";
 import { Particles } from "./engine/fx.js";
-import { Audio } from "./engine/audio.js?v=0.9.0";
+import { Audio } from "./engine/audio.js?v=0.10.0";
 import * as K from "./engine/kit.js";
 import { setTextureQuality, glowSprite } from "./engine/textures.js";
 import { Avatar } from "./avatar/avatar.js";

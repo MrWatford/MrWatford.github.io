@@ -9,7 +9,7 @@ export const BRAND = {
   storagePrefix: "roblux",          // IndexedDB name + localStorage keys (keep stable so saves survive a rename)
   backUrl: "../../../arcade/index.html",
   backLabel: "Back to the Arcade",
-  version: "0.9.0",
+  version: "0.10.0",
 };
 
 // Graphics presets. "auto" picks one from the device on first launch.
@@ -66,6 +66,8 @@ export const ECONOMY = {
     treasure: { tokens: 60, xp: 90 }, treasureAgain: { tokens: 20, xp: 30 },
     chest: { tokens: 8, xp: 8 }, allChests: { tokens: 30, xp: 40 },
   },
+  // Discovery District: four labs charge a rocket; the first mission pays the most, replays (new puzzles) pay less.
+  discovery: { lab: { tokens: 15, xp: 25 }, labAgain: { tokens: 5, xp: 10 }, launch: { tokens: 60, xp: 90 }, launchAgain: { tokens: 20, xp: 30 }, note: { tokens: 5, xp: 6 }, allNotes: { tokens: 30, xp: 40 } },
   xpPerLevel: (lvl) => 100 + (lvl - 1) * 60,
   maxTokens: 999999,
 };
