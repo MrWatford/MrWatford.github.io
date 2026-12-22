@@ -63,14 +63,17 @@ export class Renderer {
     g.fillStyle = pal.bg; g.fillRect(0, 0, ROOM_W, ROOM_H);
     g.translate(Math.round((-this.camX + sx) * s) / s, Math.round(sy * s) / s);
 
+    // terrain edges land on whole screen pixels, so neighbouring pieces never show a hairline between them
+    const off = Math.round((-this.camX + sx) * s), offY = Math.round(sy * s), qx = v => (Math.round(v * s + off) - off) / s, qy = v => (Math.round(v * s + offY) - offY) / s;
+    this.solid = (x, y, w, h) => { const a = qx(x), b = qy(y); g.fillRect(a, b, qx(x + w) - a, qy(y + h) - b); };
     // entities that sit "behind" terrain (sliders tucked into walls etc.)
     for (const e of room.ents) if (e.type === 'slider' || e.type === 'block' || e.type === 'piston') this.ent(e, room, pal, alpha);
     // static terrain
     g.fillStyle = pal.terrain;
-    for (const r of room.statics) g.fillRect(r.x, r.y, r.w, r.h);
+    for (const r of room.statics) this.solid(r.x, r.y, r.w, r.h);
     // top lips on terrain faces that are open to the room
     g.fillStyle = pal.edge;
-    for (const r of room.statics) if (r.y > 80 && r.y < L.height - 40) g.fillRect(r.x, r.y, r.w, 4);
+    for (const r of room.statics) if (r.y > 80 && r.y < L.height - 40) this.solid(r.x, r.y, r.w, 4);
     for (const e of room.ents) if (!(e.type === 'slider' || e.type === 'block' || e.type === 'piston')) this.ent(e, room, pal, alpha);
 
     // Speedrun ghost: the player's own best run, replayed from its verified inputs (drawn faint, behind the runner)
@@ -217,6 +220,7 @@ export class Renderer {
     switch (e.type) {
       case 'spikes': {
         if (e.hidden) return;
+        if (e.dir === 'left' || e.dir === 'right') { this.teeth(e.x, e.y, e.w, e.h, e.dir, pal); break; }
         g.fillStyle = pal.hazard;
         const v = e.dir === 'up' || e.dir === 'down', n = Math.max(1, Math.round((v ? e.w : e.h) / 20));
         g.beginPath();
@@ -242,7 +246,7 @@ export class Renderer {
         }
         g.fillStyle = pal.terrain; g.fillRect(x + ox, y, e.w, e.h);
         g.fillStyle = pal.edge; g.fillRect(x + ox, y, e.w, 4);
-        if (e.type === 'collapse' && e.style !== 'hang') { // hairline seams: the honest tell
+        if (e.type === 'collapse' && e.style !== 'hang' && !e.plain) { // hairline seams: the honest tell
           g.fillStyle = pal.bg; g.globalAlpha = e.t >= 0 ? 0.9 : 0.35;
           g.fillRect(x + ox + e.w * 0.33, y + 6, 2, e.h - 8); g.fillRect(x + ox + e.w * 0.66, y + 8, 2, e.h - 10); g.globalAlpha = 1;
         }
@@ -258,7 +262,8 @@ export class Renderer {
           g.moveTo(x + e.w / 2, y + e.h / 2 + 2); g.lineTo(x + e.w / 2, y + e.h / 2 - 4); g.moveTo(x + e.w / 2, y + e.h / 2 + 2); g.lineTo(x + e.w / 2 + 5, y + e.h / 2 + 2); g.stroke();
           break;
         }
-        g.fillStyle = pal.terrain; g.fillRect(x, y, e.w, e.h); g.fillStyle = pal.edge; g.fillRect(x, y, e.w, 4); break;
+        if (e.style === 'teeth') { this.teeth(x, y, e.w, e.h, e.d.dir || 'up', pal); break; }
+        g.fillStyle = pal.terrain; this.solid(x, y, e.w, e.h); if (!e.d.plain) { g.fillStyle = pal.edge; this.solid(x, y, e.w, 4); } break;
       }
       case 'block': {
         if (e.a <= 0.01) {
@@ -370,7 +375,7 @@ export class Renderer {
         g.stroke(); g.fillStyle = pal.hazard; g.fillRect(x + 2, y - 1 + c, e.w - 4, 5); g.globalAlpha = 1; break;
       }
       case 'roller': {
-        if (e.gone) return; g.save(); g.translate(x + e.w / 2, y + e.h / 2); g.rotate(e.rot);
+        if (e.gone || (e.d.sneak && !e.live)) return; g.save(); g.translate(x + e.w / 2, y + e.h / 2); g.rotate(e.rot);
         g.fillStyle = pal.hazard; g.fillRect(-e.w / 2, -e.h / 2, e.w, e.h);
         g.fillStyle = pal.hazardDark; g.fillRect(-e.w / 2, -3, e.w, 6); g.fillRect(-3, -e.h / 2, 6, e.h); g.restore(); break;
       }
@@ -434,10 +439,24 @@ export class Renderer {
     }
   }
 
+  // a strip of spikes pointing up, down, left or right (used by moving spike walls)
+  teeth(x, y, w, h, dir, pal) {
+    const g = this.g, v = dir === 'up' || dir === 'down', n = Math.max(1, Math.round((v ? w : h) / 20)), s = (v ? w : h) / n;
+    g.fillStyle = pal.hazard; g.beginPath();
+    for (let i = 0; i < n; i++) {
+      if (dir === 'up') { g.moveTo(x + i * s, y + h); g.lineTo(x + (i + 0.5) * s, y); g.lineTo(x + (i + 1) * s, y + h); }
+      if (dir === 'down') { g.moveTo(x + i * s, y); g.lineTo(x + (i + 0.5) * s, y + h); g.lineTo(x + (i + 1) * s, y); }
+      if (dir === 'right') { g.moveTo(x, y + i * s); g.lineTo(x + w, y + (i + 0.5) * s); g.lineTo(x, y + (i + 1) * s); }
+      if (dir === 'left') { g.moveTo(x + w, y + i * s); g.lineTo(x, y + (i + 0.5) * s); g.lineTo(x + w, y + (i + 1) * s); }
+    }
+    g.fill();
+  }
+
   // Original exit: chamfered gate with a scrolling activation band. Locked = bars + no band.
   gate(e, room, pal) {
     const g = this.g, x = e.x, y = e.y, w = e.w, c = 10;
-    if (e.decoy) { // flat cardboard stand-in: no inner depth, a prop foot, folds flat when touched
+    if (e.decoy && e.real && e.flat > 0 && e.flat >= 1) return;
+    if (e.decoy && !(e.real && !e.folded)) { // flat cardboard stand-in: no inner depth, a prop foot, folds flat when touched
       const k = e.flat; if (k >= 1) { g.fillStyle = pal.hazardDark; g.fillRect(x - 6, y + e.h - 4, w + 12, 4); return; }
       g.save(); g.translate(x, y + e.h); g.scale(1, 1 - k);
       g.fillStyle = pal.edge; g.beginPath(); g.moveTo(c, -e.h); g.lineTo(w - c, -e.h); g.lineTo(w, -e.h + c); g.lineTo(w, 0); g.lineTo(0, 0); g.lineTo(0, -e.h + c); g.closePath(); g.fill();

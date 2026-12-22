@@ -2,7 +2,7 @@
 // No DOM, no clocks, no randomness: the same level + the same per-frame inputs always give the same result.
 // Units: logical 1280 x 720 room space. Time: fixed 60 Hz steps.
 
-export const SIM_VERSION = 1;
+export const SIM_VERSION = 2;
 export const DT = 1 / 60;
 
 // ---- Movement tuning (derived from jump targets; see README "Physics") ----
@@ -76,7 +76,7 @@ class Sink extends Entity {
 
 // Collapsing tile (style 'crack') or suspended platform (style 'hang').
 class Collapse extends Entity {
-  constructor(d) { super(d); this.h = d.h || 20; this.delay = d.delay ?? 0.25; this.t = -1; this.vy = 0; this.falling = false; this.style = d.style || 'crack'; this.anchorY = d.anchorY ?? 80; this.after = d.after ?? 1; this.hits = 0; this.tell = !!d.tell; }
+  constructor(d) { super(d); this.h = d.h || 20; this.delay = d.delay ?? 0.25; this.t = -1; this.vy = 0; this.falling = false; this.style = d.style || 'crack'; this.anchorY = d.anchorY ?? 80; this.after = d.after ?? 1; this.hits = 0; this.plain = !!d.plain; this.tell = !!d.tell; }
   update(dt, rt) {
     const p = rt.player;
     if (this.t < 0 && p.ground === this && p.prevGround !== this) { this.hits++; rt.cue(this.hits >= this.after ? 'crack' : 'creak', this); if (this.hits >= this.after) this.t = 0; }
@@ -91,7 +91,8 @@ class Collapse extends Entity {
 class Slider extends Entity {
   constructor(d) { super(d); this.hx = this.x; this.hy = this.y; this.tx = d.to ? d.to[0] : this.x; this.ty = d.to ? d.to[1] : this.y;
     this.dur = d.dur ?? 0.3; this.back = d.back ?? -1; this.backDur = d.backDur ?? this.dur; this.p = 0; this.dir = 0; this.hold = 0;
-    this.solid = d.solid !== false; this.hidden = !!d.hidden; this.hazard = !!d.hazard; this.style = d.style || 'terrain'; }
+    this.solid = d.solid !== false; this.hidden = !!d.hidden; this.hazard = !!d.hazard; this.style = d.style || 'terrain';
+    this.flush = !!d.flush; this.lin = !!d.lin; }   // flush: part of the floor/wall/ceiling until it moves. lin: constant speed
   get home() { return this.p === 0 && this.dir === 0; }
   act(a) {
     if (a === 'go' && this.p < 1) { this.dir = 1; this.hidden = false; }
@@ -103,7 +104,7 @@ class Slider extends Entity {
     if (this.dir === 1) { this.p = Math.min(1, this.p + dt / this.dur); if (this.p >= 1) { this.dir = 0; this.hold = this.back; } }
     else if (this.dir === -1) { this.p = Math.max(0, this.p - dt / this.backDur); if (this.p <= 0) this.dir = 0; }
     else if (this.p >= 1 && this.back >= 0) { this.hold -= dt; if (this.hold <= 0) this.dir = -1; }
-    const e = easeInOut(this.p);
+    const e = this.lin ? this.p : easeInOut(this.p);
     this.x = this.hx + (this.tx - this.hx) * e; this.y = this.hy + (this.ty - this.hy) * e;
   }
   solids(out) { if (this.solid && !this.hidden) out.push({ x: this.x, y: this.y, w: this.w, h: this.h, ent: this }); }
@@ -168,14 +169,14 @@ class Roller extends Entity {
     if (!this.live || this.gone) return;
     this.vy = Math.min(this.vy + PHYS.gravity * dt, PHYS.maxFall);
     this.x += this.vx * dt;
-    for (const s of rt.statics) if (overlap(this, s)) { this.x = this.vx > 0 ? s.x - this.w : s.x + s.w; this.vx = 0; }
+    for (const s of rt.terrain) if (overlap(this, s)) { this.x = this.vx > 0 ? s.x - this.w : s.x + s.w; this.vx = 0; }
     this.y += this.vy * dt;
-    for (const s of rt.statics) if (overlap(this, s)) { if (this.vy > 0) this.y = s.y - this.h; else this.y = s.y + s.h; this.vy = 0; }
+    for (const s of rt.terrain) if (overlap(this, s)) { if (this.vy > 0) this.y = s.y - this.h; else this.y = s.y + s.h; this.vy = 0; }
     this.rot += (this.vx * dt) / (this.w / 2);
     if (this.y > ROOM_H + 100) this.gone = true;
   }
   hurts(r) { return this.live && !this.gone && overlap(r, { x: this.x + 4, y: this.y + 4, w: this.w - 8, h: this.h - 8 }); }
-  solids(out) { if (!this.live) out.push({ x: this.x, y: this.y, w: this.w, h: this.h, ent: this }); }
+  solids(out) { if (!this.live && !this.d.sneak) out.push({ x: this.x, y: this.y, w: this.w, h: this.h, ent: this }); }
 }
 
 // Pivoting arm (tiny corner block that swings into the path, holds, then returns).
@@ -330,11 +331,12 @@ class Trapdoor extends Entity {
 // Exit gate. decoy:true = a harmless cardboard fake that folds flat when touched.
 // path: [[x,y]...] = the gate slides back and forth until act 'dock' {i} parks it at path[i].
 class Exit extends Entity {
-  constructor(d) { super(d); this.w = 40; this.h = 56; this.locked = !!d.locked; this.unlockT = 0; this.decoy = !!d.decoy; this.flat = 0; this.folded = false;
+  constructor(d) { super(d); this.w = 40; this.h = 56; this.locked = !!d.locked; this.unlockT = 0; this.decoy = !!d.decoy; this.real = !!d.real; this.flat = 0; this.folded = false;
     this.path = d.path || null; this.speed = d.speed ?? 120; this.pf = 0; this.pdir = 1; this.dock = null; this.dk = 0; }
   act(a, p, rt) {
     if (a === 'unlock' && this.locked) { this.locked = false; rt && rt.cue('unlock', this); }
     if (a === 'lock') this.locked = true;
+    if (a === 'move') { this.dock = { fx: this.x, fy: this.y, tx: p.to[0], ty: p.to[1], dur: p.dur ?? 0.3 }; this.dk = 0; this.docked = false; rt && rt.cue('swing', this); }
     if (a === 'dock' && this.path && !this.dock) { this.dock = { fx: this.x, fy: this.y, tx: this.path[p?.i ?? 0][0], ty: this.path[p?.i ?? 0][1] }; this.dk = 0; }
   }
   update(dt, rt) {
@@ -344,7 +346,7 @@ class Exit extends Entity {
       if (this.folded) this.flat = Math.min(1, this.flat + dt * 4);
       return;
     }
-    if (this.dock) { this.dk = Math.min(1, this.dk + dt / 0.6); const e = easeInOut(this.dk);
+    if (this.dock) { this.dk = Math.min(1, this.dk + dt / (this.dock.dur || 0.6)); const e = easeInOut(this.dk);
       this.x = this.dock.fx + (this.dock.tx - this.dock.fx) * e; this.y = this.dock.fy + (this.dock.ty - this.dock.fy) * e;
       if (this.dk >= 1 && !this.docked) { this.docked = true; rt.cue('dock', this); } return; }
     if (this.path) { // ping-pong between the first two points
@@ -434,7 +436,8 @@ class Crate extends Entity {
     // what am I standing on?
     const feet = { x: this.x, y: this.y + this.h, w: this.w, h: 1 };
     const under = sol.find(s => !s.oneway && overlap(feet, s));
-    if (under && under.ent && under.ent.belt) dx += under.ent.belt * dt;
+    const belt = sol.find(s => s.ent && s.ent.belt && overlap(feet, s));   // a belt pulls even while part of the crate is still on plain floor
+    if (belt) dx += belt.ent.belt * dt;
     if (under && under.ent && under.ent.dx) dx += under.ent.dx;
     // pushed by the runner walking into a side
     if (this.pushable && under && p.grounded && p.y + p.h > this.y + 6 && p.y < this.y + this.h) {
@@ -464,9 +467,9 @@ class Cylinder extends Entity {
     if (!this.live) { if (this.on && this.clock >= this.next) { this.live = true; this.x = this.hx; this.y = this.hy; this.vx = this.vx0; this.vy = 0; rt.cue('swing', this); } else return; }
     this.vy = Math.min(this.vy + PHYS.gravity * dt, PHYS.maxFall);
     this.x += this.vx * dt; let stop = false;
-    for (const s of rt.statics) if (overlap(this, s)) { this.x = this.vx > 0 ? s.x - this.w : s.x + s.w; stop = true; }
+    for (const s of rt.terrain) if (overlap(this, s)) { this.x = this.vx > 0 ? s.x - this.w : s.x + s.w; stop = true; }
     this.y += this.vy * dt;
-    for (const s of rt.statics) if (overlap(this, s)) { if (this.vy > 0) this.y = s.y - this.h; else this.y = s.y + s.h; this.vy = 0; }
+    for (const s of rt.terrain) if (overlap(this, s)) { if (this.vy > 0) this.y = s.y - this.h; else this.y = s.y + s.h; this.vy = 0; }
     this.rot += (this.vx * dt) / (this.w / 2);
     if (stop || this.y > ROOM_H + 60) { this.live = false; this.next = this.offset + Math.ceil((this.clock - this.offset) / this.period) * this.period; if (stop) rt.cue('slam', this); }
   }
@@ -561,6 +564,9 @@ export class Room {
   cue(name, src) { this.cues.push({ name, x: src ? src.x + (src.w || 0) / 2 : this.player.x, y: src ? src.y : this.player.y }); }
   emit(name) { this.events.push(name); }
 
+  // static terrain plus trap pieces that are still posing as terrain (rolling hazards treat both the same)
+  get terrain() { const out = this.statics.slice(); for (const e of this.ents) if (e.flush && e.home && !e.hidden) out.push(e); return out; }
+
   collectSolids() {
     const out = this.statics.slice();
     for (const e of this.ents) e.solids(out);
@@ -626,6 +632,8 @@ export class Room {
     // resolve along the smallest axis; fail if it pushes into another solid
     const dl = p.x + p.w - s.x, dr = s.x + s.w - p.x, du = p.y + p.h - s.y, dd = s.y + s.h - p.y;
     const m = Math.min(dl, dr, du, dd);
+    const lift = du > 0 && du <= 40 && s.ent && s.ent.dy < 0 && p.y + p.h - du <= s.y + 1 && du < p.h + 8 && dl > 4 && dr > 4;
+    if (lift) { const oy = p.y; p.y = s.y - p.h; if (p.vy > 0) p.vy = 0; if (solids.some(o => o !== s && !o.oneway && overlap(p, o))) { p.y = oy; return false; } p.grounded = true; p.ground = s.ent; return true; }
     if (m > 14) return false;
     const ox = p.x, oy = p.y;
     if (m === du) { p.y = s.y - p.h; if (p.vy > 0) p.vy = 0; } else if (m === dd) { p.y = s.y + s.h; if (p.vy < 0) p.vy = 0; }

@@ -839,7 +839,7 @@ function openModes() {
     ['Classic Adventure', `Worlds 1–${WORLDS.length} · ${summarize(d, ALL_LEVELS, BONUS_LEVELS).clears} of ${ALL_LEVELS.length} rooms cleared`, 'The campaign. Unlimited retries.', () => route('worlds')],
     ['Daily Dare', m.daily.days[today] ? `Finished today · ${fmtClock(m.daily.days[today].time)}` : 'Today’s Dare is waiting', 'Three rooms, one per world. New every day at 00:00 UTC.', () => openMode('daily')],
     ['Speedrun', (n => n === 1 ? '1 record' : `${n} records`)(Object.keys(m.speed).length), 'Level, world and full-campaign runs with splits and a ghost.', () => openMode('speed')],
-    ['Survival Challenge', m.survival.best ? `High score ${m.survival.best}` : 'No runs yet', 'Five lives, fifteen rooms. A failure or a restart costs a life.', () => openMode('survival')],
+    ['Survival Challenge', m.survival.best ? `High score ${m.survival.best}` : 'No runs yet', 'Ten lives, fifteen rooms. A failure or a restart costs a life.', () => openMode('survival')],
     ['Level Creator', 'Build, test and share rooms', 'Make your own room, verify it, and swap level codes.', () => route('creator')],
   ];
   const g = $('#mode-grid'); g.replaceChildren();

@@ -14,15 +14,14 @@ export function challengeLevel(id) {
 }
 
 // ------------------------------------------------------------------ Daily Dare
-// Curated pool: rooms whose privileged route still clears 95%+ of the time with up to 100 ms of random
-// hesitation on every input (QA_REPORT.md), excluding the tutorial rooms, finales and secret rooms.
+// Curated pool: excludes the opening rooms, finales and secret rooms.
 // One room from each world, so every Daily Dare is a three-room tour from easy to harder.
 export const DAILY_POOL = [
   ['w1-04', 'w1-05', 'w1-06', 'w1-07', 'w1-08', 'w1-09', 'w1-10', 'w1-11', 'w1-12', 'w1-13', 'w1-14', 'w1-16', 'w1-17', 'w1-18', 'w1-19'],
   ['w2-01', 'w2-02', 'w2-03', 'w2-04', 'w2-06', 'w2-07', 'w2-08', 'w2-09', 'w2-10', 'w2-11', 'w2-12', 'w2-13', 'w2-14', 'w2-15', 'w2-16', 'w2-17', 'w2-18', 'w2-19'],
   ['w3-01', 'w3-02', 'w3-03', 'w3-04', 'w3-05', 'w3-06', 'w3-07', 'w3-08', 'w3-09', 'w3-10', 'w3-11', 'w3-12', 'w3-13', 'w3-14', 'w3-15', 'w3-16', 'w3-17', 'w3-18', 'w3-19'],
 ];
-export const DAILY_VERSION = 1;   // part of the seed: a future build with a new pool changes the selection on purpose
+export const DAILY_VERSION = 2;   // part of the seed: a future build with a new pool changes the selection on purpose
 const DAILY_NAMES = ['Tour', 'Sampler', 'Gauntlet', 'Medley', 'Triple', 'Tasting Menu', 'Round Trip'];
 
 const fnv = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; };
@@ -56,7 +55,7 @@ export function liveStreak(m, today) { return m.daily.last && dayGap(m.daily.las
 // ------------------------------------------------------------------ Survival Challenge
 // Fifteen rooms in three bands, each followed by a rest stop. Same order every run.
 export const SURVIVAL = {
-  lives: 5,
+  lives: 10,
   bands: [
     { name: 'Warm-up', rooms: ['w1-02', 'w1-04', 'w1-06', 'w1-09', 'w1-12'] },
     { name: 'Trust Fall', rooms: ['w2-02', 'w2-04', 'w2-08', 'w2-13', 'w2-16'] },
