@@ -45,6 +45,7 @@ export class UI {
     $("#hudName").textContent = state.p.nickname; $("#hudTokens").textContent = "◆ " + state.p.wallet.tokens;
   }
   objective(text) { const o = $("#hudObj"); o.textContent = text || ""; o.classList.toggle("multi", /\n/.test(text || "")); }
+  clearBanner() { clearTimeout(this._bt); $("#banner").hidden = true; const s = $("#say"); if (s) s.hidden = true; }
   prompt(text, key = "E") { const p = $("#prompt"); if (!text) { p.hidden = true; return; } $("#promptText").textContent = text; $("#promptKey").textContent = key; p.hidden = false; }
   banner(text, sub, ms = 1800) { const b = $("#banner"); b.innerHTML = ""; b.append(text); if (sub) b.append(el("small", {}, sub)); b.hidden = false; b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; clearTimeout(this._bt); this._bt = setTimeout(() => (b.hidden = true), ms); }
   say(name, text, ms = 4200) {
@@ -85,7 +86,7 @@ export class UI {
       body.append(el("div", { class: "set-row" }, el("label", {}, names[a]), b));
     }
     body.append(el("div", { class: "row end" }, el("button", { class: "btn ghost", onclick: () => { s.keys = Object.assign({}, DEFAULT_KEYS); apply("keys"); [...body.querySelectorAll(".set-row .btn")].forEach((bb, i) => (bb.textContent = keyLabel(Object.values(DEFAULT_KEYS)[i]))); } }, "Reset keys")));
-    body.append(el("p", {}, "Gamepads work too: left stick moves, right stick turns the camera, A jumps, B interacts, RT runs, Start pauses."));
+    body.append(el("p", {}, "Gamepads work too: left stick moves, right stick turns the camera, A jumps, B interacts, RT runs, Start pauses. In menus, move with the stick or d-pad, A picks and B goes back. In races, RT is gas, LT is brake, A drifts and Y puts the car back."));
     return body;
   }
   helpBody(isTouch, keys = DEFAULT_KEYS) {
@@ -93,11 +94,11 @@ export class UI {
     const body = el("div", {},
       el("p", {}, "Explore Aurora Junction, step up to a glowing portal and press Interact to travel. Earn Lux Tokens by finishing courses and finding hidden shards, then spend them on new looks at the Wardrobe Pavilion."),
       el("h3", {}, isTouch ? "Touch" : "Keyboard and mouse"),
-      isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Move (push all the way to run)"), ...k(["Drag right side"], "Turn the camera"), ...k(["⤒"], "Jump"), ...k(["Use"], "Interact / use a portal"))
+      isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Move (push all the way to run)"), ...k(["Drag right side"], "Turn the camera"), ...k(["⤒"], "Jump"), ...k(["↺"], "Back to last checkpoint (courses)"), ...k(["Use"], "Interact / use a portal"))
         : el("div", { class: "keys" }, ...k(["W", "A", "S", "D"], "Move (arrow keys work too)"), ...k([keyLabel(keys.jump)], "Jump — hold for a higher jump"), ...k([keyLabel(keys.run)], "Run"), ...k(["Drag mouse"], "Turn the camera (scroll wheel zooms)"), ...k([keyLabel(keys.interact)], "Interact / use a portal"), ...k(["R"], "Back to last checkpoint (courses)"), ...k([keyLabel(keys.map)], "Map"), ...k(["Esc"], "Pause menu")),
-      isTouch ? null : el("p", {}, "Gamepad: left stick move · right stick camera · A jump · B interact · RT run · Start pause · Back map."),
+      isTouch ? null : el("p", {}, "Gamepad: left stick move · right stick camera · A jump · B interact · RT run · Y back to checkpoint, or the button at the top right · Start pause · Back map. In menus: stick or d-pad to move, A to pick, B to go back."),
       el("h3", {}, "Volt Circuit racing"),
-      isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Steer (the gas is automatic; pull down to brake)"), ...k(["⤒"], "Hold while turning to drift"))
+      isTouch ? el("div", { class: "keys" }, ...k(["Left stick"], "Steer (the gas is automatic; pull down to brake)"), ...k(["Drift"], "Hold while turning"), ...k(["↺"], "Put the car back on the road"))
         : el("div", { class: "keys" }, ...k(["W", "S"], "Gas and brake / reverse (arrow keys work too)"), ...k(["A", "D"], "Steer"), ...k([keyLabel(keys.jump)], "Hold while turning to drift"), ...k(["R"], "Put the car back on the road")),
       el("p", {}, "Drift around corners to fill the boost bar, then let go for a burst of speed. Glowing arrow pads on the road give a free boost."),
       el("h3", {}, "Cove Life"),
