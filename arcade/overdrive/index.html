@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#12151b">
+  <title>OVERDRIVE: NO LIMITS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./prototype.css">
+</head>
+<body>
+  <main id="drive" aria-label="Overdrive No Limits">
+    <div id="viewport"></div>
+    <div id="edge-light" aria-hidden="true"></div>
+    <header class="mast">
+      <div class="brand" aria-label="Overdrive No Limits">
+        <i class="signature" aria-hidden="true"><b></b><b></b><b></b></i>
+        <div>OVERDRIVE<span>NO LIMITS</span></div>
+      </div>
+      <div class="race-hud" hidden>
+        <div class="places" id="places"><span>POSITION</span><strong id="position"></strong><small id="field-size"></small></div>
+        <div class="distance"><div><span data-track-name>METROPOLITAN RUSH</span><b id="progress-copy">0%</b></div><div class="progress"><em id="progress"></em></div></div>
+        <div class="clock"><span>RACE TIME</span><strong id="time">00:00.00</strong></div>
+      </div>
+      <button class="pause" id="pause" type="button" aria-label="Pause race" hidden><span aria-hidden="true">Ⅱ</span></button>
+    </header>
+
+    <section class="launch panel" id="launch" aria-labelledby="title">
+      <div class="setup-scroll" id="setup-scroll" role="region" aria-label="Race setup options" tabindex="0">
+        <div class="setup-main">
+          <div class="eyebrow"><span></span><b id="setup-label">RACE SETUP</b><i></i><b id="setup-course">CITY SPRINT</b></div>
+          <h1 id="title"><span id="title-line">Metropolitan</span><br><em id="title-name">Rush</em></h1>
+          <p id="setup-copy">Cross North Span, dive beneath Market Square, and race the downtown viaduct to Central Terminal.</p>
+          <nav id="track-picker" aria-label="Course">
+            <div class="course-group" role="group" aria-labelledby="standard-courses">
+              <strong id="standard-courses">Standard races</strong>
+              <div class="track-picker">
+                <a href="./" data-track="metropolitan-rush">Metropolitan Rush</a>
+                <a href="?track=canyon-run" data-track="canyon-run">Canyon Run</a>
+                <a href="?track=tokyo-after-dark" data-track="tokyo-after-dark">Tokyo After Dark</a>
+                <a href="?track=paradise-coast" data-track="paradise-coast">Paradise Coast</a>
+                <a href="?track=alpine-summit" data-track="alpine-summit">Alpine Summit</a>
+              </div>
+            </div>
+            <div class="course-group" role="group" aria-labelledby="stunt-courses">
+              <strong id="stunt-courses">Stunt courses</strong>
+              <div class="track-picker">
+                <a href="?track=skyfall" data-track="skyfall">Skyfall</a>
+                <a href="?track=jurassic-escape" data-track="jurassic-escape">Jurassic Escape</a>
+                <a href="?track=mechanical-mayhem" data-track="mechanical-mayhem">Mechanical Mayhem</a>
+              </div>
+            </div>
+          </nav>
+          <nav class="track-picker route-picker" id="layout-picker" aria-label="Race layout" hidden>
+            <a href="./" data-layout="sprint">City sprint</a>
+            <a href="?layout=circuit" data-layout="circuit">Industrial Circuit</a>
+            <a href="?track=dockside-sprint" data-layout="dockside" data-route="dockside">Dockside Sprint</a>
+          </nav>
+          <nav class="track-picker route-picker" id="route-picker" aria-label="Race direction" hidden>
+            <a href="./" data-route="forward">Forward</a>
+            <a href="?direction=reverse" data-route="reverse">Reverse</a>
+            <label id="lap-choice" hidden>Laps <select id="laps"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          </nav>
+          <nav class="track-picker route-picker" id="stunt-event-picker" aria-label="Stunt event" hidden>
+            <a href="./" data-stunt-event="solo">Solo run</a>
+            <a href="./" data-stunt-event="stunt-race">Stunt race</a>
+          </nav>
+          <div class="choice-row" id="lighting-picker" role="group" aria-label="Lighting">
+            <button type="button" data-light="sunset" aria-pressed="true">Golden hour</button>
+            <button type="button" data-light="daylight" aria-pressed="false">Daylight</button>
+            <button type="button" data-light="night" aria-pressed="false">Night</button>
+          </div>
+          <div class="race-options">
+            <div class="race-option" id="weather-picker" hidden>
+              <label for="weather">Weather</label>
+              <select id="weather" aria-describedby="weather-note"></select>
+            </div>
+            <div class="race-option" id="rival-picker" hidden>
+              <label for="rival-difficulty">Rival difficulty</label>
+              <select id="rival-difficulty" data-setting="rivalDifficulty"></select>
+            </div>
+            <p id="weather-note" hidden></p>
+          </div>
+          <div class="choice-row handling-row" role="group" aria-label="Handling" aria-describedby="handling-note">
+            <button type="button" data-handling="Arcade" aria-pressed="false">Arcade</button>
+            <button type="button" data-handling="Balanced" aria-pressed="true">Balanced</button>
+            <button type="button" data-handling="Professional" aria-pressed="false">Professional</button>
+          </div>
+          <p class="handling-note" id="handling-note">Balanced handling: the tuned default with steady grip and controllable drifts.</p>
+          <details class="settings"><summary>Graphics and controls</summary>
+            <div class="settings-row">
+              <label>Quality <select data-setting="quality"><option>Low</option><option>Medium</option><option selected>High</option><option>Ultra</option></select></label>
+              <label><input type="checkbox" data-setting="reduced"> Reduced motion</label>
+              <label><input type="checkbox" data-setting="sound" checked> Game audio</label>
+            </div>
+            <div class="keys" id="keys-hint"></div>
+            <div class="keys" id="device-instructions" hidden>Keep this tab visible until the run finishes. Use race setup to change quality between runs.</div>
+          </details>
+        </div>
+        <section class="garage" id="garage" aria-labelledby="car-name">
+          <div class="garage-head">
+            <button type="button" class="garage-step" id="car-prev" aria-label="Previous car"><span aria-hidden="true">‹</span></button>
+            <div class="garage-title"><span id="car-group">Supercar</span><strong id="car-name" aria-live="polite">Vanta GT</strong></div>
+            <button type="button" class="garage-step" id="car-next" aria-label="Next car"><span aria-hidden="true">›</span></button>
+          </div>
+          <p id="car-blurb"></p>
+          <dl class="car-stats" id="car-stats"></dl>
+          <div class="garage-foot">
+            <div class="paints" id="car-paints" role="radiogroup" aria-label="Paint"></div>
+            <small id="car-count">1 / 20</small>
+          </div>
+        </section>
+      </div>
+      <div class="launch-actions">
+        <button class="primary" id="start" disabled type="button">Loading course</button>
+        <button type="button" class="open-settings">Settings</button>
+        <button type="button" id="watch-intro" hidden>Watch intro</button>
+        <a class="arcade-link" href="../index.html" hidden>Back to Arcade</a>
+      </div>
+      <div class="launch-actions" id="launch-recovery" hidden>
+        <p id="load-error" role="alert"></p>
+        <button id="reload" class="primary" type="button">Reload game</button>
+      </div>
+    </section>
+
+    <div class="readout race-hud" hidden>
+      <aside class="map-zone" aria-label="Course information">
+        <canvas id="map" width="320" height="120" aria-hidden="true"></canvas>
+        <div><b id="leg">FREIGHT DISTRICT</b><span id="track-distance" role="status">SPRINT / 1.34 KM</span></div>
+      </aside>
+      <aside class="telemetry" aria-label="Vehicle telemetry">
+        <div class="speed-line"><strong id="speed">000</strong><div><span id="unit">KM/H</span><b id="gear">1</b><small id="gearbox" title="Transmission">AUTO</small></div></div>
+        <div class="rev-track" id="rev-track" aria-hidden="true"></div>
+        <div class="damage-meter" id="damage" hidden><svg viewBox="0 0 24 40" aria-hidden="true"><path class="shell" d="M6 3Q12 0 18 3L20 10V31L18 37Q12 40 6 37L4 31V10Z"/><path class="zone front" d="M7 3.6Q12 1.4 17 3.6L18 8H6Z"/><path class="zone rear" d="M6 32H18L17 36.4Q12 38.6 7 36.4Z"/><path class="zone left" d="M4.6 11H6.8V30H4.6Z"/><path class="zone right" d="M17.2 11H19.4V30H17.2Z"/></svg><span>DAMAGE</span><b id="damage-copy">0%</b></div>
+        <div class="nitro" id="nitro">
+          <div class="nitro-copy"><b id="nitro-mode">NITRO</b><span id="nitro-tip">HOLD SPACE · OVERDRIVE READY</span></div>
+          <div class="nitro-track"><em id="nitro-charge"></em><i></i><i></i><i></i></div>
+        </div>
+      </aside>
+    </div>
+    <div id="signal" role="status" aria-live="polite" hidden></div>
+    <div id="camera-name" role="status" aria-live="polite" hidden></div>
+    <div class="controls race-hud" id="controls" hidden></div>
+    <div class="touch race-hud" hidden aria-label="Driving controls">
+      <div><button data-action="left" class="steer-button" aria-label="Steer left">‹</button><button data-action="right" class="steer-button" aria-label="Steer right">›</button><button data-action="drift">Drift</button><button data-action="shiftDown" class="gear-button" aria-label="Shift down">−</button><button data-action="shiftUp" class="gear-button" aria-label="Shift up">+</button></div>
+      <div><button data-action="brake">Brake</button><button data-action="nitro">Nitro</button><button data-action="throttle">Drive</button></div>
+    </div>
+
+    <dialog id="stop" aria-labelledby="stop-title">
+      <div class="eyebrow"><span></span><b data-track-name>METROPOLITAN RUSH</b></div>
+      <h2 id="stop-title">Race paused</h2>
+      <p id="result" hidden></p>
+      <p id="finish-status" hidden><span id="finish-count" role="status"></span><span id="finish-window"></span></p>
+      <details id="finish-standings" hidden>
+        <summary id="standings-heading">Standings</summary>
+        <ol></ol>
+      </details>
+      <dl id="sector-results" aria-label="Checkpoint times" hidden></dl>
+      <p id="shortcut-result" hidden></p>
+      <section id="device-results" hidden aria-label="Device check results">
+        <dl>
+          <div><dt>FREIGHT DISTRICT</dt><dd id="device-normal"></dd></div>
+          <div><dt>NORTH SPAN OVERDRIVE</dt><dd id="device-boost"></dd></div>
+        </dl>
+        <button id="device-save" type="button">Download device report</button>
+      </section>
+      <div class="settings-row">
+        <label>Quality <select data-setting="quality"><option>Low</option><option>Medium</option><option selected>High</option><option>Ultra</option></select></label>
+        <label><input type="checkbox" data-setting="reduced"> Reduced motion</label>
+        <label><input type="checkbox" data-setting="sound" checked> Game audio</label>
+      </div>
+      <div class="touch-tools" id="touch-tools" hidden aria-label="Touch driving actions">
+        <button id="touch-camera" type="button">Switch camera</button>
+        <button id="touch-recover" type="button">Recover car</button>
+        <button id="touch-rewind" type="button">Rewind 3 s</button>
+      </div>
+      <div class="stop-actions">
+        <button id="resume" class="primary" type="button">Resume</button>
+        <button id="restart" type="button">Restart</button>
+        <button id="setup" type="button">Race setup</button>
+        <button type="button" class="open-settings">Settings</button>
+      </div>
+    </dialog>
+    <dialog id="confirm-race" aria-labelledby="confirm-race-title" aria-describedby="confirm-race-copy">
+      <h2 id="confirm-race-title">Restart race?</h2>
+      <p id="confirm-race-copy">Your current run will end.</p>
+      <div class="stop-actions">
+        <button id="cancel-race-action" type="button" autofocus>Keep race</button>
+        <button id="confirm-race-action" class="primary" type="button">Restart race</button>
+      </div>
+    </dialog>
+    <dialog id="settings" class="settings-dialog" aria-labelledby="settings-title"></dialog>
+    <dialog id="intro" aria-label="Overdrive No Limits cinematic">
+      <div id="intro-wash" aria-hidden="true"></div>
+      <div class="intro-actions">
+        <button type="button" id="intro-audio">Enable audio</button>
+        <button type="button" id="skip-intro" autofocus>Skip intro</button>
+      </div>
+      <p id="intro-location" hidden></p>
+      <div id="intro-title" hidden>
+        <i class="signature" aria-hidden="true"><b></b><b></b><b></b></i>
+        <p>OVERDRIVE<span>NO LIMITS</span></p>
+      </div>
+      <div class="intro-progress" aria-hidden="true"><i></i></div>
+    </dialog>
+  </main>
+  <script type="module">
+    const start=document.getElementById('start');
+    const reload=document.getElementById('reload');
+    reload.addEventListener('click',()=>location.reload());
+
+    function showLoadError(message) {
+      start.disabled=true;
+      start.closest('.launch-actions').hidden=true;
+      document.getElementById('launch-recovery').hidden=false;
+      document.getElementById('load-error').textContent=message;
+      reload.focus({preventScroll:true});
+    }
+
+    import('./src/main.mjs').then(async ({initialize})=>{
+      await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+      await initialize(showLoadError);
+    }).catch(error=>{
+      console.error(error);
+      showLoadError('The course could not load. Reload the game to try again.');
+    });
+  </script>
+</body>
+</html>
