@@ -63,6 +63,8 @@ export function migrate(p) {
   if (!p || typeof p !== "object") throw new Error("Save is not an object");
   let v = Number(p.schemaVersion) || 1;
   if (v > SCHEMA_VERSION) throw new Error("This save was made by a newer version of the game.");
+  // a damaged section becomes empty instead of making the whole save unreadable
+  for (const k of ["progress", "inventory", "home", "garage", "wallet", "xp", "world", "achievements", "meta"]) if (p[k] != null && (typeof p[k] !== "object" || Array.isArray(p[k]))) p[k] = {};
   while (v < SCHEMA_VERSION) { const f = MIGRATIONS[v]; if (!f) throw new Error("No migration from version " + v); p = f(p); v = p.schemaVersion; }
   return p;
 }

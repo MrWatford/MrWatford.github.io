@@ -177,7 +177,7 @@ export class GameState {
     } else {
       const T = r.trial || {}; let medal = "none"; for (const m of ["bronze", "silver", "gold"]) if (r.time <= T[m]) medal = m; out.medal = medal;
       const first = !this.has(`race:${trackId}:trial-done`); this.grant(`race:${trackId}:trial-done`, {}, "");
-      add(this.grant(`race:${trackId}:run:${runId}`, first ? { tokens: 20, xp: 30 } : { tokens: 6, xp: 10 }, first ? "First time trial" : "Time trial"));
+      add(this.grant(`race:${trackId}:run:${runId}`, first ? { tokens: 20, xp: 30 } : { tokens: 10, xp: 12 }, first ? "First time trial" : "Time trial"));
       for (const m of ["bronze", "silver", "gold"]) if (["none", "bronze", "silver", "gold"].indexOf(m) <= ["none", "bronze", "silver", "gold"].indexOf(medal)) add(this.grant(`race:${trackId}:trial-${m}`, { tokens: { bronze: 10, silver: 15, gold: 25 }[m], xp: 15 }, m[0].toUpperCase() + m.slice(1) + " time"));
       if (["none", "bronze", "silver", "gold"].indexOf(medal) > ["none", "bronze", "silver", "gold"].indexOf(rec.trialMedal)) rec.trialMedal = medal;
       if (rec.trialBest == null || r.time < rec.trialBest) { if (rec.trialBest != null && rec.trialBest - r.time >= 1 && rec.pbClaims < 5) { rec.pbClaims++; add(this.grant(`race:${trackId}:pb:${rec.pbClaims}`, { tokens: 12, xp: 12 }, "Personal record")); this.achieve("personal-record"); } out.newBest = rec.trialBest != null; rec.trialBest = r.time; }
