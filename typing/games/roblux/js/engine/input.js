@@ -75,6 +75,7 @@ export class Input {
       let id = null;
       const clear = () => { id = null; b.classList.remove("on"); if (upFn) upFn(); };
       releases.push(() => { const held = id; clear(); if (held !== null && b.hasPointerCapture(held)) b.releasePointerCapture(held); });
+      b.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false }); // otherwise the same tap also clicks a menu that opens under the finger
       b.addEventListener("pointerdown", (e) => {
         e.preventDefault(); if (id !== null) return;
         id = e.pointerId; b.setPointerCapture(id); b.classList.add("on"); down(); this.touch.active = true;

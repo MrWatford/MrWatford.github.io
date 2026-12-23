@@ -210,6 +210,17 @@ const SFX = {
     const v = p * vary(0.02);
     k.tone(0, 0.1, { f: 880 * v, f2: 1175 * v, glide: 0.05, vol: 0.1, a: 0.003 });
   },
+  // hub errands + town cart
+  'stone-note': (k, p) => {
+    k.tone(0, 1.1, { f: 392 * p, vol: 0.13, a: 0.006 }); k.tone(0, 0.8, { f: 784 * p, vol: 0.05, a: 0.004 }); k.tone(0, 0.35, { f: 1568 * p, vol: 0.02, a: 0.002 });
+  },
+  'duck': (k, p) => {
+    const v = p * vary(0.06);
+    k.tone(0, 0.09, { f: 620 * v, f2: 420 * v, glide: 0.07, vol: 0.09, a: 0.004 }); k.tone(0.12, 0.12, { f: 680 * v, f2: 400 * v, glide: 0.1, vol: 0.1, a: 0.004 });
+  },
+  'cart-bell': (k, p) => {
+    for (const t of [0, 0.16]) { k.tone(t, 0.5, { f: 1760 * p, vol: 0.08, a: 0.002 }); k.tone(t, 0.3, { f: 2637 * p, vol: 0.035, a: 0.002 }); }
+  },
   'splash': (k, p) => {
     k.noise(0, 0.45, { filter: 'bandpass', f: 1400 * p, f2: 600 * p, q: 0.8, vol: 0.14, a: 0.005 });
     k.noise(0, 0.25, { filter: 'highpass', f: 3000, vol: 0.05, a: 0.003 });
