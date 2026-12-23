@@ -18,6 +18,11 @@
     });
   }
   function themeOf(project) { return PROJECT_THEMES[project.themes[0]]; }
+  function budgetLabel(p) {
+    const range = typeof PROJECT_BUDGETS !== "undefined" ? PROJECT_BUDGETS[p.id] : null;
+    if (!Array.isArray(range) || range.length !== 2 || !range.every(Number.isFinite) || range[0] < 0 || range[1] < range[0]) return "Estimate coming soon";
+    return "$" + range[0] + "–$" + range[1];
+  }
   function levelLabel(level) {
     return '<span class="level-label ' + level.toLowerCase() + '"><span class="stars" aria-hidden="true">' +
       LEVELS[level] + "</span> " + level + "</span>";
@@ -95,6 +100,7 @@
           '<div><dt><span aria-hidden="true">⏱️</span> Active work</dt><dd>' + esc(p.time.active) + "</dd></div>" +
           '<div><dt><span aria-hidden="true">⏳</span> Waiting / growing</dt><dd>' + esc(p.time.waiting) + "</dd></div>" +
           '<div><dt><span aria-hidden="true">🧰</span> Basic supplies</dt><dd>' + esc(p.supplies) + "</dd></div>" +
+          '<div class="pc-budget"><dt>Estimated supply cost</dt><dd><strong>' + esc(budgetLabel(p)) + '</strong></dd></div>' +
         "</dl>" +
         '<button type="button" class="btn pc-view" data-id="' + esc(p.id) + '" aria-haspopup="dialog">View Project<span class="sr-only">: ' + esc(p.title) + "</span></button>" +
         // Science Fair Board Studio: practice this project's trifold board (science/board-studio.html)
@@ -186,7 +192,8 @@
       '<section><h3><span class="pd-num">2</span> What you are investigating</h3><p>' + esc(p.investigating) + "</p></section>" +
 
       '<div class="pd-two">' +
-        '<section><h3><span class="pd-num">3</span> Materials</h3>' + list(p.materials) + "</section>" +
+        '<section><h3><span class="pd-num">3</span> Materials</h3>' +
+          '<p class="pd-budget"><strong>Estimated supply cost: ' + esc(budgetLabel(p)) + '</strong><br><span class="pd-small">Rough store-price estimate for project materials. Assumes common tools and measuring equipment are already available or borrowed; display board, printing and tax are not included. Your actual cost may be lower or higher.</span></p>' + list(p.materials) + "</section>" +
         '<section><h3><span class="pd-num">4</span> Estimated time</h3>' +
           '<ul class="pd-time"><li><strong>Active work:</strong> ' + esc(p.time.active) + "</li>" +
           "<li><strong>Waiting or growing:</strong> " + esc(p.time.waiting) + "</li></ul>" +

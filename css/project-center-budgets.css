@@ -1,0 +1,6 @@
+/* Supply-budget labels use the existing Project Center palette. */
+.pc-meta .pc-budget { border-top: 1px solid var(--border, #d1e2d3); padding-top: 8px; margin-top: 2px; }
+.pc-meta .pc-budget dd { color: var(--green-900); font-size: 1.05rem; font-weight: 800; }
+.pc-budget-note { background: var(--green-50); color: var(--green-900); padding: 12px 16px; border-radius: 12px; border-left: 4px solid #d6aa29; margin: 16px 0; font-size: .95rem; }
+.pd-budget { background: var(--green-50); color: var(--green-900); padding: 12px; border-radius: 10px; border-left: 4px solid #d6aa29; break-inside: avoid; }
+@media print { .pd-budget { color: #000; background: #fff; border: 1px solid #888; } }
