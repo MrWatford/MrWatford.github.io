@@ -147,7 +147,7 @@ export function create(ctx) {
     // raised crescent platform with two steps
     const plat = K.lathe([[PORTAL_R - 5, 0], [PORTAL_R + 5, 0], [PORTAL_R + 5, platY], [PORTAL_R - 5, platY]], 64);
     void plat;
-    const arcA0 = -Math.PI * 0.86, arcA1 = -Math.PI * 0.14;
+    const arcA0 = -Math.PI * 0.88, arcA1 = -Math.PI * 0.12;
     const ringGeo = (r0, r1, y0, y1) => { const g = new THREE.RingGeometry(r0, r1, 48, 1, arcA0, arcA1 - arcA0); g.rotateX(Math.PI / 2); g.scale(1, -1, 1); g.translate(0, y1, 0); const u = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / 3, p.getZ(i) / 3); return g; };
     // top surface (flagstone) + front faces drawn as a cylinder band
     const topG = ringGeo(PORTAL_R - 4.5, PORTAL_R + 5.5, 0, platY); mesh(topG, "flagWarm").castShadow = false;
@@ -155,10 +155,12 @@ export function create(ctx) {
     const step = new THREE.CylinderGeometry(PORTAL_R - 5.1, PORTAL_R - 5.1, platY / 2, 48, 1, false, Math.PI / 2 - arcA1, (arcA1 - arcA0)); K.uvScale(step, 10, 0.5); mesh(step, "ashlarGrey", 0, platY / 4, 0);
     // colliders: boxes along the arc
     for (let i = 0; i < 18; i++) { const a = arcA0 + (arcA1 - arcA0) * (i + 0.5) / 18, len = (arcA1 - arcA0) / 18 * PORTAL_R + 0.6; boxC(Math.cos(a) * (PORTAL_R + 0.5), platY / 2, Math.sin(a) * (PORTAL_R + 0.5), 10, platY, len, -a + Math.PI / 2 + Math.PI / 2); boxC(Math.cos(a) * (PORTAL_R - 4.8), platY / 4, Math.sin(a) * (PORTAL_R - 4.8), 0.7, platY / 2, len, -a); }
+    // a hidden ramp over the two steps, so you can walk up to the portals without jumping
+    for (let i = 0; i < 18; i++) { const a = arcA0 + (arcA1 - arcA0) * (i + 0.5) / 18, r0 = PORTAL_R - 6, r1 = PORTAL_R - 4.45, tilt = Math.atan2(platY, r1 - r0), rm = (r0 + r1) / 2 + Math.sin(tilt) * 0.1; phys.box(new V(Math.cos(a) * rm, platY / 2 - Math.cos(tilt) * 0.1, Math.sin(a) * rm), new V(Math.hypot(platY, r1 - r0) / 2, 0.1, (arcA1 - arcA0) / 36 * PORTAL_R), { quat: new THREE.Quaternion().setFromAxisAngle(new V(0, 1, 0), -a).multiply(new THREE.Quaternion().setFromAxisAngle(new V(0, 0, 1), tilt)) }); }
     // back hedge wall + trees behind the portals
     for (let i = 0; i <= 14; i++) { const a = arcA0 - 0.05 + (arcA1 - arcA0 + 0.1) * i / 14; scatter.add(i % 2 ? "tree-oak2" : "tree-blossom3", () => K.treeParts(i % 2 ? "oak" : "blossom", i % 2 ? 2 : 3), Math.cos(a) * (PORTAL_R + 8), groundHeight(Math.cos(a) * (PORTAL_R + 8), Math.sin(a) * (PORTAL_R + 8)), Math.sin(a) * (PORTAL_R + 8), a * 5, 0.9 + (i % 3) * 0.12); cylC(Math.cos(a) * (PORTAL_R + 8), 0, Math.sin(a) * (PORTAL_R + 8), 0.45, 5); }
     // four themed portals
-    const list = portalEntries().slice(0, 6);
+    const list = portalEntries().slice(0, 7);
     list.forEach((e, i) => {
       const w = e.lead;
       const a = arcA0 + (arcA1 - arcA0) * (i + 0.5) / list.length, x = Math.cos(a) * PORTAL_R, z = Math.sin(a) * PORTAL_R, ry = -a - Math.PI / 2;
@@ -180,7 +182,7 @@ export function create(ctx) {
       portals.push({ entry: e, world: w, group: g, mat: pm, gem: arch.userData.gem, pos: front, center: wp(0, 0).setY(platY + 2.2), playable, ry });
       // little glow on the floor in front of playable portals
       if (playable) { const halo = new THREE.Mesh(new THREE.CircleGeometry(1.8, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(w.color), transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending })); halo.position.set(front.x, platY + 0.03, front.z); root.add(halo); }
-      for (const [lx2, lz2] of [[-3.3, 1.0], [3.9, -0.3]]) { const lp = wp(lx2, lz2); scatter.add("lamp", K.lampParts, lp.x, platY, lp.z); cylC(lp.x, platY, lp.z, 0.22, 3.5); }
+      for (const [lx2, lz2] of i ? [[3.6, -0.3]] : [[-3.3, 1.0], [3.6, -0.3]]) { const lp = wp(lx2, lz2); scatter.add("lamp", K.lampParts, lp.x, platY, lp.z); cylC(lp.x, platY, lp.z, 0.22, 3.5); }
     });
     // garden sign
     const sg = K.signpost(["Portal Gardens", "Choose a world · walk up and press E"], { w: 3.6, h: 1.3, sizes: [56, 28] }); sg.position.set(-5.5, 0, -12); sg.rotation.y = 0.2; root.add(sg); boxC(-5.5, 1.1, -12, 3.6, 2.2, 0.3, 0.2);
