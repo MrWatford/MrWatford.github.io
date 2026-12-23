@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoop Havoc | Mr. Watford's Arcade</title>
+<meta name="description" content="Big dunks. Big powers. Big rivalries. An original side-view arcade basketball game.">
+<meta name="theme-color" content="#150c30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23f07a24' stroke='%23150c30' stroke-width='6'/%3E%3Cpath d='M4 32h56M32 4v56M13 12c12 12 12 28 0 40M51 12c-12 12-12 28 0 40' fill='none' stroke='%23150c30' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Basketball court" role="img"></canvas>
+<div id="hud" hidden></div>
+<div id="touch" hidden></div>
+<main id="ui"></main>
+<div id="over"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<p id="caption" aria-live="polite"></p>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="turn" hidden><b>Turn your screen sideways</b><span>The court looks much bigger that way.</span><button type="button">Keep playing like this</button></div>
+<noscript><p style="padding:2rem;color:#fff">Hoop Havoc needs JavaScript. Please turn it on and reload.</p></noscript>
+<script src="../../../js/play-counter.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
