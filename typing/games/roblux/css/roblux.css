@@ -369,3 +369,31 @@ html.touch-on .toasts { top: 142px; } /* below the to-do list */
   .tc-reset { width: 50px; height: 50px; right: calc(var(--thumb-gutter) + 9px + env(safe-area-inset-right)); bottom: calc(98px + env(safe-area-inset-bottom)); }
   .tc-jump.word { font-size: 17px; }
 }
+
+/* Creator Lab: building tray, level codes */
+.build-tray { padding: 10px 14px; }
+.build-tray .dt-head { margin-bottom: 6px; }
+.build-tray .row { gap: 8px; margin: 0; flex-wrap: wrap; justify-content: center; }
+.build-tray .btn[aria-pressed=true] { outline: 3px solid var(--teal); }
+.build-tray .btn:disabled { opacity: .4; }
+.build-tray .dt-items .item { width: 88px; }
+.build-tray .dt-items .item img { width: 60px; height: 60px; }
+.bt-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.bt-tab { background: rgba(255, 255, 255, .07); color: var(--cream); border: 0; border-radius: 12px; padding: 6px 14px; font: 700 15px var(--body); cursor: pointer; }
+.bt-tab[aria-selected=true] { background: var(--teal); color: var(--navy); }
+.bt-height { display: inline-flex; align-items: center; gap: 6px; }
+.bt-layer { min-width: 62px; text-align: center; font-weight: 700; }
+.bt-input, .bt-code { width: 100%; box-sizing: border-box; background: rgba(255, 255, 255, .08); color: var(--cream); border: 2px solid rgba(255, 255, 255, .18); border-radius: 12px; padding: 10px 12px; font: 600 17px var(--body); }
+.bt-code { font: 600 14px ui-monospace, Menlo, monospace; word-break: break-all; resize: vertical; }
+.bt-err { color: var(--danger); font-weight: 700; min-height: 1.4em; }
+@media (max-width: 700px), (max-height: 560px) {
+  .build-tray { bottom: 6px; padding: 8px 10px; }
+  .build-tray .dt-head .hint { font-size: 12px; }
+  .build-tray .btn { padding: 7px 10px; font-size: 13px; min-height: 36px; }
+  .bt-tab { min-height: 34px; }
+  .build-tray .dt-items { min-height: 0; margin-bottom: 4px; }
+  .build-tray .dt-items .item { width: 66px; font-size: 11px; padding: 4px; }
+  .build-tray .dt-items .item img { width: 40px; height: 40px; }
+  .bt-tab { padding: 5px 10px; font-size: 13px; }
+}
+@media (max-height: 460px) { .build-tray { width: 98vw; } .build-tray .dt-head { display: none; } .build-tray .bt-tabs { margin-bottom: 4px; } .build-tray .dt-items .item img { width: 28px; height: 28px; margin: 0 auto; } }
