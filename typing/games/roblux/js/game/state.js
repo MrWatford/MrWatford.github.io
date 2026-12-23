@@ -7,6 +7,8 @@ import { decorById, MAX_COPIES, SELL_RATE } from "../home/decor-data.js";
 import { check, placedCount, snap } from "../home/placement.js";
 import { garageById, sanitizeGarage, RACE_FIRST, RACE_REPEAT } from "../race/garage-data.js";
 import { isComplete, jobRewardKey } from "../cove/jobs.js";
+import { newChallenges, deal, swapCard, noteProgress } from "./challenges.js";
+import { ERRANDS, errandById } from "../hub/errands.js";
 
 export const ACHIEVEMENTS = [
   { id: "first-steps", name: "First Steps", desc: "Finish the welcome tour in Aurora Junction.", tokens: 0, icon: "👟" },
@@ -33,6 +35,9 @@ export const ACHIEVEMENTS = [
   { id: "cove-first-job", name: "Helping Hand", desc: "Finish your first job in Cove Life.", tokens: 10, icon: "🤝" },
   { id: "cove-regular", name: "Cove Regular", desc: "Finish all three Cove Life jobs: parcels, park and café. Unlocks the Sailor Cap.", tokens: 25, icon: "⚓" },
   { id: "cove-shells", name: "Beachcomber", desc: "Find all 8 sea shells hidden around Cove Life.", tokens: 20, icon: "🐚" },
+  { id: "hub-helper", name: "Junction Helper", desc: "Finish all three errands in Aurora Junction: ducks, hoops and singing stones.", tokens: 15, icon: "🦆" },
+  { id: "hub-challenger", name: "Good Sport", desc: "Finish 5 challenge cards from the notice board.", tokens: 15, icon: "📌" },
+  { id: "cove-driver", name: "Sunday Driver", desc: "Drive the town cart to 5 different places in Cove Life in one visit.", tokens: 10, icon: "🛺" },
   { id: "creator-builder", name: "Level Builder", desc: "Build a level with 12 or more parts in Creator Lab and finish it yourself. Unlocks the Builder's Hard Hat.", tokens: 20, icon: "🛠️" },
   { id: "creator-starters", name: "Test Pilot", desc: "Finish all three ready-made Creator Lab levels.", tokens: 15, icon: "🧪" },
   { id: "creator-architect", name: "Architect", desc: "Build and finish three different levels in Creator Lab.", tokens: 30, icon: "📐" },
@@ -52,6 +57,27 @@ export class GameState {
   constructor(profile, hooks = {}) { this.p = profile; this.hooks = hooks; this.events = new Set(profile.events); this.listeners = new Set(); }
   on(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); }
   _changed(kind, data) { for (const f of this.listeners) f(kind, data); if (this.hooks.changed) this.hooks.changed(kind, data); }
+  // ----- challenge cards and errands (hub notice board)
+  get challenges() { if (!this.p.challenges) this.p.challenges = newChallenges(); return deal(this.p.challenges); }
+  // Worlds and the methods below call this when something a card can count happens.
+  note(metric, amount = 1) {
+    if (!this.p.challenges?.active.length) return []; // cards only count once the player has looked at the board
+    const done = noteProgress(this.p.challenges, metric, amount);
+    for (const d of done) {
+      const paid = this.grant("challenge:" + d.number, ECONOMY.challenge, "Challenge: " + d.card.name);
+      if (d.number >= 5) this.achieve("hub-challenger");
+      this._changed("challenge", { card: d.card, paid });
+    }
+    return done;
+  }
+  swapChallenge(id) { const r = swapCard(this.challenges, id); if (r && this.hooks.save) this.hooks.save("now"); return r; }
+  get errands() { const pr = this.p.progress; if (!Array.isArray(pr.errands)) pr.errands = []; return pr.errands; }
+  finishErrand(id) {
+    if (!errandById(id) || this.errands.includes(id)) return null;
+    this.errands.push(id); const r = this.grant("hub:errand:" + id, ECONOMY.errand, "Errand done");
+    if (ERRANDS.every((e) => this.errands.includes(e.id))) this.achieve("hub-helper");
+    this.hooks.save && this.hooks.save("now"); return r;
+  }
   has(eventId) { return this.events.has(eventId); }
   get tokens() { return this.p.wallet.tokens; }
   get level() { return levelInfo(this.p.xp.total).level; }
@@ -97,7 +123,7 @@ export class GameState {
   setLook(look) {
     const clean = sanitizeLook(look, this.p.inventory.owned);
     const changed = JSON.stringify(clean) !== JSON.stringify(this.p.look);
-    this.p.look = clean; this._changed("look", clean); if (changed) this.hooks.save && this.hooks.save("now");
+    this.p.look = clean; this._changed("look", clean); if (changed) this.note("look"); if (changed) this.hooks.save && this.hooks.save("now");
     return changed;
   }
   // Parkour result. runId is unique per attempt (made at run start) so a run can only pay once.
@@ -119,7 +145,7 @@ export class GameState {
     }
     for (const id of medallionsThisRun || []) if (!rec.medallions.includes(id)) rec.medallions.push(id);
     rec.checkpoint = 0;
-    this._changed("course", out); this.hooks.save && this.hooks.save("now");
+    this._changed("course", out); this.note("course"); this.hooks.save && this.hooks.save("now");
     return out;
   }
   // ---------- home decor: every change is validated here (never by the UI)
@@ -152,7 +178,7 @@ export class GameState {
     const c = check(this.p.home.layout, entry, index); if (!c.ok) return c;
     if (index >= 0) this.p.home.layout[index] = entry; else this.p.home.layout.push(entry);
     this.p.home.edited = true; this.achieve("home-decorator");
-    this._changed("home", entry); this.hooks.save && this.hooks.save();
+    this._changed("home", entry); this.note("decor"); this.hooks.save && this.hooks.save();
     return { ok: true, entry };
   }
   storeDecor(index) {
@@ -192,7 +218,7 @@ export class GameState {
       if (rec.trialBest == null || r.time < rec.trialBest) { if (rec.trialBest != null && rec.trialBest - r.time >= 1 && rec.pbClaims < 5) { rec.pbClaims++; add(this.grant(`race:${trackId}:pb:${rec.pbClaims}`, { tokens: 12, xp: 12 }, "Personal record")); this.achieve("personal-record"); } out.newBest = rec.trialBest != null; rec.trialBest = r.time; }
       if (medal === "gold") this.achieve("volt-time-gold");
     }
-    this._changed("race", out); this.hooks.save && this.hooks.save("now"); return out;
+    this._changed("race", out); this.note(r.mode === "race" ? "race" : "trial"); this.hooks.save && this.hooks.save("now"); return out;
   }
   // ----- Cove Life. The world passes the finished job object; isComplete() re-checks it before paying.
   get cove() { const pr = this.p.progress; if (!pr.cove) pr.cove = { jobs: { parcel: 0, park: 0, cafe: 0 }, shells: [], quests: [] }; return pr.cove; }
@@ -204,7 +230,7 @@ export class GameState {
     add(paid); C.jobs[kind] = (C.jobs[kind] || 0) + 1;
     add(this.grant(`cove:job:${kind}:first`, E.firstBonus, "First time bonus"));
     this.achieve("cove-first-job"); if (C.jobs.parcel > 0 && C.jobs.park > 0 && C.jobs.cafe > 0) this.achieve("cove-regular");
-    this._changed("cove", { kind }); this.hooks.save && this.hooks.save("now");
+    this._changed("cove", { kind }); this.note("job-" + kind); this.hooks.save && this.hooks.save("now");
     return out;
   }
   collectShell(id) {
