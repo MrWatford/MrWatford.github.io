@@ -7,10 +7,58 @@
 <meta name="description" content="Big dunks. Big powers. Big rivalries. An original side-view arcade basketball game.">
 <meta name="theme-color" content="#150c30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23f07a24' stroke='%23150c30' stroke-width='6'/%3E%3Cpath d='M4 32h56M32 4v56M13 12c12 12 12 28 0 40M51 12c-12 12-12 28 0 40' fill='none' stroke='%23150c30' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/game.css">
-<link rel="stylesheet" href="css/menu.css">
+<style>
+/* Loading screen. It lives in this page so it shows before any other file arrives. */
+html, body { margin: 0; background: #0b0818; }
+#load { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; box-sizing: border-box; text-align: center; color: #fff; background: radial-gradient(circle at 50% 38%, #3a2474, #150c30 62%, #0b0818); font: 600 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; transition: opacity .35s; }
+#load.gone { opacity: 0; pointer-events: none; }
+#load svg { width: 84px; height: 84px; animation: hhb .55s cubic-bezier(.3,.1,.6,1) infinite alternate; }
+#load h1 { margin: 6px 0 0; font: italic 900 clamp(32px, 8vw, 56px)/1 "Arial Black", Impact, system-ui, sans-serif; color: #ffd23f; }
+#load p { margin: 0; max-width: 30em; }
+#load .bar { width: min(320px, 76vw); height: 16px; border-radius: 9px; background: #0b0818; border: 3px solid #fff; overflow: hidden; }
+#load .bar i { display: block; height: 100%; width: 100%; background: #ff6a1f; transform: scaleX(.03); transform-origin: 0 50%; transition: transform .3s; }
+#load .act { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+#load .act[hidden] { display: none; }
+#load button { font: inherit; font-weight: 800; padding: 12px 24px; border: 0; border-radius: 10px; background: #ffd23f; color: #150c30; cursor: pointer; }
+#load a { color: #fff; padding: 12px; }
+#load :focus-visible { outline: 3px solid #2ee6c4; outline-offset: 3px; }
+@keyframes hhb { from { transform: translateY(-26px); } to { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { #load svg { animation: none; } #load, #load .bar i { transition: none; } }
+@media (max-height: 360px) { #load { gap: 8px; } #load svg { width: 52px; height: 52px; } }
+</style>
+<noscript><style>#load { display: none; }</style></noscript>
+<script>
+// Ask for every game file at once, so slow connections wait less. A new file in js/ goes in this list too.
+window.HHFILES = 'art/ball art/body art/court art/fx art/head art/icons art/logos art/pose art/util audio data/achievements data/cosmetics data/courts data/powers data/teams hud input main modes/league modes/skills save session sim/ai sim/match track ui/dom ui/league ui/parts ui/rooms ui/roster ui/screens ui/start ui/ui view'.split(' ');
+HHFILES.forEach(function (f) { var l = document.createElement('link'); l.rel = 'modulepreload'; l.href = 'js/' + f + '.js'; document.head.append(l); });
+</script>
+<link rel="preload" href="fonts/havoc.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body>
+<div id="load"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#f07a24" stroke="#150c30" stroke-width="5"/><path d="M4 32h56M32 4v56M13 12c12 12 12 28 0 40M51 12c-12 12-12 28 0 40" fill="none" stroke="#150c30" stroke-width="4"/></svg>
+<h1>Hoop Havoc</h1><div class="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p role="status">Loading the game...</p>
+<div class="act" hidden><button type="button">Try again</button><a href="../../../arcade/index.html">Back to the Arcade</a></div></div>
+<script>
+(function () {
+  var box = document.getElementById('load'), bar = box.querySelector('.bar'), msg = box.querySelector('p'), act = box.querySelector('.act'), total = HHFILES.length + 3, best = 0, t0 = Date.now(), moved = t0, failed = false;
+  function say(t) { if (msg.textContent !== t) msg.textContent = t; }
+  box.querySelector('button').onclick = function () { location.reload(); };
+  window.HHFAIL = function () { if (window.HH) return; failed = true; say("The game didn't finish loading. Check your internet, then try again."); act.hidden = false; };
+  addEventListener('error', function (e) { if (e.error) HHFAIL(); });
+  var timer = setInterval(function () {
+    // The menu is up once the game has filled in #ui
+    var ui = document.getElementById('ui');
+    if (window.HH && ui && ui.children.length) { clearInterval(timer); box.classList.add('gone'); setTimeout(function () { box.remove(); }, 400); return; }
+    var n = performance.getEntriesByType('resource').filter(function (e) { return /hoop-havoc\/(js|css|fonts)\//.test(e.name); }).length, now = Date.now();
+    if (n > best) { best = n; moved = now; if (!failed) act.hidden = true; var p = Math.min(1, n / total); bar.firstChild.style.transform = 'scaleX(' + Math.max(.03, p) + ')'; bar.setAttribute('aria-valuenow', Math.round(p * 100)); }
+    if (failed) return;
+    if (now - moved > 25000) { say('This is taking a long time. You can keep waiting or try again.'); act.hidden = false; }
+    else say(now - t0 > 8000 ? 'Still loading. Your internet is a little slow right now.' : 'Loading the game...');
+  }, 150);
+})();
+</script>
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/menu.css">
 <canvas id="stage" aria-label="Basketball court" role="img"></canvas>
 <div id="hud" hidden></div>
 <div id="touch" hidden></div>
@@ -22,6 +70,6 @@
 <div id="turn" hidden><b>Turn your screen sideways</b><span>The court looks much bigger that way.</span><button type="button">Keep playing like this</button></div>
 <noscript><p style="padding:2rem;color:#fff">Hoop Havoc needs JavaScript. Please turn it on and reload.</p></noscript>
 <script src="../../../js/play-counter.js" defer></script>
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js" onerror="HHFAIL()"></script>
 </body>
 </html>
