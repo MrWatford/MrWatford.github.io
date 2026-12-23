@@ -33,6 +33,9 @@ export const ACHIEVEMENTS = [
   { id: "cove-first-job", name: "Helping Hand", desc: "Finish your first job in Cove Life.", tokens: 10, icon: "🤝" },
   { id: "cove-regular", name: "Cove Regular", desc: "Finish all three Cove Life jobs: parcels, park and café. Unlocks the Sailor Cap.", tokens: 25, icon: "⚓" },
   { id: "cove-shells", name: "Beachcomber", desc: "Find all 8 sea shells hidden around Cove Life.", tokens: 20, icon: "🐚" },
+  { id: "creator-builder", name: "Level Builder", desc: "Build a level with 12 or more parts in Creator Lab and finish it yourself. Unlocks the Builder's Hard Hat.", tokens: 20, icon: "🛠️" },
+  { id: "creator-starters", name: "Test Pilot", desc: "Finish all three ready-made Creator Lab levels.", tokens: 15, icon: "🧪" },
+  { id: "creator-architect", name: "Architect", desc: "Build and finish three different levels in Creator Lab.", tokens: 30, icon: "📐" },
   { id: "discovery-friend", name: "Animal Friend", desc: "Help all three shy animals in the Discovery District sanctuary.", tokens: 10, icon: "🐾" },
   { id: "discovery-launch", name: "Liftoff!", desc: "Charge the rocket at all four Discovery District labs and launch it. Unlocks the Star Helmet.", tokens: 30, icon: "🚀" },
   { id: "discovery-notes", name: "Field Researcher", desc: "Find all 8 field notes in Discovery District.", tokens: 20, icon: "📓" },
@@ -41,7 +44,7 @@ export const ACHIEVEMENTS = [
   { id: "crownvale-chests", name: "Treasure Hunter", desc: "Find all 6 hidden treasure chests in Crownvale.", tokens: 20, icon: "🧰" },
   { id: "cove-neighbor", name: "Good Neighbour", desc: "Help Wren find the kite and help Marina light the lighthouse.", tokens: 15, icon: "🏮" },
 ];
-const UNLOCKS = { "discovery-launch": "hat-helmet", "crownvale-crown": "back-cape", "cove-regular": "hat-sailor", "meadow-gold": "top-sky", "hub-collector": "hat-crown", "canyon-gold": "glasses-canyon", "stormspire-gold": "back-glider", "volt-winner": "paint-10", "volt-champion": "paint-11", "volt-time-gold": "wheels-neon" };
+const UNLOCKS = { "creator-builder": "hat-hardhat", "discovery-launch": "hat-helmet", "crownvale-crown": "back-cape", "cove-regular": "hat-sailor", "meadow-gold": "top-sky", "hub-collector": "hat-crown", "canyon-gold": "glasses-canyon", "stormspire-gold": "back-glider", "volt-winner": "paint-10", "volt-champion": "paint-11", "volt-time-gold": "wheels-neon" };
 
 export function levelInfo(total) { let lvl = 1, left = total; while (left >= ECONOMY.xpPerLevel(lvl) && lvl < 99) { left -= ECONOMY.xpPerLevel(lvl); lvl++; } return { level: lvl, into: left, need: ECONOMY.xpPerLevel(lvl) }; }
 

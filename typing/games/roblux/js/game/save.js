@@ -6,6 +6,7 @@ import { DECOR, MAX_COPIES, STARTER_LAYOUT, starterCounts } from "../home/decor-
 import { cleanLayout } from "../home/placement.js";
 import { GARAGE, GARAGE_FREE, DEFAULT_GARAGE, sanitizeGarage } from "../race/garage-data.js";
 
+import { cleanCreator } from "../creator/rules.js";
 import { cleanVisitStamps } from "../../wonderworks/visitor-passport.js";
 
 export const SCHEMA_VERSION = 5;
@@ -30,6 +31,7 @@ export function newProfile(nickname, look, now = Date.now()) {
     events: [],
     home: { layout: STARTER_LAYOUT.map((e) => Object.assign({}, e)), edited: false },
     garage: { sel: Object.assign({}, DEFAULT_GARAGE), owned: GARAGE_FREE.slice() },
+    creator: { levels: [], last: null },
   };
 }
 export function cleanNick(n) { if (typeof n !== "string") return ""; const t = n.replace(/[^A-Za-z0-9 _-]/g, "").trim().slice(0, 16); return NICK_RE.test(t) ? t : ""; }
@@ -106,6 +108,7 @@ export function validate(raw) {
   if(pr.wonderworks!=null)out.progress.wonderworks={stamps:cleanVisitStamps(pr.wonderworks?.stamps)};
   const cv = pr.cove || {}, cj = cv.jobs || {};
   out.progress.cove = { jobs: { parcel: Math.floor(num(cj.parcel, 0, 1e6, 0)), park: Math.floor(num(cj.park, 0, 1e6, 0)), cafe: Math.floor(num(cj.cafe, 0, 1e6, 0)) }, shells: strArr(cv.shells, 20), quests: strArr(cv.quests, 20) };
+  out.creator = cleanCreator(p.creator);
   out.home = { layout: cleanLayout(Array.isArray(p.home?.layout) ? p.home.layout.slice(0, 200) : [], counts), edited: !!p.home?.edited };
   return out;
 }
