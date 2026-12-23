@@ -1448,3 +1448,189 @@ function projectArt(id) {
   if (!art) return "";
   return '<svg class="pa" viewBox="0 0 320 180" role="img" aria-label="' + art.alt.replace(/"/g, "&quot;") + '">' + art.draw() + "</svg>";
 }
+
+/* Independent, original low-cost project artwork. */
+
+Object.assign(PROJECT_ART, (function () {
+/* Original 320 x 180 setup illustrations for the affordable Easy expansion. */
+const EASY_ART = (() => {
+ const wall='<rect width="320" height="180" fill="#eef5ef"/><rect y="140" width="320" height="40" fill="#c98a4b"/><rect y="140" width="320" height="6" fill="#26292b"/>';
+ const r=(x,y,w,h,f,s='#51655b',rad=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rad}" fill="${f}" stroke="${s}" stroke-width="1.4"/>`;
+ const l=(x,y,X,Y,c='#51655b',w=1.5)=>`<path d="M${x} ${y}L${X} ${Y}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+ const p=(d,f,s='#51655b',w=1.5)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round"/>`;
+ const c=(x,y,rad,f,s='#51655b')=>`<circle cx="${x}" cy="${y}" r="${rad}" fill="${f}" stroke="${s}" stroke-width="1.2"/>`;
+ const t=(x,y,s,sz=10,color='#163d24')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" font-family="Nunito Sans,Arial,sans-serif" font-weight="700" fill="${color}">${s}</text>`;
+ const a=(cls,s,style='')=>`<g class="ea-${cls}" style="${style}">${s}</g>`;
+ const label=(x,s)=>t(x,167,s,10,'#fff');
+ const tray=(x,y,w)=>r(x,y,w,10,'#c9d3cc','#7d8790',3);
+ const ruler=(x,y,w,h=14)=>r(x,y,w,h,'#ffe49a','#987b32')+Array.from({length:Math.floor(w/9)},(_,i)=>l(x+5+i*9,y,x+5+i*9,y+(i%2?5:9),'#987b32',1)).join('');
+ const vr=(x,y,h)=>r(x,y,14,h,'#ffe49a','#987b32')+Array.from({length:Math.floor(h/8)},(_,i)=>l(x,y+5+i*8,x+(i%2?5:10),y+5+i*8,'#987b32',1)).join('');
+ const coin=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="3.5" fill="#bf9550" stroke="#8d682e"/>`;
+ const jar=(x,y,w,h,fill)=>r(x,y,w,h,'#ffffff','#7da9bf',6)+r(x+3,y+h-34,w-6,31,fill,'none',3)+l(x+6,y+8,x+6,y+h-8,'#d1ebf4',3);
+ const countW=(x,y,n)=>Array.from({length:n},(_,i)=>coin(x,y-i*4)).join('');
+ const waterDrop=(x,y)=>p(`M${x} ${y-9}q-9 12 0 15q9-3 0-15z`,'#74c3e9','#367da7');
+ const marks=(x,y,opacity=1)=>`<g opacity="${opacity}">`+Array.from({length:10},(_,i)=>l(x+i*5,y,x+i*5+9,y-19,'#53605b',2)).join('')+'</g>';
+ const cone=(cx,base,height,color)=>p(`M${cx-38} ${base}Q${cx-20} ${base-8} ${cx} ${base-height}Q${cx+22} ${base-8} ${cx+38} ${base}Z`,color,'#a78b55');
+ const entries={
+ "pencil-eraser-battle":{alt:"Three erasers beside identical graphite-marked squares; a pink eraser slides over one patch, while lighter and darker example residues show the visual rating comparison.",draw:()=>wall+t(160,18,"Equal pencil marks • equal strokes",11)+r(26,30,268,107,'#ffffff','#c9d3cc',5)+[55,140,225].map((x,i)=>r(x-10,43,72,73,'#f8faf8','#d3ddd6')+marks(x,76,[1,.45,.18][i])+t(x+25,106,['rubber','vinyl','gum'][i],9)).join('')+a('erase',r(49,67,34,15,'#f3a6a6','#ac6666',3),'--ea-x:32px')+r(144,80,35,15,'#fff7d5','#ac9d6d')+r(228,80,32,15,'#d5b477','#ad8e4f')+p('M40 126L111 126L120 129L111 132L40 132Z','#e7b64c','#a07c34')+label(160,'Compare remaining graphite')},
+ "sticky-tape-showdown":{alt:"Three equal tape strips grip paper strips on an upright smooth testing board; little cups hang just above a tray, with a coin dropping and one tape edge peeling.",draw:()=>wall+t(160,17,"Same contact area",11)+r(26,27,266,112,'#f3e5cf','#bb985d')+[64,160,255].map((x,i)=>l(x,53,x,95,'#fffbf3',8)+r(x-17,40,34,21,['#a6d8ee','#f3da9d','#9ca6a3'][i])+(i===2?a('peel',p(`M${x+4} 40h13v21l-13-5z`,'#bbbfb8'),'--ea-x:4px'):'')+l(x,91,x-12,105,'#546e61')+l(x,91,x+12,105,'#546e61')+p(`M${x-19} 105h38l-5 25h-28z`,'#d8e8e3')+countW(x,118,i+1)+t(x,34,['clear','masking','duct'][i],9)).join('')+a('fall',coin(160,65),'--ea-y:50px')+tray(28,131,264)+label(160,'Small loads • catch tray')},
+ "pinecone-weather-mystery":{alt:"A mature open pinecone and a damp closed cone with a width ruler and droplets; the scales on the damp cone slowly move inward in the demonstration.",draw:()=>{const scales=(x,y,wide)=>Array.from({length:5},(_,i)=>Array.from({length:3},(_,j)=>p(`M${x+(j-1)*wide} ${y+i*15}q-12 8 0 14q12-6 0-14z`,['#c79d65','#b48a52','#a97841'][j],'#80592e')).join('')).join('');return wall+t(160,17,"Measure the widest point",11)+p('M93 31q-35 34-27 73q27 42 54 0q8-39-27-73z','#c2a06d','#79512e')+scales(93,44,20)+p('M226 32q-16 40-15 70q15 25 30 0q1-30-15-70z','#ae8550','#79512e')+a('close-scales',scales(226,45,10),'transform-origin:226px 83px')+a('fall',waterDrop(247,27),'--ea-y:32px')+l(57,85,129,85,'#2f6fc4')+l(59,80,59,90,'#2f6fc4')+l(128,80,128,90,'#2f6fc4')+l(208,86,245,86,'#2f6fc4')+ruler(43,125,100,12)+tray(192,131,68)+label(93,'dry / open')+label(226,'damp / closed')}},
+ "rubber-band-stretch-lab":{alt:"A rubber band hangs from a rigid support next to a millimeter ruler. Its small coin cup moves down as the band stretches, above a catch tray.",draw:()=>wall+r(30,21,10,117,'#bfc7c3')+r(30,20,180,8,'#bfc7c3')+vr(182,32,102)+l(109,27,109,40)+a('stretch',p('M101 40q-2 44 8 56q10-12 8-56z','none','#e8a948',5),'transform-origin:109px 40px')+a('slide-down',l(109,94,109,106)+p('M92 105h34l-5 20H97z','#d8e8e3')+countW(109,117,3),'--ea-y:8px')+l(126,42,179,42,'#2f6fc4')+l(126,98,179,98,'#2f6fc4')+t(150,36,'start',8)+t(151,94,'end',8)+tray(51,131,118)+t(244,66,'coins',11)+countW(244,99,4)+label(160,'Measure extension in mm')},
+ "sandcastle-challenge":{alt:"Three identical sand towers made from dry, damp and wetter sand rest in trays. Small coin loads are placed on equal flat caps, with one tower showing a collapse illustration.",draw:()=>wall+t(160,17,"Same mold and packing force",11)+[62,160,258].map((x,i)=>tray(x-41,130,82)+p(`M${x-29} 128l7-64h44l7 64z`,['#e8d4a0','#c4ad75','#b79a64'][i],'#a78b55')+r(x-24,59,48,5,'#d9c69d')+countW(x,57,2)+t(x,43,['0 mL','5 mL','10 mL'][i],10)).join('')+a('fall',coin(160,31),'--ea-y:20px')+a('crumble',p('M232 91l17 6-8 17-13-6z','#d0b985'),'transform-origin:240px 105px')+label(62,'dry')+label(160,'slightly damp')+label(258,'wetter')},
+ "celery-color-lab":{alt:"Three celery stalks stand in colored water with dye rising through narrow xylem channels. A circular cross section labels colored vascular bundles.",draw:()=>wall+t(160,17,"Time the colored water movement",11)+[47,114,181].map((x,i)=>p(`M${x-24} 92h48l-4 43h-40z`,'#d8f0f8','#91b8cb')+r(x-18,111,36,21,'#d86668','none')+p(`M${x-9} 113l5-82 9-2 5 84z`,'#9acb75','#529762')+p(`M${x+2} 37q15-18 24-10q-4 13-24 18z`,'#55a66b','#32824e')+a('xylem',l(x,112,x+3,46,'#c83e49',2.8),'transform-origin:'+x+'px 112px;animation-delay:'+i*.3+'s')+t(x,27,['0 min','120 min','240 min'][i],9)).join('')+c(261,84,34,'#acd982','#529762')+c(261,84,22,'#daedbe','#79aa6f')+[0,1,2,3,4,5].map(i=>c(261+Math.cos(i)*20,84+Math.sin(i)*20,3,'#c83e49','#9c404a')).join('')+l(278,73,302,50,'#c83e49')+t(294,45,'xylem',9,'#a2343d')+label(160,'Compare dye distance above waterline')},
+ "homemade-salad-dressing-lab":{alt:"Three transparent jars contain oil and vinegar with no ingredient, mustard and mayonnaise. Droplets mix then separate into an upper oily layer while a timer tracks the change.",draw:()=>wall+t(160,17,"Shake equally • time separation",11)+[57,160,263].map((x,i)=>jar(x-29,37,58,99,'#e6bf73')+r(x-26,78,52,30,'#f6dc80','none')+r(x-31,31,62,9,'#738779')+a('mix-drops',[0,1,2,3,4,5].map((n)=>c(x-19+(n%3)*19,88+Math.floor(n/3)*18,3,'#f1b84a','#cb9045')).join(''),'--ea-y:24px')+a('separate',r(x-26,70,52,27,'#f3d968','none'),'transform-origin:'+x+'px 70px')+l(x-24,101,x+24,101,'#b5a46d')+t(x,27,['no additive','mustard','mayonnaise'][i],9)).join('')+label(160,'Compare first clear oil layer')},
+ "orange-juice-challenge":{alt:"Three orange varieties sit near a manual juicer, a kitchen scale reading grams and a measuring cup. An orange juice stream trickles downward into the collecting cup.",draw:()=>wall+t(160,17,"Juice volume ÷ whole fruit mass",11)+r(20,103,86,35,'#d4e5db')+r(43,117,40,13,'#263c32')+t(63,127,'grams',8,'#fff')+c(63,85,22,'#ed9d38','#c5712a')+p('M63 63q-5-12-14-4q6 8 14 4z','#55a66b')+c(23,82,12,'#efb449','#c5712a')+c(100,83,13,'#d78026','#ab571d')+p('M123 66q38 23 76 0l-10 31h-56z','#f8dfac','#b98b4c')+p('M139 66l22-31 20 31z','#ffb44b','#bd7d2f')+r(146,99,30,6,'#b4bdb2')+a('fall',waterDrop(161,106).replaceAll('#74c3e9','#efab42'),'--ea-y:18px')+jar(222,66,57,70,'#efac43')+[0,1,2,3].map(i=>l(222,88+i*10,231,88+i*10,'#7da9bf')).join('')+t(249,60,'mL',10)+label(61,'weigh')+label(160,'press equally')+label(250,'measure juice')},
+ "settling-soil-showdown":{alt:"Three transparent jars of coarse sand, fine sand and silt-rich soil show suspended particles drifting downward and forming sediment layers; a stripe is behind the upper water.",draw:()=>wall+t(160,17,"Same water volume • same soil amount",11)+[58,160,262].map((x,i)=>r(x-31,32,62,106,'#fafeff','#83afbd',6)+r(x-28,48,56,86,'#b9dde5','none',4)+r(x-28,116-i*5,56,18+i*5,['#e1c58a','#c3a479','#9c805c'][i],'none')+a('settle',[...Array(10)].map((_,n)=>c(x-19+(n%3)*19,56+Math.floor(n/3)*9,3-i*.5,['#b69a63','#af8b57','#8b7354'][i],'none')).join(''),'--ea-y:'+String(35-i*10)+'px;animation-duration:'+String(2+i*2)+'s')+r(x-27,59,54,4,'#4a514c','none')+t(x,26,['coarse sand','fine sand','silt-rich'][i],9)).join('')+label(160,'Watch clear water and sediment layers')},
+ "the-tipping-point":{alt:"Three containers have narrow, medium and wide base plates. A fourth container on a sloped adjustable board gradually tips near an angle indicator.",draw:()=>wall+t(160,17,"Keep model height and mass the same",11)+[40,106,172].map((x,i)=>r(x-12,44,24,56,'#e4b454','#996f32')+r(x-15-i*5,99,30+i*10,6,'#b79d75','#92754e')+t(x,118,['4 cm','6 cm','8 cm'][i],9)).join('')+p('M205 132L291 93L294 101L208 140Z','#b4aa96','#7d6d50')+p('M270 130h26v-30z','#ded7c4','#b1a27c')+a('tip',r(239,61,24,44,'#e4b454','#996f32')+r(229,104,44,5,'#b79d75','#92754e'),'transform-origin:251px 106px')+p('M207 132h41a38 38 0 0 0-4-15','none','#2f6fc4')+t(243,128,'angle',8,'#2f6fc4')+label(160,'Measure first tipping angle')},
+ "sand-mountain-mystery":{alt:"A paper funnel drops grains onto small fine-sand, coarse-sand and gravel piles; side profile rulers and slope arcs show height and angle of repose.",draw:()=>wall+t(160,17,"Equal volume and pouring height",11)+[58,160,262].map((x,i)=>p(`M${x-15} 32h30l-12 20h-6z`,'#fff8dc','#9aa3ad')+a('fall',[0,1,2].map(n=>c(x+(n%2?2:-2),58+n*9,1.5+i*.7,'#ad8a59','none')).join(''),'--ea-y:'+String(23-i*6)+'px')+cone(x,132,45+i*11,['#e7c98b','#c6a46d','#af9878'][i])+l(x,132,x,87-i*11,'#2f6fc4',1.5)+p(`M${x-37} 132h24a24 24 0 0 0-7-18`,'none','#2f6fc4',1.3)+t(x-21,126,'°',9,'#2f6fc4')).join('')+label(58,'fine')+label(160,'coarse')+label(262,'gravel')},
+ "shopping-bag-challenge":{alt:"Three same-sized paper shopping bags have one tape strip, double tape and a reinforcement tab. Coins are added gradually, and an attachment point deforms above a low catch tray.",draw:()=>wall+t(160,17,"Same bag and handle length",11)+[57,160,263].map((x,i)=>p(`M${x-33} 75h66v54h-66z`,'#d6ba88','#99794e')+p(`M${x-19} 77q-5-54 19-54t19 54`,'none','#526b5b',3)+r(x-25,72,12+i*4,17,['#dbe7de','#9caf9f','#e6d4a8'][i])+r(x+13-i*4,72,12+i*4,17,['#dbe7de','#9caf9f','#e6d4a8'][i])+countW(x,112,2+i)+tray(x-41,131,82)+t(x,44,['single','double','tab'][i],9)).join('')+a('fall',coin(160,49),'--ea-y:62px')+a('peel',p('M35 74h11l-5 12z','#e5ddd0'),'transform-origin:40px 77px')+label(160,'Observe first handle deformation')},
+ "paper-funnel-challenge":{alt:"Three cardstock funnels with different outlet openings feed dry rice into bowls. Small grains stream downward, and a stopwatch times the flow.",draw:()=>wall+t(160,17,"Same 50 g of rice in each funnel",11)+[58,160,262].map((x,i)=>p(`M${x-34} 37h68l-${31-i*3} 43v13h-${6+i*6}v-13z`,'#f9faf8','#99aca0')+p(`M${x-28} 43h56l-20 28h-16z`,'#e7d4a5','#c6a46d')+a('rice',[0,1,2,3].map(n=>r(x-2+(n%2)*4,98+n*6,2.5,4,'#d8bb87','#826b47')).join(''),'--ea-y:16px;animation-duration:'+String(2.4-i*.5)+'s')+p(`M${x-30} 116h60l-9 19h-42z`,'#d9eaf0','#8fb6cf')+t(x,30,[10,15,20][i]+' mm',10,'#2f6fc4')).join('')+c(160,24,7,'#fff','#2f6fc4')+a('clock',l(160,24,160,19,'#2f6fc4'),'transform-origin:160px 24px')+label(160,'Record flow time and jams')},
+ "knot-strength-challenge":{alt:"Three different cord knots (reef, sheet bend and overhand bend) are shown on an equal cord test board. Tiny coin cups pull gently, and marker lines show a knot slipping.",draw:()=>wall+t(160,17,"Compare first 2 mm of slip",11)+r(27,28,266,6,'#b9c6bf')+[58,160,262].map((x,i)=>l(x,34,x,57,'#a78b55',3)+p(i===0?`M${x-17} 59q7-15 17 0t17 0q-7 15-17 0t-17 0`:i===1?`M${x-15} 59q-5-21 15-9q22 12 0 23q-19 7-15-14q18 0 32 8`:`M${x-17} 56q20-16 25 1q5 17-14 15q-12-8 6-20l13 13`,'none','#a78b55',3)+a('slide-down',l(x,72,x,102,'#a78b55',3)+p(`M${x-15} 103h30l-5 23h-20z`,'#d4e8df')+countW(x,118,2),'--ea-y:4px')+l(x-17,68,x-9,68,'#d84c40',2)+l(x+8,70,x+17,70,'#d84c40',2)+tray(x-31,131,62)+t(x,44,['reef','sheet bend','overhand'][i],9)).join('')+label(160,'Small load • never attach to people')},
+ };
+ return Object.freeze(entries);
+})();
+
+return EASY_ART;
+})());
+
+Object.assign(PROJECT_ART, (function () {
+/* Seven original animated setup diagrams, using the Project Center's 320 × 180 palette.
+   Animations are demonstrations, not predictions of measured outcomes. */
+const MEDIUM_ART = (() => {
+  const green='#2e7d4a', ink='#163d24', navy='#245478', blue='#77c5e6', pale='#eef5ef', tan='#c98a4b', brown='#875a32', gold='#f5c431', grey='#6e817d';
+  const wall = '<rect width="320" height="180" fill="'+pale+'"/><path d="M0 140H320V180H0Z" fill="'+tan+'"/><path d="M0 140H320V145H0Z" fill="#26292b"/>';
+  const T=(x,y,s,size=9,color=ink) => '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Nunito Sans, sans-serif" font-size="'+size+'" font-weight="700" fill="'+color+'">'+s+'</text>';
+  const R=(x,y,w,h,fill,stroke='none',r=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.4"/>';
+  const C=(x,y,r,fill,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.5"/>';
+  const L=(d,stroke=ink,w=2,extra='')=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
+  const G=(cls,s,style='')=>'<g class="'+cls+'"'+(style?' style="'+style+'"':'')+'>'+s+'</g>';
+  const arrow=(x,y,dir='right',col=green)=>dir==='right'?L('M'+(x-12)+' '+y+'h12m-5 -5l5 5-5 5',col,2):L('M'+x+' '+(y+12)+'v-12m-5 5l5 -5 5 5',col,2);
+  const ruler=(x,y,w,h)=>R(x,y,w,h,gold,'#af8d24',1)+Array.from({length:7},(_,i)=>L('M'+(x+2)+' '+(y+5+i*(h-10)/6)+'h'+(i%2===0?7:4),'#8e7124',1)).join('');
+  const scale=(x,y,h=45)=>R(x,y,15,h,'#f7fbfc',grey,3)+L('M'+(x+4)+' '+(y+7)+'v'+(h-14),navy,1)+[0,1,2,3,4].map(i=>L('M'+(x+4)+' '+(y+7+i*(h-14)/4)+'h6',navy,1)).join('')+R(x+2,y+15,11,3,'#e8462e')+L('M'+(x+7)+' '+(y+h)+'v7',grey,2);
+  const wheel=(x,y,r)=>G('a-spin',C(x,y,r,'#e8c796',brown)+C(x,y,2.5,ink)+[0,1,2,3].map(i=>{const a=i*Math.PI/2;return L('M'+x+' '+y+'l'+(Math.cos(a)*r*.78).toFixed(2)+' '+(Math.sin(a)*r*.78).toFixed(2),brown,1.5)}).join(''));
+  const cup=(x,y,w,h,c)=>'<path d="M'+x+' '+y+'h'+w+'l-4 '+h+'h-'+(w-8)+'Z" stroke="'+navy+'" stroke-width="1.6" fill="#fff" fill-opacity=".45"/><path d="M'+(x+3)+' '+(y+h*.5)+'h'+(w-6)+'l-2 '+(h*.5-2)+'h-'+(w-10)+'Z" fill="'+c+'" fill-opacity=".85"/>';
+  return {
+    'siphon-tube-diameter': {
+      alt:'A full transparent curved tube connects a raised source tub to a low measuring cup. Blue water flows over the source rim down to the outlet; source level falls and receiving level rises. Three tube width samples are shown.',
+      draw:()=>wall+T(160,13,'TUBE DIAMETER • EQUAL HEIGHT DIFFERENCE',9)+R(17,99,106,40,'#d2b28a',brown)+R(25,43,90,56,'#fff',navy,5)+G('a-med-level-down',R(29,53,82,42,blue), 'transform-origin:50% 100%')+L('M25 43v56h90V43',navy,2)+L('M30 53h79',navy,1,'stroke-dasharray="4 3"')+T(66,109,'source tub',8)+R(207,91,72,49,'#fff',navy,2)+G('a-med-level-up',R(211,108,64,28,blue),'transform-origin:50% 100%')+L('M207 91v49h72V91',navy,2)+[0,1,2,3].map(i=>L('M263 '+(100+10*i)+'h12',navy,1)).join('')+T(243,154,'mL collected',9)+L('M53 77V42Q53 25 71 25H144Q170 25 170 51V75Q170 82 177 82H235V92','#657e89',9)+L('M53 77V42Q53 25 71 25H144Q170 25 170 51V75Q170 82 177 82H235V92',blue,6)+L('M53 77V42Q53 25 71 25H144Q170 25 170 51V75Q170 82 177 82H235V92','#f5ffff',2,'class="a-med-flow" stroke-dasharray="10 8"')+G('a-drip',C(235,95,3,blue),'--dy:22px')+L('M122 55h17M130 55v27M122 82h17',green,1.4)+T(138,65,'same',8)+T(138,76,'drop',8)+[3,5,7].map((n,i)=>C(24+30*i,157,8,'#f8fbfc',navy)+C(24+30*i,157,n*0.65,blue)+T(24+30*i,173,n+' mm',7,'#fff')).join('')+T(243,173,'10 s • compare mL/s',8,'#fff')
+    },
+    'pulley-supporting-rope': {
+      alt:'A side-by-side fixed pulley and movable pulley use the same small bottle load. A spring scale measures pull, the wheels rotate, the moving-pulley load lifts, and colored arrows identify the two supporting rope sections.',
+      draw:()=>wall+T(160,13,'FIXED VS. MOVABLE PULLEY',10)+R(18,23,284,10,'#c8a06a',brown)+L('M29 33v105M291 33v105',brown,5)+L('M159 43v94','#b6cabe',1,'stroke-dasharray="4 5"')+T(84,44,'1 supporting section',8)+T(236,44,'2 supporting sections',8)+wheel(77,60,13)+L('M64 60v54M64 60Q64 47 77 47Q90 47 90 60v27','#a17643',2.8)+scale(84,88,27)+R(54,109,20,25,blue,navy,4)+R(59,105,10,5,navy)+T(64,153,'fixed wheel',8)+L('M220 33v55M252 88V48','#a17643',2.8)+G('a-med-pulley-load',wheel(236,88,16)+L('M220 88Q220 104 236 104Q252 104 252 88','#a17643',3)+L('M236 104v6',ink,2)+R(226,110,20,24,blue,navy,4)+R(231,106,10,5,navy))+
+       L('M218 76l0 -16m-4 5l4-5 4 5M254 76v-16m-4 5l4-5 4 5',green,2)+scale(245,48,30)+T(270,87,'N',9)+T(236,153,'movable wheel',8)+R(35,136,100,6,'#dde3e4',grey)+R(188,136,100,6,'#dde3e4',grey)+T(160,170,'Same load • compare steady spring-scale reading',9,'#fff')
+    },
+    'natural-dye-washfastness': {
+      alt:'Three cups contain turmeric yellow, beet red and onion skin amber dye, with fabric strips absorbing color. Swatches are rinsed in a water basin and compared in paired before and after spaces.',
+      draw:()=>wall+T(160,13,'DYE • WASH • COMPARE',10)+[["turmeric","#e2b319"],["beetroot","#b64068"],["onion skin","#bd6b2b"]].map(([name,col],i)=>{let x=16+i*63;return cup(x,37,48,53,col)+R(x+17,22,17,51,'#fff','#a5b2a4',1)+G('a-med-dye',R(x+18,46,15,26,col))+T(x+24,102,name,8)}).join('')+arrow(218,65)+R(242,43,64,54,'#d3e2ea',navy,4)+R(247,63,54,29,blue)+G('a-shake',R(263,52,20,22,'#e1aa32','#9e7e38'))+G('a-rise',C(252,73,3,'#fff')+C(294,65,2,'#fff'))+T(273,106,'equal wash',8)+R(17,118,285,17,'#fdf9ec','#b6cabe')+T(55,129,'BEFORE',8)+T(265,129,'AFTER',8)+['#e2b319','#b64068','#bd6b2b'].map((col,i)=>R(98+i*16,122,13,10,col)+G('a-med-dye-fade',R(190+i*16,122,13,10,col))).join('')+T(160,163,'Score both samples dry, in the same light',9,'#fff')
+    },
+    'homemade-glue-bond': {
+      alt:'Three cups show flour, mixed flour and cornstarch, and cornstarch pastes. A spoon spreads equal paste on a marked paper overlap, a calendar shows 24 hours drying, and a hanging test cup receives small washers above a low catch tray.',
+      draw:()=>wall+T(160,13,'MIX • BOND • DRY • TEST',10)+['Flour','Mixed','Starch'].map((n,i)=>cup(15+53*i,28,39,35,['#ede1c2','#e7d9b2','#fff8dd'][i])+T(35+53*i,74,n,8)).join('')+R(15,92,100,22,'#f9f0d9','#a79876')+R(62,98,77,22,'#fefcf3','#a79876')+R(62,98,37,16,'#f1dc9a','#c4ab54',0)+L('M62 124h37M62 121v6M99 121v6',green,1.2)+T(80,134,'3 cm area',7)+G('a-med-glue-spread',L('M68 86l20 -15','#a17643',4)+C(68,86,4,'#e8d39b'))+R(163,28,41,40,'#fff',navy)+R(163,28,41,10,green)+T(183,50,'24 h',11)+T(183,61,'dry',8)+T(260,23,'LOAD TEST',9)+R(224,32,74,7,'#c8a06a',brown)+R(234,39,5,98,'#c8a06a',brown)+R(278,39,5,98,'#c8a06a',brown)+R(250,40,12,27,'#f9f0d9','#a79876')+R(250,62,12,24,'#fff','#a79876')+R(251,63,10,5,'#f1dc9a')+L('M256 86v12',navy,2)+cup(239,101,34,28,'#d1d8d6')+G('a-fall',C(256,91,3,'#9fa7a8',grey),'--dy:25px')+R(224,132,74,6,'#d9e1e1',grey)+T(260,154,'low catch tray',8)+T(160,168,'Same paper, paste amount and drying time',9,'#fff')
+    },
+    'bottle-water-clock-consistency': {
+      alt:'Three inverted clear bottles are open at the top, each with start and 30-second water marks and a cap hole of different size. Their water levels fall into collection cups while a clock hand rotates.',
+      draw:()=>wall+T(160,12,'CALIBRATE • REFILL • TIME',10)+[1,2,3].map((n,i)=>{let x=21+i*77;return L('M'+(x+5)+' 24V75q0 8 15 18l2 7h10l2 -7q15 -10 15 -18V24',navy,2)+'<path d="M'+(x+8)+' 76h38q-1 8 -13 16l-2 7h-7l-2 -7q-13 -8 -14 -16Z" fill="'+blue+'"/>'+G('a-med-clock-level',R(x+7,38,40,41,blue),'transform-origin:50% 100%')+L('M'+(x+6)+' 38h43',green,1.5,'stroke-dasharray="3 2"')+L('M'+(x+6)+' 65h43',gold,2,'stroke-dasharray="3 2"')+R(x+21,100,13,5,'#2f6fc4',navy)+C(x+27.5,105,n*.45,'#173c5c')+G('a-drip',C(x+27,108,n*.65+1,blue),'--dy:16px')+cup(x+10,122,34,16,'#b2d8dc')+T(x+27,152,n+' mm',8)}).join('')+
+        C(274,64,25,'#fff',green)+C(274,64,2,green)+G('a-med-clock-hand',L('M274 64V46',ink,2.8),'transform-origin:274px 64px')+[0,1,2,3].map(i=>{const a=i*Math.PI/2;return L('M'+(274+Math.sin(a)*19)+' '+(64+Math.cos(a)*19)+'l'+(Math.sin(a)*3)+' '+(Math.cos(a)*3),grey,1.5)}).join('')+T(274,99,'30 s target',8)+T(274,114,'start mark',8)+L('M251 118h46',green,1,'stroke-dasharray="4 2"')+T(274,131,'time mark',8)+L('M251 135h46',gold,2,'stroke-dasharray="4 2"')+T(160,170,'Measure actual time between the two marks',9,'#fff')
+    },
+    'roller-diameter-force': {
+      alt:'A book rests across four cylindrical rollers and is pulled horizontally with a spring scale. Roller wheels rotate and the book moves a little; inset samples show three different measured roller diameters.',
+      draw:()=>wall+T(160,13,'ROLLER DIAMETER • PULLING FORCE',10)+R(17,116,286,23,'#d2b28a',brown)+G('a-med-roller-slide',[40,70,100,130].map(x=>wheel(x,106,9)).join(''))+G('a-med-roller-book',R(29,74,119,24,'#2f6fc4',navy,3)+R(33,78,110,17,'#f7f2de','#d2c6a6')+R(29,74,119,4,'#4c80b5')+L('M148 87h34',brown,1.8)+R(182,79,62,16,'#f7fbfc',grey,4)+L('M189 84h43',navy,1)+[0,1,2,3,4].map(i=>L('M'+(190+i*10)+' 84v5',navy,1)).join('')+R(215,80,3,13,'#e8462e')+L('M244 87h24',grey,2)+arrow(282,87))+T(212,72,'spring scale (N)',8)+L('M27 128h149',ink,1.5)+[0,1,2,3,4,5,6,7].map(i=>L('M'+(27+i*20)+' 128v5',ink,1)).join('')+T(105,152,'15 cm path',8)+[6,9,12].map((r,i)=>{let x=55+i*62;return C(x,46,r,'#e6c498',brown)+L('M'+(x-r)+' 46h'+2*r,ink,1,'stroke-dasharray="2 2"')+T(x,65,(i+1)+' cm',8)}).join('')+T(257,44,'Same material',8)+T(257,54,'same book',8)+T(160,171,'Compare steady pull rather than the starting jerk',8,'#fff')
+    },
+    'weaving-thread-spacing': {
+      alt:'A notched cardboard loom carries vertical warp yarn. A shuttle passes alternating over and under the warp while horizontal weft rows form. A separate woven fabric sample is clamped and supports a test cup of washers above a low tray.',
+      draw:()=>wall+T(160,12,'WEAVE • KEEP SIZE FIXED • TEST',10)+R(14,24,168,109,'#d7b27c',brown,4)+R(23,32,150,91,'#f5e3c2','#9b784b')+[0,1,2,3,4,5,6,7,8,9].map(i=>{let x=30+i*15;return R(x-1,24,3,7,'#6d543a')+R(x-1,126,3,7,'#6d543a')+L('M'+x+' 31V126',green,2)}).join('')+
+        [0,1,2,3,4].map(row=>Array.from({length:9},(_,i)=>L('M'+(30+i*15)+' '+(40+row*12)+'h15',i%2===row%2?'#ca6f41':'#f3ae7f',5)).join('')).join('')+
+        [0,1,2,3,4].map(row=>Array.from({length:10},(_,i)=>i%2===row%2?L('M'+(30+i*15)+' '+(36+row*12)+'v8',green,2.8):'').join('')).join('')+G('a-med-weave-row',Array.from({length:9},(_,i)=>L('M'+(30+i*15)+' 101h15',i%2?'#ca6f41':'#f3ae7f',5)).join(''))+G('a-med-shuttle',R(33,96,24,9,'#8f6036',brown,3)+L('M40 100h10','#efb76b',2.6))+
+        T(98,154,'warp ↕ / weft ↔',9)+R(199,25,107,7,'#c8a06a',brown)+R(204,32,5,104,'#c8a06a',brown)+R(296,32,5,104,'#c8a06a',brown)+R(232,42,39,5,grey,ink)+R(235,47,33,42,'#e9bd91','#a17643',1)+[0,1,2,3].map(i=>L('M'+(241+i*7)+' 47v42',green,2)).join('')+[0,1,2,3,4].map(i=>L('M235 '+(51+i*8)+'h33','#ca6f41',2)).join('')+R(232,89,39,5,grey,ink)+L('M252 94v9',ink,2)+cup(235,107,34,24,'#d1d8d6')+G('a-fall',C(252,98,3,'#9fa7a8',grey),'--dy:24px')+R(218,134,68,5,'#dbe2e0',grey)+T(253,152,'equal sample sizes',8)+T(160,170,'Change warp spacing, use the same yarn',9,'#fff')
+    }
+  };
+})();
+
+return MEDIUM_ART;
+})());
+
+Object.assign(PROJECT_ART, (function () {
+/* Four original low-budget mechanical engineering illustrations.
+   Shapes are 320 x 180 and use the same pa-t and a-* contract as the existing center. */
+const HARD_ART = (function () {
+  const WALL='<rect width="320" height="180" fill="#eef5ef"/>';
+  const TABLE='<rect y="140" width="320" height="40" fill="#c98a4b"/><rect y="140" width="320" height="6" fill="#26292b"/>';
+  const mk=(x,y,text,size=8,color="#163d24")=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" class="pa-t" style="font-size:'+size+'px;fill:'+color+'">'+text+'</text>';
+  const wheel=(cx,cy,r,cl)=>'<g class="'+cl+'" style="transform-origin:'+cx+'px '+cy+'px;transform-box:view-box"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#dcb687" stroke="#805f3e" stroke-width="1.8"/><path d="M'+(cx-r+3)+' '+cy+'h'+(r*2-6)+'M'+cx+' '+(cy-r+3)+'v'+(r*2-6)+'" stroke="#907050" stroke-width="1.6"/><circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#556b60" stroke="#30473c"/></g>';
+  return {
+    "mechanical-motion-machine": {
+      alt:"A cardboard automaton has a rotating off-center cam on a hand-cranked shaft. The cam pushes a vertical guided follower, making a small cardboard bird rise and fall beside a ruler. Three different cam profiles are shown.",
+      draw:function(){
+        return WALL+TABLE+
+        '<rect x="20" y="24" width="186" height="116" rx="7" fill="#e5cba7" stroke="#8a5a2b" stroke-width="2"/><path d="M25 29h176v109H25z" fill="#fff7e8" stroke="#c8a06a"/><path d="M28 31h170M28 137h170" stroke="#bc925d" stroke-width="3"/>'+
+        '<path d="M39 107h140" stroke="#65796d" stroke-width="6" stroke-linecap="round"/><rect x="37" y="100" width="11" height="14" rx="2" fill="#a7b7b0" stroke="#52675a"/>'+
+        '<g class="a-h-cam" style="transform-origin:112px 107px;transform-box:view-box"><circle cx="112" cy="101" r="25" fill="#f1c85a" stroke="#bd842e" stroke-width="2"/><path d="M112 101l18 13M112 101v-18" fill="none" stroke="#b17c29" stroke-width="1.8"/><circle cx="112" cy="107" r="4" fill="#485b52"/></g>'+
+        '<path d="M179 107h10l15-17h7" fill="none" stroke="#53695e" stroke-width="4" stroke-linecap="round"/><rect x="207" y="83" width="13" height="14" rx="5" fill="#d0a46b" stroke="#8a5a2b"/>'+
+        '<g class="a-h-follower"><rect x="109" y="33" width="6" height="41" rx="2" fill="#997142"/><rect x="101" y="74" width="22" height="2" rx="1" fill="#556c61"/><path d="M100 30q-10-11-20-4l11 8-7 6 17 1 15-7 6-12 14-1-10-6q-12-7-17 1l-2 10z" fill="#3f8d68" stroke="#24573f" stroke-width="1.2"/><circle cx="122" cy="18" r="1.8" fill="#1b3126"/><path d="M131 20l7 3-7 3" fill="#eaaa43"/><path d="M98 32l-8 18m12-16-2 17" stroke="#b37b3e" stroke-width="1.5"/></g>'+
+        '<path d="M105 45h14v6h-14zM105 60h14v6h-14z" fill="#d3dcd5" stroke="#62786c"/>'+
+        '<path d="M78 75V31" stroke="#2f6fc4" stroke-width="1.7"/><path d="M74 36l4-5 4 5M74 70l4 5 4-5" stroke="#2f6fc4" stroke-width="1.6" fill="none"/><path d="M149 75V27h8v48z" fill="#fff6cf" stroke="#987c3b"/>'+
+        Array.from({length:10},(_,i)=>'<path d="M149 '+(29+i*4.5)+'h'+(i%2?4:7)+'" stroke="#7a6338" stroke-width=".8"/>').join("")+
+        mk(161,21,"mm",7)+mk(56,90,"shaft",7)+mk(116,133,"CAM",8)+mk(203,78,"crank",7)+
+        '<rect x="228" y="26" width="80" height="113" rx="6" fill="#fff" stroke="#c5d5c8"/><path d="M235 43h65" stroke="#c5d5c8"/>'+mk(268,37,"CAM PROFILES",7)+
+        '<circle cx="244" cy="60" r="10" fill="#f3d68e" stroke="#b58835"/><circle cx="244" cy="60" r="2" fill="#52675a"/>'+mk(279,62,"center",7)+
+        '<circle cx="244" cy="88" r="10" fill="#f3d68e" stroke="#b58835"/><circle cx="244" cy="92" r="2" fill="#52675a"/>'+mk(279,90,"offset",7)+
+        '<path d="M244 103q12 15 8 22-8 13-16 0-4-7 8-22z" fill="#f3d68e" stroke="#b58835"/><circle cx="244" cy="124" r="2" fill="#52675a"/>'+mk(279,122,"pear",7)+
+        mk(160,161,"ROTATION  →  RISE &amp; FALL",9,"#fff");
+      }
+    },
+    "hand-powered-conveyor-belt":{
+      alt:"A cardboard conveyor supports a dark flexible belt around two rotating rollers. Lightweight cubes travel along the top belt toward a catch tray; arrow marks and sliding bearing supports show how the roller position adjusts tension.",
+      draw:function(){
+        return WALL+TABLE+
+        '<path d="M35 119h253v20H35z" fill="#b78d56" stroke="#86613b"/><path d="M41 119l28-18h226l-7 18z" fill="#edcda0" stroke="#a47b4b"/>'+
+        '<path d="M53 114V77h12v40M236 114V77h12v40" fill="#cca671" stroke="#8a5a2b" stroke-width="1.6"/><path d="M76 107l31-27m89 27l-31-27" stroke="#aa8350" stroke-width="3"/>'+
+        '<rect x="59" y="49" width="190" height="41" rx="20.5" fill="#545f59" stroke="#26392f" stroke-width="2.5"/>'+
+        wheel(79,69,17,"a-h-wheel")+wheel(229,69,17,"a-h-wheel")+
+        '<rect x="80" y="59" width="149" height="21" fill="#6d8175"/><path d="M80 50h149M229 89H80" fill="none" stroke="#a7bcaf" stroke-width="2.5" stroke-dasharray="8 7" class="a-h-belt"/>'+
+        '<g class="a-h-cargo"><rect x="84" y="32" width="17" height="17" rx="2" fill="#e8ba57" stroke="#9f732c"/><path d="M84 32l5-4h17l-5 4zM101 32l5-4v17l-5 4z" fill="#f4d98c" stroke="#ac8236"/><rect x="117" y="32" width="17" height="17" rx="2" fill="#82ae90" stroke="#467458"/><path d="M117 32l5-4h17l-5 4zM134 32l5-4v17l-5 4z" fill="#b3cfb5" stroke="#71937b"/></g>'+
+        '<path d="M228 69h22l12 11h9" fill="none" stroke="#53695e" stroke-width="3" stroke-linecap="round"/><rect x="268" y="74" width="12" height="12" rx="4" fill="#c8a06a" stroke="#8a5a2b"/>'+
+        '<path d="M253 96h42l-5 24h-32z" fill="#e3e9e1" stroke="#6c8877" stroke-width="1.5"/><path d="M260 112h28" stroke="#bdd3c1" stroke-width="3"/><rect x="266" y="107" width="8" height="8" rx="1" fill="#e8ba57" stroke="#aa8237"/>'+
+        '<rect x="204" y="100" width="43" height="10" rx="3" fill="#ead8bd" stroke="#8a5a2b"/><path d="M211 104h28" stroke="#6e775d" stroke-width="3" stroke-linecap="round"/><path d="M208 94h34m-34 0 5-3m-5 3 5 3m29-3-5-3m5 3-5 3" stroke="#2f6fc4" stroke-width="1.5" fill="none"/>'+
+        '<path d="M130 19h51l-7-4m7 4-7 4" stroke="#2e7d4a" stroke-width="2" fill="none"/>'+mk(155,13,"BELT TRAVEL",7)+mk(65,94,"roller",7)+mk(282,92,"crank",7)+mk(274,133,"catch tray",7)+mk(224,116,"adjust axle",7)+mk(160,161,"LOOSE  •  SNUG  •  FIRMER",9,"#fff");
+      }
+    },
+    "gravity-marble-sorter":{
+      alt:"A low cardboard sorting machine has a hopper, inclined rail chute and long size-selection gap. A small marble drops through the gap into the small bin while a larger marble crosses the rails and enters the large bin. A protractor marks the ramp angle.",
+      draw:function(){
+        return WALL+TABLE+
+        '<path d="M32 124h258v15H32z" fill="#e1c49b" stroke="#966c3f"/><path d="M45 42v82h18V47" fill="#c9a06e" stroke="#8a5a2b"/><path d="M221 105v19h12v-16" fill="#c9a06e" stroke="#8a5a2b"/>'+
+        '<path d="M18 16h51l-10 30H36z" fill="#e5cba6" stroke="#8a5a2b" stroke-width="1.8"/><path d="M18 16l7-4h50l-6 4" fill="#f8ecd1" stroke="#8a5a2b"/>'+
+        '<circle cx="39" cy="24" r="6" fill="#5da0ca" stroke="#2c6593"/><circle cx="49" cy="21" r="8" fill="#e6ad53" stroke="#a8772d"/><circle cx="55" cy="34" r="5" fill="#5da0ca" stroke="#2c6593"/>'+
+        '<path d="M37 44L260 104l-5 17L34 61z" fill="#b88b56" stroke="#87613b" stroke-width="1.5"/><path d="M37 44l10-10 223 60-10 10z" fill="#f3d9aa" stroke="#a17a4e"/><path d="M36 48L260 108" stroke="#f7d6a6" stroke-width="3"/><path d="M41 40L264 100" stroke="#927042" stroke-width="3"/>'+
+        '<path d="M106 63l7-9 92 25-8 11z" fill="#496159" stroke="#31473d" stroke-width="1.5"/><path d="M106 63l92 27M113 54l91 25" fill="none" stroke="#f3dcad" stroke-width="2.5"/>'+
+        '<path d="M126 49h30" stroke="#2f6fc4" stroke-width="1.5"/><path d="M126 46v6m30-6v6" stroke="#2f6fc4"/>'+mk(141,45,"fixed gap",7)+
+        '<g class="a-h-small-marble"><circle cx="58" cy="42" r="4.7" fill="#5ba6cf" stroke="#22628f" stroke-width="1.2"/><circle cx="56.6" cy="40.4" r="1.4" fill="#d6f2ff"/></g>'+
+        '<g class="a-h-large-marble"><circle cx="55" cy="38" r="7.3" fill="#e5a74f" stroke="#a77127" stroke-width="1.3"/><circle cx="52.7" cy="35.5" r="2.1" fill="#fff0c6"/></g>'+
+        '<path d="M139 88v16m-4-5 4 5 4-5" stroke="#2f6fc4" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/>'+
+        '<path d="M107 111h73l-7 28h-59z" fill="#e4eef4" stroke="#5384a3" stroke-width="1.8"/><path d="M237 113h64l-5 26h-54z" fill="#fff1d7" stroke="#ba8746" stroke-width="1.8"/>'+
+        '<circle cx="127" cy="130" r="4" fill="#5da0ca" stroke="#2c6593"/><circle cx="137" cy="130" r="4" fill="#5da0ca" stroke="#2c6593"/><circle cx="151" cy="130" r="4" fill="#5da0ca" stroke="#2c6593"/><circle cx="259" cy="130" r="7" fill="#e5a74f" stroke="#a77127"/><circle cx="276" cy="130" r="7" fill="#e5a74f" stroke="#a77127"/>'+
+        '<path d="M54 124h45M54 124l40-19M72 124a18 18 0 0 0-1-8" fill="none" stroke="#2e7d4a" stroke-width="1.6"/>'+mk(85,113,"θ",9)+mk(82,132,"angle",7)+mk(143,118,"small",7)+mk(266,121,"large",7)+mk(47,10,"hopper",7)+mk(160,161,"GRAVITY  •  SIZE SEPARATION",9,"#fff");
+      }
+    },
+    "working-canal-lock":{
+      alt:"An open-air canal lock has an upper reservoir, a central chamber holding a floating toy boat, and a lower reservoir. Both main gates remain closed while water flows through an adjustable inlet at the bottom. The upper surface falls as the central water rises and lifts the boat.",
+      draw:function(){
+        return WALL+TABLE+
+        '<rect x="13" y="44" width="294" height="96" rx="5" fill="#dce8df" stroke="#789986" stroke-width="2"/><path d="M16 45h289" stroke="#c1d8c7" stroke-width="3"/>'+
+        '<g class="a-h-upper-water" style="transform-box:view-box;transform-origin:109px 136px"><rect x="17" y="57" width="91" height="79" fill="#86c3e8"/><path d="M17 57h91" stroke="#458ab6" stroke-width="2"/><path d="M23 65q10-3 20 0t20 0t20 0t20 0" stroke="#cdeeff" stroke-width="1.5" fill="none"/></g>'+
+        '<g class="a-h-lock-water" style="transform-box:view-box;transform-origin:160px 136px"><rect x="114" y="104" width="92" height="32" fill="#86c3e8"/><path d="M114 104h92" stroke="#458ab6" stroke-width="2"/><path d="M121 111q9-3 18 0t18 0t18 0t18 0" stroke="#cdeeff" stroke-width="1.5" fill="none"/></g>'+
+        '<rect x="211" y="104" width="92" height="32" fill="#86c3e8"/><path d="M211 104h92" stroke="#458ab6" stroke-width="2"/>'+
+        '<g class="a-h-boat"><path d="M140 97h40l-7 13h-25z" fill="#d7a366" stroke="#8d613a" stroke-width="1.5"/><path d="M146 97v-7h11v7m2 0v-13h3v13" fill="#fff6d6" stroke="#957d4c"/><path d="M162 85l11 4-11 3z" fill="#e8a13e"/><path d="M146 102h27" stroke="#f4d8ae" stroke-width="1.3"/></g>'+
+        '<path d="M108 104h7v10h-7zM108 126h7v10h-7zM206 44h7v92h-7z" fill="#bb966c" stroke="#8a5a2b" stroke-width="1.5"/><g class="a-h-gate-rise"><rect x="103" y="42" width="17" height="61" rx="2" fill="#ead3ad" stroke="#947345" stroke-width="1.5"/><path d="M106 50h11m-11 8h11m-11 8h11m-11 8h11m-11 8h11m-11 8h11" stroke="#ac8958" stroke-width="1"/><path d="M108 42v-7h7v7" fill="none" stroke="#947345" stroke-width="2"/></g><rect x="201" y="42" width="17" height="94" rx="2" fill="#ead3ad" stroke="#947345" stroke-width="1.5"/><path d="M205 50h11m-11 12h11m-11 12h11m-11 12h11m-11 12h11m-11 12h11m-11 12h11" stroke="#ac8958" stroke-width="1"/>'+
+        '<path d="M95 119h34" stroke="#246c98" stroke-width="2" stroke-dasharray="5 3" class="a-h-flow"/><path d="M130 119l-7-4v8z" fill="#246c98"/><rect class="a-h-inlet-flap" x="105" y="114" width="4" height="12" fill="#e99e3c" stroke="#9e632e"/>'+
+        '<path d="M17 44h10v92H17zM292 44h10v92h-10z" fill="#fff7d6" stroke="#ae925c"/>'+
+        Array.from({length:10},(_,i)=>'<path d="M18 '+(49+i*9)+'h'+(i%2?4:8)+'M293 '+(49+i*9)+'h'+(i%2?4:8)+'" stroke="#806e45" stroke-width=".7"/>').join("")+
+        '<path d="M188 101V68" stroke="#2e7d4a" stroke-width="1.7"/><path d="M184 73l4-5 4 5" fill="none" stroke="#2e7d4a" stroke-width="1.5"/>'+
+        mk(60,33,"UPPER CANAL",8)+mk(160,33,"LOCK CHAMBER",8)+mk(265,33,"LOWER CANAL",8)+mk(111,16,"UPPER GATE",7)+mk(209,16,"GATE CLOSED",7)+mk(160,132,"inlet flow →",7)+mk(160,161,"WATER LEVELS EQUALIZE BEFORE GATE OPENS",8,"#fff");
+      }
+    }
+  };
+})();
+
+return HARD_ART;
+})());

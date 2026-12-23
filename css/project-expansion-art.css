@@ -1,0 +1,91 @@
+/* Motion illustrates the tested physical principle, without changing layout. */
+.pa .ea-erase{animation:ea-translate-x 2.4s ease-in-out infinite alternate}
+.pa .ea-fall,.pa .ea-slide-down,.pa .ea-settle,.pa .ea-rice,.pa .ea-mix-drops{animation:ea-translate-y 2.8s ease-in-out infinite}
+.pa .ea-stretch{animation:ea-stretch 2.8s ease-in-out infinite}
+.pa .ea-close-scales{animation:ea-scale-x 3s ease-in-out infinite alternate}
+.pa .ea-peel{animation:ea-peel 2.8s ease-in-out infinite}
+.pa .ea-crumble{animation:ea-crumble 3.2s ease-in-out infinite}
+.pa .ea-xylem{animation:ea-xylem 3s ease-in-out infinite}
+.pa .ea-separate{animation:ea-layer 3.4s ease-in-out infinite}
+.pa .ea-tip{animation:ea-tip 3s ease-in-out infinite}
+.pa .ea-clock{animation:ea-clock 4s linear infinite}
+@keyframes ea-translate-x{to{transform:translateX(var(--ea-x,10px))}}
+@keyframes ea-translate-y{0%,15%{transform:translateY(0)}65%,85%{transform:translateY(var(--ea-y,8px))}100%{transform:translateY(0)}}
+@keyframes ea-stretch{0%,15%,100%{transform:scaleY(1)}65%,85%{transform:scaleY(1.14)}}
+@keyframes ea-scale-x{to{transform:scaleX(.7)}}
+@keyframes ea-peel{0%,100%{transform:rotate(0)}65%,85%{transform:rotate(14deg)}}
+@keyframes ea-crumble{0%,100%{transform:translate(0,0) rotate(0)}72%,92%{transform:translate(-8px,14px) rotate(-12deg)}}
+@keyframes ea-xylem{0%,100%{transform:scaleY(.12)}70%,90%{transform:scaleY(1)}}
+@keyframes ea-layer{0%,100%{transform:scaleY(.15)}70%,90%{transform:scaleY(1)}}
+@keyframes ea-tip{0%,25%,100%{transform:rotate(0)}75%,90%{transform:rotate(23deg)}}
+@keyframes ea-clock{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pa [class^="ea-"]{animation:none!important}}
+/* Mirror the established gallery behavior so 14 more animations do not run simultaneously. */
+.pc-card .pa [class^="ea-"] { animation-play-state: paused; }
+.pc-card:hover .pa [class^="ea-"], .pc-card:focus-within .pa [class^="ea-"] { animation-play-state: running; }
+
+/* Project Center medium expansion — demonstration motion; existing .pa rules
+   provide hover/focus play behavior. The reduced-motion rule below reinforces the site global rule. */
+.a-med-flow { animation-name: medFlow; animation-duration: 1s !important; animation-timing-function: linear !important; }
+@keyframes medFlow { to { stroke-dashoffset: -36; } }
+.a-med-level-down { animation-name: medLevelDown; animation-duration: 4s !important; animation-direction: alternate; }
+@keyframes medLevelDown { to { transform: scaleY(.6); } }
+.a-med-level-up { animation-name: medLevelUp; animation-duration: 4s !important; animation-direction: alternate; }
+@keyframes medLevelUp { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+.a-med-pulley-load { animation-name: medPulleyLift; animation-duration: 3s !important; animation-direction: alternate; }
+@keyframes medPulleyLift { to { transform: translateY(-10px); } }
+.a-med-dye { animation-name: medDye; animation-duration: 4s !important; animation-direction: alternate; transform-origin: 50% 100%; }
+@keyframes medDye { from { transform: scaleY(.25); opacity:.4; } to { transform: scaleY(1); opacity:1; } }
+.a-med-dye-fade { animation-name: medWash; animation-duration: 4s !important; animation-direction: alternate; }
+@keyframes medWash { to { opacity:.52; } }
+.a-med-glue-spread { animation-name: medSpread; animation-duration: 2s !important; animation-direction: alternate; }
+@keyframes medSpread { to { transform: translateX(17px) translateY(5px); } }
+.a-med-clock-level { animation-name: medDrain; animation-duration: 4s !important; animation-direction: alternate; }
+@keyframes medDrain { to { transform: scaleY(.35); } }
+.a-med-clock-hand { animation-name: medClock; animation-duration: 4s !important; animation-timing-function: linear !important; transform-box:view-box !important; }
+@keyframes medClock { to { transform: rotate(360deg); } }
+.a-med-roller-book { animation-name: medBookMove; animation-duration: 3s !important; animation-direction: alternate; }
+@keyframes medBookMove { to { transform: translateX(16px); } }
+.a-med-shuttle { animation-name: medShuttle; animation-duration: 3s !important; animation-direction: alternate; }
+@keyframes medShuttle { to { transform: translateX(112px); } }
+.a-med-weave-row { animation-name: medRow; animation-duration: 3s !important; animation-direction: alternate; transform-origin:left center; }
+@keyframes medRow { from { transform:scaleX(.04); } to { transform:scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .pa [class^="a-med-"] { animation:none !important; } }
+.a-med-roller-slide { animation-name: medRollerSlide; animation-duration: 3s !important; animation-direction: alternate; }
+@keyframes medRollerSlide { to { transform: translateX(8px); } }
+
+/* Scoped to project art; existing gallery hover/focus and detail motion behavior is retained. */
+.pa .a-h-cam { animation-name: hard-cam-turn; animation-duration: 4s !important; animation-timing-function: linear !important; }
+.pa .a-h-follower { animation-name: hard-follow-cam; animation-duration: 4s !important; animation-timing-function: ease-in-out !important; }
+.pa .a-h-wheel { animation-name: hard-cam-turn; animation-duration: 2s !important; animation-timing-function: linear !important; }
+.pa .a-h-belt { animation-name: hard-belt-move; animation-duration: .8s !important; animation-timing-function: linear !important; }
+.pa .a-h-cargo { animation-name: hard-cargo-roll; animation-duration: 4s !important; animation-timing-function: linear !important; }
+.pa .a-h-small-marble { animation-name: hard-small-marble; animation-duration: 4s !important; animation-timing-function: linear !important; }
+.pa .a-h-large-marble { animation-name: hard-large-marble; animation-duration: 4s !important; animation-timing-function: linear !important; }
+.pa .a-h-upper-water { animation-name: hard-upper-level; animation-duration: 5s !important; }
+.pa .a-h-lock-water { animation-name: hard-lock-level; animation-duration: 5s !important; }
+.pa .a-h-boat { animation-name: hard-boat-rise; animation-duration: 5s !important; }
+.pa .a-h-flow { animation-name: hard-belt-move; animation-duration: .7s !important; animation-timing-function: linear !important; }
+@keyframes hard-cam-turn { to { transform:rotate(360deg); } }
+@keyframes hard-follow-cam { 0%,100%{transform:translateY(0)} 50%{transform:translateY(12px)} }
+@keyframes hard-belt-move { to { stroke-dashoffset:-15; } }
+@keyframes hard-cargo-roll { 0%{transform:translateX(0);opacity:1} 65%{transform:translateX(90px);opacity:1} 80%{transform:translate(120px,18px);opacity:1} 85%,99%{opacity:0;transform:translate(140px,65px)} 100%{opacity:0;transform:translateX(0)} }
+@keyframes hard-small-marble { 0%{transform:translate(0,0);opacity:1} 30%{transform:translate(75px,20px);opacity:1} 45%{transform:translate(80px,82px);opacity:1} 75%,99%{opacity:0;transform:translate(80px,82px)} 100%{opacity:0;transform:translate(0,0)} }
+@keyframes hard-large-marble { 0%,35%{transform:translate(0,0);opacity:0} 36%{transform:translate(0,0);opacity:1} 76%{transform:translate(203px,54px);opacity:1} 90%{transform:translate(217px,92px);opacity:1} 99%,100%{opacity:0;transform:translate(217px,92px)} }
+@keyframes hard-upper-level { 0%,8%{transform:scaleY(1)} 80%,96%{transform:scaleY(.70)} 100%{transform:scaleY(1)} }
+@keyframes hard-lock-level { 0%,8%{transform:scaleY(1)} 80%,96%{transform:scaleY(1.73)} 100%{transform:scaleY(1)} }
+@keyframes hard-boat-rise { 0%,8%{transform:translateY(0)} 80%,96%{transform:translateY(-23.4px)} 100%{transform:translateY(0)} }
+@media (prefers-reduced-motion: reduce) {
+  .pa [class^="a-h-"] { animation:none !important; }
+}
+/* After equalization both surfaces pause, then the main gate lifts and the boat passes. */
+.pa .a-h-upper-water,.pa .a-h-lock-water,.pa .a-h-boat { animation-duration: 8s !important; }
+.pa .a-h-gate-rise { animation-name: hard-gate-rise; animation-duration:8s !important; }
+.pa .a-h-inlet-flap { animation-name: hard-inlet-flap; animation-duration:8s !important; }
+@keyframes hard-upper-level { 0%,8%{transform:scaleY(1)} 63%,96%{transform:scaleY(.70)} 100%{transform:scaleY(1)} }
+@keyframes hard-lock-level { 0%,8%{transform:scaleY(1)} 63%,96%{transform:scaleY(1.73)} 100%{transform:scaleY(1)} }
+@keyframes hard-boat-rise { 0%,8%{transform:translate(0,0);opacity:1} 63%,73%{transform:translate(0,-23.4px);opacity:1} 87%,94%{transform:translate(-94px,-23.4px);opacity:1} 96%,100%{transform:translate(0,0);opacity:0} }
+@keyframes hard-gate-rise { 0%,64%{transform:translateY(0)} 73%,87%{transform:translateY(-34px)} 93%,100%{transform:translateY(0)} }
+@keyframes hard-inlet-flap { 0%,3%,65%,100%{transform:translateY(0)} 8%,61%{transform:translateY(-10px)} }
+
+@media (prefers-reduced-motion: reduce) { .pa [class^="a-"] { animation: none !important; } }

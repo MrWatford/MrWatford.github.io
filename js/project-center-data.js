@@ -7090,3 +7090,2106 @@ const PROJECTS = [
   }
 
 ];
+
+/* Low-cost additions: projects 101–125. Original 100 remain unchanged. */
+PROJECTS.push(...[
+  {
+    "id": "pencil-eraser-battle",
+    "title": "Pencil Eraser Battle",
+    "difficulty": "Easy",
+    "category": "Materials Science",
+    "themes": [
+      "materials"
+    ],
+    "keywords": [
+      "eraser",
+      "graphite",
+      "pencil",
+      "residue",
+      "rubber",
+      "vinyl"
+    ],
+    "summary": "Compare different erasers by counting graphite darkness after equal erasing strokes.",
+    "time": {
+      "active": "45–60 minutes",
+      "waiting": "None"
+    },
+    "supplies": "Pencil, paper, three erasers, ruler",
+    "question": "Which eraser type removes graphite most effectively?",
+    "investigating": "Erasers loosen graphite particles from paper. Different eraser materials may lift graphite differently or damage the paper. A controlled rating of remaining darkness helps compare their performance.",
+    "materials": [
+      "Three different erasers (for example pink rubber, white vinyl and art gum)",
+      "One HB pencil",
+      "One sheet of printer paper per test series",
+      "Ruler, index card and a timer",
+      "Optional phone camera or borrowed camera for identical-light photographs"
+    ],
+    "safety": [
+      "Do not rub erasers against skin or blow dust toward faces.",
+      "Keep eraser crumbs out of food and mouths."
+    ],
+    "independent": "Eraser type",
+    "dependent": "Remaining graphite darkness (rating from 0 to 5)",
+    "controlled": [
+      "Same pencil, paper, identical mark length, starting darkness, number and pace of strokes, direction, erasing pressure and lighting."
+    ],
+    "comparison": "Compare three eraser types against one another; keep an un-erased reference mark rated 5.",
+    "repeat": "Three fresh marks for each eraser.",
+    "procedure": [
+      "Draw nine 2 cm squares and fill them with 10 equally spaced pencil strokes using the same pencil and pressure; make an extra reference square.",
+      "Make a rating scale on paper: 0 = clean paper, 1 = faint marks, 2 = light, 3 = medium, 4 = dark, 5 = same as un-erased reference.",
+      "Label three marks for each eraser. Use a fresh clean part of each eraser.",
+      "With the paper held flat, erase the first mark with exactly ten one-way strokes, using the same hand and gentle pressure.",
+      "Rate the leftover graphite under the same light; do not rate paper damage as graphite. Photograph each square if desired.",
+      "Repeat with the other erasers and two new squares per eraser. Change the test order each round to avoid practice effects.",
+      "Find the mean darkness score for each type and compare."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Eraser type",
+          "Trial 1 (0–5)",
+          "Trial 2 (0–5)",
+          "Trial 3 (0–5)",
+          "Mean (0–5)"
+        ],
+        "rows": [
+          "Rubber",
+          "Vinyl",
+          "Art gum"
+        ]
+      }
+    ],
+    "graph": "Bar graph: eraser type on x-axis and mean remaining darkness score on y-axis. Lower means cleaner.",
+    "questions": [
+      "Which eraser left the lowest score?",
+      "Were repeated measurements consistent?",
+      "How could you make the darkness scale less subjective?"
+    ],
+    "extension": "Repeat with another pencil grade, keeping the eraser constant.",
+    "note": "The rating is relative, not an instrument reading; erasing pressure and initial mark darkness can vary."
+  },
+  {
+    "id": "sticky-tape-showdown",
+    "title": "Sticky Tape Showdown",
+    "difficulty": "Easy",
+    "category": "Materials Science",
+    "themes": [
+      "materials",
+      "engineering"
+    ],
+    "keywords": [
+      "tape",
+      "adhesive",
+      "load",
+      "attachment",
+      "peel",
+      "strength"
+    ],
+    "summary": "Measure which tape holds a standardized hanging load without detaching.",
+    "time": {
+      "active": "50–60 minutes",
+      "waiting": "None"
+    },
+    "supplies": "3 tapes, smooth board, paper cup, pennies or washers",
+    "question": "Which household tape holds the greatest load on the same surface?",
+    "investigating": "Tape sticks because adhesive contacts a surface. This fair test compares the mass supported by equal taped areas while avoiding changes in surface texture and load direction.",
+    "materials": [
+      "Three household tapes of comparable width",
+      "Clean smooth board or rigid plastic panel",
+      "Ruler, scissors, paper strips, paper cup and string",
+      "Identical pennies or washers (up to 20), shallow catch tray"
+    ],
+    "safety": [
+      "Use small loads only (maximum 20 pennies or 60 g of washers); place cup no more than 3 cm above tray.",
+      "Keep hands out of the catch tray and avoid taping anything to people."
+    ],
+    "independent": "Type of tape",
+    "dependent": "Largest number of coins held for 10 seconds before detachment (coins)",
+    "controlled": [
+      "Same 2 cm × 3 cm contact area, substrate, paper strip, cup, coin type, placement, pressure, rest time and load direction."
+    ],
+    "comparison": "Compare equal-sized tape samples of three types.",
+    "repeat": "Three fresh tape strips per type.",
+    "procedure": [
+      "Tape the board upright against a sturdy low box, with a catch tray beneath.",
+      "Cut each tape into strips of the same width and length (trim to 2 × 3 cm contact area).",
+      "Tape a fresh paper strip to the board using the designated contact area, press for 10 seconds, then wait one minute.",
+      "Hang the same empty lightweight cup from the free end so it is no more than 3 cm above the tray.",
+      "Add one coin, wait ten seconds, and continue until the tape detaches or 20 coins have been held. Record the last number held for ten seconds.",
+      "Clean and dry the surface the same way between fresh strips. Repeat three trials per tape and average the number supported."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Tape type",
+          "Trial 1 (coins)",
+          "Trial 2 (coins)",
+          "Trial 3 (coins)",
+          "Mean (coins)"
+        ],
+        "rows": [
+          "Clear",
+          "Masking",
+          "Duct"
+        ]
+      }
+    ],
+    "graph": "Bar graph: tape type on x-axis, mean number of coins held on y-axis.",
+    "questions": [
+      "Which tape supported the most?",
+      "What happens if the surface is dirty?",
+      "Which samples reached the safety cap without failing?"
+    ],
+    "extension": "Compare tape adhesion to two safe surfaces, with the same tape.",
+    "note": "If a tape holds the full safety limit, report ≥20 coins rather than guessing its breaking load."
+  },
+  {
+    "id": "pinecone-weather-mystery",
+    "title": "Pinecone Weather Mystery",
+    "difficulty": "Easy",
+    "category": "Plant Science",
+    "themes": [
+      "plants",
+      "water"
+    ],
+    "keywords": [
+      "pinecone",
+      "moisture",
+      "scales",
+      "humidity",
+      "hygroscopic"
+    ],
+    "summary": "Measure how pinecone scales respond to dry and damp conditions.",
+    "time": {
+      "active": "30 minutes setup and 15 minutes reading",
+      "waiting": "1–2 days"
+    },
+    "supplies": "3 pinecones, ruler, bowls, water",
+    "question": "How does moisture exposure affect pinecone width?",
+    "investigating": "Pinecone scales contain layers of dead plant tissue that respond differently to water. Many pinecones close as they absorb moisture and open as they dry, without needing living muscles.",
+    "materials": [
+      "Three mature, dry, open pinecones of similar species and size (found outdoors with permission)",
+      "Ruler marked in millimeters",
+      "Three shallow bowls, water, paper towels and labels"
+    ],
+    "safety": [
+      "Choose clean cones without insects or mold. Wash hands afterward.",
+      "Never heat cones; dry them at room temperature."
+    ],
+    "independent": "Exposure condition (dry, after soaking, after air drying)",
+    "dependent": "Widest pinecone diameter (mm)",
+    "controlled": [
+      "Same cone orientation, ruler, soak duration, water temperature, and drying location."
+    ],
+    "comparison": "Each pinecone is its own initial dry comparison.",
+    "repeat": "Use three separate cones and three measurements per condition (one per cone).",
+    "procedure": [
+      "Label three naturally dry, open pinecones A, B and C.",
+      "Mark the widest point and measure each cone's diameter perpendicular to its stem with the ruler.",
+      "Submerge each cone in room-temperature water for 30 minutes; observe and then measure at the marked point.",
+      "Put the cones on paper towels in the same well-ventilated spot for 24 hours. If still damp, extend drying equally up to 48 hours.",
+      "Measure the same points again, recording the diameter in millimeters.",
+      "Compare the mean diameters before soaking, after soaking and after drying; note which scales moved."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Condition",
+          "Trial 1 (mm)",
+          "Trial 2 (mm)",
+          "Trial 3 (mm)",
+          "Mean (mm)"
+        ],
+        "rows": [
+          "Initially dry",
+          "After 30 min soaking",
+          "After re-drying"
+        ]
+      }
+    ],
+    "graph": "Bar graph: moisture condition on x-axis and mean diameter (mm) on y-axis.",
+    "questions": [
+      "Did cone width increase or decrease?",
+      "Did the scales return to their original position?",
+      "Why might opening during dry weather help release seeds?"
+    ],
+    "extension": "Observe a fourth cone over several ordinary dry-to-damp cycles.",
+    "note": "Some cones stay closed, open differently or are damaged; use mature naturally open cones."
+  },
+  {
+    "id": "rubber-band-stretch-lab",
+    "title": "Rubber Band Stretch Lab",
+    "difficulty": "Easy",
+    "category": "Forces and Motion",
+    "themes": [
+      "motion",
+      "materials"
+    ],
+    "keywords": [
+      "elasticity",
+      "extension",
+      "rubber band",
+      "force",
+      "mass",
+      "stretch"
+    ],
+    "summary": "Measure how small added masses change a rubber band's length.",
+    "time": {
+      "active": "40–50 minutes",
+      "waiting": "None"
+    },
+    "supplies": "3 matching rubber bands, ruler, paper clips, coins",
+    "question": "How does attached mass affect a rubber band's extension?",
+    "investigating": "A stretched elastic material pushes or pulls toward its original shape. More force can cause more extension until the material no longer rebounds normally. Measure extension, not sound or pitch.",
+    "materials": [
+      "Three identical new rubber bands",
+      "Ruler, paper clip hook, strong tape, stable low support",
+      "Small identical coins, lightweight paper cup and shallow tray"
+    ],
+    "safety": [
+      "Wear eye protection; do not pull or snap a rubber band by hand.",
+      "Stop if a band exceeds twice its starting length or looks worn; cup must remain close to the tray.",
+      "Use no more than 15 pennies and never attach bands to a person."
+    ],
+    "independent": "Number of added identical coins",
+    "dependent": "Extension from unloaded cup length (mm)",
+    "controlled": [
+      "Same type and nominal length of band, cup, coin type, measuring points, load dwell time and room temperature."
+    ],
+    "comparison": "Record original length with empty cup as zero extension.",
+    "repeat": "Three identical fresh bands, one trial per band at every load.",
+    "procedure": [
+      "Hang the first band securely from the low support and attach the empty cup.",
+      "Measure its length with only the cup attached and write this baseline.",
+      "Add five coins, wait 10 seconds and measure the new length. Subtract the baseline to find extension.",
+      "Repeat with 10 then 15 total coins, stopping early if the safety limit is reached. Remove the coins gently.",
+      "Repeat the entire sequence with two fresh matching bands; record stopped trials separately.",
+      "Average each load condition using valid trials and compare how extension changes."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Added coins",
+          "Trial 1 (mm)",
+          "Trial 2 (mm)",
+          "Trial 3 (mm)",
+          "Mean (mm)"
+        ],
+        "rows": [
+          "0",
+          "5",
+          "10",
+          "15"
+        ]
+      }
+    ],
+    "graph": "Line graph: added coins on x-axis, mean extension (mm) on y-axis.",
+    "questions": [
+      "Does extension increase steadily or unevenly?",
+      "Did bands recover after unloading?",
+      "Why is this not a sound investigation?"
+    ],
+    "extension": "Compare the extension curves of two safe band sizes under the same loads.",
+    "note": "Coins provide a mass proxy for downward gravitational force. Do not use the data to infer unlimited elastic behavior."
+  },
+  {
+    "id": "sandcastle-challenge",
+    "title": "The Sandcastle Challenge",
+    "difficulty": "Easy",
+    "category": "Earth Science / Materials Science",
+    "themes": [
+      "earth",
+      "materials"
+    ],
+    "keywords": [
+      "sand",
+      "castle",
+      "wet sand",
+      "cohesion",
+      "compression",
+      "load"
+    ],
+    "summary": "Build identical sand towers with different water amounts and compare how much lightweight load they can hold.",
+    "time": {
+      "active": "60–90 minutes",
+      "waiting": "None"
+    },
+    "supplies": "Clean play sand, measuring cups, mold, water, coins, tray",
+    "question": "How does the amount of water affect the strength of compacted sand?",
+    "investigating": "A little water can form bridges between grains and help them cling together. Too much water can change how the grains pack. This test measures how a small sand model supports a load.",
+    "materials": [
+      "About 2 L of clean play sand",
+      "Measuring cup and teaspoon, water",
+      "One small 100 mL cup as a mold",
+      "Three shallow trays, a small flat cardboard cap, 20 identical coins"
+    ],
+    "safety": [
+      "Use clean damp or coarse play sand; avoid creating dust or blowing it.",
+      "Test on a tray at floor or table level; use at most 20 small coins.",
+      "Wash hands and clean spills."
+    ],
+    "independent": "Water mixed into each 100 mL batch of sand (mL)",
+    "dependent": "Largest number of coins supported for 5 seconds (coins)",
+    "controlled": [
+      "Same sand, mold, sand volume, packing strokes, cap, waiting time and coins."
+    ],
+    "comparison": "Dry sand (0 mL) is the comparison.",
+    "repeat": "Three fresh models per water amount.",
+    "procedure": [
+      "Measure 100 mL of the same dry sand into a bowl; add 0, 5 or 10 mL water and mix evenly.",
+      "Spoon mixture into the same mold in three layers, press each layer three times with the same spoon.",
+      "Invert mold onto a shallow tray; if the structure cannot stand, record 0.",
+      "Set the same lightweight flat cap on top. Add one coin at a time, waiting five seconds after each.",
+      "Record the largest number held for five seconds before collapse or the 20-coin cap.",
+      "Build a fresh tower for each of three trials per water amount and calculate means."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Water added (mL)",
+          "Trial 1 (coins)",
+          "Trial 2 (coins)",
+          "Trial 3 (coins)",
+          "Mean (coins)"
+        ],
+        "rows": [
+          "0",
+          "5",
+          "10"
+        ]
+      }
+    ],
+    "graph": "Line graph: water added (mL) on x-axis and mean supported coins on y-axis.",
+    "questions": [
+      "Which mixture held the greatest load?",
+      "What might happen with even more water?",
+      "Did all towers have the same height?"
+    ],
+    "extension": "Try a different grain size with the water amount fixed.",
+    "note": "This is a small-model strength comparison, not evidence that natural beaches can support buildings."
+  },
+  {
+    "id": "celery-color-lab",
+    "title": "Celery Color Lab",
+    "difficulty": "Easy",
+    "category": "Plant Biology",
+    "themes": [
+      "plants",
+      "biology",
+      "water"
+    ],
+    "keywords": [
+      "celery",
+      "xylem",
+      "plant transport",
+      "vascular",
+      "colored water",
+      "time"
+    ],
+    "summary": "Trace how far colored water travels through celery stalks at different times.",
+    "time": {
+      "active": "30 minutes setup; 20–30 minutes observations",
+      "waiting": "4 hours"
+    },
+    "supplies": "Celery stalks, food coloring, cups, ruler",
+    "question": "How does elapsed time affect the distance colored water travels through celery's xylem?",
+    "investigating": "Xylem tubes carry water through plant stems. Water movement can be driven by evaporation from leaves and cohesion between water molecules. Colored water can reveal part of the pathway.",
+    "materials": [
+      "Nine similar celery stalk sections about 15 cm long, with comparable leaf area",
+      "Nine cups, 50 mL water per cup, same food coloring",
+      "Ruler, labels, timer and paper towels",
+      "Adult-operated knife and cutting board"
+    ],
+    "safety": [
+      "An adult must prepare and slice stalks.",
+      "Do not taste colored water or experimental celery; protect clothing from stains."
+    ],
+    "independent": "Time immersed in colored water (minutes)",
+    "dependent": "Farthest visible colored xylem above the waterline (mm)",
+    "controlled": [
+      "Same stalk variety, stalk length and leaf area, water level, dye concentration, room light and temperature."
+    ],
+    "comparison": "Use one set removed immediately as the comparison.",
+    "repeat": "Use three independently prepared celery stalks for each of three time points (0, 120, 240 minutes).",
+    "procedure": [
+      "Label three cups for each time: 0, 120, 240 minutes. Fill each with 50 mL from one evenly mixed colored-water batch.",
+      "Have an adult trim nine similar stalks and mark the waterline 2 cm from each cut bottom.",
+      "Stand one stalk in each cup at equal depth and start the timer.",
+      "For time 0, immediately remove three stalks, blot dry, and ask an adult to split or cut the stalk along its length.",
+      "Measure the farthest clearly colored xylem from the marked waterline; use 0 if none is visible above it.",
+      "Repeat at 120 and 240 minutes with the other stalks. Observe cross-sections and label the colored bundles in a sketch.",
+      "Calculate the mean distance for each time point."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Time (minutes)",
+          "Trial 1 (mm)",
+          "Trial 2 (mm)",
+          "Trial 3 (mm)",
+          "Mean (mm)"
+        ],
+        "rows": [
+          "0",
+          "120",
+          "240"
+        ]
+      }
+    ],
+    "graph": "Line graph: time (minutes) on x-axis and mean visible dye distance (mm) on y-axis.",
+    "questions": [
+      "Where did the colored water appear?",
+      "How did distance change with time?",
+      "Why are similar stalks needed?"
+    ],
+    "extension": "Compare similar stalks with and without leaves over one fixed time.",
+    "note": "This dye method shows a pathway but not exact water speed; the visible color may lag water movement."
+  },
+  {
+    "id": "homemade-salad-dressing-lab",
+    "title": "Homemade Salad Dressing Lab",
+    "difficulty": "Easy",
+    "category": "Food Science / Chemistry",
+    "themes": [
+      "chemistry",
+      "biology"
+    ],
+    "keywords": [
+      "emulsion",
+      "oil",
+      "vinegar",
+      "mustard",
+      "emulsifier",
+      "separation"
+    ],
+    "summary": "Compare which common food-safe emulsifier keeps an oil-and-vinegar mixture cloudy longest.",
+    "time": {
+      "active": "45–60 minutes",
+      "waiting": "Up to 10 minutes per trial"
+    },
+    "supplies": "Oil, vinegar, mustard, honey, jars",
+    "question": "Which food-safe emulsifier keeps oil and vinegar mixed for the longest time?",
+    "investigating": "Oil and water-rich vinegar normally separate because their molecules interact differently. Some food ingredients can help stabilize droplets or thicken a mixture, delaying visible separation.",
+    "materials": [
+      "Vegetable oil and vinegar (about 90 mL each)",
+      "Mustard and mayonnaise (small amounts)",
+      "Three clear small reused jars with lids, teaspoons and timer",
+      "Labels and paper towels"
+    ],
+    "safety": [
+      "Do not consume any experimental mixture.",
+      "Check food allergies, use small room-temperature amounts; do not shake a sealed heated mixture.",
+      "Wipe slippery oil spills immediately."
+    ],
+    "independent": "Added ingredient (none, mustard, mayonnaise)",
+    "dependent": "Time to first clear continuous oil layer at least 2 mm deep (seconds)",
+    "controlled": [
+      "Same jar size, oil and vinegar volumes, ingredient volume, shaking time/pace, temperature and 600 s cutoff."
+    ],
+    "comparison": "Oil and vinegar with no added ingredient.",
+    "repeat": "Three freshly prepared trials for each condition.",
+    "procedure": [
+      "Prepare three jars with 10 mL oil and 10 mL vinegar each.",
+      "Add no ingredient to jar A, 1 mL mustard to B, and 1 mL mayonnaise to C.",
+      "Close each lid at room temperature and shake with 20 equal strokes in ten seconds.",
+      "Place immediately on level surface and start the timer. Watch without moving the jar.",
+      "Record the seconds until a continuous clear upper oil layer reaches 2 mm. If it has not separated at 600 seconds, record ≥600 s.",
+      "Wash and dry the jars; repeat with fresh mixture twice, keeping timing the same.",
+      "Compare averages of completed trials and report any cutoff values clearly."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Ingredient",
+          "Trial 1 (s)",
+          "Trial 2 (s)",
+          "Trial 3 (s)",
+          "Mean (s)"
+        ],
+        "rows": [
+          "None",
+          "Mustard",
+          "Mayonnaise"
+        ]
+      }
+    ],
+    "graph": "Bar graph: ingredient on x-axis and mean separation time (s) on y-axis; annotate ≥600 s.",
+    "questions": [
+      "Which mixture stayed mixed longest?",
+      "What did the comparison jar show?",
+      "How could jar size affect the reading?"
+    ],
+    "extension": "Try different amounts of one ingredient.",
+    "note": "Mustard and mayonnaise differ in emulsifiers, thickness and other ingredients; the test compares whole foods, not one pure chemical."
+  },
+  {
+    "id": "orange-juice-challenge",
+    "title": "The Orange Juice Challenge",
+    "difficulty": "Easy",
+    "category": "Food Science",
+    "themes": [
+      "biology",
+      "materials"
+    ],
+    "keywords": [
+      "orange",
+      "juice",
+      "fruit",
+      "mass",
+      "yield",
+      "juicer"
+    ],
+    "summary": "Compare how much juice different orange varieties produce per gram of whole fruit.",
+    "time": {
+      "active": "45–60 minutes",
+      "waiting": "None"
+    },
+    "supplies": "6–9 oranges, manual juicer, kitchen scale, measuring cup",
+    "question": "Which orange variety produces the most juice per gram of whole fruit?",
+    "investigating": "Orange varieties differ in peel thickness, pulp, water content and ripeness. Dividing juice volume by fruit mass allows comparison among oranges of different sizes.",
+    "materials": [
+      "Three oranges each of three varieties (or two clearly labeled varieties; borrow a few samples if needed)",
+      "Borrowed kitchen scale in grams",
+      "Manual juicer, clear measuring cup graduated in mL, bowls",
+      "Adult-operated knife, cutting board, labels"
+    ],
+    "safety": [
+      "Do not drink experimental juice; avoid citrus if allergic.",
+      "An adult cuts the oranges; wash hands and clean spills."
+    ],
+    "independent": "Orange variety",
+    "dependent": "Juice yield (mL per g of whole orange)",
+    "controlled": [
+      "Similar ripeness, same juicer, pressing method, pressing duration, juice collection and measuring tools."
+    ],
+    "comparison": "Compare the varieties to each other.",
+    "repeat": "Three independent oranges per variety.",
+    "procedure": [
+      "Label each orange with its variety and sample number.",
+      "Weigh the whole washed and dried orange in grams, recording mass.",
+      "Ask an adult to cut each orange in half. Press the halves in the same juicer for the same duration (for example 30 seconds total).",
+      "Pour free liquid juice through the same coarse strainer and record volume in mL.",
+      "Divide juice volume by original whole-fruit mass to find mL/g.",
+      "Rinse and dry the juicer before the next fruit. Repeat with three oranges of each variety.",
+      "Find the mean juice yield per variety."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Variety",
+          "Trial 1 (mL/g)",
+          "Trial 2 (mL/g)",
+          "Trial 3 (mL/g)",
+          "Mean (mL/g)"
+        ],
+        "rows": [
+          "Variety A",
+          "Variety B",
+          "Variety C (if used)"
+        ]
+      }
+    ],
+    "graph": "Bar graph: orange variety on x-axis and mean juice yield (mL/g) on y-axis.",
+    "questions": [
+      "Which variety gave the highest yield per gram?",
+      "Did the biggest orange give the highest proportional yield?",
+      "How might ripeness affect results?"
+    ],
+    "extension": "Compare three oranges of one variety at two ripeness stages without eating them.",
+    "note": "Variety may be mixed with age, growing conditions and ripeness; the results describe the tested fruit."
+  },
+  {
+    "id": "settling-soil-showdown",
+    "title": "Settling Soil Showdown",
+    "difficulty": "Easy",
+    "category": "Earth Science",
+    "themes": [
+      "earth",
+      "water"
+    ],
+    "keywords": [
+      "sediment",
+      "particle size",
+      "settling",
+      "soil",
+      "layers",
+      "turbidity"
+    ],
+    "summary": "Observe and time how coarse and fine soil particles settle in identical jars of water.",
+    "time": {
+      "active": "45–60 minutes setup and readings",
+      "waiting": "Up to 24 hours"
+    },
+    "supplies": "Sand, silt-rich soil, teacher-approved soil, clear jars, water",
+    "question": "How does soil particle size affect settling time in water?",
+    "investigating": "Gravity draws sediment downward through water. Larger, denser grains often settle faster than fine particles. This project observes settling after disturbance rather than drainage through a filter.",
+    "materials": [
+      "Three teacher-approved clean soil or sediment samples, e.g. coarse sand, fine sand and silt-rich soil",
+      "Nine clear recycled jars, water, 1 teaspoon measure",
+      "Labels, ruler, timer and printed black stripe"
+    ],
+    "safety": [
+      "Do not collect contaminated soil or make dust; keep samples moist.",
+      "Wash hands after handling soil; do not drink jar water.",
+      "Do not shake glass jars vigorously; use plastic if possible."
+    ],
+    "independent": "Dry sediment grade (coarse sand, fine sand, silt-rich soil)",
+    "dependent": "Time for upper 5 cm of water to become clear enough to see a black stripe (seconds)",
+    "controlled": [
+      "Same jar, water volume, sediment volume, gentle stirring strokes, lighting, threshold and observation location."
+    ],
+    "comparison": "Coarse sand compared with fine sand and silt-rich soil.",
+    "repeat": "Three fresh jars per grade.",
+    "procedure": [
+      "Set identical clear jars on a tray and fill each with 150 mL water. Mark a line 5 cm from the top of the liquid.",
+      "Add one level teaspoon of one sediment type to each of three jars; repeat for the other two types.",
+      "Stir a jar for exactly 10 seconds, then leave it still and start the timer.",
+      "Place a black stripe behind the upper 5 cm water band. Record when the stripe becomes clearly visible through that band.",
+      "Observe every 10 seconds at first and then every minute; stop timing at 10 minutes if still cloudy and record ≥600 s. Inspect later and record qualitative layers separately.",
+      "Repeat for all nine jars and compare mean times for completed trials. Mark censored readings separately."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Sediment type",
+          "Trial 1 (s)",
+          "Trial 2 (s)",
+          "Trial 3 (s)",
+          "Mean (s)"
+        ],
+        "rows": [
+          "Coarse sand",
+          "Fine sand",
+          "Silt-rich soil"
+        ]
+      }
+    ],
+    "graph": "Bar graph: sediment type on x-axis; mean settling time (s) on y-axis. Mark any ≥600 s values.",
+    "questions": [
+      "Which samples cleared fastest?",
+      "What did the bottom layers look like?",
+      "Why is this not a soil drainage test?"
+    ],
+    "extension": "Measure sediment depth after 24 hours for each sample.",
+    "note": "Mixed soils differ in particle density, organic matter and shape as well as size; visual clarity is a proxy."
+  },
+  {
+    "id": "the-tipping-point",
+    "title": "The Tipping Point",
+    "difficulty": "Easy",
+    "category": "Physics / Engineering",
+    "themes": [
+      "motion",
+      "engineering"
+    ],
+    "keywords": [
+      "stability",
+      "base width",
+      "balance",
+      "tip",
+      "center of mass",
+      "incline"
+    ],
+    "summary": "Compare the angle at which equivalent models with different base widths tip over.",
+    "time": {
+      "active": "45–60 minutes",
+      "waiting": "None"
+    },
+    "supplies": "Recycled cardboard, matching containers, tape, board, protractor",
+    "question": "How does base width affect the stability of a model container?",
+    "investigating": "A model tips when the line of action of gravity no longer passes through its supporting base. Widening the base can make the model more resistant to tipping.",
+    "materials": [
+      "Three matching small empty cartons with similar height and mass",
+      "Recycled cardboard for 4, 6 and 8 cm centered base plates",
+      "Tape, ruler, borrowed protractor, stiff board",
+      "Low catch tray and small stack of books"
+    ],
+    "safety": [
+      "Use empty lightweight containers, never glass or heavy weights.",
+      "Raise the board slowly with a spotter; keep fingers out of its hinge and side."
+    ],
+    "independent": "Base width in direction of tilt (cm)",
+    "dependent": "Inclination angle at first tipping (degrees)",
+    "controlled": [
+      "Same container height, ballast if needed, centered base, base length perpendicular to tilt, mass as close as possible, surface and raising speed."
+    ],
+    "comparison": "Compare 4 cm, 6 cm and 8 cm widths.",
+    "repeat": "Three trials per model; alternate models after each trial.",
+    "procedure": [
+      "Cut three base plates 4, 6 and 8 cm wide, all the same length. Fix one identical lightweight carton centrally on each plate.",
+      "Keep all cartons upright and similarly weighted. Use identical light tape amounts; do not add loose materials.",
+      "Place an adjustable board on a low tray. Mark one starting location and place a thin nonslip strip so the base does not slide.",
+      "Set the first model on the board with base width running uphill/downhill. Slowly raise the board one end.",
+      "As the model begins to tip, stop and measure the angle between board and horizontal with a protractor. If the model slides before tipping, mark that trial invalid and correct the shared surface.",
+      "Lower the board, reset, and repeat for all three widths in three rounds. Average each angle."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Base width (cm)",
+          "Trial 1 (°)",
+          "Trial 2 (°)",
+          "Trial 3 (°)",
+          "Mean (°)"
+        ],
+        "rows": [
+          "4",
+          "6",
+          "8"
+        ]
+      }
+    ],
+    "graph": "Line graph: base width (cm) on x-axis and mean tipping angle (°) on y-axis.",
+    "questions": [
+      "Which model stayed upright at the steepest angle?",
+      "How did sliding interfere with a fair test?",
+      "How does base size help real objects stay stable?"
+    ],
+    "extension": "Keep one base width fixed and compare different heights.",
+    "note": "Base plates may slightly change total mass and center of mass; use thin matching cardboard and note differences."
+  },
+  {
+    "id": "sand-mountain-mystery",
+    "title": "Sand Mountain Mystery",
+    "difficulty": "Easy",
+    "category": "Geology / Physics",
+    "themes": [
+      "earth",
+      "motion"
+    ],
+    "keywords": [
+      "angle of repose",
+      "grains",
+      "sand",
+      "pile",
+      "slope",
+      "granules"
+    ],
+    "summary": "Build small piles of dry granular materials and compare their stable slope angles.",
+    "time": {
+      "active": "45 minutes",
+      "waiting": "None"
+    },
+    "supplies": "Clean coarse and fine sand or gravel, paper funnel, ruler, tray",
+    "question": "How does grain size affect the angle of repose of a dry granular material?",
+    "investigating": "Granules form a pile until grains roll or slide down the slope. The stable slope depends on grain size, shape, friction, dryness and packing.",
+    "materials": [
+      "Three teacher-approved clean dry, low-dust granular samples with distinct grain sizes (fine sand, coarse sand, small gravel)",
+      "One wide-opening paper funnel or cup",
+      "Measuring cup, ruler, tray, protractor, paper"
+    ],
+    "safety": [
+      "Do not generate or inhale dust. Avoid very fine powders.",
+      "Pour slowly from low height on a tray; keep small grains out of mouths and wash hands."
+    ],
+    "independent": "Granular material grain-size grade",
+    "dependent": "Mean pile slope angle (degrees)",
+    "controlled": [
+      "Same 100 mL volume, pouring height, opening, tray, dry conditions and measurement method."
+    ],
+    "comparison": "Compare the three grain-size grades under one pouring method.",
+    "repeat": "Three new piles per material.",
+    "procedure": [
+      "Place a tray on a level surface and set a wide-opening funnel 5 cm above the tray.",
+      "Measure 100 mL of the first granular sample. Pour slowly into the funnel without shaking it, keeping the opening centered.",
+      "Measure pile height and base radius along two perpendicular directions; average the two radii.",
+      "Use a protractor against the pile profile to measure two sides of its slope without disturbing it; average the angles. If needed, calculate angle from height and average radius with teacher assistance.",
+      "Clear the tray; repeat twice with the sample and three times with each other material.",
+      "Find the mean slope angle per grain-size group."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Grain grade",
+          "Trial 1 (°)",
+          "Trial 2 (°)",
+          "Trial 3 (°)",
+          "Mean (°)"
+        ],
+        "rows": [
+          "Fine sand",
+          "Coarse sand",
+          "Small gravel"
+        ]
+      }
+    ],
+    "graph": "Bar graph: grain-size grade on x-axis and mean angle of repose (°) on y-axis.",
+    "questions": [
+      "Which material made the steepest pile?",
+      "How did particle shape affect results?",
+      "Was pile height always linked to slope?"
+    ],
+    "extension": "Test the same sample at two controlled pouring heights.",
+    "note": "Particle shape and friction may differ between materials; the investigation compares samples rather than grain size alone unless sorted from one source."
+  },
+  {
+    "id": "shopping-bag-challenge",
+    "title": "Shopping Bag Challenge",
+    "difficulty": "Easy",
+    "category": "Engineering / Materials Science",
+    "themes": [
+      "engineering",
+      "materials"
+    ],
+    "keywords": [
+      "paper bag",
+      "handle",
+      "reinforcement",
+      "attachment",
+      "load",
+      "tear"
+    ],
+    "summary": "Measure how reinforced and unreinforced handle attachments affect paper bag capacity.",
+    "time": {
+      "active": "45–60 minutes",
+      "waiting": "None"
+    },
+    "supplies": "Recycled paper bags or identical paper, string, tape, coins",
+    "question": "Which handle attachment allows an otherwise identical bag to hold the greatest small load?",
+    "investigating": "The load transfers through each handle attachment into the bag. Reinforcing the connection may spread force across a wider area instead of concentrating it at one weak point.",
+    "materials": [
+      "Nine identical handmade or reused paper bags",
+      "Equal lengths of string for each handle, tape, equal size cardboard reinforcement tabs",
+      "Up to 20 identical coins, ruler, low catch tray"
+    ],
+    "safety": [
+      "Keep bag within 3 cm of tray; never lift over a person.",
+      "Use only lightweight coins; stop at 20 coins. Adult helps with hole punching."
+    ],
+    "independent": "Handle attachment design",
+    "dependent": "Largest number of coins held for 5 seconds (coins)",
+    "controlled": [
+      "Same bag size and material, handle length, attachment position, coin type, lift height and test time."
+    ],
+    "comparison": "Single tape strip attachment as comparison; compare with doubled tape and cardboard tab.",
+    "repeat": "Three fresh bags per design.",
+    "procedure": [
+      "Prepare nine identical bags and two equal-length string handles for each.",
+      "Attach handles to three bags using one tape strip per handle end; use doubled tape for three bags, and one tape strip plus a cardboard tab spread over each end for three.",
+      "Place one bag just above a tray and add one coin at a time, holding bag up by both handles for five seconds per load.",
+      "Record the largest number supported without a handle beginning to detach or the paper tearing. Stop at twenty coins.",
+      "Repeat three times for each design with fresh bags; note what failed first.",
+      "Calculate mean supported coins for each design."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Handle design",
+          "Trial 1 (coins)",
+          "Trial 2 (coins)",
+          "Trial 3 (coins)",
+          "Mean (coins)"
+        ],
+        "rows": [
+          "Single tape",
+          "Double tape",
+          "Cardboard tab"
+        ]
+      }
+    ],
+    "graph": "Bar graph: attachment design vs. mean supported coins.",
+    "questions": [
+      "Which design held most?",
+      "Where did the bags fail?",
+      "How might spreading the load affect strength?"
+    ],
+    "extension": "Compare attachment location with one design.",
+    "note": "If all bags hold twenty coins, report ≥20 and do not exceed the limit."
+  },
+  {
+    "id": "paper-funnel-challenge",
+    "title": "Paper Funnel Challenge",
+    "difficulty": "Easy",
+    "category": "Physics / Engineering",
+    "themes": [
+      "motion",
+      "engineering"
+    ],
+    "keywords": [
+      "funnel",
+      "rice",
+      "opening",
+      "flow rate",
+      "granular",
+      "diameter"
+    ],
+    "summary": "Measure how funnel opening diameter changes the time for equal amounts of rice to pass through.",
+    "time": {
+      "active": "45–60 minutes",
+      "waiting": "None"
+    },
+    "supplies": "Paper, tape, ruler, dry rice, measuring cup, timer",
+    "question": "How does funnel-opening diameter affect dry-rice flow rate?",
+    "investigating": "Dry rice behaves as a granular material. A narrower opening may limit the number of grains that can pass at once or cause grains to jam. Larger openings can allow more flow, but not necessarily in direct proportion to diameter.",
+    "materials": [
+      "Three same-size cardstock circles or sheets",
+      "Tape, ruler, scissors (adult assist)",
+      "150 g dry rice, borrowed kitchen scale or fixed measuring cup",
+      "Collection bowl and timer"
+    ],
+    "safety": [
+      "Keep dry rice out of mouths; do not reuse as food after testing.",
+      "Pour close to a bowl and sweep up spills to avoid slipping."
+    ],
+    "independent": "Funnel opening diameter (mm)",
+    "dependent": "Time for 50 g rice to flow through (seconds)",
+    "controlled": [
+      "Same funnel cone shape and material, rice mass, pour method, fill height and angle."
+    ],
+    "comparison": "Compare 10 mm, 15 mm and 20 mm openings.",
+    "repeat": "Three trials per opening.",
+    "procedure": [
+      "Roll three identical paper funnels and tape them; trim each tip to make openings of 10, 15 and 20 mm, checking the diameter.",
+      "Stand the first funnel above a bowl, holding the outlet shut with a card.",
+      "Measure 50 g of rice and pour it into the funnel. Remove card and start the stopwatch at the same moment.",
+      "Stop timing when the last rice grain falls. If it jams, do not shake; note the jam and stop at 60 seconds.",
+      "Repeat three times per opening, collecting and reusing rice only for the experiment.",
+      "Compute the mean time of completed trials and estimate flow rate as 50 g divided by time. Report jams separately."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Outlet diameter (mm)",
+          "Trial 1 (s)",
+          "Trial 2 (s)",
+          "Trial 3 (s)",
+          "Mean (s)"
+        ],
+        "rows": [
+          "10",
+          "15",
+          "20"
+        ]
+      }
+    ],
+    "graph": "Line graph: outlet diameter (mm) vs. mean flow time (s). Annotate jams separately.",
+    "questions": [
+      "Which funnel passed rice fastest?",
+      "Did smaller openings jam?",
+      "How would larger grains affect the test?"
+    ],
+    "extension": "Compare two grain sizes with one funnel opening.",
+    "note": "A jam is meaningful, not an exact flow time. Do not count it as a completed trial."
+  },
+  {
+    "id": "knot-strength-challenge",
+    "title": "The Knot Strength Challenge",
+    "difficulty": "Easy",
+    "category": "Materials Science / Engineering",
+    "themes": [
+      "materials",
+      "engineering"
+    ],
+    "keywords": [
+      "knot",
+      "cord",
+      "slipping",
+      "tension",
+      "friction",
+      "slip"
+    ],
+    "summary": "Test which simple cord knot resists slipping when gentle loads are increased.",
+    "time": {
+      "active": "45–60 minutes",
+      "waiting": "None"
+    },
+    "supplies": "Matching cord, paper cup, ruler, coins, tray",
+    "question": "Which simple knot resists slipping most effectively with identical cord?",
+    "investigating": "Friction and the way strands cross can affect how much a knot slips under a small load. This is a comparison of slippage, not a safety test for climbing or lifting objects.",
+    "materials": [
+      "Identical pieces of smooth craft cord, 30 cm each",
+      "Ruler, marker, small lightweight cup, tape",
+      "20 identical coins, sturdy low anchor, catch tray"
+    ],
+    "safety": [
+      "Never tie cord to people or animals. No loops around any body part.",
+      "Use small loads only; position cup less than 3 cm above tray. Keep face and fingers away from tensioned strings.",
+      "Do not use results to judge climbing, rescue or load-bearing knots."
+    ],
+    "independent": "Knot type used to join two matching cords",
+    "dependent": "Added coins when first 2 mm of slip is observed (coins)",
+    "controlled": [
+      "Same cord, knot tail length, initial tightening, load, wait time, marker location and fixture."
+    ],
+    "comparison": "Compare reef/square knot, sheet bend, and overhand bend with same cord.",
+    "repeat": "Three fresh knots of each type.",
+    "procedure": [
+      "Learn each knot from a teacher-approved diagram and practice before testing. Tie together two 30 cm cords, leaving matching 4 cm tails.",
+      "Secure one end to a low fixed anchor and the other to a lightweight cup just above the catch tray.",
+      "Mark the free tails at the knot edge and photograph or record initial position.",
+      "Add one coin at a time and wait five seconds. Record the total when either mark moves at least 2 mm relative to the knot; stop at twenty coins.",
+      "If the knot fails suddenly, record the coin count and failure separately. If no slip occurs by 20 coins, report ≥20.",
+      "Repeat three fresh knots per design, tightening consistently, and compare averages of observed slip counts."
+    ],
+    "tables": [
+      {
+        "title": "Trial results",
+        "cols": [
+          "Knot type",
+          "Trial 1 (coins)",
+          "Trial 2 (coins)",
+          "Trial 3 (coins)",
+          "Mean (coins)"
+        ],
+        "rows": [
+          "Reef/square",
+          "Sheet bend",
+          "Overhand bend"
+        ]
+      }
+    ],
+    "graph": "Bar graph: knot type vs. mean coin count at first slip; annotate capped trials.",
+    "questions": [
+      "Which knot resisted slip most?",
+      "Was failure gradual or sudden?",
+      "How did consistent tying affect fairness?"
+    ],
+    "extension": "Compare different materials using one knot design within the same safety caps.",
+    "note": "Tying skill, knot geometry and friction may all affect slip. Capped trials cannot establish an actual failure load."
+  },
+  {
+    "id": "siphon-tube-diameter",
+    "title": "The Incredible Siphon",
+    "difficulty": "Medium",
+    "category": "Fluid Physics",
+    "themes": [
+      "water",
+      "motion"
+    ],
+    "keywords": [
+      "siphon",
+      "tube",
+      "diameter",
+      "water flow",
+      "gravity",
+      "transfer"
+    ],
+    "summary": "Compare the water flow through three clear tubes of different inside widths.",
+    "time": {
+      "active": "About 1–2 hours",
+      "waiting": "None"
+    },
+    "supplies": "Clear tubing, two plastic tubs, water, measuring cup, timer",
+    "question": "How does the inside diameter of a siphon tube affect the rate of water transfer?",
+    "investigating": "A full tube can carry water over the lip of a container and down to a lower outlet. Gravity and the difference in height drive the flow. A wider tube may offer less resistance, but bends and air bubbles matter too. Test equal lengths and different internal diameters.",
+    "materials": [
+      "Three clear tubes, each 60 cm long, with inside diameters around 3, 5 and 7 mm (borrow from teacher or buy short lengths)",
+      "Two reusable plastic tubs, each 1–2 L",
+      "Water, about 2 L reused between trials; a drop of optional food coloring",
+      "Measuring cup marked in mL (at least 250 mL)",
+      "Ruler and tape; two sturdy low platforms to set the same height difference",
+      "Stopwatch and shallow spill tray",
+      "Three small binder clips or clean fingers to pinch each tube shut temporarily"
+    ],
+    "safety": [
+      "Never start a siphon by sucking the tube. Fill tubes under water, close their ends, then move them.",
+      "Use clean water; do not drink it. Wipe spills immediately.",
+      "Set the tubs on low stable supports, away from electronics."
+    ],
+    "independent": "Tube inside diameter (mm): 3, 5, and 7, or three actual measured diameters",
+    "dependent": "Average water transfer rate (mL/s) during a 10-second collection",
+    "controlled": [
+      "Tube length and material",
+      "Starting source water level and outlet height (same starting vertical drop of about 20 cm)",
+      "Tube path and bends",
+      "Collection interval (10 seconds)",
+      "Water temperature"
+    ],
+    "comparison": "Compare the three tube diameters; the smallest tube is the reference.",
+    "repeat": "Three fresh runs per diameter, restoring the initial water level and filling the tube completely before every run.",
+    "procedure": [
+      "Measure and label the inside diameter of each tube; ensure lengths are equal.",
+      "Place the source tub on a stable low step, and set the collection cup under the outlet about 20 cm below the marked source water surface.",
+      "Fill the source to your tape line. Submerge the chosen tube until no bubbles remain; close the ends by pinching or clipping.",
+      "Keep one end under the source water and lower the other above the collection cup at its fixed height. Have a partner start the stopwatch as both ends open.",
+      "Collect for exactly 10 seconds, pinch the tube and read the collected volume in mL. Divide by 10 to get mL/s; record your value.",
+      "Return the water to the source, refill to the tape line and repeat twice with the same tube. Repeat for every diameter.",
+      "Average the three rates for each tube and compare the averages."
+    ],
+    "tables": [
+      {
+        "title": "Repeated measurements",
+        "cols": [
+          "Test condition",
+          "Trial 1 (mL/s)",
+          "Trial 2 (mL/s)",
+          "Trial 3 (mL/s)",
+          "Average (mL/s)"
+        ],
+        "rows": [
+          "3 mm",
+          "5 mm",
+          "7 mm"
+        ]
+      }
+    ],
+    "graph": "Line graph: measured inside diameter (mm) on the horizontal axis; mean transfer rate (mL/s) on the vertical axis.",
+    "questions": [
+      "Which tube moved the most water each second?",
+      "Did each increase in diameter raise the flow by the same amount?",
+      "How could bubbles or kinks affect your result?",
+      "How did resetting the water level make the test fair?"
+    ],
+    "extension": "Use just one tube and compare two different outlet heights.",
+    "note": "The volume of each tub should be large enough so its surface level changes very little in 10 seconds. Record actual measured tube diameters if they differ from the examples."
+  },
+  {
+    "id": "pulley-supporting-rope",
+    "title": "Homemade Pulley System",
+    "difficulty": "Medium",
+    "category": "Mechanical Engineering",
+    "themes": [
+      "engineering",
+      "motion"
+    ],
+    "keywords": [
+      "pulley",
+      "mechanical advantage",
+      "force",
+      "rope",
+      "spring scale"
+    ],
+    "summary": "Build simple pulley arrangements and measure the pulling force needed to lift the same load.",
+    "time": {
+      "active": "About 2 hours",
+      "waiting": "None"
+    },
+    "supplies": "Borrowed pulleys and spring scale, cord, small water bottle, low support",
+    "question": "How does the number of rope sections supporting a movable load affect the force needed to lift it?",
+    "investigating": "A pulley changes the direction of a rope; a movable pulley can spread the load over several supporting rope sections. More sections can reduce pulling force, but the rope must move farther. Real pulleys also have friction.",
+    "materials": [
+      "One fixed and one movable classroom pulley, with teacher-approved low support and secure anchor",
+      "2 m smooth cord that fits the pulley groove",
+      "One 200 mL plastic bottle filled with water and capped (about 200–250 g)",
+      "Borrowed calibrated spring scale (0–5 N or similar)",
+      "Ruler, tape, and a catch tray",
+      "Paper, pencil and a helper"
+    ],
+    "safety": [
+      "Have an adult secure the support and attach each pulley. Do not mount above your head.",
+      "Only raise the bottle 5–10 cm above a tray. Keep hands clear of wheels and ropes.",
+      "Never attach ropes or pulleys to a person or animal."
+    ],
+    "independent": "Number of supporting rope sections: 1 (direct lift), 1 (fixed pulley), or 2 (movable pulley)",
+    "dependent": "Pulling force (N) needed for a steady slow lift through 5 cm",
+    "controlled": [
+      "Same filled bottle",
+      "Same rope type and pulley surfaces when applicable",
+      "Same 5 cm lift, slow steady speed and scale",
+      "Same starting height and anchor"
+    ],
+    "comparison": "Direct lift is the control. A fixed pulley changes direction but still has one supporting section; the movable pulley has two.",
+    "repeat": "Three independent steady lifts for each arrangement, returning the load to the starting mark.",
+    "procedure": [
+      "Check that the spring scale reads zero with no load. Weigh the bottle with the scale and note its weight in newtons.",
+      "Mark start and finish heights 5 cm apart. Lift directly with the scale and record the steady reading while the bottle moves evenly between marks.",
+      "With adult help, run the cord over a fixed pulley, attach its end to the bottle, and pull the free end using the scale. Record the steady reading.",
+      "With adult help, tie one cord end to the support, loop the rope under a movable pulley attached to the bottle, and pull the free end upward with the scale. Count the two upward rope sections supporting the movable pulley.",
+      "For each arrangement lower the bottle after every trial and complete three lifts. Use the same bottle; note the movable pulley weight separately if known.",
+      "Compute the mean force for each setup. Optionally measure how far your pulling hand travels for a 5 cm bottle rise."
+    ],
+    "tables": [
+      {
+        "title": "Repeated measurements",
+        "cols": [
+          "Test condition",
+          "Trial 1 (N)",
+          "Trial 2 (N)",
+          "Trial 3 (N)",
+          "Average (N)"
+        ],
+        "rows": [
+          "Direct lift: 1 section",
+          "Fixed pulley: 1 section",
+          "Movable pulley: 2 sections"
+        ]
+      }
+    ],
+    "graph": "Bar graph: arrangement on the horizontal axis and mean pulling force (N) on the vertical axis.",
+    "questions": [
+      "How does the fixed pulley compare with direct lifting?",
+      "What happened when there were two supporting sections?",
+      "Why might your numbers differ from ideal mechanical advantage?",
+      "Why does pulling less force not mean doing less ideal work?"
+    ],
+    "extension": "Measure rope travel (cm) versus load travel (cm) for each setup.",
+    "note": "A movable pulley itself has weight. Real friction and pulley mass affect the results, so state them as possible limitations; do not claim the expected force reduction before measuring."
+  },
+  {
+    "id": "natural-dye-washfastness",
+    "title": "Natural Fabric Dye Lab",
+    "difficulty": "Medium",
+    "category": "Chemistry / Materials Science",
+    "themes": [
+      "chemistry",
+      "materials"
+    ],
+    "keywords": [
+      "natural dye",
+      "fabric",
+      "turmeric",
+      "beetroot",
+      "onion skins",
+      "wash"
+    ],
+    "summary": "Dye identical cotton squares using three kitchen dyes and compare how much color survives a wash.",
+    "time": {
+      "active": "About 2 hours",
+      "waiting": "Dry overnight before and after washing"
+    },
+    "supplies": "Cotton scraps, turmeric, beetroot, onion skins, soap, water",
+    "question": "Which natural dye gives the most wash-resistant color on identical cotton samples?",
+    "investigating": "Plant materials contain colored compounds that can stick to fabric. Some wash out more readily than others. Equal-sized cotton samples and equal wash conditions let you compare the fraction of the original color that remains.",
+    "materials": [
+      "Nine equal squares of white cotton cloth (5 × 5 cm) plus one plain reference scrap",
+      "About 2 teaspoons turmeric, 2 tablespoons grated beetroot and 2 tablespoons chopped dry onion skin",
+      "Three clear cups or jars, each holding 250 mL, plus small washable bowls",
+      "Water, mild dish soap, measuring cup, spoons, strainer",
+      "Ruler, markers, tray, optional phone for consistent photos",
+      "Adult-prepared warm water (about 40 °C), if needed"
+    ],
+    "safety": [
+      "Adult handles warm water and prepares chopped beetroot. Wear an apron; dye can stain.",
+      "Use food-safe ingredients but do not consume any samples; avoid skin contact if allergic.",
+      "Wash hands and clean spills after the experiment."
+    ],
+    "independent": "Dye source: turmeric, beetroot or onion skins",
+    "dependent": "Color retention (%) = after-wash darkness score ÷ original dry darkness score × 100, using a 0–5 visual scale",
+    "controlled": [
+      "Same white cotton fabric and square size",
+      "Equal dye bath volume (150 mL), dyeing time (30 min) and temperature",
+      "Same soap dose, water volume and wash time",
+      "Same lighting and dry fabric condition for scoring"
+    ],
+    "comparison": "Compare all three dyes; one plain cotton reference helps define zero color.",
+    "repeat": "Three separate cotton squares per dye; use fresh equal-volume wash solution for each sample.",
+    "procedure": [
+      "Wash and rinse all cotton squares first to remove residue. Let dry and label them by dye and trial.",
+      "Put each dye ingredient in a separate cup of 150 mL warm water prepared by an adult. Stir and steep for 10 minutes, then strain. Let the baths reach the same safe temperature.",
+      "Soak three cotton squares in each dye for 30 minutes, turning them at the same intervals. Rinse each in equal volumes of clean water and air dry overnight.",
+      "Under the same lighting on white paper, score each dry square from 0 = no visible color to 5 = very strong color. Use the same scorer and scoring reference throughout. Photograph if possible.",
+      "Wash one square in 100 mL water with 1 drop of soap for 60 seconds, moving it gently 20 times. Rinse in 100 mL clean water. Repeat using fresh wash water for each square.",
+      "Dry all squares overnight. Score dry color again under the same light. Divide after-wash score by before-wash score and multiply by 100. If before score was 0 record N/A rather than dividing by 0.",
+      "Average retention percentages for each dye; report N/A trials separately."
+    ],
+    "tables": [
+      {
+        "title": "Repeated measurements",
+        "cols": [
+          "Test condition",
+          "Trial 1 (% retention)",
+          "Trial 2 (% retention)",
+          "Trial 3 (% retention)",
+          "Average (% retention)"
+        ],
+        "rows": [
+          "Turmeric",
+          "Beetroot",
+          "Onion skins"
+        ]
+      }
+    ],
+    "graph": "Bar graph: dye source on x-axis and mean percent color retention on y-axis.",
+    "questions": [
+      "Which dye kept the greatest fraction of its original color?",
+      "Was the darkest original color also the most wash-resistant?",
+      "How could scoring by eye introduce bias?",
+      "What did you do to keep washing fair?"
+    ],
+    "extension": "Test the strongest dye on a different fabric type (keep the same dye bath and wash).",
+    "note": "The scale is a rough visual comparison, not a chemical concentration measurement. Different-colored pigments may look equally dark yet differ in brightness or saturation."
+  },
+  {
+    "id": "homemade-glue-bond",
+    "title": "Homemade Glue Challenge",
+    "difficulty": "Medium",
+    "category": "Chemistry / Materials Science",
+    "themes": [
+      "chemistry",
+      "materials",
+      "engineering"
+    ],
+    "keywords": [
+      "glue",
+      "adhesive",
+      "bond",
+      "paper",
+      "paste",
+      "load"
+    ],
+    "summary": "Make three simple flour-and-water glue mixtures and test the strength of equal-sized paper bonds.",
+    "time": {
+      "active": "About 1 hour setup + 1 hour testing",
+      "waiting": "24 hours drying"
+    },
+    "supplies": "Flour, cornstarch, water, paper strips, clips, small washers",
+    "question": "Which teacher-approved homemade glue formula produces the strongest paper bond?",
+    "investigating": "An adhesive links two surfaces together. Flour and cornstarch contain starch that can form a paste with water; changing the formula may affect its thickness, drying and strength. Compare equal bond areas after equal drying times.",
+    "materials": [
+      "2 tablespoons plain flour, 2 tablespoons cornstarch, water; no heated ingredients needed",
+      "Three labeled mixing cups and teaspoon measure",
+      "18 cardstock strips, each 3 × 12 cm, cut from the same sheet",
+      "Ruler and pencil; 1 mL measuring spoon or marked dropper",
+      "Binder clips and lightweight paper cup with string",
+      "Small washers or pennies of identical known mass, up to 200 g total",
+      "Shallow tray, sturdy low support, tape and timer"
+    ],
+    "safety": [
+      "Use cool water only and ask teacher approval for ingredients; do not eat the paste.",
+      "Use fresh mixtures and discard leftover paste; do not store or grow mold.",
+      "Keep hanging loads less than 5 cm above the tray, never near faces. Stop at 200 g."
+    ],
+    "independent": "Formula: 2 tsp flour, 1 tsp flour + 1 tsp cornstarch, or 2 tsp cornstarch, each with 2 tsp water",
+    "dependent": "Greatest supported load (g) for 5 seconds before bond slips or breaks; upper test limit 200 g",
+    "controlled": [
+      "Same total dry ingredient volume and water volume",
+      "Same paper, 3 × 3 cm overlap, amount of paste (1 mL) and drying time",
+      "Same load increments, support and testing angle"
+    ],
+    "comparison": "Flour-only paste is the reference.",
+    "repeat": "Three separate bonds per formula; use fresh matched strips, and stop safely at the maximum test load.",
+    "procedure": [
+      "Label nine pairs of paper strips with formula and trial. Mark a 3 cm overlap on each strip.",
+      "Stir each glue formula in a labeled cup until smooth. Spread 1 mL of mixture over the marked overlap on one strip and press the other strip over it.",
+      "Place the same light book on each bond for 5 minutes, then remove the book and dry flat for 24 hours.",
+      "Secure the upper strip vertically to a sturdy low support with a clip. Attach a lightweight cup to the lower strip using a clip; keep the cup just above a tray.",
+      "Add identical small weights in steps (about 10 g). Hold each level for 5 seconds. Record the greatest total hanging mass supported, including cup and clip, before slipping or separation.",
+      "If the bond holds at 200 g, record 200 g and note at least 200 g; stop. Record if paper tears rather than glue failing.",
+      "Repeat on all three separate bonds per formula, compute means and compare."
+    ],
+    "tables": [
+      {
+        "title": "Repeated measurements",
+        "cols": [
+          "Test condition",
+          "Trial 1 (g)",
+          "Trial 2 (g)",
+          "Trial 3 (g)",
+          "Average (g)"
+        ],
+        "rows": [
+          "Flour",
+          "Flour + cornstarch",
+          "Cornstarch"
+        ]
+      }
+    ],
+    "graph": "Bar graph: formula on x-axis and mean greatest supported mass in grams on y-axis. Label any result limited by the 200 g cap.",
+    "questions": [
+      "Which formula held the greatest load?",
+      "Which dried texture seemed strongest?",
+      "What happened when the paper itself tore?",
+      "What does a sample that reached the safety limit tell you, and what does it not tell you?"
+    ],
+    "extension": "Compare the strongest formula with a school glue on the same paper strips.",
+    "note": "Unheated starch mixes may be weak; this is a comparison, not a guarantee of strong glue. If all reach the limit or fail immediately, report that finding honestly."
+  },
+  {
+    "id": "bottle-water-clock-consistency",
+    "title": "Build a Bottle Water Clock",
+    "difficulty": "Medium",
+    "category": "Physics / Engineering",
+    "themes": [
+      "water",
+      "engineering",
+      "motion"
+    ],
+    "keywords": [
+      "water clock",
+      "clepsydra",
+      "outlet",
+      "flow",
+      "calibration",
+      "time"
+    ],
+    "summary": "Build three recycled-bottle water clocks with different outlets and test their timing consistency.",
+    "time": {
+      "active": "About 2–3 hours",
+      "waiting": "None"
+    },
+    "supplies": "Three matching clear bottles, tape, water, marker, ruler, stopwatch",
+    "question": "How does a water clock's outlet diameter affect its accuracy when measuring equal time intervals?",
+    "investigating": "Water escapes from an opening more quickly when the water level is high. A calibrated water clock uses marked water levels to indicate time. Different outlet sizes can affect how easy it is to repeat the timing.",
+    "materials": [
+      "Three identical clear plastic bottles (1 L) and three spare matching caps",
+      "Adult-prepared circular holes of about 1, 2 and 3 mm in caps (measure actual diameters)",
+      "Three cups or tubs to catch water",
+      "Ruler, waterproof marker, masking tape",
+      "Water (about 1 L, reused), stopwatch, and spill tray",
+      "Adult-built low stable bottle holder that keeps each bottle upright or inverted in the same orientation"
+    ],
+    "safety": [
+      "An adult makes the holes and cuts any bottle tops. Cover sharp edges with tape.",
+      "Leave a wide opening at the top so the bottles remain open to air. Never seal or pressurize them.",
+      "Use only water; wipe spills immediately; keep equipment away from outlets."
+    ],
+    "independent": "Outlet hole diameter (mm), approximately 1, 2, or 3",
+    "dependent": "Absolute timing error (s) for a marked 30-second interval = |measured time − 30|",
+    "controlled": [
+      "Identical bottle shape, starting water height and orientation",
+      "Same water temperature, holder position and observer",
+      "Same calibration time, catch container and initial water level"
+    ],
+    "comparison": "Compare all three calibrated clocks, smallest outlet as reference.",
+    "repeat": "One 30-second calibration then three independent validation runs for each clock, restoring the starting level and fully drying or draining each bottle between runs.",
+    "procedure": [
+      "Ask an adult to prepare one outlet hole in each cap and a large open top for each bottle. Label the outlet diameters.",
+      "Mount the bottles so their caps face down above catch cups and the open tops face up. Mark the same starting water level on all three bottles.",
+      "Block the outlet gently, fill to the start mark, then remove the block and start the stopwatch together. At 30 seconds mark the water level on the bottle; this is its calibration mark. Make sure water remains in the bottle; if a bottle empties early, use a smaller hole.",
+      "For a validation run, block the outlet and refill to its start mark. Start timing as the outlet opens, and stop when the water surface reaches the calibrated mark.",
+      "Compute absolute timing error by subtracting 30 seconds and ignoring the sign. Record it. Repeat two more times with the same setup.",
+      "Repeat calibration and three validations for each of the other bottles. Average their errors; smaller means closer to the target.",
+      "Observe whether the water falls the same distance in every 10-second interval and explain why that might not happen."
+    ],
+    "tables": [
+      {
+        "title": "Repeated measurements",
+        "cols": [
+          "Test condition",
+          "Trial 1 (s error)",
+          "Trial 2 (s error)",
+          "Trial 3 (s error)",
+          "Average (s error)"
+        ],
+        "rows": [
+          "1 mm",
+          "2 mm",
+          "3 mm"
+        ]
+      }
+    ],
+    "graph": "Bar graph: outlet diameter (mm) on x-axis and mean absolute timing error (s) on y-axis.",
+    "questions": [
+      "Which outlet had the lowest average timing error?",
+      "What was hardest to judge when the water level reached the mark?",
+      "Why may the flow slow when the water level drops?",
+      "How would a new starting level affect calibration?"
+    ],
+    "extension": "Calibrate three marks at 10, 20 and 30 seconds; compare their spacing.",
+    "note": "Use cap holes and starting levels such that every bottle still contains water after 30 seconds. Do not assume larger or smaller holes produce less error."
+  },
+  {
+    "id": "roller-diameter-force",
+    "title": "The Mechanical Roller Challenge",
+    "difficulty": "Medium",
+    "category": "Forces and Motion",
+    "themes": [
+      "motion",
+      "engineering"
+    ],
+    "keywords": [
+      "rollers",
+      "cylinder",
+      "friction",
+      "pull",
+      "force",
+      "book"
+    ],
+    "summary": "Test how much pulling force is required to move a book over rollers of different diameters.",
+    "time": {
+      "active": "About 1–2 hours",
+      "waiting": "None"
+    },
+    "supplies": "Recycled tubes or dowels, book, string, ruler, borrowed spring scale",
+    "question": "How does the diameter of cylindrical rollers affect the force needed to move the same book across a level surface?",
+    "investigating": "Rolling can reduce resistance compared with sliding. Different roller diameters may change how the book and rollers move, but the result depends on the surfaces and how the rollers are made. Measure force directly rather than judging by feel.",
+    "materials": [
+      "Four straight, equally sized rollers per diameter (about 1, 2, and 3 cm outer diameters), of the same material if possible; use borrowed dowels or equally stiff tightly rolled paper cylinders",
+      "One light hardcover book (around 300 g)",
+      "Borrowed calibrated spring scale (0–5 N range)",
+      "30 cm cord, tape, ruler, and marker",
+      "Flat smooth table or board and a helper"
+    ],
+    "safety": [
+      "Keep rollers and book on a low protected surface; stop before reaching the table edge.",
+      "Keep fingers away from rolling contact points. Adult handles any cutting.",
+      "Do not pull sharply or use a heavy load."
+    ],
+    "independent": "Outer roller diameter (cm): 1, 2, and 3 (or three measured values)",
+    "dependent": "Steady horizontal pulling force (N) measured during travel",
+    "controlled": [
+      "Same book, surface, roller material/length and four rollers per set",
+      "Same starting arrangement, travel distance (15 cm) and slow speed",
+      "Cord pulled horizontally at book height; same scale and observer"
+    ],
+    "comparison": "Smallest-roller condition is reference; a direct no-roller pull can be recorded separately as an optional comparison.",
+    "repeat": "Three independent runs per diameter; reposition rollers and book on the same marks each time.",
+    "procedure": [
+      "Measure roller diameters and label the sets. Check that each set has four matched rollers and none is crushed.",
+      "Mark a 15 cm path on the flat surface. Attach the cord to the book using tape securely, and connect the scale.",
+      "Zero the spring scale. Place all four rollers evenly beneath the book across its width, with their axes perpendicular to motion.",
+      "Pull the scale steadily and horizontally, moving the book 15 cm. Have your partner record the steady moving force rather than initial jerk. Stop if a roller falls away or buckles; repeat the run.",
+      "Return the book and the four rollers to their starting marks. Carry out three successful runs.",
+      "Repeat with each diameter set, moving at the same slow pace. Compute mean force for each set."
+    ],
+    "tables": [
+      {
+        "title": "Repeated measurements",
+        "cols": [
+          "Test condition",
+          "Trial 1 (N)",
+          "Trial 2 (N)",
+          "Trial 3 (N)",
+          "Average (N)"
+        ],
+        "rows": [
+          "1 cm",
+          "2 cm",
+          "3 cm"
+        ]
+      }
+    ],
+    "graph": "Line graph: roller diameter (cm) on x-axis and mean steady pulling force (N) on y-axis.",
+    "questions": [
+      "Which diameter had the least measured force?",
+      "Were the results consistent across trials?",
+      "How might hollow paper rollers bending affect measurements?",
+      "Why must the pulling cord remain horizontal?"
+    ],
+    "extension": "Compare the best roller set with sliding the book directly over the same surface.",
+    "note": "This is a small-scale demonstration of rolling resistance, not a universal rule about all wheels. If using different roller materials, record that limitation."
+  },
+  {
+    "id": "weaving-thread-spacing",
+    "title": "Build a Miniature Weaving Loom",
+    "difficulty": "Medium",
+    "category": "Materials Science / Engineering",
+    "themes": [
+      "materials",
+      "engineering"
+    ],
+    "keywords": [
+      "loom",
+      "weaving",
+      "warp",
+      "weft",
+      "thread spacing",
+      "fabric strength"
+    ],
+    "summary": "Weave equal-sized yarn samples on a cardboard loom and test how warp-thread spacing affects fabric strength.",
+    "time": {
+      "active": "About 3–4 hours",
+      "waiting": "None"
+    },
+    "supplies": "Cardboard, yarn, ruler, scissors, tape, clips, small weights",
+    "question": "How does the spacing between warp threads affect the load that an equal-sized woven fabric sample can support?",
+    "investigating": "Fabric is made when lengthwise warp threads and crosswise weft threads interlace. Closer warp spacing may put more threads across the width to share a load. Compare samples while keeping their size, yarn and weave similar.",
+    "materials": [
+      "Three identical cardboard rectangles, about 12 × 15 cm",
+      "One ball of the same yarn or cotton string (about 20 m)",
+      "Ruler, marker, scissors and tape",
+      "Blunt homemade cardboard shuttle",
+      "Two broad binder clips and a small paper cup with string",
+      "Identical small weights of known mass (about 10 g each; no more than 250 g)",
+      "Low sturdy support and catch tray"
+    ],
+    "safety": [
+      "An adult helps cut cardboard notches; use blunt scissors and tools.",
+      "Keep test loads less than 5 cm above the tray and below 250 g.",
+      "Never wrap yarn around fingers, necks or animals. Clean up loose yarn."
+    ],
+    "independent": "Warp center-to-center spacing (mm): 5, 10 and 15",
+    "dependent": "Maximum supported hanging mass (g) for 5 seconds before fabric structure first slips or breaks, up to 250 g",
+    "controlled": [
+      "Same sample width (60 mm), length (80 mm), yarn and plain over-under pattern",
+      "Same weft spacing (about 5 mm), edge-binding method and loom tension",
+      "Same load increments, clip width, test setup and hold duration"
+    ],
+    "comparison": "Compare all three thread spacings; 10 mm is the reference.",
+    "repeat": "Weave three separate samples for each spacing (nine total).",
+    "procedure": [
+      "Draw a 60 mm wide weaving area on each loom. Mark aligned notches on both ends at one spacing: 5, 10, or 15 mm. Ask adult help cutting notches.",
+      "Thread the warp yarn from notch to matching notch using even gentle tension, without stretching the yarn.",
+      "Use the same yarn on a flat cardboard shuttle as weft. Weave over one warp and under the next, reversing the pattern for the following row. Use a ruler to maintain 5 mm weft spacing.",
+      "Continue to 80 mm length, then secure ends with the same method on every sample. Remove from the loom carefully. Make three separate samples per spacing.",
+      "Clamp a broad section of the upper sample edge to the low support and the lower edge to a paper-cup load using equally wide clips. Keep the cup just above a tray.",
+      "Add weights in about 10 g steps and hold for 5 seconds. Record greatest supported total hanging mass including cup and clip before yarn breaks or fabric slips apart; stop at 250 g and label limit if reached.",
+      "Repeat for every sample, note failure type and calculate mean supported load for each spacing."
+    ],
+    "tables": [
+      {
+        "title": "Repeated measurements",
+        "cols": [
+          "Test condition",
+          "Trial 1 (g)",
+          "Trial 2 (g)",
+          "Trial 3 (g)",
+          "Average (g)"
+        ],
+        "rows": [
+          "5 mm",
+          "10 mm",
+          "15 mm"
+        ]
+      }
+    ],
+    "graph": "Bar graph: warp spacing (mm) on x-axis and mean greatest supported mass (g) on y-axis; label any samples that reached the 250 g cap.",
+    "questions": [
+      "Which spacing held the greatest load?",
+      "Did the threads break or did the weave come apart?",
+      "How did thread count vary with spacing?",
+      "Why would inconsistent weaving tension affect your conclusions?"
+    ],
+    "extension": "Compare plain weave with another simple weave while holding the warp spacing fixed.",
+    "note": "Keep clip width and gripping method consistent because slipping at the clip is not necessarily fabric failure. Record censored results at the safe cap."
+  },
+  {
+    "id": "mechanical-motion-machine",
+    "title": "Build a Mechanical Motion Machine",
+    "difficulty": "Hard",
+    "category": "Mechanical Engineering",
+    "themes": [
+      "engineering",
+      "motion",
+      "materials"
+    ],
+    "keywords": [
+      "automaton",
+      "cam",
+      "camshaft",
+      "follower",
+      "rotational",
+      "reciprocating",
+      "motion",
+      "crank",
+      "cardboard",
+      "displacement"
+    ],
+    "summary": "Turn a hand crank to bring a cardboard character to life, then compare how three cam shapes change its rise, fall, and motion pattern.",
+    "time": {
+      "active": "4–5 hours including construction and testing",
+      "waiting": "Allow glue to dry fully (about 1 hour or as directed)"
+    },
+    "supplies": "Recycled cardboard, paper straws, dowels, craft sticks, tape, glue, ruler",
+    "question": "How does cam shape affect the displacement and movement pattern of a vertical follower during one full turn?",
+    "investigating": "A cam is a rotating part with a shaped edge that pushes a follower. A follower constrained by a guide moves up and down as the edge of the cam turns. A centered circular cam produces almost no up-and-down movement, while an off-center circle smoothly raises and lowers a follower. A pear-shaped cam can rise and fall over a shorter part of a rotation. By keeping the cam thickness, shaft and follower constant, students can measure what each profile does rather than relying on how the machine looks.",
+    "materials": [
+      "Recycled corrugated cardboard (about 2 cereal boxes and one sturdy shoebox for frame and parts)",
+      "1 blunt wooden dowel or rounded pencil, about 20 cm long, for camshaft",
+      "2 paper drinking straws for shaft bearings; 1 straight 15 cm craft stick or blunt dowel for follower",
+      "3 double-layer cardboard cams about 6 cm across: centered circle, off-center circle (shaft hole 0.8 cm from center), and rounded pear profile (shaft hole near rounded base)",
+      "1 small cardboard disc or bottle cap for follower foot, and lightweight cardboard character",
+      "White glue or strong tape, pencil, scissors and ruler with millimeters",
+      "Paper protractor or printed 360-degree angle wheel (adult assists if cutting shaft holes)",
+      "Large tray or sturdy low table"
+    ],
+    "safety": [
+      "Use scissors suited to your age; an adult makes holes or uses a craft knife. Do not handle sharp dowel ends.",
+      "Turn only by hand and slowly. Keep fingers, loose hair and clothing clear of the cam, crank and moving follower.",
+      "Keep the model on a low stable work surface; use only a light paper character. Never motorize it."
+    ],
+    "independent": "Shape of cam profile: centered circle, off-center circle, rounded pear",
+    "dependent": "Follower height (mm) at 45° intervals and peak-to-peak displacement (maximum minus minimum height in mm) over one complete rotation",
+    "controlled": [
+      "Same cardboard thickness, approximate maximum cam diameter, shaft, frame, follower, guide and character mass",
+      "Same zero-angle orientation marked on each cam and angle wheel; use the same reading point on the follower",
+      "Same slow hand-crank direction and vertical ruler; no extra pressure on follower",
+      "Follower rests against cam by gravity; both guides remain aligned"
+    ],
+    "comparison": "The centered circular cam is the baseline. Its radius at the shaft stays constant; compare the motion produced by the other cams.",
+    "repeat": "Record 3 complete rotations for each cam, stopping every 45° from 0° to 360°.",
+    "procedure": [
+      "Draw and cut matching cardboard layers for each cam. Glue each pair together. Ask an adult to prepare the shaft holes. Center the hole on the first circle, offset it 8 mm on the second, and mark one reproducible shaft position on the rounded pear shape. Smooth the edges.",
+      "Make a small open-front shoebox frame. Tape straw bearings through matching holes in the two sides so a wooden shaft can rotate freely and horizontally near the bottom of the box. Fit one removable cam snugly to the shaft and keep it centered beneath the follower.",
+      "Attach a short cardboard arm and blunt handle to the shaft for a hand crank. Mark a pointer on the shaft and place a paper angle wheel on the frame so the pointer can indicate 0°, 45°, 90° and the other 45° intervals.",
+      "Make a smooth flat-bottomed follower from the stick and cardboard foot. Pass the stick through two aligned loose guides above the cam, so it slides vertically without tilting. Attach a lightweight cardboard character to the top. Turn slowly and check that gravity keeps the foot touching the cam without binding.",
+      "Tape a ruler vertically beside the follower. Mark the same measurement point on the follower stick for every reading. Set the cam and angle pointer at 0° and record the height in millimeters.",
+      "Turn the crank in the same direction to each 45° mark, stop, let the follower settle and record its height. Stop at 360° and check that it returned to its starting position. If not, check for slipped cam or guide friction and repeat the affected run.",
+      "Complete three full rotations with each cam. Swap cams while the crank is stopped. Do not change the follower, measuring scale or guides.",
+      "For each rotation, subtract the lowest recorded height from the highest recorded height to find sampled displacement. Calculate the average displacement of the three runs for each cam.",
+      "For each cam and angle mark, average its three height readings. Graph all three profiles on the same height-versus-angle graph. Keep 360° readings separate so you can see how closely the cycle repeats."
+    ],
+    "tables": [
+      {
+        "title": "Follower position (complete a copy for each cam)",
+        "cols": [
+          "Shaft angle (°)",
+          "Run 1 (mm)",
+          "Run 2 (mm)",
+          "Run 3 (mm)",
+          "Average height (mm)"
+        ],
+        "rows": [
+          "0",
+          "45",
+          "90",
+          "135",
+          "180",
+          "225",
+          "270",
+          "315",
+          "360"
+        ]
+      },
+      {
+        "title": "Sampled follower displacement (maximum height minus minimum height)",
+        "cols": [
+          "Cam shape",
+          "Run 1 (mm)",
+          "Run 2 (mm)",
+          "Run 3 (mm)",
+          "Average (mm)"
+        ],
+        "rows": [
+          "Centered circle",
+          "Off-center circle",
+          "Rounded pear"
+        ]
+      }
+    ],
+    "graph": "Line graph: shaft angle (°) on the x-axis and mean follower height (mm) on the y-axis, with a labeled line for each cam. A second bar graph can compare average sampled displacement (mm).",
+    "questions": [
+      "Which profile produced the largest sampled displacement? How can you explain this using the distance from shaft to cam edge?",
+      "At which angles did the follower rise most quickly? Which profile had the longest interval with little movement?",
+      "Did height at 360° match 0° on each run? What would cause it to differ?",
+      "Why is it important that the follower rests on the cam and slides vertically instead of tilting?",
+      "Where might machines use timed up-and-down movement?"
+    ],
+    "extension": "Design your own rounded cam profile for a character that pauses at the top. Test its position at the same angles; compare actual graph with your prediction.",
+    "note": "A cam turns rotational motion into reciprocating (back-and-forth) motion. Reading only every 45° gives sampled, not necessarily absolute maximum or minimum displacement. Cardboard flex and friction can affect results."
+  },
+  {
+    "id": "hand-powered-conveyor-belt",
+    "title": "Build a Working Conveyor Belt",
+    "difficulty": "Hard",
+    "category": "Mechanical Engineering",
+    "themes": [
+      "engineering",
+      "motion",
+      "materials"
+    ],
+    "keywords": [
+      "conveyor",
+      "roller",
+      "belt",
+      "tension",
+      "friction",
+      "load",
+      "cardboard",
+      "crank",
+      "transport"
+    ],
+    "summary": "Construct a miniature hand-powered conveyor, adjust the belt tension, and measure how reliably it carries lightweight cargo.",
+    "time": {
+      "active": "4–6 hours including build and trial runs",
+      "waiting": "Glue drying (about 1 hour or as directed)"
+    },
+    "supplies": "Recycled cardboard, 2 cardboard tube rollers, blunt dowels, fabric or paper strap, tape, ruler, foam blocks",
+    "question": "How does conveyor belt tension affect the amount of lightweight cargo a hand-powered conveyor can transport consistently?",
+    "investigating": "A conveyor uses an endless loop over rollers to move materials. Friction between a turning drive roller and the belt pulls the loop along. A loose belt can slip or sag; a very tight one can increase resistance. You will compare three repeatable tension settings by changing the movable roller position and counting the maximum load a belt can transport reliably with a fixed number of slow crank turns.",
+    "materials": [
+      "Stiff recycled cardboard for a low base (about 35 cm × 15 cm), side supports and removable roller guide",
+      "2 cardboard tube rollers about 3 cm diameter and 10 cm long, with snug cardboard discs in their ends",
+      "2 blunt craft dowels (15–18 cm) for roller axles and paper straws for bearings",
+      "1 flexible nonstretching strip (old cotton fabric or strong kraft paper reinforced at its taped seam), about 8 cm wide and roughly 65 cm long; trim to suit your roller spacing",
+      "Masking tape, white glue, scissors, ruler, marker",
+      "6 identical small lightweight foam blocks or folded cardboard cubes (about 2 cm wide, under 5 g each)",
+      "One sheet of paper to make three marks and a numbered crank-turn tally; shallow catch tray"
+    ],
+    "safety": [
+      "An adult cuts slots and axle holes. Use only blunt dowels and no electrical motors.",
+      "Turn the crank slowly with hands clear of roller pinch points. Never force a stuck belt; stop first and only then adjust.",
+      "Use light foam/cardboard items, not metal weights. Work on a low protected surface with a catch tray."
+    ],
+    "independent": "Belt tension adjustment (loose, gently snug, firmer but freely moving), recorded by the movable axle position in cm",
+    "dependent": "Highest number of identical cargo blocks out of 6 that can all reach the catch tray within 5 drive-roller turns in all 3 trials",
+    "controlled": [
+      "Same belt width, material, rollers, belt seam and surface",
+      "Same cargo blocks and placement pattern, evenly spaced in marked loading positions",
+      "Same slow crank-turn count, direction and rate",
+      "Same starting belt seam position, horizontal base, roller alignment and stop condition",
+      "Same maximum set of six blocks; no added weights"
+    ],
+    "comparison": "Use the gently snug belt as your reference. Compare it with a slightly looser and a slightly firmer setting; do not tighten beyond what turns easily.",
+    "repeat": "For each tension setting, test loads of 1–6 blocks in three separate trials at every load. Stop earlier if a setting jams; note that result as unsuccessful.",
+    "procedure": [
+      "Make a low rectangular cardboard frame and mount two parallel roller axle bearings near opposite ends. Cardboard tube rollers should turn freely on blunt axles; attach one roller firmly to its axle so a cardboard handle can turn it by hand.",
+      "Ask an adult to make matched short slots in the two side supports at the free-roller end. Fit sliding cardboard bearing supports into the slots. Keep the free axle square to the frame and use tape tabs to secure both supports at measured positions.",
+      "Wrap the flexible strip around both rollers and tape its ends securely into a smooth loop. Turn the empty belt slowly and check that it stays centered. Put a lightweight cardboard deck beneath the upper belt run so it supports the cargo without pinching the belt.",
+      "Set the movable roller to a gently snug setting. Mark its axle position (cm from fixed axle) on both sides. Mark a slightly closer position for loose and a slightly farther position for firmer, only if the crank still turns freely. Use the same belt length at all settings.",
+      "Draw six evenly spaced cargo positions on the belt's top run; keep loads balanced across the width. Mark the drive roller or crank so a full rotation is easy to count. Place a shallow receiving tray immediately below the discharge end.",
+      "At each tension setting, put one block at the first marked position, return the starting seam to its mark, and turn exactly five complete crank rotations at a slow consistent rate. Count how many blocks arrive correctly in the tray. Stop and mark any stall as unsuccessful; do not force it.",
+      "Repeat three times at this load, then test two blocks through six blocks, adding one block at a time. Return all marks and the tray to the same starting conditions. Repeat the sequence for all three tension settings.",
+      "In each cell, write how many blocks reached the tray out of the number loaded (for example, write fractions using the actual counts, not guessed values). For each setting, identify the largest tested load that arrived intact in all three trials within five turns.",
+      "Graph the largest reliably transported load for each setting, and compare the actual observed slip, sag, wandering and stalls in your notebook."
+    ],
+    "tables": [
+      {
+        "title": "Cargo transport trials (copy for each tension setting; record count delivered)",
+        "cols": [
+          "Blocks loaded",
+          "Trial 1 (#)",
+          "Trial 2 (#)",
+          "Trial 3 (#)",
+          "All arrived in all 3 trials?",
+          "Observations"
+        ],
+        "rows": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      {
+        "title": "Reliable load comparison",
+        "cols": [
+          "Tension setting",
+          "Axle spacing (cm)",
+          "Largest reliable load (# blocks)",
+          "Observed behavior"
+        ],
+        "rows": [
+          "Loose",
+          "Gently snug",
+          "Firmer"
+        ]
+      }
+    ],
+    "graph": "Bar graph with belt tension setting (and measured axle spacing in cm) on the x-axis and highest reliable load (number of blocks, 0–6) on the y-axis.",
+    "questions": [
+      "Which tension setting carried the largest reliable load? Did the belt slip, sag or stall at a different setting?",
+      "How does friction between the drive roller and belt help move cargo?",
+      "Why might making a belt tighter increase resistance instead of always improving performance?",
+      "Why is a load considered reliable only when all three trials succeed?",
+      "How might conveyor engineers prevent a belt from drifting off a roller?"
+    ],
+    "extension": "Try covering the same drive roller with a removable thin textured sleeve. Hold tension and load constant and repeat three transport trials for comparison.",
+    "note": "Axle spacing is only a repeatable proxy for tension with the same fixed-length belt, not a direct force measurement. Never compare these classroom results with industrial conveyor load ratings."
+  },
+  {
+    "id": "gravity-marble-sorter",
+    "title": "Build an Automatic Marble Sorter",
+    "difficulty": "Hard",
+    "category": "Engineering / Applied Physics",
+    "themes": [
+      "engineering",
+      "motion",
+      "materials"
+    ],
+    "keywords": [
+      "gravity",
+      "marbles",
+      "sorter",
+      "sorting",
+      "ramp",
+      "angle",
+      "size",
+      "separation",
+      "hopper",
+      "chute",
+      "accuracy"
+    ],
+    "summary": "Design a gravity-powered sorting machine and find which ramp angle separates small and large marbles most accurately.",
+    "time": {
+      "active": "4–5 hours including construction and testing",
+      "waiting": "Glue drying (about 1 hour or as directed)"
+    },
+    "supplies": "Recycled cardboard, 10 small and 10 large marbles, craft sticks, tape, ruler, protractor, two collection cups",
+    "question": "How does changing the ramp angle affect sorting accuracy when the marble sizes and sorting gap remain the same?",
+    "investigating": "A size sorter separates objects using a fixed opening: small marbles can pass through a gap that large marbles cannot enter. Gravity pulls the marbles down an inclined chute, while rail geometry guides their paths. A steep ramp can speed up marbles and make them skip openings, while a shallow ramp may not move them reliably. Your machine will compare three ramp angles using the same sorting gap and batches.",
+    "materials": [
+      "Recycled corrugated cardboard for a 35 cm × 12 cm ramp, sidewalls and a 10 cm enclosed feed hopper",
+      "2 straight craft-stick or smooth cardboard guide rails, about 15 cm each",
+      "10 small marbles (about 12 mm diameter) and 10 larger marbles (about 18 mm diameter) — verify their actual diameters with a ruler; borrowed sizes are fine if clearly different",
+      "2 low collection cups or shallow cardboard bins, labeled small and large",
+      "Cardboard blocks or book stacks to support the adjustable ramp; protractor or printed angle guide",
+      "Tape, white glue, scissors and ruler; marker for labels",
+      "Large shallow tray with raised edges to contain escaped marbles"
+    ],
+    "safety": [
+      "Marbles are a choking and trip hazard. Do not put them in your mouth; keep them away from young children and pets, and count all marbles before and after each test. Use a shallow catch tray.",
+      "An adult cuts the sorting opening and any difficult cardboard parts. Never launch marbles or test near the edge of a high surface.",
+      "Keep stable supports low and hands clear of rolling marbles. Feed them one at a time without pushing."
+    ],
+    "independent": "Ramp angle: 10°, 20°, and 30° (or three measured feasible angles several degrees apart)",
+    "dependent": "Sorting accuracy (%) = number correctly sorted into the intended bins / 20 marbles fed × 100",
+    "controlled": [
+      "Same 10 small and 10 large marbles, sorting opening, guide rails and track width",
+      "Same release point, one marble at a time, same mixed feed order for every trial",
+      "Same ramp materials and sidewalls; bins in the same positions below each exit",
+      "Same rule: stuck, escaped, or wrong-bin marbles count as incorrect; wait at most 5 seconds per marble"
+    ],
+    "comparison": "Use the 20° ramp as the middle-angle comparison setting, or the middle of three measured feasible angles.",
+    "repeat": "Run 3 batches of 20 marbles at each angle (10 of each size per batch), using the same mixed feed order. Count every marble, including any that get stuck.",
+    "procedure": [
+      "Measure the two marble diameters and check that all small marbles are smaller than all large ones. Choose a gap about halfway between the largest small diameter and smallest large diameter (for example, a 15 mm gap for 12 mm and 18 mm marbles).",
+      "Build a low cardboard chute with tall sidewalls and an open-topped feed hopper with a simple cardboard release flap. Guide the feed to the center of the chute.",
+      "Ask an adult to cut a rectangular sorting opening near the center of the ramp. Fit two smooth guide rails along the opening at your chosen gap, with a gentle funnel at its entrance. Make the opening long enough (about 10–15 cm) for small marbles to drop, while larger marbles bridge the rails and continue rolling.",
+      "Put a labeled small bin directly underneath the opening and a labeled large bin at the downhill exit, safely inside a larger tray. Test each marble type by hand at 20° or your middle angle to make sure the physical gap works. Fix the gap before collecting any experimental measurements.",
+      "Set the first ramp angle to 10°. Measure with a protractor relative to horizontal, and use stable low blocks to hold it. If a suggested angle is not safe or feasible, choose another measured angle before testing and use the same three angles throughout.",
+      "Prepare a mixed feed order using all 20 marbles. Release each with the same flap, one at a time, without pushing. Give each marble up to 5 seconds to arrive. Record whether it reached the correct bin, reached the wrong bin, escaped or got stuck. Clear the chute only after the marble stops.",
+      "After all 20 marbles, count the totals: correct small, correct large, wrong bin and stuck/escaped. They must sum to 20. Divide the number correctly sorted by 20 and multiply by 100 to find accuracy (%).",
+      "Repeat three batches at that angle, resetting the bins and restoring the same mixed feed order each time. Change only the ramp angle, then repeat three batches at each of the other angles.",
+      "Calculate average sorting accuracy for each angle using three trials. Graph the mean accuracy against ramp angle and describe which type of error was most common at each angle."
+    ],
+    "tables": [
+      {
+        "title": "Sorting observations (copy for each angle)",
+        "cols": [
+          "Trial",
+          "Correct small (#)",
+          "Correct large (#)",
+          "Wrong bin (#)",
+          "Stuck or escaped (#)",
+          "Accuracy (%)"
+        ],
+        "rows": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "title": "Sorting accuracy comparison",
+        "cols": [
+          "Ramp angle (°)",
+          "Trial 1 (%)",
+          "Trial 2 (%)",
+          "Trial 3 (%)",
+          "Average accuracy (%)"
+        ],
+        "rows": [
+          "10",
+          "20",
+          "30"
+        ]
+      }
+    ],
+    "graph": "Line graph: measured ramp angle (°) on the x-axis and average sorting accuracy (%) on the y-axis, scaled from 0 to 100%.",
+    "questions": [
+      "Which angle separated the marbles most accurately? What kinds of error happened at the steepest and shallowest settings?",
+      "Why must the gap stay the same while you change angle?",
+      "How did gravity and track friction affect the movement of the marbles?",
+      "Did your small and large marbles have similar rates of correct sorting?",
+      "How could real sorting equipment handle items of nearly identical size?"
+    ],
+    "extension": "Choose the best angle and test a longer versus shorter sorting opening of the same width. Keep all other conditions the same and compare accuracy in three batches each.",
+    "note": "This is a gravity-powered size separator, not an electronic or color sorter. If your actual marbles differ from the example diameters, choose a measured gap between their sizes. Any marble that fails to reach its correct bin within the time limit counts as incorrect."
+  },
+  {
+    "id": "working-canal-lock",
+    "title": "Build a Working Canal Lock",
+    "difficulty": "Hard",
+    "category": "Civil Engineering / Fluid Physics",
+    "themes": [
+      "engineering",
+      "water",
+      "motion"
+    ],
+    "keywords": [
+      "canal",
+      "lock",
+      "boat",
+      "water level",
+      "gate",
+      "sluice",
+      "civil engineering",
+      "flow",
+      "elevation",
+      "equalize",
+      "gravity"
+    ],
+    "summary": "Make a miniature open-water canal lock that lifts a toy boat, and measure how the water-inlet opening affects leveling time.",
+    "time": {
+      "active": "4–6 hours including construction and testing",
+      "waiting": "Sealant or tape setup (allow to dry as directed; test for leaks first)"
+    },
+    "supplies": "3 recycled plastic containers, waterproof tape or reusable putty, cardboard/plastic gate pieces, bottle caps, ruler, stopwatch",
+    "question": "How does the opening size of a water-inlet gate affect the time needed to equalize water levels between an upper water body and a lock chamber?",
+    "investigating": "A canal lock lets boats move between waterways at different elevations without a steep water slope. With the lower gate closed, water enters the lock chamber from the upper waterway through a controllable inlet. The water surfaces approach the same level, raising the boat by buoyancy; only when levels match may the upper boat gate open. Water flows from a higher free surface to a lower free surface because of gravity. This open-air model tests inlet size, not a real canal's operating pressure.",
+    "materials": [
+      "One long open-top plastic food-storage bin (about 36 × 12 cm or larger) with two removable watertight dividers creating three compartments",
+      "Two plastic divider pieces (cut from packaging by an adult), snug reusable guide slots, waterproof tape or reusable non-toxic sealing putty",
+      "One smooth plastic sliding inlet flap on the upper divider with three marks for exposed opening height: 3 mm, 6 mm and 9 mm; same opening width about 10 mm (adult makes the opening)",
+      "Two removable sliding main boat gates (the dividers may lift vertically out of snug guide slots) with safe handles, and one bottle cap or small light toy boat narrow enough to pass between the guides",
+      "Ruler with millimeter markings, washable marker, measuring cup, water (about 2 liters), stopwatch",
+      "Shallow spill tray and towels"
+    ],
+    "safety": [
+      "Use only open-top containers, water and gravity. Do not seal, pressurize, heat or connect anything to household wiring.",
+      "An adult cuts dividers and gate openings and smooths all edges. Use non-toxic materials; never drink model water.",
+      "Work on a stable low surface over a tray. Wipe spills immediately and keep electronic devices dry."
+    ],
+    "independent": "Exposed height of the fixed-width inlet opening (mm): 3, 6, and 9 mm, or three measured gate positions",
+    "dependent": "Elapsed time (s) for upper-waterway and chamber surface heights to become within 2 mm of one another and stay within 2 mm for 5 seconds",
+    "controlled": [
+      "Same chamber and reservoir dimensions, inlet width, flap design, water temperature, boat mass and starting water levels",
+      "Same starting level difference (e.g., upper 60 mm, chamber 20 mm, lower 20 mm), same gate timing and ruler locations",
+      "Main gates and lower outlet remain closed during every measurement; same stopping rule and no leakage",
+      "Same timekeeper and no stirring, blowing or pumping"
+    ],
+    "comparison": "The middle inlet height (6 mm) is the reference. Compare the smaller and larger openings, not whether the gate is open versus completely shut.",
+    "repeat": "Perform 3 independent filling trials for each of the 3 opening sizes. Reset all water levels between trials.",
+    "procedure": [
+      "Place the long open-top container in a spill tray. Fit two firmly sealed removable dividers to form three compartments. Fit small guide strips along the sides to keep dividers snug and upright while allowing them to lift vertically when their adjacent water surfaces are equal.",
+      "Design a small rectangular inlet near the base of the upper-to-middle divider. Have an adult make a smooth opening about 10 mm wide and at least 9 mm high; fit a snug sliding flap guided by tape tabs. Mark 3, 6 and 9 mm positions so opening width stays the same.",
+      "Label each divider as a main boat gate, one at each end of the chamber. Mark and test their closed positions. They must remain watertight while closed and slide out when neighboring levels match; test this safely with equal shallow water on both sides. Test all seals by filling one compartment; adjust any leak before collecting measurements.",
+      "Use rulers or taped scales at the same level reference in the upper reservoir and chamber. Mark starting heights, for instance upper 60 mm and chamber/lower 20 mm. Choose lower heights if necessary to prevent overflow, keeping the same initial difference throughout.",
+      "Float a light model boat in the chamber. Confirm that the lower gate is closed and the water inlet is shut. Fill or empty compartments to the marked start levels and let waves settle.",
+      "Quickly expose the first inlet height, start the timer, and observe the water flowing into the chamber. Watch both level markings without touching the boat. Stop timing at the moment the levels have been within 2 mm for five continuous seconds. If they have not reached that condition within 180 seconds, record >180 s rather than inventing an equalization time.",
+      "Record the observed time and final levels, and close the inlet. Only when the levels meet the stopping condition, slowly lift the upper main gate with its handle, guide the floating bottle-cap boat into the upper canal without pushing it underwater, then lower the gate into its guides. Do not include this demonstration in timed measurement.",
+      "Return the boat to the chamber when adjacent levels are equal and close the gate. Scoop water back to restore the exact initial upper, chamber and lower water heights. Repeat two more trials at the same opening; then perform three trials each at the other two opening heights.",
+      "Calculate average measured equalization time at each opening size only when all three trials meet the stopping condition. For censored trials, mark >180 s and explain why the average is not calculated. Graph the completed averages and identify any incomplete settings."
+    ],
+    "tables": [
+      {
+        "title": "Inlet tests (record time to within 2 mm for 5 seconds)",
+        "cols": [
+          "Opening height (mm)",
+          "Trial 1 (s or >180)",
+          "Trial 2 (s or >180)",
+          "Trial 3 (s or >180)",
+          "Mean (s if all complete)"
+        ],
+        "rows": [
+          "3",
+          "6",
+          "9"
+        ]
+      },
+      {
+        "title": "Initial/final level check (copy for each opening size)",
+        "cols": [
+          "Trial",
+          "Upper start (mm)",
+          "Chamber start (mm)",
+          "Upper final (mm)",
+          "Chamber final (mm)",
+          "Observations"
+        ],
+        "rows": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    ],
+    "graph": "Bar graph: inlet opening height (mm) on the x-axis and average equalization time (s) on the y-axis. Mark settings with incomplete trials as >180 s or not completed rather than assigning fabricated times.",
+    "questions": [
+      "Which measured inlet setting allowed the lock chamber and upper reservoir to reach similar levels fastest?",
+      "How did water flow change as the difference in water levels became smaller?",
+      "Why should the lower gate remain closed while you raise the boat?",
+      "Why must boat gates be opened only after the two water levels equalize?",
+      "How do chamber size, leaks and surface waves affect the results of this model?"
+    ],
+    "extension": "Demonstrate the reverse journey: place the boat in the chamber at the upper level and close the upper gate. Use a similar small controlled lower outlet to drain the chamber into the lower reservoir. Once those water surfaces are within 2 mm for five seconds, close the outlet, lift the lower main gate, and guide the floating boat into the lower canal. Keep all containers open to the air.",
+    "note": "A real lock generally uses controlled culverts or sluices to fill and drain its chamber. This model uses a simple gravity inlet; the finite upper reservoir also falls as the chamber rises. Equalization can be asymptotic, so the 2 mm and five-second criteria make it measurable. The experiment never opens the main gates against unequal water levels."
+  }
+]);

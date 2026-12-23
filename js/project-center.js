@@ -10,6 +10,8 @@
 
 (function () {
   const LEVELS = { Easy: "★☆☆", Medium: "★★☆", Hard: "★★★" };
+  document.querySelectorAll("[data-project-count]").forEach(el => { el.textContent = PROJECTS.length; });
+  document.querySelectorAll("[data-project-count-copy]").forEach(el => { el.textContent = "Browse " + PROJECTS.length + " projects"; });
 
   // Turns text into safe HTML (so a "<" in a project never breaks the page)
   function esc(text) {
@@ -21,7 +23,7 @@
   function budgetLabel(p) {
     const range = typeof PROJECT_BUDGETS !== "undefined" ? PROJECT_BUDGETS[p.id] : null;
     if (!Array.isArray(range) || range.length !== 2 || !range.every(Number.isFinite) || range[0] < 0 || range[1] < range[0]) return "Estimate coming soon";
-    return "$" + range[0] + "–$" + range[1];
+    return range[0] === range[1] ? "$" + range[0] : "$" + range[0] + "–$" + range[1];
   }
   function levelLabel(level) {
     return '<span class="level-label ' + level.toLowerCase() + '"><span class="stars" aria-hidden="true">' +

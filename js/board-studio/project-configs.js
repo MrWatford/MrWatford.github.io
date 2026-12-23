@@ -3125,3 +3125,2302 @@ export const PROJECT_CONFIGS = {
 };
 
 export default PROJECT_CONFIGS;
+
+/* Additional low-cost project configurations. Existing configurations unchanged. */
+Object.assign(PROJECT_CONFIGS, {
+  "pencil-eraser-battle": {
+    "template": "lab-notebook",
+    "altTemplates": [
+      "classic",
+      "minimalist"
+    ],
+    "palette": {
+      "name": "Graphite and Sage",
+      "primary": "#385943",
+      "secondary": "#d8e5db",
+      "accent": "#d2a143",
+      "paper": "#f8fbf6",
+      "ink": "#233328"
+    },
+    "motif": "compare eraser marks, graphite and paper texture",
+    "art": [
+      "project-expansion-pencil-eraser-battle",
+      "pencil",
+      "magnifying-glass",
+      "ruler",
+      "clipboard-data"
+    ],
+    "photos": [
+      "Your labeled graphite test marks before erasing",
+      "The same paper after equal strokes under unchanged lighting",
+      "Your reference darkness scale beside the samples"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: eraser type on x-axis and mean remaining darkness score on y-axis. Lower means cleaner."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Eraser type",
+      "yLabel": "Mean remaining darkness (0–5)",
+      "series": [
+        {
+          "name": "Mean remaining darkness (0–5)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Rubber",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Vinyl",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Art gum",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "graphite",
+      "abrasion",
+      "friction",
+      "surface texture",
+      "visual rating"
+    ],
+    "tips": {
+      "question": "State your testable question: Which eraser type removes graphite most effectively? Explain in your own words why it matters.",
+      "background": "Research why graphite clings to paper and how erasers lift or abrade it. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about eraser type. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Eraser type. What you measure: Remaining graphite darkness (rating from 0 to 5). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three fresh marks for each eraser.",
+      "graph": "Bar graph: eraser type on x-axis and mean remaining darkness score on y-axis. Lower means cleaner. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Your labeled graphite test marks before erasing; The same paper after equal strokes under unchanged lighting; Your reference darkness scale beside the samples. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "sticky-tape-showdown": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Adhesion Lab",
+      "primary": "#245b79",
+      "secondary": "#cfe1ec",
+      "accent": "#d9a62c",
+      "paper": "#f5fafc",
+      "ink": "#1c3040"
+    },
+    "motif": "equal tape strips and supported loads",
+    "art": [
+      "project-expansion-sticky-tape-showdown",
+      "force-arrows",
+      "balance-scale",
+      "ruler",
+      "clipboard-data"
+    ],
+    "photos": [
+      "The test surface with equal tape strips labeled",
+      "Your protected catch tray and low test loads",
+      "The tape at the first sign of detachment"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: tape type on x-axis, mean number of coins held on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Tape type",
+      "yLabel": "Mean coins supported",
+      "series": [
+        {
+          "name": "Mean coins supported",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Clear",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Masking",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Duct",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "adhesion",
+      "cohesion",
+      "contact area",
+      "load",
+      "failure"
+    ],
+    "tips": {
+      "question": "State your testable question: Which household tape holds the greatest load on the same surface? Explain in your own words why it matters.",
+      "background": "Research adhesion to surfaces and how contact area and gradual loading affect a bond. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about type of tape. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Type of tape. What you measure: Largest number of coins held for 10 seconds before detachment (coins). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three fresh tape strips per type.",
+      "graph": "Bar graph: tape type on x-axis, mean number of coins held on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The test surface with equal tape strips labeled; Your protected catch tray and low test loads; The tape at the first sign of detachment. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "pinecone-weather-mystery": {
+    "template": "nature-botany",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Pine Forest",
+      "primary": "#386744",
+      "secondary": "#dfd0ad",
+      "accent": "#ab7542",
+      "paper": "#f9f7ee",
+      "ink": "#2c3b2a"
+    },
+    "motif": "pinecone scales, moisture and dry air",
+    "art": [
+      "project-expansion-pinecone-weather-mystery",
+      "oak-tree",
+      "leaf-veins",
+      "water-drop",
+      "ruler"
+    ],
+    "photos": [
+      "Dry labeled pinecones photographed beside a ruler",
+      "The moisture exposure setup",
+      "The same pinecones after the measured exposure"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: moisture condition on x-axis and mean diameter (mm) on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Moisture condition",
+      "yLabel": "Mean diameter (mm)",
+      "series": [
+        {
+          "name": "Mean diameter (mm)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Initially dry",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "After 30 min soaking",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "After re-drying",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "pinecone scales",
+      "hygroscopic movement",
+      "moisture",
+      "absorption",
+      "seed dispersal"
+    ],
+    "tips": {
+      "question": "State your testable question: How does moisture exposure affect pinecone width? Explain in your own words why it matters.",
+      "background": "Research how moisture changes the dimensions of pinecone tissues, without treating the cones as moving by muscles. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about exposure condition (dry, after soaking, after air drying). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Exposure condition (dry, after soaking, after air drying). What you measure: Widest pinecone diameter (mm). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Use three separate cones and three measurements per condition (one per cone).",
+      "graph": "Bar graph: moisture condition on x-axis and mean diameter (mm) on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Dry labeled pinecones photographed beside a ruler; The moisture exposure setup; The same pinecones after the measured exposure. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "rubber-band-stretch-lab": {
+    "template": "modern-research",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Elastic Energy",
+      "primary": "#2b597f",
+      "secondary": "#d6e6ef",
+      "accent": "#ddaa38",
+      "paper": "#f5f9fb",
+      "ink": "#233345"
+    },
+    "motif": "elastic bands, gradual weights and measuring lengths",
+    "art": [
+      "project-expansion-rubber-band-stretch-lab",
+      "spring-coil",
+      "force-arrows",
+      "ruler",
+      "balance-scale"
+    ],
+    "photos": [
+      "A band measured before loading",
+      "The supported band with one small load and ruler",
+      "The same setup with another load within the safety limit"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: added coins on x-axis, mean extension (mm) on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Added coins",
+      "yLabel": "Mean extension (mm)",
+      "series": [
+        {
+          "name": "Mean extension (mm)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "5",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "10",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "15",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "elasticity",
+      "extension",
+      "force",
+      "load",
+      "elastic limit"
+    ],
+    "tips": {
+      "question": "State your testable question: How does attached mass affect a rubber band's extension? Explain in your own words why it matters.",
+      "background": "Read about elasticity, extension and the relationship between an applied force and stretching. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about number of added identical coins. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Number of added identical coins. What you measure: Extension from unloaded cup length (mm). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three identical fresh bands, one trial per band at every load.",
+      "graph": "Line graph: added coins on x-axis, mean extension (mm) on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: A band measured before loading; The supported band with one small load and ruler; The same setup with another load within the safety limit. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "sandcastle-challenge": {
+    "template": "earth-geology",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Sand and Sea",
+      "primary": "#925b31",
+      "secondary": "#ead9a9",
+      "accent": "#327c90",
+      "paper": "#fffaf0",
+      "ink": "#3b2b1e"
+    },
+    "motif": "sand grains, water and model structures",
+    "art": [
+      "project-expansion-sandcastle-challenge",
+      "soil-layers",
+      "water-drop",
+      "balance-scale",
+      "ruler"
+    ],
+    "photos": [
+      "The identical sand molds and measured water",
+      "Equal-size towers formed from the mixtures",
+      "A low load test over a tray"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: water added (mL) on x-axis and mean supported coins on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Water added (mL)",
+      "yLabel": "Mean coins supported",
+      "series": [
+        {
+          "name": "Mean coins supported",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "5",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "10",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "granular material",
+      "cohesion",
+      "compaction",
+      "moisture content",
+      "structural strength"
+    ],
+    "tips": {
+      "question": "State your testable question: How does the amount of water affect the strength of compacted sand? Explain in your own words why it matters.",
+      "background": "Research how water bridges between sand grains can change how well a compacted granular structure holds together. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about water mixed into each 100 ml batch of sand (ml). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Water mixed into each 100 mL batch of sand (mL). What you measure: Largest number of coins supported for 5 seconds (coins). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three fresh models per water amount.",
+      "graph": "Line graph: water added (mL) on x-axis and mean supported coins on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The identical sand molds and measured water; Equal-size towers formed from the mixtures; A low load test over a tray. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "celery-color-lab": {
+    "template": "nature-botany",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Xylem Garden",
+      "primary": "#3f8153",
+      "secondary": "#d3edc5",
+      "accent": "#d56342",
+      "paper": "#f6fbf2",
+      "ink": "#23392a"
+    },
+    "motif": "colored water journey along celery stalks",
+    "art": [
+      "project-expansion-celery-color-lab",
+      "capillary-celery",
+      "leaf-veins",
+      "water-drop",
+      "ruler"
+    ],
+    "photos": [
+      "Labeled celery cups before the test",
+      "The stalk at an observation time with measured color travel",
+      "A safely prepared labeled cross section"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: time (minutes) on x-axis and mean visible dye distance (mm) on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Time (min)",
+      "yLabel": "Mean colored distance (mm)",
+      "series": [
+        {
+          "name": "Mean colored distance (mm)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "120",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "240",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "xylem",
+      "vascular tissue",
+      "water transport",
+      "capillary action",
+      "cross section"
+    ],
+    "tips": {
+      "question": "State your testable question: How does elapsed time affect the distance colored water travels through celery's xylem? Explain in your own words why it matters.",
+      "background": "Explain the xylem tubes and why colored water can reveal the route that water travels through celery. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about time immersed in colored water (minutes). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Time immersed in colored water (minutes). What you measure: Farthest visible colored xylem above the waterline (mm). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Use three independently prepared celery stalks for each of three time points (0, 120, 240 minutes).",
+      "graph": "Line graph: time (minutes) on x-axis and mean visible dye distance (mm) on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Labeled celery cups before the test; The stalk at an observation time with measured color travel; A safely prepared labeled cross section. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "homemade-salad-dressing-lab": {
+    "template": "chemistry-lab",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Kitchen Chemistry",
+      "primary": "#1e776e",
+      "secondary": "#c9ede3",
+      "accent": "#dbaa30",
+      "paper": "#fbfaf0",
+      "ink": "#23433e"
+    },
+    "motif": "oil droplets and separated vinegar layers",
+    "art": [
+      "project-expansion-homemade-salad-dressing-lab",
+      "molecule",
+      "water-glass",
+      "measuring-cup",
+      "stopwatch"
+    ],
+    "photos": [
+      "Equal oil and vinegar quantities in labeled containers",
+      "Immediately after the standardized shake",
+      "The visible separation at recorded times"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: ingredient on x-axis and mean separation time (s) on y-axis; annotate ≥600 s."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Ingredient",
+      "yLabel": "Mean separation time (s)",
+      "series": [
+        {
+          "name": "Mean separation time (s)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "None",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Mustard",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Mayonnaise",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "emulsion",
+      "emulsifier",
+      "immiscible",
+      "droplets",
+      "separation"
+    ],
+    "tips": {
+      "question": "State your testable question: Which food-safe emulsifier keeps oil and vinegar mixed for the longest time? Explain in your own words why it matters.",
+      "background": "Research why oil and vinegar separate and what an emulsifier can do to help droplets stay dispersed. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about added ingredient (none, mustard, mayonnaise). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Added ingredient (none, mustard, mayonnaise). What you measure: Time to first clear continuous oil layer at least 2 mm deep (seconds). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three freshly prepared trials for each condition.",
+      "graph": "Bar graph: ingredient on x-axis and mean separation time (s) on y-axis; annotate ≥600 s. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Equal oil and vinegar quantities in labeled containers; Immediately after the standardized shake; The visible separation at recorded times. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "orange-juice-challenge": {
+    "template": "bold-colorful",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Citrus Grove",
+      "primary": "#a95b24",
+      "secondary": "#f7df9c",
+      "accent": "#3c8956",
+      "paper": "#fffaf1",
+      "ink": "#3e2b1c"
+    },
+    "motif": "orange varieties, juice and mass measurements",
+    "art": [
+      "project-expansion-orange-juice-challenge",
+      "apple-slice",
+      "kitchen-scale",
+      "measuring-cup",
+      "clipboard-data"
+    ],
+    "photos": [
+      "Your labeled whole oranges and scale readings",
+      "A consistent juicing setup",
+      "The collected juice beside its measurement marks"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: orange variety on x-axis and mean juice yield (mL/g) on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Orange variety",
+      "yLabel": "Mean juice yield (mL/g)",
+      "series": [
+        {
+          "name": "Mean juice yield (mL/g)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Variety A",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Variety B",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Variety C (if used)",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "juice yield",
+      "mass",
+      "volume",
+      "ratio",
+      "fruit variety"
+    ],
+    "tips": {
+      "question": "State your testable question: Which orange variety produces the most juice per gram of whole fruit? Explain in your own words why it matters.",
+      "background": "Research fruit structure and why comparing yield per gram is fairer than just comparing total juice. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about orange variety. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Orange variety. What you measure: Juice yield (mL per g of whole orange). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three independent oranges per variety.",
+      "graph": "Bar graph: orange variety on x-axis and mean juice yield (mL/g) on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Your labeled whole oranges and scale readings; A consistent juicing setup; The collected juice beside its measurement marks. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "settling-soil-showdown": {
+    "template": "earth-geology",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Sediment Layers",
+      "primary": "#85613b",
+      "secondary": "#e9d8c2",
+      "accent": "#3f859b",
+      "paper": "#faf6ef",
+      "ink": "#372e25"
+    },
+    "motif": "cloudy sediment jars and visible settling layers",
+    "art": [
+      "project-expansion-settling-soil-showdown",
+      "soil-layers",
+      "rock-layers",
+      "water-glass",
+      "stopwatch"
+    ],
+    "photos": [
+      "Teacher-approved soil samples labeled by type",
+      "Matched jars just after mixing",
+      "Photographs from the same position at recorded times"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: sediment type on x-axis; mean settling time (s) on y-axis. Mark any ≥600 s values."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Sediment grade",
+      "yLabel": "Mean settling time (s)",
+      "series": [
+        {
+          "name": "Mean settling time (s)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Coarse sand",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Fine sand",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Silt-rich soil",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "sediment",
+      "particle size",
+      "settling",
+      "suspension",
+      "sedimentation"
+    ],
+    "tips": {
+      "question": "State your testable question: How does soil particle size affect settling time in water? Explain in your own words why it matters.",
+      "background": "Research why different-sized particles settle through water at different rates; discuss composition as a possible limitation. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about dry sediment grade (coarse sand, fine sand, silt-rich soil). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Dry sediment grade (coarse sand, fine sand, silt-rich soil). What you measure: Time for upper 5 cm of water to become clear enough to see a black stripe (seconds). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three fresh jars per grade.",
+      "graph": "Bar graph: sediment type on x-axis; mean settling time (s) on y-axis. Mark any ≥600 s values. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Teacher-approved soil samples labeled by type; Matched jars just after mixing; Photographs from the same position at recorded times. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "the-tipping-point": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Balance Blueprint",
+      "primary": "#2e5d82",
+      "secondary": "#dce9f4",
+      "accent": "#d6a935",
+      "paper": "#f4f9ff",
+      "ink": "#1b3044"
+    },
+    "motif": "wide and narrow bases tilted to tipping point",
+    "art": [
+      "project-expansion-the-tipping-point",
+      "ramp-incline",
+      "force-arrows",
+      "balance-scale",
+      "ruler"
+    ],
+    "photos": [
+      "The equal-height model containers side by side",
+      "The adjustable platform and angle measurement",
+      "The model at the first observed tip over a protected tray"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: base width (cm) on x-axis and mean tipping angle (°) on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Base width (cm)",
+      "yLabel": "Mean tipping angle (°)",
+      "series": [
+        {
+          "name": "Mean tipping angle (°)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "4",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "6",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "8",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "stability",
+      "center of mass",
+      "base of support",
+      "tipping angle",
+      "torque"
+    ],
+    "tips": {
+      "question": "State your testable question: How does base width affect the stability of a model container? Explain in your own words why it matters.",
+      "background": "Research the base of support and what happens when the vertical line through an object's center of mass passes beyond its support. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about base width in direction of tilt (cm). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Base width in direction of tilt (cm). What you measure: Inclination angle at first tipping (degrees). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three trials per model; alternate models after each trial.",
+      "graph": "Line graph: base width (cm) on x-axis and mean tipping angle (°) on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The equal-height model containers side by side; The adjustable platform and angle measurement; The model at the first observed tip over a protected tray. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "sand-mountain-mystery": {
+    "template": "earth-geology",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Grain Mountain",
+      "primary": "#91633a",
+      "secondary": "#ebd6b5",
+      "accent": "#4d806d",
+      "paper": "#fffaf1",
+      "ink": "#382c22"
+    },
+    "motif": "dry granules cascading into different sloped piles",
+    "art": [
+      "project-expansion-sand-mountain-mystery",
+      "minerals",
+      "rock-layers",
+      "ruler",
+      "balance-scale"
+    ],
+    "photos": [
+      "Your clearly labeled granular samples",
+      "A side-on photograph of each measured pile",
+      "The ruler marks used to measure height and base"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: grain-size grade on x-axis and mean angle of repose (°) on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Grain grade",
+      "yLabel": "Mean angle of repose (°)",
+      "series": [
+        {
+          "name": "Mean angle of repose (°)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Fine sand",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Coarse sand",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Small gravel",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "angle of repose",
+      "grain size",
+      "granular flow",
+      "friction",
+      "slope"
+    ],
+    "tips": {
+      "question": "State your testable question: How does grain size affect the angle of repose of a dry granular material? Explain in your own words why it matters.",
+      "background": "Research why loose grains form piles and how size, grain shape and friction can influence the angle of repose. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about granular material grain-size grade. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Granular material grain-size grade. What you measure: Mean pile slope angle (degrees). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three new piles per material.",
+      "graph": "Bar graph: grain-size grade on x-axis and mean angle of repose (°) on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Your clearly labeled granular samples; A side-on photograph of each measured pile; The ruler marks used to measure height and base. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "shopping-bag-challenge": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Craft Engineering",
+      "primary": "#805b3f",
+      "secondary": "#ead6bd",
+      "accent": "#33826f",
+      "paper": "#fcf7ee",
+      "ink": "#352b24"
+    },
+    "motif": "bag handles and low-load attachment tests",
+    "art": [
+      "project-expansion-shopping-bag-challenge",
+      "force-arrows",
+      "balance-scale",
+      "ruler",
+      "clipboard-data"
+    ],
+    "photos": [
+      "Equal bags with labeled handle attachments",
+      "The protected low-height load test",
+      "A close-up of the attachment before and after testing"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: attachment design vs. mean supported coins."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Handle design",
+      "yLabel": "Mean coins supported",
+      "series": [
+        {
+          "name": "Mean coins supported",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Single tape",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Double tape",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Cardboard tab",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "attachment",
+      "reinforcement",
+      "load",
+      "stress concentration",
+      "material failure"
+    ],
+    "tips": {
+      "question": "State your testable question: Which handle attachment allows an otherwise identical bag to hold the greatest small load? Explain in your own words why it matters.",
+      "background": "Research how reinforcement spreads force across a larger area and how attachments can fail before the main material fails. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about handle attachment design. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Handle attachment design. What you measure: Largest number of coins held for 5 seconds (coins). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three fresh bags per design.",
+      "graph": "Bar graph: attachment design vs. mean supported coins. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Equal bags with labeled handle attachments; The protected low-height load test; A close-up of the attachment before and after testing. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "paper-funnel-challenge": {
+    "template": "lab-notebook",
+    "altTemplates": [
+      "classic",
+      "minimalist"
+    ],
+    "palette": {
+      "name": "Rice Flow",
+      "primary": "#3f6f63",
+      "secondary": "#e1ebd7",
+      "accent": "#c6a338",
+      "paper": "#fbfaf1",
+      "ink": "#293a2e"
+    },
+    "motif": "rice grains flowing through paper funnel openings",
+    "art": [
+      "project-expansion-paper-funnel-challenge",
+      "stopwatch",
+      "measuring-cup",
+      "ruler",
+      "kitchen-scale"
+    ],
+    "photos": [
+      "The measured funnel openings",
+      "Equal measured rice portions before a test",
+      "The collection cup and stopwatch for a trial"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: outlet diameter (mm) vs. mean flow time (s). Annotate jams separately."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Opening diameter (mm)",
+      "yLabel": "Mean flow time (s)",
+      "series": [
+        {
+          "name": "Mean flow time (s)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "10",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "15",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "20",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "granular flow",
+      "opening diameter",
+      "flow rate",
+      "mass",
+      "clogging"
+    ],
+    "tips": {
+      "question": "State your testable question: How does funnel-opening diameter affect dry-rice flow rate? Explain in your own words why it matters.",
+      "background": "Research granular flow and why an opening near the size of particles may cause blocking rather than steady flow. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about funnel opening diameter (mm). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Funnel opening diameter (mm). What you measure: Time for 50 g rice to flow through (seconds). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three trials per opening.",
+      "graph": "Line graph: outlet diameter (mm) vs. mean flow time (s). Annotate jams separately. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The measured funnel openings; Equal measured rice portions before a test; The collection cup and stopwatch for a trial. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "knot-strength-challenge": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Cord and Tension",
+      "primary": "#3c657d",
+      "secondary": "#dde6e7",
+      "accent": "#c8a869",
+      "paper": "#fcfaf4",
+      "ink": "#25323d"
+    },
+    "motif": "identical cords, labeled knots and controlled tension",
+    "art": [
+      "project-expansion-knot-strength-challenge",
+      "force-arrows",
+      "spring-coil",
+      "balance-scale",
+      "ruler"
+    ],
+    "photos": [
+      "The knots tied in identical cord samples",
+      "The low catch tray and test fixture",
+      "Your marked cord before and after any observed slip"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: knot type vs. mean coin count at first slip; annotate capped trials."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Knot type",
+      "yLabel": "Mean coins at first slip",
+      "series": [
+        {
+          "name": "Mean coins at first slip",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Reef/square",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Sheet bend",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Overhand bend",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "tension",
+      "friction",
+      "knot slippage",
+      "load",
+      "cord"
+    ],
+    "tips": {
+      "question": "State your testable question: Which simple knot resists slipping most effectively with identical cord? Explain in your own words why it matters.",
+      "background": "Research how interlocking bends, tension and friction help a knot resist slipping; keep the explanation tied to your tested cord. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about knot type used to join two matching cords. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Knot type used to join two matching cords. What you measure: Added coins when first 2 mm of slip is observed (coins). Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three fresh knots of each type.",
+      "graph": "Bar graph: knot type vs. mean coin count at first slip; annotate capped trials. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The knots tied in identical cord samples; The low catch tray and test fixture; Your marked cord before and after any observed slip. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "siphon-tube-diameter": {
+    "template": "modern-research",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Siphon Blue",
+      "primary": "#286a8e",
+      "secondary": "#c8e9f4",
+      "accent": "#d9a62d",
+      "paper": "#f6fbfd",
+      "ink": "#203646"
+    },
+    "motif": "colored water moving through clear tubing",
+    "art": [
+      "project-expansion-siphon-tube-diameter",
+      "water-drop",
+      "water-glass",
+      "measuring-cup",
+      "stopwatch"
+    ],
+    "photos": [
+      "Both containers with the same starting water levels",
+      "The tubing and measured height difference",
+      "The collection vessel showing transfer volume"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: measured inside diameter (mm) on the horizontal axis; mean transfer rate (mL/s) on the vertical axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Inside diameter (mm)",
+      "yLabel": "Mean transfer rate (mL/s)",
+      "series": [
+        {
+          "name": "Mean transfer rate (mL/s)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "3 mm",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "5 mm",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "7 mm",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "siphon",
+      "gravity",
+      "height difference",
+      "flow rate",
+      "tube diameter"
+    ],
+    "tips": {
+      "question": "State your testable question: How does the inside diameter of a siphon tube affect the rate of water transfer? Explain in your own words why it matters.",
+      "background": "Research how a full continuous liquid column and height difference make a siphon work; do not imply suction by mouth. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about tube inside diameter (mm): 3, 5, and 7, or three actual measured diameters. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Tube inside diameter (mm): 3, 5, and 7, or three actual measured diameters. What you measure: Average water transfer rate (mL/s) during a 10-second collection. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three fresh runs per diameter, restoring the initial water level and filling the tube completely before every run.",
+      "graph": "Line graph: measured inside diameter (mm) on the horizontal axis; mean transfer rate (mL/s) on the vertical axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Both containers with the same starting water levels; The tubing and measured height difference; The collection vessel showing transfer volume. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "pulley-supporting-rope": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Mechanical Advantage",
+      "primary": "#2c587e",
+      "secondary": "#d4e4f1",
+      "accent": "#dca233",
+      "paper": "#f5f9fc",
+      "ink": "#263849"
+    },
+    "motif": "pulley wheels and supporting rope sections",
+    "art": [
+      "project-expansion-pulley-supporting-rope",
+      "pulley",
+      "force-arrows",
+      "spring-coil",
+      "ruler"
+    ],
+    "photos": [
+      "The different pulley arrangements with rope sections labeled",
+      "The spring scale measuring force for the same load",
+      "A measured comparison of rope travel and lift height"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: arrangement on the horizontal axis and mean pulling force (N) on the vertical axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Pulley arrangement",
+      "yLabel": "Mean pulling force (N)",
+      "series": [
+        {
+          "name": "Mean pulling force (N)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Direct lift: 1 section",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Fixed pulley: 1 section",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Movable pulley: 2 sections",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "pulley",
+      "mechanical advantage",
+      "force",
+      "supporting rope sections",
+      "work"
+    ],
+    "tips": {
+      "question": "State your testable question: How does the number of rope sections supporting a movable load affect the force needed to lift it? Explain in your own words why it matters.",
+      "background": "Research why more supporting rope sections can reduce ideal lifting force while increasing rope travel; include friction as a limitation. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about number of supporting rope sections: 1 (direct lift), 1 (fixed pulley), or 2 (movable pulley). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Number of supporting rope sections: 1 (direct lift), 1 (fixed pulley), or 2 (movable pulley). What you measure: Pulling force (N) needed for a steady slow lift through 5 cm. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three independent steady lifts for each arrangement, returning the load to the starting mark.",
+      "graph": "Bar graph: arrangement on the horizontal axis and mean pulling force (N) on the vertical axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The different pulley arrangements with rope sections labeled; The spring scale measuring force for the same load; A measured comparison of rope travel and lift height. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "natural-dye-washfastness": {
+    "template": "chemistry-lab",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Natural Pigments",
+      "primary": "#813746",
+      "secondary": "#f2d3c4",
+      "accent": "#d9ac2b",
+      "paper": "#fff9f3",
+      "ink": "#432f2f"
+    },
+    "motif": "dyed fabric swatches before and after washing",
+    "art": [
+      "project-expansion-natural-dye-washfastness",
+      "beaker-bubbling",
+      "molecule",
+      "water-drop",
+      "clipboard-data"
+    ],
+    "photos": [
+      "Equal fabric swatches before dyeing",
+      "The labeled dye baths and safe setup",
+      "Matched before-and-after wash photographs"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: dye source on x-axis and mean percent color retention on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Dye source",
+      "yLabel": "Mean color retention (%)",
+      "series": [
+        {
+          "name": "Mean color retention (%)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Turmeric",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Beetroot",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Onion skins",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "pigment",
+      "dye",
+      "fiber",
+      "colorfastness",
+      "washing"
+    ],
+    "tips": {
+      "question": "State your testable question: Which natural dye gives the most wash-resistant color on identical cotton samples? Explain in your own words why it matters.",
+      "background": "Research natural pigments and why some attach or remain on fabric more effectively than others. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about dye source: turmeric, beetroot or onion skins. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Dye source: turmeric, beetroot or onion skins. What you measure: Color retention (%) = after-wash darkness score ÷ original dry darkness score × 100, using a 0–5 visual scale. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three separate cotton squares per dye; use fresh equal-volume wash solution for each sample.",
+      "graph": "Bar graph: dye source on x-axis and mean percent color retention on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Equal fabric swatches before dyeing; The labeled dye baths and safe setup; Matched before-and-after wash photographs. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "homemade-glue-bond": {
+    "template": "lab-notebook",
+    "altTemplates": [
+      "classic",
+      "minimalist"
+    ],
+    "palette": {
+      "name": "Adhesive Research",
+      "primary": "#46776c",
+      "secondary": "#d5eae0",
+      "accent": "#d9ad39",
+      "paper": "#fbfaf0",
+      "ink": "#284239"
+    },
+    "motif": "glue samples drying and safe bond testing",
+    "art": [
+      "project-expansion-homemade-glue-bond",
+      "molecule",
+      "balance-scale",
+      "ruler",
+      "lab-notebook"
+    ],
+    "photos": [
+      "Teacher-approved glue formulas and identical pieces",
+      "The measured bonding area and equal drying setup",
+      "The safe low-height bond test over a tray"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: formula on x-axis and mean greatest supported mass in grams on y-axis. Label any result limited by the 200 g cap."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Glue formula",
+      "yLabel": "Mean supported mass (g)",
+      "series": [
+        {
+          "name": "Mean supported mass (g)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Flour",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Flour + cornstarch",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Cornstarch",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "adhesion",
+      "cohesion",
+      "bonding area",
+      "drying",
+      "load"
+    ],
+    "tips": {
+      "question": "State your testable question: Which teacher-approved homemade glue formula produces the strongest paper bond? Explain in your own words why it matters.",
+      "background": "Research the difference between adhesion to a surface and cohesion inside the glue, and why drying time must be controlled. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about formula: 2 tsp flour, 1 tsp flour + 1 tsp cornstarch, or 2 tsp cornstarch, each with 2 tsp water. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Formula: 2 tsp flour, 1 tsp flour + 1 tsp cornstarch, or 2 tsp cornstarch, each with 2 tsp water. What you measure: Greatest supported load (g) for 5 seconds before bond slips or breaks; upper test limit 200 g. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three separate bonds per formula; use fresh matched strips, and stop safely at the maximum test load.",
+      "graph": "Bar graph: formula on x-axis and mean greatest supported mass in grams on y-axis. Label any result limited by the 200 g cap. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Teacher-approved glue formulas and identical pieces; The measured bonding area and equal drying setup; The safe low-height bond test over a tray. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "bottle-water-clock-consistency": {
+    "template": "modern-research",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Water and Time",
+      "primary": "#326b8c",
+      "secondary": "#d4ebf3",
+      "accent": "#e5ae3b",
+      "paper": "#f4fafb",
+      "ink": "#26394a"
+    },
+    "motif": "recycled bottle water clocks and timed water marks",
+    "art": [
+      "project-expansion-bottle-water-clock-consistency",
+      "water-drop",
+      "stopwatch",
+      "measuring-cup",
+      "ruler"
+    ],
+    "photos": [
+      "The labeled water-clock openings prepared by an adult",
+      "The bottle height marks and stopwatch at calibration",
+      "A record of repeated timing trials"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: outlet diameter (mm) on x-axis and mean absolute timing error (s) on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Outlet diameter (mm)",
+      "yLabel": "Mean absolute timing error (s)",
+      "series": [
+        {
+          "name": "Mean absolute timing error (s)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "1 mm",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "2 mm",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "3 mm",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "water clock",
+      "outlet diameter",
+      "flow rate",
+      "calibration",
+      "repeatability"
+    ],
+    "tips": {
+      "question": "State your testable question: How does a water clock's outlet diameter affect its accuracy when measuring equal time intervals? Explain in your own words why it matters.",
+      "background": "Research historical water clocks and why water pressure and flow can change as the water level drops. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about outlet hole diameter (mm), approximately 1, 2, or 3. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Outlet hole diameter (mm), approximately 1, 2, or 3. What you measure: Absolute timing error (s) for a marked 30-second interval = |measured time − 30|. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. One 30-second calibration then three independent validation runs for each clock, restoring the starting level and fully drying or draining each bottle between runs.",
+      "graph": "Bar graph: outlet diameter (mm) on x-axis and mean absolute timing error (s) on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The labeled water-clock openings prepared by an adult; The bottle height marks and stopwatch at calibration; A record of repeated timing trials. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "roller-diameter-force": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Rolling Motion",
+      "primary": "#365d79",
+      "secondary": "#d5e6ef",
+      "accent": "#d39b38",
+      "paper": "#f5f9fb",
+      "ink": "#243644"
+    },
+    "motif": "a book supported by cylindrical rollers",
+    "art": [
+      "project-expansion-roller-diameter-force",
+      "gears",
+      "force-arrows",
+      "spring-coil",
+      "ruler"
+    ],
+    "photos": [
+      "The measured roller diameters and identical book",
+      "The level track and force-measuring setup",
+      "A close view of the book traveling over a set of rollers"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: roller diameter (cm) on x-axis and mean steady pulling force (N) on y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Roller diameter (cm)",
+      "yLabel": "Mean pulling force (N)",
+      "series": [
+        {
+          "name": "Mean pulling force (N)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "1 cm",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "2 cm",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "3 cm",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "rolling resistance",
+      "friction",
+      "diameter",
+      "force",
+      "cylinder"
+    ],
+    "tips": {
+      "question": "State your testable question: How does the diameter of cylindrical rollers affect the force needed to move the same book across a level surface? Explain in your own words why it matters.",
+      "background": "Compare sliding and rolling resistance, and discuss how roller construction and a consistent test surface affect a fair comparison. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about outer roller diameter (cm): 1, 2, and 3 (or three measured values). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Outer roller diameter (cm): 1, 2, and 3 (or three measured values). What you measure: Steady horizontal pulling force (N) measured during travel. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Three independent runs per diameter; reposition rollers and book on the same marks each time.",
+      "graph": "Line graph: roller diameter (cm) on x-axis and mean steady pulling force (N) on y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The measured roller diameters and identical book; The level track and force-measuring setup; A close view of the book traveling over a set of rollers. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "weaving-thread-spacing": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Woven Earth",
+      "primary": "#825e45",
+      "secondary": "#e7d6bd",
+      "accent": "#3d8c79",
+      "paper": "#fffaf2",
+      "ink": "#3b2d25"
+    },
+    "motif": "cardboard weaving loom and equal woven samples",
+    "art": [
+      "project-expansion-weaving-thread-spacing",
+      "ruler",
+      "force-arrows",
+      "balance-scale",
+      "lab-notebook"
+    ],
+    "photos": [
+      "Your cardboard loom with labeled warp and weft",
+      "The equal-size woven samples with thread spacing visible",
+      "The protected low-load fabric test"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: warp spacing (mm) on x-axis and mean greatest supported mass (g) on y-axis; label any samples that reached the 250 g cap."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Warp spacing (mm)",
+      "yLabel": "Mean supported mass (g)",
+      "series": [
+        {
+          "name": "Mean supported mass (g)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "5 mm",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "10 mm",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "15 mm",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "warp",
+      "weft",
+      "thread spacing",
+      "tensile load",
+      "woven fabric"
+    ],
+    "tips": {
+      "question": "State your testable question: How does the spacing between warp threads affect the load that an equal-sized woven fabric sample can support? Explain in your own words why it matters.",
+      "background": "Research warp and weft and how spacing and interlacing can influence mechanical performance. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about warp center-to-center spacing (mm): 5, 10 and 15. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Warp center-to-center spacing (mm): 5, 10 and 15. What you measure: Maximum supported hanging mass (g) for 5 seconds before fabric structure first slips or breaks, up to 250 g. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Weave three separate samples for each spacing (nine total).",
+      "graph": "Bar graph: warp spacing (mm) on x-axis and mean greatest supported mass (g) on y-axis; label any samples that reached the 250 g cap. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Your cardboard loom with labeled warp and weft; The equal-size woven samples with thread spacing visible; The protected low-load fabric test. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "mechanical-motion-machine": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Automaton Workshop",
+      "primary": "#315b7d",
+      "secondary": "#d7e6ed",
+      "accent": "#dcad39",
+      "paper": "#f5f9fb",
+      "ink": "#243342"
+    },
+    "motif": "hand crank, camshaft and reciprocating follower",
+    "art": [
+      "project-expansion-mechanical-motion-machine",
+      "gears",
+      "lever",
+      "force-arrows",
+      "ruler"
+    ],
+    "photos": [
+      "Your hand-cranked cardboard mechanism with labeled components",
+      "The different cam profiles side by side",
+      "Your follower height measured at marked crank positions"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: shaft angle (°) on the x-axis and mean follower height (mm) on the y-axis, with a labeled line for each cam. A second bar graph can compare average sampled displacement (mm)."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Shaft angle (°)",
+      "yLabel": "Mean follower height (mm)",
+      "series": [
+        {
+          "name": "Centered circle",
+          "color": "#2e7d4a"
+        },
+        {
+          "name": "Off-center circle",
+          "color": "#2f6fc4"
+        },
+        {
+          "name": "Rounded pear",
+          "color": "#c69218"
+        }
+      ],
+      "rows": [
+        {
+          "label": "0",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "45",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "90",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "135",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "180",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "225",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "270",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "315",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        },
+        {
+          "label": "360",
+          "values": [
+            "",
+            "",
+            ""
+          ]
+        }
+      ],
+      "legend": true
+    },
+    "vocab": [
+      "cam",
+      "camshaft",
+      "follower",
+      "rotation",
+      "reciprocating motion",
+      "displacement"
+    ],
+    "tips": {
+      "question": "State your testable question: How does cam shape affect the displacement and movement pattern of a vertical follower during one full turn? Explain in your own words why it matters.",
+      "background": "Research how the shape of a rotating cam controls displacement of its follower; describe only what your own measurements establish. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about shape of cam profile: centered circle, off-center circle, rounded pear. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Shape of cam profile: centered circle, off-center circle, rounded pear. What you measure: Follower height (mm) at 45° intervals and peak-to-peak displacement (maximum minus minimum height in mm) over one complete rotation. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Record 3 complete rotations for each cam, stopping every 45° from 0° to 360°.",
+      "graph": "Line graph: shaft angle (°) on the x-axis and mean follower height (mm) on the y-axis, with a labeled line for each cam. A second bar graph can compare average sampled displacement (mm). Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: Your hand-cranked cardboard mechanism with labeled components; The different cam profiles side by side; Your follower height measured at marked crank positions. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "hand-powered-conveyor-belt": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Conveyor Works",
+      "primary": "#305c73",
+      "secondary": "#d9e7ec",
+      "accent": "#dc9d31",
+      "paper": "#f7fafb",
+      "ink": "#243843"
+    },
+    "motif": "hand-powered conveyor frame and adjustable belt tension",
+    "art": [
+      "project-expansion-hand-powered-conveyor-belt",
+      "gears",
+      "force-arrows",
+      "ruler",
+      "stopwatch"
+    ],
+    "photos": [
+      "The conveyor frame, hand crank and roller arrangement",
+      "The belt-tension adjustment and how settings were marked",
+      "Lightweight test pieces traveling along the belt"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph with belt tension setting (and measured axle spacing in cm) on the x-axis and highest reliable load (number of blocks, 0–6) on the y-axis."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Tension setting",
+      "yLabel": "Highest reliable load (blocks)",
+      "series": [
+        {
+          "name": "Highest reliable load (blocks)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Loose",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Gently snug",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "Firmer",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "belt tension",
+      "roller",
+      "friction",
+      "transport",
+      "slippage"
+    ],
+    "tips": {
+      "question": "State your testable question: How does conveyor belt tension affect the amount of lightweight cargo a hand-powered conveyor can transport consistently? Explain in your own words why it matters.",
+      "background": "Research how friction between the drive roller and belt allows motion to transfer and how tension may affect slippage. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about belt tension adjustment (loose, gently snug, firmer but freely moving), recorded by the movable axle position in cm. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Belt tension adjustment (loose, gently snug, firmer but freely moving), recorded by the movable axle position in cm. What you measure: Highest number of identical cargo blocks out of 6 that can all reach the catch tray within 5 drive-roller turns in all 3 trials. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. For each tension setting, test loads of 1–6 blocks in three separate trials at every load. Stop earlier if a setting jams; note that result as unsuccessful.",
+      "graph": "Bar graph with belt tension setting (and measured axle spacing in cm) on the x-axis and highest reliable load (number of blocks, 0–6) on the y-axis. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The conveyor frame, hand crank and roller arrangement; The belt-tension adjustment and how settings were marked; Lightweight test pieces traveling along the belt. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "gravity-marble-sorter": {
+    "template": "engineering-blueprint",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Sorting Machine",
+      "primary": "#326e72",
+      "secondary": "#d9eaea",
+      "accent": "#efb738",
+      "paper": "#f5faf9",
+      "ink": "#22383a"
+    },
+    "motif": "gravity-fed marble sorter, ramp and separate bins",
+    "art": [
+      "project-expansion-gravity-marble-sorter",
+      "ramp-incline",
+      "force-arrows",
+      "ruler",
+      "clipboard-data"
+    ],
+    "photos": [
+      "The hopper, ramp and fixed sorting openings labeled",
+      "Each marble size and its intended collection bin",
+      "The bins and your recorded counts after a trial"
+    ],
+    "graphs": [
+      {
+        "kind": "line",
+        "why": "Line graph: measured ramp angle (°) on the x-axis and average sorting accuracy (%) on the y-axis, scaled from 0 to 100%."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Ramp angle (°)",
+      "yLabel": "Mean sorting accuracy (%)",
+      "series": [
+        {
+          "name": "Mean sorting accuracy (%)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "10",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "20",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "30",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "gravity",
+      "incline",
+      "sorting aperture",
+      "classification",
+      "accuracy"
+    ],
+    "tips": {
+      "question": "State your testable question: How does changing the ramp angle affect sorting accuracy when the marble sizes and sorting gap remain the same? Explain in your own words why it matters.",
+      "background": "Research gravity-driven motion and classification by size; explain why fixed openings and identical marble sets help isolate ramp angle. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about ramp angle: 10°, 20°, and 30° (or three measured feasible angles several degrees apart). Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Ramp angle: 10°, 20°, and 30° (or three measured feasible angles several degrees apart). What you measure: Sorting accuracy (%) = number correctly sorted into the intended bins / 20 marbles fed × 100. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Run 3 batches of 20 marbles at each angle (10 of each size per batch), using the same mixed feed order. Count every marble, including any that get stuck.",
+      "graph": "Line graph: measured ramp angle (°) on the x-axis and average sorting accuracy (%) on the y-axis, scaled from 0 to 100%. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The hopper, ramp and fixed sorting openings labeled; Each marble size and its intended collection bin; The bins and your recorded counts after a trial. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  },
+  "working-canal-lock": {
+    "template": "ocean-explorer",
+    "altTemplates": [
+      "classic",
+      "lab-notebook"
+    ],
+    "palette": {
+      "name": "Canal Engineering",
+      "primary": "#295f82",
+      "secondary": "#c8e6ef",
+      "accent": "#c8a04b",
+      "paper": "#f4fafc",
+      "ink": "#203544"
+    },
+    "motif": "canal lock with gates and changing water elevation",
+    "art": [
+      "project-expansion-working-canal-lock",
+      "floating-boat",
+      "water-drop",
+      "water-cycle",
+      "stopwatch"
+    ],
+    "photos": [
+      "The high and low water bodies and central lock chamber",
+      "Your measured inlet gate openings",
+      "The chamber's water line and boat at recorded stages"
+    ],
+    "graphs": [
+      {
+        "kind": "bar",
+        "why": "Bar graph: inlet opening height (mm) on the x-axis and average equalization time (s) on the y-axis. Mark settings with incomplete trials as >180 s or not completed rather than assigning fabricated times."
+      },
+      {
+        "kind": "table",
+        "why": "A blank table records each trial and the calculated summary without inventing measurements."
+      }
+    ],
+    "graphSetup": {
+      "xLabel": "Inlet opening height (mm)",
+      "yLabel": "Mean equalization time (s)",
+      "series": [
+        {
+          "name": "Mean equalization time (s)",
+          "color": "#2e7d4a"
+        }
+      ],
+      "rows": [
+        {
+          "label": "3",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "6",
+          "values": [
+            ""
+          ]
+        },
+        {
+          "label": "9",
+          "values": [
+            ""
+          ]
+        }
+      ],
+      "legend": false
+    },
+    "vocab": [
+      "canal lock",
+      "water level",
+      "inlet",
+      "gate opening",
+      "equalization",
+      "gravity flow"
+    ],
+    "tips": {
+      "question": "State your testable question: How does the opening size of a water-inlet gate affect the time needed to equalize water levels between an upper water body and a lock chamber? Explain in your own words why it matters.",
+      "background": "Research how a canal lock changes the water level in an isolated chamber to lift or lower a floating boat without a sealed pressure vessel. Define the key terms in your own words.",
+      "hypothesis": "Write an If…, then…, because… prediction about exposed height of the fixed-width inlet opening (mm): 3, 6, and 9 mm, or three measured gate positions. Give a reason from your research rather than an answer from someone else.",
+      "variables": "What you change: Exposed height of the fixed-width inlet opening (mm): 3, 6, and 9 mm, or three measured gate positions. What you measure: Elapsed time (s) for upper-waterway and chamber surface heights to become within 2 mm of one another and stay within 2 mm for 5 seconds. Choose the important controls from your experiment and explain why they matter.",
+      "materials": "List the actual supplies and quantities you used, including measuring tools and safe substitutes.",
+      "procedure": "Number your steps clearly. Include the starting setup, measurement method, safety limits, and repeated trials.",
+      "data": "Use your actual blank table results, with every trial and the correct units. Never enter guessed values. Perform 3 independent filling trials for each of the 3 opening sizes. Reset all water levels between trials.",
+      "graph": "Bar graph: inlet opening height (mm) on the x-axis and average equalization time (s) on the y-axis. Mark settings with incomplete trials as >180 s or not completed rather than assigning fabricated times. Use your own results, label the axes, and identify incomplete or capped trials as such.",
+      "pictures": "Take your own photographs: The high and low water bodies and central lock chamber; Your measured inlet gate openings; The chamber's water line and boat at recorded stages. Add a caption to each.",
+      "conclusion": "Answer your question from your own measured results, compare with your hypothesis and describe one likely source of error or improvement.",
+      "sources": "Cite your reliable research sources by author or organization, title, and URL or book details."
+    }
+  }
+});

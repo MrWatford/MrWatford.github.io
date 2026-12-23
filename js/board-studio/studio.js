@@ -1,6 +1,6 @@
 /* =========================================================
    Science Fair Board Studio — main app
-   One reusable app for all 100 projects (and custom projects).
+   One reusable app for the Project Center collection (and custom projects).
    Loaded only on science/board-studio.html.
    Modules: model, render, editor, templates, assets, charts,
    storage, inspector, export, showcase, dialogs, tutorial.
@@ -116,7 +116,7 @@ app.toast = toast; app.live = live; app.esc = esc;
 
 /* ================= board creation ================= */
 export async function loadConfigs() {
-  try { CONFIGS = (await import("./project-configs.js?v=3")).PROJECT_CONFIGS || {}; } catch (e) { CONFIGS = {}; }
+  try { CONFIGS = (await import("./project-configs.js?v=4")).PROJECT_CONFIGS || {}; } catch (e) { CONFIGS = {}; }
   return CONFIGS;
 }
 export function projectConfig(project) {
@@ -161,7 +161,8 @@ export function newBoard(project, opts = {}) {
     const kind = (config && config.graphs && config.graphs[0] && config.graphs[0].kind) || "bar";
     const g = blankChart(kind === "table" ? "bar" : kind, project); g.title = "";
     // graph the result (last) column only; students can add more columns in the graph builder
-    if (g.series.length > 1) { const last = g.series.length - 1; g.series = [g.series[last]]; g.rows.forEach(r => { r.values = [r.values[last]]; }); g.legend = false; }
+    if (config && config.graphSetup) { Object.assign(g, clone(config.graphSetup)); }
+    else if (g.series.length > 1) { const last = g.series.length - 1; g.series = [g.series[last]]; g.rows.forEach(r => { r.values = [r.values[last]]; }); g.legend = false; }
     board.objects.push(makeChart(g, { x: 37.0, y: 11.45, w: 10.0, h: 7.6 }));
   }
   const photos = (config && config.photos) || ["your setup", "a measurement in progress"];
@@ -966,6 +967,14 @@ async function init() {
   app.from = params.get("from") || "";
   await loadConfigs();
   await loadAssets();
+  // Add the new project-specific diagrams to the SAME asset registry without changing existing assets or saves.
+  try {
+    const extra = (await import("./project-expansion-art.js?v=1")).default || [];
+    for (const a of extra) if (a && a.id && !BY_ID.has(a.id)) {
+      const item = Object.assign({ kind: "art" }, a);
+      ART.push(item); BY_ID.set(item.id, item); DIAGRAM_IDS.push(item.id);
+    }
+  } catch(e) { console.warn("Optional project diagrams could not load."); }
   if (document.fonts && document.fonts.load) {
     await Promise.race([Promise.all(FONTS.map(f => document.fonts.load(`700 20px "${f.family}"`).catch(() => 0))), new Promise(r => setTimeout(r, 2500))]);
     document.fonts.addEventListener && document.fonts.addEventListener("loadingdone", () => app.render());
