@@ -9,7 +9,7 @@ export const BRAND = {
   storagePrefix: "roblux",          // IndexedDB name + localStorage keys (keep stable so saves survive a rename)
   backUrl: "../../../arcade/index.html",
   backLabel: "Back to the Arcade",
-  version: "0.11.0",
+  version: "0.12.0",
 };
 
 // Graphics presets. "auto" picks one from the device on first launch.
@@ -43,6 +43,8 @@ export const CAMERA = {
 
 // Economy — all reward numbers live here (spec §10). Lux Tokens are the only currency.
 export const ECONOMY = {
+  challenge: { tokens: 10, xp: 15 }, // each finished challenge card (notice board in the hub)
+  errand: { tokens: 20, xp: 25 },    // each of the three hub errands, once
   startTokens: 40,
   tutorial: { tokens: 25, xp: 40 },
   hubCollectible: { tokens: 5, xp: 5 },

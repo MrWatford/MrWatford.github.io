@@ -9,7 +9,7 @@ import { PhysicsWorld } from "./engine/physics.js";
 import { Controller } from "./engine/controller.js";
 import { FollowCamera } from "./engine/camera.js";
 import { Particles } from "./engine/fx.js";
-import { Audio } from "./engine/audio.js?v=0.11.0";
+import { Audio } from "./engine/audio.js?v=0.12.0";
 import * as K from "./engine/kit.js";
 import { setTextureQuality, glowSprite } from "./engine/textures.js";
 import { Avatar } from "./avatar/avatar.js";
@@ -98,6 +98,7 @@ function onStateChange(kind, d) {
   if (!G.profileActive) return;
   ui.hud(G.state);
   if (kind === "reward" && d.levelUp) { ui.banner(`Level ${d.levelUp}!`, "You're growing as an explorer"); audio.play("achievement"); }
+  if (kind === "challenge") { ui.toast(d.card.icon, "Challenge done: " + d.card.name, d.paid ? `+${d.paid.tokens} Lux Tokens` : ""); audio.play("medal"); }
   if (kind === "achievement") { ui.toast(d.icon, "Achievement: " + d.name, d.desc, "ach"); audio.play("achievement"); }
 }
 
@@ -116,7 +117,7 @@ const ctx = {
   travel: (id, spawn, p) => travel(id, spawn, p),
   openPortal, openWardrobe: () => openCreator("wardrobe"), openAchievements: () => ui.openPanel("Trophy Gallery", ui.achievementsBody(G.state), { onClose: resume }) || pause(true, true),
   save, snapCamera: () => cam.snap(controller.pos, controller.yaw), runHud, showResults, flash,
-  get camera() { return renderer.camera; },
+  get camera() { return renderer.camera; }, get follow() { return cam; },
   raceHud: (d) => raceHud(d),
   pauseFor(on) { G.paused = !!on; if (on) input.reset(); audio.setPaused(!!on); },
   openPortalById(key) { const e = portalEntries().find((q) => q.key === key); if (e) { G.paused = false; openPortal(e); } },
@@ -462,7 +463,7 @@ function bindGlobal() {
   $("#btnSettings").onclick = () => { startAudio(); settingsPanel(); };
   $("#btnHelp").onclick = () => { startAudio(); ui.openPanel("How to Play", ui.helpBody(input.isTouch, settings.keys)); };
   input.on("pad", (what) => { startAudio(); if (G.mode !== "play" || parkOpen) return; if (what === "pause") { if (ui.isOpen()) { if (ui.panelEsc !== false) ui.closePanel(); } else pause(!G.paused); } if (what === "map" && !G.paused && !ui.isOpen()) { pause(true, true); mapPanel(); } });
-  input.on("device", () => { if (G.mode === "play") showHud(true); G.near = G.nearLabel = null; });
+  input.on("device", () => { if (G.mode === "play") showHud(true); G.nearLabel = null; /* redraw the prompt with the right button name */ });
   padNav = new PadNav(() => { // B button: back out of whatever is open
     if (ui.isOpen()) { if (ui.panelEsc !== false) ui.closePanel(); } else if (G.mode === "decorate") G.world.onKey({ code: "Escape" });
   });
