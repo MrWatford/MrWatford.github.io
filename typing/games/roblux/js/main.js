@@ -9,7 +9,7 @@ import { PhysicsWorld } from "./engine/physics.js";
 import { Controller } from "./engine/controller.js";
 import { FollowCamera } from "./engine/camera.js";
 import { Particles } from "./engine/fx.js";
-import { Audio } from "./engine/audio.js?v=0.10.0";
+import { Audio } from "./engine/audio.js?v=0.11.0";
 import * as K from "./engine/kit.js";
 import { setTextureQuality, glowSprite } from "./engine/textures.js";
 import { Avatar } from "./avatar/avatar.js";
@@ -233,7 +233,8 @@ function pauseMenu() {
     !inHub ? b("🏠", "Return to Hub", async () => { if (W.activeRun && W.activeRun() && !(await ui.confirm("Leave this run?", "Your current run's time won't count. Medallions you already found stay collected.", "Leave", "Keep playing"))) return pauseMenu(); travel("hub", W.id === "wonderworks-park" ? "wonderworks" : W.id === "summit-rescue" || W.id === "redbank-creek" ? "rescue-post" : "portal"); }) : null,
     W.isCourse ? b("↺", W.isRace ? "Restart race" : "Restart run", () => { W.restart(); pause(false); }) : null,
     W.isCourse && !(W.isRace && !W.activeRun()) ? b("⚑", W.isRace ? "Put car back on the road" : "Back to checkpoint", () => { W.respawn(); pause(false); }) : null,
-    W.isCourse && !W.isRace ? b("🎯", W.practice ? "Switch to timed run" : "Practice mode (no timer)", () => { W.togglePractice(); pause(false); }) : null,
+    ...(W.pauseItems ? W.pauseItems().map(([i, l, f]) => b(i, l, () => { pause(false); f(); })) : []),
+    W.isCourse && !W.isRace && W.togglePractice ? b("🎯", W.practice ? "Switch to timed run" : "Practice mode (no timer)", () => { W.togglePractice(); pause(false); }) : null,
     inHub ? b("👕", "Wardrobe", () => openCreator("wardrobe")) : null,
     inHub ? b("🏠", "Go to my home", () => travel("home", "door")) : null,
     inHub && G.state.p.progress.tutorial === "pending" ? b("⏭", "Skip the tour", () => { W.skipTour(); pause(false); }) : null,
@@ -323,7 +324,7 @@ function openPortal(entry) {
   }
   if(entry.lead.kind === "explore" && entry.lead.status === "playable") {
     body.append(el("div", {class:"row end"}, el("button", {class:"btn ghost", onclick:()=>ui.closePanel()}, "Close"),
-      el("button", {class:"btn warm", autofocus:true, onclick:()=>{ui.closePanel(true);travel(entry.lead.id,"start");}}, "▶ Explore " + entry.lead.short)));
+      el("button", {class:"btn warm", autofocus:true, onclick:()=>{ui.closePanel(true);travel(entry.lead.id,"start");}}, "▶ " + (entry.lead.cta || "Explore " + entry.lead.short))));
     ui.openPanel(entry.title, body, {onClose:resume}); return;
   }
   const racing = entry.lead.kind === "racing";
@@ -398,7 +399,8 @@ function raceHud(d) {
 }
 function runHud(d) {
   G.runData = d; $("#hudRun").hidden = !d; $("#hud").classList.toggle("running", !!d); if (!d) return;
-  $("#runTime").textContent = d.practice ? "Practice" : fmtTime(d.time); $("#runCp").textContent = `Checkpoint ${d.cp}/${d.cps}`; $("#runMed").textContent = `Medallions ${d.medals}/3`; $("#runGoal").textContent = d.goal;
+  $("#runCp").hidden = !!d.medalWord && !d.cps; $("#runMed").hidden = !!d.medalWord && !d.medalsTotal;
+  $("#runTime").textContent = d.practice ? "Practice" : fmtTime(d.time); $("#runCp").textContent = `Checkpoint ${d.cp}/${d.cps}`; $("#runMed").textContent = d.medalWord ? `${d.medalWord} ${d.medals}/${d.medalsTotal}` : `Medallions ${d.medals}/3`; $("#runGoal").textContent = d.goal;
 }
 function flash() { const f = $("#fade"); f.style.transition = "opacity .12s"; f.classList.add("on"); setTimeout(() => { f.classList.remove("on"); setTimeout(() => (f.style.transition = ""), 300); }, 140); }
 function showHud(on) {
@@ -516,6 +518,7 @@ function loop(now) {
     W.frame(dt, G.time);
   } else if (G.mode === "decorate" && W) {
     const shot = W.cameraShot(); renderer.camera.position.lerp(shot.pos, Math.min(1, dt * 5)); renderer.camera.lookAt(shot.look);
+    if (W.hideBlob) blob.visible = false;
     avatar.animate(dt, { speed: 0, grounded: true }); W.frame(dt, G.time);
   } else if (G.mode === "play" && W) {
     if (!G.paused && !ui.isOpen()) {
