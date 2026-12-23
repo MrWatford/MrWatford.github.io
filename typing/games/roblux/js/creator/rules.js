@@ -122,12 +122,12 @@ export function workshop(state) {
     store(id, level) { const e = find(id); if (!e) return false; const code = encode(level); if (code === e.code) return true; if (code.split("-")[3] !== e.code.split("-")[3]) e.best = null; e.code = code; save(); return true; },
     remove(id) { const i = C.levels.findIndex((e) => e.id === id); if (i < 0) return false; C.levels.splice(i, 1); if (C.last === id) C.last = null; save("now"); return true; },
     starterDone: (id) => state.has("creator:starter:" + id),
-    finishStarter(id) { if (!STARTERS.some((s) => s.id === id)) return null; const r = state.grant("creator:starter:" + id, E.starter, "Ready-made level"); if (STARTERS.every((s) => state.has("creator:starter:" + s.id))) state.achieve("creator-starters"); return r; },
+    finishStarter(id) { if (!STARTERS.some((s) => s.id === id)) return null; const r = state.grant("creator:starter:" + id, E.starter, "Ready-made level"); if (STARTERS.every((s) => state.has("creator:starter:" + s.id))) state.achieve("creator-starters"); state.note("creator"); return r; },
     // Finishing your own level pays once for the first and once for the third different level, never per run.
     finishOwn(id, time) {
       const e = find(id); if (!e || !(time > 0)) return null; const L = decode(e.code), out = { best: e.best == null || time < e.best, real: isRealLevel(L), reward: null }; if (out.best) e.best = Math.round(time * 100) / 100;
       if (out.real) { state.grant("creator:own:" + id, {}, ""); out.reward = state.grant("creator:own-first", E.ownFirst, "Your first level"); state.achieve("creator-builder"); if (state.p.events.filter((k) => /^creator:own:lv-/.test(k)).length >= 3) { out.reward = state.grant("creator:own-three", E.ownThree, "Three levels built") || out.reward; state.achieve("creator-architect"); } }
-      save("now"); return out;
+      state.note("creator"); save("now"); return out;
     },
   };
 }
