@@ -289,6 +289,7 @@ export class Avatar {
     // wave / cheer overlays
     if (this.wave > 0) { this.wave -= dt; const w = Math.min(1, this.wave * 3, (1.6 - this.wave) * 4); P.shoulderR = [-2.6 * w + P.shoulderR[0] * (1 - w), 0, 0.4 * w + Math.sin(this.time * 12) * 0.35 * w]; P.elbowR = [-0.4 * w, 0, 0]; }
     if (this.cheer > 0) { this.cheer -= dt; const w = Math.min(1, this.cheer * 3, (2 - this.cheer) * 4); const hop = Math.abs(Math.sin(this.time * 9)) * 0.08 * w; bob += hop; for (const side of ["L", "R"]) { const sg = side === "L" ? -1 : 1; P["shoulder" + side] = [-2.8 * w, 0, sg * (0.5 + Math.sin(this.time * 9) * 0.15) * w]; P["elbow" + side] = [-0.2, 0, 0]; } this.setFaceTemp && 0; }
+    if (this.sit) { P.thighL = [-1.5, 0, -0.1]; P.thighR = [-1.5, 0, 0.1]; P.kneeL = [1.35, 0, 0]; P.kneeR = [1.35, 0, 0]; P.footL = P.footR = [0.1, 0, 0]; P.spine = [-0.06 + br * 0.012, 0, 0]; P.hips = [0, 0, 0]; if (!(this.wave > 0)) { P.shoulderR = [-1.0, 0, -0.12]; P.elbowR = [-0.5, 0, 0]; } P.shoulderL = [-1.0, 0, 0.12]; P.elbowL = [-0.5, 0, 0]; bob = 0; } // driving
     if (this.carry) { const sw = Math.sin(this.time * 7) * 0.04 * Math.min(1, st.speed || 0); for (const side of ["L", "R"]) { const sg = side === "L" ? -1 : 1; P["shoulder" + side] = [-1.15 + sw * sg, 0, sg * 0.22]; P["elbow" + side] = [-0.55, 0, 0]; } }
     // blink
     this.blinkT -= dt; if (this.blinkT <= 0) { if (!this.blink) { this.blink = true; this.blinkT = 0.12; } else { this.blink = false; this.blinkT = 2 + Math.random() * 3; } this.faceMat.map = faceTex(this.look.face, this.blink); }
