@@ -11,6 +11,7 @@ import { ECONOMY } from "../config.js";
 import { fmtTime } from "../ui/ui.js";
 import { buildWonderworksGate } from "./wonderworks-gate.js";
 import { buildRescuePost } from "./rescue-post.js";
+import { buildErrands } from "../hub/hub-errands.js";
 import { ACHIEVEMENTS } from "../game/state.js";
 
 const V = THREE.Vector3;
@@ -406,7 +407,11 @@ export function create(ctx) {
     { name: "Otto", speed: 1.2, look: { body: "standard", skin: 3, face: "curious", hairColor: 3, hair: "hair-curly", top: "top-sweater", topColor: 4, bottom: "bottom-jeans", bottomColor: 0, shoes: "shoes-hightops", shoesColor: 1, hat: "hat-none", hatColor: 0, glasses: "glasses-none", back: "back-explorer", backColor: 10, neck: "neck-scarf" }, route: [[0, -13.6, 6, "look"], [-6.5, -11.2, 4, "look"], [-2, -12.4, 0], [6.5, -11.2, 5, "look"], [2, -12.6, 0]], lines: ["The Skybreak portal has three courses now. Canyon Crossing opens after you finish Meadow Run!", "Did you know Meadow Run has three hidden medallions? One floats high above the bounce pad.", "Gold time on Meadow Run is under 1:15. I'm still working on it!"] },
     { name: "Sol", speed: 1.1, look: { body: "slim", skin: 5, face: "joy", hairColor: 5, hair: "hair-bob", top: "top-jacket", topColor: 5, bottom: "bottom-joggers", bottomColor: 7, shoes: "shoes-sneakers", shoesColor: 7, hat: "hat-beanie", hatColor: 5, glasses: "glasses-shades", back: "back-none", backColor: 0, neck: "neck-none" }, route: [[-17.4, 3.2, 4, "wave"], [-17.6, -2.4, 5, "look"]], lines: ["Welcome to the Wardrobe Pavilion! Step inside and press E to try new looks.", "Some outfits are earned, not bought — like the Skybreak Runner Top for a gold time.", "Everything here is just for looks. Pick what makes you smile!"] },
   ];
-  const npcs = NPC_DEFS.slice(0, Math.max(2, Math.round(NPC_DEFS.length * (Q.npc ?? 1)))).map((d) => new NPC(ctx, Object.assign({ ground: groundHeight }, d)));
+  const npcs = NPC_DEFS.slice(0, Math.max(2, Math.round(NPC_DEFS.length * (Q.npc ?? 1)))).map((d) => new NPC(ctx, Object.assign({ ground: groundHeight, onTalk: (n) => { if (tour.active || !errands.talk(d.name)) ctx.ui.say(d.name, d.lines[n.line++ % d.lines.length]); } }, d)));
+  // ---------- notice board, errands and challenge cards ----------
+  const shardText = () => (shards.every((s) => s.taken) ? "Meadow Run waits in the Portal Gardens. Can you get a gold time?" : `Explore! Lumen Shards found: ${ctx.state.p.progress.hubShards.length}/8`);
+  const errands = buildErrands(ctx, { boxC, cylC, busy: () => tour.active, idleObjective: () => { if (!tour.active) ctx.ui.objective(shardText()); } });
+  errands.addBubble("Juniper", guidePos); for (const n of npcs) if (n.name === "Milo" || n.name === "Pria") errands.addBubble(n.name, n.pos);
   // ---------- interactables ----------
   for (const p of portals) ctx.addInteract({ pos: p.pos, radius: 3.0, label: p.playable ? `Enter ${p.entry.short}` : `${p.entry.short} — Coming Later`, act: () => { if (p.playable) ctx.openPortal(p.entry); else ctx.ui.toast("🚧", p.entry.short + " is coming later", "This world isn't playable yet. Skybreak Trails is open now!"); } });
   ctx.addInteract({ pos: new V(WX - 0.5, 0.6, WZ), radius: 3.6, label: "Open the Wardrobe", act: () => ctx.openWardrobe() });
@@ -419,6 +424,7 @@ export function create(ctx) {
     guide.wave = 1.6; ctx.audio.play("interact");
     const t = tour;
     if (t.active && t.step === 3) { t.flags.talked = true; ctx.ui.say(guideName, `Hello, ${ctx.state.p.nickname}! Welcome to Aurora Junction. I'm the Junction guide — come talk any time.`); return; }
+    if (!t.active && errands.talk(guideName)) return;
     const tips = [
       `Hi ${ctx.state.p.nickname}! I'm ${guideName}. The Portal Gardens are straight ahead past the fountain — Meadow Run is open!`,
       "Lumen Shards hide all over the Junction. Some are up high — look for stepping stones!",
@@ -524,8 +530,10 @@ export function create(ctx) {
       ctx.controller.setCheckpoint(spawnArrival.pos, spawnArrival.yaw);
       const P = ctx.state.p;
       if (P.progress.tutorial === "pending") startTour();
-      else ctx.ui.objective(shards.every((s) => s.taken) ? "Meadow Run waits in the Portal Gardens. Can you get a gold time?" : `Explore! Lumen Shards found: ${P.progress.hubShards.length}/8`);
+      else ctx.ui.objective(shardText());
     },
+    pauseItems: () => (tour.active ? [] : [["📌", "Notice board", () => errands.openBoard()]]),
+    errands,
     skipTour() { if (tour.active || ctx.state.p.progress.tutorial === "pending") finishTour(true); },
     update(dt) {
       const p = ctx.controller.pos;
@@ -539,9 +547,10 @@ export function create(ctx) {
         const paid = ctx.state.grant("hub:shard:" + s.id, ECONOMY.hubCollectible, "Lumen Shard");
         const n = ctx.state.p.progress.hubShards.length; ctx.ui.toast("💎", `Lumen Shard ${n}/8`, paid ? `+${paid.tokens} Lux Tokens` : "");
         if (n >= 8) { ctx.state.grant("hub:all-shards", ECONOMY.hubAllCollectibles, "All Lumen Shards"); ctx.state.achieve("hub-collector"); ctx.ui.banner("All 8 Lumen Shards!", "Junction Crown unlocked in the Wardrobe"); }
-        if (!tour.active) ctx.ui.objective(`Explore! Lumen Shards found: ${n}/8`);
+        if (!tour.active && !errands.run) ctx.ui.objective(`Explore! Lumen Shards found: ${n}/8`);
         ctx.save();
       }
+      errands.update(dt);
       // tour
       if (tour.active) {
         const s = STEPS[tour.step];
@@ -559,6 +568,7 @@ export function create(ctx) {
       if (marker.visible) { marker.rotation.y += dt; marker.children[0].scale.setScalar(1 + Math.sin(t * 3) * 0.06); }
       for (const p of portals) if (p.gem) { p.gem.rotation.y += dt * 1.2; }
       for (const f of anims) f(t);
+      errands.frame(dt, t);
       guide.animate(dt, { speed: 0, grounded: true }); for (const n of npcs) n.frame(dt);
       // face the player when nearby
       const pp = ctx.controller.pos; if (pp.distanceTo(guidePos) < 6) { const want = Math.atan2(pp.x - guidePos.x, pp.z - guidePos.z); let d = want - guide.root.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); guide.root.rotation.y += d * Math.min(1, dt * 4); }
@@ -571,7 +581,7 @@ export function create(ctx) {
       const k = reduced ? 0 : Math.sin(t * 0.06), j = reduced ? 0 : Math.sin(t * 0.045 + 1);
       return { pos: new V(-4 + k * 7, 9.5 + j * 1.2, 23 - j * 2), look: new V(4 + k * 3, 2.2, -14) };
     },
-    exit() { ctx.ui.objective(""); marker.visible = false; tour.active = false; },
-    dispose() { if (unsubTrophies) unsubTrophies(); for (const m of trophyMats) m.dispose(); for (const n of npcs) n.dispose(); guide.dispose(); shardGeo.dispose(); shardMat.dispose(); markerMat.dispose(); for (const p of portals) p.mat.dispose(); },
+    exit() { errands.exit(); ctx.ui.objective(""); marker.visible = false; tour.active = false; },
+    dispose() { errands.dispose(); if (unsubTrophies) unsubTrophies(); for (const m of trophyMats) m.dispose(); for (const n of npcs) n.dispose(); guide.dispose(); shardGeo.dispose(); shardMat.dispose(); markerMat.dispose(); for (const p of portals) p.mat.dispose(); },
   };
 }

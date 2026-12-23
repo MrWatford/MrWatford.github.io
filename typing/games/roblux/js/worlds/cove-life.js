@@ -12,6 +12,7 @@ import { buildDecor } from "../home/decor-models.js";
 import { townKit, MarkerPool, signMesh, stripeTex } from "../cove/town-kit.js";
 import * as J from "../cove/jobs.js";
 import { ECONOMY } from "../config.js";
+import { buildCart } from "../cove/cart-model.js";
 
 const V = THREE.Vector3;
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -545,6 +546,11 @@ export function create(ctx) {
   places.find((p) => p.id === "cove-hill").spawn.pos.y = ground(-40, -40) + 0.1;
   const spawnArrival = places[0].spawn, spawnCottage = { pos: new V(myDoor.x + 2.2, 0.1, myDoor.z + 0.6), yaw: Math.PI / 2 };
 
+  // ---------- town cart ----------
+  // what you are carrying rides in the tray at the back while you drive
+  const cart = buildCart(ctx, { ground, places, npcs: () => Object.values(npcs), wet: (x, z) => (x < -11 && z > QUAY_EDGE - 0.7) || ground(x, z) < -0.45,
+    onLoad: (tray) => { can.visible = grab.visible = !tray || !job || !job.hasTools; if (!carried) { ctx.avatar.carry = false; return; } if (tray) { tray.add(carried); carried.position.set(0, 0.82, -0.92); ctx.avatar.carry = false; } else { ctx.avatar.root.add(carried); carried.position.set(0, 1.02, 0.42); ctx.avatar.carry = true; } carried.rotation.set(0, 0, 0); } });
+
   scatter.build();
   const _p = new V();
   return {
@@ -558,9 +564,11 @@ export function create(ctx) {
       refreshObjective();
       if (!state.has("cove:visited")) { state.grant("cove:visited", { tokens: 0, xp: 20 }, ""); ctx.ui.banner("Welcome to Cove Life!", "A seaside town with jobs, favours and shells to find", 2600); }
     },
-    update(dt) {
+    pauseItems: () => (cart.away && !cart.riding ? [["🛺", "Call the town cart back", () => cart.home()]] : []),
+    update(dt, inp) {
       const p = ctx.controller.pos;
       for (const n of Object.values(npcs)) n.update(dt, p);
+      cart.update(dt, inp);
       // fall into the harbour → back on the quay
       if (p.y < -1.6) { ctx.audio.play("splash"); ctx.controller.teleport(new V(Math.max(-70, Math.min(-14, p.x)), 0.1, 34), Math.PI); ctx.snapCamera(); ctx.ui.toast("🌊", "Splash!", "Back on dry land."); }
       // discover places
@@ -577,6 +585,7 @@ export function create(ctx) {
     frame(dt, t) {
       for (const f of anims) f(t);
       for (const n of Object.values(npcs)) n.frame(dt);
+      cart.frame(dt);
       for (const s of shells) if (!s.taken) { s.mesh.rotation.y += dt * 1.4; s.mesh.position.y = s.pos.y + Math.sin(t * 2 + s.pos.x) * 0.08; }
       if (kite.visible) kite.rotation.z = 0.5 + Math.sin(t * 2.1) * 0.08;
       if (cloth.visible) cloth.position.y = clothPos.y + Math.sin(t * 2.5) * 0.04;
@@ -587,15 +596,15 @@ export function create(ctx) {
     },
     titleCamera(t) { return { pos: new V(-6 + Math.sin(t * 0.05) * 6, 9, 26), look: new V(4, 2, 0) }; },
     exit() {
-      ctx.ui.objective(""); dropCarry(); ctx.avatar.carry = false;
+      cart.exit(); ctx.ui.objective(""); dropCarry(); ctx.avatar.carry = false;
       for (const o of [can, grab]) { o.removeFromParent(); o.traverse((q) => q.geometry && q.geometry.dispose()); }
       K.mat("lampGlass").emissiveIntensity = lampBase; K.mat("windowGlow").emissiveIntensity = winBase;
       job = null;
     },
-    dispose() { for (const n of Object.values(npcs)) n.dispose(); for (const m of own) m.dispose && m.dispose(); shellGeo.dispose(); },
+    dispose() { cart.dispose(); for (const n of Object.values(npcs)) n.dispose(); for (const m of own) m.dispose && m.dispose(); shellGeo.dispose(); },
     // map (main.js calls this when the player presses Map in Cove Life)
     mapPanel() { return drawMap(); },
-    _debug: { get job() { return job; }, npcs, beds, litter, mailboxes, PICKUPS, sortPos, pantryPos, shedPos, pumpPos, shells, kitePos, clothPos, F, talkTo, setDay: (s) => { dayT = s; }, places },
+    _debug: { get job() { return job; }, npcs, beds, litter, mailboxes, PICKUPS, sortPos, pantryPos, cart, shedPos, pumpPos, shells, kitePos, clothPos, F, talkTo, setDay: (s) => { dayT = s; }, places },
   };
 
   function drawMap() {
@@ -615,6 +624,7 @@ export function create(ctx) {
     x.font = "bold 14px Nunito, sans-serif"; x.textAlign = "center";
     for (const pl of places) { const found = P.progress.discovered.includes(pl.id); x.fillStyle = found ? "#ffd27a" : "#7a86a8"; x.beginPath(); x.arc(tx(pl.x), tz(pl.z), 7, 0, 7); x.fill(); x.fillStyle = "#fff4dc"; x.strokeStyle = "rgba(13,22,48,.9)"; x.lineWidth = 4; const label = found ? pl.name : "???"; x.strokeText(label, tx(pl.x), tz(pl.z) - 12); x.fillText(label, tx(pl.x), tz(pl.z) - 12); }
     x.fillStyle = "#ffc27a"; for (const m of markerTargets) { x.beginPath(); x.arc(tx(m.x), tz(m.z), 5, 0, 7); x.fill(); }
+    x.font = "20px sans-serif"; x.textBaseline = "middle"; if (!cart.riding) x.fillText("🛺", tx(cart.cart.x), tz(cart.cart.z)); x.textBaseline = "alphabetic";
     const pp = ctx.controller.pos; x.save(); x.translate(tx(pp.x), tz(pp.z)); x.rotate(-ctx.controller.yaw + Math.PI); x.fillStyle = "#ff8a3a"; x.strokeStyle = "#fff"; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -11); x.lineTo(8, 8); x.lineTo(0, 4); x.lineTo(-8, 8); x.closePath(); x.fill(); x.stroke(); x.restore();
     const travelBtns = el("div", { class: "row" }, ...places.filter((pl) => P.progress.discovered.includes(pl.id)).map((pl) => el("button", { class: "btn", onclick: () => { ctx.ui.closePanel(true); ctx.pauseFor(false); ctx.audio.play("whoosh"); ctx.flash && ctx.flash(); ctx.controller.teleport(pl.spawn.pos, pl.spawn.yaw); ctx.snapCamera(); } }, "→ " + pl.name)));
     ctx.pauseFor(true);
