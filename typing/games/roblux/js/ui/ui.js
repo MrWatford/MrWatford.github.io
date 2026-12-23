@@ -103,6 +103,8 @@ export class UI {
       el("p", {}, "Drift around corners to fill the boost bar, then let go for a burst of speed. Glowing arrow pads on the road give a free boost."),
       el("h3", {}, "Cove Life"),
       el("p", {}, `Walk up to anyone with a ! above their head and press ${isTouch ? "Use" : keyLabel(keys.interact)} to talk. Pick a job: deliver parcels, tidy the park or stock the café. Your to-do list shows at the top of the screen and glowing markers point the way. One job at a time; leaving Cove Life cancels an unfinished job. Shells, favours and the decor shop are there too.`),
+      el("h3", {}, "Creator Lab"),
+      el("p", {}, "Pick a part from the tray and click (or tap) where it should go. Turn, Move, Erase and Undo fix mistakes, and the floor arrows let you build higher. Press Play to run your level. A running jump clears 2 empty squares, or 1 if you are also going up a step. Levels save by themselves on this device; Share turns one into a code or a file."),
       el("h3", {}, "Discovery District"),
       el("p", {}, "Four labs charge the rocket, in any order. Dig Site: each number counts the fossils touching that square. Star Terrace: carry the loose planets to their orbits. Circuit Works: stand on a tile and turn it until all 3 lamps glow. Animal Sanctuary: study the tracks, take the right food and follow the footprints. Then press the big red button!"),
       el("h3", {}, "Crownvale Expedition"),
