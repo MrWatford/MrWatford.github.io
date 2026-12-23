@@ -97,6 +97,17 @@ window.GAMES = [
     alt: "A grassy valley seen through a broken stone arch with a glowing teal seam.",
     input: "Needs a keyboard and mouse. Not for phones or tablets.",
     enabled: true
+  },
+  {
+    id: "hoop-havoc",
+    title: "Hoop Havoc",
+    path: "typing/games/hoop-havoc/index.html",
+    teaser: "Dunk, block, and unleash wild powers in fast 1v1 and 2v2 basketball. Pick from 24 athletes or create your own.",
+    category: "Sports",
+    thumb: "images/games/thumbs/hoop-havoc.jpg",
+    alt: "A player in green leaps over a defender to dunk in a packed arena.",
+    input: "Keyboard, touch, or a game controller.",
+    enabled: true
   }
 ];
 
