@@ -52,6 +52,7 @@ export const ITEMS = [
   { id: "hat-sun", cat: "hat", name: "Sun Hat", price: 80 },
   { id: "hat-explorer", cat: "hat", name: "Explorer Hat", price: 150 },
   { id: "hat-crown", cat: "hat", name: "Junction Crown", price: 0, unlock: "hub-collector" },
+  { id: "hat-hardhat", cat: "hat", name: "Builder's Hard Hat", price: 0, unlock: "creator-builder" },
   { id: "hat-helmet", cat: "hat", name: "Star Helmet", price: 0, unlock: "discovery-launch" },
   { id: "hat-sailor", cat: "hat", name: "Sailor Cap", price: 0, unlock: "cove-regular" },
   // glasses
