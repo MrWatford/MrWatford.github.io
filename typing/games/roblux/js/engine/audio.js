@@ -278,6 +278,15 @@ const THEMES = {
     mel: .27, lens: [2,2,3,4], padType: 'triangle', padCut: 780, padVol: .024,
     pluckVol: .047, bassPos: [0,4], bassLen: 3.2, bassVol: .056, perc: null,
   },
+  // Creator Lab: light and busy, F – Dm – Bb – C, for thinking while you build.
+  creator: {
+    bpm: 96,
+    chords: [[53, 57, 60, 67], [50, 57, 60, 65], [58, 62, 65, 69], [48, 55, 60, 64]],
+    roots: [41, 38, 46, 36],
+    scale: [65, 67, 69, 72, 74, 77, 79, 81],
+    mel: .4, lens: [1, 2, 2, 3], padType: 'triangle', padCut: 1300, padVol: .03,
+    pluckVol: .06, bassPos: [0, 4], bassLen: 1.6, bassVol: .075, perc: 'hub',
+  },
   // Discovery District: bright and curious, C – Em – F – G, bubbly plucks.
   discovery: {
     bpm: 104,
