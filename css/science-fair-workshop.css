@@ -102,3 +102,25 @@
 /* Keep in-page focus targets below the shared sticky classroom header. */
 html:has(body.science-workshop){scroll-padding-top:160px}
 .science-workshop :is(h1,h2,h3,button,input,select,textarea,summary){scroll-margin-top:14px}
+
+/* Classroom-friendly revision: compact tool headings, one task at a time. */
+.ws-tool-hero{grid-template-columns:minmax(0,1fr) 148px;padding:12px 18px}
+.ws-tool-hero h1{font-size:clamp(1.6rem,3vw,2.25rem);margin:2px 0 5px}
+.ws-tool-hero .ws-eyebrow{margin:0;font-size:.68rem}
+.ws-tool-hero .ws-illustration{max-height:85px}
+.ws-toolnav{margin-bottom:10px}
+.ws-toolnav a{min-height:40px;display:flex;align-items:center;line-height:1.2}
+.ws-selected{grid-template-columns:88px minmax(0,1fr) auto;margin:10px 0;padding:9px 12px}
+.ws-selected-copy h2{font-size:1.2rem}
+.ws-tool-host{margin-top:12px}
+.ws-card-launch{font-size:1rem}
+@media(max-width:650px){
+ .ws-tool-hero{grid-template-columns:minmax(0,1fr) 76px;padding:10px 12px}
+ .ws-tool-hero h1{font-size:1.55rem}
+ .ws-selected{grid-template-columns:60px minmax(0,1fr) auto}
+ .ws-selected .ws-outline{grid-column:auto;padding:7px;font-size:.78rem}
+ .ws-selected-copy h2{font-size:1rem}
+ .ws-selected-meta{font-size:.76rem;gap:4px}
+ .ws-selected-copy .ws-eyebrow{font-size:.65rem}
+}
+@media(max-width:375px){.ws-selected{grid-template-columns:60px minmax(0,1fr)}.ws-selected .ws-outline{grid-column:1/-1}}

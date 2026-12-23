@@ -87,7 +87,7 @@
   function validate(raw) {
     raw=obj(raw);
     const byGrade=obj(raw.byGrade);
-    return {grade:oneOf(raw.grade,GRADE,"6"),view:oneOf(raw.view,VIEWS,"academy"),byGrade:Object.fromEntries(GRADE.map(g=>[g,cleanGrade(byGrade[g])]))};
+    return {grade:oneOf(raw.grade,GRADE,"6"),view:oneOf(raw.view,VIEWS,"planner"),byGrade:Object.fromEntries(GRADE.map(g=>[g,cleanGrade(byGrade[g])]))};
   }
   // Canonical project data, never an invented parallel catalog.
   function guide(p) {
@@ -132,7 +132,7 @@
     const button=(label,act,cls="")=>`<button type="button" class="${cls}" data-act="${act}">${label}</button>`;
     const topicLink=(label,tool)=>button(label,tool,"ws-r-jump");
     const nav=[
-      ["academy","Research Academy","Learn & discover"],["planner","Paper Planner","Organize your ideas"],["sources","Source Organizer","Track and cite evidence"],["practice","Practice Workshop","Try short activities"],["proof","Proofreading","Review & export"]
+      ["planner","1. Plan my paper",""],["sources","2. Save my sources",""],["proof","3. Check my work",""],["academy","Learn how to research",""],["practice","Practice writing",""]
     ];
     function exercise(key,title){
       return `<section class="ws-r-exercise"><h3>${title}</h3><p class="ws-r-exercise-label">Practice only • fictional examples</p>${QUESTIONS[key].map((x,i)=>{
@@ -166,10 +166,10 @@
       ];
       return `<div class="ws-r-paper"><div class="ws-r-section-label">Your own work</div><h2>Paper Planner · Grade ${state.grade}</h2><p>Required paper: <strong>${lengthFor(state.grade)} pages</strong>. Turn it in February 26, 2027. This is a planning notebook, not a finished research paper or a submission.</p>
       <fieldset class="ws-r-mode"><legend>What kind of project did your teacher approve?</legend><label><input type="radio" name="ws-r-mode" value="experiment" ${!model?"checked":""}> Experiment</label><label><input type="radio" name="ws-r-mode" value="model" ${model?"checked":""}> Research & model</label></fieldset>
-      <div class="ws-r-tip"><strong>Optional writing tip:</strong> ${state.grade==="6"?"Make a short, clear outline that covers the whole investigation. Group closely related ideas as you draft your two-page paper.":"Use your three pages to add more scientific explanation, detail about the method, and discussion of evidence."} Your teacher's instructions take priority. No required paragraph count is set here.</div>
+      <details class="ws-r-tip"><summary>Writing tips for my grade</summary><strong>Optional writing tip:</strong> ${state.grade==="6"?"Make a short, clear outline that covers the whole investigation. Group closely related ideas as you draft your two-page paper.":"Use your three pages to add more scientific explanation, detail about the method, and discussion of evidence."} Your teacher's instructions take priority. No required paragraph count is set here.</details>
       <details class="ws-r-reference"><summary>See the approved project procedure and safety notes</summary><ol>${g.procedure.map(step=>`<li>${e(step)}</li>`).join("")}</ol><h3>Safety</h3><ul>${(p.safety||[]).map(step=>`<li>${e(step)}</li>`).join("")}</ul></details>
-      <div class="ws-r-notebook">${defs.map(([id,title,prompt,ref],i)=>`<article class="ws-r-note"><div class="ws-r-note-head"><span class="ws-r-note-num">${i+1}</span><h3><label for="ws-r-note-${id}">${e(title)}</label></h3></div><p>${e(prompt)}</p>${ref?`<details><summary>See project reference</summary><p>${e(ref)}</p></details>`:""}<textarea id="ws-r-note-${id}" data-note="${id}" maxlength="4000" rows="4" placeholder="Type your own ideas or notes here…">${e(active().notes[id])}</textarea>
-      ${id==="results"&&!model?topicLink("Open my Data & Graph Studio","data"):""}${id==="sources"?button("Open Source Organizer","sources","ws-r-jump"):""}</article>`).join("")}</div>
+      <div class="ws-r-notebook">${defs.map(([id,title,prompt,ref],i)=>`<details class="ws-r-note" ${i===0?'open':''}><summary class="ws-r-note-head"><span class="ws-r-note-num">${i+1}</span><strong>${e(title)}</strong>${active().notes[id]?'<span class="ws-r-note-status">Notes saved</span>':''}</summary><label class="ws-r-sr" for="ws-r-note-${id}">${e(title)}</label><p>${e(prompt)}</p>${ref?`<details><summary>See project reference</summary><p>${e(ref)}</p></details>`:""}<textarea id="ws-r-note-${id}" data-note="${id}" maxlength="4000" rows="4" placeholder="Type your own ideas or notes here…">${e(active().notes[id])}</textarea>
+      ${id==="results"&&!model?topicLink("Open my Data & Graph Studio","data"):""}${id==="sources"?button("Open Source Organizer","sources","ws-r-jump"):""}</details>`).join("")}</div>
       <div class="ws-r-actions">${button("Review my work","proof","ws-r-primary")}${button("Print or save planner PDF","print","ws-r-secondary")}</div></div>`;
     }
     function refText(s){
@@ -209,9 +209,9 @@
     }
     function paint(){
       root.innerHTML=`<section class="ws-research"><div class="ws-r-header">
-      <div class="ws-r-header-text"><span class="ws-r-kicker">My research notebook</span><h2>Your research desk</h2><p>Choose your grade and open a notebook section.</p>
+      <div class="ws-r-header-text"><span class="ws-r-kicker">My research notebook</span><h2>My research paper</h2><p>Choose your grade, then start with your paper plan.</p>
       <div class="ws-r-grade-row"><label for="ws-r-grade">My grade</label><select id="ws-r-grade">${GRADE.map(x=>`<option value="${x}" ${state.grade===x?"selected":""}>Grade ${x}</option>`).join("")}</select><span class="ws-r-page-badge">${lengthFor(state.grade)}-page paper</span></div></div><div class="ws-r-art">${art}</div></div>
-      <nav class="ws-r-tabs" aria-label="Research tools">${nav.map(([id,title,sub])=>`<button type="button" data-act="${id}" ${state.view===id?'aria-current="page"':''}><strong>${title}</strong><small>${sub}</small></button>`).join("")}</nav>
+      <nav class="ws-r-tabs" aria-label="Research tools">${nav.map(([id,title,sub])=>`<button type="button" data-act="${id}" ${state.view===id?'aria-current="page"':''}><strong>${title}</strong>${sub?'<small>'+sub+'</small>':''}</button>`).join("")}</nav>
       <div class="ws-r-active-view" tabindex="-1">${{academy,planner,sources,practice,proof}[state.view]()}</div>
       <footer class="ws-r-footer"><a href="handouts/science-project-guide-grades-6-8.pdf?v=2">Official Science Project Guide (PDF)</a><a href="handouts/roadmap-to-the-science-fair-grades-6-8.pdf?v=2">Science Fair Roadmap (PDF)</a><a href="${url}">Return to approved project</a>${topicLink("Data & Graph Studio","data")}</footer></section>`;
       // Native fields and delegated controls remain usable with keyboard or touch.

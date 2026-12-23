@@ -3,13 +3,13 @@
 (function(){
 "use strict";
 const META = {
- data:{title:"Data & Graph Studio",sub:"Measure. Compare. Discover.",description:"Turn your real measurements into clear tables, calculations and beautiful graphs.",label:"Analysis Lab",icon:"analysis",color:"#2b7080",file:"data-graph"},
- rescue:{title:"Project Rescue Station",sub:"Stuck? Let’s work it out.",description:"Diagnose problems, check your setup and find safe next steps for your experiment.",label:"Troubleshooting Bench",icon:"rescue",color:"#ad662c",file:"rescue"},
- finder:{title:"Find My Perfect Project",sub:"Discover what fits you.",description:"Match your interests, materials, budget and available time to approved projects.",label:"Discovery Lab",icon:"finder",color:"#36774a",file:"finder"},
- research:{title:"Research & Writing Center",sub:"Explore. Think. Write.",description:"Find reliable sources, plan your own research paper and review your writing.",label:"Research Library",icon:"research",color:"#625278",file:"research"}
+ data:{title:"Data & Graph Studio",sub:"Measure. Compare. Discover.",description:"Enter your measurements. Make a graph. Explain what you found.",label:"Analysis Lab",icon:"analysis",color:"#2b7080",file:"data-graph"},
+ rescue:{title:"Project Rescue Station",sub:"Stuck? Let’s work it out.",description:"Choose what went wrong and get a safe next step.",label:"Troubleshooting Bench",icon:"rescue",color:"#ad662c",file:"rescue"},
+ finder:{title:"Find My Perfect Project",sub:"Discover what fits you.",description:"Answer six quick questions to find projects that fit you.",label:"Discovery Lab",icon:"finder",color:"#36774a",file:"finder"},
+ research:{title:"Research & Writing Center",sub:"Explore. Think. Write.",description:"Find sources, plan your paper, and check your work.",label:"Research Library",icon:"research",color:"#625278",file:"research"}
 };
 const Workshop=window.Workshop={tools:{},meta:META};
-const keys=Object.keys(META), storeKey="mw-science-fair-workshop-v1";
+const keys=["finder","data","rescue","research"], storeKey="mw-science-fair-workshop-v1";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function art(p){return p && typeof projectArt==="function"?projectArt(typeof p==="string"?p:p.id):"";}
 function project(id){return PROJECTS.find(p=>p.id===id)||null;}
@@ -47,9 +47,9 @@ const modulePromises={};
 function loadModule(tool){
  const m=META[tool];if(modulePromises[tool])return modulePromises[tool];
  if(Workshop.tools[tool])return Promise.resolve();
- const styles=new Promise((resolve,reject)=>{const css=document.createElement("link");css.rel="stylesheet";css.href="../css/workshop-"+m.file+".css?v=1";css.onload=()=>resolve();css.onerror=()=>reject(Error("The workspace stylesheet could not load."));document.head.append(css);});
+ const styles=new Promise((resolve,reject)=>{const css=document.createElement("link");css.rel="stylesheet";css.href="../css/workshop-"+m.file+".css?v=2";css.onload=()=>resolve();css.onerror=()=>reject(Error("The workspace stylesheet could not load."));document.head.append(css);});
  const files=tool==="data"?["data-graph-plan",m.file]:tool==="rescue"?["rescue-data",m.file]:[m.file];
- function script(file){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="../js/workshop/"+file+".js?v=1";s.onload=()=>resolve();s.onerror=()=>reject(Error("Could not open this tool. Please reload the page."));document.head.append(s);});}
+ function script(file){return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="../js/workshop/"+file+".js?v=2";s.onload=()=>resolve();s.onerror=()=>reject(Error("Could not open this tool. Please reload the page."));document.head.append(s);});}
  modulePromises[tool]=Promise.all([styles,files.reduce((chain,file)=>chain.then(()=>script(file)),Promise.resolve())]).catch(e=>{delete modulePromises[tool];throw e;});
  return modulePromises[tool];
 }
@@ -58,14 +58,14 @@ function chooseOptions(filter=""){
  const q=filter.trim().toLowerCase();return ["Easy","Medium","Hard"].map(level=>{const ps=PROJECTS.filter(p=>p.difficulty===level&&(!q||(p.title+" "+p.category+" "+p.keywords).toLowerCase().includes(q))).sort((a,b)=>a.title.localeCompare(b.title));return ps.length?'<optgroup label="'+level+' projects">'+ps.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.title)+'</option>').join("")+"</optgroup>":""}).join("");
 }
 function chooser(selected){
- return '<form class="ws-selector" id="ws-selector"><div><label for="ws-project-search">Find a project</label><input id="ws-project-search" type="search" placeholder="Search names or topics" autocomplete="off"></div><div><label for="ws-project-picker">Choose from the approved projects</label><select id="ws-project-picker" required><option value="">Choose a project…</option>'+chooseOptions()+'</select></div><button class="ws-btn" type="submit">Open project</button></form>';
+ return '<form class="ws-selector" id="ws-selector"><div><label for="ws-project-search">Find a project</label><input id="ws-project-search" type="search" placeholder="Search names or topics" autocomplete="off"></div><div><label for="ws-project-picker">Choose your science project</label><select id="ws-project-picker" required><option value="">Choose a project…</option>'+chooseOptions()+'</select></div><button class="ws-btn" type="submit">Start →</button></form>';
 }
 function attachChooser(selected){const form=document.getElementById("ws-selector");if(!form)return;const sel=form.querySelector("select"),inp=form.querySelector("input");if(selected)sel.value=selected;inp.addEventListener("input",()=>{const old=sel.value;sel.innerHTML='<option value="">Choose a project…</option>'+chooseOptions(inp.value);sel.value=old;});form.addEventListener("submit",e=>{e.preventDefault();if(project(sel.value))navigate(active,sel.value);});}
 function nav(tool,id){return '<nav class="ws-toolnav" aria-label="Workshop tools"><a href="'+url(null,id)+'" data-tool="">Workshop</a>'+keys.map(k=>'<a href="'+url(k,id)+'" data-tool="'+k+'" '+(k===tool?'aria-current="page"':'')+'>'+META[k].title+'</a>').join("")+'</nav>';}
-function projectCard(p){return '<section class="ws-selected" aria-label="Selected project"><div class="ws-selected-art">'+art(p)+'</div><div class="ws-selected-copy"><p class="ws-eyebrow">YOUR PROJECT · '+esc(p.difficulty)+'</p><h2>'+esc(p.title)+'</h2><p>'+esc(p.question)+'</p><div class="ws-selected-meta"><span>'+esc(money(p))+' estimated supplies</span><a href="project-center.html#project-'+encodeURIComponent(p.id)+'">Original project instructions ↗</a></div></div><button class="ws-outline" id="ws-change" type="button" aria-expanded="false" aria-controls="ws-changebox">Change project</button></section><div id="ws-changebox" hidden>'+chooser(p.id)+'</div>';}
+function projectCard(p){return '<section class="ws-selected" aria-label="Selected project"><div class="ws-selected-art">'+art(p)+'</div><div class="ws-selected-copy"><p class="ws-eyebrow">YOUR PROJECT · '+esc(p.difficulty)+'</p><h2>'+esc(p.title)+'</h2><div class="ws-selected-meta"><span>'+esc(money(p))+' estimated supplies</span><a href="project-center.html#project-'+encodeURIComponent(p.id)+'">Original project instructions ↗</a></div></div><button class="ws-outline" id="ws-change" type="button" aria-expanded="false" aria-controls="ws-changebox">Change project</button></section><div id="ws-changebox" hidden>'+chooser(p.id)+'</div>';}
 function hub(id){return '<section class="ws-hub-head"><div class="ws-hub-copy"><p class="ws-eyebrow">LIGHTHOUSE BAPTIST ACADEMY · GRADES 6–8</p><h1 id="ws-heading">Science Fair <br><span>Workshop</span></h1><p>From your first question to your final discovery. Choose the tool you need today.</p><div class="ws-hub-tags"><span><b>'+PROJECTS.length+'</b> approved projects</span><span><b>March 9</b> science fair</span></div></div><div class="ws-hub-collage">'+keys.map(k=>'<div class="ws-collage-cell ws-'+k+'-tile">'+poster(k)+'</div>').join("")+'</div></section>'+
- (id?'<div class="ws-resume"><strong>Continue with '+esc(project(id).title)+'</strong><span>Your project will follow you between tools.</span><a href="'+url("data",id)+'" data-tool="data">Open data studio →</a></div>':"")+
- '<h2 class="ws-section-title">What would you like to do?</h2><div class="ws-card-grid">'+keys.map(k=>'<a class="ws-hub-card" href="'+url(k,id)+'" data-tool="'+k+'" style="--accent:'+META[k].color+'">'+poster(k)+'<div class="ws-card-body"><p class="ws-eyebrow">'+META[k].label+'</p><h2>'+META[k].title+'</h2><p>'+META[k].description+'</p><span class="ws-card-launch">Enter '+META[k].label+' <span aria-hidden="true">→</span></span></div></a>').join("")+'</div>';
+ (id?'<div class="ws-resume"><strong>Continue with '+esc(project(id).title)+'</strong><span>Your project will follow you between tools.</span><a href="'+url("data",id)+'" data-tool="data">Record my results →</a></div>':"")+
+ '<h2 class="ws-section-title">What do you need help with?</h2><div class="ws-card-grid">'+keys.map(k=>'<a class="ws-hub-card" href="'+url(k,id)+'" data-tool="'+k+'" style="--accent:'+META[k].color+'">'+poster(k)+'<div class="ws-card-body"><p class="ws-eyebrow">'+META[k].label+'</p><h2>'+META[k].title+'</h2><p>'+META[k].description+'</p><span class="ws-card-launch">Enter '+META[k].label+' <span aria-hidden="true">→</span></span></div></a>').join("")+'</div>';
 }
 function footer(){return '<section class="ws-resource-row" aria-label="Science fair resources"><a href="project-center.html#ideas"><strong>125 Project Ideas</strong><span>Explore the approved collection →</span></a><a href="project-center.html#method"><strong>Scientific Method</strong><span>Review the process →</span></a><a href="project-center.html#board"><strong>Board Studio &amp; Display Guide</strong><span>Plan your trifold →</span></a><a href="handouts/roadmap-to-the-science-fair-grades-6-8.pdf?v=2"><strong>Official Roadmap (PDF)</strong><span>Check teacher deadlines →</span></a></section>';}
 function bindNav(){document.querySelectorAll("#ws-shell a[data-tool]").forEach(a=>a.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();navigate(a.dataset.tool,current?.id||db.selected);}));}
@@ -75,7 +75,7 @@ async function render(focus=false){
  if(current&&!bad){db.selected=current.id;if(!loadIssue)persist();}
  if(!active){host.innerHTML=(bad?'<p class="ws-alert" role="alert">That Workshop link is no longer valid. Pick a tool and an approved project below.</p>':"")+hub(bad?null:current?.id)+footer();bindNav();}
  else{
- const m=META[active];host.innerHTML=nav(active,current?.id)+'<section class="ws-tool-hero" style="--accent:'+m.color+'"><div><p class="ws-eyebrow">'+m.label.toUpperCase()+'</p><h1 id="ws-heading">'+m.title+'</h1><p>'+m.sub+' '+m.description+'</p></div>'+poster(active)+'</section>'+
+ const m=META[active];host.innerHTML=nav(active,current?.id)+'<section class="ws-tool-hero" style="--accent:'+m.color+'"><div><p class="ws-eyebrow">'+m.label.toUpperCase()+'</p><h1 id="ws-heading">'+m.title+'</h1><p>'+m.description+'</p></div>'+poster(active)+'</section>'+
  (bad?'<p class="ws-alert" role="alert">The requested project wasn’t found. Please choose an approved project.</p>':"")+
  (active==="finder"?"":current?projectCard(current):'<section class="ws-start"><h2>First, choose your project.</h2><p>Not sure which project to pick? <a href="'+url("finder")+'" data-tool="finder">Try Find My Perfect Project.</a></p>'+chooser(null)+'</section>')+
  '<div id="ws-tool" class="ws-tool-host" aria-live="off"></div>'+footer();
