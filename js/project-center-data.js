@@ -7109,7 +7109,7 @@ PROJECTS.push(...[
       "rubber",
       "vinyl"
     ],
-    "summary": "Compare different erasers by counting graphite darkness after equal erasing strokes.",
+    "summary": "Compare different erasers by rating remaining graphite darkness after equal erasing strokes.",
     "time": {
       "active": "45–60 minutes",
       "waiting": "None"
@@ -7574,7 +7574,7 @@ PROJECTS.push(...[
       "active": "45–60 minutes",
       "waiting": "Up to 10 minutes per trial"
     },
-    "supplies": "Oil, vinegar, mustard, honey, jars",
+    "supplies": "Oil, vinegar, mustard, mayonnaise, jars",
     "question": "Which food-safe emulsifier keeps oil and vinegar mixed for the longest time?",
     "investigating": "Oil and water-rich vinegar normally separate because their molecules interact differently. Some food ingredients can help stabilize droplets or thicken a mixture, delaying visible separation.",
     "materials": [
@@ -8431,7 +8431,7 @@ PROJECTS.push(...[
       "paste",
       "load"
     ],
-    "summary": "Make three simple flour-and-water glue mixtures and test the strength of equal-sized paper bonds.",
+    "summary": "Make three simple flour and cornstarch glue mixtures and test the strength of equal-sized paper bonds.",
     "time": {
       "active": "About 1 hour setup + 1 hour testing",
       "waiting": "24 hours drying"
