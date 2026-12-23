@@ -954,6 +954,67 @@ function bindTop() {
 
 app.onZoom = () => { $("#bs-zoom-fit").textContent = app.editor.zoomPercent() + "%"; };
 
+/* ================= Science Fair Workshop handoff =================
+   Only an explicitly selected, same-project board receives the transfer.
+   Native charts accept exact numerical values only, otherwise the Data Studio
+   sends a bounded PNG. Nothing is fetched or uploaded.
+   The existing board schema is unchanged.
+ */
+async function receiveWorkshopGraph(params) {
+  const nonce = params.get("workshopGraph");
+  if (!nonce || !/^[\w-]{1,80}$/.test(nonce)) return false;
+  const key = "science-fair-workshop-graph-handoff-v1";
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw || raw.length > 4 * 1024 * 1024) throw Error("No valid graph transfer found. Use the PNG download from Data Studio instead.");
+    const packet = JSON.parse(raw);
+    if (!packet || packet.v !== 1 || packet.nonce !== nonce || packet.projectId !== app.board.projectId || packet.projectId !== params.get("project") ||
+        !Number.isFinite(packet.created) || Date.now() - packet.created > 15 * 60 * 1000 || packet.created > Date.now() + 60000 ||
+        (packet.dest === "new" ? params.get("new") !== "1" : packet.dest !== app.board.id || packet.dest !== params.get("board"))) {
+      throw Error("The graph belongs to a different project or board, or the transfer expired. No graph was added.");
+    }
+    if (app.board.objects.length >= 599) throw Error("This board is full. Save a separate board and try the transfer again.");
+    let obj, label, photoId, newPhoto;
+    if (packet.chart) {
+      const c = packet.chart;
+      const exact = v => typeof v === "string" && /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(v) && Number.isFinite(Number(v)) && Math.abs(Number(v)) < 1e7;
+      if (!["bar","line","scatter"].includes(c.kind) || c.sample !== false || !Array.isArray(c.series) || c.series.length < 1 || c.series.length > 8 ||
+          c.series.some(x => !x || typeof x.name !== "string" || x.name.length > 80 || !/^#[0-9a-f]{6}$/i.test(x.color)) ||
+          !Array.isArray(c.rows) || c.rows.length < 1 || c.rows.length > 40 || c.rows.some(r => !r || typeof r.label !== "string" || r.label.length > 60 ||
+          !Array.isArray(r.values) || r.values.length !== c.series.length || !r.values.every(exact)) ||
+          (c.kind !== "bar" && !c.rows.every(r => exact(r.label)))) throw Error("This graph contains incompatible or nonnumeric data. Download and upload its accurate PNG instead.");
+      const chart = {kind:c.kind, title:cleanText(c.title,120), xLabel:cleanText(c.xLabel,80), yLabel:cleanText(c.yLabel,80),
+        unit:cleanText(c.unit,24), series:c.series.map(x=>({name:cleanText(x.name,80),color:x.color})),
+        rows:c.rows.map(r=>({label:cleanText(r.label,60),values:r.values.slice()})), sample:false, legend:!!c.legend, showValues:false,
+        font:"Nunito Sans",bg:"#ffffff"};
+      obj = makeChart(chart,{x:37,y:11.45,w:10,h:7.6});
+      label = "Imported editable Data Studio graph";
+    } else if (typeof packet.image === "string" && /^data:image\/png;base64,[a-zA-Z0-9+/=]+$/.test(packet.image) && packet.image.length < 3 * 1024 * 1024 &&
+               Number.isFinite(packet.ratio) && packet.ratio > 0.15 && packet.ratio < 15) {
+      if (Object.keys(app.board.photos).length >= MAX_PHOTOS) throw Error("This board has no room for another image. Download the graph PNG and choose another board.");
+      // Decode before attaching to board; reject corrupted image bytes.
+      await new Promise((resolve,reject)=>{ const im=new Image(); im.onload=()=>im.naturalWidth>0&&im.naturalWidth<=2200&&im.naturalHeight<=2200?resolve():reject(Error("The transferred graph image is too large.")); im.onerror=()=>reject(Error("The transferred graph image is damaged.")); im.src=packet.image; });
+      photoId=uid("ph");newPhoto=packet.image;
+      const w=Math.min(10,7.25 * packet.ratio),h=w/packet.ratio;
+      obj=makePhoto(photoId,{x:37+(10-w)/2,y:11.45,w,h,frame:"none",caption:"",hint:"Real student data graph from the Science Fair Workshop"});
+      label = "Imported Data Studio graph image";
+    } else throw Error("That graph couldn't be opened. Download its PNG from Data Studio instead.");
+    // Only a genuinely blank starter graph on an expressly new board is
+    // replaced. On an existing board retain every object (including blanks).
+    // The inserted, selected object is movable and can be undone.
+    const starter = packet.dest==="new" ? app.board.objects.find(o=>o.type==="chart"&&o.chart.kind!=="table"&&o.chart.rows.every(r=>r.values.every(v=>v===""))) : null;
+    if(starter)app.board.objects=app.board.objects.filter(o=>o.id!==starter.id);
+    if(photoId)app.board.photos[photoId]=newPhoto;
+    app.add(obj,{label:"Import graph from Science Fair Workshop"});
+    await app.saveNow(false);
+    if(app.dirty)throw Error("The graph was opened but the board could not be saved. Download a board backup to keep it.");
+    localStorage.removeItem(key);
+    const url=new URL(location.href);url.searchParams.delete("workshopGraph");url.searchParams.delete("new");history.replaceState(null,"",url);
+    toast(label+". Your original experiment data stays in Data Studio. Move the selected graph into position.","ok");
+    return true;
+  }catch(e){toast(e.message||"The Data Studio graph transfer could not finish.","error");return false;}
+}
+
 /* ================= start-up ================= */
 async function init() {
   $$("[data-ic]").forEach(s => { s.outerHTML = icon(s.dataset.ic); });
@@ -999,7 +1060,7 @@ async function init() {
   document.body.classList.remove("bs-loading");
   $("#bs-loader").remove();
   if (!opened) { app.board = newBoard(null, {}); await openBoard(app.board, null); app.dirty = false; dialogs.startDialog(app, { first: true }); }
-  else maybeTour();
+  else { const graphImported = await receiveWorkshopGraph(params); if (!graphImported) maybeTour(); }
   window.addEventListener("keydown", (e) => { if (e.key === "F1") { e.preventDefault(); startTour(app); } });
 }
 function maybeTour() {

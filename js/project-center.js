@@ -183,6 +183,9 @@
         '<h2 id="pd-title">' + esc(p.title) + "</h2>" +
         '<div class="pd-tags">' + levelLabel(p.difficulty) + '<span class="tag">' + esc(theme.label) + "</span></div>" +
         '<a class="pd-practice" href="board-studio.html?project=' + encodeURIComponent(p.id) + '&amp;from=project">Practice Your Display Board</a>' +
+        '<div class="ws-pd-actions" aria-label="Science Fair Workshop tools">' +
+          [['data','Data &amp; Graphs'],['rescue','Rescue Station'],['research','Research &amp; Writing'],['finder','Find My Project']].map(function (pair) { return '<a href="science-fair-workshop.html?tool=' + pair[0] + '&amp;project=' + encodeURIComponent(p.id) + '">' + pair[1] + '</a>'; }).join("") +
+        '</div>' +
       "</header>" +
 
       (typeof projectArt === "function" && PROJECT_ART[p.id]
