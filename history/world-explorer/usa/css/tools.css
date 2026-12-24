@@ -1,0 +1,47 @@
+/* U.S. Explorer tool pages: compare, expedition, journey planner */
+.ut{padding:18px 0 40px}
+.ut-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ut-tools label{font-weight:700;font-size:.85rem}
+.ut-h1{font:600 clamp(1.8rem,5vw,2.8rem)/1.1 "Iowan Old Style",Palatino,Georgia,serif;margin:.4rem 0}
+.ut-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem;margin:14px 0;box-shadow:var(--shadow)}
+.ut-card h2{margin:0 0 .6rem;font:600 1.35rem "Iowan Old Style",Palatino,Georgia,serif}
+.cp-shapes svg{width:100%;max-height:360px;display:block;color:var(--ink)}
+.cp-tablewrap{overflow-x:auto}
+.cp-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.cp-table th,.cp-table td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+.cp-table thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.cp-table tbody th{font-weight:700;width:28%}
+.cp-table small{display:block;color:var(--muted)}
+.cp-table .cp-s{font-size:.78rem;color:var(--muted);width:18%}
+.cp-bar{margin-bottom:14px}.cp-bar h3{margin:0 0 .3rem;font-size:1rem}
+.cp-bar .row{display:grid;grid-template-columns:120px 1fr 150px;gap:8px;align-items:center;margin:3px 0}
+.cp-bar .track{height:16px;background:rgba(0,0,0,.08);border-radius:8px;overflow:hidden}
+.cp-bar .track i{display:block;height:100%;border-radius:8px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cp-bar .v{font-variant-numeric:tabular-nums;font-size:.88rem}
+.ut-map{height:min(60vh,520px);min-height:300px;border-radius:14px;overflow:hidden;background:#06121b;position:relative}
+.ut-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.ut-legs{list-style:none;padding:0;margin:0;display:grid;gap:6px;counter-reset:leg}
+.ut-legs li{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.ut-legs li b{flex:1}
+.ut-legs .mi{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.88rem}
+.ut-total{font:600 1.3rem "Iowan Old Style",Palatino,Georgia,serif;margin:.6rem 0}
+.ut-warn{font-size:.85rem;border-left:4px solid #c98a4b;padding:.4rem .7rem;background:rgba(201,138,75,.1);border-radius:6px}
+.ut-chal{display:grid;gap:8px}
+.ut-chal button{text-align:left}
+.ut-route{stroke:#ffd771;stroke-width:calc(2.4px * var(--u,1));fill:none;stroke-dasharray:calc(6px * var(--u,1)) calc(4px * var(--u,1))}
+.ut-stop{fill:#ffd771;stroke:#2a1c04;stroke-width:calc(1.4px * var(--u,1));r:calc(6px * var(--u,1))}
+.ut-stopn{font:800 calc(10px * var(--u,1)) "Nunito Sans",system-ui;fill:#2a1c04;text-anchor:middle;pointer-events:none}
+.ex-regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ex-region{border-radius:16px;padding:14px;border:2px solid var(--line);background:var(--panel);text-align:left;cursor:pointer;font:inherit;color:inherit}
+.ex-region:focus-visible,.ex-region:hover{border-color:#c98a4b;outline:none;box-shadow:0 0 0 3px rgba(201,138,75,.3)}
+.ex-region b{display:block;font:600 1.3rem "Iowan Old Style",Palatino,Georgia,serif}
+.ex-region i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.ex-stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.ex-stop{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.ex-stop h3{margin:0 0 .2rem;font-size:1.05rem}
+.ex-stop p{margin:.2rem 0;font-size:.9rem}
+@media (max-width:760px){.ut-grid{grid-template-columns:1fr}.cp-bar .row{grid-template-columns:90px 1fr 110px}.cp-table .cp-s{display:none}}
+@media print{.ut-card{box-shadow:none;break-inside:avoid}.ut{padding:0}}
+
+.ut-tools .ux-btn.ghost,.ut .ux-btn.ghost{background:var(--panel);color:var(--ink)!important;box-shadow:none}
+.ut-tools select.ux-btn,.ut-tools select{background:var(--panel);color:var(--ink)!important}

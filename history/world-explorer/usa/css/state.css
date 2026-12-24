@@ -1,0 +1,61 @@
+/* U.S. Explorer — printable state profile + Alabama page (shared) */
+.sp-body main{background:var(--paper)}
+.sp-hero{position:relative;overflow:hidden;color:#f4eedb;background:radial-gradient(ellipse at 70% 40%,#173a4d,#06121b 75%);border-bottom:3px solid #c98a4b;min-height:260px}
+.sp-hero-map{position:absolute;inset:0;opacity:.55}
+.sp-hero-map .um-svg{pointer-events:none}
+.sp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,12,9,.92) 0%,rgba(4,12,9,.6) 45%,rgba(4,12,9,.1) 100%);pointer-events:none}
+.sp-hero-in{position:relative;z-index:1;padding:1.2rem 0 2rem}
+.sp-tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem}
+.sp-pick{height:38px;border-radius:999px;border:1px solid rgba(233,196,111,.6);background:rgba(0,0,0,.4);color:#f6dc9a;padding:0 .9rem;font-weight:700;max-width:220px}
+.sp-title{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.sp-flag img,.sp-flag .ux-flag-missing{width:150px;height:100px;object-fit:contain;background:#0006;border-radius:8px;box-shadow:0 0 0 1px rgba(233,196,111,.5),0 10px 30px #000b;display:block}
+.sp-eyebrow{margin:0;font:800 .74rem/1 "Nunito Sans";letter-spacing:.16em;text-transform:uppercase;color:#f6dc9a}
+.sp-hero h1{margin:.25rem 0 .2rem;font:600 clamp(2.2rem,6vw,3.6rem)/1 "Iowan Old Style",Palatino,Georgia,serif;color:#e9c46f;text-shadow:0 3px 18px #000}
+.sp-nick{margin:0;font:italic 1.1rem "Iowan Old Style",Palatino,Georgia,serif;color:#eadfbf}
+.sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:1.6rem 0 2.6rem}
+.sp-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;box-shadow:var(--shadow);min-width:0}
+.sp-card h2,.sp-h2b{margin:0 0 .6rem;font:600 1.35rem/1.15 "Iowan Old Style",Palatino,Georgia,serif;color:var(--ink)}
+.sp-h2b{margin-top:1.1rem}
+.sp-wide{grid-column:1/-1}
+.sp-map-card{background:#0b1c15;color:#f4eedb;border-color:rgba(233,196,111,.5)}
+.sp-map-card h2{color:#e9c46f}
+.sp-locator{height:170px;border-radius:10px;overflow:hidden;background:#06121b}
+.sp-zoom{height:380px;border-radius:10px;overflow:hidden;margin-top:10px;background:#06121b}
+.sp-note{font-size:.8rem;color:var(--muted);margin:.5rem 0 0}
+.sp-map-card .sp-note{color:#c9c2a8}
+.sp-summary{font-size:1.05rem;margin-top:0}
+.sp-body .ux-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sp-body .ux-fact{background:var(--wall);border-color:var(--line)}
+.sp-body .ux-fact small{color:var(--gold)}
+.sp-body .ux-fact em{color:var(--muted)}
+.sp-body .ux-sym{font-size:1rem}
+.sp-body .ux-sym dt{color:var(--gold)}
+.sp-list{margin:0;padding-left:1.2rem}.sp-list li{margin:.3rem 0}
+.sp-parks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sp-parks li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--wall)}
+.sp-parks svg{flex:none;width:26px;height:26px}
+.sp-quiz{list-style:none;padding:0;display:grid;gap:1rem;counter-reset:q}.sp-quiz legend::before{counter-increment:q;content:counter(q) ". "}
+.sp-quiz fieldset{border:0;padding:0;margin:0}
+.sp-quiz legend{font-weight:800;margin-bottom:.4rem}
+.sp-quiz label{display:flex;gap:.5rem;align-items:flex-start;padding:.4rem .6rem;border-radius:8px;border:1px solid var(--line);margin:.3rem 0;cursor:pointer;background:var(--panel)}
+.sp-quiz label.ok{border-color:#3d8b5a;background:#e3f3e8}
+.sp-quiz label.no{border-color:#b5523a;background:#fbe9e3}
+:root[data-theme=dark] .sp-quiz label.ok{background:#1f4a30}:root[data-theme=dark] .sp-quiz label.no{background:#4a261f}
+.sp-why{font-size:.9rem;color:var(--muted);margin:.2rem 0 0}
+.sp-sources ul{font-size:.85rem;color:var(--muted);padding-left:1.2rem}
+.sp-sources a{word-break:break-word}
+@media (max-width:760px){.sp-grid{grid-template-columns:1fr}.sp-flag img,.sp-flag .ux-flag-missing{width:110px;height:74px}.sp-zoom{height:240px}}
+@media print{
+  .sp-hero{background:#fff!important;color:#000;border:0;min-height:0}.sp-hero::after,.sp-hero-map{display:none}
+  .sp-hero h1{color:#000;text-shadow:none}.sp-nick,.sp-eyebrow{color:#333}
+  .sp-grid{grid-template-columns:1fr 1fr;gap:10px;padding:0}
+  .sp-card{box-shadow:none;break-inside:avoid;border-color:#999}
+  .sp-map-card{background:#fff;color:#000}.sp-map-card h2{color:#000}
+  .sp-quiz label{border-color:#999}
+}
+.sp-h3{font:700 .95rem "Nunito Sans",system-ui;margin:.8rem 0 .3rem;color:var(--ink)}
+.sp-h3 small{font-weight:400;color:var(--muted)}
+.sp-cities{margin:0;padding-left:1.3rem}.sp-cities span{color:var(--muted);font-size:.88rem;margin-left:.3rem}
+.sp-clim{list-style:none;padding:0;margin:0;display:grid;gap:4px}.sp-clim b{display:inline-block;min-width:2.6em;color:var(--gold)}.sp-clim span{color:var(--muted);font-size:.85rem}
+.sp-src{font-size:.78rem;color:var(--muted)}
+@media print{.sp-src{color:#555}}
