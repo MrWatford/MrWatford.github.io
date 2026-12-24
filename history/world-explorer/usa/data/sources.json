@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "checked": "2026-12-21",
+  "sources": {
+    "census-2020": {
+      "title": "2020 Census apportionment results — resident population by state (apportionment.csv)",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/apportionment/apportionment.csv",
+      "license": "Public domain (U.S. government work)",
+      "note": "Resident population on April 1, 2020 for each state and the District of Columbia. Downloaded 2026-12-21."
+    },
+    "census-v2024": {
+      "title": "State Population Totals: Vintage 2024 (NST-EST2024-ALLDATA)",
+      "publisher": "U.S. Census Bureau, Population Estimates Program",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/state/totals/NST-EST2024-ALLDATA.csv",
+      "license": "Public domain (U.S. government work)",
+      "note": "Estimated population on July 1, 2024 (shown as “2024 estimate”). The same file gives each state’s Census region and division. Downloaded 2026-12-21."
+    },
+    "census-v2024-cities": {
+      "title": "City and Town Population Totals: Vintage 2024 (sub-est2024)",
+      "publisher": "U.S. Census Bureau, Population Estimates Program",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv",
+      "license": "Public domain (U.S. government work)",
+      "note": "Largest city = the incorporated place (or consolidated city) with the highest July 1, 2024 estimate in each state. Hawaii has no incorporated cities, so the Census place “Urban Honolulu” is used. Also used for Mobile city (201,367) and Mobile County (412,339) 2024 estimates. Downloaded 2026-12-21."
+    },
+    "census-area-2010": {
+      "title": "State Area Measurements and Internal Point Coordinates",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html",
+      "license": "Public domain (U.S. government work)",
+      "note": "Total, land and water area in square miles and square kilometers, from the 2010 Census measurements (the most recent full state area table the Census Bureau publishes). Retrieved 2026-12-21."
+    },
+    "usgs-high": {
+      "title": "Highest and Lowest Elevations (in the 50 states)",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://www.usgs.gov/educational-resources/highest-and-lowest-elevations",
+      "license": "Public domain (U.S. government work)",
+      "note": "Highest point and its elevation in feet for each state and D.C., as listed by USGS (sources in that table: National Geodetic Survey, Corps of Engineers, state surveys). Meters are converted from feet. Checked 2026-12-21. Some peaks have newer names than the USGS table shows: Black Elk Peak (formerly Harney Peak, South Dakota) and Kuwohi (formerly Clingmans Dome, Tennessee)."
+    },
+    "ngs-usgs-high": {
+      "title": "List of U.S. states and territories by elevation (summit names and positions)",
+      "publisher": "Wikipedia contributors, citing National Geodetic Survey datasheets and Peakbagger",
+      "url": "https://en.wikipedia.org/wiki/List_of_U.S._states_and_territories_by_elevation",
+      "license": "Coordinates and names are facts; article text CC BY-SA 4.0 (no text copied)",
+      "note": "Used only for the latitude and longitude of each state’s high point and current summit names, retrieved 2026-12-21. Heights shown come from the USGS table (usgs-high)."
+    },
+    "nara-admission": {
+      "title": "Dates of statehood (admission to the Union / ratification of the Constitution)",
+      "publisher": "U.S. National Archives; cross-checked with Wikipedia “List of U.S. states by date of admission to the Union”",
+      "url": "https://en.wikipedia.org/wiki/List_of_U.S._states_by_date_of_admission_to_the_Union",
+      "license": "Dates are facts",
+      "note": "For the first 13 states the date is the day each ratified the U.S. Constitution. North and South Dakota were admitted the same day (November 2, 1889); by custom North Dakota is counted 39th. Checked 2026-12-21."
+    },
+    "state-symbols": {
+      "title": "Official state nicknames, birds, flowers and trees",
+      "publisher": "Each state’s legislature or official website (for example the Alabama Department of Archives and History), as compiled in Wikipedia’s lists of U.S. state birds, flowers, trees and nicknames",
+      "url": "https://en.wikipedia.org/wiki/List_of_U.S._state_birds",
+      "license": "Facts only",
+      "note": "Bird, flower and tree lists were read on 2026-12-21 (List of U.S. state birds; List of U.S. state and territory flowers; List of U.S. state and territory trees; List of U.S. state and territory nicknames) and each entry follows the official source cited there. Pennsylvania has no official state bird; its state game bird is shown. Where a state has more than one (for example a state flower and a state wildflower), the main state flower is shown."
+    },
+    "ne-places": {
+      "title": "Natural Earth 1:10m Populated Places",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/",
+      "license": "Public domain",
+      "note": "Map position of each state capital and of Washington, D.C."
+    },
+    "ne-usa": {
+      "title": "Natural Earth vector data (Admin 1 states, Admin 0 countries, Admin 2 counties, lakes, rivers, geography regions)",
+      "publisher": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso and contributors)",
+      "url": "https://www.naturalearthdata.com/",
+      "license": "Public domain",
+      "note": "State outlines (1:50m), neighbors, Great Lakes, big rivers and mountain-range areas for the U.S. map; 1:10m counties, coast and rivers for the Mobile Bay map. Built with tools/world-explorer/usa/build-geo.rb on 2026-12-21. Map positions are simplified (about 1 km for the U.S. map, about 200 m for the Mobile map)."
+    },
+    "wikimedia-commons-flags": {
+      "title": "U.S. state flags (SVG files)",
+      "publisher": "Wikimedia Commons contributors",
+      "url": "https://commons.wikimedia.org/wiki/Category:SVG_flags_of_U.S._states",
+      "license": "Public domain (49 flags and D.C.); Flag of Mississippi: “Copyrighted free use” (anyone may use it for any purpose)",
+      "note": "Downloaded 2026-12-21 from Commons “Flag of <State>.svg” files; license checked through the Commons API for each file (listed in data/flags.json). Files were cleaned with tools/world-explorer/usa/build-flags.rb: no scripts, no event attributes, no outside links. Flags shown are the current designs on Commons, including Mississippi (2021), Minnesota (2024) and Utah (2024)."
+    },
+    "nps-parks": {
+      "title": "National Parks of the United States (63 parks named “National Park”)",
+      "publisher": "National Park Service; list, positions and dates as given in Wikipedia’s “List of national parks of the United States” (which cites NPS)",
+      "url": "https://www.nps.gov/aboutus/national-park-system.htm",
+      "license": "Facts only",
+      "note": "Name, state(s), map position and the date each became a national park, retrieved 2026-12-21 from https://en.wikipedia.org/wiki/List_of_national_parks_of_the_United_States. Two parks are in U.S. territories (American Samoa and the U.S. Virgin Islands) rather than states."
+    },
+    "eoa-mobile": {
+      "title": "Mobile (article)",
+      "publisher": "Encyclopedia of Alabama (Alabama Humanities Alliance)",
+      "url": "https://encyclopediaofalabama.org/article/mobile/",
+      "license": "Facts only (no text copied)",
+      "note": "Founded by the French in 1702 (Iberville and Bienville) at Twenty-Seven Mile Bluff; capital of French Louisiana until 1720; French 1702–1763, British 1763–1780, Spanish 1780–1813, American from 1813; Union fleet entered Mobile Bay August 1864; Alabama State Docks created 1922. Checked 2026-12-21."
+    },
+    "eoa-delta": {
+      "title": "Mobile-Tensaw Delta (article)",
+      "publisher": "Encyclopedia of Alabama",
+      "url": "https://encyclopediaofalabama.org/article/mobile-tensaw-delta/",
+      "license": "Facts only (no text copied)",
+      "note": "About 45 miles long, 6–16 miles wide, about 300 square miles; rivers include the Tombigbee, Alabama, Mobile and Tensaw; town moved downriver in 1711; Battle of Fort Blakeley April 2–9, 1865; Bottle Creek mounds. Checked 2026-12-21."
+    },
+    "nnl-delta": {
+      "title": "Mobile–Tensaw River Delta — National Natural Landmark (1974)",
+      "publisher": "National Park Service National Natural Landmarks Program, as cited by Wikipedia “Mobile–Tensaw River Delta”",
+      "url": "https://www.nps.gov/subjects/nnlandmarks/site.htm?Site=MOTE-AL",
+      "license": "Facts only",
+      "note": "Part of the delta was named a National Natural Landmark in 1974; it is often called the second-largest delta in the lower 48 states. Checked 2026-12-21."
+    },
+    "eoa-uss-alabama": {
+      "title": "USS Alabama (article)",
+      "publisher": "Encyclopedia of Alabama",
+      "url": "https://encyclopediaofalabama.org/article/uss-alabama/",
+      "license": "Facts only (no text copied)",
+      "note": "Decommissioned 1947; entered Mobile Bay September 14, 1964 after a 5,600-mile tow from Bremerton, Washington; park opened to the public January 9, 1965; submarine USS Drum added 1969. Position 30.6846, −88.0149. Commissioning date (August 16, 1942) from Wikipedia “USS Alabama (BB-60)”. Checked 2026-12-21."
+    },
+    "eoa-fort-morgan": {
+      "title": "Fort Morgan (article)",
+      "publisher": "Encyclopedia of Alabama",
+      "url": "https://encyclopediaofalabama.org/article/fort-morgan/",
+      "license": "Facts only (no text copied)",
+      "note": "On Mobile Point, Baldwin County; built 1819–1834; Battle of Mobile Bay August 5, 1864; fort surrendered August 23, 1864. Checked 2026-12-21."
+    },
+    "fort-gaines": {
+      "title": "Fort Gaines (Alabama) and Battle of Mobile Bay",
+      "publisher": "Wikipedia contributors (citing National Register of Historic Places records)",
+      "url": "https://en.wikipedia.org/wiki/Fort_Gaines_(Alabama)",
+      "license": "Facts only (article CC BY-SA 4.0; no text copied)",
+      "note": "On the east end of Dauphin Island; established 1821; named for General Edmund Pendleton Gaines; surrendered to Union forces on August 8, 1864, during the Battle of Mobile Bay campaign. The surrender date was also checked against the Encyclopedia of Alabama article “Battle of Mobile Bay” (encyclopediaofalabama.org/article/battle-of-mobile-bay/) on 2026-12-21."
+    },
+    "eoa-dauphin": {
+      "title": "Dauphin Island (article)",
+      "publisher": "Encyclopedia of Alabama",
+      "url": "https://encyclopediaofalabama.org/article/dauphin-island/",
+      "license": "Facts only (no text copied)",
+      "note": "Barrier island in the Gulf in Mobile County; French explorers named it Massacre Island in 1699 and renamed it Île Dauphine about 1711; Audubon Bird Sanctuary; Dauphin Island Sea Lab founded 1971; bridge finished by 1955, destroyed by Hurricane Frederic in 1979 and reopened in 1982. Checked 2026-12-21."
+    },
+    "mardi-gras-mobile": {
+      "title": "Mardi Gras in Mobile, Alabama",
+      "publisher": "Wikipedia contributors (citing the Mobile Carnival Museum and newspaper histories); Encyclopedia of Alabama “Mobile”",
+      "url": "https://en.wikipedia.org/wiki/Mardi_Gras_in_Mobile,_Alabama",
+      "license": "Facts only (no text copied)",
+      "note": "French soldiers and settlers at Fort Louis de la Louisiane celebrated Mardi Gras beginning in 1703, which Mobile counts as the first Mardi Gras celebration in what is now the United States. Joe Cain revived the parade in 1866. Checked 2026-12-21."
+    },
+    "alports": {
+      "title": "About the Alabama Port Authority",
+      "publisher": "Alabama Port Authority",
+      "url": "https://www.alports.com/about-us/",
+      "license": "Facts only (no text copied)",
+      "note": "The Port of Mobile is Alabama’s only seaport; it handles containers, coal, steel, forest products, bulk cargo and cars. Position of the main docks (30.7122, −88.0433) from Wikipedia “Port of Mobile”. Checked 2026-12-21."
+    },
+    "wiki-coords-al": {
+      "title": "Wikipedia article coordinates (Alabama places)",
+      "publisher": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/",
+      "license": "Coordinates are facts",
+      "note": "Map positions for Old Mobile Site, Mobile Carnival Museum, Historic Blakeley State Park, Bottle Creek Indian Mounds, Fort Morgan, Fort Gaines, Dauphin Island, Battle of Mobile Bay, Alabama State Capitol, U.S. Space & Rocket Center, Edmund Pettus Bridge and Fort Mims, checked 2026-12-21."
+    },
+    "al-capitals": {
+      "title": "Alabama’s capitals (St. Stephens, Huntsville, Cahawba, Tuscaloosa, Montgomery)",
+      "publisher": "Wikipedia contributors, “List of capitals in the United States” (former capitals section)",
+      "url": "https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States",
+      "license": "Facts only",
+      "note": "Alabama’s statehood convention met in Huntsville in 1819; the capital was at Cahawba (1820–1826), Tuscaloosa (1826–1846) and Montgomery (since 1846). Checked against Wikipedia “List of capitals in the United States”, 2026-12-21."
+    },
+    "koppen-beck-2023": {
+      "title": "Köppen-Geiger climate classification maps, 1991–2020",
+      "publisher": "Beck, H. E., et al. (2023), Scientific Data 10, 724",
+      "url": "https://www.gloh2o.org/koppen/",
+      "license": "CC BY 4.0",
+      "retrieved": "2026-12-21",
+      "note": "State climate zones were counted on a 0.1° grid of points inside each state outline, using the same map file World Explorer uses (history/world-explorer/assets/textures/climate-koppen-1991-2020.png). Also drawn as the Climate layer on the U.S. map."
+    },
+    "ne-rivers-10m": {
+      "title": "Natural Earth 1:10m rivers and lake centerlines, and North America supplement",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "license": "Public domain",
+      "retrieved": "2026-12-21",
+      "note": "Used to list the longest named rivers inside each state (length measured along the river line within the state outline)."
+    },
+    "ne-timezones": {
+      "title": "Natural Earth 1:10m time zones",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/timezones/",
+      "license": "Public domain",
+      "retrieved": "2026-12-21",
+      "note": "Reused from World Explorer (history/world-explorer/data/geo/timezones.json) for the Time zones layer. Standard time only; daylight saving time is not shown."
+    },
+    "ne-relief": {
+      "title": "Natural Earth raster: cross-blended hypsometric tints with shaded relief",
+      "publisher": "Natural Earth (Tom Patterson)",
+      "url": "https://www.naturalearthdata.com/downloads/10m-raster-data/",
+      "license": "Public domain",
+      "retrieved": "2026-12-21",
+      "note": "The Physical layer reuses World Explorer’s physical-relief texture (history/world-explorer/assets/textures/earth-physical-4k.jpg). Green = lowlands, tan and brown = higher land, white = highest peaks."
+    },
+    "profiles-web": {
+      "title": "State profile text sources (per line)",
+      "publisher": "English Wikipedia state articles and lists of state mottos and symbols; official state websites; National Park Service",
+      "url": "https://en.wikipedia.org/wiki/List_of_U.S._state_and_territory_mottos",
+      "license": "Facts restated in our own words; each line on a state profile links to the page it was checked against",
+      "retrieved": "2026-12-21",
+      "note": "Mottos, wildlife, landmarks, historical context and work/industry lines on each state profile."
+    }
+  }
+}

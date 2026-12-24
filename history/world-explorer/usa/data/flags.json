@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "checked": "2026-12-21",
+  "source": "wikimedia-commons-flags",
+  "flags": {
+    "alabama": {
+      "file": "alabama.svg",
+      "commons": "File:Flag of Alabama.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Alabama.svg",
+      "license": "Public domain",
+      "bytes": 215
+    },
+    "alaska": {
+      "file": "alaska.svg",
+      "commons": "File:Flag of Alaska.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Alaska.svg",
+      "license": "Public domain",
+      "bytes": 1267
+    },
+    "arizona": {
+      "file": "arizona.svg",
+      "commons": "File:Flag of Arizona.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Arizona.svg",
+      "license": "Public domain",
+      "bytes": 455
+    },
+    "arkansas": {
+      "file": "arkansas.svg",
+      "commons": "File:Flag of Arkansas.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Arkansas.svg",
+      "license": "Public domain",
+      "bytes": 6561
+    },
+    "california": {
+      "file": "california.svg",
+      "commons": "File:Flag of California.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_California.svg",
+      "license": "Public domain",
+      "bytes": 165645
+    },
+    "colorado": {
+      "file": "colorado.svg",
+      "commons": "File:Flag of Colorado.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Colorado.svg",
+      "license": "Public domain",
+      "bytes": 354
+    },
+    "connecticut": {
+      "file": "connecticut.svg",
+      "commons": "File:Flag of Connecticut.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Connecticut.svg",
+      "license": "Public domain",
+      "bytes": 82197
+    },
+    "delaware": {
+      "file": "delaware.svg",
+      "commons": "File:Flag of Delaware.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Delaware.svg",
+      "license": "Public domain",
+      "bytes": 107241
+    },
+    "florida": {
+      "file": "florida.svg",
+      "commons": "File:Flag of Florida.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Florida.svg",
+      "license": "Public domain",
+      "bytes": 215735
+    },
+    "hawaii": {
+      "file": "hawaii.svg",
+      "commons": "File:Flag of Hawaii.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg",
+      "license": "Public domain",
+      "bytes": 712
+    },
+    "idaho": {
+      "file": "idaho.svg",
+      "commons": "File:Flag of Idaho.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Idaho.svg",
+      "license": "Public domain",
+      "bytes": 635759
+    },
+    "illinois": {
+      "file": "illinois.svg",
+      "commons": "File:Flag of Illinois.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Illinois.svg",
+      "license": "Public domain",
+      "bytes": 103555
+    },
+    "indiana": {
+      "file": "indiana.svg",
+      "commons": "File:Flag of Indiana.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Indiana.svg",
+      "license": "Public domain",
+      "bytes": 6798
+    },
+    "iowa": {
+      "file": "iowa.svg",
+      "commons": "File:Flag of Iowa.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Iowa.svg",
+      "license": "Public domain",
+      "bytes": 131646
+    },
+    "kansas": {
+      "file": "kansas.svg",
+      "commons": "File:Flag of Kansas.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Kansas.svg",
+      "license": "Public domain",
+      "bytes": 246270
+    },
+    "kentucky": {
+      "file": "kentucky.svg",
+      "commons": "File:Flag of Kentucky.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Kentucky.svg",
+      "license": "Public domain",
+      "bytes": 135108
+    },
+    "louisiana": {
+      "file": "louisiana.svg",
+      "commons": "File:Flag of Louisiana.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Louisiana.svg",
+      "license": "Public domain",
+      "bytes": 644394
+    },
+    "maine": {
+      "file": "maine.svg",
+      "commons": "File:Flag of Maine.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Maine.svg",
+      "license": "Public domain",
+      "bytes": 235333
+    },
+    "maryland": {
+      "file": "maryland.svg",
+      "commons": "File:Flag of Maryland.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg",
+      "license": "Public domain",
+      "bytes": 892
+    },
+    "massachusetts": {
+      "file": "massachusetts.svg",
+      "commons": "File:Flag of Massachusetts.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Massachusetts.svg",
+      "license": "Public domain",
+      "bytes": 127995
+    },
+    "michigan": {
+      "file": "michigan.svg",
+      "commons": "File:Flag of Michigan.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Michigan.svg",
+      "license": "Public domain",
+      "bytes": 249662
+    },
+    "minnesota": {
+      "file": "minnesota.svg",
+      "commons": "File:Flag of Minnesota.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Minnesota.svg",
+      "license": "Public domain",
+      "bytes": 573
+    },
+    "mississippi": {
+      "file": "mississippi.svg",
+      "commons": "File:Flag of Mississippi.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Mississippi.svg",
+      "license": "Copyrighted free use",
+      "bytes": 29047
+    },
+    "missouri": {
+      "file": "missouri.svg",
+      "commons": "File:Flag of Missouri.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Missouri.svg",
+      "license": "Public domain",
+      "bytes": 181378
+    },
+    "montana": {
+      "file": "montana.svg",
+      "commons": "File:Flag of Montana.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Montana.svg",
+      "license": "Public domain",
+      "bytes": 101016
+    },
+    "nebraska": {
+      "file": "nebraska.svg",
+      "commons": "File:Flag of Nebraska.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Nebraska.svg",
+      "license": "Public domain",
+      "bytes": 336630
+    },
+    "nevada": {
+      "file": "nevada.svg",
+      "commons": "File:Flag of Nevada.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Nevada.svg",
+      "license": "Public domain",
+      "bytes": 131683
+    },
+    "new-hampshire": {
+      "file": "new-hampshire.svg",
+      "commons": "File:Flag of New Hampshire.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Hampshire.svg",
+      "license": "Public domain",
+      "bytes": 105478
+    },
+    "new-jersey": {
+      "file": "new-jersey.svg",
+      "commons": "File:Flag of New Jersey.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Jersey.svg",
+      "license": "Public domain",
+      "bytes": 207252
+    },
+    "new-mexico": {
+      "file": "new-mexico.svg",
+      "commons": "File:Flag of New Mexico.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_New_Mexico.svg",
+      "license": "Public domain",
+      "bytes": 475
+    },
+    "new-york": {
+      "file": "new-york.svg",
+      "commons": "File:Flag of New York.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_New_York.svg",
+      "license": "Public domain",
+      "bytes": 602248
+    },
+    "north-carolina": {
+      "file": "north-carolina.svg",
+      "commons": "File:Flag of North Carolina.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Carolina.svg",
+      "license": "Public domain",
+      "bytes": 15557
+    },
+    "north-dakota": {
+      "file": "north-dakota.svg",
+      "commons": "File:Flag of North Dakota.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Dakota.svg",
+      "license": "Public domain",
+      "bytes": 226300
+    },
+    "ohio": {
+      "file": "ohio.svg",
+      "commons": "File:Flag of Ohio.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ohio.svg",
+      "license": "Public domain",
+      "bytes": 1387
+    },
+    "oklahoma": {
+      "file": "oklahoma.svg",
+      "commons": "File:Flag of Oklahoma.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Oklahoma.svg",
+      "license": "Public domain",
+      "bytes": 98344
+    },
+    "oregon": {
+      "file": "oregon.svg",
+      "commons": "File:Flag of Oregon.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Oregon.svg",
+      "license": "Public domain",
+      "bytes": 169690
+    },
+    "pennsylvania": {
+      "file": "pennsylvania.svg",
+      "commons": "File:Flag of Pennsylvania.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Pennsylvania.svg",
+      "license": "Public domain",
+      "bytes": 480445
+    },
+    "rhode-island": {
+      "file": "rhode-island.svg",
+      "commons": "File:Flag of Rhode Island.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Rhode_Island.svg",
+      "license": "Public domain",
+      "bytes": 6064
+    },
+    "south-carolina": {
+      "file": "south-carolina.svg",
+      "commons": "File:Flag of South Carolina.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Carolina.svg",
+      "license": "Public domain",
+      "bytes": 30877
+    },
+    "south-dakota": {
+      "file": "south-dakota.svg",
+      "commons": "File:Flag of South Dakota.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Dakota.svg",
+      "license": "Public domain",
+      "bytes": 210750
+    },
+    "tennessee": {
+      "file": "tennessee.svg",
+      "commons": "File:Flag of Tennessee.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tennessee.svg",
+      "license": "Public domain",
+      "bytes": 882
+    },
+    "texas": {
+      "file": "texas.svg",
+      "commons": "File:Flag of Texas.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Texas.svg",
+      "license": "Public domain",
+      "bytes": 628
+    },
+    "utah": {
+      "file": "utah.svg",
+      "commons": "File:Flag of Utah.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Utah.svg",
+      "license": "Public domain",
+      "bytes": 2130
+    },
+    "vermont": {
+      "file": "vermont.svg",
+      "commons": "File:Flag of Vermont.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Vermont.svg",
+      "license": "Public domain",
+      "bytes": 366163
+    },
+    "virginia": {
+      "file": "virginia.svg",
+      "commons": "File:Flag of Virginia.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Virginia.svg",
+      "license": "Public domain",
+      "bytes": 396044
+    },
+    "district-of-columbia": {
+      "file": "district-of-columbia.svg",
+      "commons": "File:Flag of Washington, D.C.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Washington,_D.C.svg",
+      "license": "Public domain",
+      "bytes": 702
+    },
+    "washington": {
+      "file": "washington.svg",
+      "commons": "File:Flag of Washington.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Washington.svg",
+      "license": "Public domain",
+      "bytes": 260103
+    },
+    "west-virginia": {
+      "file": "west-virginia.svg",
+      "commons": "File:Flag of West Virginia.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_West_Virginia.svg",
+      "license": "Public domain",
+      "bytes": 581820
+    },
+    "wisconsin": {
+      "file": "wisconsin.svg",
+      "commons": "File:Flag of Wisconsin.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Wisconsin.svg",
+      "license": "Public domain",
+      "bytes": 205821
+    },
+    "wyoming": {
+      "file": "wyoming.svg",
+      "commons": "File:Flag of Wyoming.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Wyoming.svg",
+      "license": "Public domain",
+      "bytes": 187341
+    },
+    "georgia": {
+      "file": "georgia.svg",
+      "commons": "File:Flag of the State of Georgia.svg",
+      "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_State_of_Georgia.svg",
+      "license": "Public domain",
+      "bytes": 46760
+    }
+  },
+  "left_out": {
+  }
+}
