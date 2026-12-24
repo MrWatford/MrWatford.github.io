@@ -1,0 +1,227 @@
+{
+  "license": "CC0 1.0",
+  "from": "Poly Haven",
+  "licenseUrl": "https://polyhaven.com/license",
+  "downloaded": "2026-12-21",
+  "changes": "Resized and recompressed for the web.",
+  "assets": [
+    {
+      "id": "castle_wall_slates",
+      "name": "Castle Wall Slates",
+      "by": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/castle_wall_slates"
+    },
+    {
+      "id": "japanese_stone_wall",
+      "name": "Japanese Stone Wall",
+      "by": [
+        "Rico Cilliers",
+        "Charlotte Baglioni",
+        "Dario Barresi"
+      ],
+      "url": "https://polyhaven.com/a/japanese_stone_wall"
+    },
+    {
+      "id": "mossy_rock",
+      "name": "Mossy Rock",
+      "by": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/mossy_rock"
+    },
+    {
+      "id": "rock_face_03",
+      "name": "Rock Face 03",
+      "by": [
+        "Dario Barresi",
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/rock_face_03"
+    },
+    {
+      "id": "leafy_grass",
+      "name": "Leafy Grass",
+      "by": [
+        "Charlotte Baglioni"
+      ],
+      "url": "https://polyhaven.com/a/leafy_grass"
+    },
+    {
+      "id": "grass_path_2",
+      "name": "Grass Path 2",
+      "by": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/grass_path_2"
+    },
+    {
+      "id": "forest_ground_04",
+      "name": "Forest Ground 04",
+      "by": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/forest_ground_04"
+    },
+    {
+      "id": "thatch_roof_angled",
+      "name": "Thatch Roof Angled",
+      "by": [
+        "Rob Tuytel",
+        "Dimitrios Savva"
+      ],
+      "url": "https://polyhaven.com/a/thatch_roof_angled"
+    },
+    {
+      "id": "bark_brown_02",
+      "name": "Bark Brown 02",
+      "by": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/bark_brown_02"
+    },
+    {
+      "id": "tree_small_02",
+      "name": "Tree Small 02",
+      "by": [
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/tree_small_02"
+    },
+    {
+      "id": "fern_02",
+      "name": "Fern 02",
+      "by": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/fern_02"
+    },
+    {
+      "id": "grass_medium_01",
+      "name": "Grass Medium 01",
+      "by": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/grass_medium_01"
+    },
+    {
+      "id": "shrub_03",
+      "name": "Shrub 03",
+      "by": [
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/shrub_03"
+    },
+    {
+      "id": "shrub_04",
+      "name": "Shrub 04",
+      "by": [
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/shrub_04"
+    },
+    {
+      "id": "weed_plant_02",
+      "name": "Weed Plant 02",
+      "by": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/weed_plant_02"
+    },
+    {
+      "id": "rock_moss_set_01",
+      "name": "Rock Moss Set 01",
+      "by": [
+        "Kless Gyzen"
+      ],
+      "url": "https://polyhaven.com/a/rock_moss_set_01"
+    },
+    {
+      "id": "kloofendal_48d_partly_cloudy_puresky",
+      "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+      "by": [
+        "Greg Zaal",
+        "Jarod Guest"
+      ],
+      "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+    },
+    {
+      "id": "gravelly_sand",
+      "name": "Gravelly Sand",
+      "by": [
+        "Dario Barresi"
+      ],
+      "url": "https://polyhaven.com/a/gravelly_sand"
+    },
+    {
+      "id": "sandstone_cracks",
+      "name": "Sandstone Cracks",
+      "by": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/sandstone_cracks"
+    },
+    {
+      "id": "large_sandstone_blocks",
+      "name": "Large Sandstone Blocks",
+      "by": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/large_sandstone_blocks"
+    },
+    {
+      "id": "sand_03",
+      "name": "Sand 03",
+      "by": [
+        "Charlotte Baglioni"
+      ],
+      "url": "https://polyhaven.com/a/sand_03"
+    },
+    {
+      "id": "snow_02",
+      "name": "Snow 02",
+      "by": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/snow_02"
+    },
+    {
+      "id": "marble_cliff_02",
+      "name": "Marble Cliff 02",
+      "by": [
+        "Amal Kumar"
+      ],
+      "url": "https://polyhaven.com/a/marble_cliff_02"
+    },
+    {
+      "id": "rocks_ground_02",
+      "name": "Rocks Ground 02",
+      "by": [
+        "Rob Tuytel"
+      ],
+      "url": "https://polyhaven.com/a/rocks_ground_02"
+    },
+    {
+      "id": "wood_plank_wall",
+      "name": "Wood Plank Wall",
+      "by": [
+        "Dimitrios Savva"
+      ],
+      "url": "https://polyhaven.com/a/wood_plank_wall"
+    },
+    {
+      "id": "fir_tree_01",
+      "name": "Fir Tree 01",
+      "by": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+      ],
+      "url": "https://polyhaven.com/a/fir_tree_01"
+    }
+  ]
+}
