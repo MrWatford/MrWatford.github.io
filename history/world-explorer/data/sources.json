@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "checked": "2026-12-21",
+  "sources": {
+    "wb-wdi": {
+      "title": "World Development Indicators",
+      "publisher": "World Bank",
+      "url": "https://data.worldbank.org/",
+      "license": "CC BY 4.0",
+      "note": "Population (SP.POP.TOTL), surface and land area (AG.SRF.TOTL.K2, AG.LND.TOTL.K2), population density (EN.POP.DNST) and urban population share (SP.URB.TOTL.IN.ZS), most recent value for each country, retrieved 2026-12-20. The year shown next to each number is the year of that value. Recent values are World Bank estimates and can be revised. Places the World Bank does not cover (for example Taiwan and Vatican City) use Factbook estimates instead. For 21 places the World Bank total area did not match other references, so the Factbook total area is used instead."
+    },
+    "cia-wfb": {
+      "title": "The World Factbook (final online edition)",
+      "publisher": "U.S. Central Intelligence Agency",
+      "url": "https://github.com/factbook/factbook.json",
+      "license": "Public domain",
+      "note": "The CIA retired the online Factbook in February 2026. We use its last published country entries from the public-domain factbook.json archive, retrieved 2026-12-20. Used for capitals, languages, independence dates, national holidays and symbols, borders, terrain, climate, elevations, rivers, lakes, natural resources, time zones and major city populations (2018–2023 estimates)."
+    },
+    "iso-4217": {
+      "title": "ISO 4217 currency codes",
+      "publisher": "International Organization for Standardization (maintenance agency: SIX Group)",
+      "url": "https://www.six-group.com/en/products-services/financial-information/data-standards.html",
+      "license": "Facts (codes) — no copyright claimed here",
+      "note": "Current currency names and codes from the ISO 4217 list (published copy: datasets/currency-codes on GitHub, from SIX), checked 2026-12-20. Peru’s currency has been called the sol (PEN) since 2015; Venezuela’s code is VES. Kosovo uses the euro without an ISO country entry."
+    },
+    "unesco-whl": {
+      "title": "UNESCO World Heritage List",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://ihp-wins.unesco.org/dataset/unesco-world-heritage-sites",
+      "license": "Facts only (site names)",
+      "note": "Site names, years and positions come from UNESCO’s own World Heritage List data file (whc-sites-2025.csv, published on UNESCO’s IHP-WINS data portal, listing sites after the 47th session in 2025), downloaded 2026-12-20. South American names were also checked against Wikipedia lists. Only inscribed sites are named — not the tentative list. This site shows 1,177 selected places from the list, not every one."
+    },
+    "ne": {
+      "title": "Natural Earth 1:50m and 1:10m vector data",
+      "publisher": "Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso and contributors)",
+      "url": "https://www.naturalearthdata.com/",
+      "license": "Public domain",
+      "note": "Country outlines (Admin 0, simplified to about 2 km), city locations, mountain peaks, landforms, waterfalls and rivers. Natural Earth shows the area each government actually administers and marks disputed areas; showing a border here is not a political claim. Rivers and lakes on the Water layer are Natural Earth 1:50m."
+    },
+    "ne-bathy": {
+      "title": "Natural Earth 1:10m bathymetry (0–10,000 m) and 1:50m marine areas",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/",
+      "license": "Public domain",
+      "note": "Used for the Ocean depth layer on the globe. A few sea names were put into English."
+    },
+    "ne-hypso": {
+      "title": "Natural Earth 1:50m cross-blended hypsometric tints with shaded relief and water (HYP_50M_SR_W)",
+      "publisher": "Natural Earth (Tom Patterson)",
+      "url": "https://www.naturalearthdata.com/downloads/50m-raster-data/50m-cross-blend-hypso/",
+      "license": "Public domain",
+      "note": "Used for the Physical map on the globe and in U.S. Explorer (files assets/textures/earth-physical-2k.jpg and earth-physical-4k.jpg), made smaller for the web."
+    },
+    "wiki-coords": {
+      "title": "Wikipedia article coordinates (Angel Falls, Machu Picchu, Lake Titicaca, Iguazu Falls)",
+      "publisher": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/",
+      "license": "Coordinates are facts; articles CC BY-SA 4.0",
+      "note": "Used only for the map position of these four landmarks, checked 2026-12-20."
+    },
+    "icj-171": {
+      "title": "Arbitral Award of 3 October 1899 (Guyana v. Venezuela)",
+      "publisher": "International Court of Justice",
+      "url": "https://www.icj-cij.org/case/171",
+      "license": "Public record",
+      "note": "Case about the land west of the Essequibo River, which Guyana administers and Venezuela claims. Case page checked 2026-12-20."
+    },
+    "nasa-bmng": {
+      "title": "Blue Marble: Next Generation with Topography (July 2004)",
+      "publisher": "NASA Earth Observatory (Reto Stöckli)",
+      "url": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/",
+      "license": "Public domain (NASA)",
+      "note": "Daytime Earth image. It is a cloud-free composite made from many satellite passes during July 2004 — not a live or single-day photo."
+    },
+    "nasa-black-marble": {
+      "title": "Earth at Night — Black Marble 2012",
+      "publisher": "NASA Earth Observatory / NOAA (Suomi NPP VIIRS)",
+      "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+      "license": "Public domain (NASA)",
+      "note": "City lights shown on the night side. A 2012 composite — not live."
+    },
+    "nasa-bm-clouds": {
+      "title": "The Blue Marble (2002) — cloud layer",
+      "publisher": "NASA Goddard Space Flight Center (MODIS; Reto Stöckli, Robert Simmon)",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/",
+      "license": "Public domain (NASA)",
+      "note": "One real cloud pattern from a few days in 2002, used to show what clouds look like from space. It is not today's weather."
+    },
+    "flag-icons": {
+      "title": "flag-icons (SVG flags)",
+      "publisher": "Panayiotis Lipiridis and contributors",
+      "url": "https://github.com/lipis/flag-icons",
+      "license": "MIT License (license file kept in assets/flags/)",
+      "note": "Drawings of each country's current national flag."
+    },
+    "threejs": {
+      "title": "three.js r160",
+      "publisher": "three.js authors",
+      "url": "https://threejs.org/",
+      "license": "MIT License (license file kept in lib/)",
+      "note": "3D drawing library used for the globe."
+    },
+    "cia-wfb-oceans": {
+      "title": "The World Factbook — Oceans entries (final online edition)",
+      "publisher": "U.S. Central Intelligence Agency",
+      "url": "https://github.com/factbook/factbook.json/tree/master/oceans",
+      "license": "Public domain (archive dedicated CC0)",
+      "note": "Ocean areas, coastlines, depths and deepest points. The Factbook gives no year for these measurements."
+    },
+    "polyhaven": {
+      "title": "Photo textures, plants and sky for destination scenes",
+      "publisher": "Poly Haven",
+      "url": "https://polyhaven.com/",
+      "license": "CC0 1.0 (free to use)",
+      "note": "Made by Charlotte Baglioni, Dario Barresi, Dimitrios Savva, Greg Zaal, Jarod Guest, Kless Gyzen, Rico Cilliers, Rob Tuytel. 17 assets, resized for the web: Castle Wall Slates, Japanese Stone Wall, Mossy Rock, Rock Face 03, Leafy Grass, Grass Path 2, Forest Ground 04, Thatch Roof Angled, Bark Brown 02, Tree Small 02, Fern 02, Grass Medium 01, Shrub 03, Shrub 04, Weed Plant 02, Rock Moss Set 01, Kloofendal 48d Partly Cloudy (Pure Sky). They make scenes look realistic but are not photos of the places shown, and the plants are stand-ins, not exact local species."
+    },
+    "tilezen-terrain": {
+      "title": "Terrain Tiles",
+      "publisher": "Mapzen / Tilezen, AWS Open Data Registry",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Open data; see the registry page for each source",
+      "note": "Mountain and valley shapes in destination scenes, from SRTM and other public elevation data. Retrieved 2026-12-21."
+    },
+    "osm-destinations": {
+      "title": "Building, wall, path and river outlines in destination scenes",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL 1.0",
+      "note": "The Machu Picchu outline file (destinations/assets/machu-picchu/site.json) is made from OpenStreetMap data and is shared under the same ODbL license. Retrieved 2026-12-21."
+    }
+  }
+}

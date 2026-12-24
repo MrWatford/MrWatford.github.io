@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "checked": "2026-12-21",
+  "note": "Routes are simplified: stops are well-documented places, and the lines between them show the general path, not the exact track. Sea crossings follow the usual sailing direction of the voyage.",
+  "sources": {
+    "mariners": {
+      "name": "The Mariners’ Museum, Ages of Exploration",
+      "url": "https://exploration.marinersmuseum.org/"
+    },
+    "wiki-columbus": {
+      "name": "Wikipedia, Voyages of Christopher Columbus",
+      "url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
+    },
+    "wiki-gama": {
+      "name": "Wikipedia, Portuguese discovery of the sea route to India",
+      "url": "https://en.wikipedia.org/wiki/Portuguese_discovery_of_the_sea_route_to_India"
+    },
+    "osu-magellan": {
+      "name": "Ohio State University, Origins: Magellan’s Circumnavigation",
+      "url": "https://origins.osu.edu/milestones/magellan-circumnavigation-earth"
+    },
+    "wiki-magellan": {
+      "name": "Wikipedia, Timeline of the Magellan expedition",
+      "url": "https://en.wikipedia.org/wiki/Timeline_of_the_Magellan_expedition"
+    },
+    "cook-journal": {
+      "name": "Captain Cook’s Journal, First Voyage (Project Gutenberg)",
+      "url": "https://www.gutenberg.org/files/8106/8106-h/8106-h.htm"
+    },
+    "wiki-cook": {
+      "name": "Wikipedia, First voyage of James Cook",
+      "url": "https://en.wikipedia.org/wiki/First_voyage_of_James_Cook"
+    },
+    "nps-lecl": {
+      "name": "National Park Service, Lewis and Clark: Expedition by Date",
+      "url": "https://www.nps.gov/subjects/travellewisandclark/expedition-by-date.htm"
+    },
+    "fram": {
+      "name": "Fram Museum, The Third Fram Expedition",
+      "url": "https://frammuseum.no/en/polar-history/expeditions/the-third-fram-expedition-1910-1914/"
+    }
+  },
+  "expeditions": [
+    {
+      "id": "columbus-1492",
+      "name": "Columbus’s first voyage",
+      "who": "Christopher Columbus, sailing for Spain",
+      "years": "1492–1493",
+      "color": "#f0b84a",
+      "src": [
+        "mariners",
+        "wiki-columbus"
+      ],
+      "summary": "Three ships (the Niña, Pinta, and Santa María) sailed west looking for a sea route to Asia. Instead they reached islands in the Caribbean, which began lasting contact between Europe and the Americas.",
+      "stops": [
+        {
+          "n": "Palos de la Frontera, Spain",
+          "lat": 37.23,
+          "lon": -6.89,
+          "d": "Set sail August 3, 1492"
+        },
+        {
+          "n": "La Gomera, Canary Islands",
+          "lat": 28.09,
+          "lon": -17.11,
+          "d": "Last stop for supplies; left September 6"
+        },
+        {
+          "lat": 26.5,
+          "lon": -40.0,
+          "via": true
+        },
+        {
+          "n": "Guanahani (San Salvador), Bahamas",
+          "lat": 24.05,
+          "lon": -74.5,
+          "d": "First landfall, October 12, 1492"
+        },
+        {
+          "n": "Northeast coast of Cuba",
+          "lat": 21.1,
+          "lon": -76.0,
+          "d": "Reached October 28"
+        },
+        {
+          "n": "Hispaniola",
+          "lat": 19.75,
+          "lon": -72.2,
+          "d": "The Santa María was wrecked here at Christmas 1492"
+        },
+        {
+          "lat": 35.0,
+          "lon": -45.0,
+          "via": true
+        },
+        {
+          "n": "Azores",
+          "lat": 36.97,
+          "lon": -25.1,
+          "d": "Stopped on the way home, February 1493"
+        },
+        {
+          "n": "Lisbon, Portugal",
+          "lat": 38.7,
+          "lon": -9.14,
+          "d": "Storm forced a stop, March 1493"
+        },
+        {
+          "n": "Palos de la Frontera, Spain",
+          "lat": 37.23,
+          "lon": -6.89,
+          "d": "Returned March 15, 1493"
+        }
+      ]
+    },
+    {
+      "id": "da-gama-1497",
+      "name": "Vasco da Gama’s voyage to India",
+      "who": "Vasco da Gama, sailing for Portugal",
+      "years": "1497–1498",
+      "color": "#7fd0c0",
+      "src": [
+        "mariners",
+        "wiki-gama"
+      ],
+      "summary": "Da Gama sailed around the southern tip of Africa and across the Indian Ocean. It was the first recorded voyage straight from Europe to India by sea, and it opened a new trade route between Europe and Asia.",
+      "stops": [
+        {
+          "n": "Lisbon, Portugal",
+          "lat": 38.7,
+          "lon": -9.14,
+          "d": "Set sail July 8, 1497"
+        },
+        {
+          "lat": 29.0,
+          "lon": -15.5,
+          "via": true
+        },
+        {
+          "lat": 14.9,
+          "lon": -23.5,
+          "via": true
+        },
+        {
+          "lat": -20.0,
+          "lon": -20.0,
+          "via": true
+        },
+        {
+          "n": "Cape of Good Hope",
+          "lat": -34.36,
+          "lon": 18.47,
+          "d": "Rounded in November 1497"
+        },
+        {
+          "n": "Mozambique Island",
+          "lat": -15.03,
+          "lon": 40.73,
+          "d": "Reached in March 1498"
+        },
+        {
+          "n": "Mombasa (Kenya)",
+          "lat": -4.05,
+          "lon": 39.67,
+          "d": "April 1498"
+        },
+        {
+          "n": "Malindi (Kenya)",
+          "lat": -3.22,
+          "lon": 40.12,
+          "d": "Took on a pilot who knew the way to India, April 1498"
+        },
+        {
+          "n": "Calicut, India",
+          "lat": 11.25,
+          "lon": 75.78,
+          "d": "Arrived May 20, 1498"
+        }
+      ]
+    },
+    {
+      "id": "magellan-1519",
+      "name": "First voyage around the world",
+      "who": "Ferdinand Magellan, then Juan Sebastián Elcano, sailing for Spain",
+      "years": "1519–1522",
+      "color": "#ff8f6b",
+      "src": [
+        "mariners",
+        "osu-magellan",
+        "wiki-magellan"
+      ],
+      "summary": "Five ships left Spain, and one came back three years later after sailing all the way around the Earth. Magellan was killed in the Philippines in 1521, so Elcano led the last ship home. The voyage proved how huge the Pacific Ocean is.",
+      "stops": [
+        {
+          "n": "Sanlúcar de Barrameda, Spain",
+          "lat": 36.78,
+          "lon": -6.35,
+          "d": "Set sail September 20, 1519"
+        },
+        {
+          "n": "Bay of Rio de Janeiro",
+          "lat": -22.9,
+          "lon": -43.17,
+          "d": "December 1519"
+        },
+        {
+          "n": "Río de la Plata",
+          "lat": -35.0,
+          "lon": -56.5,
+          "d": "Searched for a way west, early 1520"
+        },
+        {
+          "n": "Port San Julián, Argentina",
+          "lat": -49.3,
+          "lon": -67.7,
+          "d": "Waited out the southern winter of 1520"
+        },
+        {
+          "n": "Strait of Magellan",
+          "lat": -53.5,
+          "lon": -70.9,
+          "d": "Sailed through in October–November 1520"
+        },
+        {
+          "lat": -35.0,
+          "lon": -85.0,
+          "via": true
+        },
+        {
+          "lat": -15.0,
+          "lon": -120.0,
+          "via": true
+        },
+        {
+          "lat": 5.0,
+          "lon": -160.0,
+          "via": true
+        },
+        {
+          "n": "Guam",
+          "lat": 13.44,
+          "lon": 144.79,
+          "d": "March 1521, after more than three months crossing the Pacific"
+        },
+        {
+          "n": "Cebu and Mactan, Philippines",
+          "lat": 10.3,
+          "lon": 123.95,
+          "d": "Magellan was killed at Mactan on April 27, 1521"
+        },
+        {
+          "n": "Tidore, Maluku (Spice Islands)",
+          "lat": 0.68,
+          "lon": 127.4,
+          "d": "Loaded cloves, November 1521"
+        },
+        {
+          "n": "Timor",
+          "lat": -9.2,
+          "lon": 124.9,
+          "d": "Last stop before crossing the Indian Ocean"
+        },
+        {
+          "lat": -25.0,
+          "lon": 80.0,
+          "via": true
+        },
+        {
+          "lat": -37.0,
+          "lon": 40.0,
+          "via": true
+        },
+        {
+          "n": "Cape of Good Hope",
+          "lat": -34.36,
+          "lon": 18.47,
+          "d": "Rounded in May 1522"
+        },
+        {
+          "n": "Cape Verde Islands",
+          "lat": 14.9,
+          "lon": -23.5,
+          "d": "July 1522"
+        },
+        {
+          "lat": 29.0,
+          "lon": -15.5,
+          "via": true
+        },
+        {
+          "n": "Sanlúcar de Barrameda, Spain",
+          "lat": 36.78,
+          "lon": -6.35,
+          "d": "The Victoria returned September 6, 1522, with 18 men"
+        }
+      ]
+    },
+    {
+      "id": "cook-1768",
+      "name": "Captain Cook’s first Pacific voyage",
+      "who": "James Cook, on HMS Endeavour for Britain",
+      "years": "1768–1771",
+      "color": "#b49cff",
+      "src": [
+        "cook-journal",
+        "wiki-cook"
+      ],
+      "summary": "Cook sailed to Tahiti to watch the planet Venus cross in front of the Sun, then mapped the coasts of New Zealand and the east coast of Australia.",
+      "stops": [
+        {
+          "n": "Plymouth, England",
+          "lat": 50.37,
+          "lon": -4.14,
+          "d": "Set sail August 26, 1768"
+        },
+        {
+          "n": "Madeira",
+          "lat": 32.65,
+          "lon": -16.9,
+          "d": "September 1768"
+        },
+        {
+          "n": "Rio de Janeiro, Brazil",
+          "lat": -22.9,
+          "lon": -43.17,
+          "d": "November 1768"
+        },
+        {
+          "n": "Cape Horn",
+          "lat": -55.98,
+          "lon": -67.27,
+          "d": "Rounded in January 1769"
+        },
+        {
+          "lat": -35.0,
+          "lon": -110.0,
+          "via": true
+        },
+        {
+          "n": "Tahiti",
+          "lat": -17.53,
+          "lon": -149.57,
+          "d": "Watched the transit of Venus, June 3, 1769"
+        },
+        {
+          "n": "New Zealand",
+          "lat": -38.67,
+          "lon": 178.02,
+          "d": "Reached October 1769, then mapped both main islands"
+        },
+        {
+          "n": "Botany Bay, Australia",
+          "lat": -34.0,
+          "lon": 151.2,
+          "d": "Landed April 29, 1770"
+        },
+        {
+          "n": "Endeavour River, Australia",
+          "lat": -15.46,
+          "lon": 145.25,
+          "d": "Repaired the ship after it struck the Great Barrier Reef, June 1770"
+        },
+        {
+          "n": "Batavia (Jakarta)",
+          "lat": -6.12,
+          "lon": 106.8,
+          "d": "Repairs, October 1770"
+        },
+        {
+          "lat": -28.0,
+          "lon": 70.0,
+          "via": true
+        },
+        {
+          "n": "Cape Town",
+          "lat": -33.92,
+          "lon": 18.42,
+          "d": "March 1771"
+        },
+        {
+          "lat": 5.0,
+          "lon": -15.0,
+          "via": true
+        },
+        {
+          "n": "Deal, England",
+          "lat": 51.22,
+          "lon": 1.4,
+          "d": "Returned July 1771"
+        }
+      ]
+    },
+    {
+      "id": "lewis-clark-1804",
+      "name": "Lewis and Clark Expedition",
+      "who": "Meriwether Lewis and William Clark, for the United States",
+      "years": "1804–1806",
+      "color": "#9fe07a",
+      "src": [
+        "nps-lecl"
+      ],
+      "summary": "The Corps of Discovery traveled up the Missouri River, over the Rocky Mountains, and down the Columbia River to the Pacific Ocean, then came back. Sacagawea, a Lemhi Shoshone woman, helped them as an interpreter.",
+      "stops": [
+        {
+          "n": "Camp Dubois, near St. Louis",
+          "lat": 38.83,
+          "lon": -90.13,
+          "d": "Started up the Missouri River, May 14, 1804"
+        },
+        {
+          "lat": 39.1,
+          "lon": -94.6,
+          "via": true
+        },
+        {
+          "n": "Council Bluff (Nebraska)",
+          "lat": 41.45,
+          "lon": -96.0,
+          "d": "First formal council with western tribes, August 3, 1804"
+        },
+        {
+          "n": "Fort Mandan (North Dakota)",
+          "lat": 47.3,
+          "lon": -101.4,
+          "d": "Winter camp, 1804–1805; Sacagawea joined here"
+        },
+        {
+          "n": "Great Falls of the Missouri (Montana)",
+          "lat": 47.5,
+          "lon": -111.3,
+          "d": "Carried boats and supplies around the falls, summer 1805"
+        },
+        {
+          "n": "Three Forks (Montana)",
+          "lat": 45.92,
+          "lon": -111.5,
+          "d": "Where three rivers join to form the Missouri, reached July 25, 1805"
+        },
+        {
+          "n": "Lemhi Pass",
+          "lat": 44.97,
+          "lon": -113.44,
+          "d": "Crossed the Continental Divide, August 12, 1805"
+        },
+        {
+          "n": "Lolo Trail (Idaho)",
+          "lat": 46.5,
+          "lon": -115.0,
+          "d": "Hard crossing of the Bitterroot Mountains, September 1805"
+        },
+        {
+          "n": "Columbia River",
+          "lat": 45.7,
+          "lon": -120.5,
+          "d": "Paddled down toward the ocean, October 1805"
+        },
+        {
+          "n": "Fort Clatsop (Oregon)",
+          "lat": 46.13,
+          "lon": -123.88,
+          "d": "Reached the coast in November 1805; winter camp 1805–1806"
+        },
+        {
+          "n": "St. Louis",
+          "lat": 38.63,
+          "lon": -90.2,
+          "d": "Returned September 23, 1806"
+        }
+      ]
+    },
+    {
+      "id": "amundsen-1911",
+      "name": "First journey to the South Pole",
+      "who": "Roald Amundsen and four companions, from Norway",
+      "years": "1911",
+      "color": "#d9ecff",
+      "src": [
+        "fram"
+      ],
+      "summary": "Using dog sleds and skis, Amundsen’s team traveled across the ice of Antarctica and became the first people to reach the South Pole.",
+      "stops": [
+        {
+          "n": "Framheim, Bay of Whales",
+          "lat": -78.5,
+          "lon": -164.0,
+          "d": "Base camp; the polar team left October 20, 1911"
+        },
+        {
+          "lat": -85.0,
+          "lon": -168.0,
+          "via": true
+        },
+        {
+          "n": "South Pole",
+          "lat": -89.99,
+          "lon": -168.0,
+          "d": "Reached December 14, 1911"
+        }
+      ]
+    }
+  ]
+}
