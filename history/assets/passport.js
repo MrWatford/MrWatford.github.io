@@ -53,9 +53,12 @@
  function show(){
   const {ok,ids}=load(),n=[...ids].filter(id=>known.has(id)).length;
   const level=cfg.ranks.slice().reverse().find(r=>n>=r.count);
-  progress.hidden=false;rank.hidden=!ok;
-  progress.textContent=ok?n+' of '+known.size+' stamps collected.':'Passport progress is unavailable in this browser. You can still explore the activities below.';
-  rank.textContent=ok?'Rank: '+level.name:'';
+  progress.hidden=false;
+  // One rank for the whole site: when the passport book is on the page, js/explorer/passport-book.js fills in the rank line.
+  const oneRank=!!document.querySelector('[data-explorer-passport]')&&!!window.ExplorerRegistry;
+  if(!oneRank)rank.hidden=!ok;
+  progress.textContent=ok?n+' of '+known.size+' History stamps collected.':'Passport progress is unavailable in this browser. You can still explore the activities below.';
+  if(!oneRank)rank.textContent=ok?'Rank: '+level.name:'';
   for(const card of document.querySelectorAll('[data-stamp]')){
    const won=ids.has(card.dataset.stamp),st=card.querySelector('.stamp-state');
    card.classList.toggle('stamp-earned',won);st.hidden=!ok;
@@ -111,7 +114,8 @@
   let removed=false;
   try {localStorage.removeItem(key);removed=localStorage.getItem(key)===null;} catch{}
   close();show();
-  progress.textContent=removed?'Passport reset. 0 of '+known.size+' stamps collected.':'Passport was not reset. Browser storage is unavailable.';
+  dispatchEvent(new Event('history-passport-change'));
+  progress.textContent=removed?'History stamps cleared. 0 of '+known.size+' History stamps collected.':'History stamps were not cleared. Browser storage is unavailable.';
   progress.tabIndex=-1;progress.focus();
  });
  addEventListener('storage',ev=>{if(ev.key===key||ev.key===null)show();});
