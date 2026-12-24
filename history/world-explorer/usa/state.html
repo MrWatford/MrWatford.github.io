@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>State Profile · U.S. Explorer · History Explorer</title>
+<meta name="description" content="A printable profile of a U.S. state: map, flag, capital, population, statehood, symbols, national parks and a short quiz.">
+<link rel="icon" type="image/svg+xml" href="../../assets/compass.svg">
+<link rel="stylesheet" href="../../assets/history.css">
+<link rel="stylesheet" href="css/usa.css?v=3">
+<link rel="stylesheet" href="css/state.css?v=2">
+<script defer src="../../assets/history.js"></script>
+<script src="../../../js/explorer/passport-core.js?v=3"></script><script src="../../../js/explorer/registry.js?v=4"></script>
+<script src="awards.js?v=3"></script>
+<script type="module" src="js/state.js?v=9"></script>
+</head>
+<body class="ux sp-body">
+<a class="skip" href="#sp-main">Skip to the profile</a>
+<header class="top"><div class="bar"><a class="wordmark" href="https://mrwatford.github.io/"><span class="brand-avatar"><img src="../../assets/mr-watford-portrait.webp" width="44" height="44" alt=""></span><span>Mr. Watford<small>HISTORY EXPLORER</small></span></a><nav aria-label="Main navigation" class="student-nav"><a href="../../index.html">History home</a><a href="index.html">U.S. Explorer map</a><a href="../../index.html#area-directory">All history areas</a><button class="theme" hidden type="button" aria-label="Use dark appearance">Dark mode</button></nav></div></header>
+
+<main id="sp-main">
+  <section class="sp-hero" aria-labelledby="sp-name">
+    <div class="sp-hero-map" id="sp-hero-map" aria-hidden="true"></div>
+    <div class="wrap sp-hero-in">
+      <nav class="sp-tools ux-noprint" aria-label="Profile tools">
+        <a class="ux-btn ghost" href="index.html">← Map</a>
+        <label class="sr-only" for="sp-pick">Choose a state</label>
+        <select id="sp-pick" class="sp-pick"></select>
+        <a class="ux-btn ghost" id="sp-prev" href="#">‹ Prev</a><a class="ux-btn ghost" id="sp-next" href="#">Next ›</a>
+        <a class="ux-btn ghost" id="sp-compare" href="compare.html">Compare</a>
+        <button type="button" class="ux-btn" id="sp-print">Print this profile</button>
+      </nav>
+      <div class="sp-title">
+        <div class="sp-flag" id="sp-flag"></div>
+        <div><p class="sp-eyebrow" id="sp-eyebrow">U.S. state profile</p><h1 id="sp-name">Loading…</h1><p class="sp-nick" id="sp-nick"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap sp-grid">
+    <section class="sp-card sp-map-card" aria-labelledby="sp-map-h">
+      <h2 id="sp-map-h">Where it is</h2>
+      <div class="sp-locator" id="sp-locator"></div>
+      <div class="sp-zoom" id="sp-zoom"></div>
+      <p class="sp-note" id="sp-map-note"></p>
+    </section>
+    <section class="sp-card" aria-labelledby="sp-sum-h">
+      <h2 id="sp-sum-h">At a glance</h2>
+      <p id="sp-summary" class="sp-summary"></p>
+      <div id="sp-facts"></div>
+    </section>
+    <section class="sp-card" aria-labelledby="sp-sym-h">
+      <h2 id="sp-sym-h">State symbols</h2>
+      <div id="sp-symbols"></div>
+      <h2 class="sp-h2b">Did you know?</h2>
+      <ul id="sp-cur" class="sp-list"></ul>
+    </section>
+    <section class="sp-card" aria-labelledby="sp-story-h" id="sp-story-card">
+      <h2 id="sp-story-h">The story so far</h2>
+      <div id="sp-story"></div>
+    </section>
+    <section class="sp-card" aria-labelledby="sp-land-h">
+      <h2 id="sp-land-h">Cities, rivers and climate</h2>
+      <div id="sp-land"></div>
+    </section>
+    <section class="sp-card" aria-labelledby="sp-wild-h" id="sp-wild-card">
+      <h2 id="sp-wild-h">Wildlife</h2>
+      <ul id="sp-wild" class="sp-list"></ul>
+      <p class="sp-note" id="sp-wild-src"></p>
+    </section>
+    <section class="sp-card" aria-labelledby="sp-lm-h" id="sp-lm-card">
+      <h2 id="sp-lm-h">Landmarks</h2>
+      <ul id="sp-lm" class="sp-list"></ul>
+    </section>
+    <section class="sp-card" aria-labelledby="sp-parks-h">
+      <h2 id="sp-parks-h">National parks</h2>
+      <div id="sp-parks"></div>
+    </section>
+    <section class="sp-card sp-wide" aria-labelledby="sp-quiz-h">
+      <h2 id="sp-quiz-h">Check yourself</h2>
+      <p class="sp-note" id="sp-stamp"></p>
+      <ol id="sp-quiz" class="sp-quiz"></ol>
+      <p class="sp-note ux-noprint" id="sp-quiz-score" role="status" aria-live="polite"></p>
+    </section>
+    <section class="sp-card sp-wide sp-sources" aria-labelledby="sp-src-h">
+      <h2 id="sp-src-h">Sources</h2>
+      <ul id="sp-src"></ul>
+    </section>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><span>History Explorer · Mr. Watford’s classroom</span><a href="../../editorial.html">How we use sources</a><a href="../../index.html">Return to the entrance</a></div></footer>
+</body>
+</html>

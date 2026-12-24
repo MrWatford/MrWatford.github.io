@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>U.S. Explorer · History Explorer</title>
+<meta name="description" content="Explore all 50 states on an interactive map: capitals, flags, populations, statehood, national parks, and a special Alabama and Mobile spotlight.">
+<link rel="icon" type="image/svg+xml" href="../../assets/compass.svg">
+<link rel="stylesheet" href="../../assets/history.css">
+<link rel="stylesheet" href="css/usa.css?v=3">
+<script defer src="../../assets/history.js"></script>
+<script src="../../../js/explorer/passport-core.js?v=3"></script><script src="../../../js/explorer/registry.js?v=4"></script>
+<script src="awards.js?v=3"></script>
+<script type="module" src="js/app.js?v=3"></script>
+</head>
+<body class="ux">
+<a class="skip" href="#ux-main">Skip to the map</a>
+<header class="top"><div class="bar"><a class="wordmark" href="https://mrwatford.github.io/"><span class="brand-avatar"><img src="../../assets/mr-watford-portrait.webp" width="44" height="44" alt=""></span><span>Mr. Watford<small>HISTORY EXPLORER</small></span></a><nav aria-label="Main navigation" class="student-nav"><a href="../../index.html">History home</a><a href="../index.html">World Explorer</a><a href="../../index.html#area-directory">All history areas</a><button class="theme" hidden type="button" aria-label="Use dark appearance">Dark mode</button></nav></div></header>
+
+<main id="ux-main">
+  <h1 class="sr-only">U.S. Explorer: an interactive map of the 50 states</h1>
+  <div class="ux-stage" id="ux-stage">
+    <div class="ux-mapbox" id="ux-map"></div>
+    <div class="ux-tip" id="ux-tip" hidden></div>
+
+    <div class="ux-brand" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="12" opacity=".5"/></g><path d="M32 2l4 26 26 4-26 4-4 26-4-26-26-4 26-4z" fill="currentColor"/><path d="M32 12l2 18 18 2-18 2-2 18-2-18-18-2 18-2z" fill="#0b1a14" opacity=".55"/></svg>
+      <div><small>Mr. Watford’s</small><span>U.S. Explorer</span></div>
+    </div>
+
+    <form class="ux-search" id="ux-search" role="search" autocomplete="off">
+      <label class="sr-only" for="ux-q">Search for a state, capital, city, or national park</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="ux-q" type="search" placeholder="Search a state, capital, or park" role="combobox" aria-autocomplete="list" aria-controls="ux-results" aria-expanded="false" spellcheck="false">
+      <ul id="ux-results" class="ux-results" role="listbox" aria-label="Search results" hidden></ul>
+    </form>
+
+    <nav class="ux-rail" aria-label="Map tools">
+      <button type="button" class="ux-ic" id="ux-layers-btn" aria-expanded="false" aria-controls="ux-layers" title="Map layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg><span>Layers</span></button>
+      <button type="button" class="ux-ic" id="ux-layout-btn" aria-pressed="false" title="Switch between real positions and the inset view"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="5" y="13" width="6" height="5" rx="1"/></svg><span>Insets</span></button>
+      <button type="button" class="ux-ic" id="ux-labels-btn" aria-pressed="true" title="Show or hide state labels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L11 5h2l6 14M8 13h8"/></svg><span>Labels</span></button>
+      <a class="ux-ic" href="#ux-games" title="Map games"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Games</span></a>
+    </nav>
+
+    <section class="ux-layers ux-glass" id="ux-layers" hidden aria-labelledby="ux-layers-h">
+      <h2 id="ux-layers-h">Color the map by</h2>
+      <label><input type="radio" name="ux-layer" value="relief" checked> Political (states and mountains)</label>
+      <label><input type="radio" name="ux-layer" value="physical"> Physical (elevation)</label>
+      <label><input type="radio" name="ux-layer" value="water"> Rivers, lakes and coasts</label>
+      <label><input type="radio" name="ux-layer" value="climate"> Climate zones</label>
+      <label><input type="radio" name="ux-layer" value="timezones"> Time zones</label>
+      <label><input type="radio" name="ux-layer" value="regions"> Census regions</label>
+      <label><input type="radio" name="ux-layer" value="population"> Population (2020 Census)</label>
+      <label><input type="radio" name="ux-layer" value="admission"> Year of statehood</label>
+      <label><input type="radio" name="ux-layer" value="parks"> National parks</label>
+      <hr>
+      <label><input type="checkbox" id="ux-caps" > Show state capitals</label>
+      <label><input type="checkbox" id="ux-water" checked> Rivers and lakes</label>
+    </section>
+
+    <div class="ux-view" role="group" aria-label="Move the map">
+      <button type="button" class="ux-ic" data-move="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" class="ux-ic" data-move="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="ux-ic" data-move="home" aria-label="Show all 50 states" title="Show all 50 states"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+      <button type="button" class="ux-ic" data-move="lower48" aria-label="Zoom to the lower 48 states" title="Lower 48 states"><span class="lbl">48</span></button>
+    </div>
+
+    <aside class="ux-legend ux-glass" id="ux-legend" aria-live="polite"></aside>
+
+    <section class="ux-spot ux-glass" aria-labelledby="ux-spot-h">
+      <button type="button" class="ux-spot-x" id="ux-spot-x" aria-label="Hide the Alabama Spotlight card">×</button>
+      <div class="eyebrow">Alabama Spotlight</div>
+      <h2 id="ux-spot-h">History Near Home</h2>
+      <p>Explore Alabama from the Appalachian foothills to Mobile Bay, then walk the Mobile history trail.</p>
+      <div class="row"><button type="button" class="ux-btn" id="ux-spot-go">Show Alabama</button><a class="ux-btn ghost" href="alabama.html">Alabama &amp; Mobile →</a></div>
+    </section>
+    <button type="button" class="ux-btn ux-spot-min" id="ux-spot-min">★ Alabama Spotlight</button>
+
+    <aside class="ux-panel" id="ux-panel" hidden aria-labelledby="ux-p-name" tabindex="-1">
+      <div class="ux-panel-in" id="ux-panel-in"></div>
+    </aside>
+    <div class="ux-toast" id="ux-toast" role="status" aria-live="polite"></div>
+    <div class="ux-loading" id="ux-loading" style="position:absolute;inset:0;display:grid;place-items:center;color:#f6dc9a;font:600 1.2rem Georgia,serif">Loading the map…</div>
+  </div>
+  <p class="sr-only" id="ux-live" role="status" aria-live="polite"></p>
+  <noscript><p class="wrap">The U.S. Explorer map needs JavaScript. You can still read about <a href="alabama.html">Alabama and Mobile</a>.</p></noscript>
+
+  <section class="ux-sec" id="ux-games" aria-labelledby="ux-games-h">
+    <div class="wrap">
+      <h2 class="sec" id="ux-games-h">Map games</h2>
+      <p class="lede">Five challenges with three levels each. Pass a level to earn that game’s stamp in your <a href="../../passport/index.html#passport-map">Explorer Passport</a>.</p>
+      <p class="ux-counts" id="ux-counts" role="status"></p>
+      <div class="ux-games" id="ux-game-cards"></div>
+    </div>
+  </section>
+
+  <section class="ux-sec" aria-labelledby="ux-tools-h">
+    <div class="wrap">
+      <h2 class="sec" id="ux-tools-h">Explore and compare</h2>
+      <ul class="al-more ux-tools-list">
+        <li><a href="compare.html"><strong>Compare two states</strong><span>Population, area, statehood and more, side by side, with sizes drawn fairly. Printable.</span></a></li>
+        <li><a href="expedition.html"><strong>Regional expedition</strong><span>Tour the four Census regions state by state, then pass each region’s checkpoint.</span></a></li>
+        <li><a href="journey.html"><strong>Journey planner</strong><span>Measure straight-line distances between capitals and national parks. Not driving directions.</span></a></li>
+        <li><a href="alabama.html"><strong>Alabama &amp; Mobile</strong><span>Our home state, the Mobile Bay history trail and a quiz.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ux-sec" aria-labelledby="ux-al-h">
+    <div class="wrap">
+      <div class="ux-banner">
+        <div class="tx">
+          <div class="eyebrow">Alabama Spotlight</div>
+          <h2 id="ux-al-h">Alabama and Mobile</h2>
+          <p>Our own state gets a deeper look: rivers, the Gulf Coast, statehood in 1819, and the city of Mobile, founded by the French in 1702.</p>
+          <ul>
+            <li>Mardi Gras in Mobile, celebrated since 1703</li>
+            <li>USS Alabama Battleship Memorial Park, the Port of Mobile and the Mobile–Tensaw Delta</li>
+            <li>Dauphin Island, Fort Morgan and Fort Gaines on a real-place history trail</li>
+          </ul>
+          <a class="ux-btn" href="alabama.html">Open the Alabama section</a>
+          <a class="ux-btn ghost" href="state.html?id=alabama" style="margin-left:6px">Alabama profile</a>
+        </div>
+        <div class="art" id="ux-al-art" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ux-sec" aria-labelledby="ux-all-h">
+    <div class="wrap">
+      <h2 class="sec" id="ux-all-h">All 50 states</h2>
+      <p class="lede">Choose a state for its full, printable profile and quiz. Answer every quiz question correctly to earn that state’s passport stamp — collect all 50! <span id="ux-state-count"></span></p>
+      <ul class="ux-index" id="ux-index"></ul>
+      <p class="ux-about" id="ux-dc" style="margin-top:1rem"></p>
+    </div>
+  </section>
+
+  <section class="ux-sec" aria-labelledby="ux-about-h">
+    <div class="wrap ux-about">
+      <h2 class="sec" id="ux-about-h" style="font-size:1.4rem">About this map</h2>
+      <ul>
+        <li><strong>Where Alaska and Hawaii really are:</strong> the main map shows all 50 states in their true places, using one equal-area map projection, so you can see how far Alaska and Hawaii are from the other states. The <em>Insets</em> button moves them into boxes like many textbook maps.</li>
+        <li>State outlines, rivers, lakes and mountain areas: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Flags: Wikimedia Commons (public domain; Mississippi “copyrighted free use”).</li>
+        <li>Population: U.S. Census Bureau, 2020 Census and Vintage 2024 estimates. Area: Census Bureau. Highest points: U.S. Geological Survey. National parks: National Park Service.</li>
+        <li>Every source, with the date we checked it, is listed in <a href="data/sources.json">data/sources.json</a>.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>History Explorer · Mr. Watford’s classroom</span><a href="../../editorial.html">How we use sources</a><a href="../../index.html">Return to the entrance</a></div></footer>
+</body>
+</html>

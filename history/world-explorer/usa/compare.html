@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Compare Two States · U.S. Explorer · History Explorer</title>
+<meta name="description" content="Compare two U.S. states side by side: population, area, statehood, highest point, climate and more, with sources. Printable.">
+<link rel="icon" type="image/svg+xml" href="../../assets/compass.svg">
+<link rel="stylesheet" href="../../assets/history.css">
+<link rel="stylesheet" href="css/usa.css?v=3">
+<link rel="stylesheet" href="css/state.css?v=2">
+<link rel="stylesheet" href="css/tools.css?v=1">
+<script defer src="../../assets/history.js"></script>
+<script src="../../../js/explorer/passport-core.js?v=3"></script><script src="../../../js/explorer/registry.js?v=4"></script>
+<script src="awards.js?v=3"></script>
+<script type="module" src="js/compare.js?v=1"></script>
+</head>
+<body class="ux sp-body">
+<a class="skip" href="#cp-main">Skip to the comparison</a>
+<header class="top"><div class="bar"><a class="wordmark" href="https://mrwatford.github.io/"><span class="brand-avatar"><img src="../../assets/mr-watford-portrait.webp" width="44" height="44" alt=""></span><span>Mr. Watford<small>HISTORY EXPLORER</small></span></a><nav aria-label="Main navigation" class="student-nav"><a href="../../index.html">History home</a><a href="index.html">U.S. Explorer map</a><a href="../../index.html#area-directory">All history areas</a><button class="theme" hidden type="button" aria-label="Use dark appearance">Dark mode</button></nav></div></header>
+
+<main id="cp-main" class="ut">
+  <div class="wrap">
+    <nav class="sp-tools ux-noprint ut-tools" aria-label="Comparison tools">
+      <a class="ux-btn ghost" href="index.html">← Map</a>
+      <label for="cp-a">First state</label><select id="cp-a" class="sp-pick"></select>
+      <label for="cp-b">Second state</label><select id="cp-b" class="sp-pick"></select>
+      <button type="button" class="ux-btn ghost" id="cp-swap">Swap</button>
+      <button type="button" class="ux-btn" id="cp-print">Print</button>
+    </nav>
+    <h1 class="ut-h1" id="cp-title">Compare two states</h1>
+    <p class="lede">Numbers come from the U.S. Census Bureau, USGS and the National Park Service; each row names its source and year. Shapes are drawn at the same scale on an equal-area map, so their sizes can be compared fairly.</p>
+    <section class="ut-card" aria-labelledby="cp-shapes-h"><h2 id="cp-shapes-h">Size and shape</h2><div class="cp-shapes" id="cp-shapes"></div><p class="sp-note" id="cp-ratio"></p></section>
+    <section class="ut-card" aria-labelledby="cp-tab-h"><h2 id="cp-tab-h">Side by side</h2><div class="cp-tablewrap"><table class="cp-table" id="cp-table"></table></div></section>
+    <section class="ut-card" aria-labelledby="cp-bars-h"><h2 id="cp-bars-h">Bars on a shared scale</h2><div id="cp-bars"></div></section>
+    <section class="ut-card ux-noprint" aria-labelledby="cp-think-h"><h2 id="cp-think-h">Think like a geographer</h2><p>Look at the table and maps. Write down <strong>two ways these states are alike</strong> and <strong>two ways they are different</strong>. Then check your ideas with the full profiles: <span id="cp-links"></span>.</p></section>
+    <section class="ut-card sp-sources" aria-labelledby="cp-src-h"><h2 id="cp-src-h">Sources</h2><ul id="cp-src"></ul></section>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><span>History Explorer · Mr. Watford’s classroom</span><a href="../../editorial.html">How we use sources</a><a href="../../index.html">Return to the entrance</a></div></footer>
+</body>
+</html>

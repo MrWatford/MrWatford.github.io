@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Journey Planner · U.S. Explorer · History Explorer</title>
+<meta name="description" content="Plan a trip across the United States and measure straight-line (great-circle) distances between capitals, cities and national parks. Not driving directions.">
+<link rel="icon" type="image/svg+xml" href="../../assets/compass.svg">
+<link rel="stylesheet" href="../../assets/history.css">
+<link rel="stylesheet" href="css/usa.css?v=3">
+<link rel="stylesheet" href="css/state.css?v=2">
+<link rel="stylesheet" href="css/tools.css?v=1">
+<script defer src="../../assets/history.js"></script>
+<script src="../../../js/explorer/passport-core.js?v=3"></script><script src="../../../js/explorer/registry.js?v=4"></script>
+<script src="awards.js?v=3"></script>
+<script type="module" src="js/journey.js?v=1"></script>
+</head>
+<body class="ux sp-body">
+<a class="skip" href="#cp-main">Skip to the journey planner</a>
+<header class="top"><div class="bar"><a class="wordmark" href="https://mrwatford.github.io/"><span class="brand-avatar"><img src="../../assets/mr-watford-portrait.webp" width="44" height="44" alt=""></span><span>Mr. Watford<small>HISTORY EXPLORER</small></span></a><nav aria-label="Main navigation" class="student-nav"><a href="../../index.html">History home</a><a href="index.html">U.S. Explorer map</a><a href="../../index.html#area-directory">All history areas</a><button class="theme" hidden type="button" aria-label="Use dark appearance">Dark mode</button></nav></div></header>
+
+<main id="cp-main" class="ut">
+  <div class="wrap">
+    <nav class="sp-tools ux-noprint ut-tools" aria-label="Page links"><a class="ux-btn ghost" href="index.html">← Map</a><a class="ux-btn ghost" href="expedition.html">Regional expedition</a><button type="button" class="ux-btn" id="jp-print">Print my plan</button></nav>
+    <h1 class="ut-h1">Journey Planner</h1>
+    <p class="ut-warn"><strong>Not driving directions.</strong> Distances here are straight-line “great-circle” distances — the shortest path over the curved Earth, like a plane might fly. Real roads twist and turn, so a road trip is always longer. Never use this page to plan real travel.</p>
+    <div class="ut-grid">
+      <section class="ut-card" aria-labelledby="jp-map-h"><h2 id="jp-map-h">Your route</h2><div class="ut-map" id="jp-map"></div><p class="sp-note">Gold dashes join your stops in order. Lines are drawn as straight segments on this map projection.</p></section>
+      <section class="ut-card" aria-labelledby="jp-plan-h">
+        <h2 id="jp-plan-h">Plan it</h2>
+        <label for="jp-add">Add a stop (capital, big city or national park)</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin:.3rem 0 .6rem"><input id="jp-add" list="jp-places" style="flex:1;min-width:180px;padding:.5rem;border-radius:10px;border:1px solid var(--line)" placeholder="Type a place…" autocomplete="off"><datalist id="jp-places"></datalist><button type="button" class="ux-btn" id="jp-add-btn">Add</button></div>
+        <ol class="ut-legs" id="jp-legs"></ol>
+        <p class="ut-total" id="jp-total" role="status" aria-live="polite"></p>
+        <p><button type="button" class="ux-btn ghost" id="jp-clear">Clear the route</button></p>
+        <h2 style="margin-top:1rem">Challenges</h2>
+        <div class="ut-chal" id="jp-chal"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><span>History Explorer · Mr. Watford’s classroom</span><a href="../../editorial.html">How we use sources</a><a href="../../index.html">Return to the entrance</a></div></footer>
+</body>
+</html>

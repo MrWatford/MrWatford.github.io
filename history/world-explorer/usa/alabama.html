@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alabama &amp; Mobile · U.S. Explorer · History Explorer</title>
+<meta name="description" content="Alabama Spotlight: Gulf Coast, Mobile Bay, rivers and Appalachian foothills, statehood in 1819, and the city of Mobile, founded in 1702, with a real-place history trail.">
+<link rel="icon" type="image/svg+xml" href="../../assets/compass.svg">
+<link rel="stylesheet" href="../../assets/history.css">
+<link rel="stylesheet" href="css/usa.css?v=3">
+<link rel="stylesheet" href="css/state.css?v=1">
+<link rel="stylesheet" href="css/alabama.css?v=2">
+<script defer src="../../assets/history.js"></script>
+<script src="../../../js/explorer/passport-core.js?v=3"></script><script src="../../../js/explorer/registry.js?v=4"></script>
+<script src="awards.js?v=3"></script>
+<script type="module" src="js/alabama.js?v=2"></script>
+</head>
+<body class="ux sp-body al-body">
+<a class="skip" href="#al-main">Skip to the Alabama section</a>
+<header class="top"><div class="bar"><a class="wordmark" href="https://mrwatford.github.io/"><span class="brand-avatar"><img src="../../assets/mr-watford-portrait.webp" width="44" height="44" alt=""></span><span>Mr. Watford<small>HISTORY EXPLORER</small></span></a><nav aria-label="Main navigation" class="student-nav"><a href="../../index.html">History home</a><a href="index.html">U.S. Explorer map</a><a href="../../index.html#area-directory">All history areas</a><button class="theme" hidden type="button" aria-label="Use dark appearance">Dark mode</button></nav></div></header>
+
+<main id="al-main">
+  <section class="al-hero" aria-labelledby="al-h1">
+    <div class="al-hero-map" id="al-hero-map" aria-hidden="true"></div>
+    <div class="wrap al-hero-in">
+      <p class="sp-eyebrow">Alabama Spotlight · History Near Home</p>
+      <h1 id="al-h1">Alabama &amp; Mobile</h1>
+      <p class="al-lede">From the wooded ridges of the Appalachian foothills to the marshes of the Mobile–Tensaw Delta and the sands of Dauphin Island, Alabama has a story in every corner — and some of the oldest stories are right here in Mobile.</p>
+      <nav class="al-jump" aria-label="On this page">
+        <a href="#al-geo">Geography</a><a href="#al-hist">History</a><a href="#al-mobile">Mobile</a><a href="#al-trail">History trail</a><a href="#al-quiz">Quiz</a><a href="#al-more-h">More history</a><a href="state.html?id=alabama">Full state profile</a>
+      </nav>
+      <div class="al-stats" id="al-stats"></div>
+    </div>
+  </section>
+
+  <section class="ux-sec" id="al-geo" aria-labelledby="al-geo-h">
+    <div class="wrap">
+      <h2 class="sec" id="al-geo-h">The lay of the land</h2>
+      <p class="lede">Alabama is shaped like a tall rectangle with a notch cut out of the bottom. Only a short stretch of it touches the Gulf of Mexico, but rivers from almost the whole state drain toward that coast.</p>
+      <div class="al-geo">
+        <figure class="al-mapcard">
+          <div class="al-statemap" id="al-statemap"></div>
+          <figcaption>Alabama’s big rivers (blue), the Appalachian foothills (hatched) and a few cities. Map data: Natural Earth (public domain).</figcaption>
+        </figure>
+        <div class="al-cards">
+          <article class="al-card"><h3>Appalachian foothills</h3><p>The southern tip of the Appalachian Mountains reaches into northeast Alabama as long ridges and valleys. Cheaha Mountain, the state’s highest point at 2,407 feet, rises here in the Talladega National Forest.</p></article>
+          <article class="al-card"><h3>Rivers everywhere</h3><p>The Tennessee River loops across the north. In the south, the Alabama and Tombigbee rivers join to form the Mobile River, which spreads into the Mobile–Tensaw Delta before reaching Mobile Bay.</p></article>
+          <article class="al-card"><h3>Mobile Bay</h3><p>Mobile Bay is a wide, shallow bay that stretches north from the Gulf all the way to the city of Mobile. Fresh river water mixes with salty Gulf water here, making it a nursery for shrimp, crabs and fish.</p></article>
+          <article class="al-card"><h3>The Gulf Coast</h3><p>Alabama’s coast runs from the Mississippi line to Perdido Bay at Florida. Barrier islands like Dauphin Island and beaches at Gulf Shores and Orange Beach face the open Gulf.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ux-sec al-dark" id="al-hist" aria-labelledby="al-hist-h">
+    <div class="wrap">
+      <h2 class="sec" id="al-hist-h">History highlights</h2>
+      <p class="lede">A few turning points, from the first French settlement to the civil rights movement.</p>
+      <ol class="al-timeline" id="al-timeline"></ol>
+    </div>
+  </section>
+
+  <section class="ux-sec" id="al-mobile" aria-labelledby="al-mobile-h">
+    <div class="wrap">
+      <h2 class="sec" id="al-mobile-h">Mobile: our city on the bay</h2>
+      <p class="lede" id="al-mobile-lede"></p>
+      <div class="al-mobile">
+        <figure class="al-mapcard al-mobmap-card">
+          <div class="al-mobmap" id="al-mobmap"></div>
+          <figcaption id="al-mob-cap">Mobile County (gold) and the Mobile Bay area, drawn from Natural Earth county and coastline data. Numbers match the history trail below.</figcaption>
+        </figure>
+        <div class="al-facts" id="al-mobile-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ux-sec al-dark" id="al-trail" aria-labelledby="al-trail-h">
+    <div class="wrap">
+      <h2 class="sec" id="al-trail-h">History Near Home trail</h2>
+      <p class="lede">Nine real places around Mobile Bay. Open each stop to read about it — visit all nine to earn the <strong>Alabama Explorer</strong> passport stamp.</p>
+      <div class="al-trail-wrap">
+        <ol class="al-trail" id="al-trail-list"></ol>
+        <div class="al-trail-side">
+          <div class="al-progress" role="status" aria-live="polite" id="al-progress"></div>
+          <div class="al-stop" id="al-stop" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ux-sec" id="al-quiz" aria-labelledby="al-quiz-h">
+    <div class="wrap">
+      <h2 class="sec" id="al-quiz-h">Alabama &amp; Mobile quiz</h2>
+      <p class="lede">Ten questions. Get 7 right to earn the Alabama Explorer stamp (if you have not already earned it on the trail).</p>
+      <div class="al-quiz" id="al-quiz-box"></div>
+    </div>
+  </section>
+
+  <section class="ux-sec" aria-labelledby="al-more-h">
+    <div class="wrap">
+      <h2 class="sec" id="al-more-h">More from History Explorer</h2>
+      <p class="lede">Keep exploring Mobile and Alabama in other parts of this site.</p>
+      <ul class="al-more">
+        <li><a href="../../near-home/index.html"><strong>History Near Home: Mobile and Alabama</strong><span>The main History Explorer collection about our area.</span></a></li>
+        <li><a href="../../maps/mobile-bay.html"><strong>Mobile Bay: Chart and Coast</strong><span>Study an old chart of the bay and coast.</span></a></li>
+        <li><a href="../../learn/mobile-bay-map-study.html"><strong>What can an old map prove?</strong><span>A Mobile Bay map lesson.</span></a></li>
+        <li><a href="../../articles/old-mobile-fort-conde.html"><strong>Old Mobile and Fort Condé</strong><span>The French town of 1702 and the fort that followed.</span></a></li>
+        <li><a href="../../articles/mobile-southern-market.html"><strong>Mobile’s Southern Market and Old City Hall</strong><span>A downtown landmark and its story.</span></a></li>
+        <li><a href="../../articles/africatown.html"><strong>Africatown, Alabama</strong><span>The community founded near Mobile by people brought on the Clotilda.</span></a></li>
+        <li><a href="../../articles/clotilda-manifest-and-wreck.html"><strong>Clotilda: a manifest and a wreck</strong><span>What records and the wreck in the Mobile River tell us.</span></a></li>
+        <li><a href="../../articles/oluale-kossola-oral-history.html"><strong>Oluale Kossola and the making of an oral history</strong><span>One of Africatown’s founders, in his own words.</span></a></li>
+        <li><a href="../../articles/alabama-admission-resolution-1819.html"><strong>December 14, 1819: Alabama becomes the 22nd state</strong><span>The resolution that admitted Alabama.</span></a></li>
+        <li><a href="../../articles/alabama-first-constitution-1819.html"><strong>Alabama’s first constitution</strong><span>What the delegates wrote in 1819.</span></a></li>
+        <li><a href="../../articles/selma-to-montgomery.html"><strong>The Selma to Montgomery marches</strong><span>The 1965 marches for voting rights.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ux-sec" aria-labelledby="al-src-h">
+    <div class="wrap sp-sources">
+      <h2 class="sec" id="al-src-h" style="font-size:1.4rem">Sources</h2>
+      <ul id="al-src"></ul>
+      <p class="ux-about">All text on this page was written for this site. No photos are used; maps are drawn from public-domain data.</p>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><span>History Explorer · Mr. Watford’s classroom</span><a href="../../editorial.html">How we use sources</a><a href="../../index.html">Return to the entrance</a></div></footer>
+</body>
+</html>
