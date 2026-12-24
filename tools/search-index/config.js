@@ -135,6 +135,7 @@ var SEARCH_CONFIG = {
     "typing/games/turbo-league/index.html": { note: "An original car-soccer game inspired by Rocket League", keywords: "rocket league car soccer cars ball" },
     "typing/games/apex-kart/index.html": { note: "An original 3D kart racer inspired by Mario Kart", keywords: "mario kart racing kart race driving cars" },
     "typing/games/hoop-havoc/index.html": { note: "An original arcade basketball game", keywords: "basketball hoops dunk 1v1 2v2 sports ball" },
+    "typing/games/soccer-showdown/index.html": { note: "An original big-head arcade soccer game", keywords: "soccer football big head heads goal penalty world cup sports ball 1v1 2 player" },
     "typing/games/jetpack-breakout/index.html": { note: "An original jetpack flying game", keywords: "jetpack joyride flying" },
     "typing/games/word-rain.html": { note: "Typing practice game", keywords: "typing falling words" },
     "typing/games/keyboard-kart.html": { note: "Typing practice racing game", keywords: "typing race kart racing" },
