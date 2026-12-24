@@ -108,6 +108,17 @@ window.GAMES = [
     alt: "A player in green leaps over a defender to dunk in a packed arena.",
     input: "Keyboard, touch, or a game controller.",
     enabled: true
+  },
+  {
+    id: "soccer-showdown",
+    title: "Soccer Showdown",
+    path: "typing/games/soccer-showdown/index.html",
+    teaser: "Big heads, wild powers, and flaming bicycle kicks. Pick from 64 players or create your own, then play for the cup.",
+    category: "Sports",
+    thumb: "images/games/thumbs/soccer-showdown.jpg",
+    alt: "A big-headed player in blue fires a flaming bicycle kick at a surprised player near the goal.",
+    input: "Keyboard, touch, or a game controller.",
+    enabled: true
   }
 ];
 
