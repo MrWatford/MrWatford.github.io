@@ -1,0 +1,5108 @@
+{
+  "version": 1,
+  "continent": "territories",
+  "checked": "2026-12-21",
+  "scope": "Profiles written from the CIA World Factbook (final edition), World Bank, ISO 4217 and UNESCO data. Numbers carry their own year.",
+  "countries": [
+    {
+      "id": "american-samoa",
+      "name": "American Samoa",
+      "official": "American Samoa",
+      "alt": [
+        "Amerika Sāmoa"
+      ],
+      "iso2": "AS",
+      "iso3": "ASM",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "as.svg",
+      "flagAlt": "A large white triangle edged in red is based on the right side and extends to the left side, and it is on a dark blue field; a bald eagle holding a Samoan war club ( fa'alaufa'i ) and a coconut-fiber fly whisk ( fue ) sits on the right side of the flag.",
+      "capitals": [
+        {
+          "name": "Pago Pago",
+          "role": "Capital",
+          "lat": -14.267,
+          "lon": -170.7
+        }
+      ],
+      "cities": [
+        [
+          "Pago Pago",
+          49000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Samoan is spoken by most people; English, Tongan and other Pacific languages are also used.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC−11.",
+      "area": {
+        "total": 224,
+        "land": 224,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 46029,
+        "year": 2025
+      },
+      "density": {
+        "value": 235,
+        "year": 2024
+      },
+      "urban": {
+        "value": 80.5,
+        "year": 2025
+      },
+      "government": "Unincorporated, unorganized territory of the United States with local self-government",
+      "independence": "None; a territory of the US",
+      "holiday": "Flag Day, 17 April",
+      "symbols": "A fue (fly whisk standing for wisdom) crossed with a to’oto’o (staff standing for authority)",
+      "sovereign": "United States",
+      "summary": {
+        "explorer": "American Samoa is a group of islands in the South Pacific that belongs to the United States. Most people speak Samoan.",
+        "investigator": "American Samoa lies about halfway between Hawaii and New Zealand. It has five rugged volcanic islands and two coral atolls. Its capital, Pago Pago, has one of the best natural harbors in the South Pacific.",
+        "researcher": "Local chiefs gave Tutuila to the US in 1900, and Manu’a followed in 1904. The territory was named American Samoa in 1911. Its 1967 constitution protects traditional Samoan land rules, language and culture. People born there are US nationals rather than US citizens."
+      },
+      "geography": {
+        "terrain": "Five volcanic islands with steep peaks and little flat coastland, plus two coral atolls, Rose Atoll and Swains Island.",
+        "highest": [
+          "Lata Mountain",
+          964
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 116,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and ocean-cooled, with about 3 m of rain a year; the rainy season runs November to April.",
+        "water": "The islands are in the South Pacific Ocean. Pago Pago’s deep harbor is sheltered by mountains from strong winds.",
+        "resources": "Pumice and pumicite (light volcanic rock)."
+      },
+      "history": {
+        "text": "Tutuila was settled by 1000 B.C., and the Manu’a Islands had their own strong chiefdom. European explorers passed through in 1722 and 1768, and whalers and missionaries came in the 1830s. In 1899 Germany and the US divided the Samoan islands, and local chiefs ceded Tutuila and Manu’a to the US in 1900 and 1904. The US Navy ran the territory until 1951, and since 1977 voters have elected their own governor.",
+        "links": [
+
+        ]
+      },
+      "culture": "Samoan, a Polynesian language close to Hawaiian, is spoken by most people. About 98% of people are Christian. Tuna canning, tourism and government jobs are the main work.",
+      "nature": "Rugged green volcanic peaks rise from the sea, and Lata Mountain reaches 964 m. Rose Atoll and Swains Island are low coral atolls.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "People born in American Samoa are US nationals, not US citizens.",
+        "Tutuila was once a refuge for exiled chiefs and defeated warriors from other Samoan islands."
+      ],
+      "vocab": [
+        [
+          "Atoll",
+          "A ring-shaped coral island around a lagoon."
+        ],
+        [
+          "Harbor",
+          "A sheltered body of water where ships can safely stay."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the capital of American Samoa?",
+          "c": [
+            "Apia",
+            "Suva",
+            "Pago Pago",
+            "Nuku’alofa"
+          ],
+          "a": 2,
+          "why": "Pago Pago, on Tutuila, is the capital."
+        },
+        {
+          "q": "What language do most people in American Samoa speak?",
+          "c": [
+            "Samoan",
+            "French",
+            "Tongan",
+            "Spanish"
+          ],
+          "a": 0,
+          "why": "Samoan is spoken by about 88% of people."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "anguilla",
+      "name": "Anguilla",
+      "official": "Anguilla",
+      "alt": [
+
+      ],
+      "iso2": "AI",
+      "iso3": "AIA",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "ai.svg",
+      "flagAlt": "Blue, with the UK flag in the upper-left quadrant and the Anguillan coat of arms centered on the outer half of the flag; the coat of arms shows three orange dolphins in an interlocking circular design on a white background, with a turquoise-blue field below.",
+      "capitals": [
+        {
+          "name": "The Valley",
+          "role": "Capital",
+          "lat": 18.217,
+          "lon": -63.05
+        }
+      ],
+      "cities": [
+        [
+          "The Valley",
+          1000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official).",
+      "currency": {
+        "name": "East Caribbean Dollar",
+        "code": "XCD"
+      },
+      "currencies": [
+        {
+          "name": "East Caribbean Dollar",
+          "code": "XCD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 91.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 19416,
+        "year": 2024
+      },
+      "government": "Parliamentary democracy; self-governing overseas territory of the United Kingdom",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "Anguilla Day, 30 May",
+      "symbols": "Dolphin",
+      "sovereign": "United Kingdom",
+      "summary": {
+        "explorer": "Anguilla is a small, flat Caribbean island that belongs to the United Kingdom. Its capital is The Valley.",
+        "investigator": "Anguilla is a low island of coral and limestone east of Puerto Rico. It is the most northerly of the Leeward Islands. Tourism is its main business.",
+        "researcher": "English settlers from Saint Kitts colonized Anguilla in 1650. In the 1800s it was joined with Saint Kitts and Nevis, against the wishes of its people. After a revolt, Anguilla was allowed to separate in 1971 and became its own British dependency in 1980. Hurricane Irma caused heavy damage in 2017."
+      },
+      "geography": {
+        "terrain": "A flat, low-lying island of coral and limestone.",
+        "highest": [
+          "Crocus Hill",
+          73
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 61,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, cooled by northeast trade winds.",
+        "water": "Anguilla lies between the Caribbean Sea and the North Atlantic. Hurricanes and tropical storms are common from July to October.",
+        "resources": "Salt, fish and lobster."
+      },
+      "history": {
+        "text": "English settlers from Saint Kitts first colonized Anguilla in 1650. In the early 1800s Britain joined it with Saint Kitts and Nevis, though the islanders did not want this. After several failed attempts and a revolt, Anguilla was allowed to break away in 1971. It became a separate British dependency in 1980.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the official language, and most people are Protestant Christians. Anguilla Day on 30 May is the main holiday. Tourism is the most important industry.",
+      "nature": "The island is low and flat, with its highest point, Crocus Hill, only 73 m high. The surrounding sea provides fish and lobster.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Anguilla’s highest point, Crocus Hill, is only 73 m tall.",
+        "The capital may be called The Valley because it sits among several hills."
+      ],
+      "vocab": [
+        [
+          "Secede",
+          "To formally break away from a larger group or country."
+        ],
+        [
+          "Limestone",
+          "A rock made mostly from shells and coral material."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is Anguilla’s national symbol?",
+          "c": [
+            "Pelican",
+            "Dolphin",
+            "Sea turtle",
+            "Lion"
+          ],
+          "a": 1,
+          "why": "The dolphin is Anguilla’s national symbol."
+        },
+        {
+          "q": "In what year was Anguilla allowed to separate from Saint Kitts and Nevis?",
+          "c": [
+            "1650",
+            "1980",
+            "1971",
+            "2017"
+          ],
+          "a": 2,
+          "why": "Anguilla was allowed to secede in 1971, and this was made formal in 1980."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "antarctica",
+      "name": "Antarctica",
+      "official": "Antarctica",
+      "alt": [
+
+      ],
+      "iso2": "AQ",
+      "iso3": "ATA",
+      "kind": "territory",
+      "cont": "Antarctica",
+      "flag": "aq.svg",
+      "flagAlt": "Two horizontal bands of navy and white, with a stylized white peak at the center; the peak casts a navy shadow in the shape of a compass arrow pointed south.",
+      "capitals": [
+
+      ],
+      "languages": "",
+      "currencies": [
+
+      ],
+      "timezones": "",
+      "area": {
+        "total": 14200000,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "government": "Governed by the Antarctic Treaty system, which keeps the continent for peaceful use and scientific research",
+      "independence": "None; governed by the Antarctic Treaty",
+      "holiday": "",
+      "symbols": "",
+      "capitalNote": "Antarctica has no capital or government of its own; it is governed under the Antarctic Treaty.",
+      "sovereign": "None (Antarctic Treaty)",
+      "summary": {
+        "explorer": "Antarctica is the icy continent around the South Pole. It is the coldest, windiest and driest continent on earth.",
+        "investigator": "Almost all of Antarctica is covered by a thick ice sheet. No country owns it; the Antarctic Treaty keeps it for peace and science. Scientists from many countries work at research stations there.",
+        "researcher": "Explorers confirmed in 1840 that Antarctica is a continent, not just islands or ocean. Seven countries have claimed parts of it, but most countries do not recognize those claims. The Antarctic Treaty, signed in 1959 and in force since 1961, freezes the claims, bans military activity and promotes shared science. A 1991 protocol bans mining, and 58 nations were members as of December 2024."
+      },
+      "geography": {
+        "terrain": "About 99% thick ice sheet and 1% bare rock, with mountain ranges up to nearly 5,000 m and floating ice shelves along about half the coast.",
+        "highest": [
+          "Vinson Massif",
+          4892
+        ],
+        "lowest": [
+          "Denman Glacier more than",
+          -3500
+        ],
+        "coastKm": 17968,
+        "neighbors": [
+
+        ],
+        "climate": "The coldest, windiest and driest continent, with constant daylight in summer and constant darkness in winter.",
+        "water": "The Antarctic ice sheet holds almost 62% of the world’s fresh water. Large icebergs can break off its ice shelves into the surrounding ocean.",
+        "resources": "Small amounts of minerals and coal have been found, but mining is banned; krill, icefish, toothfish and crab are fished under strict rules."
+      },
+      "history": {
+        "text": "People wondered for a long time about a great southern land, and British, American and Russian voyages explored the region in the early 1820s. In 1840 it was established that Antarctica is a continent. Scientific research grew greatly after World War II, and many countries built stations there. The Antarctic Treaty was signed in 1959 to set rules for peaceful use and research.",
+        "links": [
+
+        ]
+      },
+      "culture": "Antarctica has no permanent population; scientists and support staff live at year-round and seasonal research stations. The Antarctic Treaty Secretariat, set up in 2004, is based in Buenos Aires. Decisions are made by agreement at yearly meetings of member countries.",
+      "nature": "Vinson Massif, at 4,892 m, is the highest point, and Denman Glacier reaches more than 3,500 m below sea level. Krill, icefish and toothfish live in the surrounding ocean, and Deception Island has volcanic activity.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "In summer, more sunlight reaches the South Pole than reaches the equator over the same period.",
+        "The Antarctic ice sheet is the largest single mass of ice on earth."
+      ],
+      "vocab": [
+        [
+          "Treaty",
+          "A written agreement between countries."
+        ],
+        [
+          "Ice shelf",
+          "A thick sheet of ice floating on the sea but attached to land."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What agreement governs Antarctica?",
+          "c": [
+            "The Paris Agreement",
+            "The Antarctic Treaty",
+            "The Treaty of Versailles",
+            "The Geneva Convention"
+          ],
+          "a": 1,
+          "why": "The Antarctic Treaty, in force since 1961, governs activity on the continent."
+        },
+        {
+          "q": "What is the highest point in Antarctica?",
+          "c": [
+            "Mount Everest",
+            "Mount Erebus",
+            "Mawson Peak",
+            "Vinson Massif"
+          ],
+          "a": 3,
+          "why": "Vinson Massif, at 4,892 m, is Antarctica’s highest point."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "aruba",
+      "name": "Aruba",
+      "official": "Country of Aruba",
+      "alt": [
+        "Country of Aruba"
+      ],
+      "iso2": "AW",
+      "iso3": "ABW",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "aw.svg",
+      "flagAlt": "Blue, with two narrow, horizontal yellow stripes across the lower portion and a red four-pointed star outlined in white in the upper-left corner.",
+      "capitals": [
+        {
+          "name": "Oranjestad",
+          "role": "Capital",
+          "lat": 12.517,
+          "lon": -70.033
+        }
+      ],
+      "cities": [
+        [
+          "Oranjestad",
+          30000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Papiamento and Dutch are official; Spanish and English are widely spoken.",
+      "currency": {
+        "name": "Aruban Florin",
+        "code": "AWG"
+      },
+      "currencies": [
+        {
+          "name": "Aruban Florin",
+          "code": "AWG"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 180,
+        "land": 180,
+        "year": 2024
+      },
+      "population": {
+        "value": 109545,
+        "year": 2025
+      },
+      "density": {
+        "value": 600.1,
+        "year": 2024
+      },
+      "urban": {
+        "value": 61.7,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy; a constituent country of the Kingdom of the Netherlands",
+      "independence": "None; part of the Kingdom of the Netherlands",
+      "holiday": "National Anthem and Flag Day, 18 March",
+      "symbols": "Hooiberg (Haystack) Hill",
+      "sovereign": "Netherlands (Kingdom of the Netherlands)",
+      "summary": {
+        "explorer": "Aruba is a sunny Caribbean island north of Venezuela. It is part of the Kingdom of the Netherlands.",
+        "investigator": "Aruba is flat, with few hills, no rivers and famous white sand beaches. Most people speak Papiamento. The capital is Oranjestad.",
+        "researcher": "Spain claimed Aruba in 1499, and the Dutch took it in 1636. Gold mining, oil refining and tourism have each driven the economy. Aruba left the Netherlands Antilles in 1986 and became a separate country within the Kingdom. In 1990 Aruba asked to stop moving toward full independence."
+      },
+      "geography": {
+        "terrain": "Flat with a few hills and little plant cover.",
+        "highest": [
+          "Ceru Jamanota",
+          188
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 68.5,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and ocean-cooled, staying near 27 degrees Celsius almost all year.",
+        "water": "Aruba has no rivers. It lies in the Caribbean Sea outside the main hurricane belt.",
+        "resources": "Very few, but white sandy beaches draw tourists."
+      },
+      "history": {
+        "text": "Aruba was claimed for Spain in 1499 and acquired by the Dutch in 1636. A gold rush in the 1800s was followed by an oil refinery that opened in 1924. Tourism boomed in the late 1900s. Aruba separated from the Netherlands Antilles in 1986 and became a semi-autonomous member of the Kingdom of the Netherlands.",
+        "links": [
+
+        ]
+      },
+      "culture": "Papiamento, a creole language mixing Portuguese, Spanish, Dutch, English, African languages and Arawak, is the most common language. Most people are Roman Catholic. Tourism is the main industry.",
+      "nature": "Aruba is dry and flat, with scant vegetation and white beaches. Ceru Jamanota, at 188 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Oranjestad means “orange city,” honoring the Dutch royal House of Orange-Nassau.",
+        "Aruba’s temperature stays close to 27 °C nearly all year."
+      ],
+      "vocab": [
+        [
+          "Creole language",
+          "A language that grew from a mix of several languages."
+        ],
+        [
+          "Refinery",
+          "A factory that turns crude oil into fuels."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the most widely spoken language in Aruba?",
+          "c": [
+            "Dutch",
+            "Papiamento",
+            "English",
+            "Portuguese"
+          ],
+          "a": 1,
+          "why": "About 69% of people speak Papiamento."
+        },
+        {
+          "q": "Aruba is part of which kingdom?",
+          "c": [
+            "Kingdom of Spain",
+            "United Kingdom",
+            "Kingdom of Denmark",
+            "Kingdom of the Netherlands"
+          ],
+          "a": 3,
+          "why": "Aruba is a constituent country of the Kingdom of the Netherlands."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "ashmore-and-cartier-islands",
+      "name": "Ashmore and Cartier Islands",
+      "official": "Territory of Ashmore and Cartier Islands",
+      "alt": [
+        "Territory of Ashmore and Cartier Islands"
+      ],
+      "iso2": "AU",
+      "iso3": "ATC",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "au.svg",
+      "flagAlt": "The flag of Australia is used.",
+      "capitals": [
+
+      ],
+      "languages": "",
+      "currency": {
+        "name": "Australian Dollar",
+        "code": "AUD"
+      },
+      "currencies": [
+        {
+          "name": "Australian Dollar",
+          "code": "AUD"
+        }
+      ],
+      "timezones": "",
+      "area": {
+        "total": 5.0,
+        "year": 2025
+      },
+      "government": "Territory of Australia, run from Canberra",
+      "independence": "None; a territory of Australia",
+      "holiday": "",
+      "symbols": "",
+      "capitalNote": "There is no capital or population; the islands are run from Canberra, Australia.",
+      "sovereign": "Australia",
+      "summary": {
+        "explorer": "Ashmore and Cartier Islands are tiny, low islands of sand and coral in the Indian Ocean. They belong to Australia, and no one lives there.",
+        "investigator": "The islands lie between northwestern Australia and the island of Timor. Both are protected marine reserves. Indonesian fishermen are allowed to fish in the area under an agreement.",
+        "researcher": "Indonesian fishermen have fished around Ashmore Reef for a long time. Britain annexed Ashmore Reef in 1878 and Cartier Island in 1909, then passed them to Australia in 1931. A 1974 agreement lets Indonesian fishermen keep fishing, visit graves and shelter in the lagoon. A 1997 maritime boundary treaty settled an Indonesian challenge to Australia’s claim."
+      },
+      "geography": {
+        "terrain": "Low land of sand and coral.",
+        "highest": [
+          "Cartier Island",
+          5
+        ],
+        "lowest": [
+          "Indian Ocean",
+          0
+        ],
+        "coastKm": 74.1,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical.",
+        "water": "The islands sit in the Indian Ocean; Ashmore Reef is 840 km west of Darwin. Shoals and reefs around them can be dangerous for ships.",
+        "resources": "Fish."
+      },
+      "history": {
+        "text": "Indonesian fishermen have long worked the waters near the islands. British explorers first saw Cartier Island in 1800 and Ashmore Reef in 1811, and American whalers later mined phosphate there. Britain transferred the islands to Australia in 1931. Ashmore Reef and Cartier Island became marine reserves in 1983 and 2000.",
+        "links": [
+
+        ]
+      },
+      "culture": "No one lives on the islands. Indonesian fishermen visit under a 1974 agreement, which also lets them visit the graves of past fishermen. Australia manages the islands from Canberra.",
+      "nature": "Ashmore Reef National Nature Reserve and Cartier Island Marine Reserve protect the reefs and sea life. The highest point is only 5 m.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "The highest point in the territory is just 5 m above the sea.",
+        "Cartier Island was used as a bombing range during World War II."
+      ],
+      "vocab": [
+        [
+          "Shoal",
+          "A shallow, sandy place in the sea that can trap ships."
+        ],
+        [
+          "Phosphate",
+          "A mineral used to make fertilizer."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which country’s fishermen may fish near the islands under a 1974 agreement?",
+          "c": [
+            "Indonesia",
+            "Japan",
+            "Philippines",
+            "Fiji"
+          ],
+          "a": 0,
+          "why": "The 1974 agreement allows Indonesian fishermen to keep fishing there."
+        },
+        {
+          "q": "What are the islands made of?",
+          "c": [
+            "Volcanic rock",
+            "Ice",
+            "Sand and coral",
+            "Granite mountains"
+          ],
+          "a": 2,
+          "why": "The islands are low and made of sand and coral."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "bermuda",
+      "name": "Bermuda",
+      "official": "Bermuda",
+      "alt": [
+
+      ],
+      "iso2": "BM",
+      "iso3": "BMU",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "bm.svg",
+      "flagAlt": "A red field with the UK flag in the upper-left quadrant and the Bermudian coat of arms centered on the right half of the flag; the coat of arms is a white shield with a red lion on a green field, holding a scroll showing the sinking of the ship \"Sea Venture\"  history: the 1609 shipwreck of the \"Sea Venture\" led to the settling of Bermuda.",
+      "capitals": [
+        {
+          "name": "Hamilton",
+          "role": "Capital",
+          "lat": 32.283,
+          "lon": -64.783
+        }
+      ],
+      "cities": [
+        [
+          "Hamilton",
+          10000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official) and Portuguese.",
+      "currency": {
+        "name": "Bermudian Dollar",
+        "code": "BMD"
+      },
+      "currencies": [
+        {
+          "name": "Bermudian Dollar",
+          "code": "BMD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4, with daylight saving time.",
+      "area": {
+        "total": 54,
+        "land": 54,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 64555,
+        "year": 2025
+      },
+      "density": {
+        "value": 1197.0,
+        "year": 2024
+      },
+      "urban": {
+        "value": 100,
+        "year": 2025
+      },
+      "government": "Overseas territory of the United Kingdom with limited self-government; parliamentary democracy",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "Bermuda Day, 24 May",
+      "symbols": "Red lion",
+      "sovereign": "United Kingdom",
+      "summary": {
+        "explorer": "Bermuda is a group of islands in the North Atlantic Ocean that belongs to the United Kingdom. Its capital is Hamilton.",
+        "investigator": "Bermuda lies east of South Carolina in the United States. It is made of more than 170 coral islands and islets. It is the oldest and most populous British Overseas Territory.",
+        "researcher": "Bermuda was first settled in 1609 by English colonists shipwrecked on their way to Virginia, and it has governed itself since 1620. Tourism began in Victorian times, when visitors came to escape North American winters. International business is now even more important than tourism. In 1995 voters strongly rejected independence from the UK."
+      },
+      "geography": {
+        "terrain": "Low hills separated by fertile hollows.",
+        "highest": [
+          "Town Hill",
+          79
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 103,
+        "neighbors": [
+
+        ],
+        "climate": "Subtropical, mild and humid, with gales and strong winds common in winter.",
+        "water": "Bermuda gets plenty of rain but has no rivers or freshwater lakes. It sits in the North Atlantic, where hurricanes can strike from June to November.",
+        "resources": "Limestone, and a pleasant climate for tourism."
+      },
+      "history": {
+        "text": "English colonists bound for Virginia were shipwrecked on Bermuda and settled there in 1609. The island has been self-governing since 1620. Tourism grew in Victorian times, and the US leased some land there from 1941 to 1995. A 1995 vote on independence was soundly defeated.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the official language, and Portuguese is also spoken. Most people are Christians from many churches. Tourism and international business are the main industries.",
+      "nature": "Bermuda is a chain of over 170 coral islands and islets plus thousands of tiny cays. Its highest point, Town Hill, is just 79 m.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Bermuda has plenty of rain but no rivers or freshwater lakes.",
+        "Hamilton is named after Henry Hamilton, governor from 1788 to 1794."
+      ],
+      "vocab": [
+        [
+          "Cay",
+          "A small, low island of sand or coral."
+        ],
+        [
+          "Shipwreck",
+          "When a ship is destroyed or sinks at sea."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "How did the first settlers arrive in Bermuda in 1609?",
+          "c": [
+            "They were shipwrecked",
+            "They came by airplane",
+            "They walked over ice",
+            "They were looking for gold"
+          ],
+          "a": 0,
+          "why": "English colonists heading for Virginia were shipwrecked there."
+        },
+        {
+          "q": "What is unusual about Bermuda’s fresh water?",
+          "c": [
+            "It has huge lakes",
+            "It has no rivers or freshwater lakes",
+            "It has many glaciers",
+            "It has hot springs everywhere"
+          ],
+          "a": 1,
+          "why": "Despite ample rain, Bermuda has no rivers or freshwater lakes."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "british-indian-ocean-territory",
+      "name": "British Indian Ocean Territory",
+      "official": "British Indian Ocean Territory",
+      "alt": [
+        "BIOT",
+        "Chagos Archipelago"
+      ],
+      "iso2": "IO",
+      "iso3": "IOT",
+      "kind": "territory",
+      "cont": "Asia",
+      "flag": "io.svg",
+      "flagAlt": "White with six wavy blue horizontal stripes; the UK flag is in the upper-left quadrant; the striped section has a palm tree and yellow crown (the territory's symbols) centered on the right half of the flag.",
+      "capitals": [
+
+      ],
+      "languages": "",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC+6.",
+      "area": {
+        "total": 60.0,
+        "year": 2025
+      },
+      "government": "Overseas territory of the United Kingdom, run by a commissioner in London",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "",
+      "symbols": "",
+      "capitalNote": "There is no capital town; the territory is run from London, and Diego Garcia is often treated as its center.",
+      "sovereign": "United Kingdom (2025 agreement to transfer sovereignty to Mauritius)",
+      "summary": {
+        "explorer": "The British Indian Ocean Territory is a group of small, low coral islands in the middle of the Indian Ocean. Only one island, Diego Garcia, has people living on it.",
+        "investigator": "The territory is made up of the Chagos Archipelago, about halfway between Africa and Indonesia. Diego Garcia has a joint UK–US naval base. Mauritius has long claimed the islands.",
+        "researcher": "The UK set up the territory in 1965, and between 1967 and 1973 the islanders, called Chagossians, were moved away, mostly to Mauritius. Courts and the UN have since weighed in on the islands’ status and the Chagossians’ claims. In May 2025 the UK and Mauritius signed an agreement to transfer sovereignty to Mauritius. Under it, the UK will lease Diego Garcia for 99 years and keep running the base."
+      },
+      "geography": {
+        "terrain": "Flat, low coral atolls; most land is no more than 2 m above sea level.",
+        "highest": [
+          "ocean-side dunes on Diego Garcia",
+          9
+        ],
+        "lowest": [
+          "Indian Ocean",
+          0
+        ],
+        "coastKm": 698,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and ocean-cooled: hot and humid, moderated by trade winds.",
+        "water": "The 55 islands lie in the central Indian Ocean, outside the usual cyclone paths. A marine protected area surrounds the archipelago.",
+        "resources": "Coconuts, fish and sugarcane."
+      },
+      "history": {
+        "text": "The islands were once run as part of the British colony of Mauritius, and the UK made them a separate territory in 1965. Between 1967 and 1973 the farm workers who lived there were relocated, mainly to Mauritius and the Seychelles. The Chagossians later went to court seeking compensation and the right to return, with different rulings over the years. In 2019 the International Court of Justice gave an advisory opinion on the islands, and in 2025 the UK and Mauritius agreed to transfer sovereignty to Mauritius.",
+        "links": [
+
+        ]
+      },
+      "culture": "There are no native residents today; the people on Diego Garcia work at the military facility. The displaced islanders and their families are known as Chagossians. Diego Garcia also hosts equipment that helps run the GPS navigation system.",
+      "nature": "The territory is a scatter of low coral atolls in warm tropical seas. Its highest point is only 9 m, on sand dunes on Diego Garcia.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Diego Garcia has one of only four ground antennas that help run the GPS navigation system.",
+        "The highest point in the whole territory is a sand dune just 9 m high."
+      ],
+      "vocab": [
+        [
+          "Chagossians",
+          "The islanders who once lived on the Chagos Archipelago, and their families."
+        ],
+        [
+          "Sovereignty",
+          "The right of a country to rule a place."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which is the only inhabited island in the British Indian Ocean Territory?",
+          "c": [
+            "Mahé",
+            "Ascension",
+            "Kwajalein",
+            "Diego Garcia"
+          ],
+          "a": 3,
+          "why": "Diego Garcia, the largest island, is the only one with people living on it."
+        },
+        {
+          "q": "In 2025 the UK agreed to transfer sovereignty of the islands to which country?",
+          "c": [
+            "India",
+            "Mauritius",
+            "Seychelles",
+            "Madagascar"
+          ],
+          "a": 1,
+          "why": "The UK and Mauritius signed the agreement on 22 May 2025."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "british-virgin-islands",
+      "name": "British Virgin Islands",
+      "official": "British Virgin Islands",
+      "alt": [
+        "BVI"
+      ],
+      "iso2": "VG",
+      "iso3": "VGB",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "vg.svg",
+      "flagAlt": "Blue with the UK flag in the upper-left quadrant and the Virgin Islander coat of arms centered on the right half of the flag; the coat of arms depicts a woman between two columns of six oil lamps, above a scroll with the Latin word VIGILATE (Be Watchful).",
+      "capitals": [
+        {
+          "name": "Road Town",
+          "role": "Capital",
+          "lat": 18.417,
+          "lon": -64.617
+        }
+      ],
+      "cities": [
+        [
+          "Road Town",
+          15000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official) and Virgin Islands Creole.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 151,
+        "land": 151,
+        "year": 2024
+      },
+      "population": {
+        "value": 39732,
+        "year": 2025
+      },
+      "density": {
+        "value": 261.4,
+        "year": 2024
+      },
+      "urban": {
+        "value": 57.4,
+        "year": 2025
+      },
+      "government": "Overseas territory of the United Kingdom with limited self-government; parliamentary democracy",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "Territory Day, 1 July",
+      "symbols": "Zenaida dove and white cedar flower",
+      "sovereign": "United Kingdom",
+      "summary": {
+        "explorer": "The British Virgin Islands are Caribbean islands that belong to the United Kingdom. The capital is Road Town.",
+        "investigator": "The islands lie east of Puerto Rico, close to the US Virgin Islands. Some are flat coral islands, and others are steep volcanic hills. The US dollar is used as money.",
+        "researcher": "Arawak and later Carib peoples first lived on the islands. The Dutch settled them in 1648, and the English took them over in 1672. The islands gained self-rule in 1967. In 2017 Hurricane Irma damaged or destroyed about 80% of homes and businesses on Tortola."
+      },
+      "geography": {
+        "terrain": "Flat coral islands and steep, hilly volcanic islands.",
+        "highest": [
+          "Mount Sage",
+          521
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 80,
+        "neighbors": [
+
+        ],
+        "climate": "Subtropical and humid, with temperatures eased by trade winds.",
+        "water": "The islands lie between the Caribbean Sea and the North Atlantic. Hurricanes and storms are possible from July to October.",
+        "resources": "Very few, but the climate and beaches attract tourists."
+      },
+      "history": {
+        "text": "Arawak and then Carib peoples lived on the Virgin Islands first. The Dutch settled them in 1648, and England annexed them in 1672. They were part of the British Leeward Islands colony from 1872 to 1960 and gained self-rule in 1967. Hurricane Irma devastated Tortola in 2017.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the official language, and most people are Protestant Christians. Road Town is the capital. Tourism and financial services are the main businesses, and the islands are known for exporting rum.",
+      "nature": "The islands mix flat coral isles with steep volcanic hills. Mount Sage, at 521 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Road Town is named for a “roadstead,” a place where ships can anchor in open water.",
+        "The British Virgin Islands use the US dollar as money."
+      ],
+      "vocab": [
+        [
+          "Annex",
+          "To take over a territory and add it to a country."
+        ],
+        [
+          "Roadstead",
+          "Open water near shore where ships can safely anchor."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the capital of the British Virgin Islands?",
+          "c": [
+            "Charlotte Amalie",
+            "Road Town",
+            "The Valley",
+            "Bridgetown"
+          ],
+          "a": 1,
+          "why": "Road Town is the capital."
+        },
+        {
+          "q": "Which currency is used in the British Virgin Islands?",
+          "c": [
+            "Euro",
+            "Pound sterling",
+            "East Caribbean dollar",
+            "US dollar"
+          ],
+          "a": 3,
+          "why": "The US dollar is the legal currency."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "cayman-islands",
+      "name": "Cayman Islands",
+      "official": "Cayman Islands",
+      "alt": [
+
+      ],
+      "iso2": "KY",
+      "iso3": "CYM",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "ky.svg",
+      "flagAlt": "A blue field with the UK flag in the upper-left quadrant and the Caymanian coat of arms centered on the right half of the flag; the coat of arms has a pineapple, a turtle, a shield with a golden lion and three green stars, and a scroll below the shield with the motto HE HATH FOUNDED IT UPON THE SEAS.",
+      "capitals": [
+        {
+          "name": "George Town",
+          "role": "Capital",
+          "lat": 19.3,
+          "lon": -81.383
+        }
+      ],
+      "cities": [
+        [
+          "George Town",
+          35000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official), plus Spanish and Filipino.",
+      "currency": {
+        "name": "Cayman Islands Dollar",
+        "code": "KYD"
+      },
+      "currencies": [
+        {
+          "name": "Cayman Islands Dollar",
+          "code": "KYD"
+        }
+      ],
+      "timezones": "One time zone: UTC−5.",
+      "area": {
+        "total": 264,
+        "land": 240,
+        "year": 2024
+      },
+      "population": {
+        "value": 75844,
+        "year": 2025
+      },
+      "density": {
+        "value": 310.2,
+        "year": 2024
+      },
+      "urban": {
+        "value": 100,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy; self-governing overseas territory of the United Kingdom",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "Constitution Day, first Monday in July",
+      "symbols": "Green sea turtle",
+      "sovereign": "United Kingdom",
+      "summary": {
+        "explorer": "The Cayman Islands are three low islands in the Caribbean Sea that belong to the United Kingdom. The capital is George Town.",
+        "investigator": "The three islands are Grand Cayman, Cayman Brac and Little Cayman. They lie south of Cuba and northwest of Jamaica. The islands are a big center for banking and tourism.",
+        "researcher": "The British colonized the islands in the 1700s and 1800s, and Jamaica ran them after 1863. When the Federation of the West Indies broke up in 1962, the islands chose to stay British. Today services such as banking make up more than 85% of the economy. Coral reefs surround the low limestone islands."
+      },
+      "geography": {
+        "terrain": "Low limestone islands surrounded by coral reefs.",
+        "highest": [
+          "1 km SW of The Bluff on Cayman Brac",
+          50
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 160,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with warm rainy summers (May to October) and cooler, drier winters.",
+        "water": "The islands sit in the Caribbean Sea, 240 km south of Cuba. Hurricanes can strike from July to November.",
+        "resources": "Fish, and a climate and beaches that attract tourists."
+      },
+      "history": {
+        "text": "The British colonized the Cayman Islands during the 1700s and 1800s. After 1863 they were run from Jamaica, which was also a British colony. In 1959 they joined the Federation of the West Indies, but when it ended in 1962 they chose to remain British. Since then the islands have become a major offshore banking center.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the main language, and most people are Christians. George Town, on Grand Cayman, is the capital and largest town. Banking and tourism provide most jobs.",
+      "nature": "Coral reefs ring all three islands, and the green sea turtle is the national symbol. The highest point is only 50 m, on Cayman Brac.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "George Town was once called Hogstyes.",
+        "Turtle farming is one of the islands’ farm products."
+      ],
+      "vocab": [
+        [
+          "Offshore banking",
+          "Banking done in a place outside a customer’s home country."
+        ],
+        [
+          "Coral reef",
+          "An underwater ridge built by tiny sea animals called corals."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which animal is the national symbol of the Cayman Islands?",
+          "c": [
+            "Dolphin",
+            "Pelican",
+            "Iguana",
+            "Green sea turtle"
+          ],
+          "a": 3,
+          "why": "The green sea turtle is the islands’ national symbol."
+        },
+        {
+          "q": "Which island is the capital, George Town, on?",
+          "c": [
+            "Grand Cayman",
+            "Little Cayman",
+            "Cayman Brac",
+            "Jamaica"
+          ],
+          "a": 0,
+          "why": "George Town is on Grand Cayman."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "cook-islands",
+      "name": "Cook Islands",
+      "official": "Cook Islands",
+      "alt": [
+
+      ],
+      "iso2": "CK",
+      "iso3": "COK",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "ck.svg",
+      "flagAlt": "Blue with the UK flag in the upper-left quadrant and a large circle of 15 five-pointed white stars (one for each island) centered in the right half of the flag.",
+      "capitals": [
+        {
+          "name": "Avarua",
+          "role": "Capital",
+          "lat": -21.2,
+          "lon": -159.767
+        }
+      ],
+      "languages": "English and Cook Islands Māori (Rarotongan) are official.",
+      "currency": {
+        "name": "New Zealand Dollar",
+        "code": "NZD"
+      },
+      "currencies": [
+        {
+          "name": "New Zealand Dollar",
+          "code": "NZD"
+        }
+      ],
+      "timezones": "One time zone: UTC−10.",
+      "area": {
+        "total": 236.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 7592,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy; self-governing in free association with New Zealand",
+      "independence": "4 August 1965, self-governing in free association with New Zealand",
+      "holiday": "Constitution Day, first Monday in August",
+      "symbols": "A circle of 15 white stars on blue, and the tiare māori flower",
+      "sovereign": "New Zealand (free association)",
+      "summary": {
+        "explorer": "The Cook Islands are 15 islands in the South Pacific, about halfway between Hawaii and New Zealand. The capital is Avarua.",
+        "investigator": "The northern islands are low coral atolls, and the southern ones are hilly volcanic islands where most people live. The Cook Islands govern themselves in free association with New Zealand. Rarotonga is the largest island.",
+        "researcher": "Polynesians from Tahiti probably settled Rarotonga around A.D. 900. Russian mapmakers named the islands after explorer James Cook in the 1820s. New Zealand granted self-government in 1965, and the islands run their own foreign relations. In 2023 the US recognized the Cook Islands as a sovereign, independent state."
+      },
+      "geography": {
+        "terrain": "Low coral atolls in the north and volcanic, hilly islands in the south.",
+        "highest": [
+          "Te Manga",
+          652
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 120,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and ocean-cooled, with a drier season from April to November and a more humid season from December to March.",
+        "water": "The islands are spread across the South Pacific. Tropical cyclones can strike from November to March.",
+        "resources": "Coconuts (copra)."
+      },
+      "history": {
+        "text": "Polynesians from Tahiti probably settled Rarotonga around A.D. 900, and Samoans and Tongans came later. Spanish sailors saw the northern islands in 1595, and James Cook sighted Manuae in 1773. In 1888 Queen Makea Takau of Rarotonga asked Britain for protection, and in 1901 the islands were placed under New Zealand. They became self-governing in 1965.",
+        "links": [
+
+        ]
+      },
+      "culture": "English and Cook Islands Māori are both official, and most people are Christians, many in the Cook Islands Christian Church. Tourism is the main industry. The islands export copra and tropical fruit.",
+      "nature": "The seven northern islands are low coral atolls, while the eight southern islands are fertile volcanic isles. Te Manga, at 652 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Avarua means “two harbors” in Māori.",
+        "The islands were named after James Cook by Russian mapmakers."
+      ],
+      "vocab": [
+        [
+          "Copra",
+          "Dried coconut meat used to make coconut oil."
+        ],
+        [
+          "Polynesian",
+          "Relating to the peoples and islands of the central and south Pacific."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Who are the Cook Islands named after?",
+          "c": [
+            "Ferdinand Magellan",
+            "Abel Tasman",
+            "James Cook",
+            "Christopher Columbus"
+          ],
+          "a": 2,
+          "why": "Russian mapmakers named the islands after the British explorer James Cook."
+        },
+        {
+          "q": "What is the largest of the Cook Islands?",
+          "c": [
+            "Rarotonga",
+            "Tahiti",
+            "Manihiki",
+            "Penrhyn"
+          ],
+          "a": 0,
+          "why": "Rarotonga, at 67 sq km, is the largest island."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "curacao",
+      "name": "Curaçao",
+      "official": "Country of Curacao",
+      "alt": [
+        "Kòrsou",
+        "Country of Curaçao"
+      ],
+      "iso2": "CW",
+      "iso3": "CUW",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "cw.svg",
+      "flagAlt": "On a blue field, a horizontal yellow band divides the flag below the center; two five-pointed white stars -- the smaller above and to the left of the larger -- appear in the upper left.",
+      "capitals": [
+        {
+          "name": "Willemstad",
+          "role": "Capital",
+          "lat": 12.1,
+          "lon": -68.917
+        }
+      ],
+      "cities": [
+        [
+          "Willemstad",
+          144000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Papiamento, Dutch and English are official; Papiamento is spoken by most people.",
+      "currency": {
+        "name": "Caribbean Guilder",
+        "code": "XCG"
+      },
+      "currencies": [
+        {
+          "name": "Caribbean Guilder",
+          "code": "XCG"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 444,
+        "land": 444,
+        "year": 2024
+      },
+      "population": {
+        "value": 157060,
+        "year": 2025
+      },
+      "density": {
+        "value": 351.3,
+        "year": 2024
+      },
+      "urban": {
+        "value": 91.5,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy; a constituent country of the Kingdom of the Netherlands",
+      "independence": "None; part of the Kingdom of the Netherlands",
+      "holiday": "King’s Day, 27 April",
+      "symbols": "Laraha (a citrus tree)",
+      "sovereign": "Netherlands (Kingdom of the Netherlands)",
+      "summary": {
+        "explorer": "Curaçao is a Caribbean island near Venezuela. It is part of the Kingdom of the Netherlands.",
+        "investigator": "Curaçao lies 55 km off the coast of Venezuela. Its capital is Willemstad. Most people speak Papiamento.",
+        "researcher": "Arawak people from South America settled Curaçao around A.D. 1000. The Dutch took it from Spain in 1634, and it became a center of the Caribbean slave trade until slavery ended in 1863. An oil refinery built in the early 1900s brought new prosperity. In 2010 Curaçao became a self-governing country within the Kingdom."
+      },
+      "geography": {
+        "terrain": "Generally low, hilly land.",
+        "highest": [
+          "Mt. Christoffel",
+          372
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 364,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and semiarid, cooled by trade winds, with about 60 cm of rain a year.",
+        "water": "Curaçao sits in the Caribbean Sea south of the hurricane belt and has protected harbors.",
+        "resources": "Calcium phosphates, protected harbors and hot springs."
+      },
+      "history": {
+        "text": "Arawak settlers came from South America around A.D. 1000, but many were enslaved and moved away by the Spanish in the 1500s. The Dutch seized the island in 1634, and it became a center of the Caribbean slave trade. Slavery was abolished in 1863. Curaçao joined the Netherlands Antilles in 1954 and became its own country within the Kingdom of the Netherlands in 2010.",
+        "links": [
+
+        ]
+      },
+      "culture": "About 80% of people speak Papiamento, and most are Roman Catholic. Willemstad is the capital and main city. Tourism, financial services and oil refining are key industries.",
+      "nature": "The island is low and hilly with a dry climate. Mt. Christoffel, at 372 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Willemstad means “William’s Town,” after Prince Willem of Orange.",
+        "Curaçao has natural hot springs."
+      ],
+      "vocab": [
+        [
+          "Semiarid",
+          "Fairly dry, with only a little rain."
+        ],
+        [
+          "Constituent country",
+          "A country that is one part of a larger kingdom or union."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the capital of Curaçao?",
+          "c": [
+            "Oranjestad",
+            "Philipsburg",
+            "Willemstad",
+            "Kralendijk"
+          ],
+          "a": 2,
+          "why": "Willemstad is Curaçao’s capital."
+        },
+        {
+          "q": "Curaçao lies off the coast of which country?",
+          "c": [
+            "Venezuela",
+            "Brazil",
+            "Mexico",
+            "Cuba"
+          ],
+          "a": 0,
+          "why": "Curaçao is about 55 km off the coast of Venezuela."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "faroe-islands",
+      "name": "Faroe Islands",
+      "official": "Faroe Islands",
+      "alt": [
+        "Føroyar",
+        "Faeroe Islands"
+      ],
+      "iso2": "FO",
+      "iso3": "FRO",
+      "kind": "territory",
+      "cont": "Europe",
+      "flag": "fo.svg",
+      "flagAlt": "White with a red cross outlined in blue that extends to the edges of the flag; the cross is shifted toward the left side in the style of the Dannebrog (Danish flag).",
+      "capitals": [
+        {
+          "name": "Torshavn",
+          "role": "Capital",
+          "lat": 62.0,
+          "lon": -6.767
+        }
+      ],
+      "cities": [
+        [
+          "Torshavn",
+          21000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Faroese (from Old Norse) is spoken by most people; Danish is also used.",
+      "currency": {
+        "name": "Danish Krone",
+        "code": "DKK"
+      },
+      "currencies": [
+        {
+          "name": "Danish Krone",
+          "code": "DKK"
+        }
+      ],
+      "timezones": "One time zone: UTC+0, with daylight saving time.",
+      "area": {
+        "total": 1393,
+        "land": 1393,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 54862,
+        "year": 2025
+      },
+      "density": {
+        "value": 39.9,
+        "year": 2024
+      },
+      "urban": {
+        "value": 39.6,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Faroese Parliament); self-governing part of the Kingdom of Denmark",
+      "independence": "None; a self-governing part of the Kingdom of Denmark",
+      "holiday": "Olaifest (Ólavsøka), 29 July",
+      "symbols": "Ram",
+      "sovereign": "Denmark (Kingdom of Denmark)",
+      "summary": {
+        "explorer": "The Faroe Islands are rocky islands in the North Atlantic between Iceland and Norway. Sheep and fishing are part of life there.",
+        "investigator": "The Faroes are 18 main islands with cliffs along most coasts. They are a self-governing part of the Kingdom of Denmark. The capital is Tórshavn.",
+        "researcher": "People lived on the islands by about A.D. 500, and Vikings settled in the 800s. The islands have been tied to Denmark since the 1300s. A 1948 law gave the Faroese control over most internal affairs. The Faroe Islands are not part of the European Union."
+      },
+      "geography": {
+        "terrain": "Rugged and rocky with some low peaks and cliffs along most of the coast.",
+        "highest": [
+          "Slaettaratindur",
+          882
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 1117,
+        "neighbors": [
+
+        ],
+        "climate": "Mild winters and cool summers; usually cloudy, foggy and windy.",
+        "water": "The islands sit between the Norwegian Sea and the North Atlantic, with 1,117 km of coastline.",
+        "resources": "Fish, whales and hydropower."
+      },
+      "history": {
+        "text": "The Faroe Islands were inhabited by about A.D. 500, though who the first settlers were is not known. Vikings arrived in the 800s and used the islands as a stepping stone for exploring the North Atlantic. The islands have been linked to Denmark since the 1300s. The Home Rule Act of 1948 gave them a high degree of self-government.",
+        "links": [
+
+        ]
+      },
+      "culture": "Faroese, a language that grew from Old Norse, is spoken by about 94% of people, and most are Evangelical Lutheran Christians. Tórshavn is the capital. Fishing, especially salmon, drives the economy.",
+      "nature": "Steep land means people live mostly on small coastal lowlands. Slættaratindur, at 882 m, is the highest peak.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Tórshavn means “Thor’s harbor.”",
+        "The ram is the national symbol of the Faroe Islands."
+      ],
+      "vocab": [
+        [
+          "Viking",
+          "A Norse seafarer from Scandinavia in the Middle Ages."
+        ],
+        [
+          "Home rule",
+          "Self-government for a region within a larger country."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "The Faroe Islands lie about halfway between which two countries?",
+          "c": [
+            "Iceland and Norway",
+            "Ireland and Spain",
+            "Canada and Greenland",
+            "Scotland and Russia"
+          ],
+          "a": 0,
+          "why": "The islands lie about halfway between Iceland and Norway."
+        },
+        {
+          "q": "Faroese grew from which older language?",
+          "c": [
+            "Latin",
+            "Old English",
+            "Old Norse",
+            "Gaelic"
+          ],
+          "a": 2,
+          "why": "Faroese comes from Old Norse."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "french-polynesia",
+      "name": "French Polynesia",
+      "official": "Overseas Lands of French Polynesia",
+      "alt": [
+        "Polynésie française"
+      ],
+      "iso2": "PF",
+      "iso3": "PYF",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "pf.svg",
+      "flagAlt": "Two horizontal red bands flank a wide white band in a 1:2:1 ratio; centered on the white band is a disk with a blue-and-white wave pattern depicting the sea on the lower half and a gold-and-white ray pattern depicting the sun on the upper half; a stylized  red Polynesian canoe on the disk has a crew of five, represented by five stars.",
+      "capitals": [
+        {
+          "name": "Papeete",
+          "role": "Capital",
+          "lat": -17.533,
+          "lon": -149.567
+        }
+      ],
+      "cities": [
+        [
+          "Papeete",
+          136000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "French (official), plus Tahitian, Marquesan and other island languages.",
+      "currency": {
+        "name": "CFP Franc",
+        "code": "XPF"
+      },
+      "currencies": [
+        {
+          "name": "CFP Franc",
+          "code": "XPF"
+        }
+      ],
+      "timezones": "One time zone: UTC−10 (capital area).",
+      "area": {
+        "total": 4167,
+        "land": 3827,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 282465,
+        "year": 2025
+      },
+      "density": {
+        "value": 80.0,
+        "year": 2024
+      },
+      "urban": {
+        "value": 61.8,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Assembly of French Polynesia); overseas country of France",
+      "independence": "None; an overseas land of France",
+      "holiday": "Fête de la Fédération, 14 July",
+      "symbols": "Outrigger canoe and Tahitian gardenia flower",
+      "sovereign": "France",
+      "summary": {
+        "explorer": "French Polynesia is a group of island chains in the South Pacific that belongs to France. Tahiti is its best-known island.",
+        "investigator": "French Polynesia has five archipelagos spread about halfway between South America and Australia. Its capital, Papeete, is on Tahiti. The Tuamotu Archipelago is the largest group of atolls in the world.",
+        "researcher": "Polynesians settled the Marquesas around 200 B.C. and the Society Islands around A.D. 300. King Pomare I united Tahiti in 1788, and King Pomare V gave Tahiti to France in 1880. France tested nuclear weapons on two atolls between 1966 and 1996. French Polynesia now has wide self-rule as an overseas territory of France."
+      },
+      "geography": {
+        "terrain": "A mix of rugged high islands and low islands with reefs.",
+        "highest": [
+          "Mont Orohena",
+          2241
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 2525,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical but moderate.",
+        "water": "The five archipelagos are scattered across the South Pacific and have 2,525 km of coastline. Four are volcanic and one, the Tuamotus, is coral.",
+        "resources": "Timber, fish, cobalt and hydropower."
+      },
+      "history": {
+        "text": "Polynesians settled the Marquesas around 200 B.C. and the Society Islands around A.D. 300, and Raiatea became a center of religion and culture. Europeans arrived from 1520 on, and King Pomare I united Tahiti in 1788. Most Tahitians became Christians in the 1810s. France made Tahiti a protectorate in the 1840s and a colony in 1880, and the islands were named French Polynesia in 1957.",
+        "links": [
+
+        ]
+      },
+      "culture": "French is the official language, and Tahitian is widely spoken. Most people are Protestant or Roman Catholic. Papeete on Tahiti is the main city, and tourism is the leading industry.",
+      "nature": "The Tuamotu Archipelago has 78 atolls, the most of any group in the world. Mont Orohena, at 2,241 m, is the highest peak.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "The Tuamotu Archipelago is the largest group of atolls in the world, with 78 atolls.",
+        "Papeete means a place to get water, from Tahitian words for “water” and “basket.”"
+      ],
+      "vocab": [
+        [
+          "Outrigger canoe",
+          "A canoe with a float attached to one side to keep it steady."
+        ],
+        [
+          "Archipelago",
+          "A chain or group of islands."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "On which island is the capital, Papeete?",
+          "c": [
+            "Raiatea",
+            "Bora Bora",
+            "Tahiti",
+            "Nuku Hiva"
+          ],
+          "a": 2,
+          "why": "Papeete is on Tahiti."
+        },
+        {
+          "q": "The Tuamotu Archipelago is the world’s largest group of what?",
+          "c": [
+            "Volcanoes",
+            "Atolls",
+            "Glaciers",
+            "Deserts"
+          ],
+          "a": 1,
+          "why": "The Tuamotus have 78 atolls, the largest group in the world."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "french-southern-and-antarctic-lands",
+      "name": "French Southern and Antarctic Lands",
+      "official": "Territory of the French Southern and Antarctic Lands",
+      "alt": [
+        "TAAF",
+        "Terres australes et antarctiques françaises"
+      ],
+      "iso2": "TF",
+      "iso3": "ATF",
+      "kind": "territory",
+      "cont": "Antarctica",
+      "flag": "tf.svg",
+      "flagAlt": "The flag of France is used.",
+      "capitals": [
+
+      ],
+      "languages": "",
+      "currency": {
+        "name": "Euro",
+        "code": "EUR"
+      },
+      "currencies": [
+        {
+          "name": "Euro",
+          "code": "EUR"
+        }
+      ],
+      "timezones": "",
+      "government": "Overseas territory of France",
+      "independence": "None; an overseas territory of France",
+      "holiday": "",
+      "symbols": "",
+      "capitalNote": "There is no capital or permanent town; the lands are visited mainly by scientists, fishermen and military staff.",
+      "sovereign": "France",
+      "summary": {
+        "explorer": "The French Southern and Antarctic Lands are faraway islands in the southern Indian Ocean, plus a slice of Antarctica. No one lives there permanently.",
+        "investigator": "The territory has five districts, including the Kerguelen and Crozet island groups and small tropical islands near Madagascar. Scientists, fishermen and soldiers visit or work there. France’s claim to Adélie Land in Antarctica is not recognized by the US.",
+        "researcher": "Ile Kerguelen is a large island surrounded by about 300 smaller ones, and 50 to 100 scientists live at its main base, Port-aux-Français. The Crozet Islands were once used for seal hunting and whaling. Tromelin Island is a sea turtle sanctuary and an important weather station. The Iles Eparses near Madagascar joined the territory in 2007."
+      },
+      "geography": {
+        "terrain": "Volcanic islands with steep cliffs, mountainous Kerguelen, and low, flat, sandy tropical islands near Madagascar.",
+        "highest": [
+          "Mont de la Dives on Ile Amsterdam",
+          867
+        ],
+        "lowest": [
+          "Indian Ocean",
+          0
+        ],
+        "coastKm": 0,
+        "neighbors": [
+
+        ],
+        "climate": "Cold, windy and cloudy on the southern islands, and tropical on the islands near Madagascar.",
+        "water": "The islands are widely scattered across the southern Indian Ocean. Bassas da India is underwater for hours around high tide.",
+        "resources": "Fish and crayfish; some islands have guano, phosphates and coconuts."
+      },
+      "history": {
+        "text": "France claimed the Crozet and Kerguelen Islands after they were found in 1772, and it claimed Adélie Land in Antarctica in 1840. Ile Amsterdam was claimed in 1843 and has had a weather station since 1949. The lands have been a French overseas territory since 1955. The scattered Iles Eparses near Madagascar were added in 2007.",
+        "links": [
+
+        ]
+      },
+      "culture": "There are no permanent residents. Researchers staff scientific and weather stations, and small military groups run stations on some tropical islands. Fishing is the main economic activity.",
+      "nature": "Europa and Juan de Nova Islands are sanctuaries for seabirds and sea turtles, and Tromelin protects seabirds and tortoises. The southern islands are cold, windy and wild.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Tromelin Island is an important spot for forecasting cyclones in the western Indian Ocean.",
+        "Ile Kerguelen is surrounded by about 300 smaller islands."
+      ],
+      "vocab": [
+        [
+          "Sanctuary",
+          "A protected place where wildlife is kept safe."
+        ],
+        [
+          "Guano",
+          "Bird droppings, once dug up and used as fertilizer."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which country governs the French Southern and Antarctic Lands?",
+          "c": [
+            "Australia",
+            "France",
+            "South Africa",
+            "Norway"
+          ],
+          "a": 1,
+          "why": "The lands have been a French overseas territory since 1955."
+        },
+        {
+          "q": "What is Tromelin Island protected as?",
+          "c": [
+            "A sea turtle sanctuary",
+            "A national forest",
+            "A desert reserve",
+            "A ski area"
+          ],
+          "a": 0,
+          "why": "Tromelin serves as a sea turtle sanctuary and weather station."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "greenland",
+      "name": "Greenland",
+      "official": "Greenland",
+      "alt": [
+        "Kalaallit Nunaat"
+      ],
+      "iso2": "GL",
+      "iso3": "GRL",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "gl.svg",
+      "flagAlt": "Two equal horizontal bands of white (top) and red, with a large disk set slightly to the left; the top half of the disk is red, and the bottom is white.",
+      "capitals": [
+        {
+          "name": "Nuuk",
+          "role": "Capital",
+          "lat": 64.183,
+          "lon": -51.75
+        }
+      ],
+      "cities": [
+        [
+          "Nuuk",
+          18000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Greenlandic, Danish and English.",
+      "currency": {
+        "name": "Danish Krone",
+        "code": "DKK"
+      },
+      "currencies": [
+        {
+          "name": "Danish Krone",
+          "code": "DKK"
+        }
+      ],
+      "timezones": "Three time zones; the capital uses UTC−2, with daylight saving time.",
+      "area": {
+        "total": 2166086,
+        "land": 2166086,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 56831,
+        "year": 2025
+      },
+      "density": {
+        "value": 0.1,
+        "year": 2024
+      },
+      "urban": {
+        "value": 88.6,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Inatsisartut); self-governing part of the Kingdom of Denmark",
+      "independence": "None; extensive self-rule within the Kingdom of Denmark",
+      "holiday": "National Day, 21 June",
+      "symbols": "Polar bear",
+      "sovereign": "Denmark (Kingdom of Denmark)",
+      "summary": {
+        "explorer": "Greenland is the world’s largest island. Most of it is covered by thick ice.",
+        "investigator": "Greenland lies between the Arctic Ocean and the North Atlantic, northeast of Canada. It is part of the Kingdom of Denmark but governs most of its own affairs. People live in small towns along the coast, and the capital is Nuuk.",
+        "researcher": "The Inuit came to Greenland from North America in several migrations, and Vikings arrived from Iceland in the 900s. Greenland became part of the Kingdom of Denmark in 1953, gained home rule in 1979 and wider self-government in 2009. Denmark still handles foreign affairs and security. Greenland’s ice sheet is the second largest in the world after Antarctica’s."
+      },
+      "geography": {
+        "terrain": "A flat to gently sloping ice cap covers all but a narrow, mountainous, rocky coast.",
+        "highest": [
+          "Gunnbjorn Fjeld",
+          3694
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 44087,
+        "neighbors": [
+
+        ],
+        "climate": "Arctic to subarctic, with cool summers and cold winters.",
+        "water": "Greenland has 44,087 km of coastline. Its ice sheet holds almost 7% of the world’s fresh water.",
+        "resources": "Minerals such as coal, iron ore, zinc, gold and diamonds, plus fish, seals, whales and hydropower."
+      },
+      "history": {
+        "text": "The Inuit migrated to Greenland from North America over a long period, and Vikings arrived from Iceland in the 900s. Danish colonization began in the 1700s, and Greenland became part of the Kingdom of Denmark in 1953. It left the European Community in 1985 after a dispute over fishing rules. Home rule began in 1979, and self-government expanded in 2009.",
+        "links": [
+
+        ]
+      },
+      "culture": "Greenlandic and Danish are the main languages, and most people are Evangelical Lutheran. Nearly a quarter of the people live in Nuuk. Fishing is the most important industry.",
+      "nature": "Ice covers about 79% of the island, and permafrost lies under the northern two-thirds. The polar bear is the national symbol.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Greenland’s ice sheet holds almost 7% of all the fresh water on earth.",
+        "Nuuk means “cape” in the Inuit language; it used to be called Godthåb, “good hope.”"
+      ],
+      "vocab": [
+        [
+          "Ice sheet",
+          "A huge layer of ice covering a large area of land."
+        ],
+        [
+          "Permafrost",
+          "Ground that stays frozen all year."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is Greenland’s national symbol?",
+          "c": [
+            "Arctic fox",
+            "Walrus",
+            "Reindeer",
+            "Polar bear"
+          ],
+          "a": 3,
+          "why": "The polar bear is Greenland’s national symbol."
+        },
+        {
+          "q": "Greenland is part of which kingdom?",
+          "c": [
+            "Kingdom of Norway",
+            "Kingdom of Denmark",
+            "Kingdom of Sweden",
+            "United Kingdom"
+          ],
+          "a": 1,
+          "why": "Greenland is a self-governing part of the Kingdom of Denmark."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "guam",
+      "name": "Guam",
+      "official": "Guam",
+      "alt": [
+        "Guåhån"
+      ],
+      "iso2": "GU",
+      "iso3": "GUM",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "gu.svg",
+      "flagAlt": "Territorial flag is dark blue with a narrow red border on all four sides; centered is a red-bordered, pointed, vertical ellipse containing a beach scene, a proa ( outrigger canoe with sail), and a palm tree; the word GUAM in red is centered in the ellipse; the proa is sailing in Agana Bay with the promontory of Puntan Dos Amantes in the background.",
+      "capitals": [
+        {
+          "name": "Hagatna",
+          "role": "Capital",
+          "lat": 13.467,
+          "lon": 144.733
+        }
+      ],
+      "cities": [
+        [
+          "Hagatna",
+          147000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English, Filipino and Chamorro are the main languages, plus other Pacific and Asian languages.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC+10.",
+      "area": {
+        "total": 541,
+        "land": 541,
+        "year": 2024
+      },
+      "population": {
+        "value": 168999,
+        "year": 2025
+      },
+      "density": {
+        "value": 310.1,
+        "year": 2024
+      },
+      "urban": {
+        "value": 94.2,
+        "year": 2025
+      },
+      "government": "Unincorporated organized territory of the United States with local self-government",
+      "independence": "None; a territory of the US",
+      "holiday": "Discovery Day (Magellan Day), first Monday in March",
+      "symbols": "Coconut tree",
+      "sovereign": "United States",
+      "summary": {
+        "explorer": "Guam is a tropical island in the Pacific Ocean that belongs to the United States. Its capital is Hagåtña.",
+        "investigator": "Guam is the largest and southernmost of the Mariana Islands and the largest island in Micronesia. The native Chamorro people have lived there for a very long time. Today the island is home to important US military bases.",
+        "researcher": "Guam became a US territory after the Spanish-American War of 1898. Japan occupied it in 1941, and the US retook it in 1944. In 1950 it became an organized US territory, and all Chamorro received US citizenship. The US military holds about 29% of the land, and the bases are the island’s biggest source of income."
+      },
+      "geography": {
+        "terrain": "A flat limestone plateau with steep cliffs in the north, low hills in the center and mountains in the south, all ringed by coral reefs.",
+        "highest": [
+          "Mount Lamlam",
+          406
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 125.5,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, warm and humid, with a dry season from January to June and a rainy season from July to December.",
+        "water": "Guam sits in the western North Pacific. The limestone plateau in the north holds most of the island’s fresh water.",
+        "resources": "Sea life that draws tourists, and fishing."
+      },
+      "history": {
+        "text": "Austronesian people settled Guam around 1500 B.C. and became the Chamorro. Magellan saw the island in 1521, and Spain colonized it in 1668; war and disease cut the native population from more than 100,000 to under 5,000. The US Navy took over in 1898, Japan occupied the island in 1941, and the US recaptured it in 1944. Guam became an organized US territory in 1950.",
+        "links": [
+
+        ]
+      },
+      "culture": "English, Filipino and Chamorro are widely spoken, and about 94% of people are Christian, mostly Roman Catholic. Discovery Day remembers Magellan’s arrival in 1521. Tourism and the military bases shape daily life.",
+      "nature": "Coral reefs surround the island, and its sea life is a big draw for visitors. Mount Lamlam, at 406 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Guam is the largest island in Micronesia.",
+        "The name Hagåtña comes from a Chamorro word meaning “life’s blood.”"
+      ],
+      "vocab": [
+        [
+          "Chamorro",
+          "The native people of Guam and the Mariana Islands, and their language."
+        ],
+        [
+          "Plateau",
+          "A large, flat area of high land."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Guam is the largest island in which region?",
+          "c": [
+            "Micronesia",
+            "Polynesia",
+            "the Caribbean",
+            "Melanesia"
+          ],
+          "a": 0,
+          "why": "Guam is the largest island in Micronesia."
+        },
+        {
+          "q": "In what year did Guam become an organized US territory?",
+          "c": [
+            "1898",
+            "1941",
+            "1950",
+            "1982"
+          ],
+          "a": 2,
+          "why": "Guam was set up as an organized US territory in 1950."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "guernsey",
+      "name": "Guernsey",
+      "official": "Bailiwick of Guernsey",
+      "alt": [
+        "Bailiwick of Guernsey"
+      ],
+      "iso2": "GG",
+      "iso3": "GGY",
+      "kind": "territory",
+      "cont": "Europe",
+      "flag": "gg.svg",
+      "flagAlt": "White with the red cross of Saint George (patron saint of England) extending to the edges of the flag and a yellow equal-armed cross of William the Conqueror on top of the Saint George cross.",
+      "capitals": [
+        {
+          "name": "Saint Peter Port",
+          "role": "Capital",
+          "lat": 49.45,
+          "lon": -2.533
+        }
+      ],
+      "cities": [
+        [
+          "Saint Peter Port",
+          16000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English and French, with a Norman-French dialect in country areas.",
+      "currency": {
+        "name": "Pound Sterling",
+        "code": "GBP"
+      },
+      "currencies": [
+        {
+          "name": "Pound Sterling",
+          "code": "GBP"
+        }
+      ],
+      "timezones": "One time zone: UTC+0, with daylight saving time.",
+      "area": {
+        "total": 78.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 67923,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy; British Crown dependency",
+      "independence": "None; a British Crown dependency",
+      "holiday": "Liberation Day, 9 May",
+      "symbols": "Guernsey cow and donkey",
+      "sovereign": "United Kingdom (British Crown dependency)",
+      "summary": {
+        "explorer": "Guernsey is an island in the English Channel near France. It belongs to the British Crown but runs its own affairs.",
+        "investigator": "The Bailiwick of Guernsey includes Guernsey and smaller islands such as Alderney, Sark and Herm. It is a Crown dependency, not part of the UK. Its capital is Saint Peter Port.",
+        "researcher": "Like Jersey, Guernsey is a leftover piece of the medieval Duchy of Normandy. Germany occupied it during World War II. It sets its own taxes and governs itself, while the UK handles defense and foreign affairs. Saint Peter Port has a large, deep harbor."
+      },
+      "geography": {
+        "terrain": "Mostly flat, with low hills in the southwest.",
+        "highest": [
+          "Le Moulin on Sark",
+          114
+        ],
+        "lowest": [
+          "English Channel",
+          0
+        ],
+        "coastKm": 50,
+        "neighbors": [
+
+        ],
+        "climate": "Temperate, with mild winters and cool summers; about half of all days are overcast.",
+        "water": "Guernsey lies in the English Channel. Huge tides and fast currents can make local waters dangerous.",
+        "resources": "Cropland."
+      },
+      "history": {
+        "text": "Guernsey and the other Channel Islands are what remains of the medieval Duchy of Normandy. During World War II they were the only British soil that Germany occupied. The bailiwick governs itself as a Crown dependency and is not part of the UK. The UK government is responsible for its defense and international representation.",
+        "links": [
+
+        ]
+      },
+      "culture": "English and French are spoken, and some country people use a Norman-French dialect. Most people are Christians. Finance is the biggest industry, and the island grows tomatoes and greenhouse flowers.",
+      "nature": "Guernsey is mostly flat with gentle hills. The highest point, Le Moulin, is on the smaller island of Sark at 114 m.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Guernsey has two national symbols: the Guernsey cow and the donkey.",
+        "Saint Peter Port is named for the patron saint of fishermen."
+      ],
+      "vocab": [
+        [
+          "Tide",
+          "The daily rise and fall of the sea level."
+        ],
+        [
+          "Greenhouse",
+          "A glass building for growing plants in warm conditions."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the capital of Guernsey?",
+          "c": [
+            "Saint Helier",
+            "Douglas",
+            "Saint Peter Port",
+            "Alderney"
+          ],
+          "a": 2,
+          "why": "Saint Peter Port is Guernsey’s capital."
+        },
+        {
+          "q": "Which of these islands is part of the Bailiwick of Guernsey?",
+          "c": [
+            "Isle of Wight",
+            "Sark",
+            "Anglesey",
+            "Skye"
+          ],
+          "a": 1,
+          "why": "Sark, Alderney and Herm are among the bailiwick’s smaller islands."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "heard-island-and-mcdonald-islands",
+      "name": "Heard Island and McDonald Islands",
+      "official": "Territory of Heard Island and McDonald Islands",
+      "alt": [
+        "HIMI"
+      ],
+      "iso2": "HM",
+      "iso3": "HMD",
+      "kind": "territory",
+      "cont": "Antarctica",
+      "flag": "hm.svg",
+      "flagAlt": "The flag of Australia is used.",
+      "capitals": [
+
+      ],
+      "languages": "",
+      "currency": {
+        "name": "Australian Dollar",
+        "code": "AUD"
+      },
+      "currencies": [
+        {
+          "name": "Australian Dollar",
+          "code": "AUD"
+        }
+      ],
+      "timezones": "",
+      "area": {
+        "total": 412.0,
+        "year": 2025
+      },
+      "government": "Territory of Australia, run by the Australian Antarctic Division",
+      "independence": "None; a territory of Australia",
+      "holiday": "",
+      "symbols": "",
+      "capitalNote": "There is no capital or population; the islands are run from Canberra, Australia.",
+      "sovereign": "Australia",
+      "summary": {
+        "explorer": "Heard Island and the McDonald Islands are icy volcanic islands far south in the Indian Ocean. They belong to Australia, and no one lives there.",
+        "investigator": "The islands are about two-thirds of the way from Madagascar to Antarctica. Heard Island is mostly covered in ice and has an active volcano. Many birds, seals and penguins live there.",
+        "researcher": "Americans John Heard and William McDonald found the islands in 1853 and 1854. Sealers hunted elephant seals there until 1877. The UK gave the islands to Australia in 1947. They were named a UNESCO World Heritage site in 1997 and are used mainly for research."
+      },
+      "geography": {
+        "terrain": "Heard Island is about 80% ice-covered and mountainous, with the Big Ben massif and Mawson Peak; the McDonald Islands are small and rocky.",
+        "highest": [
+          "Mawson Peak on Big Ben volcano",
+          2745
+        ],
+        "lowest": [
+          "Indian Ocean",
+          0
+        ],
+        "coastKm": 101.9,
+        "neighbors": [
+
+        ],
+        "climate": "Antarctic.",
+        "water": "The islands sit in the southern Indian Ocean. Limited fishing is allowed in the surrounding waters.",
+        "resources": "Fish."
+      },
+      "history": {
+        "text": "American sailor John Heard discovered Heard Island in 1853, and William McDonald found the McDonald Islands a year later. Sealers lived there from 1855 to 1877 and killed most of the seals for their oil. The UK claimed the islands in 1910 and gave them to Australia in 1947. Australia ran a research station on Heard Island until 1954.",
+        "links": [
+
+        ]
+      },
+      "culture": "No one lives on the islands. Scientists visit to study the wildlife and volcanoes. The islands were named a UNESCO World Heritage site in 1997.",
+      "nature": "Large numbers of birds, seals and penguins live on the islands. McDonald Island became active again in 1992 and doubled in size after a 1996 eruption.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Mawson Peak, at 2,745 m, is the highest Australian mountain, taller than anything on the mainland.",
+        "McDonald Island doubled in size after a volcanic eruption in 1996."
+      ],
+      "vocab": [
+        [
+          "Elephant seal",
+          "A very large seal; males have a trunk-like nose."
+        ],
+        [
+          "Active volcano",
+          "A volcano that has erupted recently or may erupt again."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which country governs Heard Island and the McDonald Islands?",
+          "c": [
+            "New Zealand",
+            "United Kingdom",
+            "Australia",
+            "France"
+          ],
+          "a": 2,
+          "why": "The islands are a territory of Australia."
+        },
+        {
+          "q": "What covers about 80% of Heard Island?",
+          "c": [
+            "Rainforest",
+            "Ice",
+            "Sand dunes",
+            "Farmland"
+          ],
+          "a": 1,
+          "why": "Heard Island is about 80% ice-covered."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "hong-kong-s-a-r",
+      "name": "Hong Kong",
+      "official": "Hong Kong Special Administrative Region",
+      "alt": [
+        "Hong Kong"
+      ],
+      "iso2": "HK",
+      "iso3": "HKG",
+      "kind": "territory",
+      "cont": "Asia",
+      "flag": "hk.svg",
+      "flagAlt": "Red with a stylized white Bauhinia flower with five petals in the center of the flag; each petal has a tiny five-pointed red star with a fine red line curving toward the center of the flower.",
+      "capitals": [
+
+      ],
+      "cities": [
+        [
+          "Hong Kong",
+          7685000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Cantonese, English and Putonghua (Mandarin) are official; Cantonese is spoken by most people.",
+      "currency": {
+        "name": "Hong Kong Dollar",
+        "code": "HKD"
+      },
+      "currencies": [
+        {
+          "name": "Hong Kong Dollar",
+          "code": "HKD"
+        }
+      ],
+      "timezones": "",
+      "area": {
+        "total": 1110,
+        "land": 1050,
+        "year": 2024
+      },
+      "population": {
+        "value": 7498900,
+        "year": 2025
+      },
+      "density": {
+        "value": 7165.8,
+        "year": 2024
+      },
+      "urban": {
+        "value": 100,
+        "year": 2025
+      },
+      "government": "Limited democracy; special administrative region of the People’s Republic of China",
+      "independence": "None; a special administrative region of China",
+      "holiday": "National Day, 1 October",
+      "symbols": "Bauhinia flower",
+      "capitalNote": "Hong Kong is a city-territory, so it has no separate capital.",
+      "sovereign": "China",
+      "summary": {
+        "explorer": "Hong Kong is a big, busy city on the south coast of China. It was British until 1997 and is now part of China.",
+        "investigator": "Hong Kong is made of a mainland area and more than 200 islands. It is a world financial center with a deep harbor. It is a special administrative region of China.",
+        "researcher": "Britain took Hong Kong in 1841, added Kowloon in 1860 and leased the New Territories in 1898. It returned to China on 1 July 1997 under the “one country, two systems” promise of autonomy for 50 years. Large pro-democracy protests took place in 2019. Afterward, the authorities reduced the city’s autonomy and changed its election system, steps that drew wide criticism."
+      },
+      "geography": {
+        "terrain": "Hilly to mountainous with steep slopes, and lowlands in the north.",
+        "highest": [
+          "Tai Mo Shan",
+          958
+        ],
+        "lowest": [
+          "South China Sea",
+          0
+        ],
+        "coastKm": 733,
+        "neighbors": [
+          "china"
+        ],
+        "climate": "Subtropical monsoon: cool and humid in winter, hot and rainy in spring and summer, warm and sunny in fall.",
+        "water": "Hong Kong borders the South China Sea and has an outstanding deep-water harbor.",
+        "resources": "A deep-water harbor and feldspar."
+      },
+      "history": {
+        "text": "The UK seized Hong Kong in 1841 during the First Opium War, added the Kowloon Peninsula in 1860 and leased the New Territories in 1898. Under a 1984 agreement, Hong Kong returned to China on 1 July 1997. China promised a high degree of autonomy for 50 years. After protests in 2019, the governments of Hong Kong and China placed new limits on political rights and elections.",
+        "links": [
+
+        ]
+      },
+      "culture": "Cantonese is the main language, with English and Putonghua also official. Many people follow Buddhism or Taoism, and others are Christian. Hong Kong is a global hub for finance, trade and tourism.",
+      "nature": "Steep green hills rise above the city, and Tai Mo Shan, at 958 m, is the highest point. Hong Kong includes more than 200 islands.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Hong Kong includes more than 200 islands.",
+        "The bauhinia flower is Hong Kong’s symbol."
+      ],
+      "vocab": [
+        [
+          "Lease",
+          "An agreement to use land or property for a set time."
+        ],
+        [
+          "Autonomy",
+          "The power to govern yourself."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "In what year did Hong Kong return to Chinese rule?",
+          "c": [
+            "1841",
+            "1898",
+            "1997",
+            "2019"
+          ],
+          "a": 2,
+          "why": "Hong Kong became a special administrative region of China on 1 July 1997."
+        },
+        {
+          "q": "What flower is Hong Kong’s symbol?",
+          "c": [
+            "Bauhinia",
+            "Lotus",
+            "Cherry blossom",
+            "Orchid"
+          ],
+          "a": 0,
+          "why": "The bauhinia flower is Hong Kong’s symbol."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "isle-of-man",
+      "name": "Isle of Man",
+      "official": "Isle of Man",
+      "alt": [
+        "Mann"
+      ],
+      "iso2": "IM",
+      "iso3": "IMN",
+      "kind": "territory",
+      "cont": "Europe",
+      "flag": "im.svg",
+      "flagAlt": "Red with the Three Legs of Man emblem (triskelion) in the center; the three legs are joined at the thigh and bent at the knee; a two-sided emblem is used to allow the toes to point clockwise on both sides of the flag  history: the flag is based on the coat of arms of the last recognized Norse King of Mann, MAGNUS III (r. 1252-65); the triskelion has its roots in an early Celtic sun symbol.",
+      "capitals": [
+        {
+          "name": "Douglas",
+          "role": "Capital",
+          "lat": 54.15,
+          "lon": -4.483
+        }
+      ],
+      "cities": [
+        [
+          "Douglas",
+          27000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English, plus Manx Gaelic (known by about 2% of people).",
+      "currency": {
+        "name": "Pound Sterling",
+        "code": "GBP"
+      },
+      "currencies": [
+        {
+          "name": "Pound Sterling",
+          "code": "GBP"
+        }
+      ],
+      "timezones": "One time zone: UTC+0, with daylight saving time.",
+      "area": {
+        "total": 572,
+        "land": 572,
+        "year": 2024
+      },
+      "population": {
+        "value": 84118,
+        "year": 2025
+      },
+      "density": {
+        "value": 147.0,
+        "year": 2024
+      },
+      "urban": {
+        "value": 52.1,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Tynwald); British Crown dependency",
+      "independence": "None; a British Crown dependency",
+      "holiday": "Tynwald Day, 5 July",
+      "symbols": "Triskelion (a design of three legs)",
+      "sovereign": "United Kingdom (British Crown dependency)",
+      "summary": {
+        "explorer": "The Isle of Man is an island in the Irish Sea between Great Britain and Ireland. Its symbol is three running legs.",
+        "investigator": "The Isle of Man is a British Crown dependency, so it governs itself but is not part of the UK. Its parliament is called Tynwald. The capital is Douglas.",
+        "researcher": "The island belonged to a Norwegian kingdom until the 1200s, then passed to Scotland and later England. The British government bought it in 1765. People are working to revive Manx Gaelic, which had almost died out. Tynwald Day, first recorded in 1417, is the national holiday."
+      },
+      "geography": {
+        "terrain": "Hills in the north and south, divided by a central valley.",
+        "highest": [
+          "Snaefell",
+          621
+        ],
+        "lowest": [
+          "Irish Sea",
+          0
+        ],
+        "coastKm": 160,
+        "neighbors": [
+
+        ],
+        "climate": "Temperate, with cool summers and mild winters; it is overcast about a third of the time.",
+        "water": "The island lies in the Irish Sea. A small islet, the Calf of Man, is a bird sanctuary off the southwest coast.",
+        "resources": "None listed."
+      },
+      "history": {
+        "text": "The Isle of Man was part of the Norwegian Kingdom of the Hebrides until the 1200s, when it was handed to Scotland. It came under English lordship in the 1300s, and the British government purchased it in 1765. Today it is a self-governing Crown dependency. The UK remains responsible for its defense and international relations.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is spoken by nearly everyone, and efforts are under way to revive Manx Gaelic. Douglas is the capital and largest town. The island is known for finance, tourism, and film-making.",
+      "nature": "Snaefell, at 621 m, is the highest point. The Calf of Man islet is protected as a bird sanctuary.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Tynwald Day, the national holiday, was first recorded in 1417.",
+        "The name Douglas comes from Gaelic words for “black stream.”"
+      ],
+      "vocab": [
+        [
+          "Triskelion",
+          "A design of three legs or spirals joined at the center."
+        ],
+        [
+          "Gaelic",
+          "A family of Celtic languages from Ireland, Scotland and the Isle of Man."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "In which sea is the Isle of Man?",
+          "c": [
+            "North Sea",
+            "Baltic Sea",
+            "Irish Sea",
+            "Mediterranean Sea"
+          ],
+          "a": 2,
+          "why": "The island lies in the Irish Sea between Great Britain and Ireland."
+        },
+        {
+          "q": "What is the Isle of Man’s parliament called?",
+          "c": [
+            "Tynwald",
+            "Althing",
+            "Storting",
+            "Dáil"
+          ],
+          "a": 0,
+          "why": "The island’s parliament is called Tynwald."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "jersey",
+      "name": "Jersey",
+      "official": "Bailiwick of Jersey",
+      "alt": [
+        "Bailiwick of Jersey"
+      ],
+      "iso2": "JE",
+      "iso3": "JEY",
+      "kind": "territory",
+      "cont": "Europe",
+      "flag": "je.svg",
+      "flagAlt": "White with a diagonal red cross extending to the corners of the flag; a red shield with three lions in yellow is in the upper triangle, with a yellow crown above history: according to tradition, Jersey ships differentiated themselves from English ships that flew the horizontal cross of St. George by rotating their own cross to the \"X\" (saltire) configuration; this arrangement resembled the Irish cross of St. Patrick, so the Plantagenet crown and Jersey coat of arms were added.",
+      "capitals": [
+        {
+          "name": "Saint Helier",
+          "role": "Capital",
+          "lat": 49.183,
+          "lon": -2.1
+        }
+      ],
+      "cities": [
+        [
+          "Saint Helier",
+          34000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official), plus Portuguese, French (official) and Jèrriais.",
+      "currency": {
+        "name": "Pound Sterling",
+        "code": "GBP"
+      },
+      "currencies": [
+        {
+          "name": "Pound Sterling",
+          "code": "GBP"
+        }
+      ],
+      "timezones": "One time zone: UTC+0, with daylight saving time.",
+      "area": {
+        "total": 116.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 103944,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy; British Crown dependency",
+      "independence": "None; a British Crown dependency",
+      "holiday": "Liberation Day, 9 May",
+      "symbols": "Jersey cow",
+      "sovereign": "United Kingdom (British Crown dependency)",
+      "summary": {
+        "explorer": "Jersey is an island in the English Channel near France. It belongs to the British Crown but is not part of the UK.",
+        "investigator": "Jersey is the largest and southernmost of the Channel Islands. It governs itself, while the UK handles its defense and foreign relations. Its capital is Saint Helier.",
+        "researcher": "Jersey and the other Channel Islands are the last pieces of the medieval Duchy of Normandy. During World War II they were the only British soil occupied by Germany. As a Crown dependency, Jersey is self-governing but not part of the UK. Its economy relies on banking, finance and tourism."
+      },
+      "geography": {
+        "terrain": "A gently rolling plain with low, rugged hills along the north coast.",
+        "highest": [
+          "Les Platons",
+          136
+        ],
+        "lowest": [
+          "English Channel",
+          0
+        ],
+        "coastKm": 70,
+        "neighbors": [
+
+        ],
+        "climate": "Temperate, with mild winters and cool summers.",
+        "water": "Jersey lies in the English Channel northwest of France. Very large tides can make the waters hazardous for boats.",
+        "resources": "Farmland."
+      },
+      "history": {
+        "text": "Jersey was once part of the Duchy of Normandy, which ruled lands in both France and England in the Middle Ages. Germany occupied the Channel Islands during World War II, and Liberation Day on 9 May marks their freedom in 1945. Jersey is a British Crown dependency: self-governing, but not part of the UK. The UK government is responsible for its defense and international affairs.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the main language; French is also official, and some people speak Jèrriais. About 30% of people live in Saint Helier. Jersey is famous for the Jersey cow and was once known for making cider.",
+      "nature": "The island is mostly rolling farmland, with rugged hills on the north coast. Its highest point, Les Platons, is 136 m.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Saint Helier is named after Jersey’s patron saint, Helier.",
+        "The Channel Islands were the only British soil occupied by Germany in World War II."
+      ],
+      "vocab": [
+        [
+          "Crown dependency",
+          "A self-governing island under the British Crown that is not part of the UK."
+        ],
+        [
+          "Bailiwick",
+          "An area under the authority of an official called a bailiff."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which famous farm animal is Jersey’s national symbol?",
+          "c": [
+            "Jersey cow",
+            "Shetland pony",
+            "Merino sheep",
+            "Highland goat"
+          ],
+          "a": 0,
+          "why": "The Jersey cow is the island’s symbol."
+        },
+        {
+          "q": "What does Jersey celebrate on 9 May?",
+          "c": [
+            "Independence Day",
+            "Constitution Day",
+            "Liberation Day",
+            "Discovery Day"
+          ],
+          "a": 2,
+          "why": "Liberation Day marks the end of German occupation in 1945."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "macao-s-a-r",
+      "name": "Macao",
+      "official": "Macau Special Administrative Region",
+      "alt": [
+        "Macau"
+      ],
+      "iso2": "MO",
+      "iso3": "MAC",
+      "kind": "territory",
+      "cont": "Asia",
+      "flag": "mo.svg",
+      "flagAlt": "Green with a lotus flower above a stylized bridge and water in white, under an arc of five five-pointed gold stars.",
+      "capitals": [
+
+      ],
+      "cities": [
+        [
+          "Macau",
+          682000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Cantonese is spoken by most people, plus Mandarin, English, Tagalog and Portuguese.",
+      "currency": {
+        "name": "Pataca",
+        "code": "MOP"
+      },
+      "currencies": [
+        {
+          "name": "Pataca",
+          "code": "MOP"
+        }
+      ],
+      "timezones": "",
+      "area": {
+        "total": 28,
+        "land": 28.2,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 685900,
+        "year": 2025
+      },
+      "density": {
+        "value": 20630.6,
+        "year": 2024
+      },
+      "urban": {
+        "value": 100,
+        "year": 2025
+      },
+      "government": "Executive-led limited democracy; special administrative region of the People’s Republic of China",
+      "independence": "None; a special administrative region of China",
+      "holiday": "National Day, 1 October",
+      "symbols": "Lotus blossom",
+      "capitalNote": "Macao is a city-territory, so it has no separate capital.",
+      "sovereign": "China",
+      "summary": {
+        "explorer": "Macao is a small city on the south coast of China. Portugal ran it for a long time before it returned to China in 1999.",
+        "investigator": "Macao borders China and the South China Sea. It is a special administrative region of China with its own systems in many areas. Most people speak Cantonese.",
+        "researcher": "Portuguese traders settled Macao in the 1550s, and it became the first European settlement in the Far East. In 1987 Portugal and China agreed to return Macao to China in 1999 under the “one country, two systems” idea. China promised a high degree of autonomy for 50 years, except in foreign affairs and defense. Since then, opposition activity has been limited, including in the 2021 elections."
+      },
+      "geography": {
+        "terrain": "Generally flat and almost entirely urban.",
+        "highest": [
+          "Alto Coloane",
+          172
+        ],
+        "lowest": [
+          "South China Sea",
+          0
+        ],
+        "coastKm": 41,
+        "neighbors": [
+          "china"
+        ],
+        "climate": "Subtropical and ocean-influenced, with cool winters and warm summers.",
+        "water": "Macao faces the South China Sea; a reclaimed strip called Cotai joins Coloane and Taipa islands, and three bridges connect them to the mainland peninsula.",
+        "resources": "Very few natural resources."
+      },
+      "history": {
+        "text": "Portuguese ships first arrived in 1513, and Portuguese traders settled in Macao in the 1550s while paying tribute to China. It became a key trading port for China and Japan. Macao stayed neutral in World War II and sheltered refugees. Portugal returned it to China in 1999 under an agreement that promised it a high degree of autonomy.",
+        "links": [
+
+        ]
+      },
+      "culture": "Cantonese is the main language, and folk religion and Buddhism are the most common faiths. The city is known for tourism and gambling resorts. Its money, the pataca, is linked to the Hong Kong dollar.",
+      "nature": "Much of Macao’s land is built-up city, and some has been reclaimed from the sea. Alto Coloane, at 172 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Macao was the first European settlement in the Far East.",
+        "An area of land about 5.2 sq km, called Cotai, was built up from the sea to join two islands."
+      ],
+      "vocab": [
+        [
+          "Reclaimed land",
+          "New land made by filling in shallow sea."
+        ],
+        [
+          "Special administrative region",
+          "An area of China with its own government system in many matters."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which European country governed Macao before 1999?",
+          "c": [
+            "United Kingdom",
+            "Spain",
+            "Netherlands",
+            "Portugal"
+          ],
+          "a": 3,
+          "why": "Portugal returned Macao to China in 1999."
+        },
+        {
+          "q": "What flower is Macao’s symbol?",
+          "c": [
+            "Rose",
+            "Lotus blossom",
+            "Tulip",
+            "Bauhinia"
+          ],
+          "a": 1,
+          "why": "The lotus blossom is Macao’s symbol."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "montserrat",
+      "name": "Montserrat",
+      "official": "Montserrat",
+      "alt": [
+
+      ],
+      "iso2": "MS",
+      "iso3": "MSR",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "ms.svg",
+      "flagAlt": "Blue with the UK flag in the upper-left quadrant and the Montserratian coat of arms centered in the right half of the flag; the arms show a woman in a green dress standing beside a yellow harp and embracing a large, dark-brown cross with her right arm.",
+      "capitals": [
+        {
+          "name": "Plymouth",
+          "role": "Capital",
+          "lat": 16.7,
+          "lon": -62.217
+        }
+      ],
+      "languages": "English.",
+      "currency": {
+        "name": "East Caribbean Dollar",
+        "code": "XCD"
+      },
+      "currencies": [
+        {
+          "name": "East Caribbean Dollar",
+          "code": "XCD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 102.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 5468,
+        "year": 2024
+      },
+      "government": "Parliamentary democracy; self-governing overseas territory of the United Kingdom",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "King’s official birthday, usually the second Saturday in June",
+      "symbols": "",
+      "capitalNote": "Plymouth is still the official capital, but it has been abandoned since volcanic eruptions destroyed most of it; a new capital and port are being built.",
+      "sovereign": "United Kingdom",
+      "summary": {
+        "explorer": "Montserrat is a small volcanic island in the Caribbean that belongs to the United Kingdom. A big volcano there began erupting in 1995.",
+        "investigator": "Montserrat lies southeast of Puerto Rico. The Soufrière Hills volcano has erupted many times since 1995. A huge eruption in 1997 destroyed most of the capital, Plymouth.",
+        "researcher": "English and Irish colonists settled Montserrat in 1632, and Britain’s control was confirmed in 1783. When the Soufrière Hills volcano erupted in 1995, two-thirds of the people left the island. About half of the island became unsafe to live on. Montserrat now uses geothermal and solar power."
+      },
+      "geography": {
+        "terrain": "A mountainous volcanic island with a small coastal lowland.",
+        "highest": [
+          "Soufriere Hills volcano pre-eruption height was",
+          915
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 40,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with little change in temperature from day to day or season to season.",
+        "water": "Montserrat sits in the Caribbean Sea and has 40 km of coastline. Severe hurricanes can strike from June to November.",
+        "resources": "Very few natural resources."
+      },
+      "history": {
+        "text": "English and Irish colonists from Saint Kitts settled Montserrat in 1632, and enslaved Africans were brought about 30 years later. Britain and France fought over the island for much of the 1700s until it was confirmed as British in 1783. In the mid-1800s sugar plantations gave way to small farms. The Soufrière Hills volcano erupted in 1995, and two-thirds of the population fled abroad.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is spoken, and the island is small, with only a few thousand people. Montserrat is known for its music recording studios. A new capital and port are being developed in the safe north.",
+      "nature": "The island is entirely volcanic, built from three volcanic centers. The lava dome of the Soufrière Hills volcano keeps growing and collapsing.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Montserrat’s official capital, Plymouth, is completely empty because of the volcano.",
+        "The volcano’s lava dome was estimated at 1,050 m in 2015, taller than the mountain was before 1995."
+      ],
+      "vocab": [
+        [
+          "Lava dome",
+          "A rounded mound of thick lava that piles up over a volcano’s vent."
+        ],
+        [
+          "Evacuate",
+          "To leave a dangerous place for safety."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What destroyed most of Montserrat’s capital, Plymouth, in 1997?",
+          "c": [
+            "An earthquake",
+            "A hurricane",
+            "A volcanic eruption",
+            "A flood"
+          ],
+          "a": 2,
+          "why": "A massive eruption of the Soufrière Hills volcano destroyed most of Plymouth."
+        },
+        {
+          "q": "In what year did the Soufrière Hills volcano begin erupting?",
+          "c": [
+            "1632",
+            "1783",
+            "2013",
+            "1995"
+          ],
+          "a": 3,
+          "why": "The volcano began erupting in 1995."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "northern-mariana-islands",
+      "name": "Northern Mariana Islands",
+      "official": "Commonwealth of the Northern Mariana Islands",
+      "alt": [
+        "CNMI",
+        "Commonwealth of the Northern Mariana Islands"
+      ],
+      "iso2": "MP",
+      "iso3": "MNP",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "mp.svg",
+      "flagAlt": "Blue with a five-pointed white star on a gray latte stone (a traditional foundation stone) in the center, surrounded by a mwáár or head lei (wreath).",
+      "capitals": [
+        {
+          "name": "Saipan",
+          "role": "Capital",
+          "lat": 15.2,
+          "lon": 145.75
+        }
+      ],
+      "cities": [
+        [
+          "Saipan",
+          51000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Chamorro, English and Carolinian are official; Philippine languages are also widely spoken.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC+10.",
+      "area": {
+        "total": 457,
+        "land": 457,
+        "year": 2024
+      },
+      "population": {
+        "value": 43541,
+        "year": 2025
+      },
+      "density": {
+        "value": 96.9,
+        "year": 2024
+      },
+      "urban": {
+        "value": 92.2,
+        "year": 2025
+      },
+      "government": "Commonwealth in political union with the United States, with its own executive, legislature and courts",
+      "independence": "None; a commonwealth in political union with the US",
+      "holiday": "Commonwealth Day, 8 January",
+      "symbols": "Latte stone",
+      "sovereign": "United States",
+      "summary": {
+        "explorer": "The Northern Mariana Islands are a chain of Pacific islands that belong to the United States. Saipan is the capital.",
+        "investigator": "These islands sit in the North Pacific, about three-quarters of the way from Hawaii to the Philippines. The southern islands are limestone ringed by coral reefs, and the northern ones are volcanoes. The native Chamorro people still live here.",
+        "researcher": "The Northern Mariana Islands have been ruled by Spain, Germany, Japan and the US. The US captured them in 1944 after the Battle of Saipan. Islanders became US citizens in 1986, when the Commonwealth of the Northern Mariana Islands came under US sovereignty. Since 2009 they have sent a nonvoting delegate to the US Congress."
+      },
+      "geography": {
+        "terrain": "A north–south chain of islands: limestone islands with coral reefs in the south and volcanic islands in the north.",
+        "highest": [
+          "Agrihan Volcano",
+          965
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 1482,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and ocean-cooled, with a dry season from December to June and a rainy season from July to October.",
+        "water": "The islands lie in the North Pacific Ocean and have about 1,482 km of coastline. Typhoons are most common from August to November.",
+        "resources": "Farmland and fish."
+      },
+      "history": {
+        "text": "Austronesian settlers reached the islands around 1500 B.C., and their descendants became the Chamorro people. Spain claimed the islands in 1565, and harsh treatment, disease and war greatly reduced the Chamorro population in the 1700s. Germany bought the islands in 1899, and Japan ran them after World War I. The US took them in 1944, and in 1986 they became a US commonwealth whose people are US citizens.",
+        "links": [
+
+        ]
+      },
+      "culture": "Chamorro, English and Carolinian are official languages, and many people speak Philippine languages. Most people are Roman Catholic Christians. Saipan is the main town and capital, and tourism is an important business.",
+      "nature": "Several northern islands have active volcanoes, including Pagan and Agrihan. Coral reefs fringe the southern islands.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "The latte stone, a stone pillar made by the Chamorro, is the islands’ symbol.",
+        "In the 1950s and 1960s, voters four times chose to join with Guam, but Guam said no in 1969."
+      ],
+      "vocab": [
+        [
+          "Commonwealth",
+          "A self-governing area closely joined to a larger country."
+        ],
+        [
+          "Archipelago",
+          "A chain or group of islands."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the capital of the Northern Mariana Islands?",
+          "c": [
+            "Hagåtña",
+            "Saipan",
+            "Pago Pago",
+            "Honolulu"
+          ],
+          "a": 1,
+          "why": "Saipan is the capital and largest urban area."
+        },
+        {
+          "q": "Which country has sovereignty over the Northern Mariana Islands?",
+          "c": [
+            "Japan",
+            "Spain",
+            "Germany",
+            "United States"
+          ],
+          "a": 3,
+          "why": "Since 1986 the islands have been a commonwealth under US sovereignty."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "new-caledonia",
+      "name": "New Caledonia",
+      "official": "Territory of New Caledonia and Dependencies",
+      "alt": [
+        "Nouvelle-Calédonie"
+      ],
+      "iso2": "NC",
+      "iso3": "NCL",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "nc.svg",
+      "flagAlt": "The country has two official flags with equal status, the flag of France and the Kanak (ethnic Melanesian) flag; the latter consists of three equal horizontal bands of blue (top), red, and green; a large yellow disk shifted slightly to the left side is edged in black and displays a black fleche faîtière symbol, a native rooftop adornment.",
+      "capitals": [
+        {
+          "name": "Noumea",
+          "role": "Capital",
+          "lat": -22.267,
+          "lon": 166.45
+        }
+      ],
+      "cities": [
+        [
+          "Noumea",
+          198000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "French (official), plus 33 Melanesian and Polynesian dialects.",
+      "currency": {
+        "name": "CFP Franc",
+        "code": "XPF"
+      },
+      "currencies": [
+        {
+          "name": "CFP Franc",
+          "code": "XPF"
+        }
+      ],
+      "timezones": "One time zone: UTC+11.",
+      "area": {
+        "total": 18576,
+        "land": 18576,
+        "year": 2024
+      },
+      "population": {
+        "value": 295333,
+        "year": 2025
+      },
+      "density": {
+        "value": 15.8,
+        "year": 2024
+      },
+      "urban": {
+        "value": 68.2,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Territorial Congress); special collectivity of France",
+      "independence": "None; a special collectivity of France",
+      "holiday": "Fête de la Fédération, 14 July",
+      "symbols": "Flèche faîtière (a carved rooftop spire) and kagu bird",
+      "sovereign": "France",
+      "summary": {
+        "explorer": "New Caledonia is a group of islands in the South Pacific east of Australia. It belongs to France.",
+        "investigator": "The main island is one of the largest in the Pacific. The Kanak people are the native people. New Caledonia has huge reserves of nickel.",
+        "researcher": "The Lapita, skilled sailors, settled the islands around 1600 B.C., and their descendants mixed with later migrants to form the Kanak people. France annexed New Caledonia in 1853 and later used it as a prison colony. Voters rejected independence in referendums in 2018, 2020 and 2021, though the third vote was boycotted by key Kanak groups. France and New Caledonia are still discussing its future status."
+      },
+      "geography": {
+        "terrain": "Coastal plains with mountains in the interior.",
+        "highest": [
+          "Mont Panie",
+          1628
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 2254,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, hot and humid, eased by southeast trade winds.",
+        "water": "New Caledonia has the main island, the Loyalty Islands and many small islands, with 2,254 km of coastline. Cyclones are most common from November to March.",
+        "resources": "Nickel, chrome, iron, cobalt, manganese, silver, gold, lead and copper."
+      },
+      "history": {
+        "text": "The Lapita people settled New Caledonia around 1600 B.C., and later Melanesian migrants joined them to form the Kanak people. James Cook visited in 1774, and France annexed the islands in 1853. France sent more than 20,000 prisoners there and opened nickel mines, while Kanaks were pushed onto reservations. Agreements in 1988 and 1998 gave New Caledonia more self-government and led to three independence votes.",
+        "links": [
+
+        ]
+      },
+      "culture": "French is official, and dozens of Melanesian and Polynesian dialects are spoken. Most people are Christians. Nouméa is the capital and largest city.",
+      "nature": "The kagu, a bird, is a national symbol. Mont Panié, at 1,628 m, is the highest point, and Matthew and Hunter Islands have volcanic activity.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "James Cook named the islands using the Latin name for Scotland.",
+        "Lapita pottery found around the Pacific helps people trace how the islands were settled."
+      ],
+      "vocab": [
+        [
+          "Referendum",
+          "A vote by all citizens on one big question."
+        ],
+        [
+          "Nickel",
+          "A silvery metal used to make steel and coins."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which metal is New Caledonia famous for?",
+          "c": [
+            "Nickel",
+            "Tin",
+            "Aluminum",
+            "Uranium"
+          ],
+          "a": 0,
+          "why": "New Caledonia has enormous nickel reserves."
+        },
+        {
+          "q": "What are the native people of New Caledonia called?",
+          "c": [
+            "Māori",
+            "Chamorro",
+            "Inuit",
+            "Kanak"
+          ],
+          "a": 3,
+          "why": "The Kanak are considered the indigenous people of New Caledonia."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "niue",
+      "name": "Niue",
+      "official": "Niue",
+      "alt": [
+
+      ],
+      "iso2": "NU",
+      "iso3": "NIU",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "nu.svg",
+      "flagAlt": "Yellow with the UK flag in the upper-left quadrant; the UK flag has five yellow five-pointed stars, with a large star on a blue disk in the center and smaller stars on each arm of the red cross.",
+      "capitals": [
+        {
+          "name": "Alofi",
+          "role": "Capital",
+          "lat": -19.017,
+          "lon": -169.917
+        }
+      ],
+      "cities": [
+        [
+          "Alofi",
+          1000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Niuean and English are official; many people speak both.",
+      "currency": {
+        "name": "New Zealand Dollar",
+        "code": "NZD"
+      },
+      "currencies": [
+        {
+          "name": "New Zealand Dollar",
+          "code": "NZD"
+        }
+      ],
+      "timezones": "One time zone: UTC−11.",
+      "area": {
+        "total": 260.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 1815,
+        "year": 2024
+      },
+      "government": "Parliamentary democracy; self-governing in free association with New Zealand",
+      "independence": "19 October 1974, self-governing in free association with New Zealand",
+      "holiday": "Waitangi Day, 6 February",
+      "symbols": "Yellow five-pointed star",
+      "sovereign": "New Zealand (free association)",
+      "summary": {
+        "explorer": "Niue is a single coral island in the South Pacific east of Tonga. Very few people live there.",
+        "investigator": "Niue is one of the world’s largest coral islands, with steep limestone cliffs around its coast. It runs its own affairs in free association with New Zealand. The capital is Alofi.",
+        "researcher": "Settlers from Samoa arrived around A.D. 900, and others came from Tonga around 1500. Missionaries helped set up Niue’s first parliament in 1849. New Zealand annexed the island in 1901, and it became self-governing in 1974. In 2023 the US recognized Niue as a sovereign, independent state."
+      },
+      "geography": {
+        "terrain": "Steep limestone cliffs along the coast and a central plateau.",
+        "highest": [
+          "unnamed elevation 1.4 km east of Hikutavake",
+          80
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 64,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, eased by southeast trade winds.",
+        "water": "Niue is surrounded by a coral reef with only one major break, on the central west coast. Tropical cyclones can strike.",
+        "resources": "Farmland and fish."
+      },
+      "history": {
+        "text": "Voyagers from Samoa settled Niue around A.D. 900, and Tongans followed around 1500. James Cook landed in 1774, and missionaries finally settled in 1846, helping form a parliament in 1849. Britain made Niue a protectorate in 1900, and New Zealand annexed it the next year. Niue became self-governing in 1974, in free association with New Zealand.",
+        "links": [
+
+        ]
+      },
+      "culture": "Niuean, a Polynesian language related to Tongan and Samoan, is spoken by most people, often along with English. Most people belong to the Ekalesia Niue church. Many Niueans have moved overseas.",
+      "nature": "Niue is a raised coral island ringed by cliffs and a reef. Its highest point is only 80 m.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Niue is one of the largest coral islands in the world.",
+        "The island had only one reliable source of fresh water, which led to conflict in early times."
+      ],
+      "vocab": [
+        [
+          "Free association",
+          "A partnership where a small nation governs itself but a larger one helps with defense or foreign affairs."
+        ],
+        [
+          "Missionary",
+          "A person sent to share their faith in another place."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Niue is in free association with which country?",
+          "c": [
+            "Australia",
+            "United Kingdom",
+            "France",
+            "New Zealand"
+          ],
+          "a": 3,
+          "why": "Niue has been self-governing in free association with New Zealand since 1974."
+        },
+        {
+          "q": "What kind of island is Niue?",
+          "c": [
+            "A large coral island",
+            "An ice-covered island",
+            "A desert island in the Atlantic",
+            "A volcanic island with glaciers"
+          ],
+          "a": 0,
+          "why": "Niue is one of the world’s largest coral islands."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "norfolk-island",
+      "name": "Norfolk Island",
+      "official": "Territory of Norfolk Island",
+      "alt": [
+        "Territory of Norfolk Island"
+      ],
+      "iso2": "NF",
+      "iso3": "NFK",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "nf.svg",
+      "flagAlt": "Three vertical bands of green (left side), white, and green, with a large green Norfolk Island pine tree centered on the white band.",
+      "capitals": [
+        {
+          "name": "Kingston",
+          "role": "Capital",
+          "lat": -29.05,
+          "lon": 167.967
+        }
+      ],
+      "languages": "English and Norfolk (a blend of old English and Tahitian) are official.",
+      "currency": {
+        "name": "Australian Dollar",
+        "code": "AUD"
+      },
+      "currencies": [
+        {
+          "name": "Australian Dollar",
+          "code": "AUD"
+        }
+      ],
+      "timezones": "One time zone: UTC+11, with daylight saving time.",
+      "area": {
+        "total": 36.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 1739,
+        "year": 2021
+      },
+      "government": "Overseas territory of Australia",
+      "independence": "None; a territory of Australia",
+      "holiday": "Bounty Day, 8 June",
+      "symbols": "Norfolk Island pine",
+      "sovereign": "Australia",
+      "summary": {
+        "explorer": "Norfolk Island is a small island in the South Pacific east of Australia. It belongs to Australia.",
+        "investigator": "Norfolk Island is volcanic, with rolling plains and cliffs on most of its coast. Many islanders descend from Pitcairn Islanders who moved there in 1856. Its symbol is the tall Norfolk Island pine.",
+        "researcher": "Polynesians lived on the island between 1200 and 1500, but it was empty when James Cook landed in 1774. Britain twice used it as a prison colony. In 1856 almost 200 Pitcairn Islanders, descendants of the Bounty mutineers, moved there. Australia removed the island’s self-government in 2015–2016, and the two sides were working on a new local body as of 2024."
+      },
+      "geography": {
+        "terrain": "A volcanic island with mostly rolling plains.",
+        "highest": [
+          "Mount Bates",
+          319
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 32,
+        "neighbors": [
+
+        ],
+        "climate": "Subtropical and mild, with little seasonal change.",
+        "water": "Most of the 32 km coastline is steep cliffs; the land slopes to the sea only at Sydney Bay, where Kingston stands.",
+        "resources": "Fish."
+      },
+      "history": {
+        "text": "Polynesians lived on Norfolk Island between 1200 and 1500, and James Cook landed in 1774. Britain ran prison colonies there from 1788 to 1814 and 1825 to 1855. In 1856 almost 200 Pitcairn Islanders moved to the island, and most stayed. The island had limited self-government from 1979, but Australia removed it in 2015 and 2016.",
+        "links": [
+
+        ]
+      },
+      "culture": "English and Norfolk are both official, and most people are Christians. Bounty Day on 8 June remembers the arrival of the Pitcairn Islanders. Tourism is a key industry.",
+      "nature": "The Norfolk Island pine is the island’s symbol, and its seeds are exported. Mount Bates, at 319 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Kingston’s name joins the words “king’s” and “town.”",
+        "Norfolk Island pine seeds and Kentia palm seeds are farm exports."
+      ],
+      "vocab": [
+        [
+          "Penal colony",
+          "A faraway settlement where prisoners were sent."
+        ],
+        [
+          "Descendant",
+          "A person who comes from a certain ancestor."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What does Bounty Day on Norfolk Island remember?",
+          "c": [
+            "Cook’s landing",
+            "The end of World War II",
+            "The arrival of Pitcairn Islanders",
+            "A big harvest"
+          ],
+          "a": 2,
+          "why": "Bounty Day marks the arrival of Pitcairn Islanders on 8 June 1856."
+        },
+        {
+          "q": "Which tree is Norfolk Island’s symbol?",
+          "c": [
+            "Coconut palm",
+            "Oak",
+            "Baobab",
+            "Norfolk Island pine"
+          ],
+          "a": 3,
+          "why": "The Norfolk Island pine is the island’s national symbol."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "pitcairn-islands",
+      "name": "Pitcairn Islands",
+      "official": "Pitcairn, Henderson, Ducie, and Oeno Islands",
+      "alt": [
+        "Pitcairn, Henderson, Ducie and Oeno Islands"
+      ],
+      "iso2": "PN",
+      "iso3": "PCN",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "pn.svg",
+      "flagAlt": "Blue with the UK flag in the upper-left quadrant and the Pitcairn Islander coat of arms centered on the right half of the flag; the green field features a yellow anchor with a Bible over it (both were on the HMS Bounty ); a Pitcairn Island wheelbarrow is on the crest, with a flowering twig of miro (a local plant).",
+      "capitals": [
+        {
+          "name": "Adamstown",
+          "role": "Capital",
+          "lat": -25.067,
+          "lon": -130.083
+        }
+      ],
+      "languages": "English (official) and Pitkern, a blend of old English and Tahitian.",
+      "currency": {
+        "name": "New Zealand Dollar",
+        "code": "NZD"
+      },
+      "currencies": [
+        {
+          "name": "New Zealand Dollar",
+          "code": "NZD"
+        }
+      ],
+      "timezones": "One time zone: UTC−9.",
+      "area": {
+        "total": 47.0,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy; overseas territory of the United Kingdom",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "King’s official birthday, second Saturday in June; Discovery Day (Pitcairn Day), 2 July",
+      "symbols": "",
+      "sovereign": "United Kingdom",
+      "summary": {
+        "explorer": "The Pitcairn Islands are four tiny islands in the South Pacific. Only Pitcairn Island has people, and they are very few.",
+        "investigator": "The islands lie about midway between Peru and New Zealand and are Britain’s most isolated territory. Most islanders descend from the mutineers of the ship HMS Bounty and their Tahitian companions.",
+        "researcher": "After the 1789 mutiny on HMS Bounty, Fletcher Christian and other mutineers settled on Pitcairn and stayed hidden until 1808. In 1856 all the residents were moved to Norfolk Island, but some families came back in 1858 and 1864. Pitcairn has no harbor, so supplies arrive by longboat from ships waiting offshore. The island has tried to attract new settlers since 2013."
+      },
+      "geography": {
+        "terrain": "Rugged volcanic land with a rocky, cliff-lined coast.",
+        "highest": [
+          "Palwala Valley Point on Big Ridge",
+          347
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 51,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, hot and humid, with a rainy season from November to March.",
+        "water": "The islands sit in the South Pacific Ocean. Pitcairn has no port or natural harbor.",
+        "resources": "Miro trees (used for carving crafts) and fish."
+      },
+      "history": {
+        "text": "Polynesians first settled the islands, but all four were empty when Europeans arrived in 1606. In 1789 Fletcher Christian led a mutiny on HMS Bounty and later settled Pitcairn with other mutineers and Tahitians. The island became a British colony in 1838. Overcrowding led to moves to Tahiti in 1831 and Norfolk Island in 1856, and today’s islanders descend mostly from families who returned.",
+        "links": [
+
+        ]
+      },
+      "culture": "Islanders speak English and Pitkern, and all belong to the Seventh-day Adventist church. Adamstown is named after John Adams, the last surviving Bounty mutineer. The islands sell postage stamps, honey and handmade crafts.",
+      "nature": "Pitcairn is a steep volcanic island with cliffs on its coast. Henderson, Ducie and Oeno are nearby islands with no people.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Supplies must be carried ashore by longboat because Pitcairn has no harbor.",
+        "Only two children were born on Pitcairn between 1986 and 2012."
+      ],
+      "vocab": [
+        [
+          "Mutiny",
+          "When sailors rise up against their ship’s captain."
+        ],
+        [
+          "Longboat",
+          "A large rowing boat carried by a ship."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Most Pitcairn Islanders descend from the crew of which ship?",
+          "c": [
+            "Mayflower",
+            "Titanic",
+            "Endeavour",
+            "HMS Bounty"
+          ],
+          "a": 3,
+          "why": "Bounty mutineers and their Tahitian companions settled Pitcairn in 1790."
+        },
+        {
+          "q": "Why do supplies come ashore by longboat on Pitcairn?",
+          "c": [
+            "The island has no harbor",
+            "Roads are closed",
+            "Airplanes are banned",
+            "The ocean is frozen"
+          ],
+          "a": 0,
+          "why": "Pitcairn has no port, so ships wait offshore."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "puerto-rico",
+      "name": "Puerto Rico",
+      "official": "Commonwealth of Puerto Rico",
+      "alt": [
+        "Commonwealth of Puerto Rico"
+      ],
+      "iso2": "PR",
+      "iso3": "PRI",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "pr.svg",
+      "flagAlt": "Five equal horizontal bands of red alternating with white; a blue isosceles triangle based on the left side has a large five-pointed white star in the center.",
+      "capitals": [
+        {
+          "name": "San Juan",
+          "role": "Capital",
+          "lat": 18.467,
+          "lon": -66.117
+        }
+      ],
+      "cities": [
+        [
+          "San Juan",
+          2440000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish and English.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 8870,
+        "land": 8870,
+        "year": 2024
+      },
+      "population": {
+        "value": 3184835,
+        "year": 2025
+      },
+      "density": {
+        "value": 361.1,
+        "year": 2024
+      },
+      "urban": {
+        "value": 94.3,
+        "year": 2025
+      },
+      "government": "Unincorporated organized territory of the United States with commonwealth status and local self-government",
+      "independence": "None; a US territory with commonwealth status",
+      "holiday": "US Independence Day, 4 July; Puerto Rico Constitution Day, 25 July",
+      "symbols": "Puerto Rican spindalis (bird) and coquí (frog)",
+      "sovereign": "United States",
+      "summary": {
+        "explorer": "Puerto Rico is a Caribbean island that belongs to the United States. People there speak Spanish and English.",
+        "investigator": "Puerto Rico lies east of the Dominican Republic, between the Caribbean Sea and the Atlantic Ocean. Spain ruled it for about 400 years before it came to the US in 1898. Its capital, San Juan, has one of the best natural harbors in the Caribbean.",
+        "researcher": "Puerto Ricans became US citizens in 1917, and a 1952 constitution gave the island self-government. Voters have been asked several times about the island’s status, and a 2020 vote showed a narrow preference for statehood. Many residents have moved to the US mainland since about 2005. In 2017 Hurricane Maria was the worst storm to hit the island in eight decades."
+      },
+      "geography": {
+        "terrain": "Mostly mountains, with a coastal plain in the north, steep cliffs on the west coast and sandy beaches along most shores.",
+        "highest": [
+          "Cerro de Punta",
+          1338
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 501,
+        "neighbors": [
+
+        ],
+        "climate": "Mild and tropical, with little change in temperature through the year.",
+        "water": "Many small rivers flow down from the high central mountains, keeping most land well watered, though the south coast is fairly dry. The island sits beside the Mona Passage, a key shipping lane.",
+        "resources": "Some copper and nickel, and possible oil."
+      },
+      "history": {
+        "text": "Native peoples lived on Puerto Rico for centuries before Spain claimed it in 1493 after Columbus’s second voyage. Under Spanish rule the native population was nearly wiped out, and enslaved Africans were brought in. Spain gave the island to the US in 1898 after the Spanish-American War. Puerto Ricans gained US citizenship in 1917 and adopted their own constitution in 1952.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish and English are both used, and most people are Roman Catholic or Protestant Christians. The San Juan area is home to about 2.4 million people. Islanders celebrate both US Independence Day and their own Constitution Day.",
+      "nature": "The coquí, a tiny frog, is a national symbol, along with the Puerto Rican spindalis bird. Cerro de Punta, at 1,338 m, is the highest peak.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "San Juan was named in 1511 by Juan Ponce de León, partly after himself and partly after Saint John.",
+        "A small frog called the coquí is one of Puerto Rico’s national symbols."
+      ],
+      "vocab": [
+        [
+          "Plebiscite",
+          "A vote by all the people on one important question."
+        ],
+        [
+          "Territory",
+          "An area governed by a country but not a full state or province of it."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "In what year were Puerto Ricans granted US citizenship?",
+          "c": [
+            "1898",
+            "1952",
+            "2017",
+            "1917"
+          ],
+          "a": 3,
+          "why": "Puerto Ricans became US citizens in 1917."
+        },
+        {
+          "q": "Which small animal is a national symbol of Puerto Rico?",
+          "c": [
+            "Iguana",
+            "Coquí frog",
+            "Sea turtle",
+            "Parrot fish"
+          ],
+          "a": 1,
+          "why": "The coquí frog and the spindalis bird are Puerto Rico’s symbols."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "south-georgia-and-the-islands",
+      "name": "South Georgia and the South Sandwich Islands",
+      "official": "South Georgia and the South Sandwich Islands",
+      "alt": [
+
+      ],
+      "iso2": "GS",
+      "iso3": "SGS",
+      "kind": "territory",
+      "cont": "South America",
+      "flag": "gs.svg",
+      "flagAlt": "Blue with the UK flag in the upper-left quadrant; the islands' coat of arms is centered on the right half of the flag and has a green shield with a golden lion holding a torch; a fur seal is to the left of the shield and a Macaroni penguin to the right; a reindeer appears above the crest, and below the shield on a scroll is the motto LEO TERRAM PROPRIAM PROTEGAT (Let the Lion Protect its Own Land).",
+      "capitals": [
+
+      ],
+      "languages": "",
+      "currencies": [
+
+      ],
+      "timezones": "",
+      "area": {
+        "total": 3903.0,
+        "year": 2025
+      },
+      "government": "Overseas territory of the United Kingdom, run by a commissioner based in the Falkland Islands",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "",
+      "symbols": "",
+      "capitalNote": "There is no capital or permanent town; the islands are run from the Falkland Islands.",
+      "sovereign": "United Kingdom (also claimed by Argentina)",
+      "summary": {
+        "explorer": "South Georgia and the South Sandwich Islands are cold, icy islands in the South Atlantic Ocean. No one lives there all the time.",
+        "investigator": "The islands lie about 1,000 km east of the Falkland Islands. The United Kingdom runs them, and Argentina also claims them. Scientists now work at the old whaling station of Grytviken.",
+        "researcher": "The UK has run the islands since 1908, except for a short time in 1982 when Argentina occupied them; Argentina still claims them. Explorer Ernest Shackleton stopped at Grytviken in 1914 and later returned in a small boat to arrange the rescue of his stranded crew. He is buried there. In 1993 the UK widened its fishing zone around each island to 200 nautical miles to protect sea life."
+      },
+      "geography": {
+        "terrain": "Rugged mountains rising steeply from the sea; South Georgia is mostly barren with glacier-covered peaks, and the South Sandwich Islands are volcanic.",
+        "highest": [
+          "Mount Paget",
+          2934
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 0,
+        "neighbors": [
+
+        ],
+        "climate": "Changeable and windy, with mostly westerly winds; nearly all precipitation falls as snow.",
+        "water": "The islands are in the South Atlantic Ocean. South Georgia’s north coast has several large bays where ships can anchor.",
+        "resources": "Fish."
+      },
+      "history": {
+        "text": "Grytviken on South Georgia was a whaling station in the 1800s and early 1900s. The UK has administered the islands since 1908, apart from Argentina’s brief occupation in 1982, and Argentina continues to claim them. Ernest Shackleton visited in 1914 on his way to Antarctica and is buried at Grytviken. Today scientists from the British Antarctic Survey work at the station.",
+        "links": [
+
+        ]
+      },
+      "culture": "There are no permanent residents. Scientists from the British Antarctic Survey live and work at Grytviken. The islands are remembered for the explorer Ernest Shackleton.",
+      "nature": "South Georgia is covered by steep, glacier-capped mountains, with Mount Paget reaching 2,934 m. The South Sandwich Islands have active volcanoes and are hard to reach by ship.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "The explorer Ernest Shackleton is buried at Grytviken on South Georgia.",
+        "Almost all precipitation on the islands falls as snow."
+      ],
+      "vocab": [
+        [
+          "Whaling station",
+          "A shore base where whales were brought to be processed."
+        ],
+        [
+          "Glacier",
+          "A huge, slow-moving mass of ice on land."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which famous explorer is buried at Grytviken?",
+          "c": [
+            "James Cook",
+            "Roald Amundsen",
+            "Ernest Shackleton",
+            "Robert Peary"
+          ],
+          "a": 2,
+          "why": "Shackleton died on a later expedition in 1922 and was buried at Grytviken."
+        },
+        {
+          "q": "Besides the United Kingdom, which country claims these islands?",
+          "c": [
+            "Argentina",
+            "Chile",
+            "Brazil",
+            "Norway"
+          ],
+          "a": 0,
+          "why": "The UK runs the islands, and Argentina also claims them."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "saint-helena",
+      "name": "Saint Helena",
+      "official": "Saint Helena, Ascension, and Tristan da Cunha",
+      "alt": [
+        "Saint Helena, Ascension and Tristan da Cunha"
+      ],
+      "iso2": "SH",
+      "iso3": "SHN",
+      "kind": "territory",
+      "cont": "Africa",
+      "flag": "sh.svg",
+      "flagAlt": "Blue with the UK flag in the upper-left quadrant and the Saint Helenian shield centered on the right half of the flag; the upper third of the shield depicts a white plover on a yellow field; under the bird is a rocky coastline and a three-masted sailing ship with sails furled and flying an English flag history: the flag has been in use since 1984, when it was commissioned to mark the 150th anniversary of Saint Helena becoming a Crown Colony.",
+      "capitals": [
+        {
+          "name": "Jamestown",
+          "role": "Capital",
+          "lat": -15.933,
+          "lon": -5.717
+        }
+      ],
+      "cities": [
+        [
+          "Jamestown",
+          1000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English.",
+      "currency": {
+        "name": "Saint Helena Pound",
+        "code": "SHP"
+      },
+      "currencies": [
+        {
+          "name": "Saint Helena Pound",
+          "code": "SHP"
+        }
+      ],
+      "timezones": "One time zone: UTC+0.",
+      "area": {
+        "total": 394.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 7943,
+        "year": 2024
+      },
+      "government": "Parliamentary democracy; overseas territory of the United Kingdom",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "Official birthday of King Charles III, in April or June as set by the governor",
+      "symbols": "Saint Helena plover (wire bird)",
+      "sovereign": "United Kingdom",
+      "summary": {
+        "explorer": "Saint Helena is a far-off island in the South Atlantic Ocean that belongs to the United Kingdom. Napoleon was sent there and died there.",
+        "investigator": "The territory has three parts: Saint Helena, Ascension Island and the Tristan da Cunha islands. All are volcanic islands roughly midway between South America and Africa. Saint Helena is one of the most remote places on earth where people live.",
+        "researcher": "Napoleon Bonaparte lived in exile on Saint Helena from 1815 until his death in 1821. The British guarded Ascension and Tristan da Cunha partly to stop any rescue attempt. Saint Helena got its first airline service in 2017, replacing a mail ship that took five days. Ascension hosts one of four GPS ground antennas, and Gough and Inaccessible Islands are World Heritage Sites."
+      },
+      "geography": {
+        "terrain": "Volcanic islands: rugged Saint Helena with small plateaus, lava-covered Ascension with 44 dormant volcanoes, and cliff-ringed Tristan da Cunha with a central peak.",
+        "highest": [
+          "Queen Mary's Peak on Tristan da Cunha",
+          2060
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 0,
+        "neighbors": [
+
+        ],
+        "climate": "Mild and tropical on Saint Helena and Ascension; cooler and temperate on Tristan da Cunha.",
+        "water": "The islands are spread across the South Atlantic; Ascension lies 1,300 km northwest and Tristan da Cunha 4,300 km southwest of Saint Helena.",
+        "resources": "Fish and lobster."
+      },
+      "history": {
+        "text": "Portuguese sailors found an empty Saint Helena in 1502, and the British stationed troops there in the 1600s. Napoleon was exiled to the island from 1815 to 1821, and Boer prisoners were held there from 1900 to 1903. Ascension became a Royal Navy supply base, a US airfield in World War II and a space tracking station in the 1960s. Tristan da Cunha, named for its Portuguese discoverer in 1506, was garrisoned by the British in 1816.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the language, and most people belong to the Anglican church. Jamestown, the capital, was founded in 1659. The territory uses its own Saint Helena pound.",
+      "nature": "Saint Helena has at least 40 kinds of plants found nowhere else, and Ascension is a nesting ground for sea turtles and sooty terns. Queen Mary’s Peak on Tristan da Cunha, at 2,060 m, is the highest island mountain in the South Atlantic.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "A weekly flight from Johannesburg now reaches Saint Helena in just over six hours; the old mail ship took five days.",
+        "Saint Helena has at least 40 plant species found nowhere else in the world."
+      ],
+      "vocab": [
+        [
+          "Exile",
+          "Being forced to live away from your home country."
+        ],
+        [
+          "Remote",
+          "Far away from other places."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which famous French leader was exiled to Saint Helena?",
+          "c": [
+            "Charlemagne",
+            "Louis XIV",
+            "Napoleon Bonaparte",
+            "Charles de Gaulle"
+          ],
+          "a": 2,
+          "why": "Napoleon lived in exile on Saint Helena from 1815 until he died in 1821."
+        },
+        {
+          "q": "Which bird is the national symbol of Saint Helena?",
+          "c": [
+            "Saint Helena plover (wire bird)",
+            "Bald eagle",
+            "Puffin",
+            "Kiwi"
+          ],
+          "a": 0,
+          "why": "The Saint Helena plover, called the wire bird, is the island’s symbol."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "sint-maarten",
+      "name": "Sint Maarten",
+      "official": "Country of Sint Maarten",
+      "alt": [
+        "Country of Sint Maarten"
+      ],
+      "iso2": "SX",
+      "iso3": "SXM",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "sx.svg",
+      "flagAlt": "Two equal horizontal bands of red (top) and blue, with a white isosceles triangle based on the left side; the national coat of arms is in the center of the triangle, with an orange-bordered blue shield that displays the white courthouse in Philipsburg, as well as yellow sage (the national flower) in the upper left and the silhouette of a Dutch-French friendship monument in the upper right; over the shield is a yellow rising sun and a brown pelican in flight; a yellow scroll below the shield has the motto SEMPER PROGREDIENS (Always Progressing).",
+      "capitals": [
+        {
+          "name": "Philipsburg",
+          "role": "Capital",
+          "lat": 18.017,
+          "lon": -63.033
+        }
+      ],
+      "cities": [
+        [
+          "Philipsburg",
+          1327
+        ]
+      ],
+      "citiesYear": 2011,
+      "languages": "English and Dutch are official; Spanish, Creole and Papiamento are also spoken.",
+      "currency": {
+        "name": "Caribbean Guilder",
+        "code": "XCG"
+      },
+      "currencies": [
+        {
+          "name": "Caribbean Guilder",
+          "code": "XCG"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 34,
+        "land": 34,
+        "year": 2024
+      },
+      "population": {
+        "value": 43923,
+        "year": 2025
+      },
+      "density": {
+        "value": 1275,
+        "year": 2024
+      },
+      "urban": {
+        "value": 100,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a constituent country of the Kingdom of the Netherlands",
+      "independence": "None; part of the Kingdom of the Netherlands",
+      "holiday": "King’s Day, 27 April",
+      "symbols": "Brown pelican and yellow sage flower",
+      "sovereign": "Netherlands (Kingdom of the Netherlands)",
+      "summary": {
+        "explorer": "Sint Maarten is the Dutch southern part of a small Caribbean island. The French part, Saint Martin, is to the north.",
+        "investigator": "Sint Maarten covers about 39% of the island. It is a self-governing country within the Kingdom of the Netherlands. The capital is Philipsburg, and English is the most common language.",
+        "researcher": "The Dutch came to the island in 1631 for its salt, and France and the Netherlands divided it in 1648. Slavery on plantations lasted in the Dutch half until 1863. Sint Maarten became a self-governing country within the Kingdom in 2010. Hurricane Irma damaged or destroyed about 90% of the island’s buildings in 2017."
+      },
+      "geography": {
+        "terrain": "Low, hilly land of volcanic origin.",
+        "highest": [
+          "",
+          250
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 58.9,
+        "neighbors": [
+          "saint-martin"
+        ],
+        "climate": "Tropical and ocean-cooled with moderate temperatures and about 150 cm of rain a year; hurricane season runs July to November.",
+        "water": "The border with Saint Martin crosses Simpson Bay Lagoon, one of the largest inland lagoons in the West Indies.",
+        "resources": "Fish and salt."
+      },
+      "history": {
+        "text": "Columbus claimed the island for Spain in 1493, but the Dutch occupied it in 1631 to harvest salt. In 1648 the French and Dutch divided the island, and the border shifted often over the next 200 years. Slavery in the Dutch half ended in 1863. Sint Maarten joined the Netherlands Antilles in 1954 and became its own country within the Kingdom of the Netherlands in 2010.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is spoken by most people, with Dutch also official. Most people are Christians. Tourism is the main industry, and Philipsburg is the capital.",
+      "nature": "Simpson Bay Lagoon is shared with Saint Martin, and the brown pelican is a national symbol. The highest point is 383 m, near Mount Flagstaff.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Sint Maarten and Saint Martin share the smallest landmass divided between two self-governing states.",
+        "Philipsburg was named after John Philips, a Scottish captain in the Dutch navy."
+      ],
+      "vocab": [
+        [
+          "Border",
+          "The line that separates two countries or regions."
+        ],
+        [
+          "Plantation",
+          "A large farm where one crop is grown, often by many workers."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the capital of Sint Maarten?",
+          "c": [
+            "Marigot",
+            "Philipsburg",
+            "Willemstad",
+            "Gustavia"
+          ],
+          "a": 1,
+          "why": "Philipsburg is the capital."
+        },
+        {
+          "q": "What first brought the Dutch to the island in 1631?",
+          "c": [
+            "Gold",
+            "Sugar",
+            "Oil",
+            "Salt"
+          ],
+          "a": 3,
+          "why": "The Dutch occupied the island to exploit its salt deposits."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "saint-barthelemy",
+      "name": "St-Barthélemy",
+      "official": "Overseas Collectivity of Saint Barthelemy",
+      "alt": [
+        "Saint-Barthélemy",
+        "St. Barts"
+      ],
+      "iso2": "BL",
+      "iso3": "BLM",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "bl.svg",
+      "flagAlt": "The flag of France is used.",
+      "capitals": [
+        {
+          "name": "Gustavia",
+          "role": "Capital",
+          "lat": 17.883,
+          "lon": -62.85
+        }
+      ],
+      "languages": "French (main language) and English.",
+      "currency": {
+        "name": "Euro",
+        "code": "EUR"
+      },
+      "currencies": [
+        {
+          "name": "Euro",
+          "code": "EUR"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 25.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 7079,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Territorial Council); overseas collectivity of France",
+      "independence": "None; an overseas collectivity of France",
+      "holiday": "Fête de la Fédération, 14 July",
+      "symbols": "Pelican",
+      "sovereign": "France",
+      "summary": {
+        "explorer": "Saint Barthélemy is a small, hilly Caribbean island that belongs to France. Its capital is Gustavia.",
+        "investigator": "Saint Barthélemy is ringed by shallow reefs and many beaches. Sweden owned the island for about 100 years, and some Swedish street names remain. Today it is a French overseas collectivity.",
+        "researcher": "Columbus named the island in 1493 for his brother Bartolomeo, and the French settled it in 1648. France sold it to Sweden in 1784, and Sweden made Gustavia a free port. France bought it back in 1877 and took control in 1878. It left Guadeloupe in 2007 to become its own overseas collectivity."
+      },
+      "geography": {
+        "terrain": "Hilly, almost completely surrounded by shallow reefs, with many beaches.",
+        "highest": [
+          "Morne du Vitet",
+          286
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 0,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with almost no change in temperature and two seasons, dry and humid.",
+        "water": "The island lies between the Caribbean Sea and the North Atlantic. A marine reserve protects its coral reefs and seagrass.",
+        "resources": "Few natural resources; beaches support tourism."
+      },
+      "history": {
+        "text": "Columbus named the island in 1493 for his brother Bartolomeo, and French settlers arrived in 1648. In 1784 France sold it to Sweden, which renamed the main town Gustavia after King Gustav III. France repurchased the island in 1877 and placed it under Guadeloupe. In 2007 it became a separate French overseas collectivity.",
+        "links": [
+
+        ]
+      },
+      "culture": "French is the main language, and English is also spoken. Swedish street and town names and a three-crown symbol recall the Swedish era. Luxury tourism and duty-free shopping are the main businesses.",
+      "nature": "A 1,200-hectare marine reserve in five zones protects coral reefs, seagrass and endangered sea creatures. Morne du Vitet, at 286 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Gustavia is named after King Gustav III of Sweden.",
+        "Columbus named the island after his brother Bartolomeo."
+      ],
+      "vocab": [
+        [
+          "Free port",
+          "A port where goods can be traded without import taxes."
+        ],
+        [
+          "Marine reserve",
+          "A protected area of sea where wildlife is kept safe."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which country owned Saint Barthélemy from 1784 to 1878?",
+          "c": [
+            "Spain",
+            "Netherlands",
+            "Denmark",
+            "Sweden"
+          ],
+          "a": 3,
+          "why": "France sold the island to Sweden in 1784 and bought it back later."
+        },
+        {
+          "q": "What is the capital of Saint Barthélemy?",
+          "c": [
+            "Gustavia",
+            "Marigot",
+            "Oranjestad",
+            "Road Town"
+          ],
+          "a": 0,
+          "why": "Gustavia is the capital, named after a Swedish king."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "saint-martin",
+      "name": "St-Martin",
+      "official": "Overseas Collectivity of Saint Martin",
+      "alt": [
+        "Saint-Martin",
+        "Collectivity of Saint Martin"
+      ],
+      "iso2": "MF",
+      "iso3": "MAF",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "mf.svg",
+      "flagAlt": "The flag of France is used.",
+      "capitals": [
+        {
+          "name": "Marigot",
+          "role": "Capital",
+          "lat": 18.067,
+          "lon": -63.083
+        }
+      ],
+      "languages": "French (official), plus English, Dutch, several Creoles, Papiamento and Spanish.",
+      "currency": {
+        "name": "Euro",
+        "code": "EUR"
+      },
+      "currencies": [
+        {
+          "name": "Euro",
+          "code": "EUR"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 50,
+        "land": 50,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 24941,
+        "year": 2025
+      },
+      "density": {
+        "value": 493,
+        "year": 2024
+      },
+      "urban": {
+        "value": 100,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Territorial Council); overseas collectivity of France",
+      "independence": "None; an overseas collectivity of France",
+      "holiday": "Fête de la Fédération, 14 July",
+      "symbols": "Brown pelican",
+      "sovereign": "France",
+      "summary": {
+        "explorer": "Saint Martin is the French northern part of a Caribbean island. The Dutch part, Sint Maarten, is on the south side.",
+        "investigator": "France holds about 61% of the island of Saint Martin. The capital is Marigot. Tourism is the main business.",
+        "researcher": "Columbus claimed the island for Spain in 1493, and the French and Dutch divided it in 1648. Saint Martin left Guadeloupe and became a French overseas collectivity in 2007. Together with Sint Maarten, it forms the smallest landmass shared by two self-governing states. Hurricane Irma damaged or destroyed about 90% of buildings in 2017."
+      },
+      "geography": {
+        "terrain": "The French northern part of a small Caribbean island; Pic du Paradis, at 424 m, is the highest point.",
+        "highest": [
+          "Pic du Paradis",
+          424
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 58.9,
+        "neighbors": [
+          "sint-maarten"
+        ],
+        "climate": "Warm all year, around 27–29 degrees Celsius, with gentle trade winds and brief, heavy showers.",
+        "water": "The French–Dutch border crosses Simpson Bay Lagoon, one of the largest inland lagoons in the West Indies. Hurricanes are possible from July to November.",
+        "resources": "Salt."
+      },
+      "history": {
+        "text": "Columbus claimed the island for Spain in 1493 and named it after Saint Martin of Tours. The Dutch arrived in 1631 for its salt, and in 1648 France and the Netherlands divided the island. Slavery on sugar plantations lasted until 1848 in the French part. Saint Martin voted to leave Guadeloupe in 2003 and became an overseas collectivity in 2007.",
+        "links": [
+
+        ]
+      },
+      "culture": "French is official, but many other languages are heard, including English, Creoles, Dutch and Spanish. Most people are Christians. Tourism, duty-free shopping and yachting drive the economy.",
+      "nature": "Simpson Bay Lagoon is shared with Sint Maarten, and the brown pelican is the national symbol. Hills rise to Pic du Paradis.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Saint Martin and Sint Maarten make up the smallest landmass shared by two self-governing states.",
+        "Marigot comes from a French word for a swampy area or backwater."
+      ],
+      "vocab": [
+        [
+          "Lagoon",
+          "A shallow body of water separated from the sea."
+        ],
+        [
+          "Duty-free",
+          "Without import taxes."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which territory shares the island with Saint Martin?",
+          "c": [
+            "Sint Maarten",
+            "Saint Barthélemy",
+            "Anguilla",
+            "Aruba"
+          ],
+          "a": 0,
+          "why": "The Dutch Sint Maarten occupies the southern part of the island."
+        },
+        {
+          "q": "What is the capital of Saint Martin?",
+          "c": [
+            "Gustavia",
+            "Philipsburg",
+            "Marigot",
+            "Basseterre"
+          ],
+          "a": 2,
+          "why": "Marigot is the capital of the French part."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "saint-pierre-and-miquelon",
+      "name": "Saint Pierre and Miquelon",
+      "official": "Territorial Collectivity of Saint Pierre and Miquelon",
+      "alt": [
+        "Saint-Pierre-et-Miquelon"
+      ],
+      "iso2": "PM",
+      "iso3": "SPM",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "pm.svg",
+      "flagAlt": "A yellow three-masted sailing ship facing the left side rides on a blue background with wavy white lines; a black-over-white wavy line divides the ship from the white wavy lines; on the left side, a vertical band is divided into three heraldic arms: the top (called ikkurina ) is red with a green diagonal cross extending to the corners and overlaid with a white cross, the middle is white with an ermine pattern, and the bottom is red with two yellow lions outlined in black.",
+      "capitals": [
+        {
+          "name": "Saint-Pierre",
+          "role": "Capital",
+          "lat": 46.767,
+          "lon": -56.183
+        }
+      ],
+      "cities": [
+        [
+          "Saint-pierre",
+          6000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "French (official).",
+      "currency": {
+        "name": "Euro",
+        "code": "EUR"
+      },
+      "currencies": [
+        {
+          "name": "Euro",
+          "code": "EUR"
+        }
+      ],
+      "timezones": "One time zone: UTC−3, with daylight saving time.",
+      "area": {
+        "total": 242.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 5070,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Territorial Council); overseas collectivity of France",
+      "independence": "None; an overseas collectivity of France (under French control since 1763)",
+      "holiday": "Fête de la Fédération, 14 July",
+      "symbols": "16th-century sailing ship",
+      "sovereign": "France",
+      "summary": {
+        "explorer": "Saint Pierre and Miquelon are small, rocky islands near Canada that belong to France. People there speak French.",
+        "investigator": "The islands lie south of Newfoundland in the North Atlantic. They are the last piece of France’s once huge lands in North America. Fishing is the main work.",
+        "researcher": "French settlers first arrived in the early 1600s, and the islands have been under French control since 1763. They became an overseas collectivity in 2003. The weather is cold, wet and foggy, and fog can be dangerous for ships. The islands are part of the northern Appalachians, like Newfoundland."
+      },
+      "geography": {
+        "terrain": "Mostly bare rock with little vegetation.",
+        "highest": [
+          "Morne de la Grande Montagne",
+          240
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 120,
+        "neighbors": [
+
+        ],
+        "climate": "Cold and wet, with much mist and fog; spring and autumn are often windy.",
+        "water": "The islands sit in the North Atlantic south of Newfoundland. Year-round fog can be a hazard for ships.",
+        "resources": "Fish and deep-water ports."
+      },
+      "history": {
+        "text": "French settlers came to the islands in the early 1600s. They are all that remains of France’s once vast possessions in North America. France has controlled them since 1763. In 2003 they became an overseas collectivity of France.",
+        "links": [
+
+        ]
+      },
+      "culture": "French is the official language, and nearly everyone is Roman Catholic. The capital is Saint-Pierre. The islands celebrate France’s national day on 14 July.",
+      "nature": "The islands are rocky and barren, with scanty plants. Morne de la Grande Montagne, at 240 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "These islands are France’s last territory in North America.",
+        "A 16th-century sailing ship is the islands’ symbol."
+      ],
+      "vocab": [
+        [
+          "Collectivity",
+          "A type of French overseas territory with its own local government."
+        ],
+        [
+          "Fog",
+          "A cloud that forms close to the ground or sea."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Saint Pierre and Miquelon lie south of which Canadian island?",
+          "c": [
+            "Newfoundland",
+            "Vancouver Island",
+            "Baffin Island",
+            "Prince Edward Island"
+          ],
+          "a": 0,
+          "why": "The islands are south of Newfoundland."
+        },
+        {
+          "q": "What language is official in Saint Pierre and Miquelon?",
+          "c": [
+            "English",
+            "Spanish",
+            "French",
+            "Dutch"
+          ],
+          "a": 2,
+          "why": "French is the official language."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "turks-and-caicos-islands",
+      "name": "Turks and Caicos Islands",
+      "official": "Turks and Caicos Islands",
+      "alt": [
+
+      ],
+      "iso2": "TC",
+      "iso3": "TCA",
+      "kind": "territory",
+      "cont": "North America",
+      "flag": "tc.svg",
+      "flagAlt": "Blue with the UK flag in the upper-left quadrant and the colonial shield centered on the right half of the flag; the shield is yellow and displays a conch shell, a spiny lobster, and Turk's cap cactus.",
+      "capitals": [
+        {
+          "name": "Grand Turk",
+          "role": "Capital",
+          "lat": 21.467,
+          "lon": -71.133
+        }
+      ],
+      "cities": [
+        [
+          "Grand Turk",
+          5000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official).",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC−5, with daylight saving time.",
+      "area": {
+        "total": 948,
+        "land": 948,
+        "year": 2024
+      },
+      "population": {
+        "value": 46855,
+        "year": 2025
+      },
+      "density": {
+        "value": 49.1,
+        "year": 2024
+      },
+      "urban": {
+        "value": 94.4,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy; overseas territory of the United Kingdom",
+      "independence": "None; an overseas territory of the UK",
+      "holiday": "",
+      "symbols": "Conch shell and Turk’s cap cactus",
+      "sovereign": "United Kingdom",
+      "summary": {
+        "explorer": "The Turks and Caicos Islands are two groups of low islands in the Atlantic Ocean. They belong to the United Kingdom.",
+        "investigator": "The islands lie southeast of The Bahamas and north of Haiti. They do not touch the Caribbean Sea, but they are often counted as Caribbean. The capital is Grand Turk (Cockburn Town).",
+        "researcher": "The islands were part of Britain’s Jamaican colony until 1962, then became a separate colony. The governor of The Bahamas oversaw them from 1965 to 1973. Independence was planned for 1982, but the plan was reversed. Eight large islands and many smaller cays make up the territory."
+      },
+      "geography": {
+        "terrain": "Low, flat limestone with large marshes and mangrove swamps.",
+        "highest": [
+          "Blue Hill on Providenciales and Flamingo Hill on East Caicos",
+          48
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 389,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and ocean-cooled, sunny and fairly dry.",
+        "water": "The islands sit in the North Atlantic Ocean and have 389 km of coastline. Hurricanes are frequent.",
+        "resources": "Spiny lobster and conch."
+      },
+      "history": {
+        "text": "The Turks and Caicos Islands were part of the British colony of Jamaica until Jamaica became independent in 1962. The governor of The Bahamas then oversaw them until 1973, when they got their own governor. Independence was agreed for 1982 but later dropped. Hurricane Maria damaged Grand Turk in 2017.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the official language, and most people are Protestant Christians. Only a few of the islands have people. Tourism is the leading industry.",
+      "nature": "Marshes and mangrove swamps cover large areas, and the islands are known for their variety of wildlife. The highest points are only 48 m.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "The Turks and Caicos do not border the Caribbean Sea, yet they are often called Caribbean.",
+        "The conch shell and the Turk’s cap cactus are national symbols."
+      ],
+      "vocab": [
+        [
+          "Mangrove",
+          "A tree that grows in salty coastal water on tall roots."
+        ],
+        [
+          "Conch",
+          "A large sea snail with a spiral shell."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which sea creature is both a natural resource and a symbol of the Turks and Caicos?",
+          "c": [
+            "Octopus",
+            "Shark",
+            "Conch",
+            "Jellyfish"
+          ],
+          "a": 2,
+          "why": "Conch is a key resource, and the conch shell is a national symbol."
+        },
+        {
+          "q": "The Turks and Caicos Islands lie southeast of which country?",
+          "c": [
+            "Mexico",
+            "The Bahamas",
+            "Brazil",
+            "Panama"
+          ],
+          "a": 1,
+          "why": "They are southeast of The Bahamas and north of Haiti."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "western-sahara",
+      "name": "Western Sahara",
+      "official": "Western Sahara",
+      "alt": [
+        "Sahrawi Arab Democratic Republic (name used by the Polisario Front)"
+      ],
+      "iso2": "EH",
+      "iso3": "SAH",
+      "kind": "territory",
+      "cont": "Africa",
+      "flag": "eh.svg",
+      "flagAlt": "",
+      "capitals": [
+
+      ],
+      "cities": [
+        [
+          "Laayoune",
+          232000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Standard Arabic, Hassaniya Arabic, Moroccan Arabic, Berber, Spanish and French.",
+      "currency": {
+        "name": "Moroccan Dirham",
+        "code": "MAD"
+      },
+      "currencies": [
+        {
+          "name": "Moroccan Dirham",
+          "code": "MAD"
+        }
+      ],
+      "timezones": "One time zone: UTC+0, with daylight saving time.",
+      "area": {
+        "total": 266000.0,
+        "year": 2025
+      },
+      "government": "Status unresolved; the territory is contested by Morocco and the Polisario Front",
+      "independence": "None; the territory’s status is unresolved",
+      "holiday": "",
+      "symbols": "",
+      "capitalNote": "The territory’s status is unresolved, and there is no agreed capital; Laayoune is the largest city.",
+      "sovereign": "Disputed: administered mostly by Morocco and claimed by the Polisario Front (Sahrawi Arab Democratic Republic)",
+      "summary": {
+        "explorer": "Western Sahara is a desert land on the northwest coast of Africa. Who should govern it is disputed.",
+        "investigator": "Western Sahara borders Morocco, Algeria and Mauritania. After Spain left in 1976, Morocco and the Polisario Front both claimed it. Morocco controls about three-quarters of the land west of a long sand wall, called a berm.",
+        "researcher": "Western Sahara is a non-self-governing territory, and its legal status has never been settled. A war between Morocco and the Polisario Front ended in a 1991 cease-fire watched by the UN. A planned vote on independence or joining Morocco never took place because the sides could not agree on who could vote. The UN restarted talks among Morocco, the Polisario Front, Algeria and Mauritania in 2018."
+      },
+      "geography": {
+        "terrain": "Mostly low, flat desert of rock and sand, rising to small mountains in the south and northeast.",
+        "highest": [
+          "unnamed elevation",
+          805
+        ],
+        "lowest": [
+          "Sebjet Tah",
+          -55
+        ],
+        "coastKm": 1110,
+        "neighbors": [
+          "algeria",
+          "mauritania",
+          "morocco"
+        ],
+        "climate": "Hot, dry desert where rain is rare; cold offshore currents bring fog and heavy dew.",
+        "water": "Western Sahara has 1,110 km of Atlantic coastline, and the waters offshore are rich fishing grounds.",
+        "resources": "Phosphates and iron ore."
+      },
+      "history": {
+        "text": "Western Sahara was a Spanish colony called Spanish Sahara until Spain withdrew in 1976. Morocco took the northern two-thirds, and after Mauritania gave up its part in 1979, Morocco claimed the rest. The Polisario Front, which seeks independence, fought Morocco until a UN cease-fire in 1991. A promised referendum has not been held, and the territory’s status remains disputed.",
+        "links": [
+
+        ]
+      },
+      "culture": "People speak several forms of Arabic, plus Berber, Spanish and French, and most are Muslim. The native people are called Sahrawi. Laayoune is the largest city.",
+      "nature": "Most of the land is flat desert, and the lowest point, Sebjet Tah, is 55 m below sea level. Fog from the cold ocean currents brings moisture to the coast.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "A sand berm about 1,600 km long runs the length of the territory.",
+        "The coastal waters of Western Sahara are especially rich in fish."
+      ],
+      "vocab": [
+        [
+          "Berm",
+          "A long raised bank of earth or sand."
+        ],
+        [
+          "Cease-fire",
+          "An agreement to stop fighting."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which European country withdrew from Western Sahara in 1976?",
+          "c": [
+            "France",
+            "Portugal",
+            "Spain",
+            "Italy"
+          ],
+          "a": 2,
+          "why": "Western Sahara was the Spanish colony of Spanish Sahara until 1976."
+        },
+        {
+          "q": "What kind of land covers most of Western Sahara?",
+          "c": [
+            "Rainforest",
+            "Grassland",
+            "Tundra",
+            "Desert"
+          ],
+          "a": 3,
+          "why": "Western Sahara is mostly low, flat desert."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "wallis-and-futuna",
+      "name": "Wallis and Futuna",
+      "official": "Territory of the Wallis and Futuna Islands",
+      "alt": [
+        "Wallis-et-Futuna"
+      ],
+      "iso2": "WF",
+      "iso3": "WLF",
+      "kind": "territory",
+      "cont": "Oceania",
+      "flag": "wf.svg",
+      "flagAlt": "Unofficial local flag has a red field with four white isosceles triangles in the middle; the apexes of the triangles are oriented inward and at right angles to each other; a small flag of France, outlined in white on two sides, is in the upper-left corner.",
+      "capitals": [
+        {
+          "name": "Mata-Utu",
+          "role": "Capital",
+          "lat": -13.95,
+          "lon": -171.933
+        }
+      ],
+      "cities": [
+        [
+          "Mata-utu",
+          1000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Wallisian and Futunian are most common; French is official.",
+      "currency": {
+        "name": "CFP Franc",
+        "code": "XPF"
+      },
+      "currencies": [
+        {
+          "name": "CFP Franc",
+          "code": "XPF"
+        }
+      ],
+      "timezones": "One time zone: UTC+12.",
+      "area": {
+        "total": 142.0,
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 15998,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy (Territorial Assembly); overseas collectivity of France",
+      "independence": "None; an overseas collectivity of France",
+      "holiday": "Fête de la Fédération, 14 July",
+      "symbols": "Red Saint Andrew’s cross on a white square on a red field",
+      "sovereign": "France",
+      "summary": {
+        "explorer": "Wallis and Futuna are small Pacific islands between Fiji and Samoa. They belong to France.",
+        "investigator": "The territory has two island groups with low hills and fringing reefs. Most people speak Wallisian or Futunian. The capital is Mata-Utu on Wallis.",
+        "researcher": "Settlers arrived around 800 B.C., and Tongan and Samoan ways shaped the local chiefdoms. French Catholic missionaries settled in 1837, and the islands became a French protectorate. In 1959 islanders voted to separate from New Caledonia, and in 2003 Wallis and Futuna became a French overseas collectivity. Three traditional kings still have a role."
+      },
+      "geography": {
+        "terrain": "Volcanic islands with low hills.",
+        "highest": [
+          "Mont Singavi",
+          522
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 129,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with a hot rainy season (November to April) and a cooler dry season; about 250–300 cm of rain a year.",
+        "water": "Both island groups have fringing reefs, and Wallis has several crater lakes.",
+        "resources": "Very few natural resources."
+      },
+      "history": {
+        "text": "The first settlers came around 800 B.C. Tongans invaded Wallis around 1500, and Samoans settled Futuna in the 1600s. French Catholic missionaries arrived in 1837, and local kings agreed to French protection in 1842 and 1888. The islands split from New Caledonia after a 1959 vote and became a French overseas collectivity in 2003.",
+        "links": [
+
+        ]
+      },
+      "culture": "Most people speak Wallisian or Futunian, and nearly everyone is Roman Catholic. Many Wallisians and Futunans also live in New Caledonia. Farming and fishing are common ways of life.",
+      "nature": "Wallis has striking crater lakes, and reefs surround both island groups. Mont Singavi on Futuna, at 522 m, is the highest point.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "The territory has three traditional kings who signed agreements with France.",
+        "Wallis and Futuna was the only French colony to side with the Vichy regime in World War II, until 1942."
+      ],
+      "vocab": [
+        [
+          "Protectorate",
+          "A place protected and partly controlled by a stronger country."
+        ],
+        [
+          "Crater lake",
+          "A lake that fills the bowl at the top of a volcano."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which country governs Wallis and Futuna?",
+          "c": [
+            "New Zealand",
+            "Australia",
+            "United States",
+            "France"
+          ],
+          "a": 3,
+          "why": "Wallis and Futuna is an overseas collectivity of France."
+        },
+        {
+          "q": "What special lakes are found on Wallis?",
+          "c": [
+            "Salt lakes",
+            "Crater lakes",
+            "Glacier lakes",
+            "Oxbow lakes"
+          ],
+          "a": 1,
+          "why": "Wallis has several prominent crater lakes."
+        }
+      ],
+      "sources": [
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
+}

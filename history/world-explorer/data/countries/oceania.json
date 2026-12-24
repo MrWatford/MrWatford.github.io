@@ -1,0 +1,2241 @@
+{
+  "version": 1,
+  "continent": "oceania",
+  "checked": "2026-12-21",
+  "scope": "Profiles written from the CIA World Factbook (final edition), World Bank, ISO 4217 and UNESCO data. Numbers carry their own year.",
+  "countries": [
+    {
+      "id": "australia",
+      "name": "Australia",
+      "official": "Commonwealth of Australia",
+      "alt": [
+        "Commonwealth of Australia"
+      ],
+      "iso2": "AU",
+      "iso3": "AUS",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "au.svg",
+      "flagAlt": "Blue, with the UK flag in the upper-left quadrant and a large seven-pointed star in the lower-left quadrant; on the right half is a representation of the Southern Cross constellation in white, with one small five-pointed star and four larger seven-pointed stars.",
+      "capitals": [
+        {
+          "name": "Canberra",
+          "role": "Capital",
+          "lat": -35.267,
+          "lon": 149.133
+        }
+      ],
+      "cities": [
+        [
+          "Melbourne",
+          5235000
+        ],
+        [
+          "Sydney",
+          5121000
+        ],
+        [
+          "Brisbane",
+          2505000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "English is the main language; Mandarin, Arabic, Vietnamese and Cantonese are also spoken.",
+      "currency": {
+        "name": "Australian Dollar",
+        "code": "AUD"
+      },
+      "currencies": [
+        {
+          "name": "Australian Dollar",
+          "code": "AUD"
+        }
+      ],
+      "timezones": "Six time zones, including Lord Howe Island (UTC+11); daylight saving time runs from October to April.",
+      "area": {
+        "total": 7741220,
+        "land": 7688287,
+        "year": 2024
+      },
+      "population": {
+        "value": 27611026,
+        "year": 2025
+      },
+      "density": {
+        "value": 3.5,
+        "year": 2024
+      },
+      "urban": {
+        "value": 87.7,
+        "year": 2025
+      },
+      "government": "Federal parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "1 January 1901, when the British colonies federated",
+      "holiday": "Australia Day, 26 January; ANZAC Day, 25 April",
+      "symbols": "The Commonwealth Star, golden wattle tree, kangaroo and emu",
+      "summary": {
+        "explorer": "Australia is both a country and a continent, between the Indian Ocean and the South Pacific Ocean. It is known for kangaroos, deserts and the Great Barrier Reef.",
+        "investigator": "Australia is the world's smallest continent but the sixth-largest country. Much of it is a low, dry plateau with deserts, while the southeast has a fertile plain. Most people live in cities such as Melbourne, Sydney and Brisbane.",
+        "researcher": "Aboriginal Australians have lived on the continent since long ago and passed down rich oral histories. Britain founded New South Wales as a penal colony in 1788 and sent more than 150,000 convicts before ending the practice in 1868. Six colonies joined in 1901 to form the Commonwealth of Australia. It is the driest inhabited continent, has no glaciers, and holds about 10% of the world's biodiversity."
+      },
+      "geography": {
+        "terrain": "Mostly a low plateau with deserts and a fertile plain in the southeast; the Great Dividing Range runs along the east.",
+        "highest": [
+          "Mount Kosciuszko",
+          2228
+        ],
+        "lowest": [
+          "Lake Eyre",
+          -15
+        ],
+        "coastKm": 25760,
+        "neighbors": [
+
+        ],
+        "climate": "Mostly dry to semi-dry, temperate in the south and east, and tropical in the north.",
+        "water": "The River Murray (2,508 km) and Darling River (1,545 km) are the longest rivers. Lake Eyre, a salt lake, is the lowest point at -15 m.",
+        "resources": "Coal, iron ore, gold, lithium, uranium, opals, natural gas and many other minerals."
+      },
+      "history": {
+        "text": "Aboriginal Australians built hunter-gatherer societies and passed down oral histories. Dutch navigators landed in 1606, and in 1770 James Cook claimed the east coast for Great Britain. Britain set up penal colonies, starting with New South Wales in 1788, and settlement, disease and later policies, including the forced removal of Aboriginal children from their parents, did great harm to Aboriginal communities. Gold rushes from the 1850s drew many immigrants, and the colonies federated in 1901. By the 1970s, rules that kept out most non-White immigrants had been removed.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the most common language, and many Australians also speak Mandarin, Arabic, Vietnamese or Cantonese. Melbourne and Sydney are the largest cities, and Canberra is the capital. World Heritage sites include the Sydney Opera House, Kakadu National Park and Uluru-Kata Tjuta National Park.",
+      "nature": "Australia holds about 10% of the world's biodiversity, and many of its plants and animals live nowhere else. Its habitats include the Great Barrier Reef, rainforests and deserts, and the kangaroo and emu are national symbols.",
+      "heritage": [
+        "Great Barrier Reef",
+        "Uluru-Kata Tjuta National Park",
+        "Kakadu National Park",
+        "Sydney Opera House",
+        "Australian Convict Sites"
+      ],
+      "curiosities": [
+        "Australia is the only continent without glaciers.",
+        "Perth has a steady sea breeze nicknamed the \"Fremantle Doctor,\" one of the most consistent winds in the world.",
+        "Australia is the largest country with no land borders."
+      ],
+      "vocab": [
+        [
+          "Penal colony",
+          "A faraway settlement where prisoners were sent to live and work."
+        ],
+        [
+          "Federation",
+          "A union of states that share one national government."
+        ],
+        [
+          "Biodiversity",
+          "The variety of living things in a place."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the capital of Australia?",
+          "c": [
+            "Sydney",
+            "Melbourne",
+            "Canberra",
+            "Perth"
+          ],
+          "a": 2,
+          "why": "Canberra is the capital, even though Melbourne and Sydney are larger."
+        },
+        {
+          "q": "In what year did Australia's colonies federate?",
+          "c": [
+            "1788",
+            "1901",
+            "1942",
+            "1970"
+          ],
+          "a": 1,
+          "why": "The colonies joined to form the Commonwealth of Australia on 1 January 1901."
+        },
+        {
+          "q": "Which is Australia's longest river?",
+          "c": [
+            "Darling River",
+            "Lachlan River",
+            "Cooper Creek",
+            "River Murray"
+          ],
+          "a": 3,
+          "why": "The River Murray is 2,508 km long."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "fiji",
+      "name": "Fiji",
+      "official": "Republic of Fiji",
+      "alt": [
+        "Republic of Fiji"
+      ],
+      "iso2": "FJ",
+      "iso3": "FJI",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "fj.svg",
+      "flagAlt": "Light blue with the UK flag in the upper-left quadrant and the Fijian shield centered on the right half of the flag; the shield shows a yellow lion holding a coconut above a white field quartered by the cross of Saint George; the four quarters depict sugarcane, a palm tree, a banana bunch, and a white dove.",
+      "capitals": [
+        {
+          "name": "Suva",
+          "role": "Capital",
+          "lat": -18.133,
+          "lon": 178.417
+        }
+      ],
+      "cities": [
+        [
+          "Suva",
+          178000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English, iTaukei and Fiji Hindi are all official.",
+      "currency": {
+        "name": "Fiji Dollar",
+        "code": "FJD"
+      },
+      "currencies": [
+        {
+          "name": "Fiji Dollar",
+          "code": "FJD"
+        }
+      ],
+      "timezones": "One time zone: UTC+12.",
+      "area": {
+        "total": 18333,
+        "land": 18333,
+        "year": 2024
+      },
+      "population": {
+        "value": 933154,
+        "year": 2025
+      },
+      "density": {
+        "value": 50.7,
+        "year": 2024
+      },
+      "urban": {
+        "value": 59.5,
+        "year": 2025
+      },
+      "government": "Parliamentary republic",
+      "independence": "10 October 1970, from the UK",
+      "holiday": "Fiji (Independence) Day, 10 October",
+      "symbols": "The Fijian canoe",
+      "summary": {
+        "explorer": "Fiji is a group of 332 islands in the South Pacific Ocean. About 110 of them have people living on them.",
+        "investigator": "Most of Fiji's islands are mountains of volcanic origin. Its people include iTaukei (Indigenous Fijians) and Indo-Fijians, and the country has three official languages. The capital, Suva, is on the island of Viti Levu.",
+        "researcher": "Fiji's culture mixes Melanesian and Polynesian traditions. In 1874 Seru Epenisa Cakobau handed Fiji to the UK, and British rulers brought in more than 60,000 laborers from India, most of whom stayed. Fiji became independent in 1970, but its politics later saw several coups. Levuka Historical Port Town is on the UNESCO World Heritage list."
+      },
+      "geography": {
+        "terrain": "Mostly mountains of volcanic origin.",
+        "highest": [
+          "Tomanivi",
+          1324
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 1129,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical marine, with only small changes in temperature through the year.",
+        "water": "Fiji has 332 islands and more than 500 islets in the South Pacific Ocean, with 1,129 km of coastline.",
+        "resources": "Timber, fish, gold, copper, possible offshore oil and hydropower."
+      },
+      "history": {
+        "text": "Austronesians settled Fiji around 1000 B.C., and Melanesians arrived in waves starting around the first century A.D. By about 900, much of Fiji was under the influence of the Tu’i Tongan Empire. Cakobau united many groups and formed the Kingdom of Fiji in 1871, then ceded it to the UK in 1874. Fiji gained independence in 1970, and after coups in 1987, 2000 and 2006, elections in 2022 made Sitiveni Rabuka prime minister.",
+        "links": [
+
+        ]
+      },
+      "culture": "English, iTaukei and Fiji Hindi are official, reflecting Fiji's iTaukei and Indo-Fijian communities. Most people are Christians, and many others are Hindu or Muslim. Suva is the capital and main city.",
+      "nature": "Fiji's volcanic islands are mostly mountainous, and Tomanivi, at 1,324 m, is the highest point. Cyclones can strike from November to January.",
+      "heritage": [
+        "Levuka Historical Port Town"
+      ],
+      "curiosities": [
+        "Fiji has 332 islands and more than 500 small islets.",
+        "Suva's name means \"little hill\" in the Fijian language.",
+        "More than 60,000 people from India came to Fiji as laborers, and most chose to stay."
+      ],
+      "vocab": [
+        [
+          "iTaukei",
+          "The Indigenous people of Fiji, and their language."
+        ],
+        [
+          "Indentured laborer",
+          "A worker who agrees to work for a set number of years, often far from home."
+        ],
+        [
+          "Coup",
+          "A sudden, illegal takeover of a government."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "On which island is Fiji's capital, Suva?",
+          "c": [
+            "Viti Levu",
+            "Efate",
+            "Upolu",
+            "Guadalcanal"
+          ],
+          "a": 0,
+          "why": "Suva is on Viti Levu."
+        },
+        {
+          "q": "Who ceded Fiji to the UK in 1874?",
+          "c": [
+            "George Tupou I",
+            "Roi Mata",
+            "Malietoa Laupepa",
+            "Seru Epenisa Cakobau"
+          ],
+          "a": 3,
+          "why": "Cakobau handed Fiji to the UK, fearing a hostile takeover as the kingdom's economy faltered."
+        },
+        {
+          "q": "Which of these is one of Fiji's official languages?",
+          "c": [
+            "French",
+            "Fiji Hindi",
+            "Spanish",
+            "Tok Pisin"
+          ],
+          "a": 1,
+          "why": "Fiji's official languages are English, iTaukei and Fiji Hindi."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "kiribati",
+      "name": "Kiribati",
+      "official": "Republic of Kiribati",
+      "alt": [
+        "Republic of Kiribati"
+      ],
+      "iso2": "KI",
+      "iso3": "KIR",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "ki.svg",
+      "flagAlt": "The upper half is red with a yellow frigatebird flying over a yellow rising sun, and the lower half is blue with three wavy horizontal white stripes to represent the Pacific Ocean.",
+      "capitals": [
+        {
+          "name": "Tarawa",
+          "role": "Capital",
+          "lat": 1.35,
+          "lon": 173.033
+        }
+      ],
+      "cities": [
+        [
+          "Tarawa",
+          64000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Gilbertese and English (official).",
+      "currency": {
+        "name": "Australian Dollar",
+        "code": "AUD"
+      },
+      "currencies": [
+        {
+          "name": "Australian Dollar",
+          "code": "AUD"
+        }
+      ],
+      "timezones": "Three time zones: UTC+12 (Gilbert Islands), UTC+13 (Phoenix Islands) and UTC+14 (Line Islands).",
+      "area": {
+        "total": 811,
+        "land": 811,
+        "year": 2024
+      },
+      "population": {
+        "value": 136488,
+        "year": 2025
+      },
+      "density": {
+        "value": 165.9,
+        "year": 2024
+      },
+      "urban": {
+        "value": 63.4,
+        "year": 2025
+      },
+      "government": "Presidential republic",
+      "independence": "12 July 1979, from the UK",
+      "holiday": "Independence Day, 12 July",
+      "symbols": "Frigatebird",
+      "summary": {
+        "explorer": "Kiribati is a country of 33 islands spread across the Pacific Ocean. It is the only country in all four hemispheres: north, south, east and west.",
+        "investigator": "Kiribati has three island groups: the Gilbert, Phoenix and Line Islands. Most of its islands are low coral atolls, only about 2 m above the sea on average. Its name is the Gilbertese way of spelling \"Gilberts.\"",
+        "researcher": "Kiribati straddles the equator, and its capital, Tarawa, lies about halfway between Hawaii and Australia. The Gilbert Islands blended Micronesian, Polynesian and Melanesian traditions, while the Phoenix and Line Islands were empty when Europeans arrived. Because rising seas could threaten its low islands, Kiribati bought land in Fiji in 2012 for possible future resettlement. Banaba is one of the three great phosphate rock islands of the Pacific."
+      },
+      "geography": {
+        "terrain": "Mostly low coral atolls ringed by wide reefs; the highest point is 81 m on Banaba.",
+        "highest": [
+          "unnamed elevation on Banaba",
+          81
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 1143,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and marine, hot and humid, cooled by trade winds.",
+        "water": "Its 32 atolls and one raised coral island are scattered across the Pacific Ocean on both sides of the equator.",
+        "resources": "Phosphate (no longer mined since 1979), coconuts (copra) and fish."
+      },
+      "history": {
+        "text": "Austronesian voyagers reached the Gilbert Islands as early as 3000 B.C., and Micronesians settled them widely around A.D. 200. Later arrivals from Samoa, Tonga and Fiji added Polynesian and Melanesian ways. The UK made the Gilbert and Ellice Islands a protectorate in 1892 and a colony in 1916. Japanese forces occupied the islands in World War II until US landings drove them out. The Gilberts became independent as Kiribati in 1979.",
+        "links": [
+
+        ]
+      },
+      "culture": "People speak Gilbertese and English, and most are Roman Catholic or Protestant. Gilbertese culture blends Micronesian, Polynesian and Melanesian traditions. Tarawa is the capital, and the Phoenix Islands Protected Area is a UNESCO World Heritage site.",
+      "nature": "Kiribati's coral atolls sit among wide reefs and lagoons in the open Pacific. The Phoenix Islands Protected Area guards a remote island group, and the frigatebird is a national symbol.",
+      "heritage": [
+        "Phoenix Islands Protected Area"
+      ],
+      "curiosities": [
+        "Kiribati is the only country that lies in all four hemispheres.",
+        "Kiribati has three time zones, and the Line Islands are at UTC+14.",
+        "People live on only 21 of Kiribati's 33 islands."
+      ],
+      "vocab": [
+        [
+          "Hemisphere",
+          "Half of the earth, divided by the equator or by a line running from pole to pole."
+        ],
+        [
+          "Equator",
+          "An imaginary line around the middle of the earth."
+        ],
+        [
+          "Copra",
+          "Dried coconut meat."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What makes Kiribati unique among the world's countries?",
+          "c": [
+            "It has the tallest mountain",
+            "It is the coldest country",
+            "It has no coastline",
+            "It lies in all four hemispheres"
+          ],
+          "a": 3,
+          "why": "Kiribati is the only country in the northern, southern, eastern and western hemispheres."
+        },
+        {
+          "q": "What are Kiribati's three island groups?",
+          "c": [
+            "Marshall, Caroline and Mariana",
+            "Ratak, Ralik and Yap",
+            "Gilbert, Phoenix and Line",
+            "Society, Cook and Austral"
+          ],
+          "a": 2,
+          "why": "Kiribati is made up of the Gilbert, Phoenix and Line Islands."
+        },
+        {
+          "q": "Where did Kiribati buy land in 2012 for possible future resettlement?",
+          "c": [
+            "Fiji",
+            "Japan",
+            "Chile",
+            "Hawaii"
+          ],
+          "a": 0,
+          "why": "Kiribati bought a 22 sq km plot in Fiji because of concerns about rising seas."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "marshall-islands",
+      "name": "Marshall Islands",
+      "official": "Republic of the Marshall Islands",
+      "alt": [
+        "Republic of the Marshall Islands"
+      ],
+      "iso2": "MH",
+      "iso3": "MHL",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "mh.svg",
+      "flagAlt": "Blue with an orange stripe and a white stripe radiating from the lower-left corner to the upper-right corner; a white star with four large rays and 20 small rays appears on the left side above the two stripes.",
+      "capitals": [
+        {
+          "name": "Majuro",
+          "role": "Capital",
+          "lat": 7.1,
+          "lon": 171.383
+        }
+      ],
+      "cities": [
+        [
+          "Majuro",
+          31000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Marshallese (official) is spoken by nearly everyone.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC+12.",
+      "area": {
+        "total": 181,
+        "land": 181,
+        "year": 2024
+      },
+      "population": {
+        "value": 36282,
+        "year": 2025
+      },
+      "density": {
+        "value": 207.4,
+        "year": 2024
+      },
+      "urban": {
+        "value": 79.1,
+        "year": 2025
+      },
+      "government": "Mixed presidential-parliamentary system in free association with the US",
+      "independence": "21 October 1986, from the US-administered UN trusteeship",
+      "holiday": "Constitution Day, 1 May",
+      "symbols": "A star with 24 rays",
+      "summary": {
+        "explorer": "The Marshall Islands are low coral islands in the North Pacific Ocean. The capital is Majuro.",
+        "investigator": "The country is made of 29 atolls and five islands in two chains, called Ratak (Sunrise) and Ralik (Sunset). Most of the land is only a few meters above the sea. Long ago, Marshallese sailors used stick charts to find their way between atolls.",
+        "researcher": "The Marshall Islands lie about halfway between Hawaii and Australia and include about 1,225 islands and islets. Kwajalein Atoll surrounds the largest lagoon in the world. From 1946 to 1958 the United States carried out 67 nuclear tests here, and Bikini and Rongelap are still mostly empty of people. The country became independent in 1986 and uses the US dollar."
+      },
+      "geography": {
+        "terrain": "Low islands of coral limestone and sand; the average height is just 2 m.",
+        "highest": [
+          "East-central Airik Island, Maloelap Atoll",
+          14
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 370.4,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, hot and humid, with a wet season from May to November.",
+        "water": "The atolls circle lagoons in the North Pacific Ocean, and Kwajalein's lagoon is the largest in the world.",
+        "resources": "Coconut products, sea products and deep-seabed minerals."
+      },
+      "history": {
+        "text": "People settled the atolls in the first millennium B.C. and became expert navigators. Society was led by two paramount chiefs, one for each island chain. Spain claimed the islands in 1592, Germany bought them in 1884, and Japan seized them in 1914. After heavy fighting in World War II, the US governed the islands and carried out nuclear tests on Bikini and Enewetak, moving the people who lived there. The Marshall Islands wrote its own constitution in 1979 under President Amata Kabua and became independent in 1986.",
+        "links": [
+
+        ]
+      },
+      "culture": "Nearly everyone speaks Marshallese, and most people are Protestant. Majuro is the capital and largest settlement, and Ebeye is one of the most crowded places in the Pacific. Bikini Atoll Nuclear Test Site is a UNESCO World Heritage site.",
+      "nature": "The country is a scattering of coral atolls and lagoons across the ocean. Its highest point is only 14 m above sea level.",
+      "heritage": [
+        "Bikini Atoll Nuclear Test Site"
+      ],
+      "curiosities": [
+        "The highest point in the whole country is just 14 m above sea level.",
+        "Majuro means \"two openings\" or \"two eyes,\" naming the two main passages into its lagoon.",
+        "In 2016, Hilda Heine became the first woman elected president of the Marshall Islands."
+      ],
+      "vocab": [
+        [
+          "Stick chart",
+          "A navigation map made from sticks that early Marshallese sailors used to find islands."
+        ],
+        [
+          "Atoll",
+          "A ring-shaped coral island or chain of islands around a lagoon."
+        ],
+        [
+          "Paramount chief",
+          "The highest-ranking chief over a large group of people."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What are the Marshall Islands' two island chains called?",
+          "c": [
+            "Gilbert and Ellice",
+            "Upolu and Savaii",
+            "Windward and Leeward",
+            "Ratak and Ralik"
+          ],
+          "a": 3,
+          "why": "The atolls form the Ratak (Sunrise) and Ralik (Sunset) chains."
+        },
+        {
+          "q": "How many nuclear tests did the US carry out in the Marshall Islands between 1946 and 1958?",
+          "c": [
+            "7",
+            "67",
+            "167",
+            "670"
+          ],
+          "a": 1,
+          "why": "The US conducted 67 nuclear tests there."
+        },
+        {
+          "q": "Which atoll surrounds the world's largest lagoon?",
+          "c": [
+            "Bikini",
+            "Majuro",
+            "Kwajalein",
+            "Enewetak"
+          ],
+          "a": 2,
+          "why": "Kwajalein Atoll surrounds the largest lagoon in the world."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "federated-states-of-micronesia",
+      "name": "Micronesia",
+      "official": "Federated States of Micronesia",
+      "alt": [
+        "Micronesia",
+        "FSM"
+      ],
+      "iso2": "FM",
+      "iso3": "FSM",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "fm.svg",
+      "flagAlt": "Light blue with four five-pointed white stars centered and arranged in a diamond pattern.",
+      "capitals": [
+        {
+          "name": "Palikir",
+          "role": "Capital",
+          "lat": 6.917,
+          "lon": 158.15
+        }
+      ],
+      "cities": [
+        [
+          "Palikir",
+          7000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English is official and widely used, along with local languages such as Chuukese, Kosrean, Pohnpeian and Yapese.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "Two time zones; Palikir is at UTC+11.",
+      "area": {
+        "total": 701,
+        "land": 701,
+        "year": 2024
+      },
+      "population": {
+        "value": 113683,
+        "year": 2025
+      },
+      "density": {
+        "value": 161.4,
+        "year": 2024
+      },
+      "urban": {
+        "value": 22.5,
+        "year": 2025
+      },
+      "government": "Federal republic in free association with the US",
+      "independence": "3 November 1986, from the US-administered UN trusteeship",
+      "holiday": "Constitution Day, 10 May",
+      "symbols": "Four white five-pointed stars on a light blue field, and the hibiscus flower",
+      "summary": {
+        "explorer": "The Federated States of Micronesia is made of 607 islands in the North Pacific Ocean. It has four states: Chuuk, Kosrae, Pohnpei and Yap.",
+        "investigator": "Micronesia's islands range from tall, mountainous islands to low coral atolls. Each of its four states has its own history and traditions. On Pohnpei stand the remains of Nan Madol, a center built on man-made islets.",
+        "researcher": "Work on Nan Madol's artificial islets began in the 800s A.D., and at its height it united about 25,000 people of Pohnpei under the Saudeleur Dynasty. Spain, Germany and Japan each controlled the islands, and in World War II Japan based its Pacific navy in Chuuk. After the war the United States ran the islands as part of a UN trust territory. The four states approved a constitution in 1979, and full independence followed in 1986."
+      },
+      "geography": {
+        "terrain": "A mix of high, mountainous islands and low coral atolls, with volcanic rock on Pohnpei, Kosrae and Chuuk.",
+        "highest": [
+          "Nanlaud on Pohnpei",
+          782
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 6112,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical with heavy rain all year, especially in the east; typhoons sometimes cause serious damage.",
+        "water": "The islands are scattered across the North Pacific Ocean, and the Chuuk Lagoon holds many islands.",
+        "resources": "Timber, sea products, deep-seabed minerals and phosphate."
+      },
+      "history": {
+        "text": "The first people reached these islands in the second millennium B.C. Pohnpei was united under the Saudeleur Dynasty at Nan Madol, and by 1250 Kosrae had a kingdom centered at Leluh. Spain claimed the islands, which it named the Caroline Islands, and sold them to Germany in 1899; Japan took control in 1914. After World War II the US governed them in a UN trust territory, and Chuuk, Kosrae, Pohnpei and Yap joined to form the FSM, which became independent in 1986.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the official language, but each state has its own languages, such as Chuukese, Pohnpeian and Yapese. Most people are Roman Catholic or Protestant. Nan Madol: Ceremonial Centre of Eastern Micronesia is a UNESCO World Heritage site.",
+      "nature": "The country's 607 islands range from green volcanic peaks to flat coral atolls. Its highest point is Nanlaud on Pohnpei, at 782 m.",
+      "heritage": [
+        "Nan Madol: Ceremonial Centre of Eastern Micronesia"
+      ],
+      "curiosities": [
+        "Chiefs on Yap once received tribute from islands as far as 1,100 km away.",
+        "Micronesia has 6,112 km of coastline, even though its land area is only 701 km².",
+        "Spain sold all of the islands to Germany in 1899."
+      ],
+      "vocab": [
+        [
+          "Atoll",
+          "A ring-shaped coral island or chain of islands around a lagoon."
+        ],
+        [
+          "Lagoon",
+          "A shallow body of water separated from the ocean by reefs or islands."
+        ],
+        [
+          "Free association",
+          "A partnership in which a small country is independent but relies on a larger one for defense and aid."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "How many states make up the Federated States of Micronesia?",
+          "c": [
+            "Two",
+            "Four",
+            "Six",
+            "Eight"
+          ],
+          "a": 1,
+          "why": "The four states are Chuuk, Kosrae, Pohnpei and Yap."
+        },
+        {
+          "q": "On which island are the remains of Nan Madol?",
+          "c": [
+            "Yap",
+            "Guam",
+            "Chuuk",
+            "Pohnpei"
+          ],
+          "a": 3,
+          "why": "Nan Madol was built on artificial islets at Pohnpei."
+        },
+        {
+          "q": "Which currency does Micronesia use?",
+          "c": [
+            "US dollar",
+            "Australian dollar",
+            "Euro",
+            "Japanese yen"
+          ],
+          "a": 0,
+          "why": "Micronesia uses the US dollar."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "nauru",
+      "name": "Nauru",
+      "official": "Republic of Nauru",
+      "alt": [
+        "Republic of Nauru"
+      ],
+      "iso2": "NR",
+      "iso3": "NRU",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "nr.svg",
+      "flagAlt": "Blue with a narrow horizontal gold stripe across the center and a large white 12-pointed star below the stripe on the left side.",
+      "capitals": [
+
+      ],
+      "languages": "Nauruan (official) is spoken by most people; English is widely used in government and business.",
+      "currency": {
+        "name": "Australian Dollar",
+        "code": "AUD"
+      },
+      "currencies": [
+        {
+          "name": "Australian Dollar",
+          "code": "AUD"
+        }
+      ],
+      "timezones": "One time zone: UTC+12.",
+      "area": {
+        "total": 21,
+        "land": 21,
+        "year": 2024
+      },
+      "population": {
+        "value": 12025,
+        "year": 2025
+      },
+      "density": {
+        "value": 568.9,
+        "year": 2024
+      },
+      "urban": {
+        "value": 100,
+        "year": 2025
+      },
+      "government": "Parliamentary republic",
+      "independence": "31 January 1968, from the UN trusteeship run by Australia, New Zealand and the UK",
+      "holiday": "Independence Day, 31 January",
+      "symbols": "The frigatebird and the calophyllum flower",
+      "capitalNote": "Nauru has no official capital; government offices are in the Yaren District.",
+      "summary": {
+        "explorer": "Nauru is a tiny island country in the South Pacific Ocean, just south of the equator. It is the smallest island country in the world.",
+        "investigator": "Nauru is a single island with a sandy beach, a fertile ring of land, and a phosphate plateau in the middle. For many years phosphate was mined there. It has no official capital city.",
+        "researcher": "Nauru is the world's third-smallest country, after Vatican City and Monaco, with a land area of just 21 km². Phosphate was found in 1900, and after independence Nauru bought the mines in 1970, making its people among the richest in the world for a time. Unwise investments brought the country close to bankruptcy by 2000, and mining left the island's interior unlivable. Today an Australian-funded refugee processing center is the government's largest source of income."
+      },
+      "geography": {
+        "terrain": "A sandy beach rising to a fertile ring around raised coral reefs, with a phosphate plateau in the center.",
+        "highest": [
+          "Command Ridge",
+          70
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 30,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical with a monsoon pattern; the rainy season runs from November to February.",
+        "water": "Nauru is surrounded by the South Pacific Ocean, 53 km south of the equator, and ocean currents long made landing on the island difficult.",
+        "resources": "Phosphates and fish."
+      },
+      "history": {
+        "text": "Micronesian and Polynesian settlers lived on Nauru by 1000 B.C., and the island was divided among 12 clans. Germany annexed Nauru in 1888, and heavy phosphate mining followed its discovery in 1900. Australia captured the island in World War I, and Japan occupied it during World War II. Nauruans turned down a 1962 offer to resettle in Australia and chose independence, which came in 1968.",
+        "links": [
+
+        ]
+      },
+      "culture": "Because Nauru grew up apart from its neighbors, the Nauruan language is not clearly like any other Pacific language. English is used for most government work and business. Government offices are in the Yaren District, and the whole population is counted as urban.",
+      "nature": "Nauru is a raised coral island with a central plateau that rises to 70 m at Command Ridge. Years of phosphate mining have left the island's interior unlivable.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Nauru is the smallest independent republic in the world.",
+        "The whole coastline of Nauru is only 30 km long.",
+        "Nauru has no official capital city."
+      ],
+      "vocab": [
+        [
+          "Phosphate",
+          "A mineral that is mined and used to help crops grow."
+        ],
+        [
+          "Plateau",
+          "A high, flat area of land."
+        ],
+        [
+          "Clan",
+          "A large group of families who share common ancestors."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which mineral was heavily mined on Nauru?",
+          "c": [
+            "Gold",
+            "Phosphate",
+            "Diamonds",
+            "Copper"
+          ],
+          "a": 1,
+          "why": "Phosphate was discovered in 1900 and mined for about a century."
+        },
+        {
+          "q": "Which two countries are smaller than Nauru?",
+          "c": [
+            "Vatican City and Monaco",
+            "Tuvalu and Palau",
+            "Malta and Singapore",
+            "Andorra and Liechtenstein"
+          ],
+          "a": 0,
+          "why": "Nauru is the third-smallest country, behind the Holy See (Vatican City) and Monaco."
+        },
+        {
+          "q": "Where are Nauru's government offices?",
+          "c": [
+            "Funafuti",
+            "Majuro",
+            "Tarawa",
+            "Yaren District"
+          ],
+          "a": 3,
+          "why": "Nauru has no official capital; its government offices are in the Yaren District."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "new-zealand",
+      "name": "New Zealand",
+      "official": "New Zealand",
+      "alt": [
+        "Aotearoa"
+      ],
+      "iso2": "NZ",
+      "iso3": "NZL",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "nz.svg",
+      "flagAlt": "Blue with the UK flag in the upper-left quadrant, with four five-pointed red stars edged in white centered in the right half of the flag.",
+      "capitals": [
+        {
+          "name": "Wellington",
+          "role": "Capital",
+          "lat": -41.3,
+          "lon": 174.783
+        }
+      ],
+      "cities": [
+        [
+          "Auckland",
+          1673000
+        ],
+        [
+          "Wellington",
+          422000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "English is the main language; Maori and New Zealand Sign Language are official by law.",
+      "currency": {
+        "name": "New Zealand Dollar",
+        "code": "NZD"
+      },
+      "currencies": [
+        {
+          "name": "New Zealand Dollar",
+          "code": "NZD"
+        }
+      ],
+      "timezones": "Two time zones: UTC+12, and UTC+12:45 on the Chatham Islands; daylight saving time runs from September to April.",
+      "area": {
+        "total": 267710,
+        "land": 263310,
+        "year": 2024
+      },
+      "population": {
+        "value": 5324700,
+        "year": 2025
+      },
+      "density": {
+        "value": 20.1,
+        "year": 2024
+      },
+      "urban": {
+        "value": 84.0,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "26 September 1907, from the UK",
+      "holiday": "Waitangi Day, 6 February; Anzac Day, 25 April",
+      "symbols": "The Southern Cross (four five-pointed stars), the kiwi bird and the silver fern",
+      "summary": {
+        "explorer": "New Zealand is made of two main islands and many smaller ones in the South Pacific Ocean, southeast of Australia. The kiwi bird is one of its national symbols.",
+        "investigator": "New Zealand is mostly mountainous, with large coastal plains. Polynesian settlers, the Maori, call the land Aotearoa. Most people live in cities, and Auckland is the largest.",
+        "researcher": "South Island is split along its length by the Southern Alps, while North Island has many volcanoes, such as Ruapehu. Maori chiefs and the British signed the Treaty of Waitangi in 1840, and land questions from it are still being worked out. New Zealand became an independent dominion in 1907 and sent more than 100,000 troops to each World War. Wellington is the southernmost national capital in the world."
+      },
+      "geography": {
+        "terrain": "Mostly mountains with large coastal plains; the Southern Alps run the length of South Island.",
+        "highest": [
+          "Aoraki/Mount Cook",
+          3724
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 15134,
+        "neighbors": [
+
+        ],
+        "climate": "Temperate, with sharp differences from one region to another.",
+        "water": "Lake Taupo is a freshwater lake covering 610 sq km, and the coastline stretches 15,134 km.",
+        "resources": "Natural gas, iron ore, sand, coal, timber, hydropower, gold and limestone."
+      },
+      "history": {
+        "text": "Polynesians settled New Zealand between the late 1200s and the mid-1300s. Abel Tasman sighted the islands in 1642, and James Cook arrived in 1769. In 1840 most Maori chiefs signed the Treaty of Waitangi with Britain, and wars over land between Europeans and some Maori tribes followed from the 1840s to the 1870s. New Zealand became an independent dominion in 1907, and many of its soldiers served in the ANZAC forces. Since 1984 it has followed nuclear-free policies.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is spoken by most people, and Maori is an official language. Auckland is the biggest city, and Wellington is the capital. UNESCO World Heritage sites include Tongariro National Park and Te Wahipounamu – South West New Zealand.",
+      "nature": "New Zealand has snowy mountains, volcanoes and long coasts, and Aoraki/Mount Cook, at 3,724 m, is the highest peak. The kiwi bird and the silver fern are national symbols, and the New Zealand Sub-Antarctic Islands are a World Heritage site.",
+      "heritage": [
+        "Tongariro National Park",
+        "Te Wahipounamu – South West New Zealand",
+        "New Zealand Sub-Antarctic Islands"
+      ],
+      "curiosities": [
+        "Aoraki/Mount Cook lost about 10 m of height in a 1991 avalanche of rock and ice.",
+        "Wellington is the southernmost national capital in the world.",
+        "The Chatham Islands keep time 45 minutes ahead of the rest of New Zealand."
+      ],
+      "vocab": [
+        [
+          "Treaty",
+          "A written agreement between nations or peoples."
+        ],
+        [
+          "Dominion",
+          "A self-governing country that kept ties to the British crown."
+        ],
+        [
+          "ANZAC",
+          "The Australia and New Zealand Army Corps, which fought in World War I."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the Maori name for New Zealand?",
+          "c": [
+            "Tahiti",
+            "Samoa",
+            "Aotearoa",
+            "Rarotonga"
+          ],
+          "a": 2,
+          "why": "Aotearoa is the Maori name for the country."
+        },
+        {
+          "q": "Which is the southernmost national capital in the world?",
+          "c": [
+            "Canberra",
+            "Buenos Aires",
+            "Cape Town",
+            "Wellington"
+          ],
+          "a": 3,
+          "why": "New Zealand's capital, Wellington, is farther south than any other national capital."
+        },
+        {
+          "q": "Which bird is a national symbol of New Zealand?",
+          "c": [
+            "Kiwi",
+            "Emu",
+            "Bald eagle",
+            "Frigatebird"
+          ],
+          "a": 0,
+          "why": "The kiwi is one of New Zealand's national symbols."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "palau",
+      "name": "Palau",
+      "official": "Republic of Palau",
+      "alt": [
+        "Republic of Palau"
+      ],
+      "iso2": "PW",
+      "iso3": "PLW",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "pw.svg",
+      "flagAlt": "Light blue with a large yellow disk to the left side.",
+      "capitals": [
+        {
+          "name": "Ngerulmud",
+          "role": "Capital",
+          "lat": 7.5,
+          "lon": 134.617
+        }
+      ],
+      "cities": [
+        [
+          "Ngerulmud",
+          277
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Palauan and English are official on most islands; Filipino and other languages are also spoken.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC+9.",
+      "area": {
+        "total": 460,
+        "land": 460,
+        "year": 2024
+      },
+      "population": {
+        "value": 17663,
+        "year": 2025
+      },
+      "density": {
+        "value": 38.5,
+        "year": 2024
+      },
+      "urban": {
+        "value": 79.3,
+        "year": 2025
+      },
+      "government": "Presidential republic in free association with the US",
+      "independence": "1 October 1994, from the US-administered UN trusteeship",
+      "holiday": "Constitution Day, 9 July; Independence Day, 1 October",
+      "symbols": "The bai, a traditional meeting house",
+      "summary": {
+        "explorer": "Palau is a group of more than 300 islands in the North Pacific Ocean, southeast of the Philippines. It works hard to protect sharks, reefs and sea life.",
+        "investigator": "Palau's islands range from the mountainous main island, Babelthuap, to low coral islands ringed by barrier reefs. It is famous for its Rock Islands. In 2011 Palau created the world's first shark sanctuary.",
+        "researcher": "People from Southeast Asia settled Palau around 1000 B.C., and high-ranking women chose the chiefs. Spain, Germany and Japan ruled the islands in turn, and the 1944 battle on Peleliu was one of the bloodiest island fights of the Pacific War. Palau signed a Compact of Free Association with the US, but it took eight votes before it was approved in 1993. Today visitors receive the Palau Pledge in their passports, a promise to treat nature and culture with care."
+      },
+      "geography": {
+        "terrain": "The high, mountainous island of Babelthuap plus low coral islands, many fringed by large barrier reefs.",
+        "highest": [
+          "Mount Ngerchelchuus",
+          242
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 1519,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, hot and humid, with a wet season from May to November.",
+        "water": "Palau's six island groups sit in the North Pacific Ocean, surrounded by reefs and lagoons such as the Rock Islands Southern Lagoon.",
+        "resources": "Forests, minerals (especially gold), sea products and deep-seabed minerals."
+      },
+      "history": {
+        "text": "Settlers from Southeast Asia arrived around 1000 B.C. and built a society in which family lines passed through mothers. Spain sold Palau to Germany in 1899, and Japan took it in 1914 and made Koror the capital of its South Seas Mandate. After World War II the US governed Palau as part of a UN trust territory. Palau chose not to join the Federated States of Micronesia, adopted a nuclear-free constitution in 1981, and became independent in 1994.",
+        "links": [
+
+        ]
+      },
+      "culture": "Palauan and English are the main languages, and most people are Roman Catholic or Protestant; Modekngei is a faith that began in Palau. The bai, a traditional meeting house, is a national symbol. Rock Islands Southern Lagoon is a UNESCO World Heritage site.",
+      "nature": "Palau guards its ocean: it banned commercial shark fishing in 2011, banned sunscreens that harm coral reefs in 2020, and closed 80% of its ocean zone to fishing. Its Rock Islands and barrier reefs are world-famous.",
+      "heritage": [
+        "Rock Islands Southern Lagoon"
+      ],
+      "curiosities": [
+        "Palau created the world's first shark sanctuary in 2011.",
+        "The capital's name, Ngerulmud, comes from a Palauan phrase meaning \"place of fermented angelfish.\"",
+        "Before World War II, Japanese residents in Koror outnumbered Palauans four to one."
+      ],
+      "vocab": [
+        [
+          "Sanctuary",
+          "A protected place where animals are kept safe from hunting."
+        ],
+        [
+          "Barrier reef",
+          "A long coral reef that runs along a coast and separates a lagoon from the open sea."
+        ],
+        [
+          "Matrilineal",
+          "Tracing family lines through mothers."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What did Palau create in 2011?",
+          "c": [
+            "The world's first shark sanctuary",
+            "The world's largest dam",
+            "The first Pacific space center",
+            "The world's tallest lighthouse"
+          ],
+          "a": 0,
+          "why": "In 2011 Palau banned commercial shark fishing and created the first shark sanctuary."
+        },
+        {
+          "q": "What is a bai, one of Palau's national symbols?",
+          "c": [
+            "A canoe",
+            "A traditional meeting house",
+            "A seabird",
+            "A flower"
+          ],
+          "a": 1,
+          "why": "The bai is a native meeting house."
+        },
+        {
+          "q": "In which ocean is Palau?",
+          "c": [
+            "Indian Ocean",
+            "Atlantic Ocean",
+            "North Pacific Ocean",
+            "Arctic Ocean"
+          ],
+          "a": 2,
+          "why": "Palau is a group of islands in the North Pacific Ocean, southeast of the Philippines."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "papua-new-guinea",
+      "name": "Papua New Guinea",
+      "official": "Independent State of Papua New Guinea",
+      "alt": [
+        "PNG"
+      ],
+      "iso2": "PG",
+      "iso3": "PNG",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "pg.svg",
+      "flagAlt": "Divided diagonally from upper-left corner; the upper triangle is red and has a soaring yellow bird of paradise in the center; the lower triangle is black with five five-pointed white stars of the Southern Cross constellation.",
+      "capitals": [
+        {
+          "name": "Port Moresby",
+          "role": "Capital",
+          "lat": -9.45,
+          "lon": 147.183
+        }
+      ],
+      "cities": [
+        [
+          "Port Moresby",
+          410000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Tok Pisin, English and Hiri Motu are official, and about 839 Indigenous languages are spoken.",
+      "currency": {
+        "name": "Kina",
+        "code": "PGK"
+      },
+      "currencies": [
+        {
+          "name": "Kina",
+          "code": "PGK"
+        }
+      ],
+      "timezones": "Two time zones: UTC+10, and UTC+11 on Bougainville.",
+      "area": {
+        "total": 462840,
+        "land": 452860,
+        "year": 2024
+      },
+      "population": {
+        "value": 10762817,
+        "year": 2025
+      },
+      "density": {
+        "value": 23.4,
+        "year": 2024
+      },
+      "urban": {
+        "value": 15.8,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "16 September 1975, from the Australia-administered UN trusteeship",
+      "holiday": "Independence Day, 16 September",
+      "symbols": "Bird of paradise",
+      "summary": {
+        "explorer": "Papua New Guinea covers the eastern half of the island of New Guinea and many smaller islands. People there speak more than 800 languages.",
+        "investigator": "Papua New Guinea is mostly mountains, with coastal lowlands and rolling foothills. Its rugged land kept many groups apart, so it has about 839 living languages, roughly 12% of the world's total. It shares the island of New Guinea with Indonesia.",
+        "researcher": "Germany and the UK divided the area in 1884, and Australia later governed both parts. When gold seekers reached the highlands in the 1920s, they found about 1 million people living in separate communities. Papua New Guinea became independent in 1975. It lies on the Ring of Fire, and volcanoes such as Rabaul and Lamington have caused great damage."
+      },
+      "geography": {
+        "terrain": "Mostly mountains, with lowlands along the coast and rolling foothills.",
+        "highest": [
+          "Mount Wilhelm",
+          4509
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 5152,
+        "neighbors": [
+          "indonesia"
+        ],
+        "climate": "Tropical, with a northwest monsoon from December to March and a southeast monsoon from May to October.",
+        "water": "The Sepik (1,126 km) and Fly (1,050 km) rivers are shared with Indonesia, and one of the world's largest swamps lies along the southwest coast.",
+        "resources": "Gold, copper, silver, natural gas, timber, oil and fish."
+      },
+      "history": {
+        "text": "Early peoples settled New Guinea long ago, and its mountains and jungles kept many groups apart. Austronesian voyagers settled the coast around 500 B.C. In 1884 Germany claimed the north and the UK claimed the south, and Australia later ran both areas. After World War II Australia governed the joined territory as a UN trusteeship, and Papua New Guinea became independent in 1975. Bougainville voted for independence in a 2019 non-binding referendum, and talks with the national government are ongoing.",
+        "links": [
+
+        ]
+      },
+      "culture": "With some 839 living languages, Papua New Guinea is one of the most varied countries in the world; Tok Pisin, English and Hiri Motu are official. Most people are Christians, and most live outside cities. Port Moresby is the capital, and the Kuk Early Agricultural Site is on the UNESCO World Heritage list.",
+      "nature": "Papua New Guinea has high mountains, river valleys, jungles and huge swamps. Mount Wilhelm, at 4,509 m, is the highest peak, and the bird of paradise is a national symbol.",
+      "heritage": [
+        "Kuk Early Agricultural Site"
+      ],
+      "curiosities": [
+        "About 12% of the world's living languages are spoken in Papua New Guinea.",
+        "Port Moresby was named in 1873 by Captain John Moresby in honor of his father, a British admiral.",
+        "The Rabaul volcano destroyed the city of Rabaul twice, in 1937 and 1994."
+      ],
+      "vocab": [
+        [
+          "Ring of Fire",
+          "A belt around the Pacific Ocean that has most of the world's volcanoes and earthquakes."
+        ],
+        [
+          "Tok Pisin",
+          "One of Papua New Guinea's official languages, used by many people."
+        ],
+        [
+          "Highlands",
+          "High, mountainous land away from the coast."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which country shares the island of New Guinea with Papua New Guinea?",
+          "c": [
+            "Australia",
+            "Philippines",
+            "Malaysia",
+            "Indonesia"
+          ],
+          "a": 3,
+          "why": "The western half of New Guinea is part of Indonesia."
+        },
+        {
+          "q": "About how many living languages are spoken in Papua New Guinea?",
+          "c": [
+            "About 10",
+            "About 80",
+            "About 839",
+            "About 8,000"
+          ],
+          "a": 2,
+          "why": "Some 839 living Indigenous languages are spoken there."
+        },
+        {
+          "q": "What is Papua New Guinea's highest peak?",
+          "c": [
+            "Mount Cook",
+            "Mount Wilhelm",
+            "Mount Kosciuszko",
+            "Mount Popomanaseu"
+          ],
+          "a": 1,
+          "why": "Mount Wilhelm rises to 4,509 m."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "samoa",
+      "name": "Samoa",
+      "official": "Independent State of Samoa",
+      "alt": [
+        "Independent State of Samoa",
+        "Western Samoa"
+      ],
+      "iso2": "WS",
+      "iso3": "WSM",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "ws.svg",
+      "flagAlt": "Red with a blue rectangle in the upper-left quadrant; on the rectangle are five five-pointed white stars that represent the Southern Cross constellation.",
+      "capitals": [
+        {
+          "name": "Apia",
+          "role": "Capital",
+          "lat": -13.817,
+          "lon": -171.767
+        }
+      ],
+      "cities": [
+        [
+          "Apia",
+          36000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Samoan and English are official; nearly everyone speaks Samoan.",
+      "currency": {
+        "name": "Tala",
+        "code": "WST"
+      },
+      "currencies": [
+        {
+          "name": "Tala",
+          "code": "WST"
+        }
+      ],
+      "timezones": "One time zone: UTC+13.",
+      "area": {
+        "total": 2840,
+        "land": 2780,
+        "year": 2024
+      },
+      "population": {
+        "value": 219306,
+        "year": 2025
+      },
+      "density": {
+        "value": 78.4,
+        "year": 2024
+      },
+      "urban": {
+        "value": 17.5,
+        "year": 2025
+      },
+      "government": "Parliamentary republic",
+      "independence": "1 January 1962, from the New Zealand-administered UN trusteeship",
+      "holiday": "Independence Day Celebration, 1 June",
+      "symbols": "The Southern Cross constellation (five five-pointed stars)",
+      "summary": {
+        "explorer": "Samoa is a country of islands in the South Pacific Ocean. Its two main islands are Savaii and Upolu.",
+        "investigator": "Samoa sits near the center of Polynesia, about halfway between Hawaii and New Zealand. Its islands have rugged volcanic mountains and narrow coastal plains. Family heads called matai hold almost all the seats in its legislature.",
+        "researcher": "Austronesian settlers reached Samoa around 1000 B.C. In 1899 the islands were split, with the western islands going to Germany and the eastern islands to the United States. New Zealand took over the western islands during World War I, and many Samoans backed the Mau, a movement for independence. In 1962 Samoa became the first Polynesian nation to regain its independence, and it dropped \"Western\" from its name in 1997."
+      },
+      "geography": {
+        "terrain": "Two main islands and several small ones, with rugged volcanic mountains inland and a narrow coastal plain.",
+        "highest": [
+          "Mount Silisili",
+          1857
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 403,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with a rainy season from November to April and a dry season from May to October.",
+        "water": "Samoa's islands lie in the South Pacific Ocean. In 1889 a cyclone wrecked or damaged foreign warships gathered at Apia.",
+        "resources": "Hardwood forests, fish and hydropower."
+      },
+      "history": {
+        "text": "Early Samoans traded and intermarried with Fijian and Tongan nobles, and the fa’amatai system of chiefly titles grew up. Missionaries arrived in the 1830s, and by the 1880s Germany, the UK and the US all had claims in the islands. After civil wars over who would be king, the islands were divided in 1899 between Germany and the US. New Zealand later ruled western Samoa, and in 1929 its police killed 11 peaceful Mau protesters on a day called Black Sunday. Western Samoa became independent in 1962.",
+        "links": [
+
+        ]
+      },
+      "culture": "Nearly all Samoans speak Samoan, and the fa’amatai system of family chiefs still shapes life and politics. Most people are Christians. Apia is the capital and main town.",
+      "nature": "Samoa's islands have rugged volcanic mountains and forests. Mount Silisili, at 1,857 m, is the highest point, and Savai'i has been volcanically active.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "In 1889, a cyclone damaged or sank warships from Germany, the UK and the US anchored at Apia.",
+        "All but two seats in Samoa's legislature are reserved for matai, the heads of families.",
+        "Samoa was officially called Western Samoa until 1997."
+      ],
+      "vocab": [
+        [
+          "Matai",
+          "A Samoan family head who holds a chiefly title."
+        ],
+        [
+          "Mau",
+          "A Samoan movement for independence; its name means \"Strongly Held View.\""
+        ],
+        [
+          "Cyclone",
+          "A powerful spinning storm with strong winds and heavy rain."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What are Samoa's two main islands?",
+          "c": [
+            "Viti Levu and Vanua Levu",
+            "Savaii and Upolu",
+            "North Island and South Island",
+            "Efate and Espiritu Santo"
+          ],
+          "a": 1,
+          "why": "Savaii and Upolu are Samoa's two main islands."
+        },
+        {
+          "q": "What are Samoan family heads with chiefly titles called?",
+          "c": [
+            "Matai",
+            "Maori",
+            "Mau",
+            "Moai"
+          ],
+          "a": 0,
+          "why": "Matai are family heads, and they hold almost all seats in the legislature."
+        },
+        {
+          "q": "What name did Samoa use until 1997?",
+          "c": [
+            "American Samoa",
+            "New Samoa",
+            "Samoa Islands",
+            "Western Samoa"
+          ],
+          "a": 3,
+          "why": "Samoa became independent as Western Samoa and dropped \"Western\" in 1997."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "solomon-islands",
+      "name": "Solomon Islands",
+      "official": "Solomon Islands",
+      "alt": [
+
+      ],
+      "iso2": "SB",
+      "iso3": "SLB",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "sb.svg",
+      "flagAlt": "Divided diagonally by a yellow stripe from the lower-left corner; the upper triangle (left side) is blue with five five-pointed white stars in an \"X\" pattern; the lower triangle is green.",
+      "capitals": [
+        {
+          "name": "Honiara",
+          "role": "Capital",
+          "lat": -9.433,
+          "lon": 159.95
+        }
+      ],
+      "cities": [
+        [
+          "Honiara",
+          82000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English is official but spoken by only 1–2% of people; Melanesian pidgin is widely used, along with 120 Indigenous languages.",
+      "currency": {
+        "name": "Solomon Islands Dollar",
+        "code": "SBD"
+      },
+      "currencies": [
+        {
+          "name": "Solomon Islands Dollar",
+          "code": "SBD"
+        }
+      ],
+      "timezones": "One time zone: UTC+11.",
+      "area": {
+        "total": 28446,
+        "land": 27990,
+        "year": 2024
+      },
+      "population": {
+        "value": 838645,
+        "year": 2025
+      },
+      "density": {
+        "value": 29.3,
+        "year": 2024
+      },
+      "urban": {
+        "value": 31.3,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "7 July 1978, from the UK",
+      "holiday": "Independence Day, 7 July",
+      "symbols": "",
+      "summary": {
+        "explorer": "The Solomon Islands are a group of islands east of Papua New Guinea. Most of the islands are rugged and mountainous.",
+        "investigator": "The Solomon Islands have mostly rugged mountains and some low coral atolls. People there speak about 120 Indigenous languages, and Melanesian pidgin helps them talk to each other. A major World War II campaign was fought on the island of Guadalcanal.",
+        "researcher": "Early peoples from Papua settled the islands long ago, and Austronesian settlers later joined and mixed with them. Germany and Britain divided the islands in the 1880s and 1890s, and Britain took the whole chain in 1899. The Guadalcanal Campaign of 1942–1943 was a turning point in the Pacific during World War II. Rennell Island, in the far south, is one of the world's largest raised coral atolls."
+      },
+      "geography": {
+        "terrain": "Mostly rugged mountains, with some low coral atolls.",
+        "highest": [
+          "Mount Popomanaseu",
+          2335
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 5313,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical monsoon, with few extremes of temperature or weather.",
+        "water": "The islands sit between the South Pacific Ocean, the Solomon Sea and the Coral Sea. Lake Tegano on Rennell Island is the largest lake in the island Pacific.",
+        "resources": "Fish, forests, gold, bauxite, phosphates, lead, zinc and nickel."
+      },
+      "history": {
+        "text": "Settlers from Papua came first, and Austronesian peoples arrived later and mixed with them. A Spanish explorer sighted the islands in 1568, but lasting European contact began after a British explorer arrived in 1767. Germany and Britain set up protectorates, and in 1899 Britain gained the whole chain. After the heavy fighting of World War II, the islands won self-government in 1976 and independence in 1978 under Prime Minister Sir Peter Kenilorea. Ethnic conflict that began in 1999 led to an Australian-led assistance mission that ran from 2003 to 2017.",
+        "links": [
+
+        ]
+      },
+      "culture": "With about 120 Indigenous languages, the Solomon Islands is a land of many peoples, and Melanesian pidgin serves as the common language. Most people are Christians. Honiara, on Guadalcanal, is the capital, and East Rennell is a UNESCO World Heritage site.",
+      "nature": "Rugged mountains rise on the larger islands, while Rennell Island is a raised coral atoll with a huge lake. Volcanoes such as Tinakula erupt often.",
+      "heritage": [
+        "East Rennell"
+      ],
+      "curiosities": [
+        "Lake Tegano on Rennell Island covers 15,500 hectares and is the largest lake in the island Pacific.",
+        "Honiara's name comes from a local phrase meaning \"place of the east wind.\"",
+        "English is an official language, but only about 1–2% of people speak it."
+      ],
+      "vocab": [
+        [
+          "Pidgin",
+          "A simple shared language that helps people who speak different languages talk."
+        ],
+        [
+          "Raised coral atoll",
+          "A coral island that has been lifted up higher above the sea."
+        ],
+        [
+          "Turning point",
+          "An event that changes the direction of what happens next."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which World War II campaign took place in the Solomon Islands?",
+          "c": [
+            "Battle of Midway",
+            "D-Day",
+            "Guadalcanal Campaign",
+            "Battle of the Bulge"
+          ],
+          "a": 2,
+          "why": "The Guadalcanal Campaign (1942–1943) was fought there and was a turning point in the Pacific."
+        },
+        {
+          "q": "Which language do most Solomon Islanders use to talk across language groups?",
+          "c": [
+            "French",
+            "Spanish",
+            "English",
+            "Melanesian pidgin"
+          ],
+          "a": 3,
+          "why": "Melanesian pidgin is the common language; English is spoken by only 1–2% of people."
+        },
+        {
+          "q": "What is the capital of the Solomon Islands?",
+          "c": [
+            "Honiara",
+            "Port Moresby",
+            "Port-Vila",
+            "Nuku'alofa"
+          ],
+          "a": 0,
+          "why": "Honiara, on Guadalcanal, is the capital."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "tonga",
+      "name": "Tonga",
+      "official": "Kingdom of Tonga",
+      "alt": [
+        "Kingdom of Tonga",
+        "Friendly Islands"
+      ],
+      "iso2": "TO",
+      "iso3": "TON",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "to.svg",
+      "flagAlt": "Red with a red cross on a white rectangle in the upper-left corner.",
+      "capitals": [
+        {
+          "name": "Nuku'alofa",
+          "role": "Capital",
+          "lat": -21.133,
+          "lon": -175.2
+        }
+      ],
+      "cities": [
+        [
+          "Nuku'alofa",
+          23000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Tongan is spoken by nearly everyone; some people also use another language.",
+      "currency": {
+        "name": "Pa’anga",
+        "code": "TOP"
+      },
+      "currencies": [
+        {
+          "name": "Pa’anga",
+          "code": "TOP"
+        }
+      ],
+      "timezones": "One time zone: UTC+13, with daylight saving time from November to January.",
+      "area": {
+        "total": 749,
+        "land": 720,
+        "year": 2024
+      },
+      "population": {
+        "value": 103742,
+        "year": 2025
+      },
+      "density": {
+        "value": 144.7,
+        "year": 2024
+      },
+      "urban": {
+        "value": 21.2,
+        "year": 2025
+      },
+      "government": "Constitutional monarchy",
+      "independence": "4 June 1970, from UK protectorate status",
+      "holiday": "Official birthday of King Tupou VI, 4 July",
+      "symbols": "A red cross on a white field",
+      "summary": {
+        "explorer": "Tonga is a kingdom of islands in the South Pacific Ocean. It still has a king today.",
+        "investigator": "Tonga is the only Polynesian monarchy that still exists. British explorers called its islands the Friendly Islands. Its western islands are volcanic, while its eastern islands are made of coral limestone and sand.",
+        "researcher": "Long ago, the Tu’i Tonga, or Tongan king, spread his influence across Polynesia and into Melanesia and Micronesia. King George Tupou I united the islands and gave Tonga a modern constitution in 1875. Tonga was a British protectorate from 1900 until 1970 but kept its own leaders. It held its first democratically elected parliament in 2010, and in 2015 it chose its first prime minister who was not a noble."
+      },
+      "geography": {
+        "terrain": "Mostly flat limestone islands made of raised coral, plus volcanic islands in the west.",
+        "highest": [
+          "Kao Volcano on Kao Island",
+          1046
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 419,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and shaped by trade winds, with a warm season from December to May and a cool season from May to December.",
+        "water": "The islands form an archipelago in the South Pacific Ocean, about two-thirds of the way from Hawaii to New Zealand.",
+        "resources": "Farmland and fish."
+      },
+      "history": {
+        "text": "The first people reached Tonga around 1000 B.C. By A.D. 950 the islands were ruled by the Tu’i Tonga, whose power later reached far across the Pacific. After years of war in the early 1800s, a chief from Ha’apai united Tonga and was crowned King George Tupou I in 1845. Germany, Great Britain and the US each recognized Tonga's independence by treaty, but in 1900 Tonga became a British protectorate. It became fully independent within the Commonwealth on 4 June 1970.",
+        "links": [
+
+        ]
+      },
+      "culture": "Tongan is the main language, and most people are Christians in churches such as the Free Wesleyan Church. Society has long had nobles and commoners, and about a third of the seats in parliament are set aside for nobles. Nuku'alofa is the capital; its name may mean \"home of love.\"",
+      "nature": "Tonga has both volcanic islands and coral islands. Kao Volcano on Kao Island is the highest point at 1,046 m, and volcanoes such as Fonualei and Niuafo'ou have been active.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Tonga is the only Polynesian monarchy still in existence.",
+        "British explorers in the 1770s named Tonga the Friendly Islands.",
+        "About one third of the seats in Tonga's parliament are reserved for nobles."
+      ],
+      "vocab": [
+        [
+          "Monarchy",
+          "A country led by a king or queen."
+        ],
+        [
+          "Protectorate",
+          "A country that keeps its own rulers but is protected and partly controlled by a stronger country."
+        ],
+        [
+          "Archipelago",
+          "A group or chain of islands."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What kind of government does Tonga have?",
+          "c": [
+            "Constitutional monarchy",
+            "Communist state",
+            "Military government",
+            "Federal republic"
+          ],
+          "a": 0,
+          "why": "Tonga is a constitutional monarchy with a king."
+        },
+        {
+          "q": "What did British explorers call Tonga?",
+          "c": [
+            "The Spice Islands",
+            "The Sandwich Islands",
+            "The Friendly Islands",
+            "The Society Islands"
+          ],
+          "a": 2,
+          "why": "British visitors in the 1770s named them the Friendly Islands."
+        },
+        {
+          "q": "Who united Tonga and was crowned king in 1845?",
+          "c": [
+            "Kamehameha I",
+            "George Tupou I",
+            "Seru Epenisa Cakobau",
+            "Malietoa Laupepa"
+          ],
+          "a": 1,
+          "why": "A chief from Ha’apai united the islands and was crowned King George Tupou I."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "tuvalu",
+      "name": "Tuvalu",
+      "official": "Tuvalu",
+      "alt": [
+        "Ellice Islands"
+      ],
+      "iso2": "TV",
+      "iso3": "TUV",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "tv.svg",
+      "flagAlt": "Light blue with the UK flag in the upper-left quadrant; the right half of the flag has nine five-pointed yellow stars .",
+      "capitals": [
+        {
+          "name": "Funafuti",
+          "role": "Capital",
+          "lat": -8.517,
+          "lon": 179.217
+        }
+      ],
+      "cities": [
+        [
+          "Funafuti",
+          7000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Tuvaluan and English are official; Samoan and Kiribati are also spoken.",
+      "currency": {
+        "name": "Australian Dollar",
+        "code": "AUD"
+      },
+      "currencies": [
+        {
+          "name": "Australian Dollar",
+          "code": "AUD"
+        }
+      ],
+      "timezones": "One time zone: UTC+12.",
+      "area": {
+        "total": 26,
+        "land": 26,
+        "year": 2024
+      },
+      "population": {
+        "value": 9492,
+        "year": 2025
+      },
+      "density": {
+        "value": 371,
+        "year": 2024
+      },
+      "urban": {
+        "value": 65.4,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "1 October 1978, from the UK",
+      "holiday": "Independence Day, 1 October",
+      "symbols": "The maneapa, a traditional meeting house",
+      "summary": {
+        "explorer": "Tuvalu is made of nine small coral atolls in the South Pacific Ocean. It is one of the smallest countries on earth.",
+        "investigator": "Tuvalu's atolls are low and narrow, and the highest point is only 5 m above the sea. It lies about halfway between Hawaii and Australia. Its islands were once called the Ellice Islands.",
+        "researcher": "Voyagers from Samoa or Tonga first settled Tuvalu in the first millennium A.D., and the islands became a stepping-stone for Polynesian travelers. The UK joined the Ellice Islands with the Gilbert Islands in a protectorate in 1892. Tuvaluans voted to leave the colony in 1974 and became independent in 1978. Because its land is so low, Tuvalu is sensitive to changes in sea level."
+      },
+      "geography": {
+        "terrain": "Low-lying, narrow coral atolls with an average height of 2 m.",
+        "highest": [
+          "unnamed location",
+          5
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 24,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with easterly trade winds from March to November and westerly gales and heavy rain from November to March.",
+        "water": "Six of the nine atolls have lagoons open to the ocean, two have landlocked lagoons, and Niulakita has no lagoon.",
+        "resources": "Fish and coconuts (copra)."
+      },
+      "history": {
+        "text": "Polynesian voyagers from Samoa or Tonga settled Tuvalu in the first millennium A.D., and some Micronesian communities grew there too, especially on Nui. European ships visited in the late 1700s and early 1800s, and the islands were named the Ellice Islands in 1819. Britain ruled them together with the Gilbert Islands from 1892. During World War II the colony's government moved to Funafuti for a time. Tuvalu separated from the Gilberts and became independent in 1978.",
+        "links": [
+
+        ]
+      },
+      "culture": "Tuvaluan and English are official, and Kiribati is spoken on the island of Nui. Nearly all Tuvaluans are Protestant, most belonging to the Congregational Christian Church of Tuvalu. Funafuti is the capital, and the maneapa, a traditional meeting house, is a national symbol.",
+      "nature": "Tuvalu is made of low coral atolls with lagoons and only 24 km of coastline. Its land is so low that changes in sea level matter greatly.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Tuvalu's highest point is just 5 m above sea level.",
+        "The name Funafuti may come from futi, a Polynesian word for banana.",
+        "Severe storms are usually rare in Tuvalu, but three cyclones struck in 1997."
+      ],
+      "vocab": [
+        [
+          "Atoll",
+          "A ring-shaped coral island or chain of islands around a lagoon."
+        ],
+        [
+          "Stepping-stone",
+          "A place where travelers stop on the way to somewhere else."
+        ],
+        [
+          "Secede",
+          "To formally leave a country or group."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "How many coral atolls make up Tuvalu?",
+          "c": [
+            "Three",
+            "Nine",
+            "Fifteen",
+            "Thirty-three"
+          ],
+          "a": 1,
+          "why": "Tuvalu is a group of nine coral atolls."
+        },
+        {
+          "q": "What were Tuvalu's islands once called?",
+          "c": [
+            "Gilbert Islands",
+            "Cook Islands",
+            "Ellice Islands",
+            "Marshall Islands"
+          ],
+          "a": 2,
+          "why": "The islands were named the Ellice Islands in 1819."
+        },
+        {
+          "q": "What is the capital of Tuvalu?",
+          "c": [
+            "Funafuti",
+            "Tarawa",
+            "Majuro",
+            "Apia"
+          ],
+          "a": 0,
+          "why": "Funafuti is Tuvalu's capital."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "vanuatu",
+      "name": "Vanuatu",
+      "official": "Republic of Vanuatu",
+      "alt": [
+        "Republic of Vanuatu",
+        "New Hebrides"
+      ],
+      "iso2": "VU",
+      "iso3": "VUT",
+      "kind": "country",
+      "cont": "Oceania",
+      "flag": "vu.svg",
+      "flagAlt": "Two equal horizontal bands of red (top) and green with a black isosceles triangle (based on the left side); a black-edged yellow stripe in the shape of a horizontal \"Y\" faces the left side and encloses the triangle; a boar's tusk in the triangle circles two crossed namele fern fronds, all in yellow.",
+      "capitals": [
+        {
+          "name": "Port-Vila",
+          "role": "Capital",
+          "lat": -17.733,
+          "lon": 168.317
+        }
+      ],
+      "cities": [
+        [
+          "Port-vila",
+          53000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Bislama (a creole), English and French are official; more than 100 Indigenous languages are spoken.",
+      "currency": {
+        "name": "Vatu",
+        "code": "VUV"
+      },
+      "currencies": [
+        {
+          "name": "Vatu",
+          "code": "VUV"
+        }
+      ],
+      "timezones": "One time zone: UTC+11.",
+      "area": {
+        "total": 12189,
+        "land": 12189,
+        "year": 2024
+      },
+      "population": {
+        "value": 335169,
+        "year": 2025
+      },
+      "density": {
+        "value": 26.9,
+        "year": 2024
+      },
+      "urban": {
+        "value": 22.3,
+        "year": 2025
+      },
+      "government": "Parliamentary republic",
+      "independence": "30 July 1980, from France and the UK",
+      "holiday": "Independence Day, 30 July",
+      "symbols": "A boar's tusk with crossed fern fronds",
+      "summary": {
+        "explorer": "Vanuatu is a Y-shaped chain of islands in the South Pacific Ocean. Many of its islands are mountains made by volcanoes.",
+        "investigator": "Vanuatu has four main islands and about 80 smaller ones, and several have active volcanoes. People speak more than 100 local languages, plus Bislama, English and French. Britain and France once ruled the islands together, when they were called the New Hebrides.",
+        "researcher": "Vanuatu lies about three-quarters of the way from Hawaii to Australia. From 1906 the UK and France ran the islands jointly as a condominium, with two sets of laws, police and schools. Independence came on 30 July 1980 under Prime Minister Walter Lini. Yasur, only 361 m tall, is one of the world's most active volcanoes."
+      },
+      "geography": {
+        "terrain": "Mostly mountainous volcanic islands with thin strips of flat land along the coasts.",
+        "highest": [
+          "Tabwemasana",
+          1877
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 2528,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, cooled by southeast trade winds from May to October, with cyclones possible from December to April.",
+        "water": "The islands are surrounded by the South Pacific Ocean, and several underwater volcanoes lie among them.",
+        "resources": "Manganese, hardwood forests and fish."
+      },
+      "history": {
+        "text": "Austronesian-speaking settlers from the Solomon Islands reached Vanuatu around 2000 B.C. Around 1600, Chief Roi Mata brought several of the islands under his rule. A Portuguese explorer sighted the islands in 1606, and in the 1800s whalers and sandalwood traders arrived, while many island men were kidnapped to labor on plantations elsewhere. In 1906 the UK and France began governing the New Hebrides together, and the country became independent as Vanuatu in 1980.",
+        "links": [
+
+        ]
+      },
+      "culture": "Most people speak one of more than 100 Indigenous languages at home, and Bislama, a creole language, is official along with English and French. Port-Vila, on the island of Efate, is the capital and main town. Chief Roi Mata’s Domain is a UNESCO World Heritage site.",
+      "nature": "Vanuatu's islands rise steeply from the sea, with forested mountains and narrow coasts. Volcanoes such as Yasur, Ambrym and Lopevi have been active in recent times.",
+      "heritage": [
+        "Chief Roi Mata’s Domain"
+      ],
+      "curiosities": [
+        "Yasur, one of the world's most active volcanoes, is only 361 m high.",
+        "Under British and French joint rule, the islands had two police forces, two currencies and two school systems.",
+        "During World War II, as many as 50,000 US soldiers were stationed in Vanuatu."
+      ],
+      "vocab": [
+        [
+          "Condominium",
+          "A land ruled jointly by two countries at the same time."
+        ],
+        [
+          "Creole",
+          "A language that grew out of a mix of other languages and became people's everyday speech."
+        ],
+        [
+          "Volcano",
+          "An opening in the earth where hot melted rock, ash and gas come out."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which two countries once ruled Vanuatu together?",
+          "c": [
+            "Spain and Portugal",
+            "Germany and Japan",
+            "The UK and France",
+            "The US and Australia"
+          ],
+          "a": 2,
+          "why": "From 1906 the UK and France jointly governed the islands as a condominium."
+        },
+        {
+          "q": "What is the capital of Vanuatu?",
+          "c": [
+            "Port-Vila",
+            "Honiara",
+            "Suva",
+            "Apia"
+          ],
+          "a": 0,
+          "why": "Port-Vila, on the island of Efate, is Vanuatu's capital."
+        },
+        {
+          "q": "What were Vanuatu's islands called before independence?",
+          "c": [
+            "New Caledonia",
+            "New Guinea",
+            "New Zealand",
+            "New Hebrides"
+          ],
+          "a": 3,
+          "why": "The islands were known as the New Hebrides until they became Vanuatu in 1980."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
+}

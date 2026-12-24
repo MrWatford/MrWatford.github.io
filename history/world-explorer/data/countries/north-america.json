@@ -1,0 +1,3754 @@
+{
+  "version": 1,
+  "continent": "north-america",
+  "checked": "2026-12-21",
+  "scope": "Profiles written from the CIA World Factbook (final edition), World Bank, ISO 4217 and UNESCO data. Numbers carry their own year.",
+  "countries": [
+    {
+      "id": "antigua-and-barbuda",
+      "name": "Antigua and Barbuda",
+      "official": "Antigua and Barbuda",
+      "alt": [
+
+      ],
+      "iso2": "AG",
+      "iso3": "ATG",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "ag.svg",
+      "flagAlt": "Red, with an inverted isosceles triangle in the center that spans the flag from top to bottom; the triangle contains three horizontal bands of black (top), light blue, and white, with a yellow rising sun in the black band.",
+      "capitals": [
+        {
+          "name": "Saint John's",
+          "role": "Capital",
+          "lat": 17.117,
+          "lon": -61.85
+        }
+      ],
+      "cities": [
+        [
+          "Saint John's",
+          21000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official) and Antiguan Creole.",
+      "currency": {
+        "name": "East Caribbean Dollar",
+        "code": "XCD"
+      },
+      "currencies": [
+        {
+          "name": "East Caribbean Dollar",
+          "code": "XCD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 440,
+        "land": 440,
+        "year": 2024
+      },
+      "population": {
+        "value": 94209,
+        "year": 2025
+      },
+      "density": {
+        "value": 213.0,
+        "year": 2024
+      },
+      "urban": {
+        "value": 24.3,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "1 November 1981, from the UK",
+      "holiday": "Independence Day, 1 November",
+      "symbols": "Fallow deer",
+      "summary": {
+        "explorer": "Antigua and Barbuda is a small Caribbean country made up of two main islands. It has many beaches and natural harbors.",
+        "investigator": "The Siboney were the first people on the islands, and Arawaks lived there when Columbus arrived in 1493. England set up a colony in 1667, and enslaved people worked the sugar plantations until 1834. The country became independent in 1981.",
+        "researcher": "The islands are mostly low limestone and coral, with a few higher volcanic areas; Mount Obama (402 m) is the highest point. Antigua has a deeply indented coast full of harbors and beaches. In 2017, Hurricane Irma destroyed almost every building on Barbuda, and its people were moved to Antigua. Antigua Naval Dockyard is the country's UNESCO World Heritage site."
+      },
+      "geography": {
+        "terrain": "Mostly low limestone and coral islands, with some higher volcanic areas.",
+        "highest": [
+          "Mount Obama",
+          402
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 153,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical maritime, with little change in temperature through the year.",
+        "water": "Antigua's coast has many inlets, natural harbors, and beaches, and Barbuda has a large harbor on its west side. The coastline is 153 km long.",
+        "resources": "Very few natural resources, but the pleasant climate supports tourism."
+      },
+      "history": {
+        "text": "The Siboney were the first people to live on Antigua and Barbuda, and Arawaks were there when Columbus landed on his second voyage in 1493. Early Spanish and French settlements were followed by an English colony in 1667. Enslaved people worked the sugar plantations on Antigua until slavery was abolished in 1834. The islands became independent within the Commonwealth in 1981. In 2017, Hurricane Irma devastated Barbuda, though Antigua escaped the worst.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is official, and many people speak Antiguan Creole. Saint John's, the capital, is named after Saint John the Apostle. Antigua Naval Dockyard and Related Archaeological Sites is the country's World Heritage site.",
+      "nature": "The fallow deer is the national symbol. Hurricanes and tropical storms (July to October) and periodic droughts affect the islands.",
+      "heritage": [
+        "Antigua Naval Dockyard and Related Archaeological Sites"
+      ],
+      "curiosities": [
+        "The country's highest point is called Mount Obama.",
+        "After Hurricane Irma in 2017, the whole population of Barbuda had to be moved to Antigua.",
+        "The capital, Saint John's, is named after Saint John the Apostle."
+      ],
+      "vocab": [
+        [
+          "Limestone",
+          "A rock often made from shells and coral."
+        ],
+        [
+          "Evacuation",
+          "Moving people away from danger to a safe place."
+        ],
+        [
+          "Dockyard",
+          "A place where ships are built, repaired, or kept."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the highest point in Antigua and Barbuda?",
+          "c": [
+            "Mount Hillaby",
+            "Mount Obama",
+            "Mount Gimie",
+            "Mount Liamuiga"
+          ],
+          "a": 1,
+          "why": "Mount Obama rises to 402 m."
+        },
+        {
+          "q": "Which hurricane devastated Barbuda in 2017?",
+          "c": [
+            "Hurricane Irma",
+            "Hurricane Mitch",
+            "Hurricane Maria",
+            "Hurricane Andrew"
+          ],
+          "a": 0,
+          "why": "Hurricane Irma destroyed almost all structures on Barbuda."
+        },
+        {
+          "q": "What animal is the national symbol of Antigua and Barbuda?",
+          "c": [
+            "Brown pelican",
+            "Flamingo",
+            "Beaver",
+            "Fallow deer"
+          ],
+          "a": 3,
+          "why": "The fallow deer is the national symbol."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "the-bahamas",
+      "name": "Bahamas",
+      "official": "Commonwealth of The Bahamas",
+      "alt": [
+        "The Bahamas",
+        "Commonwealth of The Bahamas"
+      ],
+      "iso2": "BS",
+      "iso3": "BHS",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "bs.svg",
+      "flagAlt": "Three equal horizontal bands of aquamarine (top), gold, and aquamarine, with a black equilateral triangle based on the left side.",
+      "capitals": [
+        {
+          "name": "Nassau",
+          "role": "Capital",
+          "lat": 25.083,
+          "lon": -77.35
+        }
+      ],
+      "cities": [
+        [
+          "Nassau",
+          280000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official); Creole is spoken among Haitian immigrants.",
+      "currency": {
+        "name": "Bahamian Dollar",
+        "code": "BSD"
+      },
+      "currencies": [
+        {
+          "name": "Bahamian Dollar",
+          "code": "BSD"
+        }
+      ],
+      "timezones": "One time zone: UTC−5, with daylight saving time.",
+      "area": {
+        "total": 13878,
+        "land": 10010,
+        "year": 2024
+      },
+      "population": {
+        "value": 403033,
+        "year": 2025
+      },
+      "density": {
+        "value": 40.1,
+        "year": 2024
+      },
+      "urban": {
+        "value": 81.3,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "10 July 1973, from the UK",
+      "holiday": "Independence Day, 10 July",
+      "symbols": "Blue marlin, flamingo, and yellow elderflower",
+      "summary": {
+        "explorer": "The Bahamas is a long chain of islands in the Atlantic Ocean, southeast of Florida. People live on about 30 of the islands.",
+        "investigator": "Lucayan people lived here when Columbus first landed in the New World in 1492. British settlers arrived in 1647, and pirates thrived nearby in the 1600s and 1700s because ships sailed close by. The Bahamas became independent in 1973.",
+        "researcher": "The islands are long, flat coral formations with a few low hills; the highest point is only 64 m, on Cat Island. Warm Gulf Stream waters shape the tropical climate. Tourism, banking, and investment management make up as much as 85% of the economy. The nearest Bahamian land is only 80 km from Florida, and the Bahamas works closely with US agencies on security at sea."
+      },
+      "geography": {
+        "terrain": "Long, flat coral islands with a few low, rounded hills; the highest point (64 m) is on Cat Island.",
+        "highest": [
+          "1.3 km NE of Old Bight on Cat Island",
+          64
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 3542,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical marine, warmed by the waters of the Gulf Stream.",
+        "water": "The Bahamas lies in the North Atlantic, not the Caribbean Sea, though it is often counted as a Caribbean nation. Its many islands give it 3,542 km of coastline.",
+        "resources": "Salt, aragonite, timber, and farmland."
+      },
+      "history": {
+        "text": "Lucayan people lived on the islands when Columbus arrived in 1492. British settlement began in 1647, and the islands became a colony in 1783. Because busy shipping lanes ran nearby, piracy thrived in the 1600s and 1700s. Since independence from the UK in 1973, the Bahamas has prospered through tourism and international banking.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the official language. Nassau, the capital and largest city, is named after King William III of England, a member of the House of Orange-Nassau. Tourism is the heart of daily business on many islands.",
+      "nature": "The flamingo and the blue marlin are national symbols. Hurricanes and other tropical storms can bring heavy flooding and wind damage.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "The Bahamas does not actually border the Caribbean Sea, though it is often called a Caribbean nation.",
+        "The highest point in the whole country is only 64 m above sea level.",
+        "The closest Bahamian land is just 80 km from Florida."
+      ],
+      "vocab": [
+        [
+          "Coral",
+          "Tiny sea animals whose hard skeletons build reefs and islands."
+        ],
+        [
+          "Gulf Stream",
+          "A warm, fast ocean current in the Atlantic."
+        ],
+        [
+          "Archipelago",
+          "A group or chain of islands."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "In which body of water do the Bahamas lie?",
+          "c": [
+            "Caribbean Sea",
+            "Gulf of America",
+            "North Atlantic Ocean",
+            "Pacific Ocean"
+          ],
+          "a": 2,
+          "why": "The Bahamas lies in the North Atlantic, southeast of Florida."
+        },
+        {
+          "q": "Which people lived in the Bahamas when Columbus arrived?",
+          "c": [
+            "Lucayan",
+            "Maya",
+            "Aztec",
+            "Olmec"
+          ],
+          "a": 0,
+          "why": "Lucayan Indians inhabited the islands in 1492."
+        },
+        {
+          "q": "In what year did the Bahamas gain independence?",
+          "c": [
+            "1647",
+            "1783",
+            "1492",
+            "1973"
+          ],
+          "a": 3,
+          "why": "Independence from the UK came on 10 July 1973."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "barbados",
+      "name": "Barbados",
+      "official": "Barbados",
+      "alt": [
+
+      ],
+      "iso2": "BB",
+      "iso3": "BRB",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "bb.svg",
+      "flagAlt": "Three equal vertical bands of ultramarine blue (left side), gold, and ultramarine blue with a black trident head centered on the gold band.",
+      "capitals": [
+        {
+          "name": "Bridgetown",
+          "role": "Capital",
+          "lat": 13.1,
+          "lon": -59.617
+        }
+      ],
+      "cities": [
+        [
+          "Bridgetown",
+          89000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official) and Bajan, an English-based creole used in everyday settings.",
+      "currency": {
+        "name": "Barbados Dollar",
+        "code": "BBD"
+      },
+      "currencies": [
+        {
+          "name": "Barbados Dollar",
+          "code": "BBD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 431,
+        "land": 431,
+        "year": 2024
+      },
+      "population": {
+        "value": 282623,
+        "year": 2025
+      },
+      "density": {
+        "value": 655.4,
+        "year": 2024
+      },
+      "urban": {
+        "value": 59.7,
+        "year": 2025
+      },
+      "government": "Parliamentary republic",
+      "independence": "30 November 1966, from the UK",
+      "holiday": "Independence Day, 30 November",
+      "symbols": "Neptune's trident, pelican, and the red bird of paradise flower ('Pride of Barbados')",
+      "summary": {
+        "explorer": "Barbados is the easternmost island in the Caribbean. It is fairly flat, with gentle hills in the middle.",
+        "investigator": "No one lived on Barbados when the British settled it in 1627. Enslaved Africans worked its sugar plantations until slavery ended in 1834. Barbados became independent in 1966 and a republic in 2021.",
+        "researcher": "For a time, Barbados led the Caribbean sugar industry, but by 1720 Jamaica and the Leeward Islands had passed it. Sugar, rum, and molasses stayed important through most of the 1900s, until tourism and manufacturing took the lead in the 1990s. When Barbados became a republic in 2021, former Governor-General Sandra Mason was elected the first president. Historic Bridgetown and its Garrison is a UNESCO World Heritage site."
+      },
+      "geography": {
+        "terrain": "Fairly flat, rising gently to a central highland; Mount Hillaby (336 m) is the highest point.",
+        "highest": [
+          "Mount Hillaby",
+          336
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 97,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with a rainy season from June to October.",
+        "water": "Barbados sits in the North Atlantic Ocean, northeast of Venezuela, with 97 km of coastline. The Constitution River flows through the center of Bridgetown.",
+        "resources": "Petroleum, fish, and natural gas."
+      },
+      "history": {
+        "text": "Barbados had no inhabitants when the British settled it in 1627. Enslaved Africans worked the sugar plantations, which at first led the Caribbean sugar industry. Slavery was abolished in 1834, but sugar, rum, and molasses remained the base of the economy for over a century. Social and political reforms in the 1940s and 1950s led to independence from the UK in 1966. In 2021, Barbados became a republic with Sandra Mason as its first president.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is official, and Bajan, an English-based creole, is widely used in everyday talk. Bridgetown, the capital, is named for a bridge over the Constitution River. Historic Bridgetown and its Garrison is the country's World Heritage site.",
+      "nature": "Hurricanes reach Barbados less often than many Caribbean islands. The pelican and the red bird of paradise flower are national symbols.",
+      "heritage": [
+        "Historic Bridgetown and its Garrison"
+      ],
+      "curiosities": [
+        "Barbados was uninhabited when British settlers arrived in 1627.",
+        "Barbados is the easternmost island in the Caribbean.",
+        "Bridgetown was first called Indian Bridge in 1628."
+      ],
+      "vocab": [
+        [
+          "Republic",
+          "A country whose head of state is not a king or queen."
+        ],
+        [
+          "Molasses",
+          "A thick, dark syrup made when sugar is processed."
+        ],
+        [
+          "Garrison",
+          "A fort or post where soldiers are stationed."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "In what year did Barbados become a republic?",
+          "c": [
+            "1966",
+            "2021",
+            "1834",
+            "1627"
+          ],
+          "a": 1,
+          "why": "Barbados became a republic in 2021."
+        },
+        {
+          "q": "Who was elected the first president of Barbados?",
+          "c": [
+            "Mary Eugenia Charles",
+            "Maurice Bishop",
+            "Sandra Mason",
+            "Vicente Fox"
+          ],
+          "a": 2,
+          "why": "Former Governor-General Sandra Mason became the first president."
+        },
+        {
+          "q": "What makes Barbados's location special?",
+          "c": [
+            "It is the easternmost Caribbean island",
+            "It is the westernmost island of the Greater Antilles",
+            "It is the largest Caribbean island",
+            "It is the closest island to Florida"
+          ],
+          "a": 0,
+          "why": "Barbados lies farther east than any other Caribbean island."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "belize",
+      "name": "Belize",
+      "official": "Belize",
+      "alt": [
+
+      ],
+      "iso2": "BZ",
+      "iso3": "BLZ",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "bz.svg",
+      "flagAlt": "Royal blue with a narrow red stripe along the top and the bottom edges; the coat of arms is on a large white disk at the center and shows a shield flanked by two workers in front of a mahogany tree, with the motto SUB UMBRA FLOREO (I Flourish in the Shade) on a scroll at the bottom; a green garland of 50 mahogany leaves rings the coat of arms.",
+      "capitals": [
+        {
+          "name": "Belmopan",
+          "role": "Capital",
+          "lat": 17.25,
+          "lon": -88.767
+        }
+      ],
+      "cities": [
+        [
+          "Belmopan",
+          23000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official), with Spanish, Creole, Maya, German and Garifuna also widely spoken.",
+      "currency": {
+        "name": "Belize Dollar",
+        "code": "BZD"
+      },
+      "currencies": [
+        {
+          "name": "Belize Dollar",
+          "code": "BZD"
+        }
+      ],
+      "timezones": "One time zone: UTC−6.",
+      "area": {
+        "total": 22966,
+        "land": 22810,
+        "year": 2024
+      },
+      "population": {
+        "value": 422924,
+        "year": 2025
+      },
+      "density": {
+        "value": 18.3,
+        "year": 2024
+      },
+      "urban": {
+        "value": 41.6,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "21 September 1981, from the UK",
+      "holiday": "Independence Day, 21 September; also Battle of St. George's Caye Day (National Day), 10 September",
+      "symbols": "Baird's tapir, keel-billed toucan, and black orchid",
+      "summary": {
+        "explorer": "Belize is a small country in Central America on the Caribbean Sea. English is its official language.",
+        "investigator": "Maya city-states once stood in Belize. Britain made it the colony of British Honduras in 1862, and it became independent in 1981.",
+        "researcher": "Border disputes between the UK and Guatemala delayed Belize's independence, and Guatemala did not recognize the new country until 1992; the two still disagree over their border. Belize is the only Central American country with no Pacific coastline. Tourism is now the main part of the economy. The capital, Belmopan, is named for two rivers, the Belize and the Mopan."
+      },
+      "geography": {
+        "terrain": "A flat, swampy coastal plain with low mountains in the south; Doyle's Delight (1,124 m) is the highest point.",
+        "highest": [
+          "Doyle's Delight",
+          1124
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 386,
+        "neighbors": [
+          "guatemala",
+          "mexico"
+        ],
+        "climate": "Tropical, very hot and humid, with a rainy season (May to November) and a dry season (February to May).",
+        "water": "Belize faces the Caribbean Sea with 386 km of coastline. The Belize River is the longest river in the country.",
+        "resources": "Timber, fish, hydropower, and land that could be farmed."
+      },
+      "history": {
+        "text": "Several Maya city-states stood in Belize until they declined around the end of the first thousand years A.D. Britain and Spain disputed the region in the 1600s and 1700s. It formally became the colony of British Honduras in 1862. Border disagreements between the UK and Guatemala delayed independence until 1981, and Guatemala recognized Belize only in 1992. The two countries still have an ongoing border dispute.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is official, and many people also speak Spanish and Creole, along with Maya, German, and Garifuna. Belmopan is a small capital city. Belize celebrates both National Day on 10 September and Independence Day on 21 September.",
+      "nature": "Baird's tapir, a large forest mammal, the keel-billed toucan, and the black orchid are national symbols. Hurricanes and coastal flooding are common from June to November.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Belmopan's name joins the names of two rivers: the Belize and the Mopan.",
+        "Belize is the only country in Central America without a Pacific coastline.",
+        "Before 1981, Belize was a British colony called British Honduras."
+      ],
+      "vocab": [
+        [
+          "Tapir",
+          "A large forest animal with a short, bendable snout."
+        ],
+        [
+          "City-state",
+          "A city that rules itself and the land around it like a small country."
+        ],
+        [
+          "Border dispute",
+          "A disagreement between countries about where the line between them should be."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What was Belize called when it was a British colony?",
+          "c": [
+            "British Guiana",
+            "British Honduras",
+            "New Spain",
+            "Gran Colombia"
+          ],
+          "a": 1,
+          "why": "It became the colony of British Honduras in 1862."
+        },
+        {
+          "q": "Which neighboring country did not recognize Belize until 1992?",
+          "c": [
+            "Mexico",
+            "Honduras",
+            "Guatemala",
+            "El Salvador"
+          ],
+          "a": 2,
+          "why": "Guatemala and Belize still have an ongoing border dispute."
+        },
+        {
+          "q": "Which large forest mammal is a national symbol of Belize?",
+          "c": [
+            "White-tailed deer",
+            "Fallow deer",
+            "Beaver",
+            "Baird's tapir"
+          ],
+          "a": 3,
+          "why": "Baird's tapir is one of Belize's national symbols."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "official": "Canada",
+      "alt": [
+
+      ],
+      "iso2": "CA",
+      "iso3": "CAN",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "ca.svg",
+      "flagAlt": "Two vertical bands of red on each side, with a white square between them; a large 11-pointed red maple leaf is centered in the white square.",
+      "capitals": [
+        {
+          "name": "Ottawa",
+          "role": "Capital",
+          "lat": 45.417,
+          "lon": -75.7
+        }
+      ],
+      "cities": [
+        [
+          "Toronto",
+          6372000
+        ],
+        [
+          "Montreal",
+          4308000
+        ],
+        [
+          "Vancouver",
+          2657000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "English and French are both official; Chinese languages, Spanish, Punjabi, Arabic and others are also spoken.",
+      "currency": {
+        "name": "Canadian Dollar",
+        "code": "CAD"
+      },
+      "currencies": [
+        {
+          "name": "Canadian Dollar",
+          "code": "CAD"
+        }
+      ],
+      "timezones": "Six time zones; Ottawa uses UTC−5 (Standard Time).",
+      "area": {
+        "total": 9984670,
+        "land": 9093507,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 41651653,
+        "year": 2025
+      },
+      "density": {
+        "value": 4.7,
+        "year": 2024
+      },
+      "urban": {
+        "value": 82.9,
+        "year": 2025
+      },
+      "government": "Federal parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "1 July 1867, union of British North American colonies (recognized by the UK 11 December 1931)",
+      "holiday": "Canada Day, 1 July",
+      "symbols": "Maple leaf and beaver",
+      "summary": {
+        "explorer": "Canada is the second-largest country in the world. It lies north of the United States and has more lakes than all other countries combined.",
+        "investigator": "Canada became a self-governing country in 1867 while keeping ties to the British crown. Its official languages are English and French. It shares the world's longest international border with the United States, and about 90% of Canadians live within 160 km of it.",
+        "researcher": "Canada gained full lawmaking independence from Britain in 1931 and its own constitution through the Canada Act of 1982. It touches three oceans: the Atlantic, the Pacific, and the Arctic. The climate ranges from temperate in the south to arctic in the north, where permafrost makes building difficult. Mount Logan (5,959 m) is the highest point, and the Mackenzie (4,241 km) is the longest river."
+      },
+      "geography": {
+        "terrain": "Mostly plains, with mountains in the west and lowlands in the southeast.",
+        "highest": [
+          "Mount Logan",
+          5959
+        ],
+        "lowest": [
+          "Atlantic/Pacific/Arctic Oceans",
+          0
+        ],
+        "coastKm": 202080,
+        "neighbors": [
+          "denmark",
+          "united-states-of-america"
+        ],
+        "climate": "Temperate in the south, becoming subarctic and arctic in the north.",
+        "water": "Canada has more fresh water than any other country and at least 2 million lakes, including Great Bear Lake and Great Slave Lake. It shares the Great Lakes and the Saint Lawrence River with the US.",
+        "resources": "Iron ore, nickel, gold, uranium, potash, diamonds, fish, timber, wildlife, petroleum, natural gas, hydropower, and more."
+      },
+      "history": {
+        "text": "Canada became a self-governing dominion in 1867 while keeping ties to the British crown. It gained legislative independence from Britain in 1931 and completed its constitutional independence with the Canada Act of 1982. Its economy and technology have grown side by side with those of its southern neighbor, the United States. Canada continues to work on health care, education, and the concerns of French-speaking Quebec.",
+        "links": [
+
+        ]
+      },
+      "culture": "English and French are both official languages, and many other languages are spoken by newer Canadians. The largest cities are Toronto, Montreal, and Vancouver. UNESCO sites include the Historic District of Old Québec, the Rideau Canal, and L’Anse aux Meadows.",
+      "nature": "Canada's huge wild lands include the Canadian Rocky Mountain Parks and Wood Buffalo National Park. The beaver is a national symbol, and wildlife is counted among the country's natural resources.",
+      "heritage": [
+        "Canadian Rocky Mountain Parks",
+        "Historic District of Old Québec",
+        "L’Anse aux Meadows National Historic Site",
+        "Wood Buffalo National Park",
+        "Rideau Canal"
+      ],
+      "curiosities": [
+        "Canada has at least 2 million and possibly over 3 million lakes, more than all other countries combined.",
+        "About 90% of Canadians live within 160 km of the US border.",
+        "The name Ottawa comes from an Algonquin word, adawe, meaning 'to trade.'"
+      ],
+      "vocab": [
+        [
+          "Dominion",
+          "A self-governing country within the British Empire."
+        ],
+        [
+          "Permafrost",
+          "Ground that stays frozen all year long."
+        ],
+        [
+          "Francophone",
+          "French-speaking."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What are Canada's two official languages?",
+          "c": [
+            "English and Spanish",
+            "English and French",
+            "French and Punjabi",
+            "English only"
+          ],
+          "a": 1,
+          "why": "English and French are both official in Canada."
+        },
+        {
+          "q": "Which is Canada's national holiday?",
+          "c": [
+            "Independence Day, 4 July",
+            "Battle of St. George's Caye Day, 10 September",
+            "Triumph of the Revolution, 1 January",
+            "Canada Day, 1 July"
+          ],
+          "a": 3,
+          "why": "Canada Day on 1 July marks the 1867 union."
+        },
+        {
+          "q": "What is Canada's highest point?",
+          "c": [
+            "Mount Logan",
+            "Mount McKinley",
+            "Pico de Orizaba",
+            "Mount Rainier"
+          ],
+          "a": 0,
+          "why": "Mount Logan rises to 5,959 m."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "costa-rica",
+      "name": "Costa Rica",
+      "official": "Republic of Costa Rica",
+      "alt": [
+        "Republic of Costa Rica"
+      ],
+      "iso2": "CR",
+      "iso3": "CRI",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "cr.svg",
+      "flagAlt": "Five horizontal bands of blue (top), white, red (double-width), white, and blue, with the coat of arms in a white elliptical disk placed toward the left side of the red band.",
+      "capitals": [
+        {
+          "name": "San José",
+          "role": "Capital",
+          "lat": 9.933,
+          "lon": -84.083
+        }
+      ],
+      "cities": [
+        [
+          "San Jose",
+          1462000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official) and English.",
+      "currency": {
+        "name": "Costa Rican Colon",
+        "code": "CRC"
+      },
+      "currencies": [
+        {
+          "name": "Costa Rican Colon",
+          "code": "CRC"
+        }
+      ],
+      "timezones": "One time zone: UTC−6.",
+      "area": {
+        "total": 51100,
+        "land": 50560,
+        "year": 2024
+      },
+      "population": {
+        "value": 5152950,
+        "year": 2025
+      },
+      "density": {
+        "value": 101.5,
+        "year": 2024
+      },
+      "urban": {
+        "value": 79.7,
+        "year": 2025
+      },
+      "government": "Presidential republic",
+      "independence": "15 September 1821, from Spain",
+      "holiday": "Independence Day, 15 September",
+      "symbols": "Yiguirro (clay-colored thrush)",
+      "summary": {
+        "explorer": "Costa Rica is a Central American country between Nicaragua and Panama. It has two coasts and more than 100 volcanic cones.",
+        "investigator": "Spanish settlers struggled with heat, disease, Indigenous resistance, and pirates, so the first lasting town, Cartago, was not founded until 1563. Costa Rica declared independence in 1821 and has had a mostly peaceful democracy since the late 1800s.",
+        "researcher": "Only two brief periods of violence, in 1917–19 and in 1948, have interrupted Costa Rica's democracy. Arenal is its most active volcano, and Irazu, just east of San José, covered the capital with ash in 1963–65. The economy has grown beyond farming into technology and tourism. Cocos Island National Park and Area de Conservación Guanacaste are UNESCO World Heritage sites."
+      },
+      "geography": {
+        "terrain": "Coastal plains separated by rugged mountains with over 100 volcanic cones; Cerro Chirripo (3,819 m) is the highest point.",
+        "highest": [
+          "Cerro Chirripo",
+          3819
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 1290,
+        "neighbors": [
+          "nicaragua",
+          "panama"
+        ],
+        "climate": "Tropical and subtropical, with a dry season (December to April), a rainy season (May to November), and cooler highlands.",
+        "water": "Costa Rica borders both the Caribbean Sea and the North Pacific Ocean, with 1,290 km of coastline. Lowlands often flood when the rainy season begins.",
+        "resources": "Hydropower."
+      },
+      "history": {
+        "text": "Spain explored Costa Rica in the early 1500s, but early colonies failed because of disease, heat, Indigenous resistance, and pirate raids. The first permanent settlement, Cartago, was founded in 1563 in the cool central highlands. Costa Rica joined other Central American provinces in declaring independence from Spain in 1821, then proclaimed its own independence when their federation broke up in 1838. Apart from a 1917 coup and a short civil war in 1948, its democracy has developed peacefully since the late 1800s.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is official, and English is also spoken. San José, the capital and largest city, was renamed for Saint Joseph after first being called Villa Nueva. UNESCO sites include the Precolumbian Chiefdom Settlements with Stone Spheres of the Diquís.",
+      "nature": "Protected areas such as Area de Conservación Guanacaste, Cocos Island National Park, and La Amistad are World Heritage sites. The yiguirro, or clay-colored thrush, is the national bird.",
+      "heritage": [
+        "Cocos Island National Park",
+        "Area de Conservación Guanacaste",
+        "Precolumbian Chiefdom Settlements with Stone Spheres of the Diquís",
+        "Talamanca Range-La Amistad Reserves / La Amistad National Park"
+      ],
+      "curiosities": [
+        "Costa Rica has more than 100 volcanic cones.",
+        "Four volcanoes, two of them active, rise near the capital, San José.",
+        "A 1968 eruption of Arenal destroyed the town of Tabacon."
+      ],
+      "vocab": [
+        [
+          "Volcanic cone",
+          "A cone-shaped hill built up by a volcano."
+        ],
+        [
+          "Democracy",
+          "A government in which people choose their leaders by voting."
+        ],
+        [
+          "Settlement",
+          "A place where people set up homes to live."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What was the first permanent Spanish settlement in Costa Rica?",
+          "c": [
+            "San José",
+            "León Viejo",
+            "Cartago",
+            "Antigua Guatemala"
+          ],
+          "a": 2,
+          "why": "Cartago was founded in 1563 in the central highlands."
+        },
+        {
+          "q": "Which is Costa Rica's most active volcano?",
+          "c": [
+            "Irazu",
+            "Arenal",
+            "Poas",
+            "Pacaya"
+          ],
+          "a": 1,
+          "why": "Arenal is Costa Rica's most active volcano."
+        },
+        {
+          "q": "What is Costa Rica's national bird?",
+          "c": [
+            "Quetzal",
+            "Palmchat",
+            "Turquoise-browed motmot",
+            "Yiguirro"
+          ],
+          "a": 3,
+          "why": "The yiguirro, or clay-colored thrush, is Costa Rica's national symbol."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "cuba",
+      "name": "Cuba",
+      "official": "Republic of Cuba",
+      "alt": [
+        "Republic of Cuba"
+      ],
+      "iso2": "CU",
+      "iso3": "CUB",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "cu.svg",
+      "flagAlt": "Five equal horizontal bands of blue (top, center, and bottom) alternating with white; a red equilateral triangle based on the left side has a five-pointed white star in the center.",
+      "capitals": [
+        {
+          "name": "Havana",
+          "role": "Capital",
+          "lat": 23.117,
+          "lon": -82.35
+        }
+      ],
+      "cities": [
+        [
+          "Havana",
+          2149000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official).",
+      "currency": {
+        "name": "Cuban Peso",
+        "code": "CUP"
+      },
+      "currencies": [
+        {
+          "name": "Cuban Peso",
+          "code": "CUP"
+        }
+      ],
+      "timezones": "One time zone: UTC−5, with daylight saving time.",
+      "area": {
+        "total": 109884,
+        "land": 103800,
+        "year": 2024
+      },
+      "population": {
+        "value": 10937203,
+        "year": 2025
+      },
+      "density": {
+        "value": 105.8,
+        "year": 2024
+      },
+      "urban": {
+        "value": 77.2,
+        "year": 2025
+      },
+      "government": "Communist state",
+      "independence": "10 December 1898 from Spain and 20 May 1902 from US administration; the Cuban government does not treat these as independence days",
+      "holiday": "Triumph of the Revolution (Liberation Day), 1 January",
+      "symbols": "Royal palm",
+      "summary": {
+        "explorer": "Cuba is the largest country in the Caribbean. It is an island about 150 km south of Florida.",
+        "investigator": "Spain ruled Cuba for centuries, and Havana was the starting point for treasure fleets sailing to Spain. Cuba became an independent republic in 1902. Since Fidel Castro's revolution in 1959, it has been a communist state.",
+        "researcher": "Enslaved Africans were brought to work Cuba's coffee and sugar plantations. With US help in the Spanish-American War of 1898, Cubans ended Spanish rule, and Cuba became a republic in 1902. Fidel Castro ruled for nearly five decades, followed by his brother Raul in 2008 and Miguel Diaz-Canel in 2018. A US embargo has been in place since 1961, and relations between the two countries remain tense."
+      },
+      "geography": {
+        "terrain": "Mostly flat to rolling plains, with rugged hills and mountains in the southeast; Pico Turquino (1,974 m) is the highest point.",
+        "highest": [
+          "Pico Turquino",
+          1974
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 3735,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and moderated by trade winds, with a dry season (November to April) and a rainy season (May to October).",
+        "water": "Cuba lies between the Caribbean Sea and the North Atlantic Ocean with 3,735 km of coastline. Its east coast faces hurricanes from August to November.",
+        "resources": "Cobalt, nickel, iron ore, chromium, copper, salt, timber, petroleum, and farmland."
+      },
+      "history": {
+        "text": "The native Amerindian population began to decline after Columbus arrived in 1492, and Spain developed Cuba as a colony for centuries. Large numbers of enslaved Africans were brought to work the plantations. The Spanish-American War of 1898 ended Spanish rule, and after a few years of US military rule, Cuba became a republic in 1902. Fidel Castro led a rebel army to victory in 1959 and set up a communist government. The US and Cuba reopened embassies in 2015, but the US embargo begun in 1961 remains.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is the official language. Havana, the capital and largest city, was first named San Cristobal de la Habana. Cuba has nine UNESCO World Heritage sites, including Old Havana and the Viñales Valley.",
+      "nature": "Alejandro de Humboldt National Park is a protected natural World Heritage site. The royal palm is Cuba's national symbol.",
+      "heritage": [
+        "Old Havana and its Fortification System",
+        "Trinidad and the Valley de los Ingenios",
+        "Viñales Valley",
+        "Alejandro de Humboldt National Park",
+        "Historic Centre of Camagüey"
+      ],
+      "curiosities": [
+        "Cuba is the westernmost island of the Greater Antilles.",
+        "On average, a hurricane strikes Cuba about every other year.",
+        "Cuba has sometimes changed its daylight saving time schedule on short notice to save electricity."
+      ],
+      "vocab": [
+        [
+          "Embargo",
+          "A government ban on trade with another country."
+        ],
+        [
+          "Communist state",
+          "A country run by one party, where the government controls most of the economy."
+        ],
+        [
+          "Treasure fleet",
+          "A group of ships that carried gold, silver, and goods back to Spain."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the largest country in the Caribbean?",
+          "c": [
+            "Jamaica",
+            "Haiti",
+            "Cuba",
+            "Dominican Republic"
+          ],
+          "a": 2,
+          "why": "Cuba is the largest country in the Caribbean."
+        },
+        {
+          "q": "Who led a rebel army to victory in Cuba in 1959?",
+          "c": [
+            "Rafael Trujillo",
+            "Fidel Castro",
+            "Daniel Ortega",
+            "Manuel Noriega"
+          ],
+          "a": 1,
+          "why": "Fidel Castro ruled Cuba for nearly five decades after 1959."
+        },
+        {
+          "q": "What is Cuba's national symbol?",
+          "c": [
+            "Maple leaf",
+            "Bald eagle",
+            "Quetzal",
+            "Royal palm"
+          ],
+          "a": 3,
+          "why": "The royal palm is Cuba's national symbol."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "dominica",
+      "name": "Dominica",
+      "official": "Commonwealth of Dominica",
+      "alt": [
+        "Commonwealth of Dominica"
+      ],
+      "iso2": "DM",
+      "iso3": "DMA",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "dm.svg",
+      "flagAlt": "Green with a centered cross of three equal bands in yellow, black, and white; in the center of the cross is a red disk with a Sisserou parrot surrounded by 10 five-pointed green stars edged in yellow.",
+      "capitals": [
+        {
+          "name": "Roseau",
+          "role": "Capital",
+          "lat": 15.3,
+          "lon": -61.4
+        }
+      ],
+      "cities": [
+        [
+          "Roseau",
+          15000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official) and French patois.",
+      "currency": {
+        "name": "East Caribbean Dollar",
+        "code": "XCD"
+      },
+      "currencies": [
+        {
+          "name": "East Caribbean Dollar",
+          "code": "XCD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 751,
+        "land": 751,
+        "year": 2024
+      },
+      "population": {
+        "value": 65871,
+        "year": 2025
+      },
+      "density": {
+        "value": 88.2,
+        "year": 2024
+      },
+      "urban": {
+        "value": 74.0,
+        "year": 2025
+      },
+      "government": "Parliamentary republic",
+      "independence": "3 November 1978, from the UK",
+      "holiday": "Independence Day, 3 November",
+      "symbols": "Sisserou parrot and Carib wood flower",
+      "summary": {
+        "explorer": "Dominica is a green, mountainous island in the Caribbean. It is called 'The Nature Island of the Caribbean.'",
+        "investigator": "Dominica was the last Caribbean island to be colonized by Europeans, because the Carib people fiercely resisted. It has five volcanoes, more than any other Caribbean island, and a famous Boiling Lake.",
+        "researcher": "France handed Dominica to Britain in 1763, and the island became independent in 1978. In 1980, Mary Eugenia Charles became the first female prime minister in the Caribbean and served for 15 years. Hurricane Maria in 2017 badly damaged roads, buildings, power, and farms. Morne Trois Pitons National Park protects part of the island's volcanic peaks and lush plant life."
+      },
+      "geography": {
+        "terrain": "Rugged volcanic mountains; Morne Diablotins (1,447 m) is the highest point.",
+        "highest": [
+          "Morne Diablotins",
+          1447
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 148,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, moderated by northeast trade winds, with heavy rainfall.",
+        "water": "Boiling Lake, on the slopes of Watt Mountain, is the second-largest thermally active lake in the world. Flash floods are a constant danger.",
+        "resources": "Timber, hydropower, and farmland."
+      },
+      "history": {
+        "text": "Fierce resistance by the native Caribs made Dominica the last Caribbean island colonized by Europeans. France gave it to Britain in 1763, and it became a British colony in 1805. Slavery ended in 1833, and in 1835 the first three men of African descent were elected to the island's assembly. Dominica ran its own internal affairs from 1967 and became independent in 1978. In 2017, Hurricane Maria caused heavy damage across the island.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is official, and many people speak French patois. Roseau, the capital, takes its name from the French word for 'reed,' after reeds that grew by the river. Morne Trois Pitons National Park is the country's World Heritage site.",
+      "nature": "Dominica's rich plant and animal life is protected by a large system of parks. The Valley of Desolation and Boiling Lake are popular volcanic sights, and the sisserou parrot is a national symbol.",
+      "heritage": [
+        "Morne Trois Pitons National Park"
+      ],
+      "curiosities": [
+        "Five of the 16 volcanoes in the Lesser Antilles chain are on Dominica.",
+        "Boiling Lake is the second-largest thermally active lake in the world.",
+        "The name of the capital, Roseau, is French for 'reed.'"
+      ],
+      "vocab": [
+        [
+          "Thermal",
+          "Having to do with heat."
+        ],
+        [
+          "Flash flood",
+          "A sudden flood that rises very quickly after heavy rain."
+        ],
+        [
+          "Associated state",
+          "A territory that runs its own affairs but keeps ties with another country."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What nickname does Dominica have?",
+          "c": [
+            "The Land of Volcanoes",
+            "The Nature Island of the Caribbean",
+            "The Silver Mountain",
+            "The Spice Island"
+          ],
+          "a": 1,
+          "why": "Its lush plants and animals earn it the name Nature Island of the Caribbean."
+        },
+        {
+          "q": "Who became the first female prime minister in the Caribbean?",
+          "c": [
+            "Sandra Mason",
+            "Maurice Bishop",
+            "Mary Eugenia Charles",
+            "Juan Bosch"
+          ],
+          "a": 2,
+          "why": "Mary Eugenia Charles led Dominica from 1980 for 15 years."
+        },
+        {
+          "q": "How many volcanoes are on Dominica?",
+          "c": [
+            "5",
+            "1",
+            "16",
+            "41"
+          ],
+          "a": 0,
+          "why": "Dominica has five volcanoes, more than any other Caribbean island."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "dominican-republic",
+      "name": "Dominican Republic",
+      "official": "Dominican Republic",
+      "alt": [
+
+      ],
+      "iso2": "DO",
+      "iso3": "DOM",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "do.svg",
+      "flagAlt": "A centered white cross extends to the edges and divides the flag into four rectangles; the top ones are ultramarine blue (left side) and vermilion red, and the bottom ones are vermilion red (left side) and ultramarine blue; a small coat of arms with a shield supported by a laurel branch and a palm branch is at the center of the cross; above the shield, a blue ribbon displays the motto DIOS, PATRIA, LIBERTAD (God, Fatherland, Liberty); below the shield, REPUBLICA DOMINICANA is on a red ribbon; on the shield, a Bible is opened to a verse that reads \"Y la verdad nos hara libre\" (And the truth shall set you free).",
+      "capitals": [
+        {
+          "name": "Santo Domingo",
+          "role": "Capital",
+          "lat": 18.467,
+          "lon": -69.9
+        }
+      ],
+      "cities": [
+        [
+          "Santo Domingo",
+          3524000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official).",
+      "currency": {
+        "name": "Dominican Peso",
+        "code": "DOP"
+      },
+      "currencies": [
+        {
+          "name": "Dominican Peso",
+          "code": "DOP"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 48670,
+        "land": 48320,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 11520487,
+        "year": 2025
+      },
+      "density": {
+        "value": 237.1,
+        "year": 2024
+      },
+      "urban": {
+        "value": 72.5,
+        "year": 2025
+      },
+      "government": "Presidential republic",
+      "independence": "27 February 1844, from Haiti",
+      "holiday": "Independence Day, 27 February",
+      "symbols": "Palmchat (bird)",
+      "summary": {
+        "explorer": "The Dominican Republic covers the eastern two-thirds of the island of Hispaniola. It has the tallest mountain in the Caribbean.",
+        "investigator": "Christopher Columbus claimed the island in 1492, and it became Spain's starting point for conquering the Caribbean and the American mainland. The country won independence from Haiti in 1844. The old colonial city of Santo Domingo is a UNESCO World Heritage site.",
+        "researcher": "The land includes Pico Duarte (3,098 m), the Caribbean's highest peak, and Lago Enriquillo (−46 m), its lowest point and largest lake. After independence, the Dominicans briefly rejoined the Spanish Empire in 1861 but won freedom again in 1865. Rafael Trujillo ruled as a dictator from 1930 to 1961. Regular competitive elections have been held since 1996."
+      },
+      "geography": {
+        "terrain": "Rugged highlands and mountains with fertile valleys between them.",
+        "highest": [
+          "Pico Duarte",
+          3098
+        ],
+        "lowest": [
+          "Lago Enriquillo",
+          -46
+        ],
+        "coastKm": 1288,
+        "neighbors": [
+          "haiti"
+        ],
+        "climate": "Tropical maritime, with little change in temperature but seasonal changes in rainfall.",
+        "water": "Lago Enriquillo, a 500 sq km saltwater lake, lies below sea level. The country has 1,288 km of coastline on the Caribbean Sea and the North Atlantic Ocean.",
+        "resources": "Nickel, bauxite, gold, silver, and farmland."
+      },
+      "history": {
+        "text": "The Taino divided the island into five chiefdoms before Europeans arrived. Columbus claimed it in 1492, and in 1697 Spain recognized French rule over the western third, which later became Haiti. Haiti ruled the eastern part for 22 years before it won independence as the Dominican Republic in 1844. After a brief return to Spanish rule from 1861 to 1865, the country went through unstable times, including Rafael Trujillo's dictatorship (1930–1961). Since 1996, regular competitive elections have been held.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is the official language. Santo Domingo, the capital and largest city, is named after Saint Dominic de Guzman, founder of the Dominican Order. The Colonial City of Santo Domingo is the country's World Heritage site.",
+      "nature": "The palmchat is the national bird. The country holds both the highest mountain and the lowest point in the Caribbean.",
+      "heritage": [
+        "Colonial City of Santo Domingo"
+      ],
+      "curiosities": [
+        "The Dominican Republic has the Caribbean's tallest mountain, Pico Duarte, and its lowest point and largest lake, Lago Enriquillo.",
+        "It is the second-largest country in the Antilles, after Cuba.",
+        "Before Europeans came, the Taino divided the island into five chiefdoms."
+      ],
+      "vocab": [
+        [
+          "Chiefdom",
+          "An area ruled by a chief."
+        ],
+        [
+          "Dictator",
+          "A ruler with total power who was not freely chosen by the people."
+        ],
+        [
+          "Colonial",
+          "From the time when a land was ruled by a faraway country."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the highest mountain in the Caribbean?",
+          "c": [
+            "Pico Turquino",
+            "Blue Mountain Peak",
+            "Pic la Selle",
+            "Pico Duarte"
+          ],
+          "a": 3,
+          "why": "Pico Duarte in the Dominican Republic rises to 3,098 m."
+        },
+        {
+          "q": "From which country did the Dominican Republic gain independence in 1844?",
+          "c": [
+            "Spain",
+            "Haiti",
+            "France",
+            "The United States"
+          ],
+          "a": 1,
+          "why": "Haiti had ruled the area for 22 years before 1844."
+        },
+        {
+          "q": "What is special about Lago Enriquillo?",
+          "c": [
+            "It is the Caribbean's lowest point and largest lake",
+            "It is a lake of natural asphalt",
+            "It is the highest lake in North America",
+            "It is a boiling volcanic lake"
+          ],
+          "a": 0,
+          "why": "Lago Enriquillo lies 46 m below sea level and is the Caribbean's largest lake."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "el-salvador",
+      "name": "El Salvador",
+      "official": "Republic of El Salvador",
+      "alt": [
+        "Republic of El Salvador"
+      ],
+      "iso2": "SV",
+      "iso3": "SLV",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "sv.svg",
+      "flagAlt": "Three equal horizontal bands of cobalt blue (top), white, and cobalt blue, with the national coat of arms centered in the white band; the coat of arms has a round emblem with the words REPUBLICA DE EL SALVADOR EN LA AMERICA CENTRAL around it.",
+      "capitals": [
+        {
+          "name": "San Salvador",
+          "role": "Capital",
+          "lat": 13.7,
+          "lon": -89.2
+        }
+      ],
+      "cities": [
+        [
+          "San Salvador",
+          1116000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official), with Nawat spoken by some Indigenous people.",
+      "currency": {
+        "name": "El Salvador Colon",
+        "code": "SVC"
+      },
+      "currencies": [
+        {
+          "name": "El Salvador Colon",
+          "code": "SVC"
+        },
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC−6.",
+      "area": {
+        "total": 21040,
+        "land": 20720,
+        "year": 2024
+      },
+      "population": {
+        "value": 6365503,
+        "year": 2025
+      },
+      "density": {
+        "value": 305.9,
+        "year": 2024
+      },
+      "urban": {
+        "value": 75.5,
+        "year": 2025
+      },
+      "government": "Presidential republic",
+      "independence": "15 September 1821, from Spain",
+      "holiday": "Independence Day, 15 September",
+      "symbols": "Turquoise-browed motmot (bird)",
+      "summary": {
+        "explorer": "El Salvador is the smallest country in Central America. It is known as the Land of Volcanoes.",
+        "investigator": "El Salvador is the only Central American country with no Caribbean coast; it faces the Pacific Ocean. It became independent from Spain in 1821 and left the Central American Federation in 1839.",
+        "researcher": "A 12-year civil war cost about 75,000 lives before a peace treaty in 1992 brought military and political reforms. The capital, San Salvador, lies just below the slopes of the San Salvador volcano, which last erupted in 1917. Joya de Cerén is the country's UNESCO World Heritage site. El Salvador uses both the colón and the US dollar."
+      },
+      "geography": {
+        "terrain": "Mostly mountains, with a narrow coastal belt and a central plateau; Cerro El Pital (2,730 m) is the highest point.",
+        "highest": [
+          "Cerro El Pital",
+          2730
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 307,
+        "neighbors": [
+          "guatemala",
+          "honduras"
+        ],
+        "climate": "Tropical, with a rainy season (May to October) and a dry season (November to April); milder in the uplands.",
+        "water": "El Salvador has 307 km of coastline, all on the North Pacific Ocean.",
+        "resources": "Hydropower, geothermal power, petroleum, and farmland."
+      },
+      "history": {
+        "text": "Spanish colonists founded San Salvador in 1526. El Salvador gained independence from Spain in 1821 and from the Central American Federation in 1839. A 12-year civil war cost about 75,000 lives. In 1992, the government and rebel forces signed a treaty that ended the war and brought reforms. In recent years, the country has struggled with very high crime and powerful gangs.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is official, and some Indigenous people speak Nawat. The capital's name means 'Holy Savior'; Spanish colonists founded it on the feast day of the Transfiguration of the Savior, Jesus Christ. Joya de Cerén Archaeological Site is a UNESCO World Heritage site.",
+      "nature": "Volcanoes such as San Miguel, Santa Ana, and Izalco rise across the country, and earthquakes are frequent. The turquoise-browed motmot is the national bird.",
+      "heritage": [
+        "Joya de Cerén Archaeological Site"
+      ],
+      "curiosities": [
+        "San Salvador means 'Holy Savior' in Spanish.",
+        "El Salvador is the smallest country in Central America.",
+        "The capital sits just below the slopes of a volcano that last erupted in 1917."
+      ],
+      "vocab": [
+        [
+          "Geothermal",
+          "Heat energy that comes from deep inside the earth."
+        ],
+        [
+          "Treaty",
+          "A formal written agreement between groups or countries."
+        ],
+        [
+          "Uplands",
+          "Higher land away from the coast."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What nickname is El Salvador known by?",
+          "c": [
+            "Land of Volcanoes",
+            "The Nature Island",
+            "Land of the Eagle",
+            "Silver Mountain"
+          ],
+          "a": 0,
+          "why": "Frequent volcanic activity gives it the name Land of Volcanoes."
+        },
+        {
+          "q": "El Salvador is the only Central American country without a coast on which sea?",
+          "c": [
+            "North Pacific Ocean",
+            "Gulf of America",
+            "Caribbean Sea",
+            "Bering Sea"
+          ],
+          "a": 2,
+          "why": "All of El Salvador's coast is on the Pacific."
+        },
+        {
+          "q": "What does the name of the capital, San Salvador, mean?",
+          "c": [
+            "Silver mountain",
+            "Port of Spain",
+            "Saint Joseph",
+            "Holy Savior"
+          ],
+          "a": 3,
+          "why": "The city was named for the Savior, Jesus Christ."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "grenada",
+      "name": "Grenada",
+      "official": "Grenada",
+      "alt": [
+
+      ],
+      "iso2": "GD",
+      "iso3": "GRD",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "gd.svg",
+      "flagAlt": "A rectangle divided diagonally into yellow triangles (top and bottom) and green triangles (left and right), with a wide red border around the flag; three five-pointed yellow stars are centered on the top and bottom of the red border, with one larger yellow star on a red disk at the center of the flag; a small yellow-and-red nutmeg pod is on the left triangle.",
+      "capitals": [
+        {
+          "name": "Saint George's",
+          "role": "Capital",
+          "lat": 12.05,
+          "lon": -61.75
+        }
+      ],
+      "cities": [
+        [
+          "Saint George's",
+          39000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official) and French patois.",
+      "currency": {
+        "name": "East Caribbean Dollar",
+        "code": "XCD"
+      },
+      "currencies": [
+        {
+          "name": "East Caribbean Dollar",
+          "code": "XCD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 344,
+        "land": 344,
+        "year": 2024
+      },
+      "population": {
+        "value": 117303,
+        "year": 2025
+      },
+      "density": {
+        "value": 340.7,
+        "year": 2024
+      },
+      "urban": {
+        "value": 36.7,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "7 February 1974, from the UK",
+      "holiday": "Independence Day, 7 February",
+      "symbols": "Grenada dove and bougainvillea flower",
+      "summary": {
+        "explorer": "Grenada is a small island country in the southern Caribbean. In the 1900s, nutmeg became its leading export.",
+        "investigator": "France settled Grenada in the 1600s, and Britain took it in 1762. Over time the main export changed from sugar to cacao and then to nutmeg. Grenada became independent in 1974, as one of the smallest countries in the Western Hemisphere.",
+        "researcher": "In 1979, the leftist New Jewel Movement took power under Maurice Bishop. After Bishop was overthrown and killed in October 1983, US forces and those of six Caribbean nations stepped in. Democratic elections returned the next year and have continued since. An active undersea volcano called Kick 'em Jenny lies about 8 km north of the island."
+      },
+      "geography": {
+        "terrain": "A volcanic island with central mountains; Mount Saint Catherine (840 m) is the highest point.",
+        "highest": [
+          "Mount Saint Catherine",
+          840
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 121,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, tempered by northeast trade winds.",
+        "water": "Grenada lies between the Caribbean Sea and the Atlantic Ocean with 121 km of coastline. Kick 'em Jenny, an active volcano, sits on the seafloor about 8 km to the north.",
+        "resources": "Timber and tropical fruit."
+      },
+      "history": {
+        "text": "Carib people lived on Grenada when Columbus landed in 1498, and no one colonized it for more than a century afterward. The French settled it in the 1600s and built sugar estates worked by enslaved Africans. Britain took the island in 1762, and later cacao and then nutmeg became the top exports. Grenada gained independence in 1974. A 1979 revolution led to a violent split in 1983, followed by an intervention by US and Caribbean forces and the return of elections in 1984.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is official, and some people speak French patois. The capital, Saint George's, was first called Fort Royal Town and was renamed in 1764 for England's patron saint. Grenada has no UNESCO World Heritage sites.",
+      "nature": "The Grenada dove and the bougainvillea flower are national symbols. Grenada and Kick 'em Jenny lie at the southern end of the Lesser Antilles chain of volcanic islands.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Kick 'em Jenny is an active volcano hidden under the sea about 8 km north of Grenada.",
+        "The capital was first named Ville de Fort Royal (Fort Royal Town) by the French.",
+        "Grenada stayed uncolonized for more than a century after Columbus landed there."
+      ],
+      "vocab": [
+        [
+          "Nutmeg",
+          "A spice made from the seed of a tropical tree."
+        ],
+        [
+          "Submarine volcano",
+          "A volcano that lies under the sea."
+        ],
+        [
+          "Autonomy",
+          "The right to govern yourself."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which crop became Grenada's leading export in the 1900s?",
+          "c": [
+            "Sugar",
+            "Cacao",
+            "Nutmeg",
+            "Bananas"
+          ],
+          "a": 2,
+          "why": "Sugar gave way to cacao and then to nutmeg."
+        },
+        {
+          "q": "What is the name of the undersea volcano near Grenada?",
+          "c": [
+            "Mount Liamuiga",
+            "Kick 'em Jenny",
+            "Arenal",
+            "Colima"
+          ],
+          "a": 1,
+          "why": "Kick 'em Jenny lies on the sea floor about 8 km north of Grenada."
+        },
+        {
+          "q": "In what year did Britain take Grenada?",
+          "c": [
+            "1762",
+            "1498",
+            "1974",
+            "1983"
+          ],
+          "a": 0,
+          "why": "Britain took the island from France in 1762."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "guatemala",
+      "name": "Guatemala",
+      "official": "Republic of Guatemala",
+      "alt": [
+        "Republic of Guatemala"
+      ],
+      "iso2": "GT",
+      "iso3": "GTM",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "gt.svg",
+      "flagAlt": "Three equal vertical bands of light blue (left side), white, and light blue, with the coat of arms centered in the white band; the coat of arms includes a green-and-red quetzal (the national bird), a scroll with the inscription LIBERTAD 15 DE SEPTIEMBRE DE 1821 (the original date of independence from Spain), a pair of crossed rifles, and a pair of crossed swords; a laurel wreath frames the objects.",
+      "capitals": [
+        {
+          "name": "Guatemala City",
+          "role": "Capital",
+          "lat": 14.617,
+          "lon": -90.517
+        }
+      ],
+      "cities": [
+        [
+          "Guatemala City",
+          3095000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official) and many Maya languages, such as Q'eqchi', K'iche, Mam and Kaqchikel.",
+      "currency": {
+        "name": "Quetzal",
+        "code": "GTQ"
+      },
+      "currencies": [
+        {
+          "name": "Quetzal",
+          "code": "GTQ"
+        }
+      ],
+      "timezones": "One time zone: UTC−6.",
+      "area": {
+        "total": 108889,
+        "land": 107160,
+        "year": 2024
+      },
+      "population": {
+        "value": 18687881,
+        "year": 2025
+      },
+      "density": {
+        "value": 171.8,
+        "year": 2024
+      },
+      "urban": {
+        "value": 56.3,
+        "year": 2025
+      },
+      "government": "Presidential republic",
+      "independence": "15 September 1821, from Spain",
+      "holiday": "Independence Day, 15 September",
+      "symbols": "Quetzal (bird)",
+      "summary": {
+        "explorer": "Guatemala is a country in Central America with volcanoes, cool highlands, and big northern lowlands. Many people there speak Maya languages.",
+        "investigator": "The Maya civilization flourished in Guatemala long ago, and ruins such as Tikal still stand. Guatemala won independence from Spain in 1821. Volcan Tajumulco (4,220 m) is the highest point in Central America.",
+        "researcher": "Two mountain chains divide Guatemala into the highlands, the Pacific coast, and the northern Peten lowlands. In the late 1900s the country went through a 36-year guerrilla war, which a peace agreement formally ended in 1996. Nearly 30% of people speak a Maya language. Guatemala lies on the Ring of Fire, and volcanoes such as Pacaya erupt often."
+      },
+      "geography": {
+        "terrain": "Two mountain chains split the land into highlands, the Pacific coast, and the vast northern Peten lowlands.",
+        "highest": [
+          "Volcan Tajumulco",
+          4220
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 400,
+        "neighbors": [
+          "belize",
+          "el-salvador",
+          "honduras",
+          "mexico"
+        ],
+        "climate": "Tropical: hot and humid in the lowlands and cooler in the highlands.",
+        "water": "Guatemala has coasts on the Pacific Ocean and on the Gulf of Honduras in the Caribbean, but no natural harbors on the west coast. Lago de Izabal is a large freshwater lake.",
+        "resources": "Petroleum, nickel, rare woods, fish, chicle, and hydropower."
+      },
+      "history": {
+        "text": "The Maya civilization flourished in Guatemala and nearby lands during the first thousand years A.D. Spain set up its first capital here in 1524 at a former Maya settlement. After almost three centuries of Spanish rule, Guatemala won independence in 1821. In the second half of the 1900s, it had a series of military and civilian governments and a 36-year guerrilla war. A peace agreement signed in 1996 formally ended that conflict.",
+        "links": [
+
+        ]
+      },
+      "culture": "About 70% of people speak Spanish, and nearly 30% speak Maya languages. Guatemala City is the capital and largest city. UNESCO sites include Tikal National Park and the colonial city of Antigua Guatemala.",
+      "nature": "Many volcanoes, such as Pacaya, Fuego, and Santa Maria, rise in the Sierra Madre range. The quetzal is the national bird.",
+      "heritage": [
+        "Tikal National Park",
+        "Antigua Guatemala",
+        "Archaeological Park and Ruins of Quirigua",
+        "National Archaeological Park Tak’alik Ab’aj"
+      ],
+      "curiosities": [
+        "The name Guatemala likely comes from a Nahuatl name meaning 'land of the eagle.'",
+        "Volcan Tajumulco, at 4,220 m, is the highest point in all of Central America.",
+        "The Pacaya volcano has erupted frequently since 1965."
+      ],
+      "vocab": [
+        [
+          "Highlands",
+          "An area of high, hilly, or mountainous land."
+        ],
+        [
+          "Chicle",
+          "A natural gum from trees, once used to make chewing gum."
+        ],
+        [
+          "Peace agreement",
+          "A deal that formally ends a war or conflict."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is Guatemala's national bird?",
+          "c": [
+            "Scarlet macaw",
+            "Harpy eagle",
+            "Keel-billed toucan",
+            "Quetzal"
+          ],
+          "a": 3,
+          "why": "The quetzal is Guatemala's national symbol."
+        },
+        {
+          "q": "Which famous Maya ruins are in Guatemala?",
+          "c": [
+            "Copan",
+            "Tikal",
+            "Palenque",
+            "Uxmal"
+          ],
+          "a": 1,
+          "why": "Tikal National Park is in Guatemala; the others are in Honduras and Mexico."
+        },
+        {
+          "q": "In what year did a peace agreement end Guatemala's guerrilla war?",
+          "c": [
+            "1821",
+            "1524",
+            "1996",
+            "1962"
+          ],
+          "a": 2,
+          "why": "The 36-year conflict formally ended with a 1996 peace agreement."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "haiti",
+      "name": "Haiti",
+      "official": "Republic of Haiti",
+      "alt": [
+        "Republic of Haiti"
+      ],
+      "iso2": "HT",
+      "iso3": "HTI",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "ht.svg",
+      "flagAlt": "Two equal horizontal bands of blue (top) and red; a centered white rectangle bears the coat of arms, which has a palm tree flanked by flags and two cannons above a scroll with the motto L'UNION FAIT LA FORCE (Union Makes Strength).",
+      "capitals": [
+        {
+          "name": "Port-au-Prince",
+          "role": "Capital",
+          "lat": 18.533,
+          "lon": -72.333
+        }
+      ],
+      "cities": [
+        [
+          "Port-au-prince",
+          2987000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "French and Creole (both official).",
+      "currency": {
+        "name": "Gourde",
+        "code": "HTG"
+      },
+      "currencies": [
+        {
+          "name": "Gourde",
+          "code": "HTG"
+        },
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC−5, with daylight saving time.",
+      "area": {
+        "total": 27750,
+        "land": 27560,
+        "year": 2024
+      },
+      "population": {
+        "value": 11906095,
+        "year": 2025
+      },
+      "density": {
+        "value": 427.2,
+        "year": 2024
+      },
+      "urban": {
+        "value": 55.6,
+        "year": 2025
+      },
+      "government": "Semi-presidential republic",
+      "independence": "1 January 1804, from France",
+      "holiday": "Independence Day, 1 January",
+      "symbols": "Hispaniolan trogon (bird) and hibiscus flower",
+      "summary": {
+        "explorer": "Haiti shares the island of Hispaniola with the Dominican Republic. It is the most mountainous country in the Caribbean.",
+        "investigator": "In 1804, Haiti became the first country in the world led by former slaves. People speak French and Creole. The National History Park, with the Citadel and Sans Souci, is a UNESCO World Heritage site.",
+        "researcher": "France's colony here was one of the richest in the Caribbean, built on the forced labor of enslaved Africans. Toussaint L'Ouverture led a revolution of nearly half a million enslaved people, and under Jean-Jacques Dessalines Haiti declared independence in 1804. Haiti was then forced to pay France a huge sum for more than a century. In recent years, gang violence, deadly earthquakes in 2010 and 2021, and political turmoil have made life very hard, and Haiti is the poorest country in the Western Hemisphere."
+      },
+      "geography": {
+        "terrain": "Mostly rough and mountainous; Pic la Selle (2,674 m) is the highest point.",
+        "highest": [
+          "Pic la Selle",
+          2674
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 1771,
+        "neighbors": [
+          "dominican-republic"
+        ],
+        "climate": "Tropical, but semiarid where mountains in the east block the trade winds.",
+        "water": "Haiti lies between the Caribbean Sea and the North Atlantic Ocean with 1,771 km of coastline. It sits in the middle of the hurricane belt.",
+        "resources": "Bauxite, copper, calcium carbonate, gold, marble, hydropower, and farmland."
+      },
+      "history": {
+        "text": "The Taino lived on Hispaniola when Columbus landed in 1492, but Spanish settlers nearly wiped them out within 25 years. Spain gave the western third of the island to France in 1697. Toussaint L'Ouverture led a great revolution of enslaved people, and Haiti declared independence in 1804 under Jean-Jacques Dessalines. The US occupied Haiti from 1915 to 1934, and the Duvalier family ruled harshly from 1957 to 1986. After President Jovenel Moïse was killed in 2021, a transitional council took charge in 2024 to restore stability and prepare elections.",
+        "links": [
+
+        ]
+      },
+      "culture": "French and Creole are both official languages. Port-au-Prince, the capital and largest city, has a name meaning 'the port of the prince.' The National History Park – Citadel, Sans Souci, Ramiers is Haiti's World Heritage site.",
+      "nature": "Haiti is the most mountainous nation in the Caribbean. The Hispaniolan trogon, a bird, and the hibiscus flower are national symbols.",
+      "heritage": [
+        "National History Park – Citadel, Sans Souci, Ramiers"
+      ],
+      "curiosities": [
+        "Haiti was the first country in the world led by former slaves.",
+        "Port-au-Prince was probably named after a ship called The Prince that anchored in its bay.",
+        "Haiti covers the western third of Hispaniola; the Dominican Republic covers the rest."
+      ],
+      "vocab": [
+        [
+          "Revolution",
+          "A big uprising to replace a government or ruler."
+        ],
+        [
+          "Indemnity",
+          "Money one side is forced to pay another for a loss."
+        ],
+        [
+          "Creole",
+          "A language that grew out of a mix of other languages."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which country shares the island of Hispaniola with Haiti?",
+          "c": [
+            "Cuba",
+            "Jamaica",
+            "Dominican Republic",
+            "Puerto Rico"
+          ],
+          "a": 2,
+          "why": "Haiti is the western third and the Dominican Republic the eastern two-thirds."
+        },
+        {
+          "q": "In what year did Haiti declare independence?",
+          "c": [
+            "1804",
+            "1492",
+            "1697",
+            "1915"
+          ],
+          "a": 0,
+          "why": "Haiti declared independence from France on 1 January 1804."
+        },
+        {
+          "q": "Who led the revolution of enslaved people that ended French rule in Haiti?",
+          "c": [
+            "Fidel Castro",
+            "Juan Bosch",
+            "Maurice Bishop",
+            "Toussaint L'Ouverture"
+          ],
+          "a": 3,
+          "why": "Toussaint L'Ouverture led the revolution in the late 1700s."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "honduras",
+      "name": "Honduras",
+      "official": "Republic of Honduras",
+      "alt": [
+        "Republic of Honduras"
+      ],
+      "iso2": "HN",
+      "iso3": "HND",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "hn.svg",
+      "flagAlt": "Three equal horizontal bands of cerulean blue (top), white, and cerulean blue, with five five-pointed cerulean stars arranged in an \"X\" pattern and centered in the white band.",
+      "capitals": [
+        {
+          "name": "Tegucigalpa",
+          "role": "Capital",
+          "lat": 14.1,
+          "lon": -87.217
+        }
+      ],
+      "cities": [
+        [
+          "Tegucigalpa",
+          1568000
+        ],
+        [
+          "San Pedro Sula",
+          982000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official), plus Amerindian dialects.",
+      "currency": {
+        "name": "Lempira",
+        "code": "HNL"
+      },
+      "currencies": [
+        {
+          "name": "Lempira",
+          "code": "HNL"
+        }
+      ],
+      "timezones": "One time zone: UTC−6.",
+      "area": {
+        "total": 112492,
+        "land": 111890,
+        "year": 2024
+      },
+      "population": {
+        "value": 11005850,
+        "year": 2025
+      },
+      "density": {
+        "value": 96.8,
+        "year": 2024
+      },
+      "urban": {
+        "value": 59.3,
+        "year": 2025
+      },
+      "government": "Presidential republic",
+      "independence": "15 September 1821, from Spain",
+      "holiday": "Independence Day, 15 September",
+      "symbols": "Scarlet macaw and white-tailed deer",
+      "summary": {
+        "explorer": "Honduras is a mountainous country in Central America. It has a long Caribbean coast and a short Pacific coast.",
+        "investigator": "Honduras became independent from Spain in 1821. The ruins of the Maya city of Copan are a UNESCO World Heritage site. The capital is Tegucigalpa, a name that means 'silver mountain.'",
+        "researcher": "After decades of mostly military rule, Honduras elected a civilian government in 1982. In 1998, Hurricane Mitch killed about 5,600 people and caused about $2 billion in damage. The eastern Mosquito Coast on the Caribbean is almost empty of people, while the short Pacific shore lies on the Gulf of Fonseca."
+      },
+      "geography": {
+        "terrain": "Mostly mountains inland with narrow coastal plains; Cerro Las Minas (2,870 m) is the highest point.",
+        "highest": [
+          "Cerro Las Minas",
+          2870
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 823,
+        "neighbors": [
+          "guatemala",
+          "el-salvador",
+          "nicaragua"
+        ],
+        "climate": "Subtropical in the lowlands and temperate in the mountains.",
+        "water": "Of the 823 km coastline, 669 km faces the Caribbean Sea and only 163 km is on the Gulf of Fonseca, part of the Pacific. Laguna de Caratasca is a large saltwater lagoon.",
+        "resources": "Timber, gold, silver, copper, lead, zinc, iron ore, coal, fish, and hydropower."
+      },
+      "history": {
+        "text": "Honduras was part of Spain's empire until it became independent in 1821. After about 25 years of mostly military rule, a freely elected civilian government took office in 1982. In the 1980s, Honduras was a base for Contra fighters opposing Nicaragua's government and an ally of El Salvador's government. Hurricane Mitch devastated the country in 1998, and the economy has slowly recovered despite more storms in 2020 and 2021.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is official, and some Amerindian dialects are spoken. Tegucigalpa and San Pedro Sula are the largest cities. The Maya Site of Copan is the country's World Heritage site.",
+      "nature": "The scarlet macaw and the white-tailed deer are national symbols. Timber is an important resource, and the remote Mosquito Coast is nearly uninhabited.",
+      "heritage": [
+        "Maya Site of Copan"
+      ],
+      "curiosities": [
+        "Tegucigalpa is a Nahuatl word meaning 'silver mountain,' probably because of nearby silver mines.",
+        "The eastern Mosquito Coast is almost completely uninhabited.",
+        "Honduras's Caribbean coast is about four times longer than its Pacific coast."
+      ],
+      "vocab": [
+        [
+          "Civilian",
+          "A person who is not in the military."
+        ],
+        [
+          "Lagoon",
+          "A shallow body of water separated from the sea by land or sand."
+        ],
+        [
+          "Hurricane",
+          "A huge, powerful storm with very strong winds and heavy rain."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What does the name Tegucigalpa mean?",
+          "c": [
+            "Silver mountain",
+            "Land of the eagle",
+            "Holy Savior",
+            "Place of many fish"
+          ],
+          "a": 0,
+          "why": "It is a Nahuatl word meaning 'silver mountain.'"
+        },
+        {
+          "q": "Which hurricane devastated Honduras in 1998?",
+          "c": [
+            "Hurricane Maria",
+            "Hurricane Irma",
+            "Hurricane Mitch",
+            "Hurricane Andrew"
+          ],
+          "a": 2,
+          "why": "Hurricane Mitch killed about 5,600 people in Honduras."
+        },
+        {
+          "q": "Which Maya site in Honduras is a World Heritage site?",
+          "c": [
+            "Tikal",
+            "Copan",
+            "Palenque",
+            "Chichen-Itza"
+          ],
+          "a": 1,
+          "why": "The Maya Site of Copan is in Honduras; the others are in Guatemala and Mexico."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "jamaica",
+      "name": "Jamaica",
+      "official": "Jamaica",
+      "alt": [
+
+      ],
+      "iso2": "JM",
+      "iso3": "JAM",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "jm.svg",
+      "flagAlt": "Diagonal yellow cross divides the flag into four triangles, two green (top and bottom) and two black (left and right).",
+      "capitals": [
+        {
+          "name": "Kingston",
+          "role": "Capital",
+          "lat": 18.0,
+          "lon": -76.8
+        }
+      ],
+      "cities": [
+        [
+          "Kingston",
+          597000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "English and Jamaican patois.",
+      "currency": {
+        "name": "Jamaican Dollar",
+        "code": "JMD"
+      },
+      "currencies": [
+        {
+          "name": "Jamaican Dollar",
+          "code": "JMD"
+        }
+      ],
+      "timezones": "One time zone: UTC−5.",
+      "area": {
+        "total": 10991,
+        "land": 10830,
+        "year": 2024
+      },
+      "population": {
+        "value": 2837077,
+        "year": 2025
+      },
+      "density": {
+        "value": 262.2,
+        "year": 2024
+      },
+      "urban": {
+        "value": 59.4,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "6 August 1962, from the UK",
+      "holiday": "Independence Day, 6 August",
+      "symbols": "Green-and-black streamertail (bird) and guaiacwood",
+      "summary": {
+        "explorer": "Jamaica is a mountainous island in the Caribbean Sea, south of Cuba. People there speak English and Jamaican patois.",
+        "investigator": "Jamaica is the third-largest island in the Caribbean. Spain settled it in the early 1500s, England took it in 1655, and it became independent in 1962.",
+        "researcher": "The Taino lived on Jamaica for centuries, but under Spanish rule they died out and enslaved Africans were brought in. Under England, plantations grew sugar, cocoa, and coffee until slavery ended in 1834, freeing a quarter-million people. The Blue Mountains rise to Blue Mountain Peak (2,256 m). The island lies beside the main sea lanes used by ships heading to the Panama Canal."
+      },
+      "geography": {
+        "terrain": "Mostly mountains, with a narrow, broken coastal plain; Blue Mountain Peak (2,256 m) is the highest point.",
+        "highest": [
+          "Blue Mountain Peak",
+          2256
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 1022,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, hot, and humid, with a milder interior.",
+        "water": "Jamaica is surrounded by the Caribbean Sea and has 1,022 km of coastline. It sits between the Cayman Trench and the Jamaica Channel, important shipping routes.",
+        "resources": "Bauxite, alumina, gypsum, and limestone."
+      },
+      "history": {
+        "text": "Christopher Columbus reached Jamaica in 1494, and Spain settled it in the early 1500s. The Native Taino were gradually wiped out and replaced with enslaved Africans. England seized the island in 1655 and built a plantation economy. When slavery was abolished in 1834, about 250,000 people were freed, and many became small farmers. Jamaica joined the Federation of the West Indies in 1958, left in 1961, and became independent in 1962.",
+        "links": [
+
+        ]
+      },
+      "culture": "People speak English and Jamaican patois. Kingston, the capital, was founded in 1692, and its name blends 'king's' and 'town' in honor of England's King William III. UNESCO sites include the Blue and John Crow Mountains and the 17th-century remains of Port Royal.",
+      "nature": "The Blue and John Crow Mountains are protected as a World Heritage site. The green-and-black streamertail, a bird, is a national symbol.",
+      "heritage": [
+        "Blue and John Crow Mountains",
+        "The Archaeological Ensemble of 17th Century Port Royal"
+      ],
+      "curiosities": [
+        "Jamaica is the third-largest island in the Caribbean, after Cuba and Hispaniola.",
+        "The end of slavery in 1834 freed about a quarter-million people on the island.",
+        "Kingston's name is a blend of the words 'king's' and 'town.'"
+      ],
+      "vocab": [
+        [
+          "Bauxite",
+          "A rock that is the main source of aluminum."
+        ],
+        [
+          "Patois",
+          "A local way of speaking that mixes languages."
+        ],
+        [
+          "Plantation",
+          "A large farm where one main crop is grown."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is Jamaica's highest point?",
+          "c": [
+            "Pico Duarte",
+            "Blue Mountain Peak",
+            "Pic la Selle",
+            "Pico Turquino"
+          ],
+          "a": 1,
+          "why": "Blue Mountain Peak rises to 2,256 m."
+        },
+        {
+          "q": "Which country seized Jamaica in 1655?",
+          "c": [
+            "Spain",
+            "France",
+            "The Netherlands",
+            "England"
+          ],
+          "a": 3,
+          "why": "England took the island from Spain in 1655."
+        },
+        {
+          "q": "How does Jamaica rank by size among Caribbean islands?",
+          "c": [
+            "Largest",
+            "Second-largest",
+            "Third-largest",
+            "Fifth-largest"
+          ],
+          "a": 2,
+          "why": "Only Cuba and Hispaniola are bigger."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico",
+      "official": "United Mexican States",
+      "alt": [
+        "México",
+        "United Mexican States"
+      ],
+      "iso2": "MX",
+      "iso3": "MEX",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "mx.svg",
+      "flagAlt": "Three equal vertical bands of green (left side), white, and red; Mexico's coat of arms (an eagle with a snake in its beak, perched on a cactus) is centered in the white band.",
+      "capitals": [
+        {
+          "name": "Mexico City",
+          "role": "Capital",
+          "lat": 19.433,
+          "lon": -99.133
+        }
+      ],
+      "cities": [
+        [
+          "Mexico City",
+          22281000
+        ],
+        [
+          "Guadalajara",
+          5420000
+        ],
+        [
+          "Monterrey",
+          5117000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish is spoken by almost everyone; Indigenous languages such as Mayan languages and Nahuatl are also spoken.",
+      "currency": {
+        "name": "Mexican Peso",
+        "code": "MXN"
+      },
+      "currencies": [
+        {
+          "name": "Mexican Peso",
+          "code": "MXN"
+        }
+      ],
+      "timezones": "Four time zones; Mexico City uses UTC−6, and daylight saving time was ended in 2022.",
+      "area": {
+        "total": 1957194,
+        "land": 1943950,
+        "year": 2024
+      },
+      "population": {
+        "value": 131946900,
+        "year": 2025
+      },
+      "density": {
+        "value": 67.3,
+        "year": 2024
+      },
+      "urban": {
+        "value": 80.0,
+        "year": 2025
+      },
+      "government": "Federal presidential republic",
+      "independence": "16 September 1810, declared from Spain (recognized 27 September 1821)",
+      "holiday": "Independence Day, 16 September",
+      "symbols": "Golden eagle and dahlia",
+      "summary": {
+        "explorer": "Mexico is a large country just south of the United States. It has deserts, tall mountains, beaches, and very old cities built by peoples such as the Maya and Aztec.",
+        "investigator": "Great civilizations such as the Olmec, Maya, and Aztec lived in Mexico before Spain conquered it in the early 1500s. Spain ruled it as New Spain for three centuries. Today the urban area of Mexico City, the capital, has more than 22 million people.",
+        "researcher": "Mexico declared independence in 1810, and Spain recognized it in 1821. The land has rugged mountains, high plateaus, deserts, and low coasts, with Pico de Orizaba (5,636 m) as the highest point. Mexico lies on the Ring of Fire, and the volcano Popocatepetl is a threat to Mexico City. Mexico is the second-largest trading partner in goods of the United States, after Canada."
+      },
+      "geography": {
+        "terrain": "High, rugged mountains, high plateaus, deserts, and low coastal plains.",
+        "highest": [
+          "Volcan Pico de Orizaba",
+          5636
+        ],
+        "lowest": [
+          "Laguna Salada",
+          -10
+        ],
+        "coastKm": 9330,
+        "neighbors": [
+          "belize",
+          "guatemala",
+          "united-states-of-america"
+        ],
+        "climate": "Ranges from tropical to desert.",
+        "water": "The Rio Grande and the Colorado River both reach the sea in Mexico after flowing from the United States. Laguna de Chapala is the largest freshwater lake.",
+        "resources": "Petroleum, silver, copper, gold, lead, zinc, natural gas, timber, and more."
+      },
+      "history": {
+        "text": "Long before Europeans arrived, the Olmec, Toltec, Teotihuacan, Zapotec, Maya, and Aztec civilizations flourished in Mexico. Spain conquered the region in the early 1500s and ruled it as the Viceroyalty of New Spain for three centuries. Mexico declared independence in 1810, and Spain recognized it in 1821. In 2000, Vicente Fox became the first opposition candidate to win the presidency since the Mexican Revolution of 1910. Today Mexico trades closely with the United States and Canada under the USMCA agreement.",
+        "links": [
+
+        ]
+      },
+      "culture": "Most Mexicans speak Spanish, and some also speak Indigenous languages such as Nahuatl. Big cities include Mexico City, Guadalajara, and Monterrey. Mexico has dozens of UNESCO sites, from the ancient cities of Chichen-Itza and Teotihuacan to the historic center of Mexico City.",
+      "nature": "The Monarch Butterfly Biosphere Reserve and the Whale Sanctuary of El Vizcaino protect famous wildlife homes. Colima is the country's most active volcano.",
+      "heritage": [
+        "Pre-Hispanic City of Chichen-Itza",
+        "Pre-Hispanic City of Teotihuacan",
+        "Historic Centre of Mexico City and Xochimilco",
+        "Pre-Hispanic City and National Park of Palenque",
+        "Monarch Butterfly Biosphere Reserve"
+      ],
+      "curiosities": [
+        "The Sac Actun cave system, 348 km long, is the longest underwater cave in the world.",
+        "The name Mexico may come from Mexica, the original name of the Aztec people.",
+        "Mexico stopped using daylight saving time for good in October 2022."
+      ],
+      "vocab": [
+        [
+          "Plateau",
+          "A large, high, flat area of land."
+        ],
+        [
+          "Civilization",
+          "A large, organized society with cities, leaders, and a shared way of life."
+        ],
+        [
+          "Viceroyalty",
+          "A land governed by a viceroy on behalf of a faraway king."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the highest point in Mexico?",
+          "c": [
+            "Popocatepetl",
+            "Volcan Tajumulco",
+            "Pico de Orizaba",
+            "Colima"
+          ],
+          "a": 2,
+          "why": "Volcan Pico de Orizaba rises to 5,636 m."
+        },
+        {
+          "q": "Which European country ruled Mexico as New Spain?",
+          "c": [
+            "France",
+            "Spain",
+            "England",
+            "Portugal"
+          ],
+          "a": 1,
+          "why": "Spain governed Mexico as the Viceroyalty of New Spain for three centuries."
+        },
+        {
+          "q": "Which Mexican cave is the longest underwater cave in the world?",
+          "c": [
+            "Mammoth Cave",
+            "Carlsbad Caverns",
+            "Kazumura Cave",
+            "Sac Actun"
+          ],
+          "a": 3,
+          "why": "The Sac Actun system is 348 km long."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "nicaragua",
+      "name": "Nicaragua",
+      "official": "Republic of Nicaragua",
+      "alt": [
+        "Republic of Nicaragua"
+      ],
+      "iso2": "NI",
+      "iso3": "NIC",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "ni.svg",
+      "flagAlt": "Three equal horizontal bands of blue (top), white, and blue, with the national coat of arms centered in the white band; the coat of arms has a triangle with the words REPUBLICA DE NICARAGUA in an arc over it and AMERICA CENTRAL in an arc underneath.",
+      "capitals": [
+        {
+          "name": "Managua",
+          "role": "Capital",
+          "lat": 12.133,
+          "lon": -86.25
+        }
+      ],
+      "cities": [
+        [
+          "Managua",
+          1095000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official), spoken by nearly everyone; a few people speak Indigenous languages.",
+      "currency": {
+        "name": "Cordoba Oro",
+        "code": "NIO"
+      },
+      "currencies": [
+        {
+          "name": "Cordoba Oro",
+          "code": "NIO"
+        }
+      ],
+      "timezones": "One time zone: UTC−6.",
+      "area": {
+        "total": 130370,
+        "land": 120340,
+        "year": 2023
+      },
+      "population": {
+        "value": 7007502,
+        "year": 2025
+      },
+      "density": {
+        "value": 56.7,
+        "year": 2023
+      },
+      "urban": {
+        "value": 59.4,
+        "year": 2025
+      },
+      "government": "Presidential republic",
+      "independence": "15 September 1821, from Spain",
+      "holiday": "Independence Day, 15 September",
+      "symbols": "Turquoise-browed motmot (bird)",
+      "summary": {
+        "explorer": "Nicaragua is the largest country in Central America. It has big lakes and many volcanoes.",
+        "investigator": "Lago de Nicaragua is the largest freshwater lake in Central America. A line of volcanoes, including the very active Cerro Negro, rises along the Pacific side of the country.",
+        "researcher": "Spain colonized Nicaragua's Pacific coast in the early 1500s, and the country declared independence in 1821. A short civil war in 1978–79 brought the Sandinistas, led by Daniel Ortega, to power, and the US backed the opposing Contra rebels in the 1980s. Ortega returned to the presidency in 2006 and has won every election since. Elections since 2008 have had widespread irregularities, and power has become concentrated in his government."
+      },
+      "geography": {
+        "terrain": "Wide Atlantic coastal plains rise to central mountains, and a narrow Pacific plain is broken by volcanoes; Mogoton (2,085 m) is the highest point.",
+        "highest": [
+          "Mogoton",
+          2085
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 910,
+        "neighbors": [
+          "costa-rica",
+          "honduras"
+        ],
+        "climate": "Tropical in the lowlands and cooler in the highlands.",
+        "water": "Lago de Nicaragua (8,150 sq km) is the largest freshwater lake in Central America, and Lago de Managua gave the capital its name. The country borders both the Caribbean Sea and the Pacific Ocean.",
+        "resources": "Gold, silver, copper, tungsten, lead, zinc, timber, and fish."
+      },
+      "history": {
+        "text": "Spain settled Nicaragua's Pacific coast in the early 1500s. The country declared independence in 1821 and became a separate republic in 1838, while Britain held the Caribbean coast for part of the 1800s. In 1979, after a brief civil war, a coalition led by the Sandinistas under Daniel Ortega took power, and during the 1980s the US supported Contra rebels against them. Ortega lost elections in 1990, 1996, and 2001 but has won every presidential election since 2006. Since 2018, the government has cracked down on protests, closed thousands of civic groups, and limited the opposition.",
+        "links": [
+
+        ]
+      },
+      "culture": "Almost everyone speaks Spanish. Managua is the capital and largest city. UNESCO World Heritage sites include the Ruins of León Viejo and León Cathedral.",
+      "nature": "Volcanoes such as Cerro Negro, Masaya, and Momotombo dot the Pacific side of the country. The turquoise-browed motmot is the national bird.",
+      "heritage": [
+        "Ruins of León Viejo",
+        "León Cathedral"
+      ],
+      "curiosities": [
+        "Nicaragua is the largest country in Central America.",
+        "The name Managua comes from Guaraní words for 'rain' and 'spirit.'",
+        "Lava and ash from Cerro Negro, one of the most active volcanoes, have damaged farms and buildings."
+      ],
+      "vocab": [
+        [
+          "Coalition",
+          "A group of parties or people who join together for a shared goal."
+        ],
+        [
+          "Guerrilla",
+          "A fighter in a small, independent armed group."
+        ],
+        [
+          "Freshwater",
+          "Water that is not salty, like most lakes and rivers."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the largest freshwater lake in Central America?",
+          "c": [
+            "Lago de Izabal",
+            "Lago de Nicaragua",
+            "Laguna de Chapala",
+            "Lago Enriquillo"
+          ],
+          "a": 1,
+          "why": "Lago de Nicaragua covers 8,150 sq km."
+        },
+        {
+          "q": "In what year did Nicaragua declare independence from Spain?",
+          "c": [
+            "1838",
+            "1903",
+            "1821",
+            "1979"
+          ],
+          "a": 2,
+          "why": "Independence was declared on 15 September 1821."
+        },
+        {
+          "q": "Which of these is one of Nicaragua's most active volcanoes?",
+          "c": [
+            "Arenal",
+            "Pacaya",
+            "Colima",
+            "Cerro Negro"
+          ],
+          "a": 3,
+          "why": "Cerro Negro is one of Nicaragua's most active volcanoes; the others are in Costa Rica, Guatemala, and Mexico."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "panama",
+      "name": "Panama",
+      "official": "Republic of Panama",
+      "alt": [
+        "Panamá",
+        "Republic of Panama"
+      ],
+      "iso2": "PA",
+      "iso3": "PAN",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "pa.svg",
+      "flagAlt": "Divided into four equal rectangles; one of the top quadrants is white (left side) with a five-pointed blue star in the center, and the other is plain red; one of the bottom quadrants is plain blue (left side), and the other is white with a five-pointed red star in the center.",
+      "capitals": [
+        {
+          "name": "Panama City",
+          "role": "Capital",
+          "lat": 8.967,
+          "lon": -79.533
+        }
+      ],
+      "cities": [
+        [
+          "Panama City",
+          1977000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official), plus Indigenous languages such as Ngabere, Kuna and Embera, Panamanian English Creole, English, and others.",
+      "currency": {
+        "name": "Balboa",
+        "code": "PAB"
+      },
+      "currencies": [
+        {
+          "name": "Balboa",
+          "code": "PAB"
+        },
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        }
+      ],
+      "timezones": "One time zone: UTC−5.",
+      "area": {
+        "total": 75320,
+        "land": 74180,
+        "year": 2024
+      },
+      "population": {
+        "value": 4571189,
+        "year": 2025
+      },
+      "density": {
+        "value": 60.9,
+        "year": 2024
+      },
+      "urban": {
+        "value": 66.2,
+        "year": 2025
+      },
+      "government": "Presidential republic",
+      "independence": "3 November 1903, from Colombia (from Spain on 28 November 1821)",
+      "holiday": "Independence Day (Separation Day), 3 November",
+      "symbols": "Harpy eagle",
+      "summary": {
+        "explorer": "Panama is a narrow country that connects North America and South America. The Panama Canal lets ships cross between two oceans.",
+        "investigator": "Panama broke from Spain in 1821 and was part of Colombia until 1903. The United States built the Panama Canal between 1904 and 1914, and Panama took full control of it by the end of 1999.",
+        "researcher": "Panama sits at the eastern end of the land bridge joining two continents. Its canal links the North Atlantic, by way of the Caribbean Sea, with the North Pacific. A project from 2007 to 2016 more than doubled the canal's capacity so bigger ships could pass. Inland, steep mountains rise to Volcan Baru (3,475 m), and the country uses both the balboa and the US dollar."
+      },
+      "geography": {
+        "terrain": "Steep, rugged mountains and upland plains in the interior, with coastal plains and rolling hills.",
+        "highest": [
+          "Volcan Baru",
+          3475
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 2490,
+        "neighbors": [
+          "colombia",
+          "costa-rica"
+        ],
+        "climate": "Tropical maritime: hot, humid, and cloudy, with a long rainy season (May to January) and a short dry season.",
+        "water": "Panama borders both the Caribbean Sea and the North Pacific Ocean, with 2,490 km of coastline. Laguna de Chiriqui is a large saltwater lagoon of 900 sq km.",
+        "resources": "Copper, mahogany forests, shrimp, and hydropower."
+      },
+      "history": {
+        "text": "Spain explored and settled Panama in the 1500s. After breaking with Spain in 1821, Panama joined Gran Colombia and stayed with Colombia when that union ended in 1830. With US support, Panama separated from Colombia in 1903 and allowed the US to build a canal and control a strip of land around it called the Canal Zone. A 1977 agreement led to the whole canal and the US bases being handed to Panama by the end of 1999.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is official, and many Indigenous languages, including Ngabere, Kuna, and Embera, are spoken. Panama City is by far the largest urban area. UNESCO sites include the old Spanish forts at Portobelo-San Lorenzo and the colonial route that once crossed the isthmus.",
+      "nature": "Darien National Park and Coiba National Park, with its protected marine zone, are World Heritage sites. The harpy eagle is the national symbol.",
+      "heritage": [
+        "Fortifications on the Caribbean Side of Panama: Portobelo-San Lorenzo",
+        "Darien National Park",
+        "Coiba National Park and its Special Zone of Marine Protection",
+        "The Colonial Transisthmian Route of Panamá",
+        "Talamanca Range-La Amistad Reserves / La Amistad National Park"
+      ],
+      "curiosities": [
+        "The name Panama may come from a Guaraní word meaning 'place of many fish.'",
+        "The US Army Corps of Engineers built the Panama Canal from 1904 to 1914.",
+        "Panama uses the US dollar alongside its own currency, the balboa."
+      ],
+      "vocab": [
+        [
+          "Isthmus",
+          "A narrow strip of land that connects two larger areas of land."
+        ],
+        [
+          "Canal",
+          "A waterway dug by people so boats can travel through."
+        ],
+        [
+          "Secede",
+          "To formally break away from a country."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which two oceans does the Panama Canal connect?",
+          "c": [
+            "Arctic and Indian",
+            "Atlantic and Pacific",
+            "Indian and Pacific",
+            "Arctic and Atlantic"
+          ],
+          "a": 1,
+          "why": "The canal links the North Atlantic (through the Caribbean Sea) with the North Pacific."
+        },
+        {
+          "q": "From which country did Panama separate in 1903?",
+          "c": [
+            "Colombia",
+            "Costa Rica",
+            "Mexico",
+            "Spain"
+          ],
+          "a": 0,
+          "why": "Panama seceded from Colombia in 1903 with US backing."
+        },
+        {
+          "q": "What is Panama's national symbol?",
+          "c": [
+            "Quetzal",
+            "Bald eagle",
+            "Scarlet macaw",
+            "Harpy eagle"
+          ],
+          "a": 3,
+          "why": "The harpy eagle is Panama's national symbol."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "saint-lucia",
+      "name": "Saint Lucia",
+      "official": "Saint Lucia",
+      "alt": [
+        "St. Lucia"
+      ],
+      "iso2": "LC",
+      "iso3": "LCA",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "lc.svg",
+      "flagAlt": "Cerulean blue with a gold isosceles triangle below a black arrowhead; the upper edges of the arrowhead have a white border.",
+      "capitals": [
+        {
+          "name": "Castries",
+          "role": "Capital",
+          "lat": 14.0,
+          "lon": -61.0
+        }
+      ],
+      "cities": [
+        [
+          "Castries",
+          22000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official) and Saint Lucian Creole.",
+      "currency": {
+        "name": "East Caribbean Dollar",
+        "code": "XCD"
+      },
+      "currencies": [
+        {
+          "name": "East Caribbean Dollar",
+          "code": "XCD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 616,
+        "land": 610,
+        "year": 2024
+      },
+      "population": {
+        "value": 180149,
+        "year": 2025
+      },
+      "density": {
+        "value": 294.7,
+        "year": 2024
+      },
+      "urban": {
+        "value": 29.1,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "22 February 1979, from the UK",
+      "holiday": "Independence Day, 22 February",
+      "symbols": "Twin Pitons (volcanic peaks) and the Saint Lucia parrot",
+      "summary": {
+        "explorer": "Saint Lucia is a mountainous island in the Caribbean. It is famous for two tall, pointed peaks called the Pitons.",
+        "investigator": "England and France fought over Saint Lucia for many years, and the island changed hands 14 times. Britain finally gained it in 1814, and Saint Lucia became independent in 1979.",
+        "researcher": "Saint Lucia's fine natural harbor at Castries and its sugar farms made it a prize for European powers. The island is volcanic, with broad, fertile valleys between its mountains. Gros Piton (771 m) and Petit Piton (743 m) rise south of Soufrière and are protected as a UNESCO World Heritage site. Today tourism drives the economy, and the island is also a major banana grower."
+      },
+      "geography": {
+        "terrain": "Volcanic and mountainous with wide, fertile valleys; Mount Gimie (948 m) is the highest point.",
+        "highest": [
+          "Mount Gimie",
+          948
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 158,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and cooled by northeast trade winds, with a dry season from January to April and a rainy season from May to August.",
+        "water": "The island lies between the Caribbean Sea and the North Atlantic Ocean, with 158 km of coastline and a fine natural harbor at Castries. It also has mineral springs.",
+        "resources": "Forests, sandy beaches, pumice, mineral springs, and possible geothermal energy."
+      },
+      "history": {
+        "text": "England and France competed for Saint Lucia through the 1600s and early 1700s, and control switched 14 times. Britain gained it for good in 1814, and it became part of the British Windward Islands colony. After slavery ended on its plantations in 1834, the island kept growing tropical crops. Saint Lucia joined the West Indies Federation (1958–1962), gained self-government in 1967, and became fully independent in 1979.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is official, and many people speak Saint Lucian Creole. Castries, the capital, was a village called Carenage until 1785, when it was renamed for a French navy minister. The Pitons Management Area is the country's UNESCO World Heritage site.",
+      "nature": "The twin Pitons are cone-shaped volcanic peaks and one of the Caribbean's most famous views. The Saint Lucia parrot is a national symbol.",
+      "heritage": [
+        "Pitons Management Area"
+      ],
+      "curiosities": [
+        "England and France traded control of Saint Lucia 14 times.",
+        "A small steam eruption in 1766 spread a thin layer of ash over a wide area of the island.",
+        "The capital, Castries, used to be a village named Carenage."
+      ],
+      "vocab": [
+        [
+          "Piton",
+          "A tall, steep, pointed mountain peak."
+        ],
+        [
+          "Trade winds",
+          "Steady winds that blow across tropical oceans."
+        ],
+        [
+          "Harbor",
+          "A sheltered area of water where ships can stay safely."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What are Saint Lucia's famous twin peaks called?",
+          "c": [
+            "The Pitons",
+            "The Narrows",
+            "The Blue Mountains",
+            "The Grenadines"
+          ],
+          "a": 0,
+          "why": "Gros Piton and Petit Piton are the twin Pitons."
+        },
+        {
+          "q": "How many times did control of Saint Lucia change between England and France?",
+          "c": [
+            "3",
+            "7",
+            "14",
+            "30"
+          ],
+          "a": 2,
+          "why": "Possession of the island changed hands 14 times."
+        },
+        {
+          "q": "Which country finally gained Saint Lucia in 1814?",
+          "c": [
+            "France",
+            "Spain",
+            "The Netherlands",
+            "The United Kingdom"
+          ],
+          "a": 3,
+          "why": "The island was ceded to the UK in 1814."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "saint-kitts-and-nevis",
+      "name": "Saint Kitts and Nevis",
+      "official": "Federation of Saint Kitts and Nevis",
+      "alt": [
+        "St. Kitts and Nevis",
+        "Federation of Saint Kitts and Nevis"
+      ],
+      "iso2": "KN",
+      "iso3": "KNA",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "kn.svg",
+      "flagAlt": "Divided diagonally from the lower left side by a broad black band with two five-pointed white stars; the black band is edged in yellow; the upper triangle is green, and the lower is red.",
+      "capitals": [
+        {
+          "name": "Basseterre",
+          "role": "Capital",
+          "lat": 17.3,
+          "lon": -62.717
+        }
+      ],
+      "cities": [
+        [
+          "Basseterre",
+          14000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official).",
+      "currency": {
+        "name": "East Caribbean Dollar",
+        "code": "XCD"
+      },
+      "currencies": [
+        {
+          "name": "East Caribbean Dollar",
+          "code": "XCD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 261,
+        "land": 261,
+        "year": 2024
+      },
+      "population": {
+        "value": 46922,
+        "year": 2025
+      },
+      "density": {
+        "value": 179.5,
+        "year": 2024
+      },
+      "urban": {
+        "value": 31.9,
+        "year": 2025
+      },
+      "government": "Federal parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "19 September 1983, from the UK",
+      "holiday": "Independence Day, 19 September",
+      "symbols": "Brown pelican and royal poinciana (flamboyant) tree",
+      "summary": {
+        "explorer": "Saint Kitts and Nevis is a country of two volcanic islands in the Caribbean. It is the smallest country in the Western Hemisphere.",
+        "investigator": "The two islands are separated by a 3 km channel called The Narrows. Saint Kitts is shaped a bit like a baseball bat, and round Nevis has a peak in its center. British and French settlers arrived in 1623.",
+        "researcher": "In the 1600s, Saint Kitts was the main base for British and French expansion in the Caribbean, and sugar later made it Britain's richest Caribbean colony per person. Britain joined Saint Kitts, Nevis, and Anguilla in the late 1800s, but Anguilla broke away in 1971. The remaining islands became independent in 1983. A 1998 vote on Nevis to separate from Saint Kitts fell short of the two-thirds majority it needed."
+      },
+      "geography": {
+        "terrain": "Volcanic islands with mountainous interiors; Mount Liamuiga (1,156 m) is the highest point.",
+        "highest": [
+          "Mount Liamuiga",
+          1156
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 135,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical and cooled by steady sea breezes, with little temperature change and a rainy season from May to November.",
+        "water": "The Narrows, a 3 km channel, separates the two islands, and the Great Salt Pond lies at the southern tip of Saint Kitts. The coastline is 135 km long.",
+        "resources": "Farmland."
+      },
+      "history": {
+        "text": "Carib people lived on the islands for hundreds of years before British and French settlers came in 1623. France gave its share to Britain in 1713, and the sugar trade made Saint Kitts very rich by around 1700. Britain governed Saint Kitts and Nevis separately until the late 1800s, when it joined them with Anguilla. Anguilla left in 1971, and Saint Kitts and Nevis became independent in 1983. In 1998, Nevis voted on leaving, but the measure did not get the two-thirds majority required.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the official language. Basseterre, the capital, has a French name meaning 'low land,' probably because it sits in a valley. Brimstone Hill Fortress National Park is the country's UNESCO World Heritage site, and tourism is a main business.",
+      "nature": "The brown pelican is a national symbol, and the royal poinciana, or flamboyant tree, is the national tree. Mount Liamuiga and Nevis Peak (985 m) are volcanoes in the Lesser Antilles chain.",
+      "heritage": [
+        "Brimstone Hill Fortress National Park"
+      ],
+      "curiosities": [
+        "Saint Kitts and Nevis is the smallest country in the Western Hemisphere in both area and population.",
+        "Saint Kitts is shaped like a baseball bat, and Nevis is shaped like a ball.",
+        "The name of the capital, Basseterre, means 'low land' in French."
+      ],
+      "vocab": [
+        [
+          "Federation",
+          "A country made of smaller parts that share one national government."
+        ],
+        [
+          "Referendum",
+          "A vote where citizens decide one important question."
+        ],
+        [
+          "Channel",
+          "A narrow stretch of water between two pieces of land."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the channel between Saint Kitts and Nevis called?",
+          "c": [
+            "The Pitons",
+            "Gulf of Fonseca",
+            "The Narrows",
+            "Jamaica Channel"
+          ],
+          "a": 2,
+          "why": "The Narrows is a 3 km channel between the two islands."
+        },
+        {
+          "q": "Which island broke away from Saint Kitts and Nevis in 1971?",
+          "c": [
+            "Barbuda",
+            "Anguilla",
+            "Nevis",
+            "Tobago"
+          ],
+          "a": 1,
+          "why": "Anguilla rebelled and was allowed to leave in 1971."
+        },
+        {
+          "q": "What record does Saint Kitts and Nevis hold?",
+          "c": [
+            "Largest country in the Caribbean",
+            "Most mountainous Caribbean nation",
+            "Easternmost Caribbean island",
+            "Smallest country in the Western Hemisphere"
+          ],
+          "a": 3,
+          "why": "It is the smallest in the Western Hemisphere by area and population."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "saint-vincent-and-the-grenadines",
+      "name": "Saint Vincent and the Grenadines",
+      "official": "Saint Vincent and the Grenadines",
+      "alt": [
+        "St. Vincent and the Grenadines",
+        "St. Vincent"
+      ],
+      "iso2": "VC",
+      "iso3": "VCT",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "vc.svg",
+      "flagAlt": "Three vertical bands of blue (left side), gold (double-width), and green; the gold band has three green diamonds arranged in a \"V\" pattern that stands for \"Vincent\".",
+      "capitals": [
+        {
+          "name": "Kingstown",
+          "role": "Capital",
+          "lat": 13.133,
+          "lon": -61.217
+        }
+      ],
+      "cities": [
+        [
+          "Kingstown",
+          27000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English, Vincentian Creole English, and French patois.",
+      "currency": {
+        "name": "East Caribbean Dollar",
+        "code": "XCD"
+      },
+      "currencies": [
+        {
+          "name": "East Caribbean Dollar",
+          "code": "XCD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 389,
+        "land": 389,
+        "year": 2024
+      },
+      "population": {
+        "value": 99924,
+        "year": 2025
+      },
+      "density": {
+        "value": 258.7,
+        "year": 2024
+      },
+      "urban": {
+        "value": 48.0,
+        "year": 2025
+      },
+      "government": "Parliamentary democracy under a constitutional monarchy; a Commonwealth realm",
+      "independence": "27 October 1979, from the UK",
+      "holiday": "Independence Day, 27 October",
+      "symbols": "Saint Vincent parrot",
+      "summary": {
+        "explorer": "Saint Vincent and the Grenadines is a small island country in the Caribbean. Its main island has a volcano called La Soufrière.",
+        "investigator": "The country is made up of 32 islands and cays. The main island, Saint Vincent, is volcanic and mountainous. Farming is more important here than on most nearby islands, which depend on tourism.",
+        "researcher": "Carib resistance kept Europeans from settling Saint Vincent until 1719, and France and England argued over the island until it went to England in 1783. Enslaved people worked plantations of sugar, coffee, cotton, and cocoa until Britain ended slavery in 1834. The country became independent in 1979. In 2021, La Soufrière erupted and destroyed much of the island's best farmland."
+      },
+      "geography": {
+        "terrain": "Volcanic and mountainous; La Soufriere (1,234 m) is the highest point.",
+        "highest": [
+          "La Soufriere",
+          1234
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 84,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with little change in temperature and a rainy season from May to November.",
+        "water": "The islands lie between the Caribbean Sea and the North Atlantic Ocean, with 84 km of coastline. The Grenadines island group is shared between this country and Grenada.",
+        "resources": "Hydropower and farmland."
+      },
+      "history": {
+        "text": "The native Caribs resisted settlers, so Saint Vincent was not colonized until 1719. France and England fought over it for most of the 1700s before it was handed to England in 1783. Its rich soil supported plantations worked by enslaved people until Britain abolished slavery in 1834, after which workers came from Portugal and East India. The islands gained self-rule in 1969 and full independence in 1979. A 2021 eruption of La Soufrière ruined much of the best farmland.",
+        "links": [
+
+        ]
+      },
+      "culture": "People speak English, Vincentian Creole English, and some French patois, and most are Protestant Christians. Kingstown is the capital. Farming, especially bananas, is the backbone of the economy.",
+      "nature": "The Saint Vincent parrot is the national bird. La Soufrière, in the north of the main island, is part of the Lesser Antilles chain of volcanic islands.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "The country is made of 32 islands and cays.",
+        "The Grenadines island group is split between Saint Vincent and the Grenadines and its neighbor Grenada.",
+        "Resistance by the Caribs kept Europeans from settling Saint Vincent until 1719."
+      ],
+      "vocab": [
+        [
+          "Cay",
+          "A small, low island of sand or coral."
+        ],
+        [
+          "Indentured servant",
+          "A worker who agreed to labor for a set number of years, often to pay for the trip."
+        ],
+        [
+          "Volcano",
+          "An opening in the earth where melted rock, ash, and gas can burst out."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the name of the volcano on the island of Saint Vincent?",
+          "c": [
+            "Pico Duarte",
+            "Mount Gimie",
+            "Mount Liamuiga",
+            "La Soufrière"
+          ],
+          "a": 3,
+          "why": "La Soufrière erupted in 2021 and damaged much of the farmland."
+        },
+        {
+          "q": "How many islands and cays make up Saint Vincent and the Grenadines?",
+          "c": [
+            "7",
+            "32",
+            "100",
+            "3"
+          ],
+          "a": 1,
+          "why": "The country is made of 32 islands and cays."
+        },
+        {
+          "q": "In what year did Saint Vincent and the Grenadines become independent?",
+          "c": [
+            "1962",
+            "1983",
+            "1979",
+            "1966"
+          ],
+          "a": 2,
+          "why": "Independence from the UK came on 27 October 1979."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "trinidad-and-tobago",
+      "name": "Trinidad and Tobago",
+      "official": "Republic of Trinidad and Tobago",
+      "alt": [
+        "Republic of Trinidad and Tobago"
+      ],
+      "iso2": "TT",
+      "iso3": "TTO",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "tt.svg",
+      "flagAlt": "Red with a white-edged black diagonal band from the upper left to the lower right.",
+      "capitals": [
+        {
+          "name": "Port of Spain",
+          "role": "Capital",
+          "lat": 10.65,
+          "lon": -61.517
+        }
+      ],
+      "cities": [
+        [
+          "Port-of-spain",
+          545000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "English (official), plus Trinidadian and Tobagonian Creole English, Caribbean Hindustani, Creole French, Spanish and Chinese.",
+      "currency": {
+        "name": "Trinidad and Tobago Dollar",
+        "code": "TTD"
+      },
+      "currencies": [
+        {
+          "name": "Trinidad and Tobago Dollar",
+          "code": "TTD"
+        }
+      ],
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 5128,
+        "land": 5128,
+        "year": 2024
+      },
+      "population": {
+        "value": 1367764,
+        "year": 2025
+      },
+      "density": {
+        "value": 266.8,
+        "year": 2024
+      },
+      "urban": {
+        "value": 54.0,
+        "year": 2025
+      },
+      "government": "Parliamentary republic",
+      "independence": "31 August 1962, from the UK",
+      "holiday": "Independence Day, 31 August",
+      "symbols": "Scarlet ibis (bird of Trinidad), cocrico (bird of Tobago), and chaconia flower",
+      "summary": {
+        "explorer": "Trinidad and Tobago is a country made of two islands in the Caribbean, near Venezuela. It is known for oil, natural gas, and a lake of asphalt.",
+        "investigator": "Spain ruled the islands first, and Britain took control in the early 1800s. Workers from India arrived between 1845 and 1917, so the country has a rich mix of peoples and languages. Oil was discovered on Trinidad in 1910.",
+        "researcher": "Trinidad and Tobago became independent in 1962. Thanks mainly to petroleum and natural gas, it is one of the most prosperous countries in the Caribbean. Pitch Lake, on Trinidad's southwest coast, is the largest natural store of asphalt in the world. The islands lie outside the usual path of hurricanes."
+      },
+      "geography": {
+        "terrain": "Mostly plains with some hills and low mountains; El Cerro del Aripo (940 m) is the highest point.",
+        "highest": [
+          "El Cerro del Aripo",
+          940
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 362,
+        "neighbors": [
+
+        ],
+        "climate": "Tropical, with a rainy season from June to December.",
+        "water": "The islands sit between the Caribbean Sea and the North Atlantic Ocean, with 362 km of coastline. Pitch Lake is filled with natural asphalt instead of water.",
+        "resources": "Petroleum, natural gas, and asphalt."
+      },
+      "history": {
+        "text": "Spain was the first European power to colonize the islands, and Britain took over in the early 1800s. When slavery ended in 1834, the sugar industry was thrown into trouble. Contract workers from India came between 1845 and 1917 and helped sugar and cocoa farming grow. Oil was found on Trinidad in 1910 and is still the country's main industry. Trinidad and Tobago gained independence in 1962.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is official, and people also speak Creole English, Caribbean Hindustani, and other languages brought by many groups who settled here. Christians, Hindus, and Muslims all live in the country. Port of Spain, the capital, is the largest urban area.",
+      "nature": "The scarlet ibis is the national bird of Trinidad, and the cocrico is the bird of Tobago. Pitch Lake is one of the country's most unusual natural features.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Pitch Lake on Trinidad is the world's largest natural reservoir of asphalt.",
+        "Port of Spain got its name from the Spanish 'Puerto de España' (1595), which the British changed to English after capturing Trinidad in 1797.",
+        "Unlike many Caribbean islands, Trinidad and Tobago lies outside the usual path of hurricanes."
+      ],
+      "vocab": [
+        [
+          "Asphalt",
+          "A black, sticky substance used to pave roads."
+        ],
+        [
+          "Contract worker",
+          "Someone who agrees to work for a set length of time, often far from home."
+        ],
+        [
+          "Natural gas",
+          "A fuel found underground, often near oil."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Pitch Lake is the world's largest natural reservoir of what?",
+          "c": [
+            "Salt",
+            "Fresh water",
+            "Asphalt",
+            "Lava"
+          ],
+          "a": 2,
+          "why": "Pitch Lake on Trinidad is filled with natural asphalt."
+        },
+        {
+          "q": "In what year was oil discovered on Trinidad?",
+          "c": [
+            "1910",
+            "1834",
+            "1962",
+            "1797"
+          ],
+          "a": 0,
+          "why": "Oil was found in 1910 and is still the country's main industry."
+        },
+        {
+          "q": "Contract workers came to Trinidad and Tobago from which country between 1845 and 1917?",
+          "c": [
+            "China",
+            "Portugal",
+            "Spain",
+            "India"
+          ],
+          "a": 3,
+          "why": "Workers from India boosted sugar and cocoa farming."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    },
+    {
+      "id": "united-states-of-america",
+      "name": "United States of America",
+      "official": "United States of America",
+      "alt": [
+        "United States",
+        "USA"
+      ],
+      "iso2": "US",
+      "iso3": "USA",
+      "kind": "country",
+      "cont": "North America",
+      "flag": "us.svg",
+      "flagAlt": "13 equal horizontal stripes of red (top and bottom) alternating with white; a blue rectangle in the upper-left corner has 50 five-pointed white stars, arranged in nine offset horizontal rows of six stars (top and bottom) alternating with rows of five stars.",
+      "capitals": [
+        {
+          "name": "Washington, D.C.",
+          "role": "Capital",
+          "lat": 38.883,
+          "lon": -77.033
+        }
+      ],
+      "cities": [
+        [
+          "New York-Newark",
+          18937000
+        ],
+        [
+          "Los Angeles-Long Beach-Santa Ana",
+          12534000
+        ],
+        [
+          "Chicago",
+          8937000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "English is official and most widely spoken; Spanish is second, and Chinese and many other languages are also used.",
+      "currency": {
+        "name": "US Dollar",
+        "code": "USD"
+      },
+      "currencies": [
+        {
+          "name": "US Dollar",
+          "code": "USD"
+        },
+        {
+          "name": "US Dollar (Next day)",
+          "code": "USN"
+        }
+      ],
+      "timezones": "Six time zones across the 50 states; Washington, D.C. uses UTC−5 (Standard Time).",
+      "area": {
+        "total": 9831510,
+        "land": 9147420,
+        "year": 2024
+      },
+      "population": {
+        "value": 341784857,
+        "year": 2025
+      },
+      "density": {
+        "value": 37.2,
+        "year": 2024
+      },
+      "urban": {
+        "value": 80.2,
+        "year": 2025
+      },
+      "government": "Constitutional federal republic",
+      "independence": "4 July 1776, declared from Great Britain (recognized 3 September 1783)",
+      "holiday": "Independence Day, 4 July",
+      "symbols": "Bald eagle",
+      "summary": {
+        "explorer": "The United States is a big country in North America, between Canada and Mexico. It has 50 states and touches two oceans.",
+        "investigator": "The United States began when 13 British colonies declared independence on 4 July 1776. It grew across the continent and now stretches from icy Alaska to tropical Hawaii. It is the world's third-largest country by both size and population.",
+        "researcher": "Britain recognized American independence in 1783 after the Treaty of Paris, and 37 more states joined during the 1800s and 1900s. The land holds a vast central plain, mountains in the west, and older, lower mountains in the east. Mount McKinley (6,190 m) is the highest point in North America, and Death Valley (−86 m) is the lowest. The west coast and southern Alaska sit on the Ring of Fire, a belt around the Pacific with many volcanoes and earthquakes."
+      },
+      "geography": {
+        "terrain": "A vast central plain, mountains in the west, hills and low mountains in the east, rugged mountains and wide valleys in Alaska, and volcanic land in Hawaii.",
+        "highest": [
+          "Mount McKinley",
+          6190
+        ],
+        "lowest": [
+          "Death Valley",
+          -86
+        ],
+        "coastKm": 19924,
+        "neighbors": [
+          "canada",
+          "mexico"
+        ],
+        "climate": "Mostly temperate, but tropical in Hawaii and Florida, arctic in Alaska, semiarid on the Great Plains, and dry desert in the Great Basin.",
+        "water": "The Missouri (3,768 km) and Mississippi (3,544 km) are the longest rivers. The country shares the Great Lakes with Canada, and the Great Salt Lake is its largest saltwater lake.",
+        "resources": "Coal, copper, uranium, gold, iron, silver, petroleum, natural gas, timber, farmland and much more."
+      },
+      "history": {
+        "text": "Thirteen British colonies broke away in 1776, and Britain recognized the new nation in 1783. Over the next two centuries, 37 more states joined as the country spread west across the continent and gained lands overseas. In the Civil War (1861–65), the northern Union defeated 11 southern slave states that had tried to leave. During the Great Depression of the 1930s, about a quarter of workers lost their jobs. After victories in both World Wars and the end of the Cold War in 1991, the US became the world's most powerful nation.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the main language, and Spanish is the second most common. The largest urban areas are New York-Newark, Los Angeles, and Chicago. UNESCO World Heritage sites range from the Statue of Liberty and Independence Hall to the Grand Canyon and Yosemite.",
+      "nature": "Habitats run from arctic Alaska to tropical Hawaii and Florida, with deserts, plains, and forests in between. Each year from March to October, an estimated 20 million Mexican free-tailed bats live in Bracken Cave in Texas, the largest known gathering of mammals in the world.",
+      "heritage": [
+        "Statue of Liberty",
+        "Independence Hall",
+        "Grand Canyon National Park",
+        "Yosemite National Park",
+        "Mammoth Cave National Park"
+      ],
+      "curiosities": [
+        "Mammoth Cave in Kentucky has more than 650 km of mapped passages, making it the longest known cave system in the world.",
+        "Kazumura Cave in Hawaii is the world's longest and deepest lava-tube cave, about 66 km long.",
+        "The Aleutian Islands of Alaska stretch about 1,800 km into the Pacific and hold 41 active volcanoes."
+      ],
+      "vocab": [
+        [
+          "Federal republic",
+          "A country where power is shared between a national government and smaller states, and leaders are elected."
+        ],
+        [
+          "Colony",
+          "A land ruled by a faraway country."
+        ],
+        [
+          "Plain",
+          "A large area of mostly flat land."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the highest point in North America?",
+          "c": [
+            "Mount Logan",
+            "Mount McKinley",
+            "Pico de Orizaba",
+            "Mount Rainier"
+          ],
+          "a": 1,
+          "why": "Mount McKinley in the United States rises to 6,190 m."
+        },
+        {
+          "q": "In what year did 13 British colonies declare independence?",
+          "c": [
+            "1783",
+            "1812",
+            "1776",
+            "1865"
+          ],
+          "a": 2,
+          "why": "Independence was declared on 4 July 1776; Britain recognized it in 1783."
+        },
+        {
+          "q": "Which US cave is the longest known cave system in the world?",
+          "c": [
+            "Sac Actun",
+            "Carlsbad Caverns",
+            "Kazumura Cave",
+            "Mammoth Cave"
+          ],
+          "a": 3,
+          "why": "Mammoth Cave in Kentucky has more than 650 km of mapped passages."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "checked": "2026-12-21"
+    }
+  ]
+}

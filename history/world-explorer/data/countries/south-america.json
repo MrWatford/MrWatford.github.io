@@ -1,0 +1,2090 @@
+{
+  "version": 1,
+  "continent": "south-america",
+  "checked": "2026-12-20",
+  "scope": "All 12 independent countries of South America, plus two areas that are not independent countries: French Guiana (part of France) and the Falkland Islands (a United Kingdom overseas territory that Argentina also claims).",
+  "countries": [
+    {
+      "id": "argentina",
+      "name": "Argentina",
+      "official": "Argentine Republic",
+      "alt": [
+        "Republica Argentina"
+      ],
+      "iso2": "AR",
+      "iso3": "ARG",
+      "kind": "country",
+      "flag": "ar.svg",
+      "flagAlt": "Three horizontal stripes: light blue, white, light blue, with a golden sun with a face (the Sun of May) in the center.",
+      "capitals": [
+        {
+          "name": "Buenos Aires",
+          "role": "Capital",
+          "lat": -34.601,
+          "lon": -58.399
+        }
+      ],
+      "cities": [
+        [
+          "Buenos Aires",
+          15490000
+        ],
+        [
+          "Córdoba",
+          1612000
+        ],
+        [
+          "Rosario",
+          1594000
+        ],
+        [
+          "Mendoza",
+          1226000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official). Italian, English, German, French and Indigenous languages such as Quechua, Guaraní and Mapudungun are also spoken.",
+      "currency": {
+        "name": "Argentine peso",
+        "code": "ARS"
+      },
+      "timezones": "One time zone: UTC−3.",
+      "area": {
+        "total": 2780400,
+        "land": 2736690,
+        "year": 2024
+      },
+      "population": {
+        "value": 45851378,
+        "year": 2025
+      },
+      "density": {
+        "value": 16.7,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "9 July 1816, from Spain",
+      "holiday": "Revolution Day, 25 May (remembers 1810)",
+      "symbols": "Sun of May (a sun with a face)",
+      "summary": {
+        "explorer": "Argentina is a big country in the south of South America. It has tall mountains in the west and wide, flat grasslands called the Pampas.",
+        "investigator": "Argentina is the second-largest country in South America. The Andes Mountains run along its western border with Chile, the fertile Pampas plains cover much of the north, and the dry plateau of Patagonia stretches south toward the tip of the continent.",
+        "researcher": "Argentina reaches from the subtropical north to subantarctic Tierra del Fuego, so its climates range from hot to near-tundra. Its western edge holds Cerro Aconcagua (6,962 m), the highest point in the Western Hemisphere, while Laguna del Carbón (−105 m) is the lowest. The rich soils of the Pampas, drained by the Paraná–Río de la Plata system, support much of the country's farming, and most Argentines live in cities — above all greater Buenos Aires."
+      },
+      "geography": {
+        "terrain": "Rich plains of the Pampas in the north, the flat to rolling plateau of Patagonia in the south, and the rugged Andes along the western border.",
+        "highest": [
+          "Cerro Aconcagua",
+          6962
+        ],
+        "lowest": [
+          "Laguna del Carbón",
+          -105
+        ],
+        "coastKm": 4989,
+        "neighbors": [
+          "bolivia",
+          "brazil",
+          "chile",
+          "paraguay",
+          "uruguay"
+        ],
+        "climate": "Mostly temperate; dry in the southeast; subantarctic (cold) in the southwest.",
+        "water": "The Paraná and Uruguay rivers meet in the wide Río de la Plata estuary. Large glacier lakes such as Lago Argentino lie in the southern Andes.",
+        "resources": "Fertile farmland of the Pampas, lead, zinc, tin, copper, iron ore, manganese, petroleum and uranium."
+      },
+      "history": {
+        "text": "In May 1810 leaders in Buenos Aires formed a new local government. On 9 July 1816 the United Provinces of the Río de la Plata declared independence from Spain. After Bolivia, Paraguay and Uruguay went their own ways, the remaining land became Argentina. Between about 1860 and 1930 many immigrants arrived, especially from Italy and Spain.",
+        "links": [
+          [
+            "../articles/buenos-aires-first-junta-1810.html",
+            "Buenos Aires in May 1810: A New Government, Not Yet Independence"
+          ]
+        ]
+      },
+      "culture": "Spanish is the national language. Revolution Day on 25 May remembers the events of 1810. UNESCO World Heritage sites include the Quebrada de Humahuaca, a long mountain valley that people have traveled through for a very long time, and the Jesuit Missions of the Guaranis.",
+      "nature": "Iguazú National Park protects Iguazú Falls, which Argentina shares with Brazil. Los Glaciares National Park holds huge glaciers that flow into mountain lakes. Península Valdés on the Atlantic coast is a protected breeding area for marine mammals.",
+      "heritage": [
+        "Iguazú National Park",
+        "Los Glaciares National Park",
+        "Jesuit Missions of the Guaranis",
+        "Quebrada de Humahuaca",
+        "Península Valdés"
+      ],
+      "curiosities": [
+        "Cerro Aconcagua (6,962 m) is the tallest mountain in the Western Hemisphere.",
+        "Laguna del Carbón (−105 m below sea level) is the lowest point in the Western Hemisphere.",
+        "The name Argentina comes from a word for silver. It may refer to the Río de la Plata, the Silver River."
+      ],
+      "vocab": [
+        [
+          "Pampas",
+          "Wide, flat, grassy plains in Argentina and Uruguay with rich soil."
+        ],
+        [
+          "Plateau",
+          "A large area of high, fairly flat land."
+        ],
+        [
+          "Estuary",
+          "The wide mouth of a river where fresh water mixes with ocean water."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which mountain in Argentina is the highest point in the Western Hemisphere?",
+          "c": [
+            "Chimborazo",
+            "Cerro Aconcagua",
+            "Pico da Neblina",
+            "Mount Roraima"
+          ],
+          "a": 1,
+          "why": "Cerro Aconcagua rises 6,962 m in the Andes of western Argentina."
+        },
+        {
+          "q": "What are the Pampas?",
+          "c": [
+            "Fertile grassy plains",
+            "A rainforest",
+            "A chain of volcanoes",
+            "A salt desert"
+          ],
+          "a": 0,
+          "why": "The Pampas are wide, flat grasslands with rich soil in northern Argentina."
+        },
+        {
+          "q": "Which country lies along Argentina's long western border, across the Andes?",
+          "c": [
+            "Brazil",
+            "Uruguay",
+            "Paraguay",
+            "Chile"
+          ],
+          "a": 3,
+          "why": "Argentina and Chile share a 6,691 km border that follows the Andes."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "bolivia",
+      "name": "Bolivia",
+      "official": "Plurinational State of Bolivia",
+      "alt": [
+        "Estado Plurinacional de Bolivia"
+      ],
+      "iso2": "BO",
+      "iso3": "BOL",
+      "kind": "country",
+      "flag": "bo.svg",
+      "flagAlt": "Three horizontal stripes: red, yellow, green, with the national coat of arms in the center.",
+      "capitals": [
+        {
+          "name": "La Paz",
+          "role": "Seat of government (administrative capital)",
+          "lat": -16.496,
+          "lon": -68.152
+        },
+        {
+          "name": "Sucre",
+          "role": "Constitutional capital (legislative and judicial)",
+          "lat": -19.041,
+          "lon": -65.26
+        }
+      ],
+      "capitalNote": "Bolivia has two capitals. Sucre is the capital named in the constitution. The national government works mostly in La Paz. Either answer is accepted in quizzes when the question asks for 'a capital'.",
+      "cities": [
+        [
+          "La Paz",
+          1936000
+        ],
+        [
+          "Santa Cruz",
+          1820000
+        ],
+        [
+          "Cochabamba",
+          1400000
+        ]
+      ],
+      "citiesYear": 2022,
+      "languages": "Spanish and all of Bolivia's Indigenous languages are official. The most widely spoken are Spanish, Quechua, Aymara and Guaraní.",
+      "currency": {
+        "name": "boliviano",
+        "code": "BOB"
+      },
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 1098580,
+        "land": 1087959,
+        "year": 2024
+      },
+      "population": {
+        "value": 12581843,
+        "year": 2025
+      },
+      "density": {
+        "value": 11.4,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "6 August 1825, from Spain",
+      "holiday": "Independence Day, 6 August",
+      "symbols": "Llama, Andean condor; national flowers the cantuta and the patujú",
+      "summary": {
+        "explorer": "Bolivia is in the middle of South America and has no ocean coast. Part of it is a high, flat land in the Andes Mountains.",
+        "investigator": "Bolivia is a landlocked country, which means it has no coastline. The west is high in the Andes, including a high plateau called the Altiplano; the east drops down to warm lowlands that are part of the Amazon Basin.",
+        "researcher": "Bolivia's land changes dramatically with elevation, from the cold Altiplano at more than 3,500 m to humid Amazon lowlands near 100 m. La Paz, at about 3,630 m, is the highest seat of government in the world, and Bolivia shares Lake Titicaca — the world's highest navigable lake — with Peru. Large deposits of tin, silver and lithium have shaped its economy for centuries; the silver mines of Potosí made it one of the richest places in the Spanish empire."
+      },
+      "geography": {
+        "terrain": "Rugged Andes Mountains with a high plateau (the Altiplano), hills, and lowland plains of the Amazon Basin.",
+        "highest": [
+          "Nevado Sajama",
+          6542
+        ],
+        "lowest": [
+          "Río Paraguay",
+          90
+        ],
+        "coastKm": 0,
+        "neighbors": [
+          "argentina",
+          "brazil",
+          "chile",
+          "paraguay",
+          "peru"
+        ],
+        "climate": "Changes with altitude: humid and tropical in the lowlands, cold and fairly dry on the high plateau.",
+        "water": "Lake Titicaca (8,030 km², shared with Peru) sits at 3,805 m. Rivers in the north and east drain to the Amazon; rivers in the southeast drain to the Paraná.",
+        "resources": "Lithium, tin, natural gas, petroleum, zinc, tungsten, antimony, silver, iron, lead, gold, timber and hydropower."
+      },
+      "history": {
+        "text": "Bolivia broke away from Spanish rule in 1825 and was named after the independence leader Simón Bolívar. Long before that, the city of Tiwanaku near Lake Titicaca was a major center in the Andes, and later the region was part of the Inka Empire. In the colonial era, silver from Potosí was shipped across the world.",
+        "links": [
+
+        ]
+      },
+      "culture": "Bolivia officially recognizes many languages and peoples, which is why its full name is the Plurinational State of Bolivia. UNESCO World Heritage sites include the City of Potosí, the Historic City of Sucre, and Tiwanaku.",
+      "nature": "The llama and the Andean condor are national symbols. The Altiplano supports animals suited to thin, cold air, while the northern lowlands hold Amazon rainforest.",
+      "heritage": [
+        "City of Potosí",
+        "Historic City of Sucre",
+        "Tiwanaku"
+      ],
+      "curiosities": [
+        "La Paz sits about 3,630 m above sea level — higher than any other capital city.",
+        "Lake Titicaca, shared with Peru, is the highest lake in the world that large boats can travel on (3,805 m).",
+        "Bolivia is one of only two landlocked countries in South America. The other is Paraguay."
+      ],
+      "vocab": [
+        [
+          "Landlocked",
+          "Completely surrounded by land, with no ocean coastline."
+        ],
+        [
+          "Altiplano",
+          "The high, flat plateau in the Andes of Bolivia and Peru."
+        ],
+        [
+          "Navigable",
+          "Deep and wide enough for boats to travel on."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Bolivia has no ocean coastline. What is the word for that?",
+          "c": [
+            "Peninsula",
+            "Archipelago",
+            "Landlocked",
+            "Isthmus"
+          ],
+          "a": 2,
+          "why": "A landlocked country is surrounded entirely by other countries."
+        },
+        {
+          "q": "Which two cities serve as capitals of Bolivia?",
+          "c": [
+            "Lima and Cusco",
+            "La Paz and Sucre",
+            "Quito and Guayaquil",
+            "Santiago and Valparaíso"
+          ],
+          "a": 1,
+          "why": "Sucre is the constitutional capital; La Paz is where the government mainly works."
+        },
+        {
+          "q": "Which lake does Bolivia share with Peru?",
+          "c": [
+            "Lake Titicaca",
+            "Lake Maracaibo",
+            "Lagoa dos Patos",
+            "Lago Argentino"
+          ],
+          "a": 0,
+          "why": "Lake Titicaca lies on the Bolivia–Peru border at 3,805 m."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil",
+      "official": "Federative Republic of Brazil",
+      "alt": [
+        "Brasil",
+        "Republica Federativa do Brasil"
+      ],
+      "iso2": "BR",
+      "iso3": "BRA",
+      "kind": "country",
+      "flag": "br.svg",
+      "flagAlt": "A green field with a large yellow diamond. In the diamond is a blue globe with white stars and a white band reading Ordem e Progresso.",
+      "capitals": [
+        {
+          "name": "Brasília",
+          "role": "Capital (since 1960)",
+          "lat": -15.781,
+          "lon": -47.918
+        }
+      ],
+      "cities": [
+        [
+          "São Paulo",
+          22620000
+        ],
+        [
+          "Rio de Janeiro",
+          13728000
+        ],
+        [
+          "Belo Horizonte",
+          6248000
+        ],
+        [
+          "Brasília",
+          4873000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Portuguese (official and by far the most widely spoken). Spanish, German, Italian, Japanese, English and many Indigenous languages are also spoken.",
+      "currency": {
+        "name": "real",
+        "code": "BRL"
+      },
+      "timezones": "Four time zones. Brasília uses UTC−3.",
+      "area": {
+        "total": 8510420,
+        "land": 8358140,
+        "year": 2024
+      },
+      "population": {
+        "value": 212812405,
+        "year": 2025
+      },
+      "density": {
+        "value": 25.4,
+        "year": 2024
+      },
+      "government": "Federal presidential republic",
+      "independence": "7 September 1822, from Portugal",
+      "holiday": "Independence Day, 7 September",
+      "symbols": "The Southern Cross constellation",
+      "summary": {
+        "explorer": "Brazil is the biggest country in South America. Much of the Amazon rainforest is in Brazil, and people there speak Portuguese.",
+        "investigator": "Brazil covers almost half of South America and is the largest country in the Southern Hemisphere. The Amazon River and rainforest fill the north, highlands and plains cover the center and south, and most people live in cities near the Atlantic coast.",
+        "researcher": "Brazil borders every South American country except Chile and Ecuador. It contains most of the Amazon Basin and much of the Pantanal, the world's largest tropical wetland, and its rivers — the Amazon, Paraná, Tocantins and São Francisco — make it a major source of hydropower. Unlike its Spanish-speaking neighbors, Brazil was a Portuguese colony; it became independent in 1822, remained a monarchy until 1889, and moved its capital inland from Rio de Janeiro to the planned city of Brasília in 1960."
+      },
+      "geography": {
+        "terrain": "Mostly flat to rolling lowlands in the north; plains, hills, highlands and a narrow coastal belt elsewhere.",
+        "highest": [
+          "Pico da Neblina",
+          2994
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 7491,
+        "neighbors": [
+          "argentina",
+          "bolivia",
+          "colombia",
+          "french-guiana",
+          "guyana",
+          "paraguay",
+          "peru",
+          "suriname",
+          "uruguay",
+          "venezuela"
+        ],
+        "climate": "Mostly tropical; temperate in the south.",
+        "water": "The Amazon (about 6,400 km) reaches the Atlantic in northern Brazil. Other major rivers include the Paraná, Tocantins and São Francisco.",
+        "resources": "Iron ore, bauxite, gold, manganese, nickel, niobium, phosphates, tin, uranium, petroleum, hydropower and timber."
+      },
+      "history": {
+        "text": "Portugal ruled Brazil for more than three centuries. Brazil declared independence in 1822 and kept an emperor until 1889, when it became a republic. Slavery was ended in steps: the Free Womb Law of 1871 freed children born to enslaved mothers, and the Golden Law of 1888 ended slavery completely. Brazil's earlier capitals were Salvador (1549–1763) and Rio de Janeiro (1763–1960).",
+        "links": [
+          [
+            "../articles/brazil-free-womb-law-1871.html",
+            "Brazil's Free Womb Law of 1871"
+          ],
+          [
+            "../articles/brazil-golden-law-1888.html",
+            "Brazil's Golden Law of 1888"
+          ]
+        ]
+      },
+      "culture": "Brazil is the largest Portuguese-speaking country in the world. Independence Day is 7 September. UNESCO World Heritage sites include the planned capital Brasília and the Historic Centre of Salvador de Bahia, one of the oldest colonial cities in the Americas.",
+      "nature": "The Central Amazon Conservation Complex protects a huge area of rainforest and rivers, and the Pantanal Conservation Area protects part of the world's largest tropical wetland. Iguaçu National Park, across from Argentina's Iguazú National Park, protects the great falls.",
+      "heritage": [
+        "Brasília",
+        "Historic Centre of Salvador de Bahia",
+        "Central Amazon Conservation Complex",
+        "Pantanal Conservation Area",
+        "Iguaçu National Park"
+      ],
+      "curiosities": [
+        "Brazil borders 10 of its neighbors in South America — every country on the continent except Chile and Ecuador.",
+        "Rocas Atoll, off Brazil's northeast coast, is the only atoll in the South Atlantic.",
+        "Brasília was built as a brand-new planned capital and opened in 1960."
+      ],
+      "vocab": [
+        [
+          "Rainforest",
+          "A thick forest in a warm, very wet climate."
+        ],
+        [
+          "Wetland",
+          "Land covered by shallow water for much of the year, like a swamp or marsh."
+        ],
+        [
+          "Hydropower",
+          "Electricity made from moving water."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the official language of Brazil?",
+          "c": [
+            "Portuguese",
+            "Spanish",
+            "French",
+            "Dutch"
+          ],
+          "a": 0,
+          "why": "Brazil was a colony of Portugal, so Portuguese became its language."
+        },
+        {
+          "q": "Which two South American countries do NOT border Brazil?",
+          "c": [
+            "Peru and Bolivia",
+            "Uruguay and Paraguay",
+            "Colombia and Venezuela",
+            "Chile and Ecuador"
+          ],
+          "a": 3,
+          "why": "Brazil borders every country on the continent except Chile and Ecuador."
+        },
+        {
+          "q": "Why is Brasília special among capitals?",
+          "c": [
+            "It is the oldest city in the Americas",
+            "It sits on top of the Andes",
+            "It was planned and built as a new capital in 1960",
+            "It is on an island"
+          ],
+          "a": 2,
+          "why": "Brazil moved its capital inland from Rio de Janeiro to the newly built Brasília in 1960."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "chile",
+      "name": "Chile",
+      "official": "Republic of Chile",
+      "alt": [
+        "Republica de Chile"
+      ],
+      "iso2": "CL",
+      "iso3": "CHL",
+      "kind": "country",
+      "flag": "cl.svg",
+      "flagAlt": "Two horizontal stripes, white over red, with a blue square in the upper left corner holding a white five-pointed star.",
+      "capitals": [
+        {
+          "name": "Santiago",
+          "role": "Capital",
+          "lat": -33.448,
+          "lon": -70.669
+        }
+      ],
+      "capitalNote": "Santiago is the capital. The national legislature (Congress) meets in Valparaíso.",
+      "cities": [
+        [
+          "Santiago",
+          6903000
+        ],
+        [
+          "Valparaíso",
+          1009000
+        ],
+        [
+          "Concepción",
+          912000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official). Indigenous languages include Mapudungun, Aymara, Quechua and Rapa Nui.",
+      "currency": {
+        "name": "Chilean peso",
+        "code": "CLP"
+      },
+      "timezones": "Three time zones, including one for Easter Island (Rapa Nui). Most of the country uses daylight saving time for part of the year.",
+      "area": {
+        "total": 756556,
+        "land": 742032,
+        "year": 2024
+      },
+      "population": {
+        "value": 19859921,
+        "year": 2025
+      },
+      "density": {
+        "value": 26.6,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "18 September 1810, from Spain (victory secured in 1818)",
+      "holiday": "Independence Day, 18 September",
+      "symbols": "Huemul (a mountain deer), Andean condor",
+      "summary": {
+        "explorer": "Chile is a very long, thin country along the Pacific Ocean. It has a dry desert in the north and cold, icy lands in the south.",
+        "investigator": "Chile stretches more than 4,000 km from north to south but is narrow from east to west. The Atacama Desert in the north is the driest desert in the world, the central valley has a mild climate good for farming, and the far south has glaciers, fjords and islands.",
+        "researcher": "Chile spans 39 degrees of latitude, making it the longest country north-to-south in the world. It lies on the Pacific Ring of Fire, with more than three dozen active volcanoes and frequent strong earthquakes; Nevado Ojos del Salado (6,893 m) is the world's highest volcano. Copper is the country's most important natural resource, and Chile also governs Easter Island (Rapa Nui) far out in the Pacific."
+      },
+      "geography": {
+        "terrain": "Low coastal mountains, a fertile central valley, and the rugged Andes in the east.",
+        "highest": [
+          "Nevado Ojos del Salado",
+          6893
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 6435,
+        "neighbors": [
+          "argentina",
+          "bolivia",
+          "peru"
+        ],
+        "climate": "Desert in the north; Mediterranean (warm, dry summers) in the center; cool and damp in the south.",
+        "water": "Short, fast rivers run from the Andes to the Pacific. Large lakes such as Lago General Carrera (shared with Argentina) lie in the south.",
+        "resources": "Copper, timber, iron ore, nitrates, precious metals, molybdenum and hydropower."
+      },
+      "history": {
+        "text": "Indigenous peoples lived in central and southern Chile for a very long time, and the Inka ruled the north for nearly a century before the Spanish arrived. Spain set up the Captaincy General of Chile in 1541. Chile declared independence in 1810, and the struggle with Spain was won in 1818. In the War of the Pacific (1879–1883) Chile gained its northernmost regions.",
+        "links": [
+          [
+            "../articles/chile-tsunami-across-pacific-1960.html",
+            "The 1960 Chile Tsunami Across the Pacific"
+          ]
+        ]
+      },
+      "culture": "Spanish is spoken by nearly everyone. Independence Day is 18 September. UNESCO World Heritage sites include Rapa Nui National Park (Easter Island), the historic quarter of the port city of Valparaíso, and the Humberstone and Santa Laura Saltpeter Works in the desert.",
+      "nature": "The huemul, a rare deer of the southern Andes, appears on Chile's coat of arms with the Andean condor. Parts of the Atacama Desert receive almost no rain.",
+      "heritage": [
+        "Rapa Nui National Park",
+        "Historic Quarter of the Seaport City of Valparaíso",
+        "Humberstone and Santa Laura Saltpeter Works"
+      ],
+      "curiosities": [
+        "Chile is the longest country north-to-south in the world, covering 39 degrees of latitude.",
+        "The Atacama Desert in northern Chile is the driest desert in the world.",
+        "Nevado Ojos del Salado (6,893 m) is the highest volcano on Earth."
+      ],
+      "vocab": [
+        [
+          "Ring of Fire",
+          "A belt around the Pacific Ocean with many volcanoes and earthquakes."
+        ],
+        [
+          "Desert",
+          "A place that gets very little rain."
+        ],
+        [
+          "Fjord",
+          "A long, narrow arm of the sea between steep cliffs, carved by glaciers."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the driest desert in the world, found in northern Chile?",
+          "c": [
+            "Sahara",
+            "Atacama",
+            "Gobi",
+            "Patagonia"
+          ],
+          "a": 1,
+          "why": "The Atacama Desert in northern Chile is the driest desert in the world."
+        },
+        {
+          "q": "Which ocean lies along Chile's entire western coast?",
+          "c": [
+            "Pacific Ocean",
+            "Atlantic Ocean",
+            "Indian Ocean",
+            "Arctic Ocean"
+          ],
+          "a": 0,
+          "why": "Chile borders the South Pacific Ocean for 6,435 km."
+        },
+        {
+          "q": "Why does Chile have so many earthquakes and volcanoes?",
+          "c": [
+            "It is near the equator",
+            "It has many rivers",
+            "It is very flat",
+            "It lies on the Pacific Ring of Fire"
+          ],
+          "a": 3,
+          "why": "The Ring of Fire around the Pacific has most of the world's volcanoes and earthquakes."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "colombia",
+      "name": "Colombia",
+      "official": "Republic of Colombia",
+      "alt": [
+        "Republica de Colombia"
+      ],
+      "iso2": "CO",
+      "iso3": "COL",
+      "kind": "country",
+      "flag": "co.svg",
+      "flagAlt": "Three horizontal stripes: a wide yellow stripe on top, then blue, then red.",
+      "capitals": [
+        {
+          "name": "Bogotá",
+          "role": "Capital",
+          "lat": 4.598,
+          "lon": -74.085
+        }
+      ],
+      "cities": [
+        [
+          "Bogotá",
+          11508000
+        ],
+        [
+          "Medellín",
+          4102000
+        ],
+        [
+          "Cali",
+          2864000
+        ],
+        [
+          "Barranquilla",
+          2349000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official). About 65 Indigenous languages are also spoken.",
+      "currency": {
+        "name": "Colombian peso",
+        "code": "COP"
+      },
+      "timezones": "One time zone: UTC−5.",
+      "area": {
+        "total": 1140619,
+        "land": 1109500,
+        "year": 2024
+      },
+      "population": {
+        "value": 53425635,
+        "year": 2025
+      },
+      "density": {
+        "value": 47.7,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "20 July 1810, from Spain",
+      "holiday": "Independence Day, 20 July",
+      "symbols": "Andean condor",
+      "summary": {
+        "explorer": "Colombia is in the northwest corner of South America. It has beaches on two different seas and tall mountains in the middle.",
+        "investigator": "Colombia is the only South American country with coastlines on both the Pacific Ocean and the Caribbean Sea. The Andes split into three ranges that run through the country, and wide grassy plains called the Llanos spread to the east.",
+        "researcher": "Colombia sits where South America meets Central America, bordering Panama. Its three Andean ranges hold most of the population, including the capital, Bogotá, high on a mountain plateau, while the Caribbean lowlands, Pacific coast, Llanos and Amazon rainforest are far less crowded. Mountains create many climates over short distances, which is one reason Colombia is known for its great variety of plants and animals and for crops such as coffee grown on mountain slopes."
+      },
+      "geography": {
+        "terrain": "Flat coastal lowlands, central highlands, the high Andes Mountains, and eastern lowland plains (the Llanos).",
+        "highest": [
+          "Pico Cristóbal Colón",
+          5730
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 3208,
+        "neighbors": [
+          "brazil",
+          "ecuador",
+          "panama",
+          "peru",
+          "venezuela"
+        ],
+        "climate": "Tropical along the coasts and eastern plains; cooler in the highlands.",
+        "water": "Rivers in the south and east flow to the Amazon and the Orinoco. Coasts: Caribbean Sea 1,760 km, Pacific Ocean 1,448 km.",
+        "resources": "Petroleum, natural gas, coal, iron ore, nickel, gold, copper, emeralds and hydropower."
+      },
+      "history": {
+        "text": "Colombia declared independence from Spain on 20 July 1810. After independence it was part of Gran Colombia, a large union that also included today's Ecuador and Venezuela. When Gran Colombia broke apart in 1830, Colombia became a separate country.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is spoken by nearly everyone, along with dozens of Indigenous languages. Independence Day is 20 July. UNESCO World Heritage sites include the port and fortresses of Cartagena, the Coffee Cultural Landscape, and San Agustín Archaeological Park with its carved stone statues.",
+      "nature": "The Andean condor is Colombia's national bird. The country's mountains, coasts, plains and rainforest give it many different habitats in a small area.",
+      "heritage": [
+        "Port, Fortresses and Group of Monuments, Cartagena",
+        "Coffee Cultural Landscape of Colombia",
+        "San Agustín Archaeological Park"
+      ],
+      "curiosities": [
+        "Colombia is the only country in South America with coasts on both the Pacific Ocean and the Caribbean Sea.",
+        "Colombia is the only South American country that borders Panama, in Central America.",
+        "Pico Cristóbal Colón in the Sierra Nevada de Santa Marta rises 5,730 m, not far from the Caribbean coast."
+      ],
+      "vocab": [
+        [
+          "Llanos",
+          "Wide tropical grasslands in eastern Colombia and Venezuela."
+        ],
+        [
+          "Mountain range",
+          "A long line of connected mountains."
+        ],
+        [
+          "Coastline",
+          "The edge of the land where it meets the sea."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Colombia has coastlines on which two bodies of water?",
+          "c": [
+            "Atlantic Ocean and Indian Ocean",
+            "Caribbean Sea and Gulf of Mexico",
+            "Pacific Ocean and Caribbean Sea",
+            "Pacific Ocean and Arctic Ocean"
+          ],
+          "a": 2,
+          "why": "Colombia is the only South American country with both Pacific and Caribbean coasts."
+        },
+        {
+          "q": "Which Central American country borders Colombia?",
+          "c": [
+            "Costa Rica",
+            "Panama",
+            "Mexico",
+            "Honduras"
+          ],
+          "a": 1,
+          "why": "Colombia and Panama share a 339 km border."
+        },
+        {
+          "q": "What are the Llanos?",
+          "c": [
+            "Tropical grassy plains",
+            "Glaciers",
+            "Islands",
+            "A desert"
+          ],
+          "a": 0,
+          "why": "The Llanos are wide grasslands east of the Andes in Colombia and Venezuela."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "ecuador",
+      "name": "Ecuador",
+      "official": "Republic of Ecuador",
+      "alt": [
+        "Republica del Ecuador"
+      ],
+      "iso2": "EC",
+      "iso3": "ECU",
+      "kind": "country",
+      "flag": "ec.svg",
+      "flagAlt": "Three horizontal stripes: a wide yellow stripe on top, then blue, then red, with the national coat of arms (a condor above a shield) in the center.",
+      "capitals": [
+        {
+          "name": "Quito",
+          "role": "Capital",
+          "lat": -0.213,
+          "lon": -78.502
+        }
+      ],
+      "cities": [
+        [
+          "Guayaquil",
+          3142000
+        ],
+        [
+          "Quito",
+          1957000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official). Quechua (Kichwa) and other Indigenous languages are also spoken.",
+      "currency": {
+        "name": "United States dollar",
+        "code": "USD"
+      },
+      "currencyNote": "Ecuador has used the U.S. dollar as its money since 2001.",
+      "timezones": "Two time zones: UTC−5 on the mainland and UTC−6 in the Galápagos Islands.",
+      "area": {
+        "total": 283561,
+        "land": 276841,
+        "src": "cia-wfb",
+        "year": "Factbook"
+      },
+      "population": {
+        "value": 18289896,
+        "year": 2025
+      },
+      "density": {
+        "value": 73.0,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "24 May 1822, from Spain",
+      "holiday": "Independence Day, 10 August (remembers Quito's first call for independence in 1809)",
+      "symbols": "Andean condor",
+      "summary": {
+        "explorer": "Ecuador is a small country on the equator. Its name is the Spanish word for equator. The Galápagos Islands belong to Ecuador.",
+        "investigator": "Ecuador sits right on the equator along the Pacific coast. It has three main land regions — the coastal plain, the Andes highlands, and the Amazon rainforest — plus the Galápagos Islands far out in the Pacific.",
+        "researcher": "Ecuador packs coast, high Andean volcanoes and Amazon rainforest into a fairly small country. Because Earth bulges at the equator, the summit of Chimborazo (6,267 m) is the point on Earth's surface farthest from Earth's center — even though Mount Everest is higher above sea level. Ecuador gave up its own currency in 2001 and now uses the U.S. dollar."
+      },
+      "geography": {
+        "terrain": "A coastal plain (costa), central Andes highlands (sierra), and flat to rolling eastern jungle (oriente).",
+        "highest": [
+          "Chimborazo",
+          6267
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 2237,
+        "neighbors": [
+          "colombia",
+          "peru"
+        ],
+        "climate": "Tropical along the coast and in the Amazon lowlands; cooler at higher elevations inland.",
+        "water": "Rivers east of the Andes flow into the Amazon system; rivers west of the Andes flow to the Pacific.",
+        "resources": "Petroleum, fish, timber and hydropower."
+      },
+      "history": {
+        "text": "Ecuador was part of the northern Inka Empire until the Spanish conquest in the 1530s. Quito became a seat of Spanish colonial government. After independence Ecuador joined Gran Colombia, then left in 1830 as its own republic and took the name 'Republic of the Equator.'",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is the main language. UNESCO World Heritage sites include the City of Quito, whose historic center was among the first sites ever placed on the list, and the Galápagos Islands.",
+      "nature": "The Galápagos Islands are famous for animals found nowhere else, such as the marine iguana and the Galápagos giant tortoises. Sangay National Park protects volcanoes, glaciers and rainforest on the eastern slopes of the Andes.",
+      "heritage": [
+        "Galápagos Islands",
+        "City of Quito",
+        "Sangay National Park"
+      ],
+      "curiosities": [
+        "The summit of Chimborazo is the farthest point on Earth's surface from Earth's center.",
+        "Ecuador's name means 'equator' in Spanish.",
+        "The Galápagos Islands are on a different clock — one hour behind the mainland."
+      ],
+      "vocab": [
+        [
+          "Equator",
+          "The imaginary line around the middle of Earth at 0° latitude."
+        ],
+        [
+          "Volcano",
+          "An opening in Earth's crust where melted rock, gas and ash can come out."
+        ],
+        [
+          "Archipelago",
+          "A group of islands."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What does the name Ecuador mean?",
+          "c": [
+            "Mountain",
+            "Island",
+            "River",
+            "Equator"
+          ],
+          "a": 3,
+          "why": "Ecuador is Spanish for equator, which crosses the country."
+        },
+        {
+          "q": "Which island group belongs to Ecuador?",
+          "c": [
+            "Falkland Islands",
+            "Easter Island",
+            "Galápagos Islands",
+            "Caribbean Islands"
+          ],
+          "a": 2,
+          "why": "The Galápagos Islands in the Pacific are part of Ecuador."
+        },
+        {
+          "q": "Why is Chimborazo's summit special?",
+          "c": [
+            "It is the tallest mountain above sea level",
+            "It is the farthest point from Earth's center",
+            "It is the lowest point in South America",
+            "It is the oldest volcano"
+          ],
+          "a": 1,
+          "why": "Earth bulges at the equator, so Chimborazo's peak sits farther from the center than Everest's."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "guyana",
+      "name": "Guyana",
+      "official": "Co-operative Republic of Guyana",
+      "alt": [
+
+      ],
+      "iso2": "GY",
+      "iso3": "GUY",
+      "kind": "country",
+      "flag": "gy.svg",
+      "flagAlt": "A green field with a red triangle edged in black, on top of a larger yellow arrowhead edged in white, pointing from the left side.",
+      "capitals": [
+        {
+          "name": "Georgetown",
+          "role": "Capital",
+          "lat": 6.802,
+          "lon": -58.167
+        }
+      ],
+      "cities": [
+        [
+          "Georgetown",
+          110000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "English (official). Guyanese Creole is widely spoken, along with Indigenous languages, Caribbean Hindustani and others.",
+      "currency": {
+        "name": "Guyanese dollar",
+        "code": "GYD"
+      },
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 214970,
+        "land": 211140,
+        "year": 2024
+      },
+      "population": {
+        "value": 835986,
+        "year": 2025
+      },
+      "density": {
+        "value": 3.9,
+        "year": 2024
+      },
+      "government": "Parliamentary republic",
+      "independence": "26 May 1966, from the United Kingdom",
+      "holiday": "Republic Day, 23 February (1970)",
+      "symbols": "Canje pheasant (hoatzin), jaguar, Victoria Regia water lily",
+      "disputeNote": "Venezuela claims the land west of the Essequibo River, which Guyana governs. The case is before the International Court of Justice. This map shows the area Guyana administers; that is not a ruling on the claim.",
+      "summary": {
+        "explorer": "Guyana is a small country on the northern coast of South America. It is the only country in South America where English is the official language.",
+        "investigator": "Guyana lies on the Atlantic coast between Venezuela and Suriname. Most people live on the narrow coastal plain, while the interior is covered by highlands and some of the largest untouched rainforests on the continent.",
+        "researcher": "Guyana was a Dutch colony and then, from the early 1800s, British Guiana. After slavery ended, workers were brought from India to the sugar plantations, which is why many Guyanese today have South Asian roots. The country became independent in 1966 and a republic in 1970. Its highest point is on Mount Roraima, a flat-topped tepui shared with Venezuela and Brazil."
+      },
+      "geography": {
+        "terrain": "Mostly rolling highlands, a low coastal plain, and savanna in the south.",
+        "highest": [
+          "Laberintos del Norte on Mount Roraima",
+          2775
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 459,
+        "neighbors": [
+          "brazil",
+          "suriname",
+          "venezuela"
+        ],
+        "climate": "Tropical — hot and humid, cooled by northeast trade winds, with two rainy seasons.",
+        "water": "Many rivers cross the country to the Atlantic, including the Essequibo. Flash floods can happen in the rainy seasons.",
+        "resources": "Bauxite, gold, diamonds, hardwood timber, shrimp and fish."
+      },
+      "history": {
+        "text": "The Dutch settled the area in the 1600s, and by 1815 it had become a British possession. Guyana became independent from the United Kingdom in 1966 and a republic in 1970. Its capital, Georgetown, was founded by the British in 1781 and named for King George III.",
+        "links": [
+
+        ]
+      },
+      "culture": "English is the official language, which connects Guyana culturally with the English-speaking Caribbean. Republic Day on 23 February marks the day in 1970 when Guyana became a republic.",
+      "nature": "Guyana's national bird is the hoatzin (Canje pheasant), and its national flower is the giant Victoria Regia water lily. The jaguar is also a national symbol.",
+      "heritage": [
+
+      ],
+      "curiosities": [
+        "Guyana is the only country in South America with English as its official language.",
+        "Guyana is the third-smallest country in South America, after Suriname and Uruguay."
+      ],
+      "vocab": [
+        [
+          "Savanna",
+          "A grassland with scattered trees in a warm climate."
+        ],
+        [
+          "Colony",
+          "A land ruled by another country far away."
+        ],
+        [
+          "Trade winds",
+          "Steady winds that blow toward the equator from the east."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the official language of Guyana?",
+          "c": [
+            "Spanish",
+            "English",
+            "Portuguese",
+            "Dutch"
+          ],
+          "a": 1,
+          "why": "Guyana was British Guiana, so English became its official language."
+        },
+        {
+          "q": "Where do most people in Guyana live?",
+          "c": [
+            "On the narrow coastal plain",
+            "On high mountain plateaus",
+            "On offshore islands",
+            "Deep in the rainforest"
+          ],
+          "a": 0,
+          "why": "Most Guyanese live along the low Atlantic coast."
+        },
+        {
+          "q": "Which country did Guyana become independent from in 1966?",
+          "c": [
+            "Spain",
+            "Portugal",
+            "France",
+            "The United Kingdom"
+          ],
+          "a": 3,
+          "why": "Guyana gained independence from the United Kingdom on 26 May 1966."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "icj-171",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "paraguay",
+      "name": "Paraguay",
+      "official": "Republic of Paraguay",
+      "alt": [
+        "Republica del Paraguay",
+        "Tetã Paraguái"
+      ],
+      "iso2": "PY",
+      "iso3": "PRY",
+      "kind": "country",
+      "flag": "py.svg",
+      "flagAlt": "Three horizontal stripes: red, white, blue, with a round emblem in the center. Paraguay's flag has a different emblem on each side.",
+      "capitals": [
+        {
+          "name": "Asunción",
+          "role": "Capital",
+          "lat": -25.294,
+          "lon": -57.643
+        }
+      ],
+      "cities": [
+        [
+          "Asunción (metro area)",
+          3511000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish and Guaraní are both official. Most Paraguayans speak Guaraní, and many speak both languages.",
+      "currency": {
+        "name": "guaraní",
+        "code": "PYG"
+      },
+      "timezones": "One time zone: UTC−3.",
+      "area": {
+        "total": 406752,
+        "land": 396012,
+        "year": 2024
+      },
+      "population": {
+        "value": 7013078,
+        "year": 2025
+      },
+      "density": {
+        "value": 17.5,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "14–15 May 1811, from Spain",
+      "holiday": "Independence Day, 14–15 May",
+      "symbols": "Lion",
+      "summary": {
+        "explorer": "Paraguay is in the middle of South America and has no ocean coast. Many people there speak a native language called Guaraní.",
+        "investigator": "Paraguay is landlocked between Argentina, Brazil and Bolivia. The Paraguay River divides the country: the east has grassy plains and wooded hills where most people live, and the west is the hot, dry Gran Chaco.",
+        "researcher": "Paraguay is unusual in the Americas because an Indigenous language, Guaraní, is spoken by most of the population alongside Spanish. The Paraná and Paraguay rivers connect the country to the Atlantic and power large hydroelectric dams. In the War of the Triple Alliance (1864–1870) against Argentina, Brazil and Uruguay, Paraguay lost much of its territory and a very large share of its people."
+      },
+      "geography": {
+        "terrain": "East of the Paraguay River: grassy plains and wooded hills. West of it: the Gran Chaco — low, marshy plain near the river and dry forest and thorny scrub farther west.",
+        "highest": [
+          "Cerro Pero",
+          842
+        ],
+        "lowest": [
+          "Where the Paraguay and Paraná rivers meet",
+          46
+        ],
+        "coastKm": 0,
+        "neighbors": [
+          "argentina",
+          "bolivia",
+          "brazil"
+        ],
+        "climate": "Subtropical to temperate; plenty of rain in the east, becoming semiarid in the far west.",
+        "water": "The Paraguay River flows through the center of the country into the Paraná, which forms part of the southern and eastern borders.",
+        "resources": "Hydropower, timber, iron ore, manganese and limestone."
+      },
+      "history": {
+        "text": "Guaraní-speaking peoples lived in the region before the Spanish arrived in the early 1500s. Asunción was founded in 1537. In the 1600s and 1700s, Jesuit missionaries organized mission towns among the Guaraní, and a book was printed in Guaraní there in 1705. Paraguay became independent from Spain in 1811.",
+        "links": [
+          [
+            "../articles/guarani-printing-1705.html",
+            "A Book Printed in Guaraní in 1705"
+          ],
+          [
+            "../articles/trinidad-parana-mission.html",
+            "La Santísima Trinidad de Paraná mission"
+          ]
+        ]
+      },
+      "culture": "Guaraní and Spanish are both official, and Guaraní is heard every day in homes and markets. UNESCO World Heritage sites include the Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue, the ruins of two mission towns.",
+      "nature": "The Gran Chaco in the west is a hot, dry forest and scrubland. The eastern part of the country is greener and wetter.",
+      "heritage": [
+        "Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue"
+      ],
+      "curiosities": [
+        "Most Paraguayans speak Guaraní, an Indigenous language — rare among countries in the Americas.",
+        "Paraguay's flag is different on its front and back.",
+        "Paraguay and Bolivia are the only two landlocked countries in South America."
+      ],
+      "vocab": [
+        [
+          "Bilingual",
+          "Able to speak two languages."
+        ],
+        [
+          "Mission",
+          "A settlement set up by missionaries to teach and serve local people."
+        ],
+        [
+          "Scrub",
+          "Land covered with short bushes and small trees."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which two languages are official in Paraguay?",
+          "c": [
+            "Spanish and Portuguese",
+            "Spanish and Quechua",
+            "Spanish and Guaraní",
+            "Portuguese and Guaraní"
+          ],
+          "a": 2,
+          "why": "Paraguay has two official languages, Spanish and Guaraní."
+        },
+        {
+          "q": "What is the dry western region of Paraguay called?",
+          "c": [
+            "Pampas",
+            "Gran Chaco",
+            "Altiplano",
+            "Llanos"
+          ],
+          "a": 1,
+          "why": "The Gran Chaco lies west of the Paraguay River."
+        },
+        {
+          "q": "Which river runs through the middle of Paraguay?",
+          "c": [
+            "Paraguay River",
+            "Amazon River",
+            "Orinoco River",
+            "São Francisco River"
+          ],
+          "a": 0,
+          "why": "The Paraguay River divides the country into east and west."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "peru",
+      "name": "Peru",
+      "official": "Republic of Peru",
+      "alt": [
+        "Perú",
+        "Republica del Peru"
+      ],
+      "iso2": "PE",
+      "iso3": "PER",
+      "kind": "country",
+      "flag": "pe.svg",
+      "flagAlt": "Three vertical stripes: red, white, red.",
+      "capitals": [
+        {
+          "name": "Lima",
+          "role": "Capital",
+          "lat": -12.046,
+          "lon": -77.052
+        }
+      ],
+      "cities": [
+        [
+          "Lima",
+          11204000
+        ],
+        [
+          "Arequipa",
+          959000
+        ],
+        [
+          "Trujillo",
+          904000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish, Quechua and Aymara are official. Many smaller Indigenous languages are spoken in the Amazon region.",
+      "currency": {
+        "name": "sol",
+        "code": "PEN"
+      },
+      "timezones": "One time zone: UTC−5.",
+      "area": {
+        "total": 1285216,
+        "land": 1280000,
+        "year": 2024
+      },
+      "population": {
+        "value": 34576665,
+        "year": 2025
+      },
+      "density": {
+        "value": 26.7,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "28 July 1821, from Spain",
+      "holiday": "Independence Day, 28–29 July",
+      "symbols": "Vicuña (a wild relative of the llama)",
+      "summary": {
+        "explorer": "Peru is on the Pacific coast of South America. It has desert by the ocean, the tall Andes Mountains, and Amazon rainforest. Machu Picchu is in Peru.",
+        "investigator": "Peru has three main regions: a dry coastal desert (costa), the high Andes (sierra), and the Amazon rainforest (selva). It was the center of the Inka Empire, and places such as Cusco and Machu Picchu still show Inka stonework.",
+        "researcher": "Peru's coast is a dry desert even though it borders the ocean, while the eastern selva is hot and wet. A remote slope of Nevado Mismi in the Peruvian Andes is the farthest source of the Amazon River. Before the Inka, cultures such as the Nasca and the Chimú built remarkable works, and the Inka kept records with knotted cords called khipu. Peru also lies on the Ring of Fire, with earthquakes and volcanoes such as El Misti and Ubinas."
+      },
+      "geography": {
+        "terrain": "Western coastal plain (costa), high and rugged Andes in the center (sierra), and eastern lowland jungle of the Amazon Basin (selva).",
+        "highest": [
+          "Nevado Huascarán",
+          6746
+        ],
+        "lowest": [
+          "Pacific Ocean",
+          0
+        ],
+        "coastKm": 2414,
+        "neighbors": [
+          "bolivia",
+          "brazil",
+          "chile",
+          "colombia",
+          "ecuador"
+        ],
+        "climate": "Tropical in the east, dry desert in the west, and temperate to very cold high in the Andes.",
+        "water": "The Amazon River begins in the Peruvian Andes. Lake Titicaca (shared with Bolivia) lies on the southern border.",
+        "resources": "Copper, silver, gold, petroleum, timber, fish, iron ore, coal, phosphate, potash, hydropower and natural gas."
+      },
+      "history": {
+        "text": "Ancient Peru was home to several great Andean cultures. The Nasca made huge lines and figures in the desert, the Chimú built the adobe city of Chan Chan, and the Inka built an empire that the Spanish captured in 1533. Peru declared independence in 1821, and the last Spanish forces were defeated in 1824.",
+        "links": [
+          [
+            "../articles/machu-picchu.html",
+            "Machu Picchu"
+          ],
+          [
+            "../articles/chan-chan.html",
+            "Chan Chan, Capital of the Chimú"
+          ],
+          [
+            "../articles/nasca-lines.html",
+            "The Nasca and Palpa Geoglyphs"
+          ],
+          [
+            "../articles/inka-khipu.html",
+            "Inka Khipu: Records in Knotted Cords"
+          ],
+          [
+            "../articles/guaman-poma-khipu-accountant.html",
+            "Guaman Poma Draws a Khipu Accountant"
+          ],
+          [
+            "../trails/south-america.html",
+            "Field trail: South America — Land, Stone, and Cord"
+          ]
+        ]
+      },
+      "culture": "Spanish, Quechua and Aymara are official languages. Independence is celebrated on 28–29 July. UNESCO World Heritage sites include Machu Picchu, the City of Cuzco, Chan Chan, the Lines and Geoglyphs of Nasca and Palpa, and Huascarán National Park.",
+      "nature": "The vicuña, a graceful wild cousin of the llama, lives in the high Andes and appears on Peru's coat of arms. Huascarán National Park protects the Cordillera Blanca, the range that holds Peru's highest peak.",
+      "heritage": [
+        "Historic Sanctuary of Machu Picchu",
+        "City of Cuzco",
+        "Chan Chan Archaeological Zone",
+        "Lines and Geoglyphs of Nasca and Palpa",
+        "Huascarán National Park"
+      ],
+      "curiosities": [
+        "The farthest source of the Amazon River is a slope of Nevado Mismi in Peru.",
+        "Peru shares Lake Titicaca, the world's highest navigable lake, with Bolivia.",
+        "The name Lima likely comes from Rimac, a Quechua name for the river that runs through the city."
+      ],
+      "vocab": [
+        [
+          "Costa, sierra, selva",
+          "Spanish words for Peru's three regions: coast, mountains, jungle."
+        ],
+        [
+          "Khipu",
+          "Knotted cords the Inka used to keep records and numbers."
+        ],
+        [
+          "Terrace",
+          "A flat step cut into a hillside for farming."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What are Peru's three main regions?",
+          "c": [
+            "Coast, mountains, rainforest",
+            "Islands, plains, glaciers",
+            "Desert, tundra, savanna",
+            "Volcanoes, lakes, swamps"
+          ],
+          "a": 0,
+          "why": "Peru's regions are the costa (coast), sierra (Andes) and selva (Amazon rainforest)."
+        },
+        {
+          "q": "Which empire was centered in Peru before the Spanish arrived?",
+          "c": [
+            "Aztec Empire",
+            "Roman Empire",
+            "Mali Empire",
+            "Inka Empire"
+          ],
+          "a": 3,
+          "why": "The Inka Empire had its capital at Cusco, Peru."
+        },
+        {
+          "q": "The Amazon River begins in which mountains?",
+          "c": [
+            "The Brazilian Highlands",
+            "The Guiana Highlands",
+            "The Andes of Peru",
+            "The Rocky Mountains"
+          ],
+          "a": 2,
+          "why": "The Amazon's farthest source is on Nevado Mismi in the Peruvian Andes."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "suriname",
+      "name": "Suriname",
+      "official": "Republic of Suriname",
+      "alt": [
+        "Surinam",
+        "Republiek Suriname"
+      ],
+      "iso2": "SR",
+      "iso3": "SUR",
+      "kind": "country",
+      "flag": "sr.svg",
+      "flagAlt": "Five horizontal stripes: green, white, a wide red stripe, white, green, with a yellow five-pointed star in the center.",
+      "capitals": [
+        {
+          "name": "Paramaribo",
+          "role": "Capital",
+          "lat": 5.835,
+          "lon": -55.167
+        }
+      ],
+      "cities": [
+        [
+          "Paramaribo",
+          239000
+        ]
+      ],
+      "citiesYear": 2018,
+      "languages": "Dutch (official). English is widely spoken, and Sranan Tongo is used by many people every day, along with Caribbean Hindustani, Javanese and others.",
+      "currency": {
+        "name": "Surinamese dollar",
+        "code": "SRD"
+      },
+      "timezones": "One time zone: UTC−3.",
+      "area": {
+        "total": 163820,
+        "land": 160508,
+        "year": 2024
+      },
+      "population": {
+        "value": 639850,
+        "year": 2025
+      },
+      "density": {
+        "value": 4.0,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "25 November 1975, from the Netherlands",
+      "holiday": "Independence Day, 25 November",
+      "symbols": "Royal palm, faya lobi (a flower)",
+      "summary": {
+        "explorer": "Suriname is the smallest country in South America. It is covered mostly by rainforest, and its official language is Dutch.",
+        "investigator": "Suriname sits on the northern coast between Guyana and French Guiana. Almost everyone lives near the coast, while the interior is mostly tropical rainforest with many rivers.",
+        "researcher": "Suriname was a Dutch colony from 1667 until 1975, which is why Dutch is its official language — the only such country in South America. After slavery was abolished in 1863, workers were brought from India and Java (in today's Indonesia), giving Suriname a very varied population. The Central Suriname Nature Reserve protects a vast area of untouched rainforest."
+      },
+      "geography": {
+        "terrain": "Mostly rolling hills; a narrow coastal plain with swamps.",
+        "highest": [
+          "Juliana Top",
+          1230
+        ],
+        "lowest": [
+          "A spot on the coastal plain",
+          -2
+        ],
+        "coastKm": 386,
+        "neighbors": [
+          "brazil",
+          "french-guiana",
+          "guyana"
+        ],
+        "climate": "Tropical, cooled by trade winds.",
+        "water": "Many rivers flow north through the rainforest to the Atlantic. Flooding is the main natural hazard.",
+        "resources": "Timber, hydropower, fish, kaolin, shrimp, bauxite and gold."
+      },
+      "history": {
+        "text": "Spanish explorers visited in the 1500s and the English settled in the mid-1600s. Suriname became a Dutch colony in 1667. Slavery was abolished in 1863, and the Netherlands granted Suriname independence in 1975.",
+        "links": [
+
+        ]
+      },
+      "culture": "Dutch is the language of government and schools, while Sranan Tongo is heard in daily life. UNESCO World Heritage sites include the Historic Inner City of Paramaribo, with its wooden colonial buildings, and the Jodensavanne Archaeological Site.",
+      "nature": "The Central Suriname Nature Reserve, a World Heritage site, protects mountains, lowland rainforest and many rivers. The royal palm and the faya lobi flower are national symbols.",
+      "heritage": [
+        "Central Suriname Nature Reserve",
+        "Historic Inner City of Paramaribo",
+        "Jodensavanne Archaeological Site"
+      ],
+      "curiosities": [
+        "Suriname is the smallest independent country in South America.",
+        "Suriname is the only country in South America where Dutch is the official language.",
+        "Some of Suriname's coast lies slightly below sea level (−2 m)."
+      ],
+      "vocab": [
+        [
+          "Interior",
+          "The inland part of a country, away from the coast."
+        ],
+        [
+          "Swamp",
+          "Low, wet land often covered with water and trees."
+        ],
+        [
+          "Independence",
+          "Freedom from rule by another country."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "What is the official language of Suriname?",
+          "c": [
+            "Dutch",
+            "English",
+            "Spanish",
+            "French"
+          ],
+          "a": 0,
+          "why": "Suriname was a Dutch colony until 1975."
+        },
+        {
+          "q": "What covers most of Suriname's interior?",
+          "c": [
+            "Desert",
+            "Glaciers",
+            "Grassland",
+            "Tropical rainforest"
+          ],
+          "a": 3,
+          "why": "Suriname's interior is mostly tropical rainforest."
+        },
+        {
+          "q": "Suriname is the smallest independent country in South America. Which ocean is on its coast?",
+          "c": [
+            "Pacific Ocean",
+            "Indian Ocean",
+            "Atlantic Ocean",
+            "Arctic Ocean"
+          ],
+          "a": 2,
+          "why": "Suriname borders the North Atlantic Ocean."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "uruguay",
+      "name": "Uruguay",
+      "official": "Oriental Republic of Uruguay",
+      "alt": [
+        "Republica Oriental del Uruguay"
+      ],
+      "iso2": "UY",
+      "iso3": "URY",
+      "kind": "country",
+      "flag": "uy.svg",
+      "flagAlt": "Nine horizontal stripes alternating white and blue, with a white square in the upper left corner holding a golden Sun of May.",
+      "capitals": [
+        {
+          "name": "Montevideo",
+          "role": "Capital",
+          "lat": -34.856,
+          "lon": -56.173
+        }
+      ],
+      "cities": [
+        [
+          "Montevideo",
+          1774000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official).",
+      "currency": {
+        "name": "Uruguayan peso",
+        "code": "UYU"
+      },
+      "timezones": "One time zone: UTC−3.",
+      "area": {
+        "total": 176215,
+        "land": 175016,
+        "year": 2024
+      },
+      "population": {
+        "value": 3384688,
+        "year": 2025
+      },
+      "density": {
+        "value": 19.4,
+        "year": 2024
+      },
+      "government": "Presidential republic",
+      "independence": "25 August 1825, from Brazil",
+      "holiday": "Independence Day, 25 August",
+      "symbols": "Sun of May (a sun with a face)",
+      "summary": {
+        "explorer": "Uruguay is a small country between Argentina and Brazil. It has gentle hills and lots of grassland where cattle and sheep graze.",
+        "investigator": "Uruguay is the second-smallest country in South America. About three-quarters of its low, rolling land is grassland, which is ideal for raising cattle and sheep, and its capital, Montevideo, has a natural harbor on the Río de la Plata.",
+        "researcher": "Uruguay has no mountains — its highest point, Cerro Catedral, is only 514 m — so weather fronts move across it quickly. Spain founded Montevideo in 1726 as a military post, and the city grew into a trading port. Argentina first claimed the land and Brazil annexed it in 1821; Uruguay declared independence in 1825 and secured it in 1828."
+      },
+      "geography": {
+        "terrain": "Mostly rolling plains and low hills; fertile coastal lowland.",
+        "highest": [
+          "Cerro Catedral",
+          514
+        ],
+        "lowest": [
+          "Atlantic Ocean",
+          0
+        ],
+        "coastKm": 660,
+        "neighbors": [
+          "argentina",
+          "brazil"
+        ],
+        "climate": "Warm temperate; freezing temperatures are almost unknown.",
+        "water": "The Uruguay River forms the western border with Argentina and flows into the Río de la Plata.",
+        "resources": "Farmland, hydropower, minor minerals and fish."
+      },
+      "history": {
+        "text": "Spain founded Montevideo in 1726. Brazil annexed the area in 1821, and Uruguay declared independence on 25 August 1825, winning its freedom by 1828.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is spoken by nearly everyone. UNESCO World Heritage sites include the Historic Quarter of the City of Colonia del Sacramento and the Fray Bentos Industrial Landscape, a former meat-processing complex on the Uruguay River.",
+      "nature": "Uruguay's grasslands, coast and lagoons, such as Lagoa Mirim on the Brazil border, are home to many birds and grazing animals.",
+      "heritage": [
+        "Historic Quarter of the City of Colonia del Sacramento",
+        "Fray Bentos Industrial Landscape"
+      ],
+      "curiosities": [
+        "Uruguay's highest point, Cerro Catedral, is only 514 m tall.",
+        "Uruguay is the second-smallest country in South America, after Suriname.",
+        "About three-quarters of Uruguay is grassland."
+      ],
+      "vocab": [
+        [
+          "Grassland",
+          "Land covered mostly by grasses rather than trees."
+        ],
+        [
+          "Harbor",
+          "A sheltered area of water where ships can safely stay."
+        ],
+        [
+          "Annex",
+          "To take over land and add it to a country."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which two countries border Uruguay?",
+          "c": [
+            "Chile and Peru",
+            "Paraguay and Bolivia",
+            "Argentina and Brazil",
+            "Colombia and Venezuela"
+          ],
+          "a": 2,
+          "why": "Uruguay lies between Argentina and Brazil."
+        },
+        {
+          "q": "What covers about three-quarters of Uruguay?",
+          "c": [
+            "Rainforest",
+            "Grassland",
+            "Desert",
+            "Mountains"
+          ],
+          "a": 1,
+          "why": "Uruguay's low rolling land is mostly grassland, good for cattle and sheep."
+        },
+        {
+          "q": "Uruguay declared independence in 1825 from which country?",
+          "c": [
+            "Brazil",
+            "Spain",
+            "Portugal",
+            "France"
+          ],
+          "a": 0,
+          "why": "Brazil had annexed the area in 1821; Uruguay declared independence from Brazil in 1825."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "venezuela",
+      "name": "Venezuela",
+      "official": "Bolivarian Republic of Venezuela",
+      "alt": [
+        "Republica Bolivariana de Venezuela"
+      ],
+      "iso2": "VE",
+      "iso3": "VEN",
+      "kind": "country",
+      "flag": "ve.svg",
+      "flagAlt": "Three horizontal stripes: yellow, blue, red, with an arc of eight white stars in the blue stripe and the coat of arms in the upper left.",
+      "capitals": [
+        {
+          "name": "Caracas",
+          "role": "Capital",
+          "lat": 10.503,
+          "lon": -66.919
+        }
+      ],
+      "cities": [
+        [
+          "Caracas",
+          2972000
+        ],
+        [
+          "Maracaibo",
+          2368000
+        ],
+        [
+          "Valencia",
+          1983000
+        ]
+      ],
+      "citiesYear": 2023,
+      "languages": "Spanish (official). Indigenous languages are also spoken.",
+      "currency": {
+        "name": "bolívar",
+        "code": "VES"
+      },
+      "timezones": "One time zone: UTC−4.",
+      "area": {
+        "total": 912050,
+        "land": 882050,
+        "year": 2024
+      },
+      "population": {
+        "value": 28516896,
+        "year": 2025
+      },
+      "density": {
+        "value": 32.2,
+        "year": 2024
+      },
+      "government": "Federal presidential republic",
+      "independence": "5 July 1811, from Spain",
+      "holiday": "Independence Day, 5 July",
+      "symbols": "Troupial (a bird)",
+      "summary": {
+        "explorer": "Venezuela is on the northern coast of South America, along the Caribbean Sea. The tallest waterfall in the world, Angel Falls, is in Venezuela.",
+        "investigator": "Venezuela has four main regions: the Andes and the lowlands around Lake Maracaibo in the northwest, the grassy Llanos in the center, and the Guiana Highlands in the southeast. The Orinoco River flows across the country to the Atlantic.",
+        "researcher": "The Guiana Highlands of southeastern Venezuela are known for tepuis — huge flat-topped mountains with sheer cliffs. Angel Falls, the world's highest waterfall at 979 m, pours off Auyán-tepui. In the northwest, Lake Maracaibo, a large body of brackish water connected to the Caribbean, is an important oil-producing area, and petroleum has dominated Venezuela's economy for about a century."
+      },
+      "geography": {
+        "terrain": "The Andes Mountains and Maracaibo Lowlands in the northwest, central plains (the Llanos), and the Guiana Highlands in the southeast.",
+        "highest": [
+          "Pico Bolívar",
+          4978
+        ],
+        "lowest": [
+          "Caribbean Sea",
+          0
+        ],
+        "coastKm": 2800,
+        "neighbors": [
+          "brazil",
+          "colombia",
+          "guyana"
+        ],
+        "climate": "Tropical — hot and humid; milder in the highlands.",
+        "water": "The Orinoco (about 2,100 km) crosses the country to the Atlantic. Lake Maracaibo covers about 13,010 km².",
+        "resources": "Petroleum, natural gas, iron ore, gold, bauxite, other minerals, hydropower and diamonds."
+      },
+      "history": {
+        "text": "Venezuela declared independence from Spain on 5 July 1811. Simón Bolívar, the independence leader honored in the country's official name, was born in Caracas. After independence Venezuela was part of Gran Colombia until it broke apart in 1830.",
+        "links": [
+
+        ]
+      },
+      "culture": "Spanish is the main language. UNESCO World Heritage sites include Coro and its port, with colonial buildings of earth and clay, and the Ciudad Universitaria de Caracas, a university campus known for its modern architecture and art.",
+      "nature": "Canaima National Park, a World Heritage site, protects tepuis and Angel Falls. The troupial, a bright orange-and-black bird, is the national bird.",
+      "heritage": [
+        "Canaima National Park",
+        "Coro and its Port",
+        "Ciudad Universitaria de Caracas"
+      ],
+      "curiosities": [
+        "Angel Falls, at 979 m, is the highest waterfall in the world.",
+        "Tepuis are table-top mountains so isolated that some plants and animals live only on their summits.",
+        "Lake Maracaibo, connected to the Caribbean Sea, covers about 13,010 km²."
+      ],
+      "vocab": [
+        [
+          "Tepui",
+          "A tall, flat-topped mountain with steep cliffs in the Guiana Highlands."
+        ],
+        [
+          "Waterfall",
+          "A place where a river drops over a steep edge."
+        ],
+        [
+          "Petroleum",
+          "Oil found underground, used to make fuel."
+        ]
+      ],
+      "quiz": [
+        {
+          "q": "Which country has Angel Falls, the highest waterfall in the world?",
+          "c": [
+            "Brazil",
+            "Argentina",
+            "Guyana",
+            "Venezuela"
+          ],
+          "a": 3,
+          "why": "Angel Falls (979 m) drops from Auyán-tepui in Venezuela."
+        },
+        {
+          "q": "What is a tepui?",
+          "c": [
+            "A kind of river boat",
+            "A desert plant",
+            "A flat-topped mountain with steep cliffs",
+            "A volcano crater lake"
+          ],
+          "a": 2,
+          "why": "Tepuis are table-top mountains in the Guiana Highlands."
+        },
+        {
+          "q": "Which major river flows across Venezuela to the Atlantic?",
+          "c": [
+            "Amazon",
+            "Orinoco",
+            "Paraná",
+            "Magdalena"
+          ],
+          "a": 1,
+          "why": "The Orinoco crosses Venezuela and reaches the Atlantic in a large delta."
+        }
+      ],
+      "sources": [
+        "wb-wdi",
+        "cia-wfb",
+        "iso-4217",
+        "unesco-whl",
+        "ne",
+        "flag-icons"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "french-guiana",
+      "name": "French Guiana",
+      "official": "French Guiana (Guyane)",
+      "alt": [
+        "Guyane",
+        "Guyane française"
+      ],
+      "iso2": "GF",
+      "iso3": "GUF",
+      "kind": "territory",
+      "status": "An overseas region of France — part of France, not an independent country.",
+      "flag": null,
+      "capitals": [
+        {
+          "name": "Cayenne",
+          "role": "Main city (regional capital)",
+          "lat": 4.933,
+          "lon": -52.33
+        }
+      ],
+      "languages": "French (the official language of France).",
+      "currency": {
+        "name": "euro",
+        "code": "EUR"
+      },
+      "summary": {
+        "explorer": "French Guiana is on the northern coast of South America, but it is part of France, so people there use French and the euro.",
+        "investigator": "French Guiana is not its own country. It is an overseas region of France, sitting between Suriname and Brazil. It has a hot, humid tropical climate and low coastal plains that rise to hills and small mountains.",
+        "researcher": "In the early 2000s French Guiana, along with Guadeloupe, Martinique, Mayotte and Réunion, became a full region of France. That makes it the only part of mainland South America governed by a European country today. World statistics usually count its people and area as part of France, so separate figures are not shown here."
+      },
+      "geography": {
+        "terrain": "Low-lying coastal plains rising to hills and small mountains.",
+        "climate": "Tropical — hot and humid with little change in temperature during the year.",
+        "neighbors": [
+          "brazil",
+          "suriname"
+        ]
+      },
+      "sources": [
+        "cia-wfb",
+        "ne"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    },
+    {
+      "id": "falkland-islands",
+      "name": "Falkland Islands",
+      "official": "Falkland Islands (Islas Malvinas)",
+      "alt": [
+        "Islas Malvinas",
+        "Malvinas",
+        "Falklands"
+      ],
+      "iso2": "FK",
+      "iso3": "FLK",
+      "kind": "territory",
+      "status": "A self-governing overseas territory of the United Kingdom. Argentina also claims the islands, which it calls the Islas Malvinas.",
+      "flag": null,
+      "capitals": [
+        {
+          "name": "Stanley",
+          "role": "Capital",
+          "lat": -51.7,
+          "lon": -57.85
+        }
+      ],
+      "languages": "English (most people); some Spanish.",
+      "currency": {
+        "name": "Falkland pound",
+        "code": "FKP"
+      },
+      "population": {
+        "value": 3142,
+        "year": 2021,
+        "src": "cia-wfb",
+        "note": "2021 census"
+      },
+      "summary": {
+        "explorer": "The Falkland Islands are cold, windy islands in the South Atlantic Ocean, east of Argentina.",
+        "investigator": "The Falkland Islands are a group of islands about 500 km east of southern Argentina. The United Kingdom governs them, and Argentina also claims them. The land is rocky and hilly with boggy plains, and strong winds blow all year.",
+        "researcher": "The islands have been disputed for a long time — first between Britain and Spain, then between Britain and Argentina. Britain set up a garrison in 1833. In 1982 Argentina sent forces to the islands and Britain sent forces in response; the fighting ended on 14 June 1982. The United Kingdom still governs the islands, and Argentina still claims them."
+      },
+      "geography": {
+        "terrain": "Rocky, hilly and mountainous, with some boggy, rolling plains.",
+        "highest": [
+          "Mount Usborne",
+          705
+        ],
+        "climate": "Cold and marine, with strong westerly winds and rain on more than half the days of the year.",
+        "neighbors": [
+
+        ],
+        "coastKm": 1288
+      },
+      "sources": [
+        "cia-wfb",
+        "ne"
+      ],
+      "cont": "South America",
+      "checked": "2026-12-20"
+    }
+  ]
+}
