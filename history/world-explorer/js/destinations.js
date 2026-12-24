@@ -1,0 +1,16 @@
+// 3D destinations that are finished. Add one row here and it appears on the globe, in the country panel and on the country page.
+export const DESTINATIONS = [
+  { id: 'machu-picchu', name: 'Machu Picchu', lat: -13.1633, lon: -72.545, countries: ['peru'], href: 'destinations/machu-picchu.html', line: 'Walk the ruins in 3D, finish three field tasks and earn a stamp.' },
+  { id: 'giza', name: 'Pyramids of Giza', alt: ['Great Pyramid', 'Sphinx'], lat: 29.9792, lon: 31.1342, countries: ['egypt'], href: 'destinations/giza.html', line: 'Visit the pyramids in 3D, travel between today and 2500 BC, and earn a stamp.' },
+  { id: 'great-wall', name: 'The Great Wall', alt: ['Great Wall of China', 'Jinshanling'], lat: 40.435, lon: 116.565, countries: ['china'], href: 'destinations/great-wall.html', line: 'Walk along the wall in 3D, send a beacon signal, and earn a stamp.' },
+  { id: 'grand-canyon', name: 'The Grand Canyon', lat: 36.085, lon: -112.12, countries: ['united-states-of-america'], href: 'destinations/grand-canyon.html', line: 'Light up the rock layers, hike down to the Colorado River in 3D, and earn a stamp.' },
+  { id: 'swiss-alps', name: 'The Swiss Alps', alt: ['Lauterbrunnen'], lat: 46.575, lon: 7.93, countries: ['switzerland'], href: 'destinations/swiss-alps.html', line: 'Ride a mountain train past waterfalls and glaciers in 3D, switch from summer to winter, and earn a stamp.' },
+  { id: 'victoria-falls', name: 'Victoria Falls', lat: -17.925, lon: 25.857, countries: ['zambia', 'zimbabwe'], href: 'destinations/victoria-falls.html', line: 'Stand beside the falls in 3D, switch between high and low water, find a rainbow, and earn a stamp.' },
+  { id: 'milford-sound', name: 'Milford Sound', lat: -44.622, lon: 167.86, countries: ['new-zealand'], href: 'destinations/milford-sound.html', line: 'Ride a boat between sea cliffs in 3D, start new waterfalls with rain, drain a fiord, and earn a stamp.' },
+  { id: 'mount-fuji', name: 'Mount Fuji', lat: 35.3606, lon: 138.7274, countries: ['japan'], href: 'destinations/mount-fuji.html', line: 'Look inside a volcano in 3D, change the seasons, climb to the summit, and earn a stamp.' },
+  { id: 'panama-canal', name: 'The Panama Canal', alt: ['Miraflores Locks'], lat: 8.996, lon: -79.592, countries: ['panama'], href: 'destinations/panama-canal.html', line: 'Lift a giant ship with water in 3D, ride it from the ocean to the Culebra Cut, and earn a stamp.' },
+  { id: 'iceland', name: 'Iceland’s South Coast', alt: ['Skógafoss'], lat: 63.515, lon: -19.34, countries: ['iceland'], href: 'destinations/iceland.html', line: 'Look under a glacier at a hidden volcano in 3D, see the northern lights, fly like a puffin, and earn a stamp.' },
+  { id: 'amazon', name: 'The Amazon Rainforest', lat: -3.137, lon: -59.90, countries: ['brazil'], href: 'destinations/amazon.html', line: 'See two rivers run side by side in 3D, flood a forest, climb above the treetops, and earn a stamp.' },
+  { id: 'great-barrier-reef', name: 'The Great Barrier Reef', alt: ['Lizard Island'], lat: -14.666, lon: 145.464, countries: ['australia'], href: 'destinations/great-barrier-reef.html', line: 'Fly over Lizard Island in 3D, dive through a coral garden, meet a manta ray, and earn a stamp.' }
+];
+export const destinationsFor = id => DESTINATIONS.filter(d => d.countries.includes(id));
