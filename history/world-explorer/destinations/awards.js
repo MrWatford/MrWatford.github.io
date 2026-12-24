@@ -1,0 +1,56 @@
+/* Destinations: passport awards. Plain script. Load after /js/explorer/registry.js.
+ * The passport page can load this file to list destination stamps. */
+(function () {
+  'use strict';
+  var list = [
+    { id: 'destination.machu-picchu', dept: 'destination', kind: 'stamp', title: 'Machu Picchu', place: 'Peru', icon: 'mountain', shape: 'hex',
+      lat: -13.1633, lon: -72.545, how: 'Complete the 3 field tasks in the 3D Machu Picchu destination, then pass the 3-question check.',
+      href: 'history/world-explorer/destinations/machu-picchu.html' },
+    { id: 'destination.giza', dept: 'destination', kind: 'stamp', title: 'Pyramids of Giza', place: 'Egypt', icon: 'pyramid', shape: 'hex',
+      lat: 29.9792, lon: 31.1342, how: 'Complete the 3 field tasks in the 3D Giza destination, then pass the 3-question check.',
+      art: '<path d="M40 128l38-50 38 50zM92 128l34-44 34 44z" fill="#1f6b5a" opacity=".85"/><path d="M78 78l12 50M126 84l10 44" stroke="#f4ecd2" stroke-width="2"/><path d="M36 134c12-5 20 5 32 0s20 5 32 0 20 5 32 0 20 5 32 0" fill="none" stroke="#1f6b5a" stroke-width="3"/><circle cx="146" cy="78" r="8" fill="#1f6b5a"/>',
+      href: 'history/world-explorer/destinations/giza.html' },
+    { id: 'destination.great-wall', dept: 'destination', kind: 'stamp', title: 'Great Wall of China', place: 'Mutianyu, China', icon: 'mountain', shape: 'hex',
+      lat: 40.435, lon: 116.565, how: 'Complete the 3 field tasks in the 3D Great Wall destination, then pass the 3-question check.',
+      art: '<path d="M30 140c22-26 38-20 58-40s34-8 52-26 24-6 34-18v84z" fill="#1f6b5a" opacity=".3"/><path d="M32 134c22-24 38-18 58-38s34-8 52-26 22-6 30-14" fill="none" stroke="#1f6b5a" stroke-width="8" stroke-dasharray="7 3"/><path d="M34 141c22-24 38-18 58-38s34-8 52-26 22-6 30-14" fill="none" stroke="#1f6b5a" stroke-width="3"/><path d="M76 98V72h-3v-9h6v4h5v-4h6v4h5v-4h6v9h-3v26zM132 72V50h-3v-8h5v4h5v-4h5v4h5v-4h5v8h-3v22z" fill="#1f6b5a"/><path d="M86 88v-6a3 3 0 0 1 6 0v6zM139 64v-5a3 3 0 0 1 5 0v5z" fill="#f4ecd2"/>',
+      href: 'history/world-explorer/destinations/great-wall.html' },
+    { id: 'destination.grand-canyon', dept: 'destination', kind: 'stamp', title: 'Grand Canyon', place: 'Arizona, U.S.A.', icon: 'mountain', shape: 'hex',
+      lat: 36.085, lon: -112.12, how: 'Complete the 3 field tasks in the 3D Grand Canyon destination, then pass the 3-question check.',
+      art: '<path d="M28 66h46v12h8v12h9l9 26 7 18H28zM172 66h-40v12h-9v12h-8l-7 26-3 18h67z" fill="#1f6b5a" opacity=".85"/><path d="M28 78h46M28 90h54M28 104h66M172 78h-40M172 90h-49M172 104h-60" stroke="#f4ecd2" stroke-width="2"/><path d="M92 141c10-6 14 5 24-1" fill="none" stroke="#1f6b5a" stroke-width="4"/><circle cx="103" cy="58" r="8" fill="#1f6b5a"/>',
+      href: 'history/world-explorer/destinations/grand-canyon.html' },
+    { id: 'destination.swiss-alps', dept: 'destination', kind: 'stamp', title: 'Swiss Alps', place: 'Switzerland', icon: 'mountain', shape: 'hex',
+      lat: 46.575, lon: 7.93, how: 'Complete the 3 field tasks in the 3D Swiss Alps destination, then pass the 3-question check.',
+      art: '<path d="M28 128l34-48 14 14 26-42 24 34 12-14 34 56z" fill="#1f6b5a" opacity=".85"/><path d="M102 52l-13 21 8 6 6-7 7 8 8-6zM62 80l-9 13 7 5 5-5 7 5 4-4z" fill="#f4ecd2"/><path d="M86 140v-9l10-8 10 8v9zM114 140v-9l10-8 10 8v9z" fill="#1f6b5a"/><path d="M34 141c14-5 20 4 40 0" fill="none" stroke="#1f6b5a" stroke-width="3"/><circle cx="142" cy="60" r="8" fill="#1f6b5a"/>',
+      href: 'history/world-explorer/destinations/swiss-alps.html' },
+    { id: 'destination.victoria-falls', dept: 'destination', kind: 'stamp', title: 'Victoria Falls', place: 'Southern Africa', icon: 'mountain', shape: 'hex',
+      lat: -17.925, lon: 25.857, how: 'Complete the 3 field tasks in the 3D Victoria Falls destination, then pass the 3-question check.',
+      art: '<path d="M28 78h144v8H28z" fill="#1f6b5a"/><path d="M36 88v36M48 88v42M60 88v38M72 88v44M84 88v38M96 88v44M108 88v38M120 88v44M132 88v38M144 88v42M156 88v36" stroke="#1f6b5a" stroke-width="5" stroke-linecap="round"/><path d="M62 72c-12-2-12-18 2-18 2-12 20-14 25-4 10-8 26 0 23 11 12 0 13 13 1 13z" fill="#1f6b5a" opacity=".55"/><path d="M58 140a44 40 0 0 1 84 0" fill="none" stroke="#f4ecd2" stroke-width="5"/><path d="M58 140a44 40 0 0 1 84 0" fill="none" stroke="#1f6b5a" stroke-width="2"/>',
+      href: 'history/world-explorer/destinations/victoria-falls.html' },
+    { id: 'destination.milford-sound', dept: 'destination', kind: 'stamp', title: 'Milford Sound', place: 'New Zealand', icon: 'mountain', shape: 'hex',
+      lat: -44.622, lon: 167.86, how: 'Complete the 3 field tasks in the 3D Milford Sound destination, then pass the 3-question check.',
+      art: '<path d="M28 116l30-34 14 12 30-52 20 30 12-10 38 54z" fill="#1f6b5a"/><path d="M102 42l-13 24 9 8 6-7 8 9 5-9z" fill="#f4ecd2"/><path d="M28 122h144" stroke="#1f6b5a" stroke-width="3" stroke-linecap="round"/><path d="M44 128l22 16 12-7 24 20 18-15 10 6 30-20z" fill="#1f6b5a" opacity=".45"/><path d="M36 150h30M90 166h34M134 152h28" stroke="#1f6b5a" stroke-width="3" stroke-linecap="round" opacity=".6"/>',
+      href: 'history/world-explorer/destinations/milford-sound.html' },
+    { id: 'destination.mount-fuji', dept: 'destination', kind: 'stamp', title: 'Mount Fuji', place: 'Japan', icon: 'mountain', shape: 'hex',
+      lat: 35.3606, lon: 138.7274, how: 'Complete the 3 field tasks in the 3D Mount Fuji destination, then pass the 3-question check.',
+      art: '<circle cx="136" cy="64" r="13" fill="#1f6b5a" opacity=".75"/><path d="M30 126c28-12 44-32 58-60h24c14 28 30 48 58 60z" fill="#1f6b5a"/><path d="M88 66h24l11 20-8-5-7 8-8-9-8 9-7-8-8 5z" fill="#f4ecd2"/><path d="M36 134h36M84 134h52M148 134h16M52 141h44M108 141h40" stroke="#1f6b5a" stroke-width="3" stroke-linecap="round"/>',
+      href: 'history/world-explorer/destinations/mount-fuji.html' },
+    { id: 'destination.panama-canal', dept: 'destination', kind: 'stamp', title: 'Panama Canal', place: 'Panama', icon: 'ship', shape: 'hex',
+      lat: 8.996, lon: -79.592, how: 'Complete the 3 field tasks in the 3D Panama Canal destination, then pass the 3-question check.',
+      art: '<path d="M34 92h128l-14 26H50z" fill="#1f6b5a"/><path d="M50 66h16v24H50zM70 58h16v32H70zM90 66h16v24H90zM110 58h16v32h-16z" fill="#1f6b5a" opacity=".75"/><path d="M132 50h16v40h-16z" fill="#1f6b5a"/><path d="M26 78v52M174 78v52" stroke="#1f6b5a" stroke-width="7"/><path d="M32 124c10-6 18-6 28 0s18 6 28 0 18-6 28 0 18 6 28 0 18-6 24-2M36 136c10-6 18-6 28 0s18 6 28 0 18-6 28 0 18 6 28 0" fill="none" stroke="#1f6b5a" stroke-width="3" stroke-linecap="round"/>',
+      href: 'history/world-explorer/destinations/panama-canal.html' },
+    { id: 'destination.iceland', dept: 'destination', kind: 'stamp', title: 'South Iceland', place: 'Iceland', icon: 'puffin', shape: 'circle',
+      lat: 63.53, lon: -19.51, how: 'Complete the 3 field tasks in the 3D Iceland destination, then pass the 3-question check.',
+      art: '<path d="M40 118c0-46 20-74 52-78 26-3 46 16 46 42 0 34-22 60-52 60-20 0-34-8-46-24z" fill="#1f6b5a"/><path d="M62 126c-4-26 6-44 26-46 22-2 32 14 28 34-6 18-34 28-54 12z" fill="#f4ecd2"/><ellipse cx="112" cy="62" rx="20" ry="17" fill="#f4ecd2"/><circle cx="114" cy="58" r="4" fill="#1f6b5a"/><path d="M130 48c20 0 32 12 34 28-14 4-28 2-38-2z" fill="#1f6b5a"/><path d="M142 50c-2 8-2 16 0 25M152 56c-2 6-2 13 0 20" stroke="#f4ecd2" stroke-width="3" fill="none"/><path d="M76 140v8M96 140v8M66 150h42" stroke="#1f6b5a" stroke-width="4" stroke-linecap="round"/>',
+      href: 'history/world-explorer/destinations/iceland.html' },
+    { id: 'destination.amazon', dept: 'destination', kind: 'stamp', title: 'Amazon', place: 'Brazil', icon: 'toucan', shape: 'circle',
+      lat: -3.137, lon: -59.90, how: 'Complete the 3 field tasks in the 3D Amazon Rainforest destination, then pass the 3-question check.',
+      art: '<path d="M48 66c2-14 18-20 30-16 6-14 38-14 46 0 14-4 30 4 30 16-6 8-20 8-28 4-8 8-40 8-48 0-10 5-26 4-30-4z" fill="#1f6b5a"/><path d="M95 72h12l3 34 10 14H82l10-14z" fill="#1f6b5a"/><path d="M100 84L84 70M103 88l18-16" stroke="#1f6b5a" stroke-width="5" stroke-linecap="round"/><path d="M28 122c0-14 14-20 24-12 8-10 24-6 26 4 6-8 20-8 26 0 8-10 24-10 28 0 10-8 40-6 40 8z" fill="#1f6b5a" opacity=".7"/><path d="M34 130h132c-6 10-14 18-24 26-28-12-66-14-98-10-4-4-8-10-10-16z" fill="#1f6b5a"/><path d="M52 154c30-4 60-2 82 8" stroke="#1f6b5a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 163c18-2 34 0 48 5" stroke="#1f6b5a" stroke-width="3" fill="none" stroke-linecap="round"/>',
+      href: 'history/world-explorer/destinations/amazon.html' },
+    { id: 'destination.great-barrier-reef', dept: 'destination', kind: 'stamp', title: 'Barrier Reef', place: 'Australia', icon: 'clownfish', shape: 'hex',
+      lat: -14.666, lon: 145.464, how: 'Complete the 3 field tasks in the 3D Great Barrier Reef destination, then pass the 3-question check.',
+      art: '<path d="M34 60q11-12 22 0t22 0 22 0 22 0 22 0 22 0" stroke="#1d6b7a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52 100c16-26 50-32 72-12l24-14c-5 16-5 36 0 52l-24-14c-22 20-56 14-72-12z" fill="#1d6b7a"/><path d="M76 82c8 12 8 24 0 36M108 80c8 13 8 27 0 40" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="64" cy="97" r="4" fill="#fff"/><path d="M44 164v-20c0-9-10-8-10-18M44 150c8-2 10-8 10-16M62 164v-14M150 164v-22c0-8 9-9 9-19M150 150c-8-2-10-7-10-14" stroke="#1d6b7a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M78 164c0-26 46-26 46 0z" fill="#1d6b7a"/><path d="M88 158c4-9 12-9 14 0M104 154c4-6 10-5 12 2" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/>',
+      href: 'history/world-explorer/destinations/great-barrier-reef.html' }
+  ];
+  window.DESTINATION_AWARDS = (window.DESTINATION_AWARDS || []).concat(list);
+  if (window.ExplorerRegistry) window.ExplorerRegistry.register(list);
+})();
