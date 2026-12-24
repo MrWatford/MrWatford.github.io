@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>World Explorer · History Explorer</title>
+<meta name="description" content="Spin a real 3D Earth made from NASA satellite pictures. Explore all 195 countries, measure distances, travel between places, and earn passport stamps.">
+<link rel="icon" type="image/svg+xml" href="../assets/compass.svg">
+<link rel="stylesheet" href="../assets/history.css">
+<link rel="stylesheet" href="css/world-explorer.css?v=7">
+<link rel="stylesheet" href="css/teach.css?v=2">
+<link rel="preload" href="assets/textures/earth-day-2k.jpg" as="image">
+<link rel="modulepreload" href="lib/three.module.min.js">
+<script defer src="../assets/history.js"></script>
+<script src="../../js/explorer/passport-core.js?v=3"></script><script src="../../js/explorer/registry.js?v=4"></script>
+<script type="module" src="js/main.js?v=10"></script>
+</head>
+<body class="we-body">
+<a class="skip" href="#we-main">Skip to the explorer</a>
+<header class="top"><div class="bar"><a class="wordmark" href="https://mrwatford.github.io/"><span class="brand-avatar"><img src="../assets/mr-watford-portrait.webp" width="44" height="44" alt=""></span><span>Mr. Watford<small>HISTORY EXPLORER</small></span></a><nav aria-label="Main navigation" class="student-nav"><a href="../index.html">History home</a><a href="../index.html#area-directory">All history areas</a><button class="theme" hidden type="button" aria-label="Use dark appearance">Dark mode</button></nav></div></header>
+
+<main id="we-main" class="we-app" data-mode="explore" data-panel="closed">
+  <h1 class="sr-only">World Explorer</h1>
+  <div class="we-stage" id="we-stage">
+    <div class="we-labels" id="we-labels" aria-hidden="true"></div>
+    <div class="we-tooltip" id="we-tooltip" hidden></div>
+
+    <!-- title card -->
+    <div class="we-brand" id="we-brand">
+      <svg class="we-compass" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="12" opacity=".5"/></g><path d="M32 2l4 26 26 4-26 4-4 26-4-26-26-4 26-4z" fill="currentColor"/><path d="M32 12l2 18 18 2-18 2-2 18-2-18-18-2 18-2z" fill="#0b1a14" opacity=".55"/></svg>
+      <div><small>Mr. Watford’s</small><span>World Explorer</span></div>
+    </div>
+
+    <!-- top tools -->
+    <div class="we-top">
+      <form class="we-search" id="we-search" role="search" autocomplete="off">
+        <label class="sr-only" for="we-q">Search for a country, capital, or landmark</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="we-q" type="search" placeholder="Search a country, capital, or landmark" aria-autocomplete="list" aria-controls="we-results" aria-expanded="false" role="combobox" spellcheck="false">
+        <ul id="we-results" class="we-results" role="listbox" hidden></ul>
+      </form>
+    </div>
+
+    <!-- left tool rail -->
+    <nav class="we-rail" aria-label="Explorer tools">
+      <button type="button" class="we-ic" data-tool="layers" aria-expanded="false" aria-controls="we-layers" title="Map layers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></svg><span>Layers</span></button>
+      <button type="button" class="we-ic" data-tool="measure" aria-pressed="false" title="Measure a distance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-8 13-8 16 0"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/></svg><span>Measure</span></button>
+      <button type="button" class="we-ic" data-tool="travel" aria-pressed="false" title="Travel to a place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14.5l19-7-5 12-4-4-4 3 .5-5z"/></svg><span>Travel</span></button>
+      <button type="button" class="we-ic" data-tool="finder" aria-pressed="false" title="Country Finder challenge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Challenge</span></button>
+      <button type="button" class="we-ic" data-tool="list" aria-expanded="false" aria-controls="we-list" title="List of countries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg><span>Countries</span></button>
+      <button type="button" class="we-ic" data-tool="teach" aria-expanded="false" aria-controls="we-teach" title="Tour, study cards and class tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></button>
+      <button type="button" class="we-ic" data-tool="settings" aria-expanded="false" aria-controls="we-settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Settings</span></button>
+    </nav>
+
+    <!-- right view controls -->
+    <div class="we-view" role="group" aria-label="Move the globe">
+      <button type="button" class="we-ic sm" data-move="in" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" class="we-ic sm" data-move="out" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="we-ic sm" data-move="home" aria-label="Home view" title="Home view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></button>
+      <button type="button" class="we-ic sm" data-move="2d" aria-pressed="false" aria-label="Flat 2D map" title="Switch between globe and flat map"><span class="we-2d-label">2D</span></button>
+      <button type="button" class="we-ic sm" data-move="full" aria-pressed="false" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+
+    <aside class="we-legend" id="we-legend" hidden aria-live="polite"></aside>
+    <aside class="we-legend we-legend-exp" id="we-exp-legend" hidden></aside>
+    <aside class="we-legend we-legend-cur" id="we-cur-legend" hidden></aside>
+    <!-- layers popover -->
+    <section class="we-pop" id="we-layers" hidden aria-labelledby="we-layers-h">
+      <h2 id="we-layers-h">Map layers</h2>
+      <div class="we-seg" role="radiogroup" aria-label="Base map">
+        <label><input type="radio" name="we-base" value="satellite" checked><span>Satellite</span></label>
+        <label><input type="radio" name="we-base" value="political"><span>Political</span></label>
+        <label><input type="radio" name="we-base" value="physical"><span>Physical</span></label>
+      </div>
+      <div class="we-checks">
+        <label><input type="checkbox" data-layer="borders" checked> Country borders</label>
+        <label><input type="checkbox" data-layer="labels" checked> Country names</label>
+        <label><input type="checkbox" data-layer="capitals" checked> Capitals</label>
+        <label><input type="checkbox" data-layer="features"> Landforms and landmarks</label>
+        <label><input type="checkbox" data-layer="water"> Rivers and lakes</label>
+        <label><input type="checkbox" data-layer="heritage"> World Heritage sites</label>
+        <label><input type="checkbox" data-layer="expeditions"> Explorer routes (1492–1911)</label>
+        <label><input type="checkbox" data-layer="history"> Places in history</label>
+        <label><input type="checkbox" data-layer="currents"> Ocean currents</label>
+        <label><input type="checkbox" data-layer="grid"> Latitude and longitude</label>
+        <label><input type="checkbox" data-layer="clouds" checked> Clouds</label>
+        <label><input type="checkbox" data-layer="stars" checked> Stars (decoration)</label>
+      </div>
+      <h3><label for="we-theme">Color the map by</label></h3>
+      <select id="we-theme" class="we-select"><option value="none">Nothing extra</option><option value="climate">Climate zones</option><option value="biomes">Biomes (plant life)</option><option value="density">People per km² (population density)</option><option value="timezones">Time zones</option><option value="ocean">Ocean depth</option></select>
+      <h3>Daylight</h3>
+      <div class="we-seg" role="radiogroup" aria-label="Daylight">
+        <label><input type="radio" name="we-sun" value="studio" checked><span>Best view</span></label>
+        <label><input type="radio" name="we-sun" value="real"><span>Real sun</span></label>
+        <label><input type="radio" name="we-sun" value="off"><span>All day</span></label>
+      </div>
+      <p class="we-note" id="we-sun-note">Best view lights the side you are looking at. Choose Real sun to see where it is day and night right now.</p>
+      <div class="we-time" id="we-time-box" hidden>
+        <label for="we-time">Time (your clock) <output id="we-time-out"></output></label>
+        <input type="range" id="we-time" min="0" max="1439" step="5">
+        <div class="we-time-btns"><button type="button" class="we-chip" data-time="now">Now</button><button type="button" class="we-chip" data-time="play" aria-pressed="false">▶ Watch a day</button></div>
+        <p class="we-note">The sunlit side comes from the real date and time. City lights: NASA Black Marble.</p>
+      </div>
+    </section>
+
+    <!-- country list -->
+    <section class="we-pop we-list" id="we-list" hidden aria-labelledby="we-list-h">
+      <h2 id="we-list-h">Countries of the world</h2>
+      <p class="we-note">195 countries, plus Taiwan, Kosovo and many territories. Choose one to fly there.</p>
+      <p class="we-list-links"><a href="continent.html">Continents and oceans</a> · <a href="compare.html">Compare two countries</a> · <a href="usa/index.html">U.S. Explorer</a> · <a href="academy/index.html">Geography Academy</a> · <a href="sources.html">Sources</a></p>
+      <ul id="we-list-items"></ul>
+    </section>
+
+    <!-- learn and teach -->
+    <section class="we-pop" id="we-teach" hidden aria-labelledby="we-teach-h">
+      <h2 id="we-teach-h">Learn</h2>
+      <div class="we-menu">
+        <button type="button" data-teach="tour"><strong>Take the tour</strong><span>See how the globe works.</span></button>
+        <button type="button" data-teach="study"><strong>Study cards</strong><span>Practice capitals, flags and words.</span></button>
+        <button type="button" data-teach="size"><strong>True size</strong><span>Put two countries side by side.</span></button>
+      </div>
+      <h3>For teachers</h3>
+      <div class="we-menu">
+        <button type="button" data-teach="present"><strong>Presentation view</strong><span>Big words for the classroom screen.</span></button>
+        <button type="button" data-teach="link"><strong>Make a class link</strong><span>Send students to places with a task.</span></button>
+      </div>
+    </section>
+
+    <!-- settings -->
+    <section class="we-pop" id="we-settings" hidden aria-labelledby="we-settings-h">
+      <h2 id="we-settings-h">Settings</h2>
+      <label class="we-field">Reading level
+        <select id="we-level"><option value="explorer">Explorer (simplest)</option><option value="investigator">Investigator</option><option value="researcher">Researcher (most detail)</option></select></label>
+      <label class="we-field">Distance units
+        <select id="we-units"><option value="km">Kilometers</option><option value="mi">Miles</option></select></label>
+      <label class="we-field">Graphics
+        <select id="we-gfx"><option value="auto">Auto</option><option value="high">High (sharpest)</option><option value="balanced">Balanced</option><option value="low">Low (older computers)</option></select></label>
+      <label class="we-field">Motion
+        <select id="we-motion"><option value="auto">Follow my device</option><option value="reduce">Reduce motion</option><option value="full">Full motion</option></select></label>
+      <label class="we-check"><input type="checkbox" id="we-sound"> Sound effects</label>
+      <label class="we-check"><input type="checkbox" id="we-intro-set"> Play the opening flight</label>
+      <p class="we-note" id="we-perf"></p>
+      <p class="we-note">Keyboard: arrow keys turn the globe, + and − zoom, / jumps to search, Esc closes panels.</p>
+    </section>
+
+    <!-- measure / travel bar -->
+    <div class="we-bar" id="we-bar" hidden role="region" aria-live="polite" aria-label="Tool"></div>
+
+    <!-- challenge HUD -->
+    <section class="we-hud" id="we-hud" hidden aria-labelledby="we-hud-h"></section>
+
+    <!-- country panel -->
+    <aside class="we-panel" id="we-panel" aria-labelledby="we-p-name" hidden>
+      <div class="we-panel-in" id="we-panel-in"></div>
+    </aside>
+
+    <div class="we-toast" id="we-toast" role="status" aria-live="polite"></div>
+    <div class="we-coords" id="we-coords" aria-hidden="true"></div>
+    <div class="we-credit"><a href="#we-about">Image credits</a></div>
+
+    <!-- loading / intro -->
+    <div class="we-loading" id="we-loading"><div class="we-spin" aria-hidden="true"></div><p>Loading the Earth…</p></div>
+    <button type="button" class="we-skip-intro" id="we-skip" hidden>Skip intro</button>
+    <div class="we-intro-card" id="we-intro" hidden><p class="we-eyebrow">Now exploring</p><h2>Planet Earth</h2><p>Spin the globe, choose any country, and look closer.</p></div>
+  </div>
+
+  <p class="sr-only" id="we-live" role="status" aria-live="polite"></p>
+  <noscript><p class="we-noscript">World Explorer needs JavaScript to draw the globe. You can still explore places in the <a href="../index.html#area-directory">History Explorer areas</a>.</p></noscript>
+</main>
+
+<section class="wrap we-about" id="we-about" aria-labelledby="we-about-h">
+  <h2 id="we-about-h">About this map</h2>
+  <p>The Earth pictures are real satellite images from NASA: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/">Blue Marble Next Generation</a> (July 2004 land, ocean, and topography), <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/">Black Marble</a> city lights (2016), and the <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">Blue Marble cloud layer</a>. Clouds are one moment in time and do not show today’s weather. Borders, rivers, and lakes come from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain). Flags: <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT license). The 3D drawing uses <a href="https://threejs.org/">three.js</a> (MIT license).</p>
+  <p><strong>About borders:</strong> some borders are disputed. Where two countries claim the same land, this map shows who governs it today and explains the claim. That is not a decision about who is right.</p>
+  <p>Country facts list their own sources in each country’s <em>Sources</em> tab.</p>
+</section>
+<footer class="footer"><div class="wrap"><span>History Explorer · Mr. Watford’s classroom</span><a href="../editorial.html">How we use sources</a><a href="../index.html">Return to the entrance</a></div></footer>
+</body>
+</html>
