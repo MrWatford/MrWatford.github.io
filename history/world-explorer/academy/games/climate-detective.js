@@ -1,0 +1,69 @@
+// Climate Detective — match weather and plant clues to the right place, and places to the right biome.
+import { loadCountries, loadGeo, askChoice, shuffle, sample, pick, esc } from '../academy.js?v=3';
+import { PinMap } from '../map.js?v=3';
+import { loadClimate, climateAt, CLIMATE_SOURCE } from '../climate.js?v=3';
+
+const ROUNDS = 8;
+const t = (x, y, s, f) => `<path d="M${x} ${y}l${-9 * s} ${26 * s}h${18 * s}z" fill="${f}"/><path d="M${x} ${y + 12 * s}l${-12 * s} ${26 * s}h${24 * s}z" fill="${f}"/><path d="M${x} ${y + 38 * s}v${7 * s}" stroke="#5a3a1c" stroke-width="${4 * s}"/>`;
+const round = (x, y, r, f, f2) => `<path d="M${x} ${y}v${r * 1.9}" stroke="#6a4522" stroke-width="${r / 3.2}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .55}" fill="${f2}"/>`;
+const sc = (a, b, body) => `<svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="G" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="200" height="120" fill="url(#G)"/>${body}</svg>`;
+const rain = Array.from({ length: 16 }, (_, i) => `<path d="M${8 + i * 13} ${10 + i * 37 % 60}l-4 13" stroke="#e2f5ff" stroke-width="1.6" opacity=".7"/>`).join('');
+/** Each biome: name, weather clue, plant clue, pack clue, picture. Clues use easy words. */
+export const BIOMES = {
+  rainforest: ['Rainforest', 'Warm and rainy all year.', 'Tall trees grow close together. It has more kinds of living things than any other land biome.', 'Pack a rain jacket and light clothes.', sc('#a9d8b4', '#4d8f62', '<path d="M0 60q50-30 100-8t100-10v78H0z" fill="#3b7f50"/>' + [18, 52, 90, 128, 168, 192].map((x, i) => round(x, 46 + i % 3 * 9, 22, i % 2 ? '#1f6a3c' : '#2b7d47', i % 2 ? '#38905a' : '#48a362')).join('') + '<path d="M0 98q50-18 100-4t100-6v32H0z" fill="#174c2d"/><path d="M40 0q8 40-4 74M150 0q-10 36 4 66" stroke="#2c6b3b" stroke-width="3" fill="none"/>' + rain)],
+  savanna: ['Savanna', 'Warm all year, with a wet season and a dry season.', 'Tall grass with only a few trees here and there.', 'Pack a sun hat. Bring a rain jacket in the wet season.', sc('#ffce73', '#fff0c0', '<circle cx="150" cy="36" r="17" fill="#fff6d6"/><path d="M0 74q60-12 200-2v48H0z" fill="#d6ab4c"/><path d="M54 92V52M54 66l-20-16M54 62l22-14" stroke="#5a3a1c" stroke-width="5" fill="none"/><path d="M12 48q14-20 42-18t48 16q-22 8-46 6t-44-4z" fill="#5f7f34"/><path d="M160 84V64" stroke="#5a3a1c" stroke-width="3"/><path d="M140 62q20-14 40 0-20 7-40 0z" fill="#5f7f34"/>' + Array.from({ length: 26 }, (_, i) => `<path d="M${i * 8} 120l${3 - i % 3 * 3}-${16 + i * 7 % 14}" stroke="${i % 2 ? '#b0832b' : '#e6c468'}" stroke-width="2.5"/>`).join(''))],
+  desert: ['Desert', 'Very dry. Less than about 10 inches of rain falls in a year.', 'Few plants grow. Many store water or have deep roots.', 'Pack lots of water and sun protection.', sc('#8fd0ec', '#fdeac0', '<circle cx="40" cy="28" r="14" fill="#fff3bf"/><path d="M0 72q50-26 104-4t96-10v62H0z" fill="#e9b768"/><path d="M0 94q70-26 200 0v26H0z" fill="#d2944a"/><path d="M104 68q30 10 44 40-30-14-44-40z" fill="#c98a42" opacity=".6"/><path d="M0 60l22-14 26 0 12 12" fill="#c57b4a"/>')],
+  grassland: ['Grassland', 'More rain than a desert, but not enough for many trees.', 'Grass covers the land for miles.', 'Pack layers. Wide-open land can be windy.', sc('#7fc0e6', '#e6f4f2', '<path d="M30 34c-10 0-10-15 4-14 4-13 24-12 26 0 14-3 18 14 4 14z" fill="#fff"/><path d="M0 66q60-18 120-4t80-6v64H0z" fill="#b9c065"/><path d="M0 84q70-14 200 2v34H0z" fill="#93a548"/>' + Array.from({ length: 34 }, (_, i) => `<path d="M${i * 6} 120q${i % 2 ? 4 : -4}-${8 + i * 5 % 9} ${i % 2 ? 6 : -5}-${17 + i * 7 % 12}" stroke="${i % 3 ? '#6f8a35' : '#d7cf7c'}" stroke-width="2" fill="none"/>`).join(''))],
+  shrubland: ['Dry-summer shrubland', 'Hot, dry summers and cool, wet winters.', 'Short trees and shrubs with small or waxy leaves.', 'Pack sunglasses for summer and an umbrella for winter.', sc('#6fbfe6', '#eef6ea', '<path d="M110 62h90v30h-90z" fill="#3a94bd"/><path d="M0 70q50-24 120-8 30 12 20 58H0z" fill="#c9b87a"/><path d="M130 120q20-34 70-34v34z" fill="#b8a663"/>' + [[24, 76, 13], [58, 70, 11], [92, 82, 13], [36, 102, 15], [82, 108, 14], [168, 100, 12]].map(p => `<ellipse cx="${p[0]}" cy="${p[1]}" rx="${p[2] * 1.35}" ry="${p[2] * .85}" fill="#6f8650"/><ellipse cx="${p[0] - 4}" cy="${p[1] - 4}" rx="${p[2] * .7}" ry="${p[2] * .4}" fill="#94a86e"/>`).join(''))],
+  temperate: ['Temperate forest', 'Warm summers, cold or cool winters, and rain all year.', 'Many trees here drop their leaves in fall.', 'Pack clothes for warm days and cold days.', sc('#8fc7e4', '#f3eedb', '<path d="M0 72q70-22 200-4v52H0z" fill="#8a9a4a"/>' + [[22, 52, 19, '#c8542b', '#e2793f'], [60, 44, 22, '#d99a2b', '#f0bd52'], [102, 54, 19, '#5f8c3c', '#82ad55'], [142, 44, 23, '#b8402c', '#d8643f'], [180, 54, 18, '#d99a2b', '#f0bd52']].map(p => round(...p)).join('') + '<path d="M0 100q90-14 200 0v20H0z" fill="#a9742f"/>')],
+  boreal: ['Northern evergreen forest', 'Long, cold winters and short summers.', 'Evergreen trees that make cones, such as spruce and fir.', 'Pack boots and a heavy coat for winter.', sc('#a9cbe2', '#f1f6fa', '<path d="M0 60l40-34 34 26 40-38 46 40 40-22v90H0z" fill="#c4d6e4"/><path d="M0 84q90-20 200-4v40H0z" fill="#f7fbfe"/>' + [[16, 40, 1.1], [44, 30, 1.35], [76, 46, 1], [108, 34, 1.3], [142, 44, 1.05], [174, 30, 1.4]].map((p, i) => t(p[0], p[1], p[2], i % 2 ? '#1f5140' : '#2a6550')).join('') + '<path d="M0 104q90-14 200 0v16H0z" fill="#fff"/>')],
+  tundra: ['Tundra', 'Cold all year. Even the warmest month is cool.', 'Too cold for tall trees. Mosses and tiny plants hug the ground.', 'Pack your warmest coat, even in summer.', sc('#b9cfdf', '#f3ead9', '<path d="M0 62l50-16 40 10 50-18 60 18v64H0z" fill="#b7c6cf"/><path d="M0 78q80-14 200-2v44H0z" fill="#a89a5c"/><path d="M20 98q24-10 50-2t58-4 50 4q-30 10-70 7t-88-5z" fill="#9cc6da"/>' + Array.from({ length: 22 }, (_, i) => `<ellipse cx="${6 + i * 9}" cy="${84 + i * 23 % 32}" rx="8" ry="3.6" fill="${['#8a4a35', '#7c8c46', '#c08a3a'][i % 3]}"/>`).join(''))],
+  ice: ['Ice cap', 'Below freezing in every month.', 'Thick ice covers the land. Almost nothing grows.', 'Pack polar gear, goggles and a radio.', sc('#7fb4dc', '#eaf5fb', '<path d="M0 70l40-20 50 14 44-24 66 20v60H0z" fill="#d3e8f4"/><path d="M0 88q90-20 200-2v34H0z" fill="#fff"/><path d="M30 96l26 6M96 90l34 8M148 104l30 4" stroke="#b9d8ea" stroke-width="2"/><path d="M40 50l14 46-28 6zM134 40l10 50-30-12z" fill="#a9cfe4" opacity=".55"/>')]
+};
+const FROM = { Af: 'rainforest', Am: 'rainforest', Aw: 'savanna', As: 'savanna', BWh: 'desert', BWk: 'desert', BSh: 'grassland', BSk: 'grassland', Csa: 'shrubland', Csb: 'shrubland', Cfa: 'temperate', Cfb: 'temperate', Dfa: 'temperate', Dfb: 'temperate', Dfc: 'boreal', Dfd: 'boreal', Dwc: 'boreal', Dwd: 'boreal', ET: 'tundra', EF: 'ice' };
+// Climate alone does not decide plant life, so each biome is only used where its clues are true (latitude limits).
+const FITS = { rainforest: l => Math.abs(l) < 12, savanna: l => Math.abs(l) < 22, desert: l => Math.abs(l) < 45, grassland: l => Math.abs(l) > 27, shrubland: l => Math.abs(l) > 29 && Math.abs(l) < 44, temperate: l => l > 38 && l < 61, boreal: l => l > 55, tundra: l => l > 64, ice: l => l > 65 };
+// …and for these five, only at places that clearly fit.
+const ONLY = { rainforest: /^(Libreville|Bandar|Kuala|Singapore|Georgetown|Paramaribo|Manaus|Iquitos|Honiara|Monrovia)/, savanna: /^(Bamako|Juba|Dodoma|Abuja|Banjul|Brasília|Darwin)/, desert: /^(Djibouti|Cairo|Nouakchott|Khartoum|Baghdad|Kuwait|Muscat|Doha|Riyadh|Ashgabat|Abu Dhabi|Lima|Alice|Phoenix|Manama)/, grassland: /^(Ulaanbaatar|Astana|Denver|Cheyenne|Amarillo)/, shrubland: /^(Algiers|Rabat|Tunis|Jerusalem|Beirut|Athens|Rome|Valletta|Lisbon|Perth|Los Angeles)/ };
+const EXTRA = [['Cheyenne, Wyoming', 41.14, -104.82], ['Amarillo, Texas', 35.2, -101.83], ['Murmansk, Russia', 68.97, 33.08], ['Kiruna, Sweden', 67.86, 20.23], ['Thompson, Canada', 55.74, -97.86], ['Fort McMurray, Canada', 56.73, -111.38], ['Nuuk, Greenland', 64.17, -51.74], ['Cambridge Bay, Canada', 69.12, -105.06], ['Yakutsk, Russia', 62.03, 129.73], ['Fairbanks, Alaska', 64.84, -147.72], ['Utqiagvik, Alaska', 71.29, -156.79], ['central Greenland', 72.58, -38.46], ['northern Greenland', 78, -45], ['Manaus, Brazil', -3.12, -60.02], ['Iquitos, Peru', -3.75, -73.25], ['Darwin, Australia', -12.46, 130.84], ['Alice Springs, Australia', -23.7, 133.88], ['Phoenix, Arizona', 33.45, -112.07], ['Perth, Australia', -31.95, 115.86], ['Los Angeles, California', 34.05, -118.24], ['Norilsk, Russia', 69.35, 88.2], ['Tiksi, Russia', 71.64, 128.87], ['Whitehorse, Canada', 60.72, -135.06], ['Yellowknife, Canada', 62.45, -114.37], ['Denver, Colorado', 39.74, -104.99], ['New York City', 40.71, -74.01]];
+const pic = (b, i) => BIOMES[b][4].replaceAll('"G"', `"cdg${i}"`).replaceAll('#G', `#cdg${i}`);
+let gid = 0;
+
+export default {
+  intro: 'A mystery place left clues: its weather, its plants, and what to pack. A place with its own weather and living things is called a biome. Can you crack each case?',
+  howTo: ['Read the clues in the case file.', 'Look at the map. Is the place near the Equator, near a pole, or between?', 'Choose the answer that fits best.'],
+  levels: { easy: 'Every clue, with city names on the map.', medium: 'Two clues. Use the map to help.', hard: 'One clue. The map shows letters only.' },
+  continent: false,
+  passText: 'Solve at least 6 of 8 cases on Medium or Hard.',
+  async load() {
+    const [countries, geo, clim] = await Promise.all([loadCountries(), loadGeo(), loadClimate()]), pool = {};
+    const add = (name, lat, lon) => { const c = climateAt(clim, lat, lon, 3), b = c && FROM[c.code]; if (b && FITS[b](lat) && (!ONLY[b] || ONLY[b].test(name))) (pool[b] ||= []).push({ name, lat, lon, b, clim: c.name }); };
+    countries.forEach(c => c.cap && c.kind !== 'territory' && add(`${c.cap.name}, ${c.display}`, c.cap.lat, c.cap.lon)); EXTRA.forEach(e => add(...e));
+    return { pool, geo: geo.countries.filter(c => c.p && c.p.length && c.bb) };
+  },
+  async play(ctx) {
+    const lvl = ctx.level, { pool, geo } = ctx.data, all = Object.keys(pool), order = shuffle(all).slice(0, ROUNDS); while (order.length < ROUNDS) order.push(pick(all));
+    ctx.stage.innerHTML = `<div class="cd"><div class="ac-map cd-map"></div><div class="cd-side"><div class="ac-panel cd-file"></div><div id="cd-q"></div></div><div class="ac-fb-slot"></div></div>`;
+    const $ = s => ctx.stage.querySelector(s), map = new PinMap($('.cd-map'), geo, { box: [-175, -50, 180, 80], faint: true }), file = $('.cd-file'); ctx.onCleanup(() => map.destroy());
+    let good = 0; const far = (p, l) => l.every(q => Math.hypot(p.lat - q.lat, p.lon - q.lon) > 14);
+    for (let i = 0; i < ROUNDS; i++) {
+      const b = order[i], B = BIOMES[b], where = i % 2 === 0; ctx.progress(i, ROUNDS); map.home(); let r, why, place;
+      const clues = [['Weather', B[1]], ['Plants', B[2]], ['Packing list', B[3]]].filter((_, k) => lvl === 'easy' || (lvl === 'medium' ? k < 2 : k === (i % 4 ? 1 : 0)));
+      if (where) {
+        place = pick(pool[b]); const picks = [place]; for (const o of shuffle(all.filter(x => x !== b))) { if (picks.length > 3) break; const q = shuffle(pool[o]).find(p => far(p, picks)); if (q) picks.push(q); }
+        const opts = shuffle(picks); map.marks = { dots: opts.map((p, k) => ({ lat: p.lat, lon: p.lon, r: 9, color: '#e2574c', label: 'ABCD'[k] + (lvl === 'easy' ? ' ' + p.name.split(',')[0] : '') })) }; map.draw();
+        file.innerHTML = `<p class="ac-eyebrow">Case ${i + 1}: Where am I?</p><ul>${clues.map(c => `<li><b>${c[0]}</b>${c[1]}</li>`).join('')}</ul>`; ctx.say('Where am I? ' + clues.map(c => c[1]).join(' '));
+        r = await askChoice(ctx, $('#cd-q'), opts.map((p, k) => ({ value: p.name, html: `<b>${'ABCD'[k]}</b>${lvl === 'hard' ? '' : ' ' + esc(p.name)}` })), place.name);
+      } else {
+        place = pick(pool[b]); map.marks = { dots: [{ lat: place.lat, lon: place.lon, r: 10, color: '#ffc93c', label: place.name }] }; map.draw();
+        file.innerHTML = `<p class="ac-eyebrow">Case ${i + 1}: What grows here?</p><h2>${esc(place.name)}</h2><p>${lvl === 'hard' ? esc(Math.abs(place.lat).toFixed(0) + '° ' + (place.lat > 0 ? 'north' : 'south') + ' of the Equator.') : esc(B[1])} Which biome fits best?</p>`; ctx.say(`Which biome fits ${place.name}?`);
+        r = await askChoice(ctx, $('#cd-q'), shuffle([b, ...sample(all.filter(x => x !== b), 3)]).map(x => ({ value: x, html: `<span class="cd-pic">${pic(x, ++gid)}</span>${esc(BIOMES[x][0])}` })), b, { cls: 'cd-pics' });
+      }
+      map.marks = { dots: [{ lat: place.lat, lon: place.lon, r: 11, color: '#7fd8a0', label: place.name }] }; map.draw();
+      if (r.ok) { good++; ctx.hit(100); } else ctx.miss(0, `<b>${esc(place.name)}</b>: ${esc(B[0])}. ${esc(B[1])}`);
+      await ctx.feedback({ ok: r.ok, title: r.ok ? 'Case closed!' : 'The clues lead here', html: `<div class="cd-sol"><span class="cd-pic">${pic(b, ++gid)}</span><p><b>${esc(place.name)}</b> fits the <b>${esc(B[0].toLowerCase())}</b> biome. ${esc(B[1])} ${esc(B[2])}</p></div>`, next: i === ROUNDS - 1 ? 'See results' : 'Next case' });
+    }
+    ctx.progress(1, 1, 'Done');
+    return { max: ctx.maxFor(ROUNDS), accuracy: good / ROUNDS, pass: good >= 6, summary: `${good} of ${ROUNDS} cases solved`, headline: good >= 6 ? 'Top climate detective!' : 'Cases reviewed', tiles: [['Cases solved', `${good} of ${ROUNDS}`]], note: `Climate: ${CLIMATE_SOURCE}. Biomes are the usual plant life for each climate; farms and cities change the land. Biome facts: NASA, National Geographic Education, and UC Berkeley Museum of Paleontology.` };
+  }
+};
