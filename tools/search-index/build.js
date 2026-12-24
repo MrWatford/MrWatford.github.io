@@ -347,7 +347,7 @@ var __ARGS = (typeof process !== "undefined" && process.versions && process.vers
     var main = find(doc, function (x) { return x.tag === "main"; }) || find(doc, function (x) { return x.tag === "body"; }) || doc;
     var titleTag = find(doc, function (x) { return x.tag === "title"; });
     var titleText = titleTag ? textOf(titleTag) : "";
-    var titleFirst = clean(titleText.split(/\s+[|•]\s+/)[0]);
+    var titleFirst = clean(titleText.split(/\s+[|•]\s+/)[0]).replace(/ · World Explorer.*$/, "");
     var h1 = find(main, function (x) { return x.tag === "h1"; });
     var h1Text = h1 ? noEmoji(textOf(h1)) : "";
     var title = conf.title || h1Text || titleFirst;
@@ -598,6 +598,32 @@ var __ARGS = (typeof process !== "undefined" && process.versions && process.vers
         t: m.name, u: "science/solar-system.html?body=" + (m.target || "earth") + "#missions", d: m.summary,
         s: "Interactive Solar System", c: ["science"], ty: "Space mission", n: m.status ? m.status + (m.statusDate ? " · " + m.statusDate : "") : "",
         k: [m.type, m.target, "mission spacecraft nasa", m.publisher], ic: "🚀", p: 0.95
+      });
+    });
+  })();
+
+  // ---- World Explorer: countries, territories, states ----
+  (function () {
+    var R = "history/world-explorer/";
+    function json(p) { try { return FILE_SET[p] ? JSON.parse(RT.read(p)) : null; } catch (e) { return null; } }
+    ["africa", "asia", "europe", "north-america", "south-america", "oceania", "territories"].forEach(function (f) {
+      var d = json(R + "data/countries/" + f + ".json");
+      ((d && d.countries) || []).forEach(function (c) {
+        var caps = (c.capitals || []).map(function (x) { return x.name; }).filter(Boolean);
+        add({
+          t: c.name, u: R + "country.html?id=" + c.id, s: "World Explorer", c: ["history"], ic: "🌍",
+          ty: c.kind === "country" ? "Country" : "Place",
+          d: "Map, flag, facts and photo" + (caps.length ? ". Capital: " + caps.join(", ") : "") + (c.cont ? ". Continent: " + c.cont : "") + ".",
+          k: [c.official, c.alt, caps, c.cont, "geography country capital flag map"], p: 1.02
+        });
+      });
+    });
+    var us = json(R + "usa/data/states.json");
+    if (us) (us.states || []).concat(us.dc || []).forEach(function (s) {
+      add({
+        t: s.name, u: R + "usa/state.html?id=" + s.id, s: "World Explorer · United States", c: ["history"], ic: "🗺️", ty: "State",
+        d: "Map, flag and facts." + (s.capital ? " Capital: " + s.capital.name + "." : "") + (s.nickname ? " Nickname: " + s.nickname + "." : ""),
+        k: [s.postal, s.capital && s.capital.name, s.nickname, s.region, "us state geography capital flag map"], p: 1.02
       });
     });
   })();

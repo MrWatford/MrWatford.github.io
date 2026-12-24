@@ -18,7 +18,7 @@ var SEARCH_CONFIG = {
     /^_backups\//, /^output\//, /^templates\//, /^ai-backend\//, /^blockhaven-relay\//,
     /^Teacher Resources/, /^tools\//, /^generated_images\//, /^videos\//, /^node_modules\//,
     /\/tools\//, /\/tests?\//, /(^|\/)test\.html$/, /\/(audio|career)-test\.html$/, /\/proof\//, /\/backups?\//,
-    /^history\/(?!(?:index|atlas|timeline|reading-room|[a-z-]+\/index|(?:articles|time-machine|conflicts|figures|how-it-worked)\/[a-z0-9-]+)\.html$)/,
+    /^history\/(?!(?:index|atlas|timeline|reading-room|[a-z-]+\/index|(?:articles|time-machine|conflicts|figures|how-it-worked)\/[a-z0-9-]+|world-explorer\/(?:country|destinations\/[a-z-]+|academy\/index|usa\/(?:index|state|alabama|expedition|journey)))\.html$)/,
     /^science\/odyssey\//,                    // Project Odyssey: not published yet
     /^typing\/games\/hero-clash-hd-demo\//,   // Hero Clash HD pilot: not published
     /^typing\/games\/turbo-league\/garage-lab\.html$/,
@@ -33,7 +33,8 @@ var SEARCH_CONFIG = {
     "typing/academy/coding/lesson.html", "typing/academy/repair/ticket.html",
     "typing/academy/keyboarding/exercise.html", "typing/academy/desktop/mission.html",
     "typing/academy/sheets/lesson.html", "typing/academy/slides/lesson.html",
-    "typing/assignment.html"
+    "typing/assignment.html",
+    "history/world-explorer/country.html", "history/world-explorer/usa/state.html"
   ],
 
   /* ---- Full-screen games are not crawled (they are indexed from the
@@ -44,6 +45,7 @@ var SEARCH_CONFIG = {
      First match wins. c = filters it appears under:
      science, math, english, history, technology, museum, movies, projects, games, assignments, guides */
   departments: [
+    { match: /^history\/world-explorer\//, s: "World Explorer", c: ["history"], icon: "🌍" },
     { match: /^history\//, s: "History Explorer", c: ["history"], icon: "🧭" },
     { match: /^english-9(?:-chapter-review)?\.html$/, s: "English 9", c: ["english"], g: [9], icon: "📚" },
     { match: /^english-10(?:-semester-prep)?\.html$/, s: "English 10", c: ["english"], g: [10], icon: "📚" },
@@ -82,6 +84,9 @@ var SEARCH_CONFIG = {
      aliases:  "best bet" searches: typing exactly one of these puts this page first
      boost:    ranks it higher (1 = normal) */
   pages: {
+    "history/world-explorer/index.html": { boost: 1.15, keywords: "3D globe earth world map countries geography" },
+    "history/world-explorer/academy/index.html": { title: "World Explorer Academy", keywords: "geography games map skills capitals flags practice" },
+    "history/world-explorer/usa/index.html": { title: "U.S. Explorer: the 50 states", keywords: "states capitals united states map" },
     "history/index.html": { title: "History Explorer", keywords: "history encyclopedia past civilizations field trails", aliases: ["history", "history explorer", "history room"], boost: 1.4 },
     "history/time-machine/index.html": { title: "Time Machine", keywords: "history explorer destinations guided walks field challenges", aliases: ["time machine", "history time machine"], boost: 1.3 },
     "history/time-machine/berlin-wall.html": { aliases: ["berlin wall", "fall of the berlin wall"] },
@@ -200,6 +205,7 @@ var SEARCH_CONFIG = {
   /* ---- Search suggestions shown before anyone types ----
      (each address must be a real page; missing ones are skipped) */
   suggestions: [
+    { label: "World Explorer", url: "history/world-explorer/index.html", icon: "🌍" },
     { label: "Science Lab", url: "science/index.html", icon: "🔬" },
     { label: "History Explorer", url: "history/index.html", icon: "🧭" },
     { label: "English Classroom", url: "english.html", icon: "📚" },
@@ -224,7 +230,8 @@ var SEARCH_CONFIG = {
     "departments", "typing records", "excavation tray", "tool roll", "watch the video", "printables"],
 
   /* Hub pages: their cards point to other pages, so their sections are not separate results */
-  noSections: ["index.html", "science/index.html", "science/museum/index.html", "typing/index.html", "arcade/index.html",
+  noSections: ["history/world-explorer/index.html", "history/world-explorer/academy/index.html", "history/world-explorer/usa/index.html", "history/world-explorer/usa/expedition.html", "history/world-explorer/usa/journey.html",
+    "index.html", "science/index.html", "science/museum/index.html", "typing/index.html", "arcade/index.html",
     "typing/games.html", "typing/academy/progress.html", "science/museum/dig.html",
     "history/figures/index.html", "history/conflicts/index.html"]
 };
