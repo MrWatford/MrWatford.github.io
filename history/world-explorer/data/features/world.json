@@ -1,0 +1,607 @@
+{
+  "version": 1,
+  "continent": "world",
+  "checked": "2026-12-20",
+  "note": "Facts from the CIA World Factbook (final edition, public domain). Positions are approximate label points chosen inside the named feature, checked against Natural Earth (public domain).",
+  "features": [
+    {
+      "id": "mount-everest",
+      "name": "Mount Everest",
+      "alt": [
+        "Sagarmatha",
+        "Chomolungma"
+      ],
+      "type": "Mountain",
+      "lat": 27.988,
+      "lon": 86.925,
+      "countries": [
+        "nepal",
+        "china"
+      ],
+      "text": "The highest point on Earth above sea level, 8,849 m tall. It sits on the border between Nepal and China in the Himalayas.",
+      "zoom": 0.35,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "himalayas",
+      "name": "Himalayas",
+      "alt": [
+
+      ],
+      "type": "Mountain range",
+      "lat": 29.0,
+      "lon": 84.0,
+      "countries": [
+        "india",
+        "nepal",
+        "bhutan",
+        "china",
+        "pakistan"
+      ],
+      "text": "The mountain range that holds Mount Everest and many of the world’s tallest peaks. It forms a giant wall between South Asia and the Tibetan Plateau.",
+      "zoom": 0.6,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "kilimanjaro",
+      "name": "Kilimanjaro",
+      "alt": [
+        "Mount Kilimanjaro"
+      ],
+      "type": "Mountain",
+      "lat": -3.067,
+      "lon": 37.355,
+      "countries": [
+        "united-republic-of-tanzania"
+      ],
+      "text": "The highest point in Africa, 5,895 m tall, in northern Tanzania. It is a lone volcano that rises high above the surrounding plains.",
+      "zoom": 0.35,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "denali",
+      "name": "Denali",
+      "alt": [
+        "Mount McKinley"
+      ],
+      "type": "Mountain",
+      "lat": 63.069,
+      "lon": -151.007,
+      "countries": [
+        "united-states-of-america"
+      ],
+      "text": "The highest point in North America, 6,190 m, in the Alaska Range. The U.S. government uses the name Mount McKinley; many Alaskans call it Denali.",
+      "zoom": 0.4,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "elbrus",
+      "name": "Mount Elbrus",
+      "alt": [
+        "Gora El’brus"
+      ],
+      "type": "Mountain",
+      "lat": 43.355,
+      "lon": 42.439,
+      "countries": [
+        "russia"
+      ],
+      "text": "The highest point in Europe, 5,642 m, in the Caucasus Mountains of southern Russia.",
+      "zoom": 0.35,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "mont-blanc",
+      "name": "Mont Blanc",
+      "alt": [
+        "Monte Bianco"
+      ],
+      "type": "Mountain",
+      "lat": 45.833,
+      "lon": 6.865,
+      "countries": [
+        "france",
+        "italy"
+      ],
+      "text": "The highest peak of the Alps, about 4,810 m, on the border of France and Italy.",
+      "zoom": 0.3,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "alps",
+      "name": "Alps",
+      "alt": [
+
+      ],
+      "type": "Mountain range",
+      "lat": 46.4,
+      "lon": 10.0,
+      "countries": [
+        "france",
+        "switzerland",
+        "italy",
+        "austria",
+        "germany",
+        "slovenia",
+        "liechtenstein"
+      ],
+      "text": "Europe’s great mountain range, curving through eight countries. Many of Europe’s big rivers begin in its snowfields.",
+      "zoom": 0.4,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "rocky-mountains",
+      "name": "Rocky Mountains",
+      "alt": [
+        "Rockies"
+      ],
+      "type": "Mountain range",
+      "lat": 44.0,
+      "lon": -110.0,
+      "countries": [
+        "united-states-of-america",
+        "canada"
+      ],
+      "text": "A long mountain chain running down western North America from Canada through the United States.",
+      "zoom": 0.7,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "great-dividing-range",
+      "name": "Great Dividing Range",
+      "alt": [
+
+      ],
+      "type": "Mountain range",
+      "lat": -28.0,
+      "lon": 151.0,
+      "countries": [
+        "australia"
+      ],
+      "text": "Australia’s longest mountain range, running along the east side of the continent.",
+      "zoom": 0.6,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "kosciuszko",
+      "name": "Mount Kosciuszko",
+      "alt": [
+
+      ],
+      "type": "Mountain",
+      "lat": -36.456,
+      "lon": 148.263,
+      "countries": [
+        "australia"
+      ],
+      "text": "Australia’s highest point, 2,228 m, in the Great Dividing Range.",
+      "zoom": 0.3,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "vinson-massif",
+      "name": "Vinson Massif",
+      "alt": [
+
+      ],
+      "type": "Mountain",
+      "lat": -78.525,
+      "lon": -85.617,
+      "countries": [
+        "antarctica"
+      ],
+      "text": "The highest point in Antarctica, 4,892 m.",
+      "zoom": 0.5,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "sahara",
+      "name": "Sahara",
+      "alt": [
+        "Sahara Desert"
+      ],
+      "type": "Desert",
+      "lat": 23.0,
+      "lon": 10.0,
+      "countries": [
+        "algeria",
+        "libya",
+        "egypt",
+        "mali",
+        "niger",
+        "chad",
+        "mauritania",
+        "morocco",
+        "sudan",
+        "tunisia"
+      ],
+      "text": "A huge, very dry desert across northern Africa. About 80% of Algeria, Africa’s largest country, is desert.",
+      "zoom": 1.1,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "gobi",
+      "name": "Gobi Desert",
+      "alt": [
+
+      ],
+      "type": "Desert",
+      "lat": 43.0,
+      "lon": 105.0,
+      "countries": [
+        "mongolia",
+        "china"
+      ],
+      "text": "A cold desert and semidesert stretching across southern Mongolia and northern China.",
+      "zoom": 0.7,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "arabian-desert",
+      "name": "Arabian Desert",
+      "alt": [
+
+      ],
+      "type": "Desert",
+      "lat": 22.0,
+      "lon": 47.0,
+      "countries": [
+        "saudi-arabia",
+        "yemen",
+        "oman",
+        "united-arab-emirates"
+      ],
+      "text": "A large sandy and rocky desert that covers much of the Arabian Peninsula.",
+      "zoom": 0.8,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "nile",
+      "name": "Nile River",
+      "alt": [
+        "Nile"
+      ],
+      "type": "River",
+      "lat": 22.0,
+      "lon": 31.6,
+      "countries": [
+        "egypt",
+        "sudan",
+        "south-sudan",
+        "uganda",
+        "ethiopia"
+      ],
+      "text": "About 6,650 km long, flowing north through northeastern Africa to the Mediterranean Sea. Most of Egypt’s people live along its banks.",
+      "zoom": 0.9,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "congo-river",
+      "name": "Congo River",
+      "alt": [
+        "Congo"
+      ],
+      "type": "River",
+      "lat": -1.5,
+      "lon": 19.0,
+      "countries": [
+        "democratic-republic-of-the-congo",
+        "republic-of-the-congo",
+        "angola"
+      ],
+      "text": "About 4,700 km long. It curves across the rainforest of central Africa and reaches the Atlantic Ocean.",
+      "zoom": 0.8,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "niger-river",
+      "name": "Niger River",
+      "alt": [
+        "Niger"
+      ],
+      "type": "River",
+      "lat": 13.5,
+      "lon": -2.0,
+      "countries": [
+        "guinea",
+        "mali",
+        "niger",
+        "nigeria",
+        "benin"
+      ],
+      "text": "About 4,200 km long. It makes a great bend through West Africa before flowing into the Gulf of Guinea.",
+      "zoom": 0.8,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "zambezi",
+      "name": "Zambezi River",
+      "alt": [
+        "Zambezi"
+      ],
+      "type": "River",
+      "lat": -16.0,
+      "lon": 28.5,
+      "countries": [
+        "zambia",
+        "zimbabwe",
+        "mozambique",
+        "angola",
+        "namibia",
+        "botswana"
+      ],
+      "text": "About 2,740 km long, flowing east across southern Africa to the Indian Ocean. Victoria Falls is on this river.",
+      "zoom": 0.7,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "yangtze",
+      "name": "Yangtze River",
+      "alt": [
+        "Chang Jiang"
+      ],
+      "type": "River",
+      "lat": 30.5,
+      "lon": 112.0,
+      "countries": [
+        "china"
+      ],
+      "text": "About 6,300 km long, the longest river in Asia. It flows east across China to the East China Sea near Shanghai.",
+      "zoom": 0.8,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "huang-he",
+      "name": "Huang He",
+      "alt": [
+        "Yellow River"
+      ],
+      "type": "River",
+      "lat": 36.0,
+      "lon": 108.0,
+      "countries": [
+        "china"
+      ],
+      "text": "About 5,464 km long. Its name means “Yellow River” because of the yellow-brown silt it carries.",
+      "zoom": 0.8,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "ganges",
+      "name": "Ganges River",
+      "alt": [
+        "Ganga"
+      ],
+      "type": "River",
+      "lat": 25.4,
+      "lon": 83.0,
+      "countries": [
+        "india",
+        "bangladesh"
+      ],
+      "text": "A great river of northern India that flows from the Himalayas to the Bay of Bengal.",
+      "zoom": 0.7,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "mekong",
+      "name": "Mekong River",
+      "alt": [
+
+      ],
+      "type": "River",
+      "lat": 16.0,
+      "lon": 104.5,
+      "countries": [
+        "china",
+        "myanmar",
+        "laos",
+        "thailand",
+        "cambodia",
+        "vietnam"
+      ],
+      "text": "About 4,350 km long, flowing through six countries of Southeast Asia to the South China Sea.",
+      "zoom": 0.7,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "volga",
+      "name": "Volga River",
+      "alt": [
+
+      ],
+      "type": "River",
+      "lat": 52.0,
+      "lon": 47.0,
+      "countries": [
+        "russia",
+        "kazakhstan"
+      ],
+      "text": "About 3,645 km long, the longest river in Europe. It flows south through Russia into the Caspian Sea.",
+      "zoom": 0.8,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "danube",
+      "name": "Danube River",
+      "alt": [
+        "Donau"
+      ],
+      "type": "River",
+      "lat": 47.0,
+      "lon": 19.0,
+      "countries": [
+        "germany",
+        "austria",
+        "slovakia",
+        "hungary",
+        "croatia",
+        "republic-of-serbia",
+        "bulgaria",
+        "romania",
+        "moldova",
+        "ukraine"
+      ],
+      "text": "About 2,888 km long. It begins in Germany and flows through or along ten countries to the Black Sea.",
+      "zoom": 0.7,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "mississippi",
+      "name": "Mississippi River",
+      "alt": [
+
+      ],
+      "type": "River",
+      "lat": 35.0,
+      "lon": -90.2,
+      "countries": [
+        "united-states-of-america"
+      ],
+      "text": "About 3,544 km long, flowing south through the middle of the United States to the Gulf of Mexico — not far from Mobile, Alabama.",
+      "zoom": 0.8,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "caspian-sea",
+      "name": "Caspian Sea",
+      "alt": [
+
+      ],
+      "type": "Lake",
+      "lat": 41.5,
+      "lon": 50.5,
+      "countries": [
+        "kazakhstan",
+        "russia",
+        "azerbaijan",
+        "iran",
+        "turkmenistan"
+      ],
+      "text": "The largest inland body of water on Earth, about 374,000 km². Its water is salty, and five countries share its shores.",
+      "zoom": 0.8,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "dead-sea",
+      "name": "Dead Sea",
+      "alt": [
+
+      ],
+      "type": "Lake",
+      "lat": 31.5,
+      "lon": 35.5,
+      "countries": [
+        "jordan",
+        "israel",
+        "palestine"
+      ],
+      "text": "Its shore, about 431 m below sea level, is the lowest land on Earth. The water is so salty that people float easily.",
+      "zoom": 0.35,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "lake-victoria",
+      "name": "Lake Victoria",
+      "alt": [
+
+      ],
+      "type": "Lake",
+      "lat": -1.0,
+      "lon": 33.0,
+      "countries": [
+        "uganda",
+        "kenya",
+        "united-republic-of-tanzania"
+      ],
+      "text": "Africa’s largest lake, about 62,940 km², shared by Uganda, Kenya and Tanzania. It is a main source of the Nile.",
+      "zoom": 0.6,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "great-lakes",
+      "name": "Great Lakes",
+      "alt": [
+
+      ],
+      "type": "Lake",
+      "lat": 45.5,
+      "lon": -84.5,
+      "countries": [
+        "united-states-of-america",
+        "canada"
+      ],
+      "text": "Five huge connected lakes — Superior, Michigan, Huron, Erie and Ontario — on the border of the United States and Canada.",
+      "zoom": 0.7,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "greenland-ice",
+      "name": "Greenland Ice Sheet",
+      "alt": [
+
+      ],
+      "type": "Ice sheet",
+      "lat": 72.0,
+      "lon": -40.0,
+      "countries": [
+        "greenland"
+      ],
+      "text": "The world’s second-largest ice sheet, covering about 79% of Greenland — about 1.71 million km².",
+      "zoom": 1.0,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "antarctic-ice",
+      "name": "Antarctic Ice Sheet",
+      "alt": [
+
+      ],
+      "type": "Ice sheet",
+      "lat": -82.0,
+      "lon": 40.0,
+      "countries": [
+        "antarctica"
+      ],
+      "text": "The largest single mass of ice on Earth, covering about 99% of Antarctica — about 14 million km².",
+      "zoom": 1.3,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "madagascar-island",
+      "name": "Madagascar",
+      "alt": [
+
+      ],
+      "type": "Island",
+      "lat": -19.0,
+      "lon": 46.7,
+      "countries": [
+        "madagascar"
+      ],
+      "text": "The world’s fourth-largest island. About 90% of its plants and animals are found nowhere else.",
+      "zoom": 0.7,
+      "src": "cia-wfb"
+    },
+    {
+      "id": "ring-of-fire",
+      "name": "Ring of Fire",
+      "alt": [
+
+      ],
+      "type": "Volcano belt",
+      "lat": 10.0,
+      "lon": 165.0,
+      "countries": [
+        "japan",
+        "indonesia",
+        "philippines",
+        "chile",
+        "united-states-of-america"
+      ],
+      "text": "A belt around the Pacific Ocean that holds about 75% of the world’s volcanoes and up to 90% of its earthquakes.",
+      "zoom": 1.6,
+      "src": "cia-wfb"
+    }
+  ]
+}
