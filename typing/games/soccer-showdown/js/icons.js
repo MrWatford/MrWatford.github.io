@@ -1,0 +1,9 @@
+// One small picture for each power, so nobody has to tell them apart by color alone. 1 = line drawing.
+const I = {
+  inferno: ['M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 3-6 4-9 1 2 2 3 3 4 1-3 2-5 2-9Z'], thunder: ['M14 1 4 14h6l-2 9 12-14h-7Z'], frost: ['M12 2v20M3.500 7l17 10M20.500 7l-17 10M9 3.500l3 3 3-3M9 20.500l3-3 3 3', 1], cyclone: ['M3 6h15a3 3 0 1 0-3-3M5 11h14M7 16h8a3 3 0 1 1-3 3', 1],
+  meteor: ['M15 9a6.500 6.500 0 1 0 .1 0ZM2 1l8 7-3 2ZM9 1l4 6-3 0ZM1 8l5 5-1 2Z'], phantom: ['M4 22V11a8 8 0 0 1 16 0v11l-3-3-2.500 3-2.500-3-2.500 3L7 19ZM8 10v3h3v-3ZM14 10v3h3v-3Z'], sonic: ['M3 12h6M12 7a7 7 0 0 1 0 10M16 4a12 12 0 0 1 0 16', 1], gravity: ['M12 2v14M6 11l6 6 6-6M4 21h16', 1],
+  cannon: ['M2 9 16 5l4 9-15 4ZM9 17a4 4 0 1 1-.1 0ZM20 5l3-1M22 10h2'], ricochet: ['M2 5l9 14 6-11M13 8h5v5', 1], solar: ['M12 7a5 5 0 1 0 .1 0M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M4 20l2-2', 1], tidal: ['M1 9c4-6 7-6 11 0s7 6 11 0M1 17c4-6 7-6 11 0s7 6 11 0', 1],
+  whistle: ['M2 8h20v4h-6a6 6 0 1 1-10-1L2 12ZM11 12a2.500 2.500 0 1 0 .1 0Z'], comet: ['M17 2l1.600 4.400L23 8l-4.400 1.600L17 14l-1.600-4.400L11 8l4.400-1.600ZM11 12 2 22l3-10ZM13 15l-5 7 1-6Z'], echo: ['M5 12a2 2 0 1 0 .1 0M10 7a7 7 0 0 1 0 10M14 4a12 12 0 0 1 0 16M18.500 2a16 16 0 0 1 0 20', 1], stonewall: ['M2 4h9v5H2ZM13 4h9v5h-9ZM2 11h5v5H2ZM9 11h7v5H9ZM18 11h4v5h-4ZM2 18h9v4H2ZM13 18h9v4h-9Z'],
+  feather: ['M21 2C11 2 5 8 5 16l-3 6 2 0 3-4c8 0 14-6 14-16ZM8 15 17 6 9 16Z'], jet: ['M2 5l9 7-9 7ZM12 5l10 7-10 7Z'], magnet: ['M3 2h6v10a3 3 0 0 0 6 0V2h6v10a9 9 0 0 1-18 0ZM3 6h6M15 6h6'], quicksand: ['M12 4c6 0 10 3 10 7s-4 8-10 8-9-3-9-7 3-5 8-5 7 2 7 4-2 4-6 4-4-2-4-3', 1],
+};
+export const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true"><path ${I[id][1] ? 'class="st" ' : ''}fill-rule="evenodd" d="${I[id][0]}"/></svg>`;
