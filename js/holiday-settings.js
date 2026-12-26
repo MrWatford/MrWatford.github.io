@@ -22,7 +22,7 @@ window.HOLIDAY_SETTINGS = {
   seasonal: true,
   animations: true,
   cheeto: true,
-  disabled: [],
-  adjust: {},
+  disabled: ["mlk"],
+  adjust: { presidents: { before: -3, after: 0 } },
   force: ""
 };
