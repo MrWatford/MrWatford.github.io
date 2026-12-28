@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Body Explorer | Mr. Watford</title>
+  <meta name="description" content="Spin and zoom a life-size 3D body. Explore bones, muscles, organs, and blood vessels, open a beating heart, and ride through the bloodstream.">
+  <link rel="icon" href="../../../images/mr-watford/face.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css?v=df1">
+  <link rel="stylesheet" href="css/explorer.css?v=1">
+  <link rel="stylesheet" href="css/body.css?v=1">
+  <link rel="modulepreload" href="lib/three.module.min.js">
+</head>
+<body class="we-body bx">
+<a class="skip-link" href="#we-stage">Skip to the body</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+      <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../index.html">Home</a></li>
+        <li><a href="../../../typing/index.html">Typing</a></li>
+        <li><a href="../../index.html" aria-current="page">Science</a></li>
+        <li><a href="../../../math/index.html">Pre-Algebra</a></li>
+        <li><a href="../../../arcade/index.html">Arcade</a></li>
+        <li><a href="../../../ai-helper.html">AI Helper</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="we-app" data-mode="explore" data-panel="closed">
+  <h1 class="sr-only">Body Explorer</h1>
+  <div class="we-stage" id="we-stage" tabindex="-1">
+    <canvas class="we-canvas" id="bx-canvas" tabindex="0" role="application" aria-label="3D body. Drag or use the arrow keys to turn it. Plus and minus zoom. Use the Parts list to choose a part."></canvas>
+    <svg class="bx-lines" id="bx-lines" aria-hidden="true"></svg>
+    <div class="we-labels" id="bx-labels" aria-hidden="true"></div>
+    <div class="we-tooltip" id="bx-tip" hidden></div>
+    <div class="we-brand" id="bx-brand">
+      <svg class="we-compass" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="29" opacity=".45"/><path d="M8 34h11l4-9 7 19 7-26 5 16h14"/></g></svg>
+      <div><small>Mr. Watford’s</small><span>Body Explorer</span></div>
+    </div>
+    <div class="we-top">
+      <form class="we-search" id="bx-search" role="search" autocomplete="off">
+        <label class="sr-only" for="bx-q">Search for a body part</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="bx-q" type="search" placeholder="Search a body part" aria-autocomplete="list" aria-controls="bx-results" aria-expanded="false" role="combobox" spellcheck="false">
+        <ul id="bx-results" class="we-results" role="listbox" aria-label="Body parts" hidden></ul>
+      </form>
+    </div>
+    <nav class="we-rail" id="bx-rail" aria-label="Explorer tools"></nav>
+    <div class="we-view" id="bx-view" role="group" aria-label="Move the body"></div>
+    <div id="bx-ui"></div>
+    <aside class="we-panel" id="bx-panel" aria-labelledby="bx-name" hidden><div class="we-panel-in" id="bx-panel-in"></div></aside>
+    <div class="we-toast" id="bx-toast" role="status" aria-live="polite"></div>
+    <div class="we-credit"><a href="#study">Notes and credits</a></div>
+    <div class="we-loading" id="bx-loading"><div class="we-spin" aria-hidden="true"></div><p>Getting the body ready…</p></div>
+  </div>
+  <p class="sr-only" id="bx-live" role="status" aria-live="polite"></p>
+  <noscript><p class="we-noscript">The Body Explorer needs JavaScript. <a href="../../index.html">Back to Science</a></p></noscript>
+
+  <section class="bx-study" id="study" aria-labelledby="study-h">
+    <div class="container">
+      <h2 id="study-h">Study notes</h2>
+      <div class="bx-cols">
+        <div>
+          <h3>Words to know</h3>
+          <dl>
+            <dt>Cell</dt><dd>The smallest living part of your body.</dd>
+            <dt>Organ</dt><dd>A body part with a special job, like the stomach.</dd>
+            <dt>Organ system</dt><dd>Organs that work together.</dd>
+            <dt>Artery</dt><dd>A blood vessel that carries blood away from the heart.</dd>
+            <dt>Vein</dt><dd>A blood vessel that carries blood back to the heart.</dd>
+            <dt>Capillary</dt><dd>A tiny blood vessel where oxygen, food, and waste trade places.</dd>
+            <dt>Atrium</dt><dd>One of the two upper chambers of the heart. Two are called atria.</dd>
+            <dt>Ventricle</dt><dd>One of the two lower chambers of the heart. They do the hard pumping.</dd>
+            <dt>Valve</dt><dd>A one-way door that keeps blood from flowing backward.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Check yourself</h3>
+          <details><summary>Is the blood in your veins blue?</summary><p>No. It is dark red. Drawings use blue so you can tell oxygen-poor blood from oxygen-rich blood.</p></details>
+          <details><summary>Why is the left side of the heart thicker?</summary><p>It pushes blood to the whole body. The right side only pushes blood to the lungs next door.</p></details>
+          <details><summary>Do all arteries carry oxygen-rich blood?</summary><p>No. Arteries carry blood away from the heart. The ones that go to the lungs carry oxygen-poor blood.</p></details>
+          <details><summary>Can a muscle push?</summary><p>No. Muscles only pull. That is why most of them work in pairs.</p></details>
+          <h3>The path of blood</h3>
+          <p>Body → big veins → right atrium → right ventricle → lungs → left atrium → left ventricle → aorta → body.</p>
+        </div>
+        <div>
+          <h3>Think about it</h3>
+          <blockquote class="bx-verse"><p>I will praise thee; for I am fearfully and wonderfully made: marvellous are thy works; and that my soul knoweth right well.</p><cite>Psalm 139:14, KJV</cite></blockquote>
+          <p>God designed many parts to work together. Pick two parts you explored. What would happen to one if the other stopped doing its job?</p>
+          <p class="bx-links"><a href="../../index.html">Science</a><a href="../microscope.html">Microscope Lab</a><a href="../../../history/passport/index.html">My Explorer Passport</a></p>
+          <p class="bx-small">This page is for learning. It is not medical advice. If you have a question about your own body, ask a parent, a school nurse, or a doctor.</p>
+        </div>
+      </div>
+      <details class="bx-sources"><summary>Sources, credits, and what is simplified</summary>
+        <ul>
+          <li><b>3D body:</b> made from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. Changed for this page: pieces were simplified, grouped, colored, and renamed.</li>
+          <li><b>Made here from that model:</b> the glass outside was smoothed into a plain figure. The outside of the lungs was shaped from the space inside the ribs. Short missing pieces of the large neck vessels were filled in with plain tubes. The heart was cut open along its four chambers.</li>
+          <li><b>Left out:</b> small vessels, most nerves, the muscles of the face, and private parts.</li>
+          <li><b>Colors:</b> red means oxygen-rich blood and blue means oxygen-poor blood. Real organs are not this bright.</li>
+          <li><b>One body, not every body:</b> the model is one adult man. Sizes and shapes are different from person to person.</li>
+          <li><b>Bloodstream ride:</b> an imagined trip. The ship, the sizes, and the speeds are not to scale, and the valves are drawn simply.</li>
+          <li><b>Facts checked with:</b> <a href="https://openstax.org/details/books/anatomy-and-physiology-2e">OpenStax Anatomy and Physiology 2e</a>, <a href="https://www.nhlbi.nih.gov/health/heart">National Heart, Lung, and Blood Institute</a>, <a href="https://medlineplus.gov/anatomy.html">MedlinePlus</a>.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../../../index.html"><span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span><span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span></a>
+      <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+    </div>
+    <nav aria-label="Footer"><h2>Explore</h2><ul>
+      <li><a href="../../../typing/index.html">Typing Games</a></li><li><a href="../../index.html">Science Experiments</a></li><li><a href="../../../math/index.html">Pre-Algebra Help</a></li><li><a href="../../../arcade/index.html">Arcade</a></li><li><a href="../../../ai-helper.html">AI Study Helper</a></li>
+    </ul></nav>
+    <div><h2>Good to know</h2><p>No logins or accounts, and no student information collected. Questions typed into the AI Study Helper are sent to an AI service to answer them. Playing Blockhaven together or Turbo League online sends game moves through a server to the other players, and nothing is saved.</p></div>
+  </div>
+  <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+</footer>
+<script src="../../../js/explorer/passport-core.js?v=3"></script>
+<script src="../../../js/explorer/registry.js?v=4"></script>
+<script src="awards.js?v=1"></script>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
