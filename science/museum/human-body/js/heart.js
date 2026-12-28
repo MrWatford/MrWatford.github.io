@@ -1,6 +1,6 @@
 // The heart up close: beating, then opened along its four chambers. Shapes come from the real model. The beat is a simple model.
-import { loadPack } from './pack.js';
-import { THREE as T, natural } from './stage.js';
+import { loadPack } from './pack.js?v=3';
+import { THREE as T, natural } from './stage.js?v=3';
 const INFO = {
   ra: ['Right atrium', 'Blood from the body comes in here first. It has dropped off its oxygen.'], rv: ['Right ventricle', 'This chamber pumps the blood to your lungs. The trip is short, so its wall is thin.'], la: ['Left atrium', 'Blood comes back here from your lungs, full of oxygen.'], lv: ['Left ventricle', 'This is the strongest chamber. It pumps blood to your whole body, so its wall is thick.'],
   tricuspid: ['Tricuspid valve', 'A one-way door between the right atrium and right ventricle. "Tri" means three. It has three flaps.'], mitral: ['Mitral valve', 'A one-way door between the left atrium and left ventricle. It has two flaps.'], pulmonary: ['Pulmonary valve', 'A one-way door between the right ventricle and the artery to the lungs.'], aortic: ['Aortic valve', 'A one-way door between the left ventricle and the aorta.'] };
