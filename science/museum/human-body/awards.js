@@ -10,6 +10,7 @@
     { id: 'body.part-finder', dept: 'body', kind: 'stamp', title: 'Part Finder', place: 'Body Explorer', icon: 'bxbone', shape: 'hex', how: 'Find 6 of 8 body parts without the names showing.', href: P + '#finder' },
     { id: 'body.heart', dept: 'body', kind: 'stamp', title: 'Inside the Heart', place: 'Body Explorer', icon: 'heart', shape: 'shield', how: 'Open the heart and find all four chambers.', href: P + '#heart' },
     { id: 'body.ride', dept: 'body', kind: 'stamp', title: 'Bloodstream Ride', place: 'Body Explorer', icon: 'bxsub', shape: 'oval', how: 'Ride through the bloodstream and answer two questions.', href: P + '#ride' },
+    { id: 'body.systems', dept: 'body', kind: 'badge', title: 'Ten Systems', place: 'Body Explorer', icon: 'bxbone', shape: 'octagon', how: 'Explore all ten body systems.', href: P },
     { id: 'body.route', dept: 'body', kind: 'badge', title: 'Blood Route', place: 'Body Explorer', icon: 'bxcell', shape: 'octagon', how: 'Guide a red blood cell all the way around the body.', href: P + '#route' }
   ]);
 })();
