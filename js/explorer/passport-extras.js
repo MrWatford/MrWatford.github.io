@@ -12,10 +12,11 @@
 
   // ---------- counting ----------
   function counts(earned) {
-    var ids = Object.keys(earned), c = { n: ids.length, dept: {}, cont: [0, 0, 0, 0, 0, 0], country: 0, state: 0, finder: 0, legacy: 0, museum: 0, report: 0, ids: earned };
+    var ids = Object.keys(earned), c = { n: ids.length, dept: {}, cont: [0, 0, 0, 0, 0, 0], country: 0, state: 0, sky: 0, finder: 0, legacy: 0, museum: 0, report: 0, ids: earned };
     ids.forEach(function (id) {
       var a = R.get(id), d = a ? a.dept : id.split('.')[0]; c.dept[d] = (c.dept[d] || 0) + 1;
       if (/^country\./.test(id)) { c.country++; if (a && typeof a.cont === 'number') c.cont[a.cont]++; }
+      if (/^observatory\.constellation\./.test(id)) c.sky++;
       if (/^usa\.state\./.test(id)) c.state++; if (/\.country-finder$/.test(id)) c.finder++;
       if (/^legacy\./.test(id)) c.legacy++; if (/^legacy\.museum/.test(id)) c.museum++; if (/^legacy\.report/.test(id)) c.report++;
     });
@@ -55,6 +56,8 @@
     { id: 'five-expeditions', name: 'Field Team', how: 'Finish 5 3D destinations.', of: 5, have: dp('destination'), icon: 'volcano', bg: '#7d3a1c', rim: '#ffcf73', shape: 'hex' },
     { id: 'academy-six', name: 'Academy Student', how: 'Earn 6 Geography Academy stamps.', of: 6, have: dp('academy'), icon: 'scroll', bg: '#7a5a12', rim: '#fff2cc', shape: 'circle' },
     { id: 'academy-star', name: 'Academy Star', how: 'Earn 12 Geography Academy stamps.', of: 12, have: dp('academy'), icon: 'star', bg: '#3d2f70', rim: '#ffd977', shape: 'burst' },
+    { id: 'star-finder', name: 'Star Finder', how: 'Earn 10 constellation stamps.', of: 10, have: f('sky'), icon: 'star', bg: '#27336b', rim: '#dfe6ff', shape: 'hex' },
+    { id: 'all-constellations', name: 'All 88', how: 'Earn all 88 constellation stamps.', of: 88, have: f('sky'), icon: 'telescope', bg: '#101a3d', rim: '#ffd977', shape: 'burst' },
     { id: 'time-traveler', name: 'Time Traveler', how: 'Earn 5 Time Traveler stamps in History.', of: 5, have: f('report'), icon: 'ship', bg: '#7b2d3b', rim: '#f3d9a0', shape: 'shield' },
     { id: 'museum-eye', name: 'Museum Eye', how: 'Earn 4 History Museum stamps.', of: 4, have: f('museum'), icon: 'magnifier', bg: '#40505c', rim: '#f0d48a', shape: 'circle' }
   ];

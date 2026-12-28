@@ -61,7 +61,7 @@
       t += '<defs><path id="' + id + 't" d="' + (tight ? 'M31 80a49 49 0 0 1 98 0' : 'M24 80a56 56 0 0 1 112 0') + '"/><path id="' + id + 'b" d="' + (tight ? 'M25 80a55 55 0 0 0 110 0' : 'M18 80a62 62 0 0 0 124 0') + '"/></defs>' +
         '<text font-family="Georgia,serif" font-weight="700" font-size="' + tl + '" fill="' + ink + '" letter-spacing="' + ts0 + '"><textPath href="#' + id + 't" startOffset="50%" text-anchor="middle">' + esc(title) + '</textPath></text>' +
         (place ? '<text font-family="Georgia,serif" font-weight="700" font-size="' + pl + '" fill="' + ink + '" letter-spacing="' + ps0 + '"><textPath href="#' + id + 'b" startOffset="50%" text-anchor="middle">' + esc(place) + '</textPath></text>' : '') +
-        (art ? '<path d="' + art + '" transform="translate(51,46) scale(.058)" fill="' + ink + '" fill-opacity=".28" fill-rule="evenodd" stroke="' + ink + '" stroke-width="26" stroke-linejoin="round"/>' : icon(a.icon, 53, tight ? 45 : 50, 2.25, ink, 1.4)) + (date ? '<text x="80" y="' + (tight ? 109 : 118) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + (tight ? 8.6 : 10) + '" font-weight="700" fill="' + ink + '">' + esc(date) + '</text>' : '');
+        (art ? '<path d="' + art + '" transform="translate(51,46) scale(.058)" fill="' + ink + '" fill-opacity=".28" fill-rule="evenodd" stroke="' + ink + '" stroke-width="26" stroke-linejoin="round"/>' : a.sketch ? '<path d="' + a.sketch + '" transform="translate(' + (tight ? '53,46) scale(.54' : '50,46) scale(.6') + ')" fill="none" stroke="' + ink + '" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' : icon(a.icon, 53, tight ? 45 : 50, 2.25, ink, 1.4)) + (date ? '<text x="80" y="' + (tight ? 109 : 118) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + (tight ? 8.6 : 10) + '" font-weight="700" fill="' + ink + '">' + esc(date) + '</text>' : '');
     } else {
       // straight lettering: every line is sized to stay inside the border ("Time Traveler: Pompeii" shows as POMPEII; the full name is under the stamp)
       var ov = a.shape === 'oval', short = title.replace(/^TIME TRAVELER: /, ''), w = ov ? 100 : 122;
@@ -131,10 +131,11 @@
   }
 
   // ---------- data helpers ----------
-  // Big collections (195 countries, 50 states) get their own page so they do not flood the stamp page and map.
+  // Big collections (195 countries, 50 states, 88 constellations) get their own page so they do not flood the stamp page and map.
   var SETS = {
     country: { name: 'Countries', test: /^country\.[a-z0-9\-]+\.explorer$/, how: 'Pass the Country check on a country’s page.', start: 'history/world-explorer/index.html', startLabel: 'Open the globe' },
-    state: { name: 'U.S. states', test: /^usa\.state\.[a-z0-9\-]+$/, how: 'Pass the quiz on a state’s page.', start: 'history/world-explorer/usa/index.html', startLabel: 'Open U.S. Explorer' }
+    state: { name: 'U.S. states', test: /^usa\.state\.[a-z0-9\-]+$/, how: 'Pass the quiz on a state’s page.', start: 'history/world-explorer/usa/index.html', startLabel: 'Open U.S. Explorer' },
+    constellation: { name: 'Constellations', test: /^observatory\.constellation\.[a-z\-]+$/, how: 'Find a constellation in the Observatory sky and connect its stars.', start: 'science/museum/observatory/index.html#con', startLabel: 'Open the constellation lab' }
   };
   function setOf(a) { for (var k in SETS) if (SETS[k].test.test(a.id)) return k; return null; }
   function setItems(d, k) { return d.all.filter(function (a) { return setOf(a) === k; }); }
@@ -156,6 +157,7 @@
     ['map', 'Map of stamps', R.ICONS.map],
     ['stamps', 'Stamp collection', 'M4 4h16v16H4z M4 4l2 2M20 4l-2 2M4 20l2-2M20 20l-2-2 M8 12h8M12 8v8'],
     ['countries', 'Countries and states', R.ICONS.globe],
+    ['stars', 'Constellations', 'M2.500 5.500l5 .8 4 3.700 3.500 3 M15 13l6.500-1.200-1.300 7.200-4.700-.8z'],
     ['badges', 'Medals', R.ICONS.star],
     ['patches', 'Patches', 'M12 2.500l8 3v6.500c0 5-3.5 8-8 9.5-4.5-1.5-8-4.5-8-9.500V5.500z M12 7.500l1.400 2.900 3.100.4-2.300 2.200.6 3.100-2.800-1.5-2.800 1.5.6-3.100-2.300-2.200 3.100-.4z'],
     ['photos', 'Photo album', 'M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 5 M16 9h.01'],
@@ -248,6 +250,10 @@
     var det = '<div class="pp-detail" id="pp-detail" aria-live="polite">' + detail(d) + '</div>';
     return ['<p class="pp-kicker">World collection</p>' + (c || '<h3>Countries</h3>') + (u ? '' : det),
       u ? '<p class="pp-kicker">Home country collection</p>' + u + det : '<p class="pp-kicker">Tips</p><h3>How to earn one</h3><ul><li>Open a country and read its page.</li><li>Answer the questions in the Country check.</li><li>Find the country on the map.</li></ul><p class="pp-small">You can try as many times as you like.</p>'];
+  }
+  function pageStars(d) {
+    return ['<p class="pp-kicker">Sky collection</p>' + (setBlock(d, 'constellation') || '<h3>Constellations</h3><p class="pp-small">Open the Observatory to begin.</p>'),
+      '<p class="pp-kicker">Tips</p><h3>How to earn one</h3><ul><li>Pick any of the 88 constellations in the Observatory.</li><li>Find it in the sky and connect its stars.</li><li>Answer one question.</li></ul><p class="pp-small">You can try as many times as you like.</p><div class="pp-detail" id="pp-detail" aria-live="polite">' + detail(d) + '</div>'];
   }
   function pageStamps(d) {
     var fresh = d.all.filter(function (a) { return !a.legacy && a.kind !== 'badge' && !setOf(a); }), old = d.all.filter(function (a) { return a.legacy; });
@@ -349,7 +355,7 @@
   function kindsOf(tab) { return tab === 'explorer' ? Object.keys(A.WARDROBE) : TABKINDS[tab] || []; }
   function isKind(k, kinds) { return kinds.indexOf(k.split('.')[0]) >= 0; }
 
-  var PAGES = { explorer: pageExplorer, patches: pagePatches, photos: pagePhotos, identity: pageIdentity, map: pageMap, stamps: pageStamps, countries: pageCountries, badges: pageBadges, journal: pageJournal, customize: pageCustomize, backup: pageBackup };
+  var PAGES = { explorer: pageExplorer, patches: pagePatches, photos: pagePhotos, identity: pageIdentity, map: pageMap, stamps: pageStamps, countries: pageCountries, stars: pageStars, badges: pageBadges, journal: pageJournal, customize: pageCustomize, backup: pageBackup };
 
   // ---------- render ----------
   function render(root, flip, opening) {
