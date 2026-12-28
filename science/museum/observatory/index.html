@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../css/style.css?v=df1">
-  <link rel="stylesheet" href="css/observatory.css?v=1">
+  <link rel="stylesheet" href="css/observatory.css?v=2">
 </head>
 <body class="ob-body">
 <a class="skip-link" href="#ob-stage">Skip to the sky</a>
@@ -54,6 +54,7 @@
           <h3>Words to know</h3>
           <dl class="ob-gloss">
             <dt>Constellation</dt><dd>One of 88 named areas of the sky. People also use the word for the star pattern in it.</dd>
+            <dt>Asterism</dt><dd>A star pattern that is not one of the 88. The Big Dipper is an asterism inside Ursa Major, the Great Bear.</dd>
             <dt>Horizon</dt><dd>The line where the sky seems to meet the ground.</dd>
             <dt>Altitude</dt><dd>How high something is in the sky: 0° at the horizon, 90° straight up.</dd>
             <dt>Magnitude</dt><dd>A number for how bright something looks. Smaller numbers are brighter.</dd>
@@ -79,7 +80,8 @@
       <details class="ob-sources"><summary>Sources, credits, and what is simplified</summary>
         <ul>
           <li><b>Sun, Moon, and planets:</b> positions from <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> by Don Cross (MIT License). Checked against <a href="https://ssd.jpl.nasa.gov/horizons/">NASA/JPL Horizons</a> on December 28, 2026.</li>
-          <li><b>Stars and constellation lines:</b> 5,044 stars to magnitude 6 (epoch J2000) from the XHIP and Hipparcos catalogs, as packaged by <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>, © 2015 Olaf Frohn (BSD 3-Clause License). The lines are a common way to draw each pattern. The official part of a constellation is its area of sky.</li>
+          <li><b>Stars and constellation lines:</b> 5,044 stars to magnitude 6 (epoch J2000) from the XHIP and Hipparcos catalogs, as packaged by <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>, © 2015 Olaf Frohn (BSD 3-Clause License). The lines are one common way to draw each pattern. No drawing is official. The official part of a constellation is its area of sky.</li>
+          <li><b>Constellation names:</b> the 88 names and short names used by the <a href="https://www.iau.org/public/themes/constellations/">International Astronomical Union</a>. Who named each one follows Ian Ridpath’s <a href="http://www.ianridpath.com/startales/contents.html">Star Tales</a>. The old stories explain the names. They are not science or history.</li>
           <li><b>Milky Way:</b> <a href="https://svs.gsfc.nasa.gov/4851/">Deep Star Maps 2020</a>, NASA’s Goddard Space Flight Center Scientific Visualization Studio, with Gaia data from ESA. Made brighter than your eyes would see it.</li>
           <li><b>Moon:</b> <a href="https://svs.gsfc.nasa.gov/4720/">CGI Moon Kit</a>, NASA’s Goddard Space Flight Center Scientific Visualization Studio, from Lunar Reconnaissance Orbiter photos and height measurements.</li>
           <li><b>Earth in the Moon Lab:</b> NASA Blue Marble and Black Marble.</li>
@@ -107,7 +109,7 @@
 <script src="vendor/astronomy.browser.min.js"></script>
 <script src="../../../js/explorer/passport-core.js?v=3"></script>
 <script src="../../../js/explorer/registry.js?v=4"></script>
-<script src="awards.js?v=1"></script>
-<script type="module" src="js/main.js?v=1"></script>
+<script src="awards.js?v=2"></script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>
