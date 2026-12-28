@@ -25,6 +25,7 @@ function noiseBuffer(context) {
 export function engineAudio() {
   let context, master, motorFilter, motorGain, exhaust, overtone, overtoneGain;
   let action, engineBus, effectsBus, musicBus, score;
+  let siren, sirenLevel=0;
   let mix={sound:true,...AUDIO_VOLUMES}, musicTarget=0;
   let intake, intakeGain, raspGain, windFilter, windGain, tireFilter, tireGain, noise;
   let areaLow, areaAir, rainBed, areaTone, areaToneGain, lastThunder=-1, ambienceName=null, ambienceLevel=0;
@@ -190,7 +191,32 @@ export function engineAudio() {
     voice.stop(end);
   }
 
-  function sync(car, active, pedal, countdown, cabin, ambience) {
+  function syncSiren(cue){
+    const level=cue?.gain??0;
+    sirenLevel=mix.sound&&context.state==='running'?level*mix.sfxVolume*mix.masterVolume:0;
+    if(!siren&&level===0)return;
+    if(!siren){
+      const voice=context.createOscillator(), gain=context.createGain();
+      const pan=typeof context.createStereoPanner==='function'?context.createStereoPanner():null;
+      voice.type='triangle';
+      gain.gain.value=0;
+      voice.connect(gain);
+      if(pan)gain.connect(pan).connect(effectsBus);
+      else gain.connect(effectsBus);
+      voice.start();
+      siren={voice,gain,pan};
+    }
+    const t=context.currentTime;
+    siren.gain.gain.setTargetAtTime(level,t,.055);
+    if(cue){
+      const rate=.56+cue.heat*.12;
+      const frequency=680+cue.heat*23+Math.sin(t*Math.PI*2*rate)*205;
+      siren.voice.frequency.setTargetAtTime(frequency,t,.036);
+      siren.pan?.pan.setTargetAtTime(cue.pan,t,.09);
+    }
+  }
+
+  function sync(car, active, pedal, countdown, cabin, ambience, sirenCue) {
     if(!context)return;
     const t=context.currentTime, v=Math.abs(car.v);
     const {engine}=presentationFor(car.model);
@@ -269,11 +295,13 @@ export function engineAudio() {
     lastStage=car.stage;
     lastImpact=car.impactCue;
     lastLanding=car.landingCue;
+    syncSiren(active?sirenCue:null);
     action.gain.setTargetAtTime(active?1:0,t,.079);
   }
 
   function silence(hold=false){
     if(!context)return;
+    syncSiren(null);
     action.gain.setTargetAtTime(0,context.currentTime,.04);
     if(hold)score.hold();
     else score.play(null);
@@ -291,5 +319,5 @@ export function engineAudio() {
   }
   return {unlock,sync,configure,music,silence,introCue,status:()=>({state:context?.state??'locked',voice:lastEngine?.voice??null,
     engineHz:Math.round(engineHz),audible:audible&&context?.state==='running',ambience:ambienceName,ambienceLevel:+ambienceLevel.toFixed(3),
-    mix:{...mix},music:score?.status()??null,...report})};
+    mix:{...mix},music:score?.status()??null,sirenLevel:+sirenLevel.toFixed(4),...report})};
 }

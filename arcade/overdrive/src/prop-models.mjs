@@ -63,7 +63,7 @@ export function makeProps(scene, props, {course,worldPoint}=METROPOLITAN) {
   // Barriers alternate orange and white, as on a real lane closure.
   groups.barrier.members.forEach((p,i)=>groups.barrier.meshes[0].setColorAt(i,new T.Color(i%2?0xf2f1ec:0xf05a1a)));
   const matrix=new T.Matrix4(), position=new T.Vector3(), rotation=new T.Quaternion(), euler=new T.Euler(0,0,0,'YXZ'), one=new T.Vector3(1,1,1);
-  let lastRace=null, settled=new WeakSet();
+  let lastRace=null, lastBlocks=0, settled=new WeakSet();
 
   function place(p) {
     const raise=p.kind==='cone'?.19*Math.sin(p.tip):p.kind==='spoiler'?.06:0;
@@ -77,15 +77,18 @@ export function makeProps(scene, props, {course,worldPoint}=METROPOLITAN) {
   return {
     // Only moving pieces are re-placed; a new race resets every piece.
     update(race) {
-      const fresh=race!==lastRace;
+      const activeBlocks=race.pursuit?.roadblocks??[];
+      const fresh=race!==lastRace || lastBlocks!==activeBlocks.length;
       lastRace=race;
+      lastBlocks=activeBlocks.length;
       if(fresh)settled=new WeakSet();
       for(const kind of ['cone','barrier']){
         const {meshes}=groups[kind], members=race.props.filter(p=>p.kind===kind);
         let changed=fresh;
         members.forEach((p,i)=>{
           if(!fresh && settled.has(p))return;
-          place(p);
+          if(p.roadblock&&!activeBlocks.includes(p.roadblock))matrix.makeScale(0,0,0);
+          else place(p);
           if(p.rest)settled.add(p);
           for(const mesh of meshes)mesh.setMatrixAt(i,matrix);
           changed=true;

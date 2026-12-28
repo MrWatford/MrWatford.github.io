@@ -10,6 +10,8 @@ import { finishRunoutInput, FULL_FIELD_SIZE, fullRivalInput, planRival, starting
 import { chargeSlipstream, clearSlipstream, SLIPSTREAM_DRAG, updateSlipstream } from './slipstream.mjs';
 import { rivalDifficultyName, rivalProfile } from './rival-profiles.mjs';
 import { stuntRivalStalled, stuntState } from './stunt-rivals.mjs';
+import { createPursuit, pursuitInput, pursuitTargetInput, PURSUIT_GRIDS, stepPursuit } from './pursuit.mjs';
+import { pursuitBarricades } from './pursuit-setpieces.mjs';
 
 export const TRANSMISSIONS = Object.freeze(['auto','manual']);
 const transmissionName = mode => TRANSMISSIONS.includes(mode) ? mode : 'auto';
@@ -116,13 +118,20 @@ export const GHOST_TIME = 1.5;
 export const SPOILER_LIMIT = .7;
 
 // roster lists each car's recipe id, player first; missing entries are the Vanta GT.
-export function buildRace(handling=DEFAULT_HANDLING, assists={}, transmission='auto', damage, roster=[], track=METROPOLITAN, weather=null, fieldSize, difficulty) {
+export function buildRace(handling=DEFAULT_HANDLING, assists={}, transmission='auto', damage, roster=[], track=METROPOLITAN, weather=null, fieldSize, difficulty, pursuitRole=null, pursuitEvent) {
   const name=handlingName(handling), chosen=assistSettings(name,assists), damageMode=damageName(damage,name);
-  const grid=startingGrid(track,fieldSize);
+  const pursuitGrid=Object.hasOwn(PURSUIT_GRIDS,pursuitRole)?PURSUIT_GRIDS[pursuitRole]:null;
+  const grid=pursuitGrid??startingGrid(track,fieldSize);
   const rivalDifficulty=grid.length===FULL_FIELD_SIZE?rivalDifficultyName(difficulty):null;
+  const props=buildProps(track.props);
+  if(pursuitGrid)for(const block of pursuitBarricades()){
+    const [prop]=buildProps([[block.kind,block.s,block.u]]);
+    props.push({...prop,id:props.length,roadblock:block.roadblock,crosswise:block.crosswise,yaw:Math.PI*.5});
+  }
   // Rivals always use Balanced, its damage level and the automatic, so the player's choices change only the player's car.
-  return {time:0,track,weather,rivalDifficulty,handling:name,assists:chosen,transmission:transmissionName(transmission),damage:damageMode,props:buildProps(track.props),
+  return {time:0,track,weather,rivalDifficulty,handling:name,assists:chosen,transmission:transmissionName(transmission),damage:damageMode,props,
     classification:rivalDifficulty?{deadline:null,completedAt:null}:null,
+    ...(pursuitGrid?{pursuit:createPursuit(pursuitRole,pursuitEvent)}:{}),
     ...(track.breakaway?{collapseAt:null}:{}),
     cars:grid.map(([s,u],id)=>({
     ...carSpec(recipeFor(roster[id])),
@@ -290,17 +299,18 @@ export function hurt(race, car, shares, closing) {
 // Cones and water barriers are knocked aside. Cones never damage the car; barriers can.
 function hitProps(race, car) {
   for(const p of race.props){
-    if(p.hit)continue;
+    if(p.hit||p.roadblock&&!race.pursuit?.roadblocks.includes(p.roadblock))continue;
     const kind=PROP_KINDS[p.kind], ds=courseGap(race.track,p.s-car.s), du=p.u-car.u;
     const {halfLength,halfWidth}=car.size;
-    if(Math.abs(ds)>=halfLength+kind.halfLength || Math.abs(du)>=halfWidth+kind.halfWidth)continue;
+    const long=p.crosswise?kind.halfWidth:kind.halfLength, wide=p.crosswise?kind.halfLength:kind.halfWidth;
+    if(Math.abs(ds)>=halfLength+long || Math.abs(du)>=halfWidth+wide)continue;
     if(car.y-race.track.height(car.s,car.u)>.7)continue;
     const forward=car.v*Math.cos(car.yaw), speed=Math.abs(forward), ahead=ds>=0?1:-1, away=du>=0?1:-1;
     Object.assign(p,{hit:true,rest:false,by:car.id,time:race.time,
       vs:forward*1.22+ahead*1.4, vu:car.side*.7+away*(1.1+speed*.09), vy:Math.min(6.5,.7+speed*kind.launch),
       spin:away*(1.8+speed*.21)});
     car.v*=1-kind.slow;
-    const glance=Math.min(1,Math.abs(du)/(halfWidth+kind.halfWidth))*.5;
+    const glance=Math.min(1,Math.abs(du)/(halfWidth+wide))*.5;
     if(kind.harm)hurt(race,car,{[ahead>0?'front':'rear']:1-glance,[away>0?'right':'left']:glance},speed*kind.harm);
     collisionCue(car,race.time,'prop',kind.harm?Math.max(.3,Math.min(.85,speed/34)):.16,away,ahead);
   }
@@ -586,7 +596,14 @@ function rival(car, cars, time, track, weather) {
 
 function rivalInput(car,race,weather) {
   const {cars,time,track}=race;
-  const drive=car.ai?fullRivalInput(car,cars,track,time):rival(car,cars,time,track,weather);
+  const pursuit=race.pursuit;
+  let drive;
+  if(pursuit){
+    const target=cars[pursuit.role==='police'?1:0];
+    if(car.finished!==null)drive=finishRunoutInput(car,track);
+    else if(car===target)drive=pursuitTargetInput(car,track,pursuit);
+    else drive=pursuitInput(car,target,track,pursuit);
+  }else drive=car.ai?fullRivalInput(car,cars,track,time):rival(car,cars,time,track,weather);
   // In the air rivals hold the wheel straight, level any roll, and dip the nose with the brake
   // if it rises above the landing path.
   if(car.air && car.airPlan){
@@ -599,7 +616,7 @@ function rivalInput(car,race,weather) {
 
 export function stepRace(race, player, dt=STEP) {
   const {classification}=race;
-  if(classification?.completedAt!=null)return;
+  if(classification?.completedAt!=null||race.pursuit?.outcome)return;
   if(classification?.deadline!=null)dt=Math.min(dt,classification.deadline-race.time);
   race.time+=dt;
   const [driver,...rivals]=race.cars, {track}=race;
@@ -670,6 +687,7 @@ export function stepRace(race, player, dt=STEP) {
     if(a.finished!==null || !a.previous)continue;
     timeCrossings(a,track,race.time,dt);
   }
+  if(race.pursuit)stepPursuit(race.pursuit,race.cars,race.time,dt,track);
   if(classification && driver.finished!==null){
     const window=Math.max(FINISH_WINDOW,20*(track.laps??1));
     classification.deadline??=driver.finished+window;

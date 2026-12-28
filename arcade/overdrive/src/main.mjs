@@ -41,6 +41,11 @@ import { makePrecipitation } from './precipitation.mjs';
 import { routeAmbience } from './route-audio.mjs';
 import { FULL_FIELD_SIZE, SHORT_FIELD_SIZE } from './rivals.mjs';
 import { SLIPSTREAM_CUE } from './slipstream.mjs';
+import { CAPTURE_RANGE, MOST_WANTED_EVENT, PURSUIT_EVENT, PURSUIT_LIMIT, PURSUIT_TARGET, PURSUIT_UNITS, WANTED_CLEAR_HEAT, WANTED_CLEAR_SECONDS } from './pursuit.mjs';
+import { pursuitSiren, ROADBLOCKS, upcomingRoadblock } from './pursuit-setpieces.mjs';
+import { buildPursuitScene } from './pursuit-scene.mjs';
+import { addPursuitResult, PURSUIT_RECORDS_KEY, pursuitRecordId, pursuitResult, readPursuitRecords, recordFor } from './pursuit-records.mjs';
+import { mountPatrolLights } from './patrol-lights.mjs';
 import { RIVAL_DIFFICULTIES, rivalProfile } from './rival-profiles.mjs';
 
 const $=id=>document.getElementById(id);
@@ -72,7 +77,12 @@ export async function initialize(showLoadError) {
   const selection=flags.get('rivals');
   const fixedRivals=selection&&selection!=='mixed'?selection.split(','):null;
   const stuntRace=track.solo && flags.get('event')==='stunt-race';
-  const fieldSize=track.solo?(stuntRace?FULL_FIELD_SIZE:1):
+  const event=flags.get('event');
+  const pursuitMode=!benchmark&&!base&&!circuit&&!reverse&&(event===PURSUIT_EVENT||event===MOST_WANTED_EVENT);
+  const wantedMode=pursuitMode&&event===MOST_WANTED_EVENT;
+  const policeMode=pursuitMode&&!wantedMode&&flags.get('role')==='police';
+  const pursuitRole=pursuitMode?(policeMode?'police':'racer'):null;
+  const fieldSize=pursuitMode?PURSUIT_UNITS.length+1:track.solo?(stuntRace?FULL_FIELD_SIZE:1):
     benchmark||fixedRivals?.length===SHORT_FIELD_SIZE-1?SHORT_FIELD_SIZE:FULL_FIELD_SIZE;
   const {course,height,finish}=track;
   const canyon=base===CANYON?await import('./canyon-world.mjs'):null;
@@ -110,7 +120,7 @@ export async function initialize(showLoadError) {
   const introDialog=$('intro');
   const confirmDialog=$('confirm-race'), menuControls=createMenuControls();
   let introduction=null;
-  let race=buildRace(handling,{},'auto',undefined,[],track,null,fieldSize,prefs.rivalDifficulty), mode=lightChoice(track,flags.get('lighting'),benchmark);
+  let race=buildRace(handling,{},'auto',undefined,[],track,null,fieldSize,prefs.rivalDifficulty,pursuitRole,event), mode=lightChoice(track,flags.get('lighting'),benchmark);
   let selectedWeather=weatherChoice(track,flags.get('weather'),benchmark), reflectionMode=mode+'/'+selectedWeather;
   let phase='setup', quality='High', reduced=systemReduced();
   let padState=null, padSeen=false, padName='', keyboardSteer=0, tilt={beta:null,listening:false}, lastCue={impact:null,landing:null};
@@ -122,9 +132,12 @@ export async function initialize(showLoadError) {
   // Regular grids use distinct garage cars. Dockside keeps the four-car comparison, with fixed cars in
   // diagnostics. Explicit three-rival review links keep their original fields and timing.
   const query=flags, pickCar=id=>Object.hasOwn(CAR_RECIPES,id)?id:DEFAULT_CAR;
+  let patrolCar=PURSUIT_UNITS.includes(query.get('patrol'))?query.get('patrol'):PURSUIT_UNITS[0];
   let raceSeed=Math.floor(Math.random()*1000);
   function rosterFor(){
     const player=query.has('car')?pickCar(query.get('car')):deviceCheck?DEFAULT_CAR:prefs.car;
+    if(policeMode)return [patrolCar,PURSUIT_TARGET,PURSUIT_UNITS.find(id=>id!==patrolCar)];
+    if(pursuitMode)return [player,...PURSUIT_UNITS];
     if(fieldSize===1)return [player];
     const count=fieldSize-1;
     const useFixedRivals=fixedRivals && (!stuntRace || fixedRivals.length===count);
@@ -134,13 +147,17 @@ export async function initialize(showLoadError) {
   }
   let roster=rosterFor();
   const paintFor=(id,i)=>{const p=recipeFor(id).paints;return p[i%p.length];};
-  const paintIndex=i=>i===0?deviceCheck?0:prefs.paint:i;
-  const cars=roster.map((id,i)=>{
-    const index=paintIndex(i);
-    const model=makeCar(recipeFor(id),paintFor(id,index),true,i===0);
+  const paintIndex=i=>i===0&&!deviceCheck&&!policeMode?prefs.paint:i;
+  const patrolSlot=i=>pursuitMode&&(policeMode?i!==1:i>0);
+  const patrolLights=Array(fieldSize).fill(null);
+  function makeGridCar(id,i,index){
+    const color=patrolSlot(i)?0x233f62:policeMode?0xe7562c:paintFor(id,index);
+    const model=makeCar(recipeFor(id),color,true,i===0);
     model.paintIndex=index;
+    patrolLights[i]=patrolSlot(i)?mountPatrolLights(model):null;
     return model;
-  });
+  }
+  const cars=roster.map((id,i)=>makeGridCar(id,i,paintIndex(i)));
   // The soft ground shadow is drawn for the Vanta GT's footprint and stretched to each car's.
   const shadows=cars.map(car=>{const shadow=contactShadow(),{halfWidth,halfLength}=car.recipe.size;shadow.scale.set(halfWidth/1.015,halfLength/2.2,1);return shadow;});
   for(let i=0;i<cars.length;i++)scene.add(cars[i].root,shadows[i]);
@@ -166,6 +183,7 @@ export async function initialize(showLoadError) {
     scenery.add(dockside,downtown);
   } else if(!nightWorld&&!coastWorld&&!mountainWorld&&!stuntWorld)world=makeWorld(scenery);
   scene.add(scenery);
+  const drawPursuit=pursuitMode?buildPursuitScene(scene,track):null;
   const roads=[], roadMaterials=new Set();
   scenery.traverse(mesh=>{
     if(!benchmark&&mesh.isMesh&&mesh.material.userData?.raceRoad){
@@ -227,8 +245,7 @@ export async function initialize(showLoadError) {
       if(old.paintIndex!==paintIndex){old.paint.color.setHex(paintFor(id,paintIndex));old.paintIndex=paintIndex;}
       return false;
     }
-    const model=makeCar(recipe,paintFor(id,paintIndex),true,i===0);
-    model.paintIndex=paintIndex;
+    const model=makeGridCar(id,i,paintIndex);
     fx.rebind(i,model);
     scene.remove(old.root);
     disposeCar(old);
@@ -248,11 +265,11 @@ export async function initialize(showLoadError) {
     snap=true;
     showGarage();
   }
-  const garageIds=carIds();
+  const garageIds=policeMode?PURSUIT_UNITS:carIds();
   function showGarage(){
     const recipe=cars[0].recipe, stats=carStats(recipe);
     $('car-name').textContent=recipe.name;
-    $('car-group').textContent=recipe.group;
+    $('car-group').textContent=policeMode?'Patrol':recipe.group;
     $('car-blurb').textContent=recipe.blurb;
     $('car-count').textContent=(garageIds.indexOf(recipe.id)+1)+' / '+garageIds.length;
     $('car-stats').replaceChildren(...Object.entries({Speed:stats.speed,Acceleration:stats.acceleration,Grip:stats.grip,Steering:stats.steering,Drift:stats.drift})
@@ -263,7 +280,8 @@ export async function initialize(showLoadError) {
         return [dt,dd];
       }));
     const chosen=cars[0].paintIndex;
-    $('car-paints').replaceChildren(...recipe.paints.map((color,i)=>{
+    $('car-paints').hidden=policeMode;
+    $('car-paints').replaceChildren(...(policeMode?[]:recipe.paints).map((color,i)=>{
       const b=document.createElement('button');
       b.type='button';b.className='paint';b.dataset.paint=String(i);
       b.tabIndex=i===chosen?0:-1;
@@ -274,13 +292,14 @@ export async function initialize(showLoadError) {
     }));
   }
   function chooseCar(step){
-    if(phase!=='setup'||deviceCheck||query.has('car'))return;
-    const at=garageIds.indexOf(prefs.car), id=garageIds[(at+step+garageIds.length)%garageIds.length];
-    settingsUpdate({car:id,paint:0});
+    if(phase!=='setup'||deviceCheck||!policeMode&&query.has('car'))return;
+    const at=garageIds.indexOf(policeMode?patrolCar:prefs.car), id=garageIds[(at+step+garageIds.length)%garageIds.length];
+    if(policeMode)patrolCar=id;
+    else settingsUpdate({car:id,paint:0});
     applyRoster();
   }
   function choosePaint(index){
-    if(phase!=='setup'||deviceCheck)return;
+    if(phase!=='setup'||deviceCheck||policeMode)return;
     const restoreFocus=$('car-paints').contains(document.activeElement);
     settingsUpdate({paint:index});
     applyRoster();
@@ -288,7 +307,7 @@ export async function initialize(showLoadError) {
   }
   function newRace() {
     return buildRace(handling,{steering:prefs.steeringAssist,traction:prefs.tractionAssist},prefs.transmission,prefs.damage,roster,track,
-      benchmark?null:selectedWeather,fieldSize,prefs.rivalDifficulty);
+      benchmark?null:selectedWeather,fieldSize,prefs.rivalDifficulty,pursuitRole,event);
   }
   function applyPrefs() {
     quality=prefs.quality;
@@ -359,6 +378,7 @@ export async function initialize(showLoadError) {
     const bar=$('controls');
     bar.replaceChildren();
     for(const [key,label] of items){
+      if(pursuitMode&&label==='REWIND')continue;
       const b=document.createElement('b');
       b.textContent=key.toUpperCase();
       bar.append(b,' '+label+' ');
@@ -367,7 +387,8 @@ export async function initialize(showLoadError) {
       k('brake').join(' or ')+' to brake',k('nitro').join(' or ')+' for nitro',k('drift').join(' or ')+' to drift',
       ...(fieldSize===FULL_FIELD_SIZE?['follow in a rival’s slipstream to build nitro']:[]),
       'in the air, '+first('throttle')+' lifts the nose, '+first('brake')+' dips it and steering rolls the car',
-      ...(prefs.transmission==='manual'?[k('shiftUp').join(' or ')+' and '+k('shiftDown').join(' or ')+' to shift up and down']:[]),k('camera').join(' or ')+' for camera',k('lookBack').join(' or ')+' to look back','hold '+k('rewind').join(' or ')+' to rewind',k('recover').join(' or ')+' to recover','Esc to pause'].join(' · ');
+      ...(prefs.transmission==='manual'?[k('shiftUp').join(' or ')+' and '+k('shiftDown').join(' or ')+' to shift up and down']:[]),k('camera').join(' or ')+' for camera',k('lookBack').join(' or ')+' to look back',
+      ...(pursuitMode?[]:['hold '+k('rewind').join(' or ')+' to rewind']),k('recover').join(' or ')+' to recover','Esc to pause'].join(' · ');
   }
   function listenTilt() {
     if(tilt.listening)return;
@@ -591,15 +612,70 @@ export async function initialize(showLoadError) {
     phase='paused';
     showStop(false);
   }
+  const recordId=pursuitRecordId(event,pursuitRole);
+  const points=new Intl.NumberFormat(undefined,{maximumFractionDigits:0});
+  let pursuitRecords={}, savedRecords=true;
+  function renderNumbers(list,rows){
+    list.replaceChildren(...rows.flatMap(([label,value])=>{
+      const name=document.createElement('dt'), number=document.createElement('dd');
+      name.textContent=label;
+      number.textContent=value;
+      return [name,number];
+    }));
+  }
+  function renderPursuitRecords(){
+    const row=recordFor(pursuitRecords,recordId);
+    $('pursuit-record-note').textContent=!savedRecords?'Records are available until you close this page.':
+      row.runs?'Saved on this browser for this event and role.':'Complete a pursuit to start your record.';
+    const list=$('pursuit-record-values');
+    list.hidden=row.runs===0;
+    if(row.runs)renderNumbers(list,[['Completed runs',row.runs],[policeMode?'Captures':'Escapes',row.wins],
+      ...(!policeMode?[['Intercepted',row.interceptions]]:[]),['Pursuit time',displayTime(row.totalTime/1000)],
+      ['Peak heat',row.peakHeat+' / 5'],['Best score',points.format(row.bestScore)],
+      [policeMode?'Fastest capture':'Fastest escape',row.bestWinTime?displayTime(row.bestWinTime/1000):'—']]);
+  }
+  function refreshPursuitRecords(){
+    try { pursuitRecords=readPursuitRecords(localStorage); }
+    catch { savedRecords=false; }
+    renderPursuitRecords();
+  }
+  function completePursuit(){
+    const target=race.cars[policeMode?1:0];
+    const result=pursuitResult(race.pursuit,target.finished??race.time);
+    const storeResult=()=>{
+      if(savedRecords){
+        try { pursuitRecords=readPursuitRecords(localStorage); }
+        catch { savedRecords=false; }
+      }
+      pursuitRecords=addPursuitResult(pursuitRecords,result);
+      if(savedRecords){
+        try { localStorage.setItem(PURSUIT_RECORDS_KEY,JSON.stringify(pursuitRecords)); }
+        catch { savedRecords=false; }
+      }
+      renderPursuitRecords();
+    };
+    if(navigator.locks&&savedRecords){
+      let started=false;
+      navigator.locks.request(PURSUIT_RECORDS_KEY,()=>{
+        started=true;
+        storeResult();
+      }).catch(()=>{if(!started)storeResult();});
+    }else storeResult();
+  }
   function showStop(finish) {
     clearInputs();
     if(deviceCheck && !finish)deviceCheck.invalidate('The check was paused or the tab lost visibility.');
-    $('stop-title').textContent=finish?(phase==='finishing'?'You finished':completeTitle):'Race paused';
+    const pursuitTitle={escaped:policeMode?'Target escaped':'Escape complete',captured:'Target captured',intercepted:'Intercepted',
+      'time-up':'Time expired','exit-locked':'Exit locked'};
+    $('stop-title').textContent=finish?(pursuitTitle[race.pursuit?.outcome]??(phase==='finishing'?'You finished':completeTitle)):'Race paused';
     $('device-results').hidden=!(finish && deviceCheck);
     $('touch-tools').hidden=finish||!!deviceCheck||!touchMode.matches;
     $('touch-recover').disabled=count>0;
+    $('touch-rewind').hidden=pursuitMode;
     $('touch-rewind').disabled=count>0||rewindsLeft(prefs.rewind,rewind.used)<=0;
     $('result').hidden=!finish;
+    const pursuitNumbers=$('pursuit-result');
+    pursuitNumbers.hidden=!finish||!pursuitMode;
     const fullResults=finish && !!race.classification;
     dialog.classList.toggle('full-results',fullResults);
     standings.hidden=finishStatus.hidden=!fullResults;
@@ -607,12 +683,14 @@ export async function initialize(showLoadError) {
     if(fullResults){
       standingsSignature='';
       updateStandings();
+    }
+    if(fullResults||finish&&pursuitMode){
       for(const item of hud)item.hidden=true;
       $('pause').hidden=true;
     }
     const sectorResults=$('sector-results'), player=race.cars[0];
     const times=circuit?player.lapTimes:player.splits;
-    sectorResults.hidden=!finish||!times.length;
+    sectorResults.hidden=!finish||!times.length||policeMode||wantedMode;
     sectorResults.setAttribute('aria-label',circuit?'Lap times':'Checkpoint times');
     if(!sectorResults.hidden)sectorResults.replaceChildren(...times.flatMap((time,i)=>{
       const name=document.createElement('dt'), value=document.createElement('dd');
@@ -634,6 +712,12 @@ export async function initialize(showLoadError) {
       $('device-normal').textContent=describe(deviceReport.samples.normal);
       $('device-boost').textContent=describe(deviceReport.samples.overdrive);
       $('result').textContent=deviceReport.interruption??quality+' · '+canvas.width+' × '+canvas.height+' internal pixels';
+    }else if(finish&&pursuitMode){
+      const pursuit=race.pursuit;
+      $('result').textContent=(policeMode?'Target '+recipeFor(race.cars[1].model).name+' · ':'')+
+        'Time '+displayTime((policeMode?race.cars[1]:player).finished??race.time)+' · Heat '+pursuit.heat+' / 5';
+      renderNumbers(pursuitNumbers,[['Score',points.format(pursuit.score)],['Roadblocks cleared',pursuit.clearedBlocks],
+        ...(wantedMode?[['Clear time banked',(Math.floor(pursuit.clearTime*10)/10).toFixed(1)+' / '+WANTED_CLEAR_SECONDS+' s']]:[])]);
     }else if(finish){
       const recoverySummary=track.solo?'   ·   '+player.recoveries+(player.recoveries===1?' recovery':' recoveries'):'';
       const hazard=track.belts?'machinery hit':track.breakaway?'creature hit':null;
@@ -743,7 +827,7 @@ export async function initialize(showLoadError) {
     resume();
   });
   $('touch-rewind').addEventListener('click',()=>{
-    if(phase!=='paused'||count>0||deviceCheck)return;
+    if(phase!=='paused'||count>0||deviceCheck||pursuitMode)return;
     if(rewind.jump(race,prefs.rewind,3)){roadworks.invalidate();accumulator=0;snap=true;resume();}
     else {deniedUntil=performance.now()+1400;resume();}
   });
@@ -998,26 +1082,45 @@ export async function initialize(showLoadError) {
   function drawMap(){
     mapCtx.clearRect(0,0,mw,mh);
     mapCtx.drawImage(mapBase,0,0);
+    if(pursuitMode)for(const block of ROADBLOCKS){
+      if(!race.pursuit.roadblocks.includes(block.id))continue;
+      const [x,,z]=track.worldPoint(block.s,-block.open*4.4);
+      const [px,py]=plot(block.s,mapX(x),z);
+      mapCtx.fillStyle='#ffcf7a';
+      mapCtx.fillRect(px-3,py-3,6,6);
+    }
     for(let i=race.cars.length-1;i>=0;i--){
       const car=race.cars[i];
       const [x,,z]=track.worldPoint(car.s,car.u);
       const [px,py]=plot(car.s,mapX(x),z);
       mapCtx.beginPath();
       mapCtx.arc(px,py,i===0?8:fieldSize===FULL_FIELD_SIZE?4:5,0,Math.PI*2);
-      mapCtx.fillStyle=i===0?'#ff693f':'#d7edf0';mapCtx.fill();
+      mapCtx.fillStyle=pursuitMode?(patrolSlot(i)?'#79afff':'#ff693f'):i===0?'#ff693f':'#d7edf0';mapCtx.fill();
     }
   }
   function renderHud(frameTime,weather) {
-    const c=race.cars[0], progress=clamp(c.s/finish,0,1)*100;
+    const c=race.cars[0], pursuit=race.pursuit;
+    const progress=(wantedMode?pursuit.clearTime/WANTED_CLEAR_SECONDS:policeMode?pursuit.pressure:clamp(c.s/finish,0,1))*100;
     const at=station(track,c.s);
     $('speed').textContent=String(Math.round(Math.abs(c.v)*SPEED[prefs.units].factor)).padStart(3,'0');
     $('gear').textContent=c.gear;
-    $('position').textContent=position(race);
-    $('time').textContent=displayTime(c.finished??race.time);
+    $('position').textContent=pursuit?.heat??position(race);
+    $('time').textContent=displayTime(pursuit?Math.max(0,PURSUIT_LIMIT-race.time):c.finished??race.time);
     $('progress').style.width=progress.toFixed(2)+'%';
-    const progressLabel=circuit?'LAP '+Math.min(c.lapTimes.length+1,track.laps)+' / '+track.laps:
+    const progressLabel=wantedMode?Math.floor(pursuit.clearTime)+' / '+WANTED_CLEAR_SECONDS+' S':
+      policeMode?Math.floor(progress/10)*10+'%':circuit?'LAP '+Math.min(c.lapTimes.length+1,track.laps)+' / '+track.laps:
       track.solo?'CP '+c.splits.length+' / '+track.gates.length:Math.floor(progress)+'%';
     if($('progress-copy').textContent!==progressLabel)$('progress-copy').textContent=progressLabel;
+    if(wantedMode){
+      const score=points.format(pursuit.score)+' PTS';
+      const exitOpen=pursuit.clearTime===WANTED_CLEAR_SECONDS;
+      const progressTitle=$('progress-title'), label=exitOpen?'EXIT OPEN':'CLEAR TIME';
+      if(progressTitle.textContent!==label){
+        progressTitle.textContent=label;
+        progressTitle.toggleAttribute('data-open',exitOpen);
+      }
+      if($('wanted-score').textContent!==score)$('wanted-score').textContent=score;
+    }
     let sector=track.sectors[0][1];
     for(const [from,name] of track.sectors)if(at>=from)sector=name;
     $('leg').textContent=sector.toUpperCase();
@@ -1039,13 +1142,28 @@ export async function initialize(showLoadError) {
       const condition=gapAhead?crossing:machine??(surface?.ice?'ICE · LOW GRIP':warning?`${WEATHER_LABELS[warning].toUpperCase()} AHEAD`
         :surface?.powder?'SNOW · LOW GRIP':surface?.spray?'WET · LOW GRIP':weather?.fog>.6?'FOG · LOW VISIBILITY':null);
       const cue=$('track-distance');
-      const courseState=c.inShortcut?'SHORTCUT':condition??(circuit
+      const capture=!policeMode&&pursuit?.pressure>0?'INTERCEPTION · '+Math.ceil(pursuit.pressure*10)*10+'%':null;
+      let pursuitCue=pursuit?(pursuit.contact?'PATROL CLOSE':'REACH CENTRAL TERMINAL'):null;
+      if(wantedMode){
+        pursuitCue=pursuit.clearTime===WANTED_CLEAR_SECONDS?'EXIT OPEN · CENTRAL TERMINAL':pursuit.heat<WANTED_CLEAR_HEAT?
+          'CLEAR TIME STARTS AT HEAT '+WANTED_CLEAR_HEAT:pursuit.outOfSight?'KEEP MOVING TO BANK CLEAR TIME':'BREAK CONTACT TO BANK CLEAR TIME';
+      }
+      if(policeMode){
+        const gap=race.cars[1].s-c.s;
+        pursuitCue=pursuit.matching?'HOLD PACE':pursuit.contact?'MATCH TARGET SPEED':
+          gap<CAPTURE_RANGE.near?'GET BEHIND TARGET':gap>CAPTURE_RANGE.far?'CLOSE ON TARGET':'LINE UP WITH TARGET';
+        if(pursuit.pressure>0)pursuitCue+=' · '+progressLabel;
+      }
+      const block=pursuit?upcomingRoadblock(pursuit,c.s):null;
+      const roadblock=block&&c.s<block.s?'ROADBLOCK · KEEP '+(block.open>0?'RIGHT':'LEFT'):null;
+      const spotlight=pursuit?.air?.tracked&&!pursuit.matching?(policeMode?'TARGET IN SEARCHLIGHT':'SEARCHLIGHT TRACKING'):null;
+      const courseState=c.inShortcut?'SHORTCUT':roadblock??capture??condition??spotlight??pursuitCue??(circuit
         ? c.lapTimes.length && race.time-c.lastLine<2 ? 'LAP '+displayTime(c.lapTimes.at(-1)) : (track.loop/1000).toFixed(2)+' KM / LAP'
         : split!==undefined && race.time-split<2
         ? 'SPLIT '+displayTime(split)
         : courseDistance);
       if(cue.textContent!==courseState)cue.textContent=courseState;
-      cue.toggleAttribute('data-caution',!!condition);
+      cue.toggleAttribute('data-caution',!!(roadblock??capture??condition??spotlight));
     }
     const slipstream=phase==='race'&&!rewind.active&&!c.stage && (c.wake?.strength??0)>=SLIPSTREAM_CUE;
     const nitroHud=$('nitro');
@@ -1126,7 +1244,7 @@ export async function initialize(showLoadError) {
       if(count<=0){phase='race';goUntil=frameTime+590;}
     }
     // Rewind: holding the control plays the race backwards; letting go carries on from there.
-    const wantRewind=phase==='race' && !deviceCheck && !!input.rewind && race.cars[0].finished===null;
+    const wantRewind=phase==='race' && !deviceCheck && !pursuitMode && !!input.rewind && race.cars[0].finished===null;
     if(wantRewind && !rewindHeld && !rewind.active){
       if(rewind.begin(race,prefs.rewind)){shifts.clear();accumulator=0;}
       else deniedUntil=frameTime+1400;
@@ -1145,16 +1263,17 @@ export async function initialize(showLoadError) {
     }else if(phase==='race'||phase==='finishing'&&!document.hidden&&!settingsDialog.open){
       accumulator+=dt;
       const recoveries=player.recoveries;
-      while(accumulator>=STEP && race.classification?.completedAt==null){
+      while(accumulator>=STEP && race.classification?.completedAt==null && !race.pursuit?.outcome){
         stepRace(race,stepInput(input));
-        if(player.finished===null)rewind.record(race);
+        if(!pursuitMode&&player.finished===null)rewind.record(race);
         accumulator-=STEP;
       }
       if(player.recoveries!==recoveries)snap=true;
       if(deviceCheck && wasRacing)deviceCheck.sample(race.cars[0],raw*1000);
-      if(phase==='race' && player.finished!==null){
+      if(phase==='race' && (pursuitMode?race.pursuit.outcome!==null:player.finished!==null)){
         phase=race.classification?.completedAt===null?'finishing':'result';
         snap=true;
+        if(race.pursuit?.outcome)completePursuit();
         showStop(true);
       }else if(phase==='finishing'){
         if(race.classification.completedAt!==null){
@@ -1204,15 +1323,19 @@ export async function initialize(showLoadError) {
       }
     }
     const skyTime=phase==='setup'?tick:phase==='count'?-count:race.time;
+    for(const lights of patrolLights)lights?.(skyTime,reduced);
+    drawPursuit?.(race.pursuit,race.time,reduced);
     const drops=precipitation?.(camera,cars[0].root.position,skyTime,weather,cover,quality,reduced,canvas.height,mode==='night')??0;
     if(phase!=='setup')renderHud(frameTime,weather);
     if(frameTime>toastUntil)$('camera-name').hidden=true;
     const countdown=phase==='count'?Math.max(1,Math.ceil(count)):phase==='race'&&frameTime<goUntil?0:null;
     const cabin=view==='cockpit'&&!lookBack&&!finishCamera;
+    const sirenCue=pursuitMode&&phase==='race'&&!document.hidden?pursuitSiren(race.cars,policeMode,race.pursuit.heat):null;
     audio.sync(player,sound&&(active||rolling)&&!rewind.active,rolling?player.throttle:active&&!rewind.active?input.throttle:0,
-      countdown,cabin,benchmark?null:routeAmbience(track,player.s,race.time,weather,cabin));
+      countdown,cabin,benchmark?null:routeAmbience(track,player.s,race.time,weather,cabin),sirenCue);
     if(!deviceCheck){
-      const cue=raceMusic(phase,track,fieldSize,phase==='finishing'||phase==='result'?position(race):0);
+      const place=phase==='finishing'||phase==='result'?(pursuitMode?(race.pursuit.outcome===(policeMode?'captured':'escaped')?1:fieldSize):position(race)):0;
+      const cue=raceMusic(phase,track,fieldSize,place);
       audio.music(cue,{hold:document.hidden||phase==='paused'||rewind.active||phase==='finishing'&&settingsDialog.open,
         duck:countdown!==null?.55:player.stage&&phase==='race'?.78:1});
     }
@@ -1241,7 +1364,10 @@ export async function initialize(showLoadError) {
       window.overdrive.state={track:track.id,stuntRace:!!stuntRace,direction:track.direction??'forward',layout:track.layout??'sprint',laps:track.laps??1,loop:track.loop??null,distance:track.distance,roadReflection,quality,handling,assists:race.assists,transmission:race.transmission,damage:race.damage,propsMoved,units:prefs.units,hudScale:prefs.hudScale,lookBack,camera:{view,shot,fov:camera.fov},rewind:{active:rewind.active,used:rewind.used,left:rewindsLeft(prefs.rewind,rewind.used),mode:prefs.rewind,available:rewind.available(race)},close:shot==='tracking',input:{...input},keys:[...inputs],pad:padName||null,mode,phase,post,smear,probes,contact:renderedContact,feedback:renderedFeedback,audio:audio.status(),cockpit:cockpit.status(),resolution:[canvas.width,canvas.height],css:[innerWidth,innerHeight],calls:renderer.info.render.calls,
         weather:weather?{...weather,choice:selectedWeather,cover,drops,visibility:scene.fog.density,surface:weatherSurface(track,player.s,weather)}:null,
         triangles:renderer.info.render.triangles,time:race.time,rivalDifficulty:race.rivalDifficulty,
-        classification:race.classification?{...race.classification}:null,bridge:track.breakaway?{collapseAt:race.collapseAt,broken:bridgeBroken(race.time,race.collapseAt)}:null,
+        classification:race.classification?{...race.classification}:null,
+        pursuit:race.pursuit?{...race.pursuit,roadblocks:[...race.pursuit.roadblocks],air:race.pursuit.air?{...race.pursuit.air}:null}:null,
+        roadblockHits:pursuitMode?race.props.filter(prop=>prop.roadblock&&prop.by===0).length:0,
+        bridge:track.breakaway?{collapseAt:race.collapseAt,broken:bridgeBroken(race.time,race.collapseAt)}:null,
         cars:race.cars.map(({id,model,v,s,u,side,yaw,stage,y,air,gear,rpm,limiter,charge,finished,splits,lapTimes,inShortcut,shortcuts,impact,ghost,airPitch,airRoll,crash,landingGrade,landings,wrongWay,recoveries,respawn,falls,barrierHits,wake,ai,damage:{front,rear,left,right,hits,spoilerLost,mech}})=>
           ({model,v,s,u,side,yaw,stage,y,air,gear,rpm,limiter,charge,finished,splits:[...splits],lapTimes:[...lapTimes],inShortcut,shortcuts:shortcuts.map(item=>({...item})),impact,ghost,airPitch,airRoll,crash,landingGrade,landings:{...landings},wrongWay,recoveries,respawn,falls,barrierHits,
             wake:wake?{leader:wake.leader,strength:wake.strength,earned:wake.earned}:null,
@@ -1276,15 +1402,34 @@ export async function initialize(showLoadError) {
 
   $('title-line').textContent=track.title[0];
   $('title-name').textContent=track.title[1];
-  $('setup-course').textContent=stuntRace?'STUNT RACE':track.subtitle.toUpperCase();
-  $('setup-copy').textContent=track.description;
+  $('setup-course').textContent=wantedMode?'MOST WANTED':pursuitMode?'HOT PURSUIT':stuntRace?'STUNT RACE':track.subtitle.toUpperCase();
+  $('setup-copy').textContent=policeMode?`Catch the orange Vanta GT before Central Terminal. Stay ${CAPTURE_RANGE.near}–${CAPTURE_RANGE.far} m behind and match its speed until the capture meter fills. You have two minutes. Rewind is disabled.`:
+    wantedMode?`Heat rises with time and distance. From Heat ${WANTED_CLEAR_HEAT}, bank ${WANTED_CLEAR_SECONDS} seconds of driving clear of patrols and the searchlight to unlock the exit. Reach Central Terminal within two minutes. Moving time, heat, cleared roadblocks and escape earn points.`:
+    pursuitMode?'Reach Central Terminal in two minutes. If a patrol car closes in while you are moving slowly, break contact before the interception meter fills. Rewind is disabled in this event.':track.description;
   const courseDistance=circuit?(track.loop/1000).toFixed(2)+' KM / LAP':
     (stuntRace?'STUNT RACE':track.solo?'STUNT RUN':'SPRINT')+' / '+(track.distance/1000).toFixed(2)+' KM';
   $('track-distance').textContent=courseDistance;
   $('places').hidden=fieldSize===1;
-  $('field-size').textContent='/ '+fieldSize;
+  $('field-size').textContent='/ '+(pursuitMode?5:fieldSize);
+  if(pursuitMode){
+    $('drive').setAttribute('data-pursuit','');
+    $('position-label').textContent='HEAT';
+    $('clock-label').textContent='TIME LEFT';
+    $('setup-label').textContent=wantedMode?'RACER SURVIVAL':policeMode?'POLICE INTERCEPT':'RACER ESCAPE';
+    $('pursuit-records').hidden=false;
+    refreshPursuitRecords();
+    window.addEventListener('storage',change=>{
+      if(savedRecords&&(change.key===PURSUIT_RECORDS_KEY||change.key===null))refreshPursuitRecords();
+    });
+  }
   if(track.solo)$('setup-label').textContent='STUNT SETUP';
   for(const label of document.querySelectorAll('[data-track-name]'))label.textContent=track.name.toUpperCase();
+  if(policeMode)$('progress-title').textContent='CAPTURE';
+  if(wantedMode){
+    $('drive').setAttribute('data-most-wanted','');
+    $('wanted-score').hidden=false;
+    $('progress-title').textContent='CLEAR TIME';
+  }
   for(const link of document.querySelectorAll('[data-track]')) {
     const url=new URL(location.href);
     url.searchParams.delete('direction');
@@ -1292,14 +1437,30 @@ export async function initialize(showLoadError) {
     url.searchParams.delete('laps');
     url.searchParams.delete('weather');
     url.searchParams.delete('lighting');
-    if(!standaloneTracks.get(link.dataset.track)?.solo)url.searchParams.delete('event');
+    if(pursuitMode||!standaloneTracks.get(link.dataset.track)?.solo)url.searchParams.delete('event');
+    url.searchParams.delete('role');
+    url.searchParams.delete('patrol');
     if(link.dataset.track===METROPOLITAN.id)url.searchParams.delete('track');
     else url.searchParams.set('track',link.dataset.track);
     link.href=url;
     if(link.dataset.track===track.id)link.setAttribute('aria-current','page');
   }
   $('layout-picker').hidden=track.id!==METROPOLITAN.id||!!deviceCheck;
-  $('route-picker').hidden=benchmark||!!track.solo;
+  $('pursuit-role-picker').hidden=!pursuitMode||wantedMode;
+  for(const link of document.querySelectorAll('[data-pursuit-role]')){
+    const role=link.dataset.pursuitRole, url=new URL(location.href);
+    url.searchParams.delete('patrol');
+    if(role==='police')url.searchParams.set('role',role);
+    else url.searchParams.delete('role');
+    link.href=url;
+    link.addEventListener('click',()=>{
+      url.searchParams.set('weather',selectedWeather);
+      url.searchParams.set('lighting',mode);
+      link.href=url;
+    });
+    if(role===pursuitRole)link.setAttribute('aria-current','page');
+  }
+  $('route-picker').hidden=benchmark||!!track.solo||pursuitMode;
   $('stunt-event-picker').hidden=!track.solo;
   for(const link of document.querySelectorAll('[data-stunt-event]')){
     const url=new URL(location.href), event=link.dataset.stuntEvent;
@@ -1322,10 +1483,17 @@ export async function initialize(showLoadError) {
     url.searchParams.delete('direction');
     url.searchParams.delete('layout');
     url.searchParams.delete('laps');
+    url.searchParams.delete('event');
+    if(layout!=='pursuit'||!policeMode){
+      url.searchParams.delete('role');
+      url.searchParams.delete('patrol');
+    }
     if(layout==='circuit')url.searchParams.set('layout','circuit');
     if(layout==='dockside')url.searchParams.set('track','dockside-sprint');
+    if(layout==='pursuit')url.searchParams.set('event',PURSUIT_EVENT);
+    if(layout==='most-wanted')url.searchParams.set('event',MOST_WANTED_EVENT);
     link.href=url;
-    if(layout===(benchmark?'dockside':circuit?'circuit':'sprint'))link.setAttribute('aria-current','page');
+    if(layout===(wantedMode?'most-wanted':pursuitMode?'pursuit':benchmark?'dockside':circuit?'circuit':'sprint'))link.setAttribute('aria-current','page');
   }
   for(const link of $('route-picker').querySelectorAll('[data-route]')) {
     const direction=link.dataset.route, url=new URL(location.href);
@@ -1379,14 +1547,15 @@ export async function initialize(showLoadError) {
     choosePaint(event.key==='Home'?0:event.key==='End'?options.length-1:(current+delta+options.length)%options.length);
   });
   $('garage').hidden=!!deviceCheck;
-  for(const id of ['car-prev','car-next'])$(id).disabled=query.has('car');
+  for(const id of ['car-prev','car-next'])$(id).disabled=!policeMode&&query.has('car');
   applyRoster();
   resize();
   updateWeather(selectedWeather);
   updateLight(mode);
   drawCars(1);
   loop(performance.now());
-  $('start').textContent=deviceCheck?'Run device check':stuntRace?'Start stunt race':track.solo?'Start stunt run':circuit?'Start race':'Start sprint';
+  $('start').textContent=deviceCheck?'Run device check':wantedMode?'Start Most Wanted':policeMode?'Start intercept':pursuitMode?'Start pursuit':
+    stuntRace?'Start stunt race':track.solo?'Start stunt run':circuit?'Start race':'Start sprint';
   $('start').disabled=false;
   $('watch-intro').hidden=!!deviceCheck;
   const arcadeLink=document.querySelector('.arcade-link');

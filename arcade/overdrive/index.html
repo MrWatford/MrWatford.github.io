@@ -18,9 +18,9 @@
         <div>OVERDRIVE<span>NO LIMITS</span></div>
       </div>
       <div class="race-hud" hidden>
-        <div class="places" id="places"><span>POSITION</span><strong id="position"></strong><small id="field-size"></small></div>
-        <div class="distance"><div><span data-track-name>METROPOLITAN RUSH</span><b id="progress-copy">0%</b></div><div class="progress"><em id="progress"></em></div></div>
-        <div class="clock"><span>RACE TIME</span><strong id="time">00:00.00</strong></div>
+        <div class="places" id="places"><span id="position-label">POSITION</span><strong id="position"></strong><small id="field-size"></small></div>
+        <div class="distance"><div><span id="progress-title" data-track-name>METROPOLITAN RUSH</span><b id="progress-copy">0%</b></div><div class="progress"><em id="progress"></em></div><span id="wanted-score" hidden></span></div>
+        <div class="clock"><span id="clock-label">RACE TIME</span><strong id="time">00:00.00</strong></div>
       </div>
       <button class="pause" id="pause" type="button" aria-label="Pause race" hidden><span aria-hidden="true">Ⅱ</span></button>
     </header>
@@ -55,6 +55,12 @@
             <a href="./" data-layout="sprint">City sprint</a>
             <a href="?layout=circuit" data-layout="circuit">Industrial Circuit</a>
             <a href="?track=dockside-sprint" data-layout="dockside" data-route="dockside">Dockside Sprint</a>
+            <a href="?event=hot-pursuit" data-layout="pursuit">Hot Pursuit</a>
+            <a href="?event=most-wanted" data-layout="most-wanted">Most Wanted</a>
+          </nav>
+          <nav class="track-picker route-picker" id="pursuit-role-picker" aria-label="Hot Pursuit role" hidden>
+            <a href="?event=hot-pursuit" data-pursuit-role="racer">Racer Escape</a>
+            <a href="?event=hot-pursuit&amp;role=police" data-pursuit-role="police">Police Intercept</a>
           </nav>
           <nav class="track-picker route-picker" id="route-picker" aria-label="Race direction" hidden>
             <a href="./" data-route="forward">Forward</a>
@@ -65,6 +71,11 @@
             <a href="./" data-stunt-event="solo">Solo run</a>
             <a href="./" data-stunt-event="stunt-race">Stunt race</a>
           </nav>
+          <details class="settings" id="pursuit-records" hidden>
+            <summary>Local pursuit records</summary>
+            <p class="keys" id="pursuit-record-note"></p>
+            <dl class="pursuit-numbers" id="pursuit-record-values"></dl>
+          </details>
           <div class="choice-row" id="lighting-picker" role="group" aria-label="Lighting">
             <button type="button" data-light="sunset" aria-pressed="true">Golden hour</button>
             <button type="button" data-light="daylight" aria-pressed="false">Daylight</button>
@@ -150,6 +161,7 @@
       <div class="eyebrow"><span></span><b data-track-name>METROPOLITAN RUSH</b></div>
       <h2 id="stop-title">Race paused</h2>
       <p id="result" hidden></p>
+      <dl class="pursuit-numbers" id="pursuit-result" aria-label="Pursuit statistics" hidden></dl>
       <p id="finish-status" hidden><span id="finish-count" role="status"></span><span id="finish-window"></span></p>
       <details id="finish-standings" hidden>
         <summary id="standings-heading">Standings</summary>

@@ -195,6 +195,8 @@ button:disabled {
   font-weight:800;
 }
 
+[data-pursuit] #position { color:#ffac77; }
+
 .clock {
   min-width:100px;
 }
@@ -419,7 +421,7 @@ h1 em {
   font-size:.70rem;
 }
 
-#sector-results {
+#sector-results,.pursuit-numbers {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: .43rem 1rem;
@@ -429,10 +431,15 @@ h1 em {
   font-variant-numeric: tabular-nums;
 }
 
-#sector-results dd {
+#sector-results dd,.pursuit-numbers dd {
   margin: 0;
   color: #fff;
 }
+
+#pursuit-records { margin:0 0 .9rem; }
+#pursuit-records .pursuit-numbers { margin:.58rem 0 .18rem; }
+#wanted-score { margin-top:.42rem; color:#ffd4b9; font-variant-numeric:tabular-nums; }
+.mast #progress-title[data-open] { color:#d9ffbb; }
 
 #finish-standings {
   margin:0 0 .85rem;
@@ -902,6 +909,10 @@ h2 {
 @media (max-width:530px) {
   .mast .distance {
     display:none;
+  }
+  [data-most-wanted] .mast .distance {
+    display:block;
+    width:76px;
   }
   .mast .race-hud {
     gap:13px;
