@@ -1,0 +1,11 @@
+// Quiet sounds made in the browser (no audio files). Off until the student turns sound on.
+export class Sound {
+  constructor() { this.on = false; }
+  ctx() { if (!this.c) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; const c = this.c = new A(); this.out = c.createGain(); this.out.gain.value = 0.5; this.out.connect(c.destination); const b = c.createBuffer(1, c.sampleRate * 4, c.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { l = l * 0.97 + (Math.random() * 2 - 1) * 0.03; d[i] = l * 5; } this.noise = b; } if (this.c.state === 'suspended') this.c.resume(); return this.c; }
+  loop(freq, q, vol) { const c = this.c, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.loop = true; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol; s.connect(f); f.connect(g); g.connect(this.out); s.start(); return g; }
+  set(on) { this.on = on; if (!on) { this.out && (this.out.gain.value = 0); return; } if (!this.ctx()) return; this.out.gain.value = 0.5; if (!this.wind) { this.wind = this.loop(320, 0.7, 0.22); this.motor = this.loop(118, 9, 0); const o = this.c.createOscillator(), g = this.c.createGain(); o.frequency.value = 0.09; g.gain.value = 0.12; o.connect(g); g.connect(this.wind.gain); o.start(); } }
+  room(inside) { if (this.wind) this.wind.gain.setTargetAtTime(inside ? 0.06 : 0.22, this.c.currentTime, 0.5); }
+  slew(v) { if (this.motor) this.motor.gain.setTargetAtTime(v ? 0.9 : 0, this.c.currentTime, 0.12); }
+  tone(list) { if (!this.on || !this.ctx()) return; const c = this.c; list.forEach(([f, at, len, v = 0.14]) => { const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at; o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g); g.connect(this.out); o.start(t); o.stop(t + len + 0.05); }); }
+  tick() { this.tone([[880, 0, 0.12]]); } good() { this.tone([[523, 0, 0.2], [659, 0.1, 0.2], [784, 0.2, 0.4]]); } stamp() { this.tone([[392, 0, 0.25], [523, 0.12, 0.25], [659, 0.24, 0.3], [1046, 0.38, 0.7]]); }
+}
