@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Observatory | Mr. Watford</title>
+  <meta name="description" content="Explore the real night sky over Mobile and other places, aim a big telescope at the Moon and Saturn, connect the stars of Orion, and see why the Moon has phases.">
+  <link rel="icon" href="../../../images/mr-watford/face.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css?v=df1">
+  <link rel="stylesheet" href="css/observatory.css?v=1">
+</head>
+<body class="ob-body">
+<a class="skip-link" href="#ob-stage">Skip to the sky</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../../index.html">
+      <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+      <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../../index.html">Home</a></li>
+        <li><a href="../../../typing/index.html">Typing</a></li>
+        <li><a href="../../index.html" aria-current="page">Science</a></li>
+        <li><a href="../../../math/index.html">Pre-Algebra</a></li>
+        <li><a href="../../../arcade/index.html">Arcade</a></li>
+        <li><a href="../../../ai-helper.html">AI Helper</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <h1 class="ob-sr">The Observatory</h1>
+  <section class="ob-stage" id="ob-stage" tabindex="-1" aria-label="Observatory">
+    <canvas id="ob-canvas" tabindex="0" role="application" aria-label="Night sky view. Drag or use the arrow keys to look around. Plus and minus zoom."></canvas>
+    <svg class="ob-lines" id="ob-lines" aria-hidden="true"></svg>
+    <div class="ob-labels" id="ob-labels"></div>
+    <div class="ob-ui" id="ob-ui" hidden></div>
+    <div class="ob-loader" id="ob-loader" role="status">
+      <svg viewBox="0 0 80 60" aria-hidden="true"><path d="M12 50V36a28 28 0 0 1 56 0v14z M6 50h68" fill="none" stroke="currentColor" stroke-width="2"/><path d="M36 9l22 26" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+      <strong>Opening the dome</strong><div class="ob-bar" aria-hidden="true"><i></i></div><p>Starting…</p>
+      <noscript><p>The Observatory needs JavaScript. <a href="../space.html">Back to Space &amp; Planetarium</a></p></noscript>
+    </div>
+  </section>
+
+  <section class="ob-study" id="study" aria-labelledby="study-h">
+    <div class="container">
+      <h2 id="study-h">Study notes</h2>
+      <div class="ob-cols">
+        <div>
+          <h3>Words to know</h3>
+          <dl class="ob-gloss">
+            <dt>Constellation</dt><dd>One of 88 named areas of the sky. People also use the word for the star pattern in it.</dd>
+            <dt>Horizon</dt><dd>The line where the sky seems to meet the ground.</dd>
+            <dt>Altitude</dt><dd>How high something is in the sky: 0° at the horizon, 90° straight up.</dd>
+            <dt>Magnitude</dt><dd>A number for how bright something looks. Smaller numbers are brighter.</dd>
+            <dt>Phase</dt><dd>How much of the Moon’s sunlit side we can see.</dd>
+            <dt>Focus</dt><dd>Moving the eyepiece until the picture is sharp.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Check yourself</h3>
+          <details><summary>Why do stars seem to move across the sky at night?</summary><p>Earth is turning. The stars seem to rise in the east and set in the west because we are the ones moving.</p></details>
+          <details><summary>Does more zoom always show more detail?</summary><p>No. Past a certain point the picture only gets bigger and blurrier. The air above us and the size of the lens set the limit.</p></details>
+          <details><summary>Is a Moon phase the same as an eclipse?</summary><p>No. Phases happen because we see different amounts of the Moon’s sunlit side. In a lunar eclipse, the full Moon passes through Earth’s shadow.</p></details>
+          <details><summary>Why can’t people in Sydney see the North Star?</summary><p>It is almost straight above Earth’s North Pole. From south of the equator, the ground is in the way.</p></details>
+          <p class="ob-safe"><strong>Safety:</strong> Never look at the Sun through a telescope or binoculars. It can blind you in an instant.</p>
+        </div>
+        <div>
+          <h3>Think about it</h3>
+          <blockquote class="ob-verse"><p>The heavens declare the glory of God; and the firmament sheweth his handywork.</p><cite>Psalm 19:1, KJV</cite></blockquote>
+          <p>What did you see tonight that shows order in the sky? This part is for thinking and talking. The star positions and measurements above come from astronomy records.</p>
+          <p class="ob-links"><a href="../space.html">Space &amp; Planetarium</a><a href="../../solar-system.html">Interactive Solar System</a><a href="../../../history/time-machine/apollo-11.html">Apollo 11 in the Time Machine</a><a href="../../../history/passport/index.html">My Explorer Passport</a></p>
+        </div>
+      </div>
+      <details class="ob-sources"><summary>Sources, credits, and what is simplified</summary>
+        <ul>
+          <li><b>Sun, Moon, and planets:</b> positions from <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> by Don Cross (MIT License). Checked against <a href="https://ssd.jpl.nasa.gov/horizons/">NASA/JPL Horizons</a> on December 28, 2026.</li>
+          <li><b>Stars and constellation lines:</b> 5,044 stars to magnitude 6 (epoch J2000) from the XHIP and Hipparcos catalogs, as packaged by <a href="https://github.com/ofrohn/d3-celestial">d3-celestial</a>, © 2015 Olaf Frohn (BSD 3-Clause License). The lines are a common way to draw each pattern. The official part of a constellation is its area of sky.</li>
+          <li><b>Milky Way:</b> <a href="https://svs.gsfc.nasa.gov/4851/">Deep Star Maps 2020</a>, NASA’s Goddard Space Flight Center Scientific Visualization Studio, with Gaia data from ESA. Made brighter than your eyes would see it.</li>
+          <li><b>Moon:</b> <a href="https://svs.gsfc.nasa.gov/4720/">CGI Moon Kit</a>, NASA’s Goddard Space Flight Center Scientific Visualization Studio, from Lunar Reconnaissance Orbiter photos and height measurements.</li>
+          <li><b>Earth in the Moon Lab:</b> NASA Blue Marble and Black Marble.</li>
+          <li><b>Rock, stone, wood, fir, and snow surfaces:</b> <a href="https://polyhaven.com/">Poly Haven</a> (CC0).</li>
+          <li><b>Drawn by hand in code:</b> the mountaintop, the building, the telescope, and the cloud bands on Jupiter and Saturn. The mountaintop is an imagined place and stays the same when you change cities.</li>
+          <li><b>Simplified:</b> bending of light by the air is left out, so things near the horizon can be off by up to about half a degree. City lights, moonlight, and telescope blur are classroom models, not measurements.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="../../../index.html"><span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span><span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span></a>
+      <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+    </div>
+    <nav aria-label="Footer"><h2>Explore</h2><ul>
+      <li><a href="../../../typing/index.html">Typing Games</a></li><li><a href="../../index.html">Science Experiments</a></li><li><a href="../../../math/index.html">Pre-Algebra Help</a></li><li><a href="../../../arcade/index.html">Arcade</a></li><li><a href="../../../ai-helper.html">AI Study Helper</a></li>
+    </ul></nav>
+    <div><h2>Good to know</h2><p>No logins or accounts, and no student information collected. Questions typed into the AI Study Helper are sent to an AI service to answer them. Playing Blockhaven together or Turbo League online sends game moves through a server to the other players, and nothing is saved.</p></div>
+  </div>
+  <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+</footer>
+<script src="vendor/astronomy.browser.min.js"></script>
+<script src="../../../js/explorer/passport-core.js?v=3"></script>
+<script src="../../../js/explorer/registry.js?v=4"></script>
+<script src="awards.js?v=1"></script>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
