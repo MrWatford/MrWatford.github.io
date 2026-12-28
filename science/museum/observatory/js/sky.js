@@ -2,6 +2,7 @@
 // that turns with the real rotation for the chosen place and time. The telescope looks at this same sky.
 import * as THREE from '../../../../history/world-explorer/lib/three.module.min.js';
 import * as S from './astro.js';
+import { FAR, paint, faintGain } from './targets.js';
 
 export const R = 60000; // sphere radius (m); only directions matter
 const tex = (loader, url, srgb) => new Promise((ok) => loader.load(url, (t) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; ok(t); }, undefined, () => ok(null)));
@@ -23,9 +24,9 @@ void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vec3 d = normalize(w.xy
   float s = 1.5 + 0.75 * pow(max(6.4 - mag, 0.0), 1.12) * 0.62; 
   vS = clamp((2.2 - mag) / 3.4, 0.0, 1.0); gl_PointSize = (s + vS * 7.0) * uPx; vC = tint;
   vB = b * tw * (0.42 + 0.34 * max(0.0, 5.2 - mag)) * uGain; }`;
-const STAR_F = `varying vec3 vC; varying float vB; varying float vS; void main(){ vec2 q = gl_PointCoord * 2.0 - 1.0; float r = length(q); if (r > 1.0) discard;
+const STAR_F = `uniform float uDeep; varying vec3 vC; varying float vB; varying float vS; void main(){ vec2 q = gl_PointCoord * 2.0 - 1.0; float r = length(q); if (r > 1.0) discard;
   float core = exp(-r * r * mix(4.5, 34.0, vS)); float halo = vS * 0.10 * pow(1.0 - r, 2.4); float spike = 0.0;
-  vec3 c = mix(vC, vec3(1.0), core * 0.55); gl_FragColor = vec4(c * vB * (core + halo + spike), 1.0); }`;
+  vec3 c = mix(mix(vC, vC * vC * vC, uDeep), vec3(1.0), core * 0.55 * (1.0 - uDeep)); gl_FragColor = vec4(c * vB * (core + halo + spike), 1.0); }`;
 
 /** Ball material for the Moon: photo colour + real slopes, lit from the true Sun direction. */
 const BALL_V = `varying vec2 vUv; varying vec3 vN; varying vec3 vE; varying vec3 vNo; varying vec3 vW; void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal);
@@ -54,6 +55,13 @@ export function bandedMaterial(kind) {
       ${kind === 'Saturn' ? `// thin shadow of the rings on the globe
         vec3 p = (vW - uC) / uRad; float d = dot(uSun, uPole); if (abs(d) > 1e-3) { float t = -dot(p, uPole) / d; if (t > 0.0) { float r = length(p + uSun * t); l *= 1.0 - 0.6 * smoothstep(1.24,1.5,r) * (1.0 - smoothstep(2.2,2.27,r)); } }` : ''}
       gl_FragColor = vec4(c * l * limb * uGain, 1.0); }` });
+}
+/** Drawn Mars: orange dust, a few soft dark areas, a pale cap at the north pole. */
+function marsMaterial() {
+  return new THREE.ShaderMaterial({ vertexShader: BALL_V, uniforms: { uSun: { value: new THREE.Vector3(1, 0, 0) }, uGain: { value: 1 } },
+    fragmentShader: `varying vec2 vUv; varying vec3 vN; uniform vec3 uSun; uniform float uGain; ${NOISE}
+    void main(){ float lat = (vUv.y - 0.5) * 180.0, w = fb(vec2(sin(vUv.x * 6.2832) * 2.4 + 5.0, cos(vUv.x * 6.2832) * 2.4 + lat * 0.05)); vec3 c = mix(vec3(0.60,0.20,0.065), vec3(0.20,0.075,0.04), smoothstep(0.50, 0.64, w + 0.10 * exp(-pow((lat + 22.0) / 20.0, 2.0)))); c = mix(c, vec3(0.75,0.72,0.68), smoothstep(66.0, 74.0, lat + (w - 0.5) * 12.0));
+      gl_FragColor = vec4(c * max(dot(normalize(vN), uSun), 0.0) * uGain, 1.0); }` });
 }
 function ringMaterial() {
   return new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, uniforms: { uSun: { value: new THREE.Vector3(1, 0, 0) }, uGain: { value: 1 }, uC: { value: new THREE.Vector3() }, uRad: { value: 1 } },
@@ -87,7 +95,7 @@ export class Sky3D {
     const n = data.stars.length, pos = new Float32Array(n * 3), mag = new Float32Array(n), tint = new Float32Array(n * 3), seed = new Float32Array(n);
     data.stars.forEach((s, i) => { const v = this.vec.get(s[0]); pos.set(v.map(q => q * R), i * 3); mag[i] = s[3]; tint.set(starColor(s[4]), i * 3); seed[i] = (i * 0.618034) % 1; });
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('mag', new THREE.BufferAttribute(mag, 1)); g.setAttribute('tint', new THREE.BufferAttribute(tint, 3)); g.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
-    this.starMat = new THREE.ShaderMaterial({ vertexShader: STAR_V, fragmentShader: STAR_F, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, transparent: true, uniforms: { uLim: { value: 6 }, uPx: { value: 1 }, uTime: { value: 0 }, uTwinkle: { value: 1 }, uGain: { value: 1 } } });
+    this.starMat = new THREE.ShaderMaterial({ vertexShader: STAR_V, fragmentShader: STAR_F, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: true, transparent: true, uniforms: { uLim: { value: 6 }, uPx: { value: 1 }, uTime: { value: 0 }, uTwinkle: { value: 1 }, uGain: { value: 1 }, uDeep: { value: 0 } } });
     this.stars = new THREE.Points(g, this.starMat); this.stars.frustumCulled = false; this.stars.renderOrder = -7; this.eq.add(this.stars);
     // planets as points
     const pg = new THREE.BufferGeometry(); const m = S.PLANETS.length; pg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(m * 3), 3)); pg.setAttribute('mag', new THREE.BufferAttribute(new Float32Array(m), 1)); pg.setAttribute('seed', new THREE.BufferAttribute(new Float32Array(m), 1));
@@ -113,9 +121,13 @@ export class Sky3D {
     this.balls = {}; const ball = (name, mat, seg) => { const b = new THREE.Mesh(new THREE.SphereGeometry(1, seg, seg / 2), mat); b.matrixAutoUpdate = false; b.frustumCulled = false; b.renderOrder = -5; b.visible = false; this.eq.add(b); this.balls[name] = b; return b; };
     this.moonMat = moonMaterial(); Object.assign(this.moonMat, { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }); ball('Moon', this.moonMat, 96); ball('Jupiter', bandedMaterial('Jupiter'), 64); ball('Saturn', bandedMaterial('Saturn'), 64);
     const mk = (c) => new THREE.ShaderMaterial({ vertexShader: BALL_V, uniforms: { uSun: { value: new THREE.Vector3(1, 0, 0) }, uGain: { value: 1 }, c: { value: new THREE.Color(c) } }, fragmentShader: `varying vec3 vN; uniform vec3 uSun; uniform float uGain; uniform vec3 c; void main(){ gl_FragColor = vec4(c * max(dot(normalize(vN), uSun), 0.0) * uGain, 1.0); }` });
-    ball('Venus', mk(0xfff4d8), 48); ball('Mars', mk(0xd9764a), 48);
+    ball('Venus', mk(0xfff4d8), 48); ball('Mars', marsMaterial(), 48);
     this.ring = new THREE.Mesh(new THREE.RingGeometry(1.2, 2.3, 160, 1), ringMaterial()); this.ring.matrixAutoUpdate = false; this.ring.frustumCulled = false; this.ring.renderOrder = -4; this.eq.add(this.ring);
     const jg = new THREE.BufferGeometry(); jg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3)); this.jm = new THREE.Points(jg, new THREE.PointsMaterial({ color: 0xffffff, size: 3, sizeAttenuation: false, depthWrite: false, transparent: true })); this.jm.frustumCulled = false; this.jm.renderOrder = -4; this.eq.add(this.jm);
+    // faint clouds and galaxies: drawn views at their true place and size, only for the telescope
+    this.far = new THREE.Group(); this.far.visible = false; this.eq.add(this.far);
+    for (const t of FAR) { const k = R * 0.96, r = Math.tan(t.size / 2 * Math.PI / 180) * k, a = t.ra * Math.PI / 180, d = t.dec * Math.PI / 180, W = [Math.sin(a), -Math.cos(a), 0], N = [-Math.sin(d) * Math.cos(a), -Math.sin(d) * Math.sin(a), Math.cos(d)]; const tx = new THREE.CanvasTexture(paint(t.id)); tx.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: tx, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = -7; m.matrix.set(W[0] * r, N[0] * r, t.v[0], t.v[0] * k, W[1] * r, N[1] * r, t.v[1], t.v[1] * k, W[2] * r, N[2] * r, t.v[2], t.v[2] * k, 0, 0, 0, 1); this.far.add(m); }
   }
   async load(level) {
     const L = new THREE.TextureLoader(), hi = level === 'high', a = 'assets/'; const [mw, mc, mn] = await Promise.all([tex(L, a + (hi ? 'milkyway-4k.jpg' : 'milkyway-2k.jpg'), true), tex(L, a + 'moon-color-2k.jpg', true), tex(L, a + 'moon-normal-2k.jpg', false)]);
@@ -140,9 +152,9 @@ export class Sky3D {
   }
   dirOf(v) { return new THREE.Vector3(...S.mul(this.M, v)); }
   /** scope = looking through the telescope (balls instead of dots, brighter faint stars) */
-  frame({ camera, time, still, px, w, h, scope = false, fov = 60, gain = 1 }) {
-    this.group.position.copy(camera.position); const s = this.starMat.uniforms, p = this.planetMat.uniforms; s.uTime.value = time; s.uTwinkle.value = still ? 0 : 1; s.uPx.value = p.uPx.value = px * (scope ? 1.25 : THREE.MathUtils.clamp(Math.pow(60 / fov, 0.3), 0.8, 1.7)); s.uGain.value = p.uGain.value = gain; this.lineMat.uniforms.uRes.value.set(w, h); this.lineMat.uniforms.uW.value = 1.25 * px;
-    s.uLim.value = p.uLim.value = this.limit + (scope ? 3 : 0); const near = scope || fov < 12; this.planetPts.visible = !near; for (const n in this.balls) this.balls[n].visible = n === 'Moon' || near; this.ring.visible = this.jm.visible = near; this.moonMat.uniforms.uRelief.value = scope ? 1.35 : 1;
+  frame({ camera, time, still, px, w, h, scope = false, finder = false, fov = 60, gain = 1 }) {
+    this.group.position.copy(camera.position); const s = this.starMat.uniforms, p = this.planetMat.uniforms; s.uTime.value = time; s.uTwinkle.value = still ? 0 : 1; s.uPx.value = p.uPx.value = px * (scope ? 3.4 : THREE.MathUtils.clamp(Math.pow(60 / fov, 0.3), 0.8, 1.7)); s.uGain.value = p.uGain.value = gain; this.lineMat.uniforms.uRes.value.set(w, h); this.lineMat.uniforms.uW.value = 1.25 * px;
+    s.uLim.value = p.uLim.value = this.limit + (scope ? 3 : 0); const near = scope || fov < 12; this.planetPts.visible = !near || finder; s.uDeep.value = scope ? 0.85 : 0; for (const n in this.balls) this.balls[n].visible = n === 'Moon' || near; this.ring.visible = this.jm.visible = near; this.mw.visible = !near; const fg = faintGain(this.limit); this.far.visible = near && fg > 0; for (const m of this.far.children) m.material.color.setScalar(fg * (scope ? 1 : 0.8)); this.moonMat.uniforms.uRelief.value = scope ? 1.35 : 1;
     const day = THREE.MathUtils.smoothstep(this.sunAlt, -8, 6); this.moonMat.uniforms.uGain.value = scope ? 0.95 : THREE.MathUtils.lerp(1.9, 0.85, day); this.moonMat.uniforms.uSkyC.value.setRGB(0, 0, 0); for (const n in this.balls) if (n !== 'Moon') this.balls[n].material.uniforms.uGain.value = 1; this.ring.material.uniforms.uGain.value = 0.95; this.air.material.uniforms.uGain.value = scope ? 0.35 : 1; this.lines.visible = !scope && (this.lineMat.uniforms.uShow.value > 0 || this.lineMat.uniforms.uPick.value >= 0);
   }
 }
