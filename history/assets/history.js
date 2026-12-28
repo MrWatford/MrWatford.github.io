@@ -1,23 +1,8 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  try { theme = localStorage.getItem('history-appearance') || theme; } catch {}
-  const themeBtn = document.querySelector('.theme');
-  function paint() {
-    document.documentElement.dataset.theme = theme;
-    if (themeBtn) {
-      themeBtn.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
-      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Use light appearance' : 'Use dark appearance');
-    }
-  }
-  paint();
-  if (themeBtn) themeBtn.hidden = false;
-  themeBtn?.addEventListener('click', () => {
-    theme = theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('history-appearance',theme); } catch {}
-    paint();
-  });
+  // History Explorer is always light, so the old Dark mode button is taken off every page.
+  document.querySelector('.theme')?.remove();
   const mode = $('reading-mode');
   if (mode) {
     mode.hidden = false;
