@@ -54,7 +54,6 @@ a.ob-btn{display:inline-flex;align-items:center;text-decoration:none}
 .ob-say{min-height:24px;font-weight:700;color:var(--lamp)}.ob-say.good{color:var(--good)}
 .ob-choices{display:grid;gap:8px;margin:0 0 10px}.ob-choices button{min-height:46px;text-align:left;padding:9px 14px;border-radius:10px;border:1px solid var(--edge);background:rgba(255,255,255,.07);font-weight:600}.ob-choices button:hover{background:rgba(255,255,255,.15)}.ob-choices .right{border-color:var(--good);background:rgba(143,224,180,.18)}.ob-choices .wrong{border-color:var(--red);opacity:.7}
 .ob-mini{display:block;margin:0 auto 8px}
-.m-orion .ob-card{max-height:calc(100% - 100px)}.m-orion .ob-compass{right:auto;left:22px}
 .ob-row{display:flex;flex-wrap:wrap;gap:8px}
 /* telescope */
 .ob-eye{position:absolute;border-radius:50%;box-shadow:0 0 0 3px #0a0c10,0 0 0 15px #22262c,0 0 0 17px #5b6068,0 0 0 22px #14171b,0 22px 60px rgba(0,0,0,.7);pointer-events:auto!important;touch-action:none;cursor:move}
@@ -84,7 +83,7 @@ a.ob-btn{display:inline-flex;align-items:center;text-decoration:none}
   .ob-tools{right:8px;top:8px}.ob-pop,.ob-list{right:8px;top:66px}.ob-list{bottom:76px}
   .ob-time{left:8px;right:8px;width:auto;transform:none;bottom:72px;grid-template-columns:auto 1fr auto;padding:8px 12px}.ob-time .big{font-size:18px;min-width:80px}.ob-time .sub{gap:6px}.ob-time .sub select,.ob-time .sub input{flex:1 1 130px;min-width:0}
   .ob-toggles{left:8px;bottom:auto;top:8px;width:150px;padding:4px 10px;font-size:14px}.ob-toggles label{min-height:36px}.ob-compass{right:10px;top:72px;bottom:auto;width:66px;height:66px}
-  .ob-card{left:8px;right:8px;top:auto;bottom:72px;width:auto;max-height:46%;padding:12px 14px;z-index:3}.ob-stage.teach .ob-card{width:auto}.ob-card h2{font-size:20px}.m-sky:has(.ob-card) .ob-time,.m-room:has(.ob-card) .ob-scope{visibility:hidden}.m-orion .ob-steps li:not(.now){display:none}.m-orion .ob-card h2{font-size:18px}.m-orion .ob-card{max-height:46%}.m-orion .ob-compass{left:10px;top:10px;right:auto}.ob-mini{float:right;width:96px;height:96px;margin:0 0 4px 10px}
+  .ob-card{left:8px;right:8px;top:auto;bottom:72px;width:auto;max-height:46%;padding:12px 14px;z-index:3}.ob-stage.teach .ob-card{width:auto}.ob-card h2{font-size:20px}.m-sky:has(.ob-card) .ob-time,.m-room:has(.ob-card) .ob-scope{visibility:hidden}.ob-mini{float:right;margin:0 0 4px 10px}
   .ob-hero{left:18px;right:18px;bottom:92px}.ob-hero p{font-size:17px}.ob-guide{display:none}
   .ob-scope{left:8px;right:8px;bottom:68px;width:auto;grid-template-columns:128px 1fr;padding:8px 12px;gap:4px 14px}.ob-pad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px)}.ob-moonbar{bottom:68px;left:8px;right:8px;width:auto;transform:none;padding:8px 14px}
   .ob-moonbar .ob-note span{display:none}.m-moon .ob-card{max-height:36%}.m-moon .ob-choices button{min-height:42px;padding:6px 12px}.ob-skip{bottom:76px}
@@ -94,3 +93,23 @@ a.ob-btn{display:inline-flex;align-items:center;text-decoration:none}
 @media print{.site-header,.ob-stage,.site-footer{display:none}.ob-study{background:#fff}}
 .ob-card .ob-say:empty{display:none}
 .ob-stage h2{color:#fff}.ob-pop,.ob-list,.ob-toast{background:#0c1222}
+
+/* constellation lab */
+.ob-mini line,.ob-atlas line{stroke:#8fb1ff;stroke-width:1.8;stroke-linecap:round}.ob-mini line.got{stroke:var(--lamp);stroke-width:3}.ob-mini circle,.ob-atlas circle{fill:#fff}
+.ob-mini{background:rgba(0,0,0,.3);border-radius:10px;width:138px;height:138px}.ob-lines line.pre{stroke:#7f8fb8;stroke-width:1.6;filter:none;opacity:.75}
+.m-con .ob-card{max-height:calc(100% - 100px)}.m-con .ob-compass{right:auto;left:22px}
+.ob-atlas{position:absolute;left:206px;right:18px;top:80px;bottom:18px;max-width:1080px;margin:auto;padding:16px 20px 0;display:flex;flex-direction:column;box-sizing:border-box;background:rgba(10,14,26,.94)}
+.ob-atlas header{display:flex;justify-content:space-between;align-items:center;gap:14px}.ob-atlas h2{font:600 26px/1.1 Fredoka,sans-serif;margin:0}.ob-atlas header p{margin:3px 0 0;color:#dbe1ee}
+.at-f{display:flex;flex-wrap:wrap;gap:10px 14px;margin:12px 0 10px;align-items:center}.at-f label{display:flex;gap:9px;align-items:center;font-weight:700}.at-f input{flex:1 1 200px;max-width:340px!important}
+.at-bar{display:block;flex:none;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.at-bar i{display:block;height:100%;background:var(--lamp)}
+.ob-atlas ul{list-style:none;margin:0 -8px 0 0;padding:12px 8px 18px 0;overflow:auto;flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;align-content:start}.ob-atlas li.none{grid-column:1/-1}
+.ob-atlas li button{position:relative;width:100%;height:100%;padding:8px 8px 10px;border:1px solid var(--edge);border-radius:12px;background:radial-gradient(circle at 50% 35%,#17213f,#0b1020);display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25}.ob-atlas li button:hover{border-color:var(--lamp)}
+.ob-atlas li svg{width:104px;height:104px}.ob-atlas li b{font-size:16px}.ob-atlas li small{color:var(--dim);font-size:14px}.ob-atlas li em{position:absolute;right:7px;top:7px;font:700 13px "Nunito Sans",sans-serif;color:#06150d;background:var(--good);border-radius:7px;padding:1px 7px}.ob-atlas li .has line{stroke:var(--lamp)}
+@media (max-width:820px){.m-con .ob-steps li:not(.now){display:none}.m-con .ob-card h2{font-size:18px}.m-con .ob-card{max-height:46%}.m-con .ob-compass{left:10px;top:10px;right:auto}.ob-mini{width:96px;height:96px}
+  .ob-atlas{left:8px;right:8px;top:62px;bottom:72px;padding:12px 12px 0}.ob-atlas h2{font-size:21px}.ob-atlas header .ob-btn{padding:0 12px}.ob-atlas ul{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.ob-atlas li svg{width:78px;height:78px}.ob-atlas li b{font-size:14.5px}.ob-atlas li small{font-size:13px}.at-f{margin:8px 0;gap:8px}.at-f label,.at-f select{flex:1 1 100%}.at-f input{max-width:none!important}}
+#ob-print{display:none}
+@media print{body.ob-printing>*{display:none!important}body.ob-printing{background:#fff}body.ob-printing #ob-print{display:block!important;color:#111;font:12.5pt/1.4 "Nunito Sans",sans-serif}#ob-print h1{font:600 25pt Fredoka,sans-serif;margin:0}#ob-print h2{font:600 14pt Fredoka,sans-serif;margin:10pt 0 3pt}#ob-print p{margin:0 0 5pt}#ob-print .pr{display:grid;grid-template-columns:1fr 1fr;gap:16pt;margin-top:8pt}#ob-print svg{width:100%;border:1pt solid #888;border-radius:6pt}#ob-print line{stroke:#555;stroke-width:1.5}#ob-print circle{fill:#111}#ob-print text{font:600 13px "Nunito Sans",sans-serif;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3px}#ob-print .s{font-size:9.5pt;color:#444}#ob-print .w{display:flex;gap:8pt;margin:9pt 0}#ob-print .w i{flex:1;border-bottom:1pt solid #555}#ob-print li b{display:block;height:21pt;border-bottom:1pt solid #999}#ob-print ol{margin:0 0 8pt;padding-left:18pt}}
+.ob-mini line.pre{stroke:#56648c;stroke-width:1.2}
+@media (max-width:820px){.m-con .ob-steps{margin:0 0 4px}.m-con .ob-steps~p{margin-bottom:6px}.m-con .ob-card .ob-steps~.ob-row .ob-btn{min-height:44px}.m-con .ob-card:has(.ob-steps) .kick{display:none}}
+.ob-stage a.ob-btn{color:var(--ink)}
+@media (max-width:820px){.ob-nav button[data-m=con]{flex:1.35;font-size:12px}}
