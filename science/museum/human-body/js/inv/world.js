@@ -1,7 +1,7 @@
 // The 3D helper for the investigations: its own scene, a gentle camera, clue pins, living-looking materials, and small moving pieces.
-import { THREE as T, NOISE } from '../stage.js?v=5';
-import { loadPack } from '../pack.js?v=5';
-import { PARTS } from '../data.js?v=5';
+import { THREE as T, NOISE } from '../stage.js?v=6';
+import { loadPack } from '../pack.js?v=6';
+import { PARTS } from '../data.js?v=6';
 export { T };
 export const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k, smooth = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 export const rnd = (i, k = 1) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };

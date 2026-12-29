@@ -1,5 +1,5 @@
 // A thick, rounded shape that is cut open at the front, with a painted cross-section. Used by several cases.
-import { T, V, weld } from './world.js?v=5';
+import { T, V, weld } from './world.js?v=6';
 export const curve2 = (pts, n = 160) => new T.CatmullRomCurve3(pts.map(p => V(p[0], p[1], 0)), true, 'centripetal').getPoints(n).slice(0, -1).map(p => new T.Vector2(p.x, p.y));
 /** pts: the outline. draw(x, path): paint the inside in scene units, with up as up. reshape(pts) changes the outline later. */
 export function slab(W, pts, { depth = .5, bevel = .25, side, draw, to, at, rot, id, px = 170, sharp = false, face = {} } = {}) {

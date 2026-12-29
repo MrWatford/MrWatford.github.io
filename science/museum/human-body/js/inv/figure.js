@@ -1,6 +1,6 @@
 // A moving model person made from the real 3D body: bones, leg and arm muscles, heart, lungs, and a glass skin.
-import { T, V, pack, skin, coarse, smooth, mix } from './world.js?v=5';
-import { PARTS } from '../data.js?v=5';
+import { T, V, pack, skin, coarse, smooth, mix } from './world.js?v=6';
+import { PARTS } from '../data.js?v=6';
 // where each joint is, in millimeters (x is for his right side; the left side is flipped)
 const J = { root: [0, 900, 60], torso: [0, 960, 50], head: [0, 1440, 62], thigh: [88, 825, 75], shin: [75, 372, 85], foot: [82, 12, 72], armU: [160, 1318, 72], armF: [222, 1035, 74], hand: [262, 800, 118] }, UP = { torso: 'root', head: 'torso', thigh: 'root', shin: 'thigh', foot: 'shin', armU: 'torso', armF: 'armU', hand: 'armF' };
 const NAMES = ['root', 'torso', 'head', ...['thigh', 'shin', 'foot', 'armU', 'armF', 'hand'].flatMap(k => [k + 'R', k + 'L'])], IX = Object.fromEntries(NAMES.map((k, i) => [k, i]));
