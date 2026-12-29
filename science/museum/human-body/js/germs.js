@@ -1,7 +1,7 @@
 // Germ Fighters: a tiny cut, the plug, the eaters, the lymph node, and cells that remember. Drawn in code. Not to scale.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (18.5, 21.2, 21.3, 21.4).
-import { startTrip } from './trip.js?v=4';
-import { T, sm, v3, hex, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=4';
+import { startTrip } from './trip.js?v=5';
+import { T, sm, v3, hex, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=5';
 
 const DEF = {
   id: 'germs', title: 'Germ Fighters', award: 'body.germs', soundName: 'Heartbeat and hums', counts: ['Germs marked', 'Germs eaten'],

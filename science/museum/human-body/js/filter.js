@@ -1,6 +1,6 @@
 // Kidney Filter: a fair test of three hole sizes. The same blood goes through each one, and the bits that fit fall through.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (25.1, 25.5) and NIDDK.
-import { lab, screen } from './labkit.js?v=4';
+import { lab, screen } from './labkit.js?v=5';
 const W = 900, H = 560, TOP = 74, WALL = 306, R = { cell: 25, waste: 9, sugar: 9, water: 5.5 }, COUNT = { cell: 6, waste: 20, sugar: 8, water: 26 };
 const HOLE = { tiny: ['Tiny holes', 14], small: ['Small holes', 27], big: ['Big holes', 72] };
 const QS = [

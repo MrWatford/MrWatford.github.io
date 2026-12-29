@@ -1,7 +1,7 @@
 // Message to a Muscle: ride a nerve message from the brain to a leg muscle. Drawn in code. Not to scale.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (10.2, 10.3, 12.2, 12.4, 12.5, 14.3).
-import { startTrip } from './trip.js?v=4';
-import { T, sm, v3, hex, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=4';
+import { startTrip } from './trip.js?v=5';
+import { T, sm, v3, hex, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=5';
 
 const DEF = {
   id: 'nerve', title: 'Message to a Muscle', award: 'body.nerve', soundName: 'Zaps and hums', counts: ['Messengers', 'Gates'],

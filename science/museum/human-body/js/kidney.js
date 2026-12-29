@@ -1,7 +1,7 @@
 // Inside a Kidney: the artery, the knot of tiny vessels, through the filter, the long tube, the loop, and the collecting tube.
 // Drawn in code. Not to scale. Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (17.3, 25.1, 25.2, 25.4 to 25.6) and NIDDK "Your Kidneys and How They Work".
-import { startTrip } from './trip.js?v=4';
-import { T, sm, v3, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=4';
+import { startTrip } from './trip.js?v=5';
+import { T, sm, v3, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=5';
 
 const DEF = {
   id: 'kidney', title: 'Inside a Kidney', award: 'body.kidney', soundName: 'Flowing sounds', counts: ['Sugar kept', 'Waste sent out'],

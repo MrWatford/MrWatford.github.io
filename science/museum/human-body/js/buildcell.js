@@ -1,6 +1,6 @@
 // Two labs about cells. Build a Cell: pick the part for each job. Plant or Animal Cell: which parts are the same?
 // Facts checked 2026-12-28 with OpenStax Biology 2e (4.3, 4.4) and Anatomy and Physiology 2e (3.1 to 3.4).
-import { lab } from './labkit.js?v=4';
+import { lab } from './labkit.js?v=5';
 const mito = (x, y, r = 0, s = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><ellipse rx="46" ry="23" fill="#f08a4a" stroke="#7d3610" stroke-width="4"/><path d="M-36 0Q-30-14-24 0T-12 0T0 0T12 0T24 0T36 0" fill="none" stroke="#ffd9a8" stroke-width="6"/></g>`;
 const dots = (list) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#4d8fe8" stroke="#dff0ff" stroke-width="2"/>`).join('');
 const nuc = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="82" fill="#8f62cc" stroke="#e2c8ff" stroke-width="7" stroke-dasharray="34 9"/><path d="M-46-14Q-23-46 0-14T46-14M-46 22Q-23-10 0 22T46 22" fill="none" stroke="#7fc1ff" stroke-width="7"/><path d="M-46-14Q-23 18 0-14T46-14M-46 22Q-23 54 0 22T46 22" fill="none" stroke="#ff9ac6" stroke-width="7"/></g>`;
@@ -32,7 +32,7 @@ function build(A) {
 const chl = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="25" ry="14" fill="#4fae3c" stroke="#1d5212" stroke-width="3"/><path d="M-12-6v12M-4-8v16M4-8v16M12-6v12" stroke="#a9e58c" stroke-width="3"/></g>`;
 const both = `<svg viewBox="0 0 760 540" role="group" aria-label="An animal cell on the left and a plant cell on the right"><text x="180" y="40" text-anchor="middle">Animal cell</text><text x="570" y="40" text-anchor="middle">Plant cell</text>
 <g data-p="wall"><rect x="398" y="62" width="344" height="450" rx="26" fill="#8fc65a" stroke="#3f6b1c" stroke-width="5"/></g>
-<g data-p="mem"><path d="M182 74C276 70 344 156 342 282C344 414 276 500 176 500C82 498 20 410 20 286C20 160 88 78 182 74z" fill="#2c6f7a" stroke="#8fd0ff" stroke-width="10"/><rect x="418" y="82" width="304" height="410" rx="16" fill="#2c6f5c" stroke="#8fd0ff" stroke-width="10"/></g>
+<g data-p="mem"><path d="M182 74C276 70 344 156 342 282C344 414 276 500 176 500C82 498 20 410 20 286C20 160 88 78 182 74z" fill="#2c6f7a" stroke="#8fd0ff" stroke-width="10"/><rect x="418" y="82" width="304" height="410" rx="16" fill="#2b6a43" stroke="#8fd0ff" stroke-width="10"/></g>
 <g data-p="vac"><path d="M560 188C620 176 688 200 694 270C700 350 690 420 640 440C580 460 520 440 510 380C500 310 500 200 560 188z" fill="#8fd6f5" stroke="#2d6f95" stroke-width="5"/></g>
 <g data-p="nuc">${nuc(196, 250, .72)}${nuc(488, 160, .56)}</g><g data-p="mito">${mito(104, 370, -30, .8)}${mito(250, 398, 22, .8)}${mito(110, 150, 24, .7)}${mito(474, 440, -14, .68)}${mito(650, 128, 10, .68)}</g>
 <g data-p="chl">${chl(462, 268, 80)}${chl(464, 344, 96)}${chl(576, 118, 8)}${chl(560, 466, 4)}${chl(650, 466, -6)}</g></svg>`;

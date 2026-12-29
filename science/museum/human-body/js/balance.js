@@ -1,6 +1,6 @@
 // Sugar Balance: the student is the pancreas and picks the hormone that brings blood sugar back to the green zone.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (17.9). A healthy body only, with no numbers that look like a medical test.
-import { lab, screen } from './labkit.js?v=4';
+import { lab, screen } from './labkit.js?v=5';
 const W = 900, H = 560;
 const ROUNDS = [
   { go: 84, want: 'in', ask: 'You just ate lunch. Sugar is pouring into the blood!', yes: 'Insulin tells body cells to take in sugar. The liver stores some for later.' },
@@ -25,9 +25,9 @@ export async function start(A) {
     T += dt; const calm = A.still(), k = calm ? 1 : 1 - Math.exp(-dt * 1.1); lv += (goal - lv) * k; if (act) at += dt;
     if (busy && !over && !act && Math.abs(lv - goal) < 4) { busy = false; btns.forEach(b => { b.disabled = false; }); L.say('You are the pancreas. Which hormone do you send?'); btns[0].focus({ preventScroll: true }); }
     if (act && at > (calm ? 1.6 : 4) && Math.abs(lv - 50) < 5) { act = null; i++; if (i < 4) ask(); else { over = true; hint.remove(); L.ask('<b>Balanced!</b> You kept the sugar steady all day and all night.'); L.main('Next', () => { scr.stop(); L.quiz(QS, () => A.award('body.balance', { activity: 'sugar-balance', mission: 'four-rounds', condition: 'Balanced blood sugar 4 times and answered 2 questions', score: 4, max: 4 }, 'You did the work of a pancreas. Your body does this all day without you thinking about it.', () => A.go('balance'))); }); } }
-    let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0c3535'); g.addColorStop(1, '#0a2226'); x.fillStyle = g; x.fillRect(-900, -300, 2700, 1200);
+    let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#163d24'); g.addColorStop(1, '#12301e'); x.fillStyle = g; x.fillRect(-900, -300, 2700, 1200);
     // body cells with little doors
-    const inn = act === 'in' ? 1 : 0; for (let c = 0; c < 4; c++) { const X = 84 + c * 142; g = x.createRadialGradient(X - 14, 84, 6, X, 96, 66); g.addColorStop(0, '#ffd9a8'); g.addColorStop(1, '#d98a52'); x.fillStyle = g; x.strokeStyle = '#5f3114'; x.lineWidth = 4; x.beginPath(); x.roundRect(X - 60, 36, 120, 116, 40); x.fill(); x.stroke(); x.fillStyle = '#9a5bbf'; x.beginPath(); x.arc(X - 16, 84, 18, 0, 7); x.fill(); const o = inn * Math.min(1, at * 2); x.fillStyle = '#0c2f30'; x.fillRect(X - 15, 143, 30, 13); x.fillStyle = '#7df0a0'; x.fillRect(X - 15 - 15 * o, 145, 15, 9); x.fillRect(X + 15 * o, 145, 15, 9); for (let q = 0; q < Math.min(4, i + (act === 'in' ? Math.min(1, at) : 0)); q++) hex(x, X + 14 + (q % 2) * 19, 72 + (q >> 1) * 22, 6, .85); }
+    const inn = act === 'in' ? 1 : 0; for (let c = 0; c < 4; c++) { const X = 84 + c * 142; g = x.createRadialGradient(X - 14, 84, 6, X, 96, 66); g.addColorStop(0, '#ffd9a8'); g.addColorStop(1, '#d98a52'); x.fillStyle = g; x.strokeStyle = '#5f3114'; x.lineWidth = 4; x.beginPath(); x.roundRect(X - 60, 36, 120, 116, 40); x.fill(); x.stroke(); x.fillStyle = '#9a5bbf'; x.beginPath(); x.arc(X - 16, 84, 18, 0, 7); x.fill(); const o = inn * Math.min(1, at * 2); x.fillStyle = '#14351f'; x.fillRect(X - 15, 143, 30, 13); x.fillStyle = '#7df0a0'; x.fillRect(X - 15 - 15 * o, 145, 15, 9); x.fillRect(X + 15 * o, 145, 15, 9); for (let q = 0; q < Math.min(4, i + (act === 'in' ? Math.min(1, at) : 0)); q++) hex(x, X + 14 + (q % 2) * 19, 72 + (q >> 1) * 22, 6, .85); }
     label(x, 'Body cells', 300, 24);
     // the blood
     g = x.createLinearGradient(0, 190, 0, 330); g.addColorStop(0, '#7e1d18'); g.addColorStop(.5, '#c2362c'); g.addColorStop(1, '#7e1d18'); x.fillStyle = g; x.fillRect(-900, 192, 1520, 136); x.fillStyle = '#ef8d7c'; x.fillRect(-900, 186, 1520, 9); x.fillRect(-900, 326, 1520, 9);

@@ -1,8 +1,8 @@
 // Make it Breathe: move the diaphragm and ribs, and the air follows. Cause first, then effect.
 // Uses the page's own 3D chest. The movement is drawn a little bigger than real life. Without 3D it uses a simple drawing.
-import { THREE as T, natural } from './stage.js?v=4';
-import { loadPack } from './pack.js?v=4';
-import { sm } from './trip.js?v=4';
+import { THREE as T, natural } from './stage.js?v=5';
+import { loadPack } from './pack.js?v=5';
+import { sm } from './trip.js?v=5';
 const LINE = .85, volume = (d, r) => .62 * d + .38 * r;
 const GOALS = [
   { ask: '<b>1 of 3.</b> Slide the diaphragm <b>down</b>. Watch the lungs.', ok: (d) => d > .93, yes: 'The chest got roomier, so air rushed <b>in</b>. That is breathing in!', hint: 'Move the slider all the way to the right.' },

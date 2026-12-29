@@ -1,7 +1,7 @@
 // Inside a Cell: through a gate, past the powerhouses, into the nucleus, then build proteins and ship them out.
 // Drawn in code. Not to scale. Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (3.1 to 3.4) and Biology 2e (4.3 to 4.5).
-import { startTrip } from './trip.js?v=4';
-import { T, sm, v3, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=4';
+import { startTrip } from './trip.js?v=5';
+import { T, sm, v3, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=5';
 
 const BEAD = [0xff6b5e, 0x5ec8ff, 0xffd34d, 0x8fe06a, 0xc890ff, 0xff9ed0];
 const DEF = {

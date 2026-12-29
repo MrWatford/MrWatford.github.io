@@ -1,6 +1,6 @@
 // Shared by the three bone labs: takes real bones and muscles out of the 3D body so they can be moved.
-import { THREE as T, natural } from './stage.js?v=4';
-import { loadPack } from './pack.js?v=4';
+import { THREE as T, natural } from './stage.js?v=5';
+import { loadPack } from './pack.js?v=5';
 export { T };
 export const ARM = ['upper-arm', 'radius', 'ulna', 'wrist', 'hand'], HEAD = ['skull', 'jaw', 'teeth'];
 export async function rig(A, files, view) {

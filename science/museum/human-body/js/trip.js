@@ -1,7 +1,7 @@
 // The trip engine: start card, shrinking, pilot's window, looking around, stops, one job, the ride back, and two questions.
 // Each trip (lungs.js and later ones) gives it a "def": the words, the little map, and a world to fly through.
-import { THREE as T } from './stage.js?v=4';
-import { buildShip, Cab } from './ship.js?v=4';
+import { THREE as T } from './stage.js?v=5';
+import { buildShip, Cab } from './ship.js?v=5';
 export const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 
@@ -16,11 +16,11 @@ function questions(A, def) {
 
 /** The same trip with pictures, for computers that cannot show 3D. */
 function flatTrip(A, def) {
-  const { ui, el, $ } = A, c = el('bx-card bx-flat'); let i = 0, n = 0; ui.append(c);
+  const { ui, el, $ } = A, c = el('bx-card bx-flat'); let i = Math.min(def.legs.length - 1, +A.store.get('trip-' + def.id) || 0), n = 0; ui.append(c);
   const draw = () => {
     const l = def.legs[i], j = l.job && def.job, k = j ? Math.floor(n / j.need) : 0, done = !j || k >= j.parts.length;
     c.innerHTML = `<img src="assets/${def.id}-${i + 1}.jpg" alt="${l.alt}" width="960" height="540"><h2 tabindex="-1">${l.name}</h2><p>${done && j ? j.done : l.text}</p>${done ? '' : `<p><b>${j.parts[k].ask}</b></p>`}<p class="bx-say" role="status">${j ? def.counts ? `${def.counts[0]}: ${Math.min(n, j.need)} of ${j.need}. ${def.counts[1]}: ${Math.max(0, n - j.need)} of ${j.need}.` : `${Math.min(n, j.need)} of ${j.need} in, ${Math.max(0, n - j.need)} of ${j.need} out` : ''}</p><div class="bx-row2"><button type="button" class="we-btn">${done ? (i < def.legs.length - 1 ? 'Next picture' : 'Two questions') : j.parts[k].button}</button><button type="button" class="we-btn ghost">Leave</button></div>`;
-    const [a, b] = c.querySelectorAll('button'); a.onclick = () => { if (!done) { n++; draw(); $('button', c).focus(); return; } i++; if (i < def.legs.length) { draw(); $('h2', c).focus(); } else { c.remove(); questions(A, def); } }; b.onclick = () => A.go('explore');
+    const [a, b] = c.querySelectorAll('button'); a.onclick = () => { if (!done) { n++; draw(); $('button', c).focus(); return; } i++; A.store.set('trip-' + def.id, i < def.legs.length ? String(i) : ''); if (i < def.legs.length) { draw(); $('h2', c).focus(); } else { c.remove(); questions(A, def); } }; b.onclick = () => A.go('explore');
   };
   draw(); $('h2', c).focus({ preventScroll: true }); return { pick() { }, leave() { } };
 }
@@ -63,11 +63,12 @@ export async function startTrip(A, def) {
     if (state === 'job') { if (sent < all) { const k = Math.floor(sent / J.need); if (!W.send(k)) return; count(); } else goOut(); return; }
     finish();
   }
-  function arrive() { if (state === 'job') return; state = 'job'; leg = jobLeg; W.job(0); jobSay(); buttons(); $('[data-n]', bar)?.focus({ preventScroll: true }); }
+  const keep = (i) => A.store.set('trip-' + def.id, i > 0 ? String(i) : ''), kept = Math.min(jobLeg, +A.store.get('trip-' + def.id) || 0); // the last stop, so a student can come back to it
+  function arrive() { if (state === 'job') return; state = 'job'; leg = jobLeg; keep(jobLeg); W.job(0); jobSay(); buttons(); $('[data-n]', bar)?.focus({ preventScroll: true }); }
   function jobSay(hint) { const k = Math.floor(sent / J.need), p = J.parts[k]; if (!p) { announce(legs[jobLeg].name, J.done); return; } const n = sent % J.need; if (n || hint) say(legs[jobLeg].name, hint || p.ask + ` <b class="bx-n">${n} of ${J.need}</b>`); else announce(legs[jobLeg].name, (k ? '' : legs[jobLeg].text + ' ') + p.ask); }
   function count() { const was = Math.floor(sent / J.need); sent++; const now = Math.floor(sent / J.need); def.hud(cock, sent); if (now !== was) { W.job(now); snd.good(); } else snd.tone([[620 + sent * 60, 0, .16, .16], [930 + sent * 80, .08, .2, .12]]); jobSay(); if (now !== was) { buttons(); $('[data-n]', bar)?.focus({ preventScroll: true }); } if (calm) step(0); S.dirty = true; }
   function goOut() { state = 'out'; leg = jobLeg + 1; if (on) d = W.outAt; else dir = -1; intro = calm ? 1 : .2; yaw = pitch = stx = sty = 0; if (calm) d = legs[leg].pose; blink(); announce(legs[leg].name, legs[leg].text); buttons(); if (calm) step(0); S.dirty = true; }
-  function finish() { if (over) return; over = true; pause = false; bar.remove(); tag.hidden = true; hush(); questions(A, def); }
+  function finish() { if (over) return; over = true; keep(0); pause = false; bar.remove(); tag.hidden = true; hush(); questions(A, def); }
 
   // ---------- look around by dragging, tap to learn a name ----------
   const cv = S.canvas, ray = new T.Raycaster(), nd = new T.Vector2();
@@ -91,9 +92,10 @@ export async function startTrip(A, def) {
     const watch = () => { if (!launch || gone) return; const u = (performance.now() - T0) / MS; let k = 0; size.forEach((s, i) => { if (u >= s[0]) k = i; }); if (k !== k0) { k0 = k; big.textContent = size[k][1]; big.style.fontSize = (44 - k * 5) + 'px'; snd.tone([[640 - k * 95, 0, .22, .12], [430 - k * 60, .1, .3, .12]]); } fade.style.opacity = u > .86 ? Math.min(1, (u - .86) / .12) : ''; if (u < 1.3) requestAnimationFrame(watch); else enter(); }; watch();
   };
   if (!calm) {
-    bar.hidden = true; const c = el('bx-card bx-start', `<h2 tabindex="-1">${def.title}</h2><p>${def.mission}</p><p><b>Drag</b> to steer and look around. <b>Tap</b> anything to learn its name.</p><label class="bx-row">${def.soundName || 'Breathing sounds'} <input type="checkbox" data-s></label>${voice() ? '<label class="bx-row">Read the words to me <input type="checkbox" data-r></label>' : ''}${document.fullscreenEnabled ? '<label class="bx-row">Fill the whole screen <input type="checkbox" data-f checked></label>' : ''}<div class="bx-row2"><button type="button" class="we-btn">Start the trip</button><button type="button" class="we-btn ghost">Go back</button></div>`);
-    const [g, bk] = c.querySelectorAll('button'), k = $('[data-s]', c), rd = $('[data-r]', c), fs = $('[data-f]', c); k.checked = snd.on; ui.append(c); $('h2', c).focus({ preventScroll: true }); bk.onclick = () => A.go('explore');
-    g.onclick = () => { snd.set(k.checked); reading = !!rd?.checked; if (fs?.checked && !document.fullscreenElement) cv.parentElement.requestFullscreen?.().then(() => { full = true; }).catch(() => { }); begin(); };
+    bar.hidden = true; const c = el('bx-card bx-start', `<h2 tabindex="-1">${def.title}</h2><p>${def.mission}</p><p><b>Drag</b> to steer and look around. <b>Tap</b> anything to learn its name.</p><label class="bx-row">${def.soundName || 'Breathing sounds'} <input type="checkbox" data-s></label>${voice() ? '<label class="bx-row">Read the words to me <input type="checkbox" data-r></label>' : ''}${document.fullscreenEnabled ? '<label class="bx-row">Fill the whole screen <input type="checkbox" data-f checked></label>' : ''}<div class="bx-row2">${kept ? `<button type="button" class="we-btn" data-k>Resume at stop ${kept + 1}</button>` : ''}<button type="button" class="we-btn${kept ? ' ghost' : ''}" data-g>${kept ? 'Start over' : 'Start the trip'}</button><button type="button" class="we-btn ghost">Go back</button></div>`);
+    const g = $('[data-g]', c), rs = $('[data-k]', c), bk = c.querySelector('.bx-row2 button:last-child'), k = $('[data-s]', c), rd = $('[data-r]', c), fs = $('[data-f]', c); k.checked = snd.on; ui.append(c); $('h2', c).focus({ preventScroll: true }); bk.onclick = () => A.go('explore');
+    if (rs) rs.onclick = () => { go = kept; g.onclick(); }; let go = 0;
+    g.onclick = () => { snd.set(k.checked); reading = !!rd?.checked; if (fs?.checked && !document.fullscreenElement) cv.parentElement.requestFullscreen?.().then(() => { full = true; }).catch(() => { }); if (go) jump(go, 4); else begin(); };
   }
 
   // ---------- every frame ----------
@@ -125,7 +127,7 @@ export async function startTrip(A, def) {
     { const go = def.flow ? .5 - .5 * Math.cos(ph) : state === 'in' ? .12 + .68 * d / END + .2 * Math.sin(ph) * (d / END + .3) : state === 'job' ? .5 - .5 * Math.cos(ph) : .1 + .8 * (d - OUT) / (END - OUT); full01 += (clamp(go, 0, 1) - full01) * (calm ? 1 : Math.min(1, dt * 3)); }
     let v = 0;
     if (!pause && !calm && !over) { if (state === 'in') { const l = legs[legAt(d)]; v = l.speed * (.75 + .5 * Math.max(0, air)) * (.35 + .65 * intro) * (.08 + .92 * sm(0, 70, END - d)); d = Math.min(END, d + v * dt); if (END - d < .6) arrive(); } else if (state === 'out') { v = legs[leg].speed * intro * (.15 + .85 * sm(0, 160, d - OUT + 20)); if (on) { v = legs[leg].speed * intro * (.2 + .8 * sm(0, 60, W.endAt - d)); d = Math.min(W.endAt, d + v * dt); if (d >= W.endAt - .8) finish(); } else { d = Math.max(OUT, d - v * dt); if (d <= OUT + .5) finish(); } } }
-    if (state === 'in') { const i = legAt(d); if (i !== leg) { leg = i; announce(legs[i].name, legs[i].text); } }
+    if (state === 'in') { const i = legAt(d); if (i !== leg) { leg = i; if (begun) keep(i); announce(legs[i].name, legs[i].text); } }
     if (!hold) { idle += dt; if (idle > 2.2) { yaw *= Math.pow(.25, dt); pitch *= Math.pow(.25, dt); } } else idle = 0;
     const bi = $('.bx-prog i', bar); if (bi) bi.style.width = clamp(prog() * 100, 0, 100) + '%';
     hear(dt, air, v);
@@ -148,9 +150,11 @@ export async function startTrip(A, def) {
   const fit = () => { cam.aspect = S.w / S.h; cam.setViewOffset(S.w, S.h, 0, S.h * (S.w < 640 ? .13 : .11), S.w, S.h); cam.updateProjectionMatrix(); cab.build(S.w, S.h); S.dirty = true; }; fit(); const ro = new ResizeObserver(fit); ro.observe(cv);
   def.hud(cock, 0); buttons(); setView(inside); if (calm) { d = still(0); S.view = scene; S.viewCam = cam; step(0); } else { step(0); S.view = S.viewCam = null; }
   S.extra = (now, dt) => { if (calm) return; if (!begun) { if (!launch) S.dirty = true; return; } if (pause && !over) return; step(dt); S.dirty = true; }; S.dirty = true; if (!lite) S.renderer.compile(scene, cam);
+  function jump(i, o = 40) { begin(true); intro = 1; if (i < jobLeg) { state = 'in'; dir = 1; d = calm ? still(i) : starts[i] + o; } else if (i === jobLeg) { d = END; arrive(); } step(.016); S.dirty = true; }
+  if (calm && kept) jump(kept);
   return {
     pick() { }, setView, begin, next, aim, tap, finish, step, look: (y, p) => { yaw = y; pitch = p; idle = -9; }, hold: (v) => { pause = v; }, W, cam,
-    jump: (i, o = 40) => { begin(true); intro = 1; if (i < jobLeg) { state = 'in'; dir = 1; d = starts[i] + o; } else if (i === jobLeg) { d = END; arrive(); } step(.016); S.dirty = true; },
+    jump,
     get d() { return d; }, set d(x) { d = x; step(0); S.dirty = true; }, get state() { return state; }, get sent() { return sent; }, get leg() { return leg; },
     leave() { gone = true; launch = 0; hush(); S.stop(); S.select(null); try { speechSynthesis.cancel(); } catch (e) { } if (full && document.fullscreenElement) document.exitFullscreen?.(); fade.remove(); clearTimeout(tagT); cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', upp); document.removeEventListener('keydown', keys); if (snd.on && snd.wind) { snd.wind.gain.cancelScheduledValues(snd.c.currentTime); snd.wind.gain.setTargetAtTime(.22, snd.c.currentTime, .2); } ro.disconnect(); S.extra = null; S.view = S.viewCam = null; S.locked = false; cab.dispose(); scene.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); }); }
   };

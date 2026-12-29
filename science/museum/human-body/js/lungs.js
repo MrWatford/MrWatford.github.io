@@ -1,7 +1,7 @@
 // Into the Lungs: down the windpipe, through smaller and smaller tubes, to one air sac and back. Drawn in code. Not to scale.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (22.1 to 22.4) and NHLBI "How the lungs work".
-import { THREE as T, NOISE } from './stage.js?v=4';
-import { startTrip, sm } from './trip.js?v=4';
+import { THREE as T, NOISE } from './stage.js?v=5';
+import { startTrip, sm } from './trip.js?v=5';
 
 const DEF = {
   id: 'lungs', title: 'Into the Lungs', award: 'body.lungs',

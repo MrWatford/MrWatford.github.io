@@ -1,7 +1,7 @@
 // Follow the Food: from the mouth to the small intestine, riding with a bite of apple. Drawn in code. Not to scale.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (23.3 to 23.6) and NIDDK "Your digestive system and how it works".
-import { THREE as T, NOISE } from './stage.js?v=4';
-import { startTrip, sm } from './trip.js?v=4';
+import { THREE as T, NOISE } from './stage.js?v=5';
+import { startTrip, sm } from './trip.js?v=5';
 
 const DEF = {
   id: 'food', title: 'Follow the Food', award: 'body.food', gut: true, counts: ['Sugar', 'Fat'], soundName: 'Tummy sounds',
