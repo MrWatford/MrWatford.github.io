@@ -1,0 +1,41 @@
+// Build a Skeleton: put nine groups of real bones back where they go. Tap a spot, no dragging.
+import { rig, dash, run, T } from './bones3d.js?v=4';
+const SET = [
+  ['skull', 'Skull', ['skull', 'jaw', 'teeth'], 'It guards your brain. The jaw is the part that moves.', 'It goes at the very top.', 'the top'],
+  ['ribs', 'Rib cage', ['ribs', 'rib-cartilage', 'breastbone'], 'It is a strong basket around your heart and lungs.', 'It goes in the chest.', 'the chest'],
+  ['spine', 'Spine', ['neck-bone', 'spine', 'disc'], 'It is a stack of small bones. It holds you up and guards your spinal cord.', 'It runs down the middle of the back, under the ribs.', 'the middle of the back'],
+  ['hip', 'Hip bones', ['hip', 'sacrum'], 'They join your legs to your spine.', 'They go at the bottom of the spine.', 'the hips'],
+  ['shoulder', 'Shoulder bones', ['collarbone', 'shoulder-blade'], 'The collarbone and shoulder blade hold your arm in place.', 'They go beside the neck, above the ribs.', 'the shoulder'],
+  ['arm', 'Arm bones', ['upper-arm', 'radius', 'ulna'], 'There is one bone above the elbow and two below it.', 'They hang down from the shoulders.', 'the arm'],
+  ['hand', 'Hand bones', ['wrist', 'hand'], 'Each hand and wrist has 27 bones. That is why it can do so much!', 'They go at the ends of the arms.', 'the end of the arm'],
+  ['leg', 'Leg bones', ['thigh', 'kneecap', 'shin', 'fibula'], 'The thigh bone is the longest bone in your body.', 'They are the long bones under the hips.', 'the leg'],
+  ['foot', 'Foot bones', ['ankle', 'foot'], 'Each foot has 26 bones. They hold you up when you walk.', 'They go at the very bottom.', 'the bottom']
+];
+const QS = [
+  { q: 'What does the rib cage guard?', a: ['The brain', 'The heart and lungs', 'The knees'], right: 1, why: 'Yes! It is a strong basket around them.', wrong: 'Think about where the rib cage went. Try again.' },
+  { q: 'Who has more bones?', a: ['A new baby', 'A grown-up', 'They have the same number'], right: 0, why: 'Yes! A baby is born with about 270. Some of them grow together, so a grown-up has 206.', wrong: 'Some small bones grow together as you get older. Try again.' }
+];
+// where each group sits in the still picture, as [left, top, right, bottom] percents, for computers without 3D
+const FLAT = {arm: {box: [59.6,21.9,69.3,49.2],at: [64.5,36],pair: true}, foot: {box: [52.6,90.8,62.6,97],at: [57,94],pair: true}, hand: {box: [65.4,48.9,73.4,57.8],at: [69,53],pair: true}, hip: {box: [40,41.4,60,52],at: [43.5,46.5],pair: false}, leg: {box: [52,47.7,60.6,91.2],at: [56.3,70],pair: true}, ribs: {box: [40.4,19.9,59.6,38.8],at: [43.5,31],pair: false}, shoulder: {box: [50.6,20.5,61.6,30],at: [58.5,22.5],pair: true}, skull: {box: [44.6,5.6,55.3,17],at: [50,10],pair: false}, spine: {box: [46.4,14.5,53.6,44.8],at: [50.5,40],pair: false}};
+
+export async function start(A) {
+  const { el, $, snd } = A, calm = A.still(), small = () => A.stage && A.stage.w < 640; let i = 0, miss = 0, busy = false, gone = false, over = false, spin = 0;
+  const pins = el('', ''); pins.id = 'bx-pins'; const PIN = {}; let W;
+  if (A.stage) {
+    const R = await rig(A, ['bones'], (s) => ({ fit: { h: s ? 2700 : 2440, w: s ? 1150 : 1500 }, home: { az: .16, el: .03, dist: 4000, t: new T.Vector3(s ? 0 : -60, 790, 60) }, limits: { min: 900, max: 7000 }, box: [[-200, 200, 0], [200, 1500, 160]] })), S = R.S, P = {}, v = new T.Vector3();
+    SET.forEach(([id, , ids]) => { const both = R.geo('bones', q => ids.includes(q.id)), pair = !['skull', 'ribs', 'spine', 'hip'].includes(id), L = (pair ? [1, -1] : [0]).map(s => { const g = pair ? R.geo('bones', q => ids.includes(q.id) && Math.sign(both.attributes.position.getX(0) * 0 + side(q)) === s) : both, c = g.boundingBox.getCenter(new T.Vector3()), size = g.boundingBox.getSize(new T.Vector3()), ghost = R.add(g, S.figure.m), h = R.add(g, R.bone(), c); h.visible = false; return { s, c, k: Math.min(1.7, 430 / Math.max(size.x, size.y)), ghost, h, t: 0 }; }); P[id] = { L, at: L[0].c.clone() }; if (id === 'spine') P[id].at.y -= 190; if (id === 'ribs') { P[id].at.y += 10; P[id].at.z += 90; P[id].at.x = -75; } if (id === 'shoulder') P[id].at.set(128, 1362, 60); if (id === 'hip') P[id].at.x = -70; if (id === 'arm') P[id].at.y -= 20; });
+    function side(q) { const p = q.side; if (p === 'L') return 1; if (p === 'R') return -1; return 0; }
+    const spot = () => small() ? new T.Vector3(-330, 1480, 200) : new T.Vector3(-690, 900, 220);
+    W = { show(id) { P[id].L.forEach((o, n) => { o.h.visible = !n; o.t = 0; o.fly = false; }); }, place(id) { P[id].L.forEach(o => { o.h.visible = true; o.fly = true; }); }, flying: (id) => P[id].L.some(o => o.t < 1), frame(dt, t) { const F = spot(); for (const id in P) for (const o of P[id].L) { if (!o.h.visible) continue; if (o.fly) o.t = calm ? 1 : Math.min(1, o.t + dt / 1.15); const e = o.t * o.t * (3 - 2 * o.t); o.h.position.lerpVectors(F, o.c, e); o.h.position.z += Math.sin(Math.PI * e) * 260; o.h.scale.setScalar(o.k + (1 - o.k) * e); o.h.rotation.y = (1 - e) * (calm ? .5 : Math.sin(t * .8) * .9); if (o.t >= 1) o.ghost.visible = false; } if (over && !calm) { spin = Math.min(1, spin + dt / 5); S.cam.az = .16 + Math.PI * 2 * (spin * spin * (3 - 2 * spin)); S.apply(); } for (const id in PIN) { v.copy(P[id].at); const q = S.project(v); PIN[id].style.transform = `translate(${q.x}px,${q.y}px) translate(-50%,-50%)`; } }, leave: () => R.leave() };
+    $('#we-stage').append(pins); S.locked = true;
+  } else {
+    const box = el('bx-still', '<img class="dim" src="assets/skeleton.jpg?v=4" alt="A whole human skeleton, drawn dark">'); A.ui.append(box); box.append(pins);
+    W = { show() { }, place(id) { const [a, b, c, d] = FLAT[id].box; for (const m of FLAT[id].pair ? [0, 1] : [0]) { const p = document.createElement('img'); p.src = 'assets/skeleton.jpg?v=4'; p.alt = ''; p.style.clipPath = m ? `inset(${b}% ${a}% ${100 - d}% ${100 - c}%)` : `inset(${b}% ${100 - c}% ${100 - d}% ${a}%)`; box.insertBefore(p, pins); } }, flying: () => false, frame() { }, leave() { box.remove(); } };
+  }
+  const D = dash(A, 'Build a Skeleton');
+  SET.forEach(([id, name, , , , where]) => { const b = el('bx-pin bone', '?', 'button'); b.type = 'button'; b.setAttribute('aria-label', 'Spot at ' + where); b.onclick = () => tap(id); if (!A.stage) { b.style.left = FLAT[id].at[0] + '%'; b.style.top = FLAT[id].at[1] + '%'; b.style.transform = 'translate(-50%,-50%)'; } pins.append(b); PIN[id] = b; });
+  const next = () => { busy = false; miss = 0; if (i >= SET.length) { over = true; D.h.hidden = true; D.n.hidden = false; D.n.textContent = 'Two questions'; D.say('<b>You built a skeleton!</b> A grown-up has 206 bones. They hold you up, guard soft parts, and work with muscles to move you.', true); snd.good(); D.n.focus({ preventScroll: true }); D.n.onclick = () => D.end(QS, () => A.award('body.skeleton', { activity: 'skeleton', mission: 'nine-groups', condition: 'Placed 9 groups of bones and answered 2 questions', score: 9, max: 9 }, 'You put a whole skeleton together, from the skull to the feet.', () => A.go('skeleton'))); return; } W.show(SET[i][0]); D.say(`<b>${i + 1} of 9. ${SET[i][1]}.</b> ${A.stage ? 'Look at the bones on the left. ' : ''}Tap the <b>?</b> where they go.`.replace('bones on the left. Tap the <b>?</b> where they go', SET[i][0] === 'skull' || SET[i][0] === 'ribs' || SET[i][0] === 'spine' ? 'piece on the left. Tap the <b>?</b> where it goes' : 'bones on the left. Tap the <b>?</b> where they go')); };
+  const tap = (id) => { if (busy || i >= SET.length) return; const c = SET[i]; if (id !== c[0]) { miss++; const b = PIN[id]; b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 700); D.say(miss > 1 ? c[4] : 'Not that spot. Look at the shape again.'); if (miss > 2) PIN[c[0]].classList.add('good'); return; } busy = true; snd.tick(); W.place(id); PIN[id].remove(); D.say(`<b>${c[1]}.</b> ${c[3]}`, true); i++; setTimeout(() => { if (!gone) next(); }, calm ? 1500 : 2900); };
+  D.h.onclick = () => { D.say(SET[i][4]); PIN[SET[i][0]].classList.add('good'); }; const off = run(A, W.frame); next();
+  return { pick() { }, tap, get i() { return i; }, get want() { return SET[i]?.[0]; }, get busy() { return busy; }, D, PIN, leave() { gone = true; off(); D.off(); pins.remove(); W.leave(); } };
+}

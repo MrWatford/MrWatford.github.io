@@ -78,7 +78,7 @@ const P = {
   optic: ['Optic nerves', 'Optic nerves', 'nerve', 'Carry signals from your eyes to your brain.', 'The two nerves meet and partly cross behind your eyes.', { r: 3, c: '#ffd766' }],
   ears: ['Ears', 'Ears', 'nerve', 'Catch sound, and help you keep your balance.', 'The part you see is a funnel. The part that hears is deep inside your head.', { r: 2, c: '#d8a88c' }],
   // breathing
-  lungs: ['Lungs', 'Lungs', 'breath', 'Move oxygen from the air into your blood and take carbon dioxide out.', 'They hold hundreds of millions of tiny air sacs. The left lung is a little smaller to leave room for the heart.', { r: 1, c: '#d99a98' }],
+  lungs: ['Lungs', 'Lungs', 'breath', 'Move oxygen from the air into your blood and take carbon dioxide out.', 'They hold more than 100 million tiny air sacs. The left lung is a little smaller to leave room for the heart.', { r: 1, c: '#d99a98' }],
   airways: ['Windpipe and airways', 'Windpipe', 'breath', 'Carry air to and from your lungs.', 'Inside the lungs the tubes branch again and again, like an upside-down tree.', { r: 2, c: '#cfd6c4' }],
   'voice-box': ['Voice box (larynx)', 'Voice box', 'breath', 'Makes sound when air passes the vocal folds.', 'A flap called the epiglottis covers it when you swallow, so food does not go into your windpipe.', { r: 2, c: '#c3d3cf' }],
   // digestion
@@ -89,7 +89,7 @@ const P = {
   liver: ['Liver', 'Liver', 'food', 'Makes bile to help digest fat, stores energy, and cleans the blood.', 'It does hundreds of jobs. It is the largest organ inside the body.', { r: 1, c: '#8c3a2f' }],
   gallbladder: ['Gallbladder', 'Gallbladder', 'food', 'Stores bile from the liver and squeezes it out when you eat.', 'It is a small bag tucked under the liver.', { r: 3, c: '#6f9a54' }],
   pancreas: ['Pancreas', 'Pancreas', 'food', 'Makes juices that digest food, and insulin, which helps your body use sugar.', 'It lies behind the stomach.', { r: 2, c: '#e0b27a' }],
-  'small-intestine': ['Small intestine', 'Small intestine', 'food', 'Finishes digesting food and moves the nutrients into your blood.', 'It is called small because it is narrow. In an adult it is about 20 feet long.', { r: 1, c: '#e0a08a' }],
+  'small-intestine': ['Small intestine', 'Small intestine', 'food', 'Finishes digesting food and moves the nutrients into your blood.', 'It is called small because it is narrow. In a living adult it is about 10 feet long.', { r: 1, c: '#e0a08a' }],
   'large-intestine': ['Large intestine', 'Large intestine', 'food', 'Takes water out of what is left and packs up the waste.', 'It is about 5 feet long. Helpful bacteria live here.', { r: 1, c: '#c67f6b' }],
   appendix: ['Appendix', 'Appendix', 'food', 'A small tube with defense cells. It may also store helpful bacteria.', 'It is about as long as your finger.', { r: 3, c: '#d98f86' }],
   // cleaning

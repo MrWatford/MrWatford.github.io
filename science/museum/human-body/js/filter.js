@@ -1,0 +1,41 @@
+// Kidney Filter: a fair test of three hole sizes. The same blood goes through each one, and the bits that fit fall through.
+// Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (25.1, 25.5) and NIDDK.
+import { lab, screen } from './labkit.js?v=4';
+const W = 900, H = 560, TOP = 74, WALL = 306, R = { cell: 25, waste: 9, sugar: 9, water: 5.5 }, COUNT = { cell: 6, waste: 20, sugar: 8, water: 26 };
+const HOLE = { tiny: ['Tiny holes', 14], small: ['Small holes', 27], big: ['Big holes', 72] };
+const QS = [
+  { q: 'What went wrong with the big holes?', a: ['Blood cells fell out, too', 'Nothing could get through', 'The blood turned blue'], right: 0, why: 'Yes! Your body needs to keep its blood cells.', wrong: 'Think about the big red pieces. Try again.' },
+  { q: 'Sugar went through the small holes, too. What does the kidney do about that?', a: ['It lets all the sugar go', 'It takes the sugar back later', 'It makes the holes smaller'], right: 1, why: 'Yes! The long tube after the filter puts sugar and most of the water back in the blood.', wrong: 'Your body needs sugar for energy. Try again.' }
+];
+const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+export async function start(A) {
+  const { snd } = A, L = lab(A, 'Kidney Filter', ''), done = {}; let size = null, run = null, over = false;
+  L.mid.innerHTML = `<div class="bx-walls">${Object.entries(HOLE).map(([k, [n]]) => `<button type="button" data-w="${k}"><span>${n}</span><b></b><em aria-hidden="true"><i></i></em></button>`).join('')}</div>`; const btn = (k) => L.mid.querySelector(`[data-w=${k}]`);
+  const holes = (w) => { const n = w > 60 ? 6 : 9, g = W / n; return Array.from({ length: n }, (_, i) => g * (i + .5)); };
+  const begin = (k) => { size = k; const w = HOLE[k][1], hs = holes(w), P = []; let i = 0; for (const [t, n] of Object.entries(COUNT)) for (let j = 0; j < n; j++, i++) { const h = hs[(j * 4 + i) % hs.length]; P.push({ t, r: R[t], x: -60 - rnd(i, 1) * 300, y: TOP + 40 + rnd(i, 2) * 110, h, go: 0, at: .3 + j / n * 3.4 + rnd(i, 3) * .5, fits: R[t] * 2 < w, vy: 0, s: rnd(i, 4) * 6 }); } run = { k, P, t: 0, out: 0, lost: 0 }; Object.keys(HOLE).forEach(q => { btn(q).disabled = true; }); L.say('Watch what falls through…'); };
+  const finish = () => { const { k, out, lost } = run; run.end = true; done[k] = [out, lost]; const b = btn(k); b.querySelector('b').textContent = `${out} waste out`; b.querySelector('i').style.width = out / 20 * 100 + '%'; b.querySelector('span').innerHTML = `${HOLE[k][0]}<br><small>${lost ? 'Lost ' + lost + ' blood cells!' : 'Kept all the blood cells'}</small>`; snd.tick();
+    const n = Object.keys(done).length; L.say(k === 'tiny' ? 'Only water fit. The waste is stuck in the blood.' : k === 'big' ? 'The waste got out, but so did the blood cells. Oh no!' : 'The waste got out, and every blood cell stayed.', k === 'small'); if (n < 3) { L.ask(`<b>${n} of 3 tested.</b> Pick another size.`); for (const q in HOLE) btn(q).disabled = !!done[q]; } else { L.ask('<b>Now choose.</b> Which size cleans the blood and keeps the blood cells? Tap it.'); for (const q in HOLE) btn(q).disabled = false; } };
+  const choose = (k) => { if (over || (run && !run.end)) return; if (Object.keys(done).length < 3) { if (!done[k]) begin(k); return; } if (k !== 'small') { L.say(k === 'tiny' ? 'Look at the waste. None of it got out.' : 'Look at the blood cells. They fell out!'); return; } over = true; snd.good(); L.ask('<b>Just right!</b> A real kidney filter works this way.'); L.say('Small things go through. Blood cells stay.', true); Object.keys(HOLE).forEach(q => { btn(q).disabled = true; }); L.main('Next', () => { scr.stop(); L.quiz(QS, () => A.award('body.filter', { activity: 'kidney-filter', mission: 'three-sizes', condition: 'Tested 3 hole sizes and answered 2 questions', score: 2, max: 2 }, 'You tested three filters and found the one that works like a real kidney.', () => A.go('filter'))); }); };
+  L.mid.querySelectorAll('[data-w]').forEach(b => { b.onclick = () => choose(b.dataset.w); }); L.ask('<b>Find the best filter.</b> It should let waste out and keep blood cells in. Pick a size to test.'); L.note('Not to scale. Real holes are far too small to see, and real blood is much more crowded.');
+  const bit = (x, p) => { x.save(); x.translate(p.x, p.y); x.rotate(p.s + p.x * .008); x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.75)'; if (p.t === 'cell') { x.strokeStyle = '#6b0f0c'; x.fillStyle = '#d2362c'; x.beginPath(); x.ellipse(0, 0, 25, 18, 0, 0, 7); x.fill(); x.stroke(); x.fillStyle = '#a8211b'; x.beginPath(); x.ellipse(0, 0, 12, 7, 0, 0, 7); x.fill(); } else if (p.t === 'waste') { x.fillStyle = '#ffd21f'; x.strokeStyle = '#7a5600'; x.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283, r = i % 2 ? 5 : 10; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.stroke(); } else if (p.t === 'sugar') { x.fillStyle = '#fff'; x.strokeStyle = '#7d8aa0'; x.beginPath(); for (let i = 0; i < 6; i++) x.lineTo(Math.cos(i * 1.047) * 9, Math.sin(i * 1.047) * 9); x.closePath(); x.fill(); x.stroke(); } else { x.fillStyle = '#5cc4ff'; x.beginPath(); x.arc(0, 0, 5.5, 0, 7); x.fill(); x.stroke(); } x.restore(); };
+  function draw(x, t, dt) {
+    let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#4a1512'); g.addColorStop(.1, '#7c2620'); g.addColorStop(.52, '#a33a30'); g.addColorStop(.6, '#5d3a24'); g.addColorStop(1, '#8a6236'); x.fillStyle = g; x.fillRect(-900, -300, 2700, 1200);
+    x.fillStyle = 'rgba(255,190,170,.13)'; for (let i = 0; i < 16; i++) { const X = ((i * 97 + (A.still() ? 0 : t * 46)) % 1060) - 80; x.fillRect(X, TOP + 20 + (i * 37 % 170), 54, 3); }
+    x.fillStyle = '#d9705c'; x.fillRect(-900, 20, 2700, 40); x.fillStyle = '#8d3024'; x.fillRect(-900, 58, 2700, 4);
+    const w = HOLE[size || 'small'][1], hs = size ? holes(w) : []; x.fillStyle = '#e9a183'; x.strokeStyle = '#7a3a26'; x.lineWidth = 4; let a = -40; for (const h of [...hs, W + 40 + w / 2]) { const b = h - w / 2; x.beginPath(); x.roundRect(a, WALL - 17, b - a, 34, 15); x.fill(); x.stroke(); a = h + w / 2; }
+    x.font = '700 22px "Nunito Sans",sans-serif'; x.fillStyle = '#fff'; x.fillText('Blood', 20, 98); x.fillText('Drips into the tube', 20, H - 24);
+    // key
+    [['cell', 'Blood cell'], ['waste', 'Waste'], ['sugar', 'Sugar'], ['water', 'Water']].forEach(([k, n], i) => { const X = [440, 590, 690, 790][i]; bit(x, { t: k, x: X - (k === 'cell' ? 12 : 0), y: 40, s: -(X - (k === 'cell' ? 12 : 0)) * .008 }); x.font = '700 17px "Nunito Sans",sans-serif'; x.fillStyle = '#fff'; x.fillText(n, X + (k === 'cell' ? 18 : 14), 46); });
+    if (!run) return; const fast = A.still() ? 6 : 1; for (let q = 0; q < fast; q++) step(dt); run.P.forEach(p => { if (p.x > -60 && p.x < W + 60 && p.y < H + 40) bit(x, p); });
+    x.font = '600 26px Fredoka,sans-serif'; x.fillStyle = '#ffe36a'; x.fillText(`Waste out: ${run.out}`, 340, H - 22); x.fillStyle = run.lost ? '#ff9d8f' : '#a6efba'; x.fillText(`Blood cells lost: ${run.lost}`, 580, H - 22);
+  }
+  function step(dt) {
+    if (run.end) return; run.t += dt; let live = 0; for (const p of run.P) { if (run.t < p.at || p.gone) { if (!p.gone) live++; continue; } live++;
+      if (p.go === 0) { const dx = p.h - p.x; p.x += Math.min(dx, Math.min(260, Math.max(70, dx * 2)) * dt); if (dx < 70) p.y += 120 * dt; if (dx < 3 || p.y > WALL - 17 - p.r) { p.y = Math.min(p.y, WALL - 17 - p.r); if (Math.abs(dx) < 4) { if (p.y > WALL - 22 - p.r) p.go = p.fits ? 1 : 2; else p.y += 110 * dt; } } }
+      else if (p.go === 1) { p.vy = Math.min(230, p.vy + 420 * dt); p.y += p.vy * dt; if (p.y > WALL + 60 && !p.c) { p.c = 1; if (p.t === 'waste') run.out++; if (p.t === 'cell') run.lost++; } if (p.y > H + 30) p.gone = 1; }
+      else { p.vy += dt; p.x += (90 + p.vy * 130) * dt; p.y += (TOP + 120 - p.y) * dt * 1.6 - Math.abs(Math.sin(run.t * 5 + p.s)) * .3; if (p.x > W + 60) p.gone = 1; } }
+    if (!live) finish();
+  }
+  const scr = screen(L.pic, W, H, 'A blood vessel above a wall with holes. Red blood cells, waste, sugar, and water drift along, and the pieces that fit fall through.', draw);
+  return { choose, step, get run() { return run; }, get done() { return done; }, pick() { }, leave() { scr.stop(); } };
+}

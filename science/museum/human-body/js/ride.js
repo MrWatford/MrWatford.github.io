@@ -1,5 +1,5 @@
 // A ride through the bloodstream, all the way around and back, in a tiny ship. Everything here is drawn in code. Sizes and speeds are not to scale.
-import { THREE as T } from './stage.js?v=3';
+import { THREE as T } from './stage.js?v=4';
 const DARK = 0x5d0f16, BRIGHT = 0xb01f1c;
 // name, length of track, tube radius, wall colour, what you see
 const LEGS = [
