@@ -1,0 +1,15 @@
+// A thick, rounded shape that is cut open at the front, with a painted cross-section. Used by several cases.
+import { T, V, weld } from './world.js?v=5';
+export const curve2 = (pts, n = 160) => new T.CatmullRomCurve3(pts.map(p => V(p[0], p[1], 0)), true, 'centripetal').getPoints(n).slice(0, -1).map(p => new T.Vector2(p.x, p.y));
+/** pts: the outline. draw(x, path): paint the inside in scene units, with up as up. reshape(pts) changes the outline later. */
+export function slab(W, pts, { depth = .5, bevel = .25, side, draw, to, at, rot, id, px = 170, sharp = false, face = {} } = {}) {
+  const G = W.group(at || [0, 0, 0], to || W.scene); if (rot) G.rotation.set(...rot); if (id) G.userData.id = id; const c = document.createElement('canvas'), x = c.getContext('2d'); let P, b, k, tex;
+  const shape = (pts) => { P = sharp ? pts.map(p => new T.Vector2(...p)) : curve2(pts); const sh = new T.Shape(P), g = weld(new T.ExtrudeGeometry(sh, { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel * .7, bevelSegments: 6, curveSegments: 1 }).translate(0, 0, -depth - bevel)), fg = new T.ShapeGeometry(sh); b = new T.Box2().setFromPoints(P); const w = b.max.x - b.min.x, h = b.max.y - b.min.y, a = fg.attributes.position, uv = fg.attributes.uv; for (let i = 0; i < a.count; i++) uv.setXY(i, (a.getX(i) - b.min.x) / w, (a.getY(i) - b.min.y) / h); k = Math.min(px, 1500 / Math.max(w, h)); const cw = Math.round(w * k), ch = Math.round(h * k); if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; tex?.dispose(); } return [g, fg]; };
+  const path = () => { x.beginPath(); P.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y)); x.closePath(); }, redraw = () => { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(k, 0, 0, -k, -b.min.x * k, b.max.y * k); x.lineCap = x.lineJoin = 'round'; draw(x, path); tex.needsUpdate = true; };
+  const [g, fg] = shape(pts); tex = new T.CanvasTexture(c); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4; redraw(); const body = W.add(g, side, { to: G }), f = W.add(fg, new T.MeshStandardMaterial({ map: tex, roughness: .5, envMapIntensity: .55, ...face }), { to: G, at: [0, 0, .006] });
+  return { G, body, face: f, redraw, reshape(pts) { const [a, e] = shape(pts); body.geometry.dispose(); f.geometry.dispose(); body.geometry = a; f.geometry = e; redraw(); } };
+}
+/** Soft dots, for painting spongy or grainy insides. */
+export const speckle = (x, n, x0, x1, y0, y1, r, colors, rnd) => { for (let i = 0; i < n; i++) { x.fillStyle = colors[i % colors.length]; x.beginPath(); x.ellipse(x0 + rnd(i, 1) * (x1 - x0), y0 + rnd(i, 2) * (y1 - y0), r * (.5 + rnd(i, 3)), r * (.4 + rnd(i, 4) * .8), rnd(i, 5) * 3, 0, 7); x.fill(); } };
+/** A smooth line through points. */
+export const line = (x, pts, w, color) => { x.strokeStyle = color; x.lineWidth = w; x.beginPath(); x.moveTo(...pts[0]); for (let i = 1; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1]; x.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } x.lineTo(...pts[pts.length - 1]); x.stroke(); };
