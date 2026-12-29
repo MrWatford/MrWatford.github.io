@@ -1,29 +1,29 @@
 // Into the Lungs: down the windpipe, through smaller and smaller tubes, to one air sac and back. Drawn in code. Not to scale.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (22.1 to 22.4) and NHLBI "How the lungs work".
-import { THREE as T, NOISE } from './stage.js?v=5';
-import { startTrip, sm } from './trip.js?v=5';
+import { THREE as T, NOISE } from './stage.js?v=6';
+import { startTrip, sm } from './trip.js?v=6';
 
 const DEF = {
-  id: 'lungs', title: 'Into the Lungs', award: 'body.lungs',
+  id: 'lungs', title: 'Into the Lungs', verse: ['Let every thing that hath breath praise the LORD.', 'Psalm 150:6'], award: 'body.lungs',
   mission: 'Your mission: ride one breath of air in through the mouth and down to a tiny air sac. Then move oxygen into the blood and carbon dioxide out.',
   focus: { part: null, dist: 235, az: .06, el: .02, at: [0, 1512, 172] },
   legs: [
-    { name: 'The vocal cords', len: 112, speed: 19, pose: 40, text: 'Here come the vocal cords! They open wide to let air in. When you talk, they close and buzz.', alt: 'Two pale folds with a dark gap between them, inside the throat.' },
-    { name: 'The windpipe', len: 248, speed: 27, pose: 40, text: 'Now you are in the windpipe. See the pale bands? They are stiff rings that hold the tube open.', alt: 'Looking down a pink tube with pale rings around it.' },
-    { name: 'Tiny sweepers', len: 340, speed: 23, pose: 90, text: 'The tiny hairs are cilia. Sticky mucus traps dust, and the cilia sweep it back up, away from your lungs.', alt: 'Tiny hairs on the wall of the airway with sticky mucus and specks of dust.' },
-    { name: 'The big split', len: 300, speed: 30, pose: 24, text: 'The windpipe splits in two. One tube goes to each lung. Hold on!', alt: 'One tube splitting into two tubes.' },
-    { name: 'Smaller and smaller', len: 420, speed: 38, pose: 106, text: 'The tubes split again and again, like the branches of a tree. Each new tube is smaller than the last.', alt: 'A small airway splitting into two smaller ones.' },
-    { name: 'A very tiny tube', len: 260, speed: 22, pose: 40, text: 'This tube is only about 1 millimeter wide. There are no stiff rings here. Thin muscle can make it wider or narrower.', alt: 'A narrow tube with soft folded walls.' },
-    { name: 'An air sac', len: 162, speed: 21, pose: 122, text: 'This is the end of the line. Your lungs hold more than 100 million of these tiny bubbles, and blood flows all around them.', alt: 'Inside a cluster of round bubbles covered with a net of tiny blood vessels.' },
+    { name: 'The vocal cords', len: 112, speed: 19, pose: 40, text: 'They open wide to let the air in. When you talk, they come together and buzz.', alt: 'Two pale folds with a dark gap between them, inside the throat.' },
+    { name: 'The windpipe', len: 248, speed: 27, pose: 40, text: 'See the pale bands? They are stiff rings. They hold the tube open, breath after breath.', alt: 'Looking down a pink tube with pale rings around it.' },
+    { name: 'Tiny sweepers', len: 340, speed: 23, pose: 90, text: 'These tiny hairs are cilia. Sticky mucus traps the dust. And the cilia sweep it back up, away from your lungs.', alt: 'Tiny hairs on the wall of the airway with sticky mucus and specks of dust.' },
+    { name: 'The big split', len: 300, speed: 30, pose: 24, text: 'The windpipe splits in two. One tube goes to each lung. Hold on.', alt: 'One tube splitting into two tubes.' },
+    { name: 'Smaller and smaller', len: 420, speed: 38, pose: 106, text: 'Again and again, the tubes split, like the branches of a tree. And each one is smaller than the last.', alt: 'A small airway splitting into two smaller ones.' },
+    { name: 'A very tiny tube', len: 260, speed: 22, pose: 40, text: 'It is only about 1 millimeter wide. There are no stiff rings here. Thin muscle can make it wider, or narrower.', alt: 'A narrow tube with soft folded walls.' },
+    { name: 'An air sac', len: 162, speed: 21, pose: 122, text: 'This is the end of the line. Your lungs hold more than 100 million of these tiny bubbles. And blood flows all around them.', alt: 'Inside a cluster of round bubbles covered with a net of tiny blood vessels.' },
     { name: 'The great trade', job: true, text: 'The wall here is much thinner than a hair. Gases drift right through it.', alt: 'Red blood cells moving through a tiny blood vessel on the wall of an air sac.' },
-    { name: 'Breathe out!', speed: 128, pose: 1010, text: 'The carbon dioxide rides out with the air. Up the tubes, up the windpipe, and out you go!', alt: 'Looking back up the airway toward the light.' }
+    { name: 'Breathe out!', speed: 128, pose: 1010, text: 'The carbon dioxide rides out with the air. Up the tubes. Up the windpipe. And out you go.', alt: 'Looking back up the airway toward the light.' }
   ],
   job: {
     need: 4, parts: [
       { id: 'ox', button: 'Send oxygen in', ask: 'Tap the <b class="bx-o2">blue pairs</b>. They are oxygen.', wrong: 'That is carbon dioxide. It goes out later. Tap a blue pair in the air first.' },
-      { id: 'co', button: 'Send carbon dioxide out', ask: 'Red blood cells turn bright red when they pick up oxygen. Next, tap the <b class="bx-co">yellow trios</b>. They are carbon dioxide.', wrong: 'That is oxygen. You already sent that in. Tap a yellow trio in the blood.' }
+      { id: 'co', button: 'Send carbon dioxide out', ask: 'Look. The red blood cells turned bright red. They have their oxygen. Next, tap the <b class="bx-co">yellow trios</b>. They are carbon dioxide.', wrong: 'That is oxygen. You already sent that in. Tap a yellow trio in the blood.' }
     ],
-    done: 'You did it! Your body makes this trade with every breath, all by itself. The gases drift from where there is more to where there is less.'
+    done: 'You did it. The gases drift from where there is more to where there is less. It happens with every breath, even while you sleep.'
   },
   questions: [
     { q: 'What moved from the air sac into the blood?', a: ['Dust', 'Oxygen', 'Carbon dioxide'], right: 1, why: 'Yes! Oxygen went into the blood, and the red blood cells turned bright red.', wrong: 'Think about the blue pairs you sent in first. Try again.' },

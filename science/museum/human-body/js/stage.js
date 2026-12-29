@@ -1,8 +1,8 @@
 // The 3D stage: camera that works like the World Explorer globe, the lab room, and the body in layers.
 import * as T from '../lib/three.module.min.js';
-import { loadPack } from './pack.js?v=5';
-import { LAYERS, PARTS } from './data.js?v=5';
-import { Lab } from './room.js?v=5';
+import { loadPack } from './pack.js?v=6';
+import { LAYERS, PARTS } from './data.js?v=6';
+import { Lab } from './room.js?v=6';
 export const THREE = T;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const PRESET = { high: { pr: 2, aa: true }, balanced: { pr: 1.35, aa: true }, low: { pr: 1, aa: false } };

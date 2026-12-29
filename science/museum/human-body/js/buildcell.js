@@ -1,6 +1,6 @@
 // Two labs about cells. Build a Cell: pick the part for each job. Plant or Animal Cell: which parts are the same?
 // Facts checked 2026-12-28 with OpenStax Biology 2e (4.3, 4.4) and Anatomy and Physiology 2e (3.1 to 3.4).
-import { lab } from './labkit.js?v=5';
+import { lab } from './labkit.js?v=6';
 const mito = (x, y, r = 0, s = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><ellipse rx="46" ry="23" fill="#f08a4a" stroke="#7d3610" stroke-width="4"/><path d="M-36 0Q-30-14-24 0T-12 0T0 0T12 0T24 0T36 0" fill="none" stroke="#ffd9a8" stroke-width="6"/></g>`;
 const dots = (list) => list.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#4d8fe8" stroke="#dff0ff" stroke-width="2"/>`).join('');
 const nuc = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="82" fill="#8f62cc" stroke="#e2c8ff" stroke-width="7" stroke-dasharray="34 9"/><path d="M-46-14Q-23-46 0-14T46-14M-46 22Q-23-10 0 22T46 22" fill="none" stroke="#7fc1ff" stroke-width="7"/><path d="M-46-14Q-23 18 0-14T46-14M-46 22Q-23 54 0 22T46 22" fill="none" stroke="#ff9ac6" stroke-width="7"/></g>`;

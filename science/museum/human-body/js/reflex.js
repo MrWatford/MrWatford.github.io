@@ -1,6 +1,6 @@
 // Fast Reflex: watch a hand pull back from something hot, in slow motion. Then try a reaction game.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (14.3, 15.2). A reaction is not a reflex, and the page says so.
-import { lab, screen } from './labkit.js?v=5';
+import { lab, screen } from './labkit.js?v=6';
 const QS = [
   { q: 'Which part tells your hand to pull back from something hot?', a: ['The stomach', 'The spinal cord', 'The hot pan'], right: 1, why: 'Yes! The message takes a short path through the spinal cord.', wrong: 'Think about where the message turned around. Try again.' },
   { q: 'Why is a reflex helpful?', a: ['It can help keep you from getting hurt', 'It makes you taller', 'It helps you study'], right: 0, why: 'Yes! Your body can act without waiting for you to decide.', wrong: 'What could happen if your hand stayed on the hot pan? Try again.' }

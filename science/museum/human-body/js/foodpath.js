@@ -1,5 +1,5 @@
 // Two labs that share one drawing: Food Path (put the stops in order) and Food Helpers (match each organ to its job).
-import { lab } from './labkit.js?v=5';
+import { lab } from './labkit.js?v=6';
 const NAME = { mouth: 'Mouth', eso: 'Esophagus', sto: 'Stomach', si: 'Small intestine', li: 'Large intestine', spit: 'Saliva glands', liver: 'Liver', gall: 'Gallbladder', pan: 'Pancreas', lungs: 'Lungs' };
 const ORDER = ['mouth', 'eso', 'sto', 'si', 'li'];
 const PATH = { mouth: 'M196 92H338L360 118', eso: 'M360 118V296', sto: 'M360 296Q374 322 408 318Q452 330 446 368Q424 412 372 408', si: 'M372 408Q320 398 322 432L322 456H410Q428 456 428 472T410 488H312Q296 488 296 504T312 520H410', li: 'M410 520H330V546H262V446Q262 432 280 432H440Q458 432 458 450V540Q458 566 420 566H372V596' };

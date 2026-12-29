@@ -1,6 +1,6 @@
 // Sugar Balance: the student is the pancreas and picks the hormone that brings blood sugar back to the green zone.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (17.9). A healthy body only, with no numbers that look like a medical test.
-import { lab, screen } from './labkit.js?v=5';
+import { lab, screen } from './labkit.js?v=6';
 const W = 900, H = 560;
 const ROUNDS = [
   { go: 84, want: 'in', ask: 'You just ate lunch. Sugar is pouring into the blood!', yes: 'Insulin tells body cells to take in sugar. The liver stores some for later.' },

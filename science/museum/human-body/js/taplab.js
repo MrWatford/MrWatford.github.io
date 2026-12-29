@@ -1,7 +1,7 @@
 // Six short labs that share one engine: tap the right part of a drawing.
 // Nerve Path, Defense Lines, and Water Path go in order. Brain Jobs, Blood Parts, and Body Team match a part to its job.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (5.3, 11.1, 13.2, 14.3, 17.9, 18.1, 21.2, 21.3, 22.6, 25.2).
-import { lab } from './labkit.js?v=5';
+import { lab } from './labkit.js?v=6';
 const g = (id, name, shape, x, y, line = '', anchor = 'middle') => { const t = name.split('|'); return `<g class="stop" data-s="${id}" tabindex="0" role="button" aria-label="${name.replace('|', ' ')}">${line ? `<path class="ln" d="${line}"/>` : ''}${shape}<text x="${x}" y="${y}" text-anchor="${anchor}">${t.map((w, i) => `<tspan x="${x}" dy="${i ? '1.05em' : t.length > 1 ? '-.3em' : '0'}">${w}</tspan>`).join('')}</text></g>`; };
 const wire = (d, c, w) => `<path class="tb" d="${d}" stroke="#2a2408" stroke-width="${w + 6}" fill="none"/><path class="tc" d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/>`, svg = (label, body) => `<svg viewBox="0 0 720 620" role="group" aria-label="${label}"><g stroke-linecap="round" stroke-linejoin="round">${body}</g><g id="g-flow" pointer-events="none"></g><path id="g-path" fill="none"/><g id="g-tok" pointer-events="none"></g></svg>`;
 

@@ -1,28 +1,28 @@
 // Germ Fighters: a tiny cut, the plug, the eaters, the lymph node, and cells that remember. Drawn in code. Not to scale.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (18.5, 21.2, 21.3, 21.4).
-import { startTrip } from './trip.js?v=5';
-import { T, sm, v3, hex, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=5';
+import { startTrip } from './trip.js?v=6';
+import { T, sm, v3, hex, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=6';
 
 const DEF = {
-  id: 'germs', title: 'Germ Fighters', award: 'body.germs', soundName: 'Heartbeat and hums', counts: ['Germs marked', 'Germs eaten'],
+  id: 'germs', title: 'Germ Fighters', verse: ['The LORD is my strength and my shield.', 'Psalm 28:7'], award: 'body.germs', soundName: 'Heartbeat and hums', counts: ['Germs marked', 'Germs eaten'],
   sound: { hum: [120, 420, 1500], level: [.3, .1, .02], every: [.9, .05], blip: () => [[92, 0, .15, .2], [64, .02, .2, .2], [78, .27, .13, .14]] },
   mission: 'Your mission: follow germs into a tiny cut. Then help the body find them and clear them out.',
   focus: { part: null, dist: 235, az: .1, el: .05, at: [268, 745, 190] },
   legs: [
-    { name: 'A tiny cut', len: 215, speed: 17, pose: 60, text: 'Skin is your first wall. It keeps most germs out. But there is a tiny cut here, and germs are drifting in.', alt: 'Layers of skin with green rod-shaped germs floating in.' },
-    { name: 'The plug', len: 215, speed: 21, pose: 82, text: 'Tiny bits called platelets stick together. Then threads make a net. Together they plug the cut.', alt: 'A net of pale threads holding red blood cells and yellow platelets.' },
-    { name: 'The alarm', len: 260, speed: 23, pose: 100, text: 'Hurt cells send out chemical signals. White blood cells follow them and squeeze out of the blood vessels to help.', alt: 'Pale round cells squeezing out through the wall of a red blood vessel.' },
-    { name: 'The eaters', len: 260, speed: 20, pose: 120, text: 'These white blood cells eat germs! They stretch around a germ, pull it inside, and break it down.', alt: 'Large pale cells wrapping around green germs.' },
-    { name: 'The lymph node', len: 395, speed: 38, pose: 190, text: 'Now you are in a lymph node. Each B cell is made for a certain germ. One fits this germ, so it makes many copies.', alt: 'A round space packed with blue and purple cells. One group glows gold.' },
-    { name: 'Mark and clear', job: true, text: 'The copies make antibodies. They look like the letter Y, and they stick to one kind of germ.', alt: 'Green germs with blue Y shapes floating near them and two large pale cells.' },
-    { name: 'Cells that remember', speed: 30, pose: 1700, text: 'The skin is healed. The gold cells are memory cells. If this germ comes back, they will help your body fight it faster.', alt: 'Smooth pink tissue with a few glowing gold cells.' }
+    { name: 'A tiny cut', len: 215, speed: 17, pose: 60, text: 'Skin is your first wall. It keeps most germs out. But here, there is a tiny cut. And germs are drifting in.', alt: 'Layers of skin with green rod-shaped germs floating in.' },
+    { name: 'The plug', len: 215, speed: 21, pose: 82, text: 'Tiny bits, called platelets, stick together. Threads make a net. And together, they plug the cut.', alt: 'A net of pale threads holding red blood cells and yellow platelets.' },
+    { name: 'The alarm', len: 260, speed: 23, pose: 100, text: 'Hurt cells send out chemical signals. White blood cells follow them. And they squeeze out of the blood vessels to help.', alt: 'Pale round cells squeezing out through the wall of a red blood vessel.' },
+    { name: 'The eaters', len: 260, speed: 20, pose: 120, text: 'These white blood cells eat germs. They stretch around a germ. They pull it inside. And they break it down.', alt: 'Large pale cells wrapping around green germs.' },
+    { name: 'The lymph node', len: 395, speed: 38, pose: 190, text: 'Each B cell in here is made for a certain germ. One of them fits this germ. So it makes many copies.', alt: 'A round space packed with blue and purple cells. One group glows gold.' },
+    { name: 'Mark and clear', job: true, text: 'The copies make antibodies. They look like the letter Y. And they stick to one kind of germ.', alt: 'Green germs with blue Y shapes floating near them and two large pale cells.' },
+    { name: 'Cells that remember', speed: 30, pose: 1700, text: 'The skin is healed. The gold cells are memory cells. If this germ ever comes back, they will help your body fight it faster.', alt: 'Smooth pink tissue with a few glowing gold cells.' }
   ],
   job: {
     need: 4, parts: [
       { id: 'ab', button: 'Send an antibody', ask: 'Tap the <b class="bx-o2">blue Y shapes</b>. Each one marks a germ.', wrong: 'Mark the germs first. Tap a blue Y shape.' },
       { id: 'ge', button: 'Clear a germ', ask: 'Marked germs are easier to catch. Tap the <b class="bx-gr">green germs</b> so the white blood cells can eat them.', wrong: 'Every germ is marked now. Tap a green germ.' }
     ],
-    done: 'All clear! Antibodies mark the germs, and white blood cells eat them. They work as a team.'
+    done: 'All clear. Antibodies mark the germs, and white blood cells eat them. They work as a team.'
   },
   questions: [
     { q: 'What do antibodies do?', a: ['They make skin grow', 'They stick to a germ and mark it', 'They carry oxygen'], right: 1, why: 'Yes! Then the eaters can find it and catch it more easily.', wrong: 'Think about the blue Y shapes. Try again.' },

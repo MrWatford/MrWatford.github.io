@@ -1,5 +1,5 @@
 // Joint Lab: move an elbow, a shoulder, and a neck, and see how each joint turns.
-import { rig, dash, run, T, ARM, HEAD } from './bones3d.js?v=5';
+import { rig, dash, run, T, ARM, HEAD } from './bones3d.js?v=6';
 const GOALS = [
   { at: 'elbow', sl: ['Elbow', 'Straight', 'Bent'], ask: '<b>1 of 4. Elbow.</b> Slide to bend it all the way.', ok: (a) => a > .94, yes: 'The elbow is a <b>hinge joint</b>. It opens and closes, like a door.', hint: 'Move the slider all the way to the right.' },
   { at: 'shoulder', sl: ['Lift to the front', 'Down', 'Up'], ask: '<b>2 of 4. Shoulder.</b> Lift the arm up in front.', ok: (a) => a > .94, yes: 'The arm swings to the front. But a shoulder can do more than that!', hint: 'Move the slider all the way to the right.' },

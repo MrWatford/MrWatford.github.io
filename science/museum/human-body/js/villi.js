@@ -1,6 +1,6 @@
 // Villi Lab: a fair test. The same food goes past three different walls. Only the wall changes.
 // Each bit of food really is moved and checked against the wall, so the counts come from the model.
-import { lab, screen } from './labkit.js?v=5';
+import { lab, screen } from './labkit.js?v=6';
 export const W = 900, H = 560, N = 60, BASE = 452, SP = 45, HW = 13, FH = 118, TIME = 8;
 const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 export const ground = (kind, x) => kind === 'flat' ? BASE : BASE - 62 * Math.pow(.5 - .5 * Math.cos(x * Math.PI * 2 / 225), 1.4);

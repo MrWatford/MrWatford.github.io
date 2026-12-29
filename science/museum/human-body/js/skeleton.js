@@ -1,5 +1,5 @@
 // Build a Skeleton: put nine groups of real bones back where they go. Tap a spot, no dragging.
-import { rig, dash, run, T } from './bones3d.js?v=5';
+import { rig, dash, run, T } from './bones3d.js?v=6';
 const SET = [
   ['skull', 'Skull', ['skull', 'jaw', 'teeth'], 'It guards your brain. The jaw is the part that moves.', 'It goes at the very top.', 'the top'],
   ['ribs', 'Rib cage', ['ribs', 'rib-cartilage', 'breastbone'], 'It is a strong basket around your heart and lungs.', 'It goes in the chest.', 'the chest'],

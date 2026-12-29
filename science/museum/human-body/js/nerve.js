@@ -1,28 +1,28 @@
 // Message to a Muscle: ride a nerve message from the brain to a leg muscle. Drawn in code. Not to scale.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (10.2, 10.3, 12.2, 12.4, 12.5, 14.3).
-import { startTrip } from './trip.js?v=5';
-import { T, sm, v3, hex, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=5';
+import { startTrip } from './trip.js?v=6';
+import { T, sm, v3, hex, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=6';
 
 const DEF = {
-  id: 'nerve', title: 'Message to a Muscle', award: 'body.nerve', soundName: 'Zaps and hums', counts: ['Messengers', 'Gates'],
+  id: 'nerve', title: 'Message to a Muscle', verse: ['For in him we live, and move, and have our being.', 'Acts 17:28'], award: 'body.nerve', soundName: 'Zaps and hums', counts: ['Messengers', 'Gates'],
   sound: { hum: [140, 900, 2400], level: [.22, .05, .03], every: [.35, .5], blip: () => { const f = 700 + Math.random() * 500; return [[f, 0, .05, .06], [f * 1.5, .04, .05, .05], [f * 2, .08, .06, .03]]; } },
   mission: 'Your mission: carry one message from the brain to the leg. The message says, “Kick the ball!”',
   focus: { part: null, dist: 235, az: .06, el: .1, at: [0, 1572, 176] },
   legs: [
-    { name: 'The brain', len: 250, speed: 19, pose: 40, text: 'Your brain is packed with nerve cells. Look at them spark! You think, “Kick the ball,” and a message starts.', alt: 'Glowing nerve cells with long branches, like trees in the dark.' },
-    { name: 'The long wire', len: 210, speed: 34, pose: 80, text: 'You are inside an axon. It is the long part of a nerve cell. The message is a tiny wave of electricity.', alt: 'A long blue tube with thin threads inside.' },
-    { name: 'Hop, hop, hop', len: 300, speed: 62, pose: 100, text: 'A fatty coat called myelin wraps this wire. The message jumps from gap to gap, so it goes much faster.', alt: 'A cream colored tube with bright glowing rings at the gaps.' },
-    { name: 'The handoff', len: 200, speed: 24, pose: 70, text: 'In your spinal cord, the first cell passes the message to a second nerve cell. Tiny messengers float across the space.', alt: 'Round blue bubbles near an open space between two cells.' },
+    { name: 'The brain', len: 250, speed: 19, pose: 40, text: 'Your brain is packed with nerve cells. Look at them spark. One thought, “Kick the ball,” and a message begins.', alt: 'Glowing nerve cells with long branches, like trees in the dark.' },
+    { name: 'The long wire', len: 210, speed: 34, pose: 80, text: 'You are inside an axon, the long part of a nerve cell. The message is a tiny wave of electricity.', alt: 'A long blue tube with thin threads inside.' },
+    { name: 'Hop, hop, hop', len: 300, speed: 62, pose: 100, text: 'A fatty coat, called myelin, wraps this wire. The message jumps from gap to gap. And it goes much faster.', alt: 'A cream colored tube with bright glowing rings at the gaps.' },
+    { name: 'The handoff', len: 200, speed: 24, pose: 70, text: 'This is the spinal cord. The first cell passes the message to a second nerve cell. Tiny messengers float across the space.', alt: 'Round blue bubbles near an open space between two cells.' },
     { name: 'Down the leg', len: 385, speed: 46, pose: 150, text: 'A nerve is a bundle of many wires. Each one carries its own messages. This one goes to your leg.', alt: 'A bundle of long cables with lights racing along them.' },
-    { name: 'The last gap', job: true, text: 'The wire ends here. The red floor is a muscle.', alt: 'A clear rounded nerve ending full of blue balls above a red muscle.' },
-    { name: 'The pull', speed: 32, pose: 1700, text: 'You are inside the muscle. Thin ropes slide past thick ropes, and the whole muscle gets shorter. The leg kicks!', alt: 'Red and gold ropes lined up side by side between glowing rings.' }
+    { name: 'The last gap', job: true, text: 'The wire ends here. The red floor is a muscle. And the message has to get across.', alt: 'A clear rounded nerve ending full of blue balls above a red muscle.' },
+    { name: 'The pull', speed: 32, pose: 1700, text: 'You are inside the muscle. Thin ropes slide past thick ropes. The whole muscle gets shorter. And the leg kicks.', alt: 'Red and gold ropes lined up side by side between glowing rings.' }
   ],
   job: {
     need: 4, parts: [
       { id: 'me', button: 'Send a messenger', ask: 'Tap the <b class="bx-o2">blue messengers</b>. They cross the gap and dock on the muscle.', wrong: 'That gate needs a messenger first. Tap a blue ball.' },
       { id: 'ga', button: 'Open a gate', ask: 'Each messenger can open a gate. Tap the <b class="bx-gr">green gates</b> to start a spark in the muscle.', wrong: 'Enough messengers are across. Now tap a green gate.' }
     ],
-    done: 'You did it! The spark spreads over the muscle. Now watch it pull.'
+    done: 'You did it. The spark spreads over the muscle. Now, watch it pull.'
   },
   questions: [
     { q: 'What does myelin do for a message?', a: ['It makes it go faster', 'It stops it', 'It turns it into blood'], right: 0, why: 'Yes! The message jumps from gap to gap instead of creeping along.', wrong: 'Think about the part where you went hop, hop, hop. Try again.' },

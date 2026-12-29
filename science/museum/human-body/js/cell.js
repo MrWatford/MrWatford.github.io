@@ -1,29 +1,29 @@
 // Inside a Cell: through a gate, past the powerhouses, into the nucleus, then build proteins and ship them out.
 // Drawn in code. Not to scale. Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (3.1 to 3.4) and Biology 2e (4.3 to 4.5).
-import { startTrip } from './trip.js?v=5';
-import { T, sm, v3, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=5';
+import { startTrip } from './trip.js?v=6';
+import { T, sm, v3, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=6';
 
 const BEAD = [0xff6b5e, 0x5ec8ff, 0xffd34d, 0x8fe06a, 0xc890ff, 0xff9ed0];
 const DEF = {
-  id: 'cell', title: 'Inside a Cell', award: 'body.cell', soundName: 'Soft hums', counts: ['Messages sent', 'Proteins built'],
+  id: 'cell', title: 'Inside a Cell', verse: ['The works of the LORD are great.', 'Psalm 111:2'], award: 'body.cell', soundName: 'Soft hums', counts: ['Messages sent', 'Proteins built'],
   sound: { hum: [130, 460, 1200], level: [.26, .1, .02], every: [.9, 1.2], blip: () => { const f = [392, 494, 587, 659][Math.floor(Math.random() * 4)]; return [[f, 0, .25, .06], [f * 2, .05, .2, .03]]; } },
   mission: 'Your mission: go inside one living cell. Find its directions, then help it build something.',
   focus: { part: 'liver', dist: 190, az: -.2, el: .04, at: [-60, 1180, 120] },
   legs: [
-    { name: 'A living cell', len: 240, speed: 21, pose: 40, text: 'This is one cell in the liver. Your body has trillions of cells! Its thin cover has gates that choose what goes in and out.', alt: 'A wall covered with round blue bumps and one round gate in the middle.' },
-    { name: 'Inside the cell', len: 270, speed: 24, pose: 90, text: 'It is busy in here! Long tracks run through the cell. Little bubbles carry things along them.', alt: 'A wide space crossed by long pale tracks with glowing bubbles riding on them.' },
+    { name: 'A living cell', len: 240, speed: 21, pose: 40, text: 'This is one cell in the liver. Your body has trillions of cells. Its thin cover has gates, and they choose what goes in and out.', alt: 'A wall covered with round blue bumps and one round gate in the middle.' },
+    { name: 'Inside the cell', len: 270, speed: 24, pose: 90, text: 'It is busy in here. Long tracks run through the cell. And little bubbles carry things along them.', alt: 'A wide space crossed by long pale tracks with glowing bubbles riding on them.' },
     { name: 'The powerhouses', len: 260, speed: 21, pose: 80, text: 'These are mitochondria. They use food and oxygen to make energy the cell can use.', alt: 'Large orange bean shapes with folded layers inside, giving off yellow sparks.' },
-    { name: 'The nucleus', len: 230, speed: 21, pose: 60, text: 'The big purple ball ahead is the nucleus. It holds the cell’s directions. Small openings let messages out.', alt: 'A huge purple wall with several ring-shaped openings.' },
+    { name: 'The nucleus', len: 230, speed: 21, pose: 60, text: 'The big purple ball ahead is the nucleus. It holds the cell’s directions. And small openings let the messages out.', alt: 'A huge purple wall with several ring-shaped openings.' },
     { name: 'The directions', len: 400, speed: 30, pose: 90, text: 'This twisted ladder is DNA. God put the directions for building your body in it. The gold strips are copies of small parts.', alt: 'Twisted blue and pink ladders in a purple space, with small gold strips.' },
-    { name: 'Build a protein', job: true, text: 'The copies came out of the nucleus with you.', alt: 'Four rounded blue machines with gold strips floating in front of them.' },
-    { name: 'Pack and ship', speed: 27, pose: 1625, text: 'The proteins are sorted and packed into bubbles. Then the bubbles ride to where they are needed.', alt: 'A stack of curved pink layers with clear bubbles floating away from it.' }
+    { name: 'Build a protein', job: true, text: 'The copies came out of the nucleus with you. Now, the building begins.', alt: 'Four rounded blue machines with gold strips floating in front of them.' },
+    { name: 'Pack and ship', speed: 27, pose: 1625, text: 'The proteins are sorted. They are packed into bubbles. And the bubbles ride to where they are needed.', alt: 'A stack of curved pink layers with clear bubbles floating away from it.' }
   ],
   job: {
     need: 4, parts: [
       { id: 'ms', button: 'Send a message', ask: 'Tap the <b class="bx-ye">gold strips</b>. Each one takes directions to a builder.', wrong: 'The builders need directions first. Tap a gold strip.' },
       { id: 'ri', button: 'Build a protein', ask: 'Now tap the <b class="bx-o2">blue builders</b>. They read the directions and link small pieces into a protein.', wrong: 'Every builder has directions now. Tap a blue builder.' }
     ],
-    done: 'You built four proteins! Proteins do much of the work in your body.'
+    done: 'You built four proteins. And proteins do much of the work in your body.'
   },
   questions: [
     { q: 'What is inside the nucleus?', a: ['The food you ate', 'DNA, the cell’s directions', 'Air'], right: 1, why: 'Yes! Copies of those directions go out to the builders.', wrong: 'Remember the twisted ladder. Try again.' },

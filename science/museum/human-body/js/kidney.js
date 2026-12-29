@@ -1,20 +1,20 @@
 // Inside a Kidney: the artery, the knot of tiny vessels, through the filter, the long tube, the loop, and the collecting tube.
 // Drawn in code. Not to scale. Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (17.3, 25.1, 25.2, 25.4 to 25.6) and NIDDK "Your Kidneys and How They Work".
-import { startTrip } from './trip.js?v=5';
-import { T, sm, v3, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=5';
+import { startTrip } from './trip.js?v=6';
+import { T, sm, v3, rnd, mod, steps, tints, makePath, living, wall, many, join, ball, specks, finder } from './kit.js?v=6';
 
 const DEF = {
-  id: 'kidney', title: 'Inside a Kidney', award: 'body.kidney', soundName: 'Flowing sounds', counts: ['Sugar kept', 'Waste sent out'],
+  id: 'kidney', title: 'Inside a Kidney', verse: ['Create in me a clean heart, O God.', 'Psalm 51:10'], award: 'body.kidney', soundName: 'Flowing sounds', counts: ['Sugar kept', 'Waste sent out'],
   sound: { hum: [150, 380, 900], level: [.3, .16, .05], every: [1, .9], blip: () => { const f = 340 + Math.random() * 260; return [[f, 0, .08, .1], [f * 1.5, .06, .09, .08]]; } },
   mission: 'Your mission: ride through one tiny filter. Help the kidney keep the good things and send out the waste.',
   focus: { part: 'kidneys', dist: 190, az: Math.PI - .25, el: .06, at: [62, 1030, 72] },
   legs: [
-    { name: 'The kidney artery', len: 230, speed: 24, pose: 70, text: 'Blood rushes into the kidney. It carries good things, like sugar and water. It also carries waste that has to go.', alt: 'A red tunnel full of red blood cells, with small blue, white, and yellow bits.' },
-    { name: 'A knot of tiny vessels', len: 250, speed: 21, pose: 110, text: 'You are in a tiny filter. Each kidney has about a million of them! The walls here have very small holes.', alt: 'A narrow winding red tunnel. The walls are dotted with tiny holes.' },
-    { name: 'Through the filter', len: 290, speed: 21, pose: 60, text: 'Water, sugar, and waste slip through the holes. Blood cells are too big, so they stay in the blood.', alt: 'A large round space with a knot of red vessels. Blue, white, and yellow drops drip from it.' },
-    { name: 'The long tube', len: 290, speed: 23, pose: 110, text: 'Everything that got through is now in a long tube. The fuzzy walls take good things back.', alt: 'A tunnel lined with thousands of tiny pale bristles.' },
-    { name: 'The loop', len: 340, speed: 27, pose: 120, text: 'The tube dips down and turns back up. Water moves out through the walls and goes back to your blood.', alt: 'A smooth bending tunnel. Blue drops move out through the walls.' },
-    { name: 'Keep it or let it go', job: true, text: 'Blood vessels wrap around the tube.', alt: 'Two clear red vessels, with white sugar pieces and yellow waste pieces floating between them.' },
+    { name: 'The kidney artery', len: 230, speed: 24, pose: 70, text: 'Blood rushes into the kidney. It carries good things, like sugar and water. But it carries waste, too. And the waste has to go.', alt: 'A red tunnel full of red blood cells, with small blue, white, and yellow bits.' },
+    { name: 'A knot of tiny vessels', len: 250, speed: 21, pose: 110, text: 'This is one tiny filter. Each kidney has about a million of them. And the walls here have very small holes.', alt: 'A narrow winding red tunnel. The walls are dotted with tiny holes.' },
+    { name: 'Through the filter', len: 290, speed: 21, pose: 60, text: 'Water, sugar, and waste slip through the holes. But the blood cells are too big. They stay in the blood.', alt: 'A large round space with a knot of red vessels. Blue, white, and yellow drops drip from it.' },
+    { name: 'The long tube', len: 290, speed: 23, pose: 110, text: 'Everything that got through is now in this long tube. The fuzzy walls take the good things back.', alt: 'A tunnel lined with thousands of tiny pale bristles.' },
+    { name: 'The loop', len: 340, speed: 27, pose: 120, text: 'The tube dips down. Then it turns back up. Water moves out through the walls, and goes back to your blood.', alt: 'A smooth bending tunnel. Blue drops move out through the walls.' },
+    { name: 'Keep it or let it go', job: true, text: 'Blood vessels wrap around the tube. And now, you choose.', alt: 'Two clear red vessels, with white sugar pieces and yellow waste pieces floating between them.' },
     { name: 'The collecting tube', speed: 28, pose: 1700, text: 'Almost all of the water went back to the blood. The little bit left is urine. It carries the waste to the bladder.', alt: 'A golden tunnel with yellow bits and a few drops of water.' }
   ],
   job: {
@@ -22,7 +22,7 @@ const DEF = {
       { id: 'su', button: 'Keep some sugar', ask: 'Your body needs sugar. Tap the <b>white sugar</b> to send it back to the blood.', wrong: 'Keep the sugar first. Tap a white piece.' },
       { id: 'wa', button: 'Let waste go', ask: 'Now tap the <b class="bx-ye">yellow waste</b>. Let it go down the tube.', wrong: 'The sugar can stay. Tap a yellow piece.' }
     ],
-    done: 'Clean! The sugar is back in the blood, and the waste is on its way out.'
+    done: 'Clean. The sugar is back in the blood. And the waste is on its way out.'
   },
   questions: [
     { q: 'Why do blood cells stay in the blood?', a: ['They are too big for the holes', 'They swim too fast', 'They stick to the sugar'], right: 0, why: 'Yes! Only small things fit through the filter.', wrong: 'Think about the size of the holes. Try again.' },

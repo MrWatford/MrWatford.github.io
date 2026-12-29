@@ -1,6 +1,6 @@
 // Building blocks shared by the newer trips: a winding path, one long wall that changes from place to place, and small moving pieces.
-import { THREE as T, NOISE } from './stage.js?v=5';
-import { sm } from './trip.js?v=5';
+import { THREE as T, NOISE } from './stage.js?v=6';
+import { sm } from './trip.js?v=6';
 export const v3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), hex = (c) => new T.Color(c);
 export const rnd = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }, mod = (a, n) => ((a % n) + n) % n;
 /** Smooth steps through a list like [[distance, value], ...]. */

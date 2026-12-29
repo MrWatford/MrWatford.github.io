@@ -1,5 +1,5 @@
 // A block of skin, much bigger than life. Drawn in code. Sizes are not to scale.
-import { THREE as T, natural } from './stage.js?v=5';
+import { THREE as T, natural } from './stage.js?v=6';
 const INFO = {
   top: ['Outer layer (epidermis)', 'A thin, tough cover. New cells grow at the bottom and push old ones up until they flake off.'],
   mid: ['Middle layer (dermis)', 'This strong, stretchy layer holds the hairs, glands, nerves, and blood vessels.'],

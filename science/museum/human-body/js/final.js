@@ -1,5 +1,5 @@
 // Final Challenge: find 4 parts, put 2 paths in order, answer 4 questions. 8 of 10 on the first try earns the badge and a certificate.
-import { PARTS } from './data.js?v=5';
+import { PARTS } from './data.js?v=6';
 const FIND = [
   ['ventricles', 'Which part pumps blood all day and all night?'], ['lungs', 'Which parts fill up with air?'], ['stomach', 'Which part mixes food with acid?'], ['liver', 'Which part makes bile and stores sugar?'], ['skull', 'Which bone is a hard case for the brain?'],
   ['thigh', 'Which bone is the longest one in the body?'], ['small-intestine', 'Which part moves most nutrients into the blood?'], ['ribs', 'Which bones make a cage around the heart and lungs?'], ['kneecap', 'Which small bone sits in front of the knee?'], ['large-intestine', 'Which part takes back water from food that is left over?']

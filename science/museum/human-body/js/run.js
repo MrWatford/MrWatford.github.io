@@ -1,6 +1,6 @@
 // Rest and Run: a made-up glass runner. Change what the body is doing and watch the heart and breathing change.
 // Resting heart about 75 beats a minute, hard running about 150 (OpenStax 19.4). Breathing is shown without a running number.
-import { lab, screen } from './labkit.js?v=5';
+import { lab, screen } from './labkit.js?v=6';
 const W = 900, H = 560, GY = 432, MODES = { rest: ['Rest', 0, 75, 15], walk: ['Walk', .5, 100, 22], run: ['Run', 1, 150, 40] };
 const QS = [
   { q: 'Why did the heart beat faster during the run?', a: ['Working muscles need more oxygen', 'The legs shook the heart', 'The air was colder'], right: 0, why: 'Yes! Blood carries oxygen, so a faster heart brings more of it.', wrong: 'Think about what the leg muscles need when they work hard. Try again.' },

@@ -1,10 +1,10 @@
 // Body Explorer: ties the body, the search, the cards and the activities together. Same layout and controls as World Explorer.
-import { Stage, THREE as T } from './stage.js?v=5';
-import { LAYERS, SYSTEMS, PARTS, FINDER, TOUR, WATCH } from './data.js?v=5';
-import { Sound } from './sound.js?v=5';
-import { Guide } from './guide.js?v=5';
-import { showHub } from './hubs.js?v=5';
-import { CASE } from './catalog.js?v=5';
+import { Stage, THREE as T } from './stage.js?v=6';
+import { LAYERS, SYSTEMS, PARTS, FINDER, TOUR, WATCH } from './data.js?v=6';
+import { Sound } from './sound.js?v=6';
+import { Guide } from './guide.js?v=6';
+import { showHub } from './hubs.js?v=6';
+import { CASE } from './catalog.js?v=6';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], app = $('.we-app'), stageEl = $('#we-stage'), ui = $('#bx-ui'), panel = $('#bx-panel'), Q = new URLSearchParams(location.search);
 const PP = window.ExplorerPassport, KEY = 'mw-body.', store = { get(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) { } } };
 export const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,7 +17,7 @@ export const toast = (t) => { const b = $('#bx-toast'); b.textContent = t; b.cla
 export const snd = new Sound();
 let S, mode = 'explore', sel = null, names = true, more01 = store.get('names') === 'all', from = '', seen = new Set((store.get('seen') || '').split(',').filter(x => PARTS[x])), tool = {}, finder = null, tour = -1, big = Q.has('class'), sys = null, visited = new Set((store.get('systems') || '').split(',').filter(x => SYSTEMS[x]));
 export const A = { get stage() { return S; }, still, app, ui, el, esc, live, toast, snd, award, ask, setMode, go: (k) => go(k === 'explore' && from ? from : k), T, $, store, get guide() { return guide; } };
-const guide = new Guide({ el, still, live, snd, store }), WELCOME = 'Welcome! Drag to turn the body. Tap any part to learn about it.';
+const guide = new Guide({ el, still, live, snd, store }), WELCOME = 'This is the human body. Every part has a job. Turn it. Tap it. And see what God has made.';
 
 // ---------- shared pieces ----------
 /** One question with choices. Wrong picks can be tried again. */
@@ -27,7 +27,7 @@ export function ask(host, q, choices, right, why, wrong, done) {
 }
 export function award(id, ev, text, again) {
   const a = window.ExplorerRegistry.get(id), r = PP ? PP.complete({ v: 1, dept: 'body', difficulty: 'explorer', awards: [id], journal: { title: a.title, place: 'Body Explorer' }, ...ev }) : { status: 'none' }; snd.stamp(); $('.bx-award')?.remove();
-  const c = el('bx-card bx-award', `<svg class="we-stamp" viewBox="0 0 200 200" aria-hidden="true" ><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.500"/><g transform="translate(46 46) scale(4.500)" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"><path d="${window.ExplorerRegistry.ICONS[a.icon]}"/></g></svg><h2 tabindex="-1">${r.status === 'already' ? 'You did it again!' : 'Stamp earned: ' + a.title}</h2><p>${text}${r.status === 'already' ? ' This stamp is already in your passport.' : r.saved === false || !PP ? ' This browser could not save it, so it lasts until you close the page.' : ''}</p><div class="bx-row2"><button type="button" class="we-btn">${from ? 'Back to the list' : 'Keep exploring'}</button>${again ? '<button type="button" class="we-btn ghost" data-again>Do it again</button>' : ''}<a class="we-btn ghost" href="../../../history/passport/index.html">Open my passport</a></div>`); c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', a.title); c.style.zIndex = 15; stageEl.append(c); $('h2', c).focus(); $('.we-btn', c).onclick = () => { c.remove(); A.go('explore'); }; guide.say(r.status === 'already' ? 'You did it again! Practice helps you remember.' : 'Great work! You earned a stamp: ' + a.title + '.', 'celebrate'); if (again) $('[data-again]', c).onclick = () => { c.remove(); again(); };
+  const c = el('bx-card bx-award', `<svg class="we-stamp" viewBox="0 0 200 200" aria-hidden="true" ><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="1.500"/><g transform="translate(46 46) scale(4.500)" fill="none" stroke="currentColor" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"><path d="${window.ExplorerRegistry.ICONS[a.icon]}"/></g></svg><h2 tabindex="-1">${r.status === 'already' ? 'You did it again!' : 'Stamp earned: ' + a.title}</h2><p>${text}${r.status === 'already' ? ' This stamp is already in your passport.' : r.saved === false || !PP ? ' This browser could not save it, so it lasts until you close the page.' : ''}</p><div class="bx-row2"><button type="button" class="we-btn">${from ? 'Back to the list' : 'Keep exploring'}</button>${again ? '<button type="button" class="we-btn ghost" data-again>Do it again</button>' : ''}<a class="we-btn ghost" href="../../../history/passport/index.html">Open my passport</a></div>`); c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', a.title); c.style.zIndex = 15; stageEl.append(c); $('h2', c).focus(); $('.we-btn', c).onclick = () => { c.remove(); A.go('explore'); }; guide.say(r.status === 'already' ? 'You did it again. Practice helps you remember.' : 'Well done. You finished it. And you earned a new stamp.', 'celebrate'); if (again) $('[data-again]', c).onclick = () => { c.remove(); again(); };
 }
 
 // ---------- names beside the body ----------
@@ -125,7 +125,32 @@ async function setMode(m) {
 }
 /** The address bar follows along, so the browser's Back button works. */
 const mark = (h) => { const u = location.pathname + location.search + (h ? '#' + h : ''); if (u !== location.pathname + location.search + location.hash) history.pushState(null, '', u); };
-const HINT = { heart: 'Press Open to see inside this heart. Watch which way the blood goes.', skin: 'This is a tiny block of skin, made very big. Tap a name, then try a hot day.', finder: 'The names are hidden now. Tap the part I ask for.', final: 'This is the big review. Take your time and use what you know.' };
+const HINT = { // what he says when an activity opens
+  heart: 'This heart is beating. Press Open to look inside. Then watch which way the blood goes.',
+  'heart-quiz': 'Four chambers. One heart. Can you find them all?',
+  skin: 'This is a tiny block of skin, made very big. Tap a name. Then try a hot day.',
+  finder: 'The names are hidden now. Tap the part I ask for.',
+  final: 'This is the big review. Take your time. Use what you have learned.',
+  skeleton: 'Without bones, you could not stand. Put each group back where it belongs.',
+  joint: 'Bones do not bend. But joints can move. Try each one, and see how.',
+  pairs: 'A muscle can only pull. So your muscles work in pairs. Which one should pull now?',
+  route: 'One red blood cell. One long trip. Help it find its way around the body.',
+  bloodparts: 'One drop of blood. It looks like plain red liquid. But look closer.',
+  breathe: 'Your lungs do not move on their own. Something has to pull the air in. Can you find out what?',
+  run: 'At rest, the heart is calm. Then the running starts. Watch what changes.',
+  villi: 'Three walls. One question. Which wall takes in the most food?',
+  foodpath: 'One bite of apple. One long path. Send it the right way.',
+  helpers: 'Every organ has a job to do. Match each one to its work.',
+  nervepath: 'Your eye sees it. Your hand moves. But what happens in between? Send the message, and find out.',
+  reflex: 'Something is hot. Your hand jumps back before you have time to think. How does it do that?',
+  brainjobs: 'One brain. So many jobs. Find the part that helps with each one.',
+  defense: 'A germ is coming. But your body is ready. Stop it, one step at a time.',
+  filter: 'Three sizes of holes. Only one is just right. Which one cleans the blood best?',
+  waterpath: 'One drink of water. Where does it go? Follow it through the body.',
+  balance: 'Not too much sugar. Not too little. You are the pancreas. Keep it just right.',
+  buildcell: 'A cell has many parts. And every part has a job. Pick the right one.',
+  plantcell: 'A plant cell. An animal cell. What is the same? And what is different?',
+  team: 'One runner. Many parts. Find the ones that work together.' };
 export async function go(k, pop) {
   k ||= 'explore'; if (k === 'home') k = 'explore'; if (mode === 'explore' && !HUBS.includes(k)) from = pop ? from : ''; else if (mode === 'hub' && !HUBS.includes(k)) from = app.dataset.hub; if (k === 'tour') { await go('explore'); if (S) { tour = 0; tourStep(); } return; }
   if (HUBS.includes(k) || k === 'explore') { if (sel) choose(null); else closePanel(); from = ''; if (!pop) mark(k === 'explore' ? '' : k); }
@@ -135,7 +160,7 @@ export async function go(k, pop) {
   if (!S && NEED3D.includes(k)) { await setMode('flat'); const c = el('bx-card bx-need', '<h2 tabindex="-1">This one needs 3D</h2><p>This device can’t show it, but it can do these.</p>'), row = el('bx-row2'), b = el('we-btn', 'Go back', 'button'); b.type = 'button'; b.onclick = () => A.go('explore'); for (const [id, t] of ({ heart: [['route', 'Blood Route Lab'], ['run', 'Rest and Run']], ride: [['route', 'Blood Route Lab'], ['inv-oxygen', 'The Oxygen Delivery Puzzle']], skin: [['defense', 'Defense Lines'], ['inv-cooling', 'The Body’s Cooling System']] })[k] || [['helpers', 'Food Helpers'], ['brainjobs', 'Brain Jobs']]) { const o = el('we-btn go', t, 'button'); o.type = 'button'; o.onclick = () => A.go(id); row.append(o); } row.append(b); c.append(row); ui.append(c); row.firstChild.focus(); return; }
   if (k === 'finder') { await setMode('finder'); startFinder(); guide.say(HINT.finder, 'point'); return; }
   const inv = k.startsWith('inv-') && CASE[k.slice(4)], file = inv ? 'inv' : k.startsWith('heart') ? 'heart' : k; if (!inv && !['heart', 'skin', ...TRIPS, ...LABS].includes(file)) return go('explore', pop); await setMode(file); const wait = el('bx-card', '<p style="margin:0">Getting ready…</p>'); ui.append(wait); const mine = {}; go.now = mine;
-  try { const m = await import(inv ? './inv/frame.js?v=5' : `./${FILE[file] || file}.js?v=5`); if (go.now !== mine || mode !== file) return; wait.remove(); guide.root.hidden = TRIPS.includes(file); if (!inv && !TRIPS.includes(file)) guide.say(HINT[file] || 'Read the step, then try it. If you get stuck, press Hint.', 'point'); const c = await m.start(A, inv ? inv.id : k); if (go.now !== mine || mode !== file) { c?.leave?.(); return; } cur = c; } catch (e) { console.error(e); if (go.now !== mine) return; wait.innerHTML = '<h2>That did not load</h2><p>Check the internet connection and try again.</p>'; const b = el('we-btn', 'Go back', 'button'); b.onclick = () => A.go('explore'); wait.append(b); if (!wait.isConnected) ui.append(wait); }
+  try { const m = await import(inv ? './inv/frame.js?v=6' : `./${FILE[file] || file}.js?v=6`); if (go.now !== mine || mode !== file) return; wait.remove(); guide.root.hidden = TRIPS.includes(file); if (!inv && !TRIPS.includes(file)) guide.say(HINT[k] || HINT[file] || 'Read the step. Then try it. If you get stuck, press Hint.', 'point'); const c = await m.start(A, inv ? inv.id : k); if (go.now !== mine || mode !== file) { c?.leave?.(); return; } cur = c; } catch (e) { console.error(e); if (go.now !== mine) return; wait.innerHTML = '<h2>That did not load</h2><p>Check the internet connection and try again.</p>'; const b = el('we-btn', 'Go back', 'button'); b.onclick = () => A.go('explore'); wait.append(b); if (!wait.isConnected) ui.append(wait); }
 }
 $('.skip-link').onclick = (e) => { e.preventDefault(); const t = $('.inv-panel h2, .bx-side h2, .bx-card h2, .hub h1') || stageEl; t.tabIndex = -1; t.focus(); t.scrollIntoView({ block: 'nearest' }); };
 addEventListener('popstate', () => { const h = location.hash.slice(1); if (/^lab-group/.test(h)) return; go(h, { focus: 1 }); });

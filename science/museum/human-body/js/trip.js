@@ -1,11 +1,9 @@
 // The trip engine: start card, shrinking, pilot's window, looking around, stops, one job, the ride back, and two questions.
 // Each trip (lungs.js and later ones) gives it a "def": the words, the little map, and a world to fly through.
-import { THREE as T } from './stage.js?v=5';
-import { buildShip, Cab } from './ship.js?v=5';
+import { THREE as T } from './stage.js?v=6';
+import { buildShip, Cab } from './ship.js?v=6';
 export const sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
-
-const voice = () => { try { const v = speechSynthesis.getVoices().filter(x => x.localService); return v.find(x => /^en/i.test(x.lang) && /samantha|natural|aria|jenny|google us/i.test(x.name)) || v.find(x => /^en[-_]US/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)); } catch (e) { return null; } };
 
 /** Two questions, then the stamp. */
 function questions(A, def) {
@@ -35,7 +33,7 @@ export async function startTrip(A, def) {
   const jobLeg = legs.findIndex(l => l.job), starts = []; let run = 0; legs.slice(0, jobLeg).forEach(l => { starts.push(run); run += l.len; });
   const legAt = (x) => { let i = 0; while (i < jobLeg - 1 && x >= starts[i + 1]) i++; return i; }, END = W.jobAt, OUT = 64, on = !!W.endAt; // "on" means the trip keeps going forward after the job
   const outU = () => on ? (d - W.outAt) / (W.endAt - W.outAt) : (END - d) / (END - OUT);
-  let bank = 0, full01 = 0, beat = 0, sndT = 0, crunch = 0; let d = 26, dir = 1, state = 'in', leg = -1, t = 0, pause = false, begun = calm, launch = 0, gone = false, over = false, inside = !calm, yaw = 0, pitch = 0, stx = 0, sty = 0, intro = calm ? 1 : 0, reading = false, full = false, idle = 0, sent = 0, hold = null, tagT = 0;
+  let bank = 0, full01 = 0, beat = 0, sndT = 0, crunch = 0; let d = 26, dir = 1, state = 'in', leg = -1, t = 0, pause = false, begun = calm, launch = 0, gone = false, over = false, inside = !calm, yaw = 0, pitch = 0, stx = 0, sty = 0, intro = calm ? 1 : 0, reading = false, full = false, idle = 0, sent = 0, hold = null, tagT = 0, skipped = false;
   const J = def.job, all = J.need * J.parts.length;
 
   // ---------- on-screen pieces ----------
@@ -43,13 +41,13 @@ export async function startTrip(A, def) {
   const P = (x) => x * .74, prog = () => state === 'in' ? P(d / END) : state === 'job' ? .74 + .12 * sent / all : .86 + .14 * outU();
   const bar = el('we-bar bx-dash', `<div class="txt" role="status"></div><div class="bx-prog" aria-hidden="true"><i></i>${[...starts.slice(1).map(x => P(x / END)), .74, .86].map(x => `<u style="left:${(x * 100).toFixed(1)}%"></u>`).join('')}</div><div class="bx-row3"></div>`); ui.append(bar);
   const say = (b, s) => { $('.txt', bar).innerHTML = `<b>${b}</b><span>${s}</span>`; };
-  const read = (s) => { if (!reading) return; const v = voice(); if (!v) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s.replace(/<[^>]+>/g, '')); u.voice = v; u.rate = .98; speechSynthesis.speak(u); };
-  const announce = (b, s) => { say(b, s); A.live(b + '. ' + s.replace(/<[^>]+>/g, '')); if (begun) { snd.tick(); read(b + '. ' + s); } };
+  const read = (s, soft) => { if (reading) A.guide.narrate(s, soft); };
+  const announce = (b, s, soft) => { say(b, s); A.live(b + '. ' + s.replace(/<[^>]+>/g, '')); if (begun) { snd.tick(); read((state === 'job' && sent ? '' : b.replace(/[.!?]$/, '') + '. ') + s, soft); } };
   const buttons = () => {
     const job = state === 'job' && sent < all, k = Math.floor(sent / J.need), r = $('.bx-row3', bar);
     r.innerHTML = `${calm || job ? '' : `<button type="button" class="we-btn ghost" data-p>${pause ? 'Go' : 'Pause'}</button>`}<button type="button" class="we-btn" data-n>${job ? J.parts[k].button : state === 'job' ? (on ? 'Ride on' : 'Ride back out') : state === 'out' ? 'Finish' : calm ? 'Next picture' : 'Next stop'}</button>${calm ? '' : `<button type="button" class="we-btn ghost" data-v>${inside ? 'Outside' : 'Inside'}</button>`}<button type="button" class="we-btn ghost" data-x>Leave</button>`;
     $('[data-x]', r).onclick = () => A.go('explore'); $('[data-n]', r).onclick = next; const p = $('[data-p]', r), v = $('[data-v]', r);
-    if (p) p.onclick = () => { pause = !pause; p.textContent = pause ? 'Go' : 'Pause'; if (pause) hush(); try { pause ? speechSynthesis.pause() : speechSynthesis.resume(); } catch (e) { } };
+    if (p) p.onclick = () => { pause = !pause; p.textContent = pause ? 'Go' : 'Pause'; if (pause) hush(); A.guide.hold(pause); };
     if (v) v.onclick = () => { blink(); setView(!inside); };
   };
   const blink = () => { if (calm) return; fade.classList.remove('run'); void fade.offsetWidth; fade.classList.add('run'); tag.hidden = true; };
@@ -59,13 +57,13 @@ export async function startTrip(A, def) {
   const still = (i) => starts[i] + (legs[i].pose ?? legs[i].len * .45);
   function next() {
     if (pause) { pause = false; buttons(); }
-    if (state === 'in') { const i = legAt(d); if (i >= jobLeg - 1) { d = END; blink(); arrive(); } else { d = calm ? still(i + 1) : starts[i + 1] + 4; blink(); } if (calm) step(0); S.dirty = true; return; }
+    if (state === 'in') { skipped = true; const i = legAt(d); if (i >= jobLeg - 1) { d = END; blink(); arrive(); } else { d = calm ? still(i + 1) : starts[i + 1] + 4; blink(); } if (calm) step(0); S.dirty = true; return; }
     if (state === 'job') { if (sent < all) { const k = Math.floor(sent / J.need); if (!W.send(k)) return; count(); } else goOut(); return; }
     finish();
   }
   const keep = (i) => A.store.set('trip-' + def.id, i > 0 ? String(i) : ''), kept = Math.min(jobLeg, +A.store.get('trip-' + def.id) || 0); // the last stop, so a student can come back to it
-  function arrive() { if (state === 'job') return; state = 'job'; leg = jobLeg; keep(jobLeg); W.job(0); jobSay(); buttons(); $('[data-n]', bar)?.focus({ preventScroll: true }); }
-  function jobSay(hint) { const k = Math.floor(sent / J.need), p = J.parts[k]; if (!p) { announce(legs[jobLeg].name, J.done); return; } const n = sent % J.need; if (n || hint) say(legs[jobLeg].name, hint || p.ask + ` <b class="bx-n">${n} of ${J.need}</b>`); else announce(legs[jobLeg].name, (k ? '' : legs[jobLeg].text + ' ') + p.ask); }
+  function arrive(soft) { if (state === 'job') return; state = 'job'; leg = jobLeg; keep(jobLeg); W.job(0); jobSay('', soft); buttons(); $('[data-n]', bar)?.focus({ preventScroll: true }); }
+  function jobSay(hint, soft) { const k = Math.floor(sent / J.need), p = J.parts[k]; if (!p) { announce(legs[jobLeg].name, J.done); return; } const n = sent % J.need; if (n || hint) say(legs[jobLeg].name, hint || p.ask + ` <b class="bx-n">${n} of ${J.need}</b>`); else announce(legs[jobLeg].name, (k ? '' : legs[jobLeg].text + ' ') + p.ask, soft); }
   function count() { const was = Math.floor(sent / J.need); sent++; const now = Math.floor(sent / J.need); def.hud(cock, sent); if (now !== was) { W.job(now); snd.good(); } else snd.tone([[620 + sent * 60, 0, .16, .16], [930 + sent * 80, .08, .2, .12]]); jobSay(); if (now !== was) { buttons(); $('[data-n]', bar)?.focus({ preventScroll: true }); } if (calm) step(0); S.dirty = true; }
   function goOut() { state = 'out'; leg = jobLeg + 1; if (on) d = W.outAt; else dir = -1; intro = calm ? 1 : .2; yaw = pitch = stx = sty = 0; if (calm) d = legs[leg].pose; blink(); announce(legs[leg].name, legs[leg].text); buttons(); if (calm) step(0); S.dirty = true; }
   function finish() { if (over) return; over = true; keep(0); pause = false; bar.remove(); tag.hidden = true; hush(); questions(A, def); }
@@ -86,13 +84,13 @@ export async function startTrip(A, def) {
   const enter = () => { if (S.view === scene) return; launch = 0; S.stop(); S.select(null); fade.style.opacity = ''; $('.bx-shrink', ui)?.remove(); S.view = scene; S.viewCam = cam; begun = true; bar.hidden = false; buttons(); setView(inside); blink(); leg = -1; snd.tone([[180, 0, .5, .3], [120, .12, .7, .3]]); };
   const begin = (quick) => {
     if (begun) return; if (launch) { if (quick === true) enter(); return; } $('.bx-start', ui)?.remove(); if (quick === true || calm) return enter(); launch = 1;
-    const h = el('bx-shrink', '<p role="status"><small>Your size</small><b>5 feet tall</b></p><button type="button" class="we-btn ghost">Skip</button>'); ui.append(h); $('button', h).onclick = enter;
+    const h = el('bx-shrink', '<p role="status"><small>Your size</small><b>5 feet tall</b></p><button type="button" class="we-btn ghost">Skip</button>'); ui.append(h); if (def.verse) read('The Bible says: ' + def.verse[0]); $('button', h).onclick = () => { A.guide.hush(); enter(); };
     const big = $('b', h), T0 = performance.now(), MS = 6200, size = [[0, '5 feet tall'], [.16, 'As small as a doll'], [.34, 'As small as an ant'], [.54, 'As small as a grain of sand'], [.76, 'Smaller than a speck of dust']]; let k0 = -1;
     S.select(def.focus.part); S.flyTo({ az: def.focus.az, el: def.focus.el, dist: def.focus.dist || 20, t: new T.Vector3(...def.focus.at) }, { ms: MS, done: () => { if (launch) enter(); } });
     const watch = () => { if (!launch || gone) return; const u = (performance.now() - T0) / MS; let k = 0; size.forEach((s, i) => { if (u >= s[0]) k = i; }); if (k !== k0) { k0 = k; big.textContent = size[k][1]; big.style.fontSize = (44 - k * 5) + 'px'; snd.tone([[640 - k * 95, 0, .22, .12], [430 - k * 60, .1, .3, .12]]); } fade.style.opacity = u > .86 ? Math.min(1, (u - .86) / .12) : ''; if (u < 1.3) requestAnimationFrame(watch); else enter(); }; watch();
   };
   if (!calm) {
-    bar.hidden = true; const c = el('bx-card bx-start', `<h2 tabindex="-1">${def.title}</h2><p>${def.mission}</p><p><b>Drag</b> to steer and look around. <b>Tap</b> anything to learn its name.</p><label class="bx-row">${def.soundName || 'Breathing sounds'} <input type="checkbox" data-s></label>${voice() ? '<label class="bx-row">Read the words to me <input type="checkbox" data-r></label>' : ''}${document.fullscreenEnabled ? '<label class="bx-row">Fill the whole screen <input type="checkbox" data-f checked></label>' : ''}<div class="bx-row2">${kept ? `<button type="button" class="we-btn" data-k>Resume at stop ${kept + 1}</button>` : ''}<button type="button" class="we-btn${kept ? ' ghost' : ''}" data-g>${kept ? 'Start over' : 'Start the trip'}</button><button type="button" class="we-btn ghost">Go back</button></div>`);
+    bar.hidden = true; const c = el('bx-card bx-start', `<h2 tabindex="-1">${def.title}</h2>${def.verse ? `<p class="inv-verse">“${def.verse[0]}”<cite>${def.verse[1]} (KJV)</cite></p>` : ''}<p>${def.mission}</p><p><b>Drag</b> to steer and look around. <b>Tap</b> anything to learn its name.</p><label class="bx-row">${def.soundName || 'Breathing sounds'} <input type="checkbox" data-s></label><label class="bx-row">Read the words to me <input type="checkbox" data-r${A.guide.on ? ' checked' : ''}></label>${document.fullscreenEnabled ? '<label class="bx-row">Fill the whole screen <input type="checkbox" data-f checked></label>' : ''}<div class="bx-row2">${kept ? `<button type="button" class="we-btn" data-k>Resume at stop ${kept + 1}</button>` : ''}<button type="button" class="we-btn${kept ? ' ghost' : ''}" data-g>${kept ? 'Start over' : 'Start the trip'}</button><button type="button" class="we-btn ghost">Go back</button></div>`);
     const g = $('[data-g]', c), rs = $('[data-k]', c), bk = c.querySelector('.bx-row2 button:last-child'), k = $('[data-s]', c), rd = $('[data-r]', c), fs = $('[data-f]', c); k.checked = snd.on; ui.append(c); $('h2', c).focus({ preventScroll: true }); bk.onclick = () => A.go('explore');
     if (rs) rs.onclick = () => { go = kept; g.onclick(); }; let go = 0;
     g.onclick = () => { snd.set(k.checked); reading = !!rd?.checked; if (fs?.checked && !document.fullscreenElement) cv.parentElement.requestFullscreen?.().then(() => { full = true; }).catch(() => { }); if (go) jump(go, 4); else begin(); };
@@ -126,8 +124,8 @@ export async function startTrip(A, def) {
     // how full the lungs are: filling on the way in, one breath after another at the air sac, emptying on the way out
     { const go = def.flow ? .5 - .5 * Math.cos(ph) : state === 'in' ? .12 + .68 * d / END + .2 * Math.sin(ph) * (d / END + .3) : state === 'job' ? .5 - .5 * Math.cos(ph) : .1 + .8 * (d - OUT) / (END - OUT); full01 += (clamp(go, 0, 1) - full01) * (calm ? 1 : Math.min(1, dt * 3)); }
     let v = 0;
-    if (!pause && !calm && !over) { if (state === 'in') { const l = legs[legAt(d)]; v = l.speed * (.75 + .5 * Math.max(0, air)) * (.35 + .65 * intro) * (.08 + .92 * sm(0, 70, END - d)); d = Math.min(END, d + v * dt); if (END - d < .6) arrive(); } else if (state === 'out') { v = legs[leg].speed * intro * (.15 + .85 * sm(0, 160, d - OUT + 20)); if (on) { v = legs[leg].speed * intro * (.2 + .8 * sm(0, 60, W.endAt - d)); d = Math.min(W.endAt, d + v * dt); if (d >= W.endAt - .8) finish(); } else { d = Math.max(OUT, d - v * dt); if (d <= OUT + .5) finish(); } } }
-    if (state === 'in') { const i = legAt(d); if (i !== leg) { leg = i; if (begun) keep(i); announce(legs[i].name, legs[i].text); } }
+    if (!pause && !calm && !over) { if (state === 'in') { const l = legs[legAt(d)]; v = l.speed * (.75 + .5 * Math.max(0, air)) * (.35 + .65 * intro) * (.08 + .92 * sm(0, 70, END - d)); d = Math.min(END, d + v * dt); if (END - d < .6) arrive(true); } else if (state === 'out') { v = legs[leg].speed * intro * (.15 + .85 * sm(0, 160, d - OUT + 20)); if (on) { v = legs[leg].speed * intro * (.2 + .8 * sm(0, 60, W.endAt - d)); d = Math.min(W.endAt, d + v * dt); if (d >= W.endAt - .8) finish(); } else { d = Math.max(OUT, d - v * dt); if (d <= OUT + .5) finish(); } } }
+    if (state === 'in') { const i = legAt(d); if (i !== leg) { leg = i; if (begun) keep(i); announce(legs[i].name, legs[i].text, !skipped); skipped = false; } }
     if (!hold) { idle += dt; if (idle > 2.2) { yaw *= Math.pow(.25, dt); pitch *= Math.pow(.25, dt); } } else idle = 0;
     const bi = $('.bx-prog i', bar); if (bi) bi.style.width = clamp(prog() * 100, 0, 100) + '%';
     hear(dt, air, v);
@@ -156,6 +154,6 @@ export async function startTrip(A, def) {
     pick() { }, setView, begin, next, aim, tap, finish, step, look: (y, p) => { yaw = y; pitch = p; idle = -9; }, hold: (v) => { pause = v; }, W, cam,
     jump,
     get d() { return d; }, set d(x) { d = x; step(0); S.dirty = true; }, get state() { return state; }, get sent() { return sent; }, get leg() { return leg; },
-    leave() { gone = true; launch = 0; hush(); S.stop(); S.select(null); try { speechSynthesis.cancel(); } catch (e) { } if (full && document.fullscreenElement) document.exitFullscreen?.(); fade.remove(); clearTimeout(tagT); cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', upp); document.removeEventListener('keydown', keys); if (snd.on && snd.wind) { snd.wind.gain.cancelScheduledValues(snd.c.currentTime); snd.wind.gain.setTargetAtTime(.22, snd.c.currentTime, .2); } ro.disconnect(); S.extra = null; S.view = S.viewCam = null; S.locked = false; cab.dispose(); scene.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); }); }
+    leave() { gone = true; launch = 0; hush(); S.stop(); S.select(null); A.guide.hush(); if (full && document.fullscreenElement) document.exitFullscreen?.(); fade.remove(); clearTimeout(tagT); cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', upp); document.removeEventListener('keydown', keys); if (snd.on && snd.wind) { snd.wind.gain.cancelScheduledValues(snd.c.currentTime); snd.wind.gain.setTargetAtTime(.22, snd.c.currentTime, .2); } ro.disconnect(); S.extra = null; S.view = S.viewCam = null; S.locked = false; cab.dispose(); scene.traverse(o => { o.geometry?.dispose(); o.material?.dispose?.(); }); }
   };
 }

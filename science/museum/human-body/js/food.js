@@ -1,28 +1,28 @@
 // Follow the Food: from the mouth to the small intestine, riding with a bite of apple. Drawn in code. Not to scale.
 // Facts checked 2026-12-28 with OpenStax Anatomy and Physiology 2e (23.3 to 23.6) and NIDDK "Your digestive system and how it works".
-import { THREE as T, NOISE } from './stage.js?v=5';
-import { startTrip, sm } from './trip.js?v=5';
+import { THREE as T, NOISE } from './stage.js?v=6';
+import { startTrip, sm } from './trip.js?v=6';
 
 const DEF = {
-  id: 'food', title: 'Follow the Food', award: 'body.food', gut: true, counts: ['Sugar', 'Fat'], soundName: 'Tummy sounds',
+  id: 'food', title: 'Follow the Food', verse: ['Thou openest thine hand, and satisfiest the desire of every living thing.', 'Psalm 145:16'], award: 'body.food', gut: true, counts: ['Sugar', 'Fat'], soundName: 'Tummy sounds',
   mission: 'Your mission: ride along with a bite of apple. Then move the good parts out of the food and into the body.',
   focus: { part: null, dist: 235, az: .06, el: .02, at: [0, 1512, 172] },
   legs: [
-    { name: 'The mouth', len: 118, speed: 13, pose: 26, text: 'Chomp! Teeth crush the food. Spit, called saliva, wets it and starts to break it down.', alt: 'Inside a mouth, with rows of teeth on both sides and a tongue below.' },
-    { name: 'The big swallow', len: 122, speed: 17, pose: 14, text: 'Gulp! A flap called the epiglottis folds down over your windpipe. It sends food the right way.', alt: 'The throat, with a flap folding down over a dark opening.' },
-    { name: 'The squeeze', len: 320, speed: 32, pose: 100, text: 'This is the esophagus. Muscles squeeze behind you and push you along, like toothpaste in a tube.', alt: 'A soft, folded tube.' },
-    { name: 'The stomach', len: 280, speed: 21, pose: 86, text: 'Strong muscles mix the food with acid and juices. After a few hours it is a thick soup called chyme.', alt: 'A big folded room with a pool of yellow liquid.' },
+    { name: 'The mouth', len: 118, speed: 13, pose: 26, text: 'Teeth crush the food. Spit, called saliva, wets it. And the food begins to break down.', alt: 'Inside a mouth, with rows of teeth on both sides and a tongue below.' },
+    { name: 'The big swallow', len: 122, speed: 17, pose: 14, text: 'A flap folds down over your windpipe. It is called the epiglottis. And it sends the food the right way.', alt: 'The throat, with a flap folding down over a dark opening.' },
+    { name: 'The squeeze', len: 320, speed: 32, pose: 100, text: 'This is the esophagus. Muscles squeeze behind you, and they push you along, like toothpaste in a tube.', alt: 'A soft, folded tube.' },
+    { name: 'The stomach', len: 280, speed: 21, pose: 86, text: 'Strong muscles mix the food with acid and juices. Hours go by. And the food becomes a thick soup, called chyme.', alt: 'A big folded room with a pool of yellow liquid.' },
     { name: 'Bile and juices', len: 180, speed: 20, pose: 52, text: 'Look for the green drops. That is bile, made by the liver. It breaks fat into tiny drops. Juice from the pancreas helps, too.', alt: 'Green and cream drops flowing from an opening in the wall.' },
-    { name: 'Tiny fingers', len: 325, speed: 27, pose: 120, text: 'You are in the small intestine. The tiny fingers are villi. They give food much more wall to soak into.', alt: 'A tunnel with walls covered in tiny pink fingers.' },
+    { name: 'Tiny fingers', len: 325, speed: 27, pose: 120, text: 'This is the small intestine. The tiny fingers are villi. They give the food much more wall to soak into.', alt: 'A tunnel with walls covered in tiny pink fingers.' },
     { name: 'Into the body', job: true, text: 'Look inside these big villi. The red loops carry blood.', alt: 'Tall see-through fingers with red loops of blood vessels inside.' },
-    { name: 'What is left', speed: 34, pose: 1720, text: 'The large intestine takes back water. What is left over is waste, and it leaves your body. Trip complete!', alt: 'A wide tunnel with rounded pouches.' }
+    { name: 'What is left', speed: 34, pose: 1720, text: 'The large intestine takes back the water. What is left over is waste, and it leaves your body. The trip is complete.', alt: 'A wide tunnel with rounded pouches.' }
   ],
   job: {
     need: 4, parts: [
       { id: 'su', button: 'Send sugar in', ask: 'Tap the <b class="bx-o2">blue rings</b>. They are sugar from the apple.', wrong: 'That is fat. It goes to a different place. Tap a blue ring first.' },
-      { id: 'fa', button: 'Send fat in', ask: 'Sugar rides away in the blood. Fat takes the pale tube in the middle, called a lymph vessel. Tap the <b class="bx-co">yellow drops</b>.', wrong: 'That is sugar. You already sent that in. Tap a yellow drop.' }
+      { id: 'fa', button: 'Send fat in', ask: 'Sugar rides away in the blood. But fat takes another path. It goes into the pale tube in the middle, called a lymph vessel. Tap the <b class="bx-co">yellow drops</b>.', wrong: 'That is sugar. You already sent that in. Tap a yellow drop.' }
     ],
-    done: 'You did it! The blood takes the sugar to the liver first. Then food reaches cells all over your body.'
+    done: 'You did it. The blood takes the sugar to the liver first. And then, food reaches cells all over your body.'
   },
   questions: [
     { q: 'What does the epiglottis do when you swallow?', a: ['It covers the windpipe', 'It chews the food', 'It makes acid'], right: 0, why: 'Yes! It folds down like a lid, so food does not go toward your lungs.', wrong: 'Remember the flap in your throat. Try again.' },

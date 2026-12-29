@@ -1,5 +1,5 @@
 // The tiny ship, seen from outside and from the pilot's seat. Shared by every trip. (The Bloodstream Ride has its own copy.)
-import { THREE as T } from './stage.js?v=5';
+import { THREE as T } from './stage.js?v=6';
 
 /** The ship from outside. Its nose points down -z. */
 export function buildShip() {

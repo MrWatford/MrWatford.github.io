@@ -1,6 +1,6 @@
 // Muscle Pairs: pick the muscle that pulls. The biceps bends the elbow and the triceps straightens it.
-import { rig, dash, run, T, ARM } from './bones3d.js?v=5';
-import { natural } from './stage.js?v=5';
+import { rig, dash, run, T, ARM } from './bones3d.js?v=6';
+import { natural } from './stage.js?v=6';
 const ROUNDS = [
   { to: 1, ask: '<b>1 of 4.</b> The arm is straight. Which muscle should pull to <b>bend</b> it?', yes: 'The biceps pulls and gets short and thick. The forearm comes up.', no: 'The triceps makes the arm straight, and it is already straight. Try the front muscle.' },
   { to: 0, ask: '<b>2 of 4.</b> Now <b>straighten</b> the arm. Which muscle should pull?', yes: 'The triceps pulls the arm straight. The biceps gets long and thin again.', no: 'The biceps can only pull. It cannot push the arm back down. Try the other muscle.' },
