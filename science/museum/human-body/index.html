@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Body Explorer | Mr. Watford</title>
-  <meta name="description" content="Spin and zoom a life-size 3D body. Explore ten body systems, open a beating heart, look inside the skin, ride through the bloodstream, follow a nerve message, build a skeleton, and see inside a kidney and a living cell.">
+  <meta name="description" content="Spin and zoom a life-size 3D body. Solve 25 body investigations. Explore ten body systems, open a beating heart, look inside the skin, ride through the bloodstream, follow a nerve message, build a skeleton, and see inside a kidney and a living cell.">
   <link rel="icon" href="../../../images/mr-watford/face.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../css/style.css?v=df1">
   <link rel="stylesheet" href="css/explorer.css?v=1">
-  <link rel="stylesheet" href="css/body.css?v=4">
+  <link rel="stylesheet" href="css/body.css?v=5">
+  <link rel="stylesheet" href="css/inv.css?v=5">
   <link rel="modulepreload" href="lib/three.module.min.js">
 </head>
 <body class="we-body bx">
@@ -38,6 +39,8 @@
 </header>
 <main id="main" class="we-app" data-mode="explore" data-panel="closed">
   <h1 class="sr-only">Body Explorer</h1>
+  <nav class="bx-tabs" id="bx-tabs" aria-label="Body Explorer"><div class="container"><a href="#" data-tab="explore" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.600"/><path d="M12 8v7M7 10.500h10M12 15l-3.500 6M12 15l3.500 6"/></svg><span class="l">Explore the Body</span><span class="s" aria-hidden="true">Body</span></a><a href="#expeditions" data-tab="expeditions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c0-3 4-4.500 8.500-4.500S21 11 21 14s-4 4.500-8.500 4.500S4 17 4 14z M10.500 9.500V6.500h4v3 M4 14l-2-2.500v5z"/><circle cx="10" cy="14" r="1.200"/><circle cx="15" cy="14" r="1.200"/></svg><span class="l">Body Expeditions</span><span class="s" aria-hidden="true">Trips</span></a><a href="#investigations" data-tab="investigations"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M8 10.500h5M10.500 8v5"/></svg><span class="l">Body Investigations</span><span class="s" aria-hidden="true">Cases</span></a><a href="#labs" data-tab="labs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.200 15h9.600"/></svg><span class="l">Interactive Labs</span><span class="s" aria-hidden="true">Labs</span></a><a href="#study" data-tab="study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.500C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.500-6-1.500-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.500"/></svg><span class="l">Study & Review</span><span class="s" aria-hidden="true">Study</span></a><a href="#progress" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.700 6.200.800-4.500 4.300 1.100 6.200-5.500-3-5.500 3 1.100-6.200L3.100 9.500l6.200-.800z"/></svg><span class="l">My Progress</span><span class="s" aria-hidden="true">Progress</span></a></div></nav>
+  <div id="bx-hub" class="bx-hub"></div>
   <div class="we-stage" id="we-stage" tabindex="-1">
     <canvas class="we-canvas" id="bx-canvas" tabindex="0" role="application" aria-label="3D body. Drag or use the arrow keys to turn it. Plus and minus zoom. Use the Parts list to choose a part."></canvas>
     <svg class="bx-lines" id="bx-lines" aria-hidden="true"></svg>
@@ -57,7 +60,9 @@
     </div>
     <nav class="we-rail" id="bx-rail" aria-label="Explorer tools"></nav>
     <div class="we-view" id="bx-view" role="group" aria-label="Move the body"></div>
-    <button type="button" class="bx-ride" id="bx-ride"><svg viewBox="0 0 150 80" aria-hidden="true"><g class="cells"><ellipse cx="20" cy="18" rx="12" ry="8"/><ellipse cx="128" cy="64" rx="13" ry="9"/><ellipse cx="36" cy="66" rx="9" ry="6"/><ellipse cx="118" cy="14" rx="9" ry="6"/></g><path d="M132 40c0-12-20-20-52-20-28 0-44 9-44 20s16 20 44 20c32 0 52-8 52-20z" fill="#f4f8f7"/><path d="M70 21c2-9 34-9 38 2z" fill="#ffcf6b"/><path d="M36 40L18 28v24z" fill="#1f9c8d"/><path d="M52 58c10 5 40 5 54 0l-6 9H60z" fill="#1f9c8d"/><g fill="#ffdf9c" stroke="#1f9c8d" stroke-width="3"><circle cx="66" cy="40" r="7"/><circle cx="88" cy="40" r="7"/><circle cx="110" cy="40" r="7"/></g></svg><span><strong>Ride the Bloodstream</strong><small>Shrink down and fly through a beating heart</small></span><b aria-hidden="true">Go</b></button>
+    <button type="button" class="bx-ride" id="bx-ride"><svg viewBox="0 0 150 80" aria-hidden="true"><g class="cells"><ellipse cx="20" cy="18" rx="12" ry="8"/><ellipse cx="128" cy="64" rx="13" ry="9"/><ellipse cx="36" cy="66" rx="9" ry="6"/><ellipse cx="118" cy="14" rx="9" ry="6"/></g><path d="M132 40c0-12-20-20-52-20-28 0-44 9-44 20s16 20 44 20c32 0 52-8 52-20z" fill="#f4f8f7"/><path d="M70 21c2-9 34-9 38 2z" fill="#ffcf6b"/><path d="M36 40L18 28v24z" fill="#f5c431"/><path d="M52 58c10 5 40 5 54 0l-6 9H60z" fill="#f5c431"/><g fill="#cfe6d6" stroke="#2e7d4a" stroke-width="3"><circle cx="66" cy="40" r="7"/><circle cx="88" cy="40" r="7"/><circle cx="110" cy="40" r="7"/></g></svg><span><strong>Ride the Bloodstream</strong><small>Shrink down and fly through a beating heart</small></span><b aria-hidden="true">Go</b></button>
+    <button type="button" class="we-btn ghost bx-back" id="bx-back">← Back</button>
+    <div id="bx-guide-spot"></div>
     <div id="bx-ui"></div>
     <aside class="we-panel" id="bx-panel" aria-labelledby="bx-name" hidden><div class="we-panel-in" id="bx-panel-in"></div></aside>
     <div class="we-toast" id="bx-toast" role="status" aria-live="polite"></div>
@@ -67,7 +72,7 @@
   <p class="sr-only" id="bx-live" role="status" aria-live="polite"></p>
   <noscript><p class="we-noscript">The Body Explorer needs JavaScript. <a href="../../index.html">Back to Science</a></p></noscript>
 
-  <section class="bx-study" id="study" aria-labelledby="study-h">
+  <section class="bx-study" id="study-notes" hidden aria-labelledby="study-h">
     <div class="container">
       <h2 id="study-h">Study notes</h2>
       <div class="bx-cols">
@@ -206,7 +211,7 @@
 </footer>
 <script src="../../../js/explorer/passport-core.js?v=3"></script>
 <script src="../../../js/explorer/registry.js?v=4"></script>
-<script src="awards.js?v=4"></script>
-<script type="module" src="js/main.js?v=4"></script>
+<script src="awards.js?v=5"></script>
+<script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>
