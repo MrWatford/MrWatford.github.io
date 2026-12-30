@@ -119,6 +119,17 @@ window.GAMES = [
     alt: "A big-headed player in blue fires a flaming bicycle kick at a surprised player near the goal.",
     input: "Keyboard, touch, or a game controller.",
     enabled: true
+  },
+  {
+    id: "army-overload",
+    title: "Army Overload",
+    path: "typing/games/army-overload/index.html",
+    teaser: "Steer squads through number gates, turn a few soldiers into thousands, and beat the bigger army in 100 levels.",
+    category: "Strategy",
+    thumb: "images/games/thumbs/army-overload.jpg",
+    alt: "Thousands of small blue soldiers pour through glowing number gates toward a red army.",
+    input: "Mouse, touch, or keyboard.",
+    enabled: true
   }
 ];
 
