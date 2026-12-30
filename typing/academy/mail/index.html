@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watford Mail | Email &amp; Communication | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css?v=sg2">
+  <link rel="stylesheet" href="../../../css/academy.css?v=3">
+  <link rel="stylesheet" href="../../../css/watford-os.css?v=1">
+  <link rel="stylesheet" href="../../../css/cyber.css?v=1">
+  <link rel="stylesheet" href="../../../css/mail.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../../index.html">Home</a></li>
+          <li><a href="../../index.html" aria-current="page">Typing</a></li>
+          <li><a href="../../../science/index.html">Science</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-body ls-page">
+    <div class="container">
+      <div class="panel ls-head">
+        <p class="panel-head"><span class="ic" aria-hidden="true">✉️</span> Technology Academy • Email &amp; Communication</p>
+        <div class="panel-body">
+          <p class="breadcrumb wm-noprint"><a href="../../index.html">← Technology Academy</a></p>
+          <h1>Watford Mail</h1>
+          <p class="lead">Learn to write clear, polite emails in a pretend mail program.</p>
+          <p class="ls-meta"><span class="ls-chip">10 lessons</span><span class="ls-chip">Levels 1–3</span><span class="ls-chip">Nothing is really sent</span><span class="ls-chip" id="wm-progress"></span></p>
+          <div class="cy-hero" id="wm-hero"></div>
+        </div>
+      </div>
+
+      <div class="ac-section-h"><h2>Lessons</h2><p>Go in order. Each one teaches a new skill.</p></div>
+      <div class="om-list" id="wm-list"></div>
+
+      <div class="ac-section-h"><h2>Tools</h2><p>Use these any time.</p></div>
+      <div class="om-list"><a class="om-card" href="mailbox.html"><h3>📬 Practice Mailbox</h3><p>Explore the whole mail program with no jobs to finish.</p></a><a class="om-card" href="guide.html"><h3>📖 Email Writing Guide</h3><p>Good and bad examples, a checklist, and a rubric to print.</p></a></div>
+
+      <div class="panel" style="margin-top:30px">
+        <h2 class="panel-head">Good to know</h2>
+        <div class="panel-body">
+          <p><b>Nothing here is really sent.</b> The people and businesses are made up. Your messages stay in this browser on this device.</p>
+          <p><b>Leave out private facts.</b> You play a made-up person, so you never need your own name, address, or password.</p>
+        </div>
+      </div>
+      <noscript><p class="panel panel-body">The Email Center needs JavaScript turned on.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../../index.html">
+          <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="../../index.html">Technology Academy</a></li>
+          <li><a href="../../../science/index.html">Science Experiments</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Academy progress is saved only in this browser on this device.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script src="../../../js/site.js"></script>
+  <script src="../../../js/academy/departments.js?v=10"></script>
+  <script src="../../../js/academy/progress.js?v=10"></script>
+  <script src="../../../js/academy/watford-os/fs.js?v=1"></script>
+  <script src="../../../js/academy/mail/app.js?v=1"></script>
+  <script src="../../../js/academy/mail/lessons.js?v=1"></script>
+  <script>
+  (function () {
+    var LV = ["", "Beginner", "Apprentice", "Intermediate", "Advanced", "Master Challenge"], A = window.Academy;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function hero(done) {
+      var F = 'font-family="Nunito Sans,Arial,sans-serif"', env = "", i, x, y, ok;
+      for (i = 0; i < 10; i++) { x = 560 + (i % 5) * 70; y = 92 + Math.floor(i / 5) * 78; ok = A && A.isDone(WM.lessons[i].id); env += '<g transform="translate(' + x + "," + y + ')"><rect width="58" height="42" rx="6" fill="' + (ok ? "#fff" : "#7985cf") + '"/><path d="M4 7l25 18L54 7" fill="none" stroke="' + (ok ? "#1b8a4b" : "#4a57ab") + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="29" y="60" text-anchor="middle" ' + F + ' font-size="14" font-weight="800" fill="#fff">' + (ok ? "✓ " : "") + (i + 1) + "</text></g>"; }
+      var rows = [["Mrs. Dalton", "Field trip on Thursday", "#1a62c4"], ["Riverbend Library", "Your book is ready", "#1b7a43"], ["Mom", "Dentist on Tuesday", "#8a3fa0"]].map(function (r, k) { return '<g transform="translate(142,' + (92 + k * 46) + ')"><rect width="318" height="38" rx="6" fill="' + (k ? "#f1f3fb" : "#dfe5fa") + '"/><circle cx="21" cy="19" r="12" fill="' + r[2] + '"/><text x="21" y="24" text-anchor="middle" ' + F + ' font-size="14" font-weight="800" fill="#fff">' + r[0].charAt(0) + '</text><text x="42" y="16" ' + F + ' font-size="12.5" font-weight="800" fill="#1d2433">' + r[0] + '</text><text x="42" y="31" ' + F + ' font-size="12" font-weight="600" fill="#4b5568">' + r[1] + "</text></g>"; }).join("");
+      document.getElementById("wm-hero").innerHTML = '<svg viewBox="0 0 960 300" role="img" aria-label="A mail program on a screen. ' + done + ' of 10 lessons are finished."><defs><linearGradient id="wmB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f51b5"/><stop offset="1" stop-color="#1f2a78"/></linearGradient></defs><rect width="960" height="300" fill="url(#wmB)"/><circle cx="880" cy="30" r="130" fill="#5767c9" opacity=".35"/><circle cx="60" cy="290" r="120" fill="#5767c9" opacity=".3"/><rect x="32" y="28" width="446" height="244" rx="14" fill="#141b52" opacity=".5"/><rect x="28" y="22" width="446" height="244" rx="14" fill="#fff"/><path d="M28 36a14 14 0 0 1 14-14h418a14 14 0 0 1 14 14v24H28z" fill="#283593"/><text x="46" y="48" font-family="Fredoka,sans-serif" font-size="18" font-weight="600" fill="#fff">Watford Mail</text><rect x="190" y="31" width="266" height="21" rx="10.500" fill="#fff" opacity=".9"/><rect x="28" y="60" width="104" height="206" fill="#e6eafb"/><rect x="38" y="74" width="84" height="27" rx="9" fill="#c0392b"/><text x="80" y="92" text-anchor="middle" ' + F + ' font-size="13" font-weight="800" fill="#fff">Compose</text>' + ["Inbox", "Starred", "Sent", "Drafts", "Trash"].map(function (t, k) { return '<text x="46" y="' + (126 + k * 27) + '" ' + F + ' font-size="13" font-weight="700" fill="#232c3f">' + t + "</text>"; }).join("") + '<text x="144" y="81" ' + F + ' font-size="14" font-weight="800" fill="#1d2433">Inbox</text>' + rows + '<text x="560" y="58" font-family="Fredoka,sans-serif" font-size="22" font-weight="600" fill="#fff">Lessons finished: ' + done + " of 10</text>" + env + "</svg>";
+    }
+    function render() {
+      var done = 0;
+      document.getElementById("wm-list").innerHTML = WM.lessons.map(function (L) { var ok = A && A.isDone(L.id); if (ok) done++; return '<a class="om-card' + (ok ? " done" : "") + '" href="lesson.html?l=' + L.id + '">' + (ok ? '<span class="badge">✓ Done</span>' : "") + '<span class="n">LESSON ' + L.n + "</span><h3>" + esc(L.title) + "</h3><p>" + esc(L.objectives[L.objectives.length - 1]) + '</p><span class="ac-meta"><span class="ac-chip">Level ' + L.level + ": " + LV[L.level] + '</span><span class="ac-chip">⏱ ~' + L.minutes + ' min</span><span class="ac-chip">⭐ ' + L.xp + " XP</span></span></a>"; }).join("");
+      document.getElementById("wm-progress").textContent = done + " of 10 finished"; hero(done);
+    }
+    render(); if (A) A.onChange(render);
+  })();
+  </script>
+</body>
+</html>
