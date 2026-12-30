@@ -72,3 +72,7 @@
 /* keep the spreadsheet inside a phone screen */
 .act .sp { grid-template-columns: minmax(0, 1fr); } .act .sp > *, .act .ss, .act .ss-input { min-width: 0; } .act .ss-tools { flex-wrap: wrap; } .act .ss-gridwrap { overflow-x: auto; }
 @media (min-width: 1000px) { .act .sp { grid-template-columns: 320px minmax(0, 1fr); } }
+
+/* the bigger tools: code editor, design studio, robot blocks, and PC bench */
+.ct-loading { padding: 26px 16px; border: 2px dashed #a8987d; border-radius: 10px; text-align: center; font-weight: 700; }
+.act > div { min-width: 0; }
