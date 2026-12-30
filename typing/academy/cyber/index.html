@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cybersecurity Academy | Technology Academy | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css?v=sg2">
+  <link rel="stylesheet" href="../../../css/academy.css?v=3">
+  <link rel="stylesheet" href="../../../css/watford-os.css?v=1">
+  <link rel="stylesheet" href="../../../css/cyber.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../../index.html">Home</a></li>
+          <li><a href="../../index.html" aria-current="page">Typing</a></li>
+          <li><a href="../../../science/index.html">Science</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-body ls-page">
+    <div class="container">
+      <div class="panel ls-head">
+        <p class="panel-head"><span class="ic" aria-hidden="true">🛡️</span> Technology Academy</p>
+        <div class="panel-body">
+          <p class="breadcrumb"><a href="../../index.html">← Technology Academy</a></p>
+          <h1>Watford Cybersecurity Academy</h1>
+          <p class="lead">You're a junior analyst. Inspect the evidence, spot the trick, and make the safe choice.</p>
+          <p class="ls-meta"><span class="ls-chip">14 investigations</span><span class="ls-chip">4 extra case files</span><span class="ls-chip">Levels 1–4</span><span class="ls-chip" id="cy-progress"></span></p>
+          <div class="cy-hero" id="cy-hero"></div>
+        </div>
+      </div>
+
+      <div class="ac-section-h"><h2>Investigations</h2><p>Go in order. Each one teaches a new skill.</p></div>
+      <div class="om-list" id="cy-list"></div>
+
+      <div class="ac-section-h"><h2>Extra case files</h2><p>Optional. Try them after Investigation 3.</p></div>
+      <div class="om-list" id="cy-files"></div>
+
+      <div class="ac-section-h"><h2>Tools</h2><p>Use these any time.</p></div>
+      <div class="om-list"><a class="om-card" href="passwords.html"><h3>🔐 Password Lab</h3><p>Build strong passphrases for a made-up student.</p></a><a class="om-card" href="checklist.html"><h3>🏠 Family Safety Checklist</h3><p>Print it and go through it with a parent.</p></a></div>
+
+      <div class="panel" style="margin-top:30px">
+        <h2 class="panel-head">Investigation history</h2>
+        <div class="panel-body"><ul class="cy-hist" id="cy-hist"></ul></div>
+      </div>
+
+      <div class="panel" style="margin-top:20px">
+        <h2 class="panel-head">Good to know</h2>
+        <div class="panel-body">
+          <p><b>Everything here is pretend.</b> The people, companies, and messages are made up. No link in a case goes anywhere.</p>
+          <p><b>Never type a real password in a lesson.</b> This academy will never ask for one.</p>
+          <p><b>Did something online scare or hurt you?</b> Tell a parent, teacher, or pastor today. You won't be in trouble for asking for help.</p>
+        </div>
+      </div>
+      <noscript><p class="panel panel-body">The Cybersecurity Academy needs JavaScript turned on.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../../index.html">
+          <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="../../index.html">Technology Academy</a></li>
+          <li><a href="../../../science/index.html">Science Experiments</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Academy progress is saved only in this browser on this device.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script src="../../../js/site.js"></script>
+  <script src="../../../js/academy/departments.js?v=9"></script>
+  <script src="../../../js/academy/progress.js?v=9"></script>
+  <script src="../../../js/academy/cyber/tools.js?v=1"></script>
+  <script src="../../../js/academy/cyber/lessons.js?v=1"></script>
+  <script>
+  (function () {
+    var LV = ["", "Beginner", "Apprentice", "Intermediate", "Advanced", "Master Challenge"], A = window.Academy;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function card(href, ok, n, title, text, chips) { return '<a class="om-card' + (ok ? " done" : "") + '" href="' + href + '">' + (ok ? '<span class="badge">✓ Done</span>' : "") + '<span class="n">' + n + "</span><h3>" + esc(title) + "</h3><p>" + esc(text) + '</p><span class="ac-meta">' + chips.map(function (c) { return '<span class="ac-chip">' + c + "</span>"; }).join("") + "</span></a>"; }
+    function hero(done, extra) {
+      var pct = Math.round(done / CY.lessons.length * 100), F = 'font-family="Nunito Sans,Arial,sans-serif"', i, bars = "", mail = "";
+      function mon(x, y, w, h, title, body) { return '<g transform="translate(' + x + "," + y + ')"><rect width="' + w + '" height="' + h + '" rx="9" fill="#05090f"/><rect x="7" y="7" width="' + (w - 14) + '" height="' + (h - 14) + '" rx="4" fill="url(#cyS)"/><rect x="7" y="7" width="' + (w - 14) + '" height="24" rx="4" fill="#1d3b5a"/><text x="17" y="24" ' + F + ' font-size="13" font-weight="800" fill="#d8ecff">' + title + "</text>" + body + '<path d="M' + (w / 2 - 14) + " " + h + "h28l5 26h-38z" + '" fill="#1a2430"/><rect x="' + (w / 2 - 46) + '" y="' + (h + 24) + '" width="92" height="7" rx="3" fill="#2a3746"/></g>'; }
+      for (i = 0; i < 14; i++) bars += '<rect x="' + (28 + (i % 7) * 44) + '" y="' + (112 + Math.floor(i / 7) * 32) + '" width="36" height="24" rx="5" fill="' + (A && A.isDone(CY.lessons[i].id) ? "#2fbf77" : "#27435f") + '"/><text x="' + (46 + (i % 7) * 44) + '" y="' + (129 + Math.floor(i / 7) * 32) + '" text-anchor="middle" ' + F + ' font-size="13" font-weight="800" fill="' + (A && A.isDone(CY.lessons[i].id) ? "#06240f" : "#c9dcf0") + '">' + (i + 1) + "</text>";
+      [["Book ready", "#2fbf77"], ["YOU WON!!!", "#ff7a66"], ["Field trip form", "#2fbf77"], ["Pay $1.99 now", "#ff7a66"]].forEach(function (m, k) { mail += '<rect x="18" y="' + (42 + k * 29) + '" width="204" height="23" rx="4" fill="#1b344e"/><circle cx="31" cy="' + (53.5 + k * 29) + '" r="5" fill="' + m[1] + '"/><text x="44" y="' + (58 + k * 29) + '" ' + F + ' font-size="12.5" font-weight="700" fill="#e0edfa">' + m[0] + "</text>"; });
+      var web = '<rect x="18" y="42" width="204" height="20" rx="10" fill="#e9f0f7"/><text x="28" y="56" ' + F + ' font-size="11" font-weight="800" fill="#1d2f42">🔒 bank.example.win.example</text><rect x="18" y="70" width="204" height="84" rx="4" fill="#f4f7fa"/><rect x="62" y="82" width="116" height="15" rx="3" fill="#fff" stroke="#a9b8c7"/><rect x="62" y="104" width="116" height="15" rx="3" fill="#fff" stroke="#a9b8c7"/><rect x="86" y="127" width="68" height="17" rx="4" fill="#1a62c4"/><circle cx="196" cy="126" r="19" fill="none" stroke="#ffb300" stroke-width="5"/><path d="M209 140l13 14" stroke="#ffb300" stroke-width="7" stroke-linecap="round"/>';
+      document.getElementById("cy-hero").innerHTML = '<svg viewBox="0 0 960 330" role="img" aria-label="A command center with three monitors. ' + done + ' of 14 investigations are closed."><defs><linearGradient id="cyW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2c40"/><stop offset="1" stop-color="#0d1826"/></linearGradient><linearGradient id="cyS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14304b"/><stop offset="1" stop-color="#0b1b2c"/></linearGradient><linearGradient id="cyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f5138"/><stop offset="1" stop-color="#3d2b1d"/></linearGradient><radialGradient id="cyG"><stop offset="0" stop-color="#4fa3e8" stop-opacity=".35"/><stop offset="1" stop-color="#4fa3e8" stop-opacity="0"/></radialGradient></defs><rect width="960" height="330" fill="url(#cyW)"/><path d="M0 40h960M160 0v250M480 0v250M800 0v250" stroke="#223a52" stroke-width="2"/><ellipse cx="480" cy="150" rx="470" ry="170" fill="url(#cyG)"/><rect y="262" width="960" height="68" fill="url(#cyD)"/><rect y="262" width="960" height="5" fill="#94704f"/>' +
+        mon(40, 60, 240, 172, "Inbox check", mail) + mon(302, 24, 356, 206, "Case board", '<text x="28" y="60" ' + F + ' font-size="15" font-weight="800" fill="#fff">Investigations closed: ' + done + ' of 14</text><rect x="28" y="72" width="300" height="14" rx="7" fill="#27435f"/><rect x="28" y="72" width="' + Math.max(pct ? 14 : 0, pct * 3) + '" height="14" rx="7" fill="#2fbf77"/><text x="28" y="104" ' + F + ' font-size="12" font-weight="700" fill="#a9c8e6">Extra case files: ' + extra + " of 4</text>" + bars) + mon(680, 60, 240, 172, "Browser inspector", web) +
+        '<g transform="translate(372,276)"><path d="M10 0h196l12 34H-2z" fill="#1a212b"/>' + [0, 1, 2].map(function (r) { return Array.apply(null, Array(12)).map(function (_, c) { return '<rect x="' + (16 + c * 15.6 - r * 2) + '" y="' + (5 + r * 8) + '" width="12.5" height="5.5" rx="1.4" fill="#3b4858"/>'; }).join(""); }).join("") + '</g><ellipse cx="624" cy="294" rx="15" ry="10" fill="#1a212b"/><g transform="translate(120,270)"><path d="M0 8h30v30a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#d9e2ea"/><path d="M30 15h7a6 6 0 0 1 6 6v3a7 7 0 0 1-7 7h-6" fill="none" stroke="#d9e2ea" stroke-width="5"/><ellipse cx="15" cy="9" rx="15" ry="4" fill="#53321d"/></g><g transform="translate(768,272)"><path d="M0 6l92-6 10 38-98 8z" fill="#f3e6bd"/><path d="M12 14l62-4M14 23l68-5M16 32l48-4" stroke="#a58d56" stroke-width="3"/></g></svg>';
+    }
+    function render() {
+      var done = 0, hist = [], ex = 0;
+      document.getElementById("cy-list").innerHTML = CY.lessons.map(function (L) { var ok = A && A.isDone(L.id); if (ok) { done++; hist.push(["Investigation " + L.n + ": " + L.title, "Closed"]); } return card("lesson.html?l=" + L.id, ok, "INVESTIGATION " + L.n, L.title, L.objectives[0], ["Level " + L.level + ": " + LV[L.level], "⏱ ~" + L.minutes + " min", "⭐ " + L.xp + " XP"]); }).join("");
+      document.getElementById("cy-files").innerHTML = CY.files.map(function (x) { var ok = A && A.hasBonus("cyber-x-" + x.id); if (ok) { ex++; hist.push(["Case file: " + x.title, "Closed"]); } return card("case.html?c=" + x.id, ok, "CASE FILE", x.title, x.story, ["3 cases", "⭐ 25 XP"]); }).join("");
+      document.getElementById("cy-progress").textContent = done + " of 14 closed";
+      document.getElementById("cy-hist").innerHTML = hist.length ? hist.map(function (x) { return "<li><span>" + esc(x[0]) + "</span><span>✓ " + x[1] + "</span></li>"; }).join("") : "<li>No closed cases yet. Start with Investigation 1.</li>";
+      hero(done, ex);
+    }
+    render(); if (A) A.onChange(render);
+  })();
+  </script>
+</body>
+</html>
