@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Army Overload | Mr. Watford's Arcade</title>
+<meta name="description" content="Drag left and right. Multiply your troops. Defeat the enemy. An original 3D crowd-battle arcade game with 100 levels.">
+<meta name="theme-color" content="#0d1530">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f7bff'/%3E%3Cpath d='M18 18l28 28M46 18L18 46' stroke='%23fff' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/overload.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<canvas id="stage" tabindex="-1" aria-label="Army Overload battlefield"></canvas>
+<div id="hud" hidden></div>
+<div id="floats" aria-hidden="true"></div>
+<main id="ui"></main>
+<p id="say" class="sr" aria-live="polite"></p>
+<div id="load"><h1>ARMY<br><b>OVERLOAD</b></h1><div class="bar"><i></i></div><p>Gathering the troops...</p><div class="act" hidden><button type="button" onclick="location.reload()">Try again</button><a href="../../../arcade/index.html">Back to the Arcade</a></div></div>
+<noscript><p style="position:fixed;inset:0;z-index:99;padding:2rem;color:#fff;background:#0d1530">Army Overload needs JavaScript. Please turn it on and reload.</p></noscript>
+<script>
+// If a file fails to arrive, say so instead of leaving a blank screen.
+window.AOFAIL = function (msg) { if (window.AO && !msg) return; var l = document.getElementById('load'); if (!l) { l = document.createElement('div'); l.id = 'load'; l.innerHTML = '<h1>ARMY<br><b>OVERLOAD</b></h1><p></p><div class="act"><button type="button" onclick="location.reload()">Try again</button><a href="../../../arcade/index.html">Back to the Arcade</a></div>'; document.body.append(l); } l.querySelector('p').textContent = msg || "The game didn't finish loading. Check your internet, then try again."; l.querySelector('.act').hidden = false; };
+addEventListener('error', function (e) { if (e.error && !window.AO) AOFAIL(); });
+</script>
+<script type="module" src="js/main.js" onerror="AOFAIL()"></script>
+</body>
+</html>
