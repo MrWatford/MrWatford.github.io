@@ -249,8 +249,22 @@
         { id: "mail-09", title: "Request Assistance Professionally", url: "academy/mail/lesson.html?l=mail-09", level: 3, minutes: 20 },
         { id: "mail-10", title: "Final Office Communication Challenge", url: "academy/mail/lesson.html?l=mail-10", level: 3, minutes: 35 }
       ] },
-    { id: "research", name: "Digital Research Lab", icon: "search", color: "#5d4037", status: "soon", levels: [1, 4], minutes: 25, planned: 10,
-      blurb: "Search smart, check sources, cite your work, and fact-check AI answers." },
+    { id: "research", name: "Digital Research Lab", icon: "search", color: "#5d4037", status: "open",
+      url: "academy/research/index.html", levels: [1, 4], minutes: 25,
+      blurb: "Search smart, check sources, cite your work, and fact-check AI answers.",
+      links: [{ label: "Lessons", url: "academy/research/index.html" }, { label: "Open lab", url: "academy/research/lab.html" }],
+      lessons: [
+        { id: "research-01", title: "Search Engine Basics", url: "academy/research/lesson.html?l=research-01", level: 1, minutes: 15 },
+        { id: "research-02", title: "Find the Correct Fact", url: "academy/research/lesson.html?l=research-02", level: 1, minutes: 20 },
+        { id: "research-03", title: "Reliable vs. Unreliable Sources", url: "academy/research/lesson.html?l=research-03", level: 2, minutes: 25 },
+        { id: "research-04", title: "Fact or Opinion", url: "academy/research/lesson.html?l=research-04", level: 1, minutes: 20 },
+        { id: "research-05", title: "Compare Conflicting Information", url: "academy/research/lesson.html?l=research-05", level: 3, minutes: 25 },
+        { id: "research-06", title: "Image Copyright and Attribution", url: "academy/research/lesson.html?l=research-06", level: 2, minutes: 20 },
+        { id: "research-07", title: "Paraphrasing Challenge", url: "academy/research/lesson.html?l=research-07", level: 3, minutes: 25 },
+        { id: "research-08", title: "Citation Challenge", url: "academy/research/lesson.html?l=research-08", level: 3, minutes: 25 },
+        { id: "research-09", title: "AI Fact-Checking Challenge", url: "academy/research/lesson.html?l=research-09", level: 3, minutes: 25 },
+        { id: "research-10", title: "Final Independent Research Project", url: "academy/research/lesson.html?l=research-10", level: 4, minutes: 45 }
+      ] },
     { id: "career", name: "Technology Career Simulator", icon: "building", color: "#22303f", status: "soon", levels: [2, 5], minutes: 30, planned: 8,
       blurb: "Work at Watford Technology Corporation and try eight technology careers." },
 

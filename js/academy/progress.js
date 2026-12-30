@@ -171,7 +171,15 @@
     { id: "inbox-organizer", name: "Inbox Organizer", cat: "Professional Communication", icon: "mail",
       rule: "Finish Email lessons 1 and 7.", progress: function () { return [["mail-01", "mail-07"].filter(isDone).length, 2]; } },
     { id: "professional-communicator", name: "Professional Communicator", cat: "Professional Communication", icon: "mail",
-      rule: "Finish all 10 Email lessons.", progress: function () { return [Math.min(10, countDone("mail-")), 10]; } }
+      rule: "Finish all 10 Email lessons.", progress: function () { return [Math.min(10, countDone("mail-")), 10]; } },
+    { id: "source-detective", name: "Source Detective", cat: "Digital Research", icon: "search",
+      rule: "Finish Research lessons 3 and 5.", progress: function () { return [["research-03", "research-05"].filter(isDone).length, 2]; } },
+    { id: "credit-giver", name: "Honest Researcher", cat: "Digital Research", icon: "search",
+      rule: "Finish Research lessons 6, 7, and 8.", progress: function () { return [["research-06", "research-07", "research-08"].filter(isDone).length, 3]; } },
+    { id: "ai-fact-checker", name: "AI Fact-Checker", cat: "Digital Research", icon: "search",
+      rule: "Finish Research lesson 9, AI Fact-Checking Challenge.", progress: function () { return [isDone("research-09") ? 1 : 0, 1]; } },
+    { id: "research-expert", name: "Research Expert", cat: "Digital Research", icon: "search",
+      rule: "Finish all 10 Research lessons.", progress: function () { return [Math.min(10, countDone("research-")), 10]; } }
   ];
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
 
