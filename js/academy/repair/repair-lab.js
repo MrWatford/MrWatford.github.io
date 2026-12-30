@@ -108,5 +108,5 @@
     if (steps[2]) steps[2].lastChild.textContent = " Technician report";
   }
 
-  window.RepairLab = { start: start, evaluate: evaluate };
+  window.RepairLab = { start: start, evaluate: evaluate, mount: mountTicket };
 })();
