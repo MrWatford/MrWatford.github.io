@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watford Digital Research Lab | Digital Research Lab | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css?v=sg2">
+  <link rel="stylesheet" href="../../../css/academy.css?v=3">
+  <link rel="stylesheet" href="../../../css/watford-os.css?v=1">
+  <link rel="stylesheet" href="../../../css/cyber.css?v=1">
+  <link rel="stylesheet" href="../../../css/research.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../../index.html">Home</a></li>
+          <li><a href="../../index.html" aria-current="page">Typing</a></li>
+          <li><a href="../../../science/index.html">Science</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-body ls-page">
+    <div class="container">
+      <div class="panel ls-head">
+        <p class="panel-head"><span class="ic" aria-hidden="true">🔎</span> Technology Academy • Digital Research Lab</p>
+        <div class="panel-body">
+          <p class="breadcrumb rl-noprint"><a href="../../index.html">← Technology Academy</a></p>
+          <h1>Watford Digital Research Lab</h1>
+          <p class="lead rl-lead">Learn to find facts, check them, and give credit.</p>
+          <p class="ls-meta"><span class="ls-chip">10 lessons</span><span class="ls-chip">Levels 1–4</span><span class="ls-chip">Safe practice web</span><span class="ls-chip" id="rl-progress"></span></p>
+          <div class="cy-hero" id="rl-hero"></div>
+        </div>
+      </div>
+
+      <div class="ac-section-h"><h2>Lessons</h2><p>Go in order. Each one teaches a new skill.</p></div>
+      <div class="om-list" id="rl-list"></div>
+
+      <div class="ac-section-h"><h2>Tools</h2><p>Use these any time.</p></div>
+      <div class="om-list"><a class="om-card" href="lab.html"><h3>🔎 Open Research Lab</h3><p>Search all the practice pages and write any report you like.</p></a><a class="om-card" href="guide.html"><h3>📖 Research Guide</h3><p>Checklists, citation help, good websites, and a rubric to print.</p></a></div>
+
+      <div class="panel" style="margin-top:30px"><h2 class="panel-head">Good to know</h2><div class="panel-body"><p><b>Beacon Search is pretend.</b> It never goes on the internet. The websites and authors are made up. The reliable pages use real facts, and some other pages have mistakes on purpose.</p><p><b>Your notes stay here.</b> They are saved only in this browser on this device. Print your report to turn it in.</p></div></div>
+      <noscript><p class="panel panel-body">The Research Lab needs JavaScript turned on.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../../index.html">
+          <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="../../index.html">Technology Academy</a></li>
+          <li><a href="../../../science/index.html">Science Experiments</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Academy progress is saved only in this browser on this device.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script src="../../../js/site.js"></script>
+  <script src="../../../js/academy/departments.js?v=11"></script>
+  <script src="../../../js/academy/progress.js?v=11"></script>
+  <script src="../../../js/academy/lesson.js?v=2"></script>
+  <script src="../../../js/academy/cyber/tools.js?v=1"></script>
+  <script src="../../../js/academy/research/app.js?v=1"></script>
+  <script src="../../../js/academy/research/pages.js?v=1"></script>
+  <script src="../../../js/academy/research/lessons.js?v=1"></script>
+  <script>
+  (function () {
+    var LV = ["", "Beginner", "Apprentice", "Intermediate", "Advanced", "Master Challenge"], A = window.Academy;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function hero(done) {
+      var F = 'font-family="Nunito Sans,Arial,sans-serif"', b = "", i, x, ok, col = ["#c0392b", "#1f6f78", "#8a5cc7", "#d98a1f", "#3d7a3a"];
+      for (i = 0; i < 10; i++) { x = 520 + i * 40; ok = A && A.isDone(RL.lessons[i].id); b += '<g transform="translate(' + x + "," + (104 + (i % 3) * 8) + ')"><rect width="36" height="' + (126 - (i % 3) * 8) + '" rx="3" fill="' + (ok ? col[i % 5] : "#a58c70") + '"/><path d="M4 14h28M4 20h28" stroke="#fff" stroke-width="2" opacity=".7"/><text x="18" y="70" text-anchor="middle" ' + F + ' font-size="17" font-weight="800" fill="' + (ok ? "#fff" : "#2c2118") + '">' + (i + 1) + "</text>" + (ok ? '<text x="18" y="98" text-anchor="middle" ' + F + ' font-size="17" font-weight="800" fill="#fff">✓</text>' : "") + "</g>"; }
+      document.getElementById("rl-hero").innerHTML = '<svg viewBox="0 0 960 300" role="img" aria-label="A lighthouse shining over a shelf of books. ' + done + ' of 10 lessons are finished."><defs><linearGradient id="rlB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33241a"/><stop offset="1" stop-color="#7a4c2a"/></linearGradient></defs><rect width="960" height="300" fill="url(#rlB)"/><g fill="#ffe9b8"><circle cx="60" cy="40" r="2.500"/><circle cx="350" cy="34" r="2"/><circle cx="420" cy="90" r="2.500"/><circle cx="110" cy="96" r="2"/></g><path d="M215 78L480 10v128z" fill="#ffe28a" opacity=".4"/><path d="M205 78L0 24v104z" fill="#ffe28a" opacity=".25"/><path d="M0 250q60-20 120 0t120 0 120 0 120 0v50H0z" fill="#1f6f78"/><path d="M130 262q80-46 170 0v38H130z" fill="#4a3a2c"/><path d="M190 96h40l16 156h-72z" fill="#fff"/><path d="M186.500 130h47l4 38h-55zM178.500 208h63l4.500 44h-72z" fill="#c0392b"/><rect x="185" y="62" width="50" height="34" rx="3" fill="#ffd54f" stroke="#2c2118" stroke-width="4"/><path d="M178 62l32-26 32 26z" fill="#c0392b"/><text x="520" y="60" font-family="Fredoka,sans-serif" font-size="22" font-weight="600" fill="#fff">Lessons finished: ' + done + ' of 10</text><rect x="506" y="230" width="426" height="14" rx="4" fill="#d9a766"/>' + b + "</svg>";
+    }
+    function render() {
+      var done = 0;
+      document.getElementById("rl-list").innerHTML = RL.lessons.map(function (L) { var ok = A && A.isDone(L.id); if (ok) done++; return '<a class="om-card' + (ok ? " done" : "") + '" href="lesson.html?l=' + L.id + '">' + (ok ? '<span class="badge">✓ Done</span>' : "") + '<span class="n">LESSON ' + L.n + "</span><h3>" + esc(L.title) + "</h3><p>" + esc(L.objectives[L.objectives.length - 1]) + '</p><span class="ac-meta"><span class="ac-chip">Level ' + L.level + ": " + LV[L.level] + '</span><span class="ac-chip">⏱ ~' + L.minutes + ' min</span><span class="ac-chip">⭐ ' + L.xp + " XP</span></span></a>"; }).join("");
+      document.getElementById("rl-progress").textContent = done + " of 10 finished"; hero(done);
+    }
+    render(); if (A) A.onChange(render);
+  })();
+  </script>
+</body>
+</html>
