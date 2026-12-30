@@ -18,7 +18,8 @@
     { id: "pc", name: "Computer Engineer", room: "Computer Engineering Workshop", color: "#5c6470", open: true, boss: "Mrs. Banks", about: "Choose parts and build computers on a budget.", skills: "Matching parts, budgets, building, testing", lab: ["PC Building Lab", "../hardware/index.html"] },
     { id: "game", name: "Game Developer", room: "Game Development Department", color: "#7a3fb0", open: true, boss: "Mr. Quinn", about: "Program characters and fix broken games.", skills: "Block coding, debugging, testing", lab: ["Coding Academy", "../coding/index.html"] }
   ];
-  W.career = function (id) { return W.CAREERS.filter(function (c) { return c.id === id; })[0]; };
+  var FINALE = { id: "final", name: "Final project", room: "Final Company Project", color: "#a8321f", boss: "Mrs. Lin", lab: ["Technology Academy", "../../index.html"] };   // final.js holds the project itself
+  W.career = function (id) { return id === "final" ? FINALE : W.CAREERS.filter(function (c) { return c.id === id; })[0]; };
 
   /* ---------- workstation items: looks only, they never change a job or a score ---------- */
   W.SLOTS = [["desk", "Desk"], ["monitor", "Monitor"], ["keys", "Keyboard"], ["tower", "Computer case"], ["wall", "Office theme"], ["extra", "Decorations"]];
@@ -54,7 +55,7 @@
   W.me = function () { return W.NAMES[W.S.name]; };
   W.rec = function (id) { return W.S.jobs[id] || (W.S.jobs[id] = { at: 0, sc: [], best: null, when: "" }); };
   W.isDone = function (id) { return !!W.S.jobs[id] && W.S.jobs[id].best != null; };
-  W.job = function (id) { return W.jobs.filter(function (j) { return j.id === id; })[0]; };
+  W.job = function (id) { return W.FINAL && id === W.FINAL.id ? W.FINAL : W.jobs.filter(function (j) { return j.id === id; })[0]; };
   W.of = function (c) { return W.jobs.filter(function (j) { return j.dept === c; }); };
   W.doneIn = function (c) { return W.of(c).filter(function (j) { return W.isDone(j.id); }).length; };
   W.finished = function () { return W.jobs.filter(function (j) { return W.isDone(j.id); }); };
@@ -65,7 +66,7 @@
   W.stars = function (s) { return s >= 90 ? 3 : s >= 70 ? 2 : 1; };
   W.starHtml = function (n) { return '<span class="ct-stars" role="img" aria-label="' + n + ' of 3 stars">' + "★★★".slice(0, n) + "<i>" + "★★★".slice(n) + "</i></span>"; };
   W.payFor = function (j, s) { return Math.round(j.pay * (0.7 + 0.3 * s / 100) / 5) * 5; };
-  W.earned = function () { return W.finished().reduce(function (t, j) { return t + W.payFor(j, W.S.jobs[j.id].best); }, 0); };
+  W.earned = function () { return W.finished().reduce(function (t, j) { return t + W.payFor(j, W.S.jobs[j.id].best); }, W.FINAL && W.isDone(W.FINAL.id) ? W.payFor(W.FINAL, W.S.jobs[W.FINAL.id].best) : 0); };
   W.spent = function () { return W.S.own.reduce(function (t, x) { return t + W.item(x).cost; }, 0); };
   W.money = function () { return Math.max(0, W.earned() - W.spent()); };
   W.quality = function () { var f = W.finished(); return f.length ? Math.round(f.reduce(function (t, j) { return t + W.S.jobs[j.id].best; }, 0) / f.length) : 0; };
@@ -132,6 +133,7 @@
   W.station = function () {
     var S = W.S, dk = DESK[S.use.desk], tw = TOWER[S.use.tower], ky = KEYS[S.use.keys], b = wall(S.use.wall), won = W.CAREERS.filter(function (x) { var n = W.of(x.id).length; return n && W.doneIn(x.id) === n; });
     b += r(262, 52, 230, 9, "#8a6238", 2) + (won.length ? won.slice(0, 8).map(function (x, i) { var X = 282 + i * 27; return p("M" + (X - 9) + " 20h18q0 15-9 15t-9-15z", "#e0a92e") + r(X - 2, 35, 4, 7, "#e0a92e") + r(X - 8, 42, 16, 10, x.color, 1); }).join("") : '<text x="377" y="44" text-anchor="middle" font-family="Nunito Sans,Arial,sans-serif" font-size="16" font-weight="700" fill="' + (S.use.wall === "wall-night" ? "#fff" : "#5b4a35") + '">Trophies go here</text>');
+    if (W.FINAL && W.isDone(W.FINAL.id)) b += r(108, 40, 104, 78, "#8a6238", 5) + r(115, 47, 90, 64, "#fffdf6", 2) + p("M160 52l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z", "#e0a92e") + '<text x="160" y="106" text-anchor="middle" font-family="Nunito Sans,Arial,sans-serif" font-size="10" font-weight="800" fill="#17375e">FINAL PROJECT</text>';
     b += r(0, 380, 900, 50, S.use.wall === "wall-night" ? "#2a2f4c" : "#b79b78");
     b += r(20, 332, 860, 26, dk, 5, S.use.desk === "desk-white" ? ' stroke="#c3cad1" stroke-width="2"' : "") + r(52, 358, 26, 62, dk) + r(822, 358, 26, 62, dk) + r(20, 352, 860, 6, "#000", 0, ' opacity=".16"');
     b += S.use.monitor === "mon-wide" ? screen(330, 172, 260, 126) : S.use.monitor === "mon-two" ? screen(316, 180, 146, 118) + screen(470, 180, 146, 118).replace("#2f6fb0", "#1c7a4b") : screen(376, 170, 176, 128);

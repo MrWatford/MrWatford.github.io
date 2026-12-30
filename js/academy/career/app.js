@@ -10,7 +10,7 @@
   function title(t) { document.title = t + " | Watford Technology Corporation | Mr. Watford"; }
 
   /* a progress file brought from another device can fill in finished jobs here */
-  if (A && !W.S.fresh) { var saved = A.get().lessons; W.jobs.forEach(function (j) { var l = saved[aid(j)]; if (l && l.done && !W.isDone(j.id)) { var r = W.rec(j.id); r.best = l.best; r.at = j.steps.length; r.when = l.first || ""; } }); W.save(); }
+  if (A && !W.S.fresh) { var saved = A.get().lessons; W.jobs.concat(W.FINAL).forEach(function (j) { var l = saved[aid(j)]; if (l && l.done && !W.isDone(j.id)) { var r = W.rec(j.id); r.best = l.best; r.at = j.steps.length; r.when = l.first || ""; } }); W.save(); }
 
   function badge() {
     return '<div class="ct-badge"><span class="ct-face">' + W.face(W.S.face) + "</span><span><b>" + esc(W.me()) + "</b><small>" + W.rankName() + '</small></span><span class="ct-stat"><b>$' + W.money() + "</b><small>pretend pay</small></span><span class=\"ct-stat\"><b>" + W.finished().length + " of " + W.jobs.length + "</b><small>jobs done</small></span></div>";
@@ -34,7 +34,7 @@
     function room(art, name, sub, url, color, off, done) { return '<a class="ct-room' + (off ? " off" : "") + '" href="' + url + '" style="--c:' + color + '"><span class="ct-art">' + W.room(art) + "</span><span class=\"ct-label\"><b>" + esc(name) + "</b><small>" + esc(sub) + "</small></span>" + (done ? '<span class="ct-done" aria-label="Every job finished">🏆</span>' : "") + "</a>"; }
     function draw() {
       var n = next(), r = W.rank(), nx = W.RANKS[r + 1], h = head('<a href="../../index.html">← Technology Academy</a>', "Watford Technology Corporation", "Your First Career in Technology");
-      h += '<div class="ct-next panel"><div class="panel-body">' + (!W.S.ready ? "<div><h2>Welcome to your first day!</h2><p>Meet the company and get your name badge.</p></div><a class=\"btn\" href=\"welcome.html\">Start my first day</a>" : n ? "<div><h2>Next: " + esc(n.title) + "</h2><p>" + esc(n.client) + "</p></div><a class=\"btn\" href=\"job.html?j=" + n.id + '">' + (state(n) === "active" ? "Keep working" : "Start this job") + "</a>" : "<div><h2>Every open job is finished!</h2><p>Visit your workstation, or try a job again for a better score.</p></div><a class=\"btn\" href=\"desk.html\">My workstation</a>") + "</div></div>";
+      h += '<div class="ct-next panel"><div class="panel-body">' + (!W.S.ready ? "<div><h2>Welcome to your first day!</h2><p>Meet the company and get your name badge.</p></div><a class=\"btn\" href=\"welcome.html\">Start my first day</a>" : n ? "<div><h2>Next: " + esc(n.title) + "</h2><p>" + esc(n.client) + "</p></div><a class=\"btn\" href=\"job.html?j=" + n.id + '">' + (state(n) === "active" ? "Keep working" : "Start this job") + "</a>" : "<div><h2>Every open job is finished!</h2><p>" + (W.isDone(W.FINAL.id) ? "Visit your workstation, or try a job again for a better score." : "Now you're ready for the final company project.") + "</p></div><a class=\"btn\" href=\"desk.html\">My workstation</a>") + "</div></div>" + (W.S.ready ? W.finalCard() : "");
       h += '<div class="ct-building"><div class="ct-roof"><span>WATFORD TECHNOLOGY CORPORATION</span></div><div class="ct-rooms">' +
         W.CAREERS.map(function (c) { var t = W.of(c.id).length, d = W.doneIn(c.id); return room(c.id, c.room, c.open ? c.name + " • " + d + " of " + t + " jobs" : c.name + " • Opening soon", "department.html?d=" + c.id, c.color, !c.open, t && d === t); }).join("") +
         room("hello", "Reception", W.S.ready ? "Welcome and company rules" : "Start here", "welcome.html", "#17375e") + room("board", "Conference Room", "Mission board", "board.html", "#7a5a12") + room("desk", "My Workstation", "Decorate with pretend pay", "desk.html", "#8a4b1f") + room("center", "Employee Center", nx ? "Next: " + nx.name : "Top rank!", "progress.html", "#1c6b4a") +
@@ -76,7 +76,7 @@
       var list = W.jobs.filter(function (j) { var s = state(j); return (!dept || j.dept === dept) && (show === "all" || (show === "open" ? s === "open" : s === show)); });
       el.innerHTML = head(BACK, "Mission Board", "Choose a job. Help a client.") +
         '<div class="ct-filter"><div role="group" aria-label="Show jobs">' + [["all", "All"], ["open", "Ready"], ["active", "Started"], ["done", "Finished"]].map(function (x) { return '<button type="button" data-show="' + x[0] + '" aria-pressed="' + (show === x[0]) + '">' + x[1] + "</button>"; }).join("") + '</div><label>Department <select id="ct-dept"><option value="">All</option>' + W.CAREERS.filter(function (c) { return c.open; }).map(function (c) { return '<option value="' + c.id + '"' + (dept === c.id ? " selected" : "") + ">" + esc(c.name) + "</option>"; }).join("") + "</select></label></div>" +
-        '<div class="ct-jobs">' + (list.map(card).join("") || '<p class="ct-none">No jobs here right now. Try “All.”</p>') + "</div>" +
+        (show === "all" && !dept ? W.finalCard() : "") + '<div class="ct-jobs">' + (list.map(card).join("") || '<p class="ct-none">No jobs here right now. Try “All.”</p>') + "</div>" +
         '<label class="ct-all"><input type="checkbox" id="ct-all"' + (W.S.all ? " checked" : "") + "> <span><b>For teachers:</b> open every job, so none need to be done in order.</span></label>";
     }
     el.onclick = function (e) { var b = e.target.closest("[data-show]"); if (!b) return; show = b.dataset.show; draw(); $('[data-show="' + show + '"]', el).focus(); };
@@ -117,7 +117,7 @@
   }
 
   /* ---------- doing a job ---------- */
-  function wipe(j) { j.steps.forEach(function (s, k) { ["cy-desk-", "wm-", "rp-save-", "wos-save-", "ct-sheet-", "code-studio-", "code-ws-", "pb-save-"].forEach(function (p) { try { localStorage.removeItem(p + "career-" + j.id + "-" + k); } catch (e) { /* storage blocked */ } }); if (s.art) set("ct-fresh-career-" + j.id + "-" + k, 1); }); }   // art projects live in a different store, so they are marked to start fresh
+  function wipe(j) { j.steps.forEach(function (s, k) { ["cy-desk-", "wm-", "rp-save-", "wos-save-", "ct-sheet-", "code-studio-", "code-ws-", "pb-save-", "ct-deck-"].forEach(function (p) { try { localStorage.removeItem(p + "career-" + j.id + "-" + k); } catch (e) { /* storage blocked */ } }); if (s.art) set("ct-fresh-career-" + j.id + "-" + k, 1); }); }   // art projects live in a different store, so they are marked to start fresh
   /* The bigger tools load only when a job needs them. */
   var ROOT = "../../../", AC = ROOT + "js/academy/", LIB = AC + "lib/codemirror/", got = {};
   var NEED = {
@@ -136,6 +136,7 @@
     else if (s.sheet) sheet(box, api, s.sheet, key, ctx);
     else if (s.os) WatfordLab.mountMission(box, api, Object.assign({ id: key, n: j.n }, s.os), ctx);
     else if (s.mail) WM.app(box, api, s.mail(), key, ctx);
+    else if (s.deck) W.deck(box, api, s.deck, key, ctx);
     else {
       var kind = ["code", "robot", "art", "pc"].filter(function (x) { return s[x]; })[0], room = document.createElement("div");
       room.innerHTML = '<p class="ct-loading">Getting your tools ready…</p>'; box.appendChild(room);
@@ -153,17 +154,17 @@
     title(j.title); document.body.setAttribute("data-academy-lesson", aid(j)); if (A) A.visit(aid(j));
     if (r.at > n) r.at = n;
     view = r.at === 0 ? -1 : r.at;
-    el.innerHTML = '<div class="panel ls-head"><p class="panel-head"><span class="ic" aria-hidden="true">🏢</span> ' + esc(c.room) + '</p><div class="panel-body"><p class="breadcrumb"><a href="index.html">Company building</a> › <a href="board.html">Mission board</a></p><h1>' + esc(j.title) + '</h1><p class="ls-meta"><span class="ls-chip lv' + j.level + '">Level ' + j.level + '</span><span class="ls-chip">' + j.minutes + ' min</span><span class="ls-chip">Up to $' + j.pay + '</span><span class="ls-chip">⭐ ' + j.xp + ' XP</span></p></div></div><nav class="ls-steps" aria-label="Job steps"></nav><div class="panel"><div class="panel-body ls-stage" tabindex="-1"></div></div>';
+    el.innerHTML = '<div class="panel ls-head"><p class="panel-head"><span class="ic" aria-hidden="true">🏢</span> ' + esc(c.room) + '</p><div class="panel-body"><p class="breadcrumb"><a href="index.html">Company building</a> › <a href="board.html">Mission board</a></p><h1>' + esc(j.title) + '</h1><p class="ls-meta"><span class="ls-chip lv' + j.level + '">Level ' + j.level + '</span><span class="ls-chip">' + (j.time || j.minutes + " min") + '</span><span class="ls-chip">Up to $' + j.pay + '</span><span class="ls-chip">⭐ ' + j.xp + ' XP</span></p></div></div><nav class="ls-steps" aria-label="Job steps"></nav><div class="panel"><div class="panel-body ls-stage" tabindex="-1"></div></div>';
     var nav = $(".ls-steps", el), stage = $(".ls-stage", el);
     function steps() { return ["Client request"].concat(j.steps.map(function (s) { return s.title; }), "Review"); }
     function paintNav() { nav.innerHTML = steps().map(function (t, i) { var v = i - 1, done = v < r.at && (v >= 0 || r.at > 0 || view > -1), open = v <= r.at; return '<button type="button" class="ls-step' + (v === view ? " is-current" : "") + (done && v < n ? " is-done" : "") + '" data-goto="' + v + '"' + (v === view ? ' aria-current="step"' : "") + (open ? "" : " disabled") + '><span class="n">' + (done && v < n ? "✓" : i + 1) + "</span>" + esc(t) + "</button>"; }).join(""); }
     function go(v) { view = v; paintNav(); draw(); stage.focus({ preventScroll: true }); nav.scrollIntoView({ block: "start", behavior: "instant" }); }
     function brief() {
-      stage.innerHTML = '<div class="ct-brief"><div class="ct-ticket"><small>CLIENT REQUEST</small><h2>' + esc(j.client) + "</h2><p>" + esc(j.ask) + "</p></div><div><h3>" + esc(c.boss) + " will check that…</h3><ul class=\"ls-goals\">" + j.grade.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul><p><b>Skills:</b> " + esc(j.skills.join(", ")) + "</p><p>New to this? Practice first in <a href=\"" + c.lab[1] + '">' + esc(c.lab[0]) + '</a>.</p></div></div><div class="ls-row"><button type="button" class="btn" data-goto="0">' + (r.at ? "Go to step 1" : "Accept this job") + "</button></div>";
+      stage.innerHTML = '<div class="ct-brief"><div class="ct-ticket"><small>CLIENT REQUEST</small><h2>' + esc(j.client) + "</h2><p>" + esc(j.ask) + "</p></div><div><h3>" + esc(c.boss) + " will check that…</h3><ul class=\"ls-goals\">" + j.grade.map(function (g) { return "<li>" + esc(g) + "</li>"; }).join("") + "</ul><p><b>Skills:</b> " + esc(j.skills.join(", ")) + "</p><p>New to this? Practice first in <a href=\"" + c.lab[1] + '">' + esc(c.lab[0]) + '</a>.</p></div></div><div class="ls-row"><button type="button" class="btn" data-goto="' + (j.final && r.at < n ? r.at : 0) + '">' + (j.final && r.at && r.at < n ? "Go to part " + (r.at + 1) : r.at ? "Go to step 1" : j.final ? "Accept this project" : "Accept this job") + '</button>' + (j.final ? '<a class="btn ghost" href="final-project.html">Plan and rubric</a></div><h3>The nine parts</h3><p>Your work saves by itself. Stop anytime, and come back on the same computer.</p>' + W.partsHtml(r) + W.factsHtml(j) : "</div>");
     }
     function step(k, restart) {
       var s = j.steps[k];
-      stage.innerHTML = '<p class="ct-count">Step ' + (k + 1) + " of " + n + "</p><h2>" + esc(s.title) + '</h2><p class="ls-task">' + esc(s.intro) + '</p><div class="act"></div><div class="ls-feedback" role="status" aria-live="polite"></div><div class="ls-hint" hidden></div><div class="ls-row"><button type="button" class="btn ghost" data-startover="1">↺ Start this activity over</button><button type="button" class="btn ls-next" data-goto="' + (k + 1) + '"' + (r.sc[k] == null ? " disabled" : "") + ">" + (k + 1 < n ? "Next step" : "Turn in this job") + "</button></div>";
+      stage.innerHTML = '<p class="ct-count">Step ' + (k + 1) + " of " + n + "</p><h2>" + esc(s.title) + '</h2><p class="ls-task">' + esc(s.intro) + '</p>' + (j.final ? W.factsHtml(j) : "") + '<div class="act"></div><div class="ls-feedback" role="status" aria-live="polite"></div><div class="ls-hint" hidden></div><div class="ls-row"><button type="button" class="btn ghost" data-startover="1">↺ Start this activity over</button><button type="button" class="btn ls-next" data-goto="' + (k + 1) + '"' + (r.sc[k] == null ? " disabled" : "") + ">" + (k + 1 < n ? "Next step" : "Turn in this job") + "</button></div>";
       var fb = $(".ls-feedback", stage), me = $(".act", stage);
       W.runStep(me, {
         feedback: function (ok, t) { fb.className = "ls-feedback " + (ok ? "ok" : "no"); fb.innerHTML = (ok ? "✅ " : "💡 ") + String(t).replace("Now fill out the technician report.", ""); },
@@ -182,14 +183,16 @@
       if (was == null || sc > was) r.best = sc;
       if (!r.when && A) r.when = A.today();
       W.save(); if (A && (was == null || sc > was)) A.complete(aid(j), { score: sc, xp: j.xp });
-      var up = W.rank() > before, st = W.stars(sc), got = W.money() - money, nx = W.of(j.dept).filter(function (x) { return x.n === j.n + 1; })[0], all = W.doneIn(j.dept) === W.of(j.dept).length;
+      var up = W.rank() > before, st = W.stars(sc), got = W.money() - money, nx = W.of(j.dept).filter(function (x) { return x.n === j.n + 1; })[0], all = !j.final && W.doneIn(j.dept) === W.of(j.dept).length;
       stage.innerHTML = '<div class="ct-review"><p class="ct-count">Job review from ' + esc(c.boss) + "</p><h2>" + (st === 3 ? "Outstanding work!" : st === 2 ? "Good work!" : "Job finished!") + "</h2><p class=\"ct-stars-big\">" + W.starHtml(st) + "</p><p>" + esc(st === 1 ? "The client was helped. Try this job again to raise your score." : j.wow) + '</p><div class="ct-pay"><span><b>' + sc + "%</b><small>quality</small></span><span><b>" + (got > 0 ? "+$" + got : "$" + W.payFor(j, r.best)) + "</b><small>" + (got > 0 ? "pretend pay" : "already paid") + "</small></span><span><b>" + W.reputation() + "</b><small>reputation</small></span></div>" +
         (up ? '<div class="ct-up"><b>🎉 Promotion!</b> You’re now ' + (/^[AI]/.test(W.rankName()) ? "an " : "a ") + W.rankName() + ".</div>" : "") + (all && was == null ? '<div class="ct-up"><b>🏆 Department finished!</b> Your trophy is on your shelf, and your <a href="progress.html">certificate</a> is ready.</div>' : "") +
-        '<div class="ls-row">' + (nx ? '<a class="btn" href="job.html?j=' + nx.id + '">Next job: ' + esc(nx.title) + "</a>" : '<a class="btn" href="board.html">Back to the mission board</a>') + '<a class="btn ghost" href="desk.html">My workstation</a><button type="button" class="btn ghost" data-redo="1">↺ Do this job again</button></div></div>';
+        '<div class="ls-row">' + (j.final ? '<button type="button" class="btn" data-report="1">🖨️ Print my report</button><button type="button" class="btn ghost" data-fcert="1">🖨️ Print my certificate</button>' : nx ? '<a class="btn" href="job.html?j=' + nx.id + '">Next job: ' + esc(nx.title) + "</a>" : '<a class="btn" href="board.html">Back to the mission board</a>') + '<a class="btn ghost" href="desk.html">My workstation</a><button type="button" class="btn ghost" data-redo="1">↺ Do this ' + (j.final ? "project" : "job") + ' again</button></div></div>';
     }
     function draw(restart) { if (view < 0) brief(); else if (view >= n) review(); else step(view, restart); }
     el.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-goto],[data-startover],[data-redo]"); if (!b || b.disabled || b.closest(".act")) return;
+      var b = e.target.closest("[data-goto],[data-startover],[data-redo],[data-report],[data-fcert]"); if (!b || b.disabled || b.closest(".act")) return;
+      if (b.dataset.report) return W.printReport(); if (b.dataset.fcert) return W.printFinalCert();
+      if (b.dataset.redo && j.final && !confirm("Start the whole project over? All nine parts will be erased from this device.")) return;
       if (b.dataset.goto != null) go(+b.dataset.goto);
       else if (b.dataset.startover) step(view, true);
       else { wipe(j); r.at = 0; r.sc = []; W.save(); go(-1); }
@@ -227,12 +230,12 @@
       '<div class="ct-two"><section class="panel"><h2 class="panel-head">' + (nx ? "To become " + (/^[AI]/.test(nx.name) ? "an " : "a ") + nx.name : "Top rank") + '</h2><div class="panel-body">' + (nx ? '<ul class="ct-need">' + nx.need().map(function (x) { var ok = x[1] >= x[2]; return '<li class="' + (ok ? "ok" : "") + '"><b>' + esc(x[0]) + "</b><small>" + (ok ? "Done" : Math.min(x[1], x[2]) + " of " + x[2]) + "</small></li>"; }).join("") + "</ul>" : "<p>You reached the highest rank in the company!</p>") + "</div></section>" +
       '<section class="panel"><h2 class="panel-head">Career path</h2><div class="panel-body"><ol class="ct-path">' + W.RANKS.slice(1).map(function (x, i) { return '<li class="' + (i + 1 <= r ? "ok" : "") + '">' + x.name + (i + 1 === r ? " <small>(you)</small>" : "") + "</li>"; }).join("") + "</ol></div></section></div>" +
       '<div class="ac-section-h"><h2>Departments</h2><p>Finish every job in one to earn its certificate.</p></div><div class="ct-depts">' + W.CAREERS.filter(function (c) { return c.open; }).map(function (c) { var js = W.of(c.id), d = W.doneIn(c.id); return '<section style="--c:' + c.color + '"><h3>' + esc(c.name) + "</h3><ul>" + js.map(function (j) { return '<li><a href="job.html?j=' + j.id + '">' + esc(j.title) + "</a>" + (W.isDone(j.id) ? W.starHtml(W.stars(W.S.jobs[j.id].best)) : "<small>Not finished</small>") + "</li>"; }).join("") + "</ul>" + (d === js.length ? '<button type="button" class="btn" data-cert="' + c.id + '">🖨️ Print my certificate</button>' : "<p>" + d + " of " + js.length + " finished</p>") + "</section>"; }).join("") + "</div>" +
-      '<div class="panel" style="margin-top:28px"><h2 class="panel-head">Start over</h2><div class="panel-body"><p>This erases your badge, jobs, pay, and workstation on this device. XP and badges from the Technology Academy stay.</p><button type="button" class="btn ghost" id="ct-reset">Start my career over</button></div></div>';
+      W.finalCard() + '<div class="panel" style="margin-top:28px"><h2 class="panel-head">Start over</h2><div class="panel-body"><p>This erases your badge, jobs, pay, and workstation on this device. XP and badges from the Technology Academy stay.</p><button type="button" class="btn ghost" id="ct-reset">Start my career over</button></div></div>';
     el.onclick = function (e) {
       var b = e.target.closest("[data-cert]");
       if (b) { var c = W.career(b.dataset.cert), p = $("#ct-print"); if (!p) { p = document.createElement("div"); p.id = "ct-print"; document.body.appendChild(p); }
         p.innerHTML = '<div class="ct-cert"><small>WATFORD TECHNOLOGY CORPORATION</small><h1>Certificate of Completion</h1><p>This certificate is given to</p><p class="line"></p><p>for finishing every job in the</p><h2>' + esc(c.room) + "</h2><p>as a pretend " + esc(c.name) + "</p><ul>" + W.of(c.id).map(function (j) { return "<li>" + esc(j.title) + "</li>"; }).join("") + '</ul><div class="sign"><span>Date</span><span>Teacher</span></div><small>Lighthouse Baptist Academy • Mr. Watford</small></div>'; window.print(); return; }
-      if (e.target.id === "ct-reset" && confirm("Start your career over? Your badge, jobs, pay, and workstation will be erased from this device.")) { W.jobs.forEach(wipe); try { localStorage.setItem("career-v1", JSON.stringify({ fresh: true })); } catch (x) { /* storage blocked */ } location.href = "index.html"; }
+      if (e.target.id === "ct-reset" && confirm("Start your career over? Your badge, jobs, pay, and workstation will be erased from this device.")) { W.jobs.concat(W.FINAL).forEach(wipe); try { localStorage.setItem("career-v1", JSON.stringify({ fresh: true })); } catch (x) { /* storage blocked */ } location.href = "index.html"; }
     };
   };
 })();
