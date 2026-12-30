@@ -265,8 +265,24 @@
         { id: "research-09", title: "AI Fact-Checking Challenge", url: "academy/research/lesson.html?l=research-09", level: 3, minutes: 25 },
         { id: "research-10", title: "Final Independent Research Project", url: "academy/research/lesson.html?l=research-10", level: 4, minutes: 45 }
       ] },
-    { id: "career", name: "Technology Career Simulator", icon: "building", color: "#22303f", status: "soon", levels: [2, 5], minutes: 30, planned: 8,
-      blurb: "Work at Watford Technology Corporation and try eight technology careers." },
+    { id: "career", name: "Technology Career Simulator", icon: "building", color: "#22303f", status: "open",
+      url: "academy/career/index.html", levels: [1, 3], minutes: 20,
+      blurb: "Work at Watford Technology Corporation. Help clients, earn pretend pay, and move up in rank.",
+      links: [{ label: "Company", url: "academy/career/index.html" }, { label: "Mission board", url: "academy/career/board.html" }],
+      lessons: [
+        { id: "career-it-1", title: "Twenty Minutes Until the Presentation", url: "academy/career/job.html?j=it-1", level: 1, minutes: 15 },
+        { id: "career-it-2", title: "The Bakery Can't Print Orders", url: "academy/career/job.html?j=it-2", level: 2, minutes: 20 },
+        { id: "career-it-3", title: "One Busy Afternoon", url: "academy/career/job.html?j=it-3", level: 3, minutes: 25 },
+        { id: "career-sec-1", title: "Four Strange Emails", url: "academy/career/job.html?j=sec-1", level: 1, minutes: 15 },
+        { id: "career-sec-2", title: "Who Got In to the Account?", url: "academy/career/job.html?j=sec-2", level: 2, minutes: 20 },
+        { id: "career-sec-3", title: "The Copycat Store", url: "academy/career/job.html?j=sec-3", level: 3, minutes: 25 },
+        { id: "career-data-1", title: "What Sells Best?", url: "academy/career/job.html?j=data-1", level: 1, minutes: 20 },
+        { id: "career-data-2", title: "Did the Bake Sale Make Money?", url: "academy/career/job.html?j=data-2", level: 2, minutes: 20 },
+        { id: "career-data-3", title: "The Library's Big Decision", url: "academy/career/job.html?j=data-3", level: 3, minutes: 25 },
+        { id: "career-adm-1", title: "Clean Up the Shared Drive", url: "academy/career/job.html?j=adm-1", level: 1, minutes: 20 },
+        { id: "career-adm-2", title: "Plan the Team Meeting", url: "academy/career/job.html?j=adm-2", level: 2, minutes: 20 },
+        { id: "career-adm-3", title: "Open House Day", url: "academy/career/job.html?j=adm-3", level: 3, minutes: 30 }
+      ] },
 
     { id: "progress", name: "Progress & Achievements", icon: "trophy", color: "#b8860b", status: "open",
       url: "academy/progress.html", levels: null, minutes: null,

@@ -179,7 +179,15 @@
     { id: "ai-fact-checker", name: "AI Fact-Checker", cat: "Digital Research", icon: "search",
       rule: "Finish Research lesson 9, AI Fact-Checking Challenge.", progress: function () { return [isDone("research-09") ? 1 : 0, 1]; } },
     { id: "research-expert", name: "Research Expert", cat: "Digital Research", icon: "search",
-      rule: "Finish all 10 Research lessons.", progress: function () { return [Math.min(10, countDone("research-")), 10]; } }
+      rule: "Finish all 10 Research lessons.", progress: function () { return [Math.min(10, countDone("research-")), 10]; } },
+    { id: "career-first-day", name: "First Day on the Job", cat: "Technology Career", icon: "building",
+      rule: "Finish the welcome at Watford Technology Corporation.", progress: function () { return [data.xp["bonus:career-welcome"] != null ? 1 : 0, 1]; } },
+    { id: "career-first-client", name: "First Client Assignment", cat: "Technology Career", icon: "building",
+      rule: "Finish 1 job at Watford Technology Corporation.", progress: function () { return [Math.min(1, countDone("career-")), 1]; } },
+    { id: "career-promotion", name: "First Promotion", cat: "Technology Career", icon: "building",
+      rule: "Finish 2 jobs at Watford Technology Corporation.", progress: function () { return [Math.min(2, countDone("career-")), 2]; } },
+    { id: "career-specialist", name: "Department Specialist", cat: "Technology Career", icon: "building",
+      rule: "Finish every job in one company department.", progress: function () { return [Math.max([1, 2, 3].filter(function (n) { return isDone("career-it-" + n); }).length, [1, 2, 3].filter(function (n) { return isDone("career-sec-" + n); }).length, [1, 2, 3].filter(function (n) { return isDone("career-data-" + n); }).length, [1, 2, 3].filter(function (n) { return isDone("career-adm-" + n); }).length), 3]; } }
   ];
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
 
