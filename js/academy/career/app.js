@@ -51,7 +51,7 @@
     title("First day");
     function draw(focus) {
       var b = "", S = W.S;
-      if (at === 0) b = '<div class="ct-hello"><img src="../../../images/mr-watford/explaining.png" alt="Mr. Watford" width="820" height="665"><div><h2 tabindex="-1">Welcome to the team!</h2><p>I’m Mr. Watford, your mentor. This company helps people with technology.</p><p>You’ll do real kinds of work here: fixing computers, stopping scams, studying numbers, and running an office.</p></div></div>';
+      if (at === 0) b = '<div class="ct-hello"><img src="../../../images/mr-watford/explaining.png" alt="Mr. Watford" width="820" height="665"><div><h2 tabindex="-1">Welcome to the team!</h2><p>I’m Mr. Watford, your mentor. This company helps people with technology.</p><p>You’ll do real kinds of work here: fixing and building computers, stopping scams, studying numbers, running an office, making websites and games, and designing art.</p></div></div>';
       if (at === 1) b = '<h2 tabindex="-1">Choose your badge</h2><p>Pick a made-up name and a picture. Don’t use your real name.</p><fieldset class="ct-pick"><legend>Name</legend>' + W.NAMES.map(function (n, i) { return '<button type="button" data-name="' + i + '" aria-pressed="' + (S.name === i) + '">' + n + "</button>"; }).join("") + '</fieldset><fieldset class="ct-pick faces"><legend>Picture</legend>' + W.NAMES.map(function (n, i) { return '<button type="button" data-face="' + i + '" aria-pressed="' + (S.face === i) + '" aria-label="Picture ' + (i + 1) + '">' + W.face(i) + "</button>"; }).join("") + '</fieldset><div class="ct-card"><span class="ct-face">' + W.face(S.face) + "</span><span><small>WATFORD TECHNOLOGY CORPORATION</small><b>" + esc(W.me()) + "</b><small>Intern</small></span></div>";
       if (at === 2) b = '<h2 tabindex="-1">How we work</h2><ul class="ct-rules"><li><b>Be honest.</b> If you make a mistake, say so and fix it.</li><li><b>Be kind.</b> Clients may be worried. Help them feel calm.</li><li><b>Be careful.</b> Keep private things private.</li><li><b>Do your best.</b> “And whatsoever ye do, do it heartily, as to the Lord, and not unto men.” <small>Colossians 3:23 (KJV)</small></li></ul>';
       if (at === 3) b = '<h2 tabindex="-1">Jobs, pay, and promotions</h2><ol class="ct-how"><li><span aria-hidden="true">📋</span><div><b>Pick a job</b>Find one on the mission board.</div></li><li><span aria-hidden="true">🛠️</span><div><b>Do good work</b>Each job earns stars and pretend pay.</div></li><li><span aria-hidden="true">🏅</span><div><b>Move up</b>Finish jobs in different departments to earn a higher rank.</div></li><li><span aria-hidden="true">🪴</span><div><b>Decorate</b>Use your pay to decorate your workstation.</div></li></ol>';
@@ -117,7 +117,17 @@
   }
 
   /* ---------- doing a job ---------- */
-  function wipe(j) { j.steps.forEach(function (s, k) { ["cy-desk-", "wm-", "rp-save-", "wos-save-", "ct-sheet-"].forEach(function (p) { try { localStorage.removeItem(p + "career-" + j.id + "-" + k); } catch (e) { /* storage blocked */ } }); }); }
+  function wipe(j) { j.steps.forEach(function (s, k) { ["cy-desk-", "wm-", "rp-save-", "wos-save-", "ct-sheet-", "code-studio-", "code-ws-", "pb-save-"].forEach(function (p) { try { localStorage.removeItem(p + "career-" + j.id + "-" + k); } catch (e) { /* storage blocked */ } }); if (s.art) set("ct-fresh-career-" + j.id + "-" + k, 1); }); }   // art projects live in a different store, so they are marked to start fresh
+  /* The bigger tools load only when a job needs them. */
+  var ROOT = "../../../", AC = ROOT + "js/academy/", LIB = AC + "lib/codemirror/", got = {};
+  var NEED = {
+    code: { css: [ROOT + "css/coding.css?v=4", LIB + "codemirror.css?v=1"], js: ["codemirror", "xml", "javascript", "css", "htmlmixed", "closetag", "closebrackets", "matchbrackets", "xml-fold", "matchtags"].map(function (x) { return LIB + x + ".js?v=1"; }).concat(AC + "coding/images.js?v=1", AC + "coding/studio.js?v=2") },
+    robot: { css: [ROOT + "css/coding.css?v=4"], js: ["blockly_compressed", "blocks_compressed", "en"].map(function (x) { return AC + "lib/blockly/" + x + ".js?v=1"; }).concat(AC + "coding/robot.js?v=3") },
+    art: { css: [ROOT + "css/creative.css?v=1", "https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&family=Orbitron:wght@400;700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&display=swap"], js: ["engine", "assets", "editor", "creative-lab"].map(function (x) { return AC + "creative/" + x + ".js?v=1"; }) },
+    pc: { css: [ROOT + "css/hardware.css?v=1"], js: ["parts", "build", "art", "bench", "guide", "lab"].map(function (x) { return AC + "hardware/" + x + ".js?v=1"; }) }
+  };
+  function add(tag, o) { if (!got[o.src || o.href]) got[o.src || o.href] = new Promise(function (ok, no) { var n = Object.assign(document.createElement(tag), o), u = o.src || o.href; n.onload = ok; n.onerror = function () { delete got[u]; n.remove(); if (tag === "link" && /^https:/.test(u)) ok(); else no(); }; document.head.appendChild(n); }); return got[o.src || o.href]; }
+  function load(kind) { var n = NEED[kind]; n.css.slice(1).forEach(function (u) { add("link", { rel: "stylesheet", href: u }).catch(function () { /* the tool still works */ }); }); return n.js.reduce(function (p, u) { return p.then(function () { return add("script", { src: u }); }); }, add("link", { rel: "stylesheet", href: n.css[0] })); }
   W.runStep = function (box, api, j, k, ctx) {
     var s = j.steps[k], key = "career-" + j.id + "-" + k;
     box.onclick = box.onchange = null; box.innerHTML = "";
@@ -126,6 +136,17 @@
     else if (s.sheet) sheet(box, api, s.sheet, key, ctx);
     else if (s.os) WatfordLab.mountMission(box, api, Object.assign({ id: key, n: j.n }, s.os), ctx);
     else if (s.mail) WM.app(box, api, s.mail(), key, ctx);
+    else {
+      var kind = ["code", "robot", "art", "pc"].filter(function (x) { return s[x]; })[0], room = document.createElement("div");
+      room.innerHTML = '<p class="ct-loading">Getting your tools ready…</p>'; box.appendChild(room);
+      load(kind).then(function () {
+        if (!room.isConnected) return; room.innerHTML = "";
+        if (kind === "code") StudioCode.activity(room, api, Object.assign({ id: key }, s.code), ctx);
+        if (kind === "robot") RobotCode.activity(room, api, Object.assign({ id: key }, s.robot), ctx);
+        if (kind === "pc") HardwareLab.build(room, api, { bench: s.pc }, key, ctx);
+        if (kind === "art") { var K = "ct-fresh-" + key, again = ctx.restart || get(K); set(K, null); CreativeLab.activity(room, api, Object.assign({ key: key }, s.art), { restart: !!again }); }
+      }).catch(function () { if (room.isConnected) room.innerHTML = '<p class="ct-loading">The tools didn’t load. Check your internet, then press “Start this activity over.”</p>'; });
+    }
   };
   W.jobPage = function (el) {
     var j = W.job(qs("j")) || W.jobs[0], c = W.career(j.dept), r = W.rec(j.id), n = j.steps.length, view;
@@ -142,7 +163,7 @@
     }
     function step(k, restart) {
       var s = j.steps[k];
-      stage.innerHTML = '<p class="ct-count">Step ' + (k + 1) + " of " + n + "</p><h2>" + esc(s.title) + '</h2><p class="ls-task">' + esc(s.intro) + '</p><div class="act"></div><div class="ls-feedback" role="status" aria-live="polite"></div><div class="ls-row"><button type="button" class="btn ghost" data-startover="1">↺ Start this activity over</button><button type="button" class="btn ls-next" data-goto="' + (k + 1) + '"' + (r.sc[k] == null ? " disabled" : "") + ">" + (k + 1 < n ? "Next step" : "Turn in this job") + "</button></div>";
+      stage.innerHTML = '<p class="ct-count">Step ' + (k + 1) + " of " + n + "</p><h2>" + esc(s.title) + '</h2><p class="ls-task">' + esc(s.intro) + '</p><div class="act"></div><div class="ls-feedback" role="status" aria-live="polite"></div><div class="ls-hint" hidden></div><div class="ls-row"><button type="button" class="btn ghost" data-startover="1">↺ Start this activity over</button><button type="button" class="btn ls-next" data-goto="' + (k + 1) + '"' + (r.sc[k] == null ? " disabled" : "") + ">" + (k + 1 < n ? "Next step" : "Turn in this job") + "</button></div>";
       var fb = $(".ls-feedback", stage), me = $(".act", stage);
       W.runStep(me, {
         feedback: function (ok, t) { fb.className = "ls-feedback " + (ok ? "ok" : "no"); fb.innerHTML = (ok ? "✅ " : "💡 ") + String(t).replace("Now fill out the technician report.", ""); },
@@ -152,6 +173,7 @@
           r.sc[k] = r.sc[k] == null ? sc : Math.max(r.sc[k], sc); r.at = Math.max(r.at, k + 1); W.save(); paintNav();
           var b = $(".ls-next", stage); if (b) b.disabled = false;
         },
+        hint: function (t) { var h = $(".ls-hint", stage); if (h) { h.hidden = !t; h.innerHTML = "<strong>Hint:</strong> " + t; } },
         restart: function () { step(k, true); }
       }, j, k, { restart: !!restart });
     }
@@ -202,7 +224,7 @@
     var r = W.rank(), nx = W.RANKS[r + 1], q = W.quality();
     el.innerHTML = head(BACK, "Employee Center", "See how your career is growing.") +
       '<div class="ct-pay wide"><span><b>' + W.rankName() + "</b><small>rank</small></span><span><b>" + W.reputation() + "</b><small>reputation</small></span><span><b>" + (q ? q + "%" : "—") + "</b><small>average quality</small></span><span><b>$" + W.earned() + "</b><small>earned in all</small></span></div>" +
-      '<div class="ct-two"><section class="panel"><h2 class="panel-head">' + (nx ? "To become " + (/^[AI]/.test(nx.name) ? "an " : "a ") + nx.name : "Top rank") + '</h2><div class="panel-body">' + (nx ? '<ul class="ct-need">' + nx.need().map(function (x) { var ok = x[1] >= x[2]; return '<li class="' + (ok ? "ok" : "") + '"><b>' + esc(x[0]) + "</b><small>" + (ok ? "Done" : Math.min(x[1], x[2]) + " of " + x[2]) + "</small></li>"; }).join("") + "</ul>" + (r >= 5 ? "<p>More jobs are coming when the other departments open.</p>" : "") : "<p>You reached the highest rank in the company!</p>") + "</div></section>" +
+      '<div class="ct-two"><section class="panel"><h2 class="panel-head">' + (nx ? "To become " + (/^[AI]/.test(nx.name) ? "an " : "a ") + nx.name : "Top rank") + '</h2><div class="panel-body">' + (nx ? '<ul class="ct-need">' + nx.need().map(function (x) { var ok = x[1] >= x[2]; return '<li class="' + (ok ? "ok" : "") + '"><b>' + esc(x[0]) + "</b><small>" + (ok ? "Done" : Math.min(x[1], x[2]) + " of " + x[2]) + "</small></li>"; }).join("") + "</ul>" : "<p>You reached the highest rank in the company!</p>") + "</div></section>" +
       '<section class="panel"><h2 class="panel-head">Career path</h2><div class="panel-body"><ol class="ct-path">' + W.RANKS.slice(1).map(function (x, i) { return '<li class="' + (i + 1 <= r ? "ok" : "") + '">' + x.name + (i + 1 === r ? " <small>(you)</small>" : "") + "</li>"; }).join("") + "</ol></div></section></div>" +
       '<div class="ac-section-h"><h2>Departments</h2><p>Finish every job in one to earn its certificate.</p></div><div class="ct-depts">' + W.CAREERS.filter(function (c) { return c.open; }).map(function (c) { var js = W.of(c.id), d = W.doneIn(c.id); return '<section style="--c:' + c.color + '"><h3>' + esc(c.name) + "</h3><ul>" + js.map(function (j) { return '<li><a href="job.html?j=' + j.id + '">' + esc(j.title) + "</a>" + (W.isDone(j.id) ? W.starHtml(W.stars(W.S.jobs[j.id].best)) : "<small>Not finished</small>") + "</li>"; }).join("") + "</ul>" + (d === js.length ? '<button type="button" class="btn" data-cert="' + c.id + '">🖨️ Print my certificate</button>' : "<p>" + d + " of " + js.length + " finished</p>") + "</section>"; }).join("") + "</div>" +
       '<div class="panel" style="margin-top:28px"><h2 class="panel-head">Start over</h2><div class="panel-body"><p>This erases your badge, jobs, pay, and workstation on this device. XP and badges from the Technology Academy stay.</p><button type="button" class="btn ghost" id="ct-reset">Start my career over</button></div></div>';

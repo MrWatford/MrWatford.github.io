@@ -13,10 +13,10 @@
     { id: "sec", name: "Cybersecurity Analyst", room: "Cybersecurity Command Center", color: "#4b3f8f", open: true, boss: "Ms. Vega", about: "Spot scams, investigate problems, and keep people safe.", skills: "Careful reading, investigating, reporting", lab: ["Cybersecurity Academy", "../cyber/index.html"] },
     { id: "data", name: "Data Analyst", room: "Data Analytics Department", color: "#1c7a4b", open: true, boss: "Mr. Sato", about: "Turn numbers into answers that help people decide.", skills: "Spreadsheets, formulas, charts, explaining", lab: ["Spreadsheet practice", "../sheets/practice.html"] },
     { id: "adm", name: "Administrative Assistant", room: "Administrative Office", color: "#a8481f", open: true, boss: "Mrs. Lin", about: "Keep the office organized with email, files, and plans.", skills: "Email, organizing files, planning", lab: ["Watford Mail", "../mail/index.html"] },
-    { id: "web", name: "Web Developer", room: "Coding Office", color: "#2457a6", open: false, about: "Build and repair websites for clients." },
-    { id: "art", name: "Graphic Designer", room: "Graphic Design Studio", color: "#b0326a", open: false, about: "Design posters, ads, and logos." },
-    { id: "pc", name: "Computer Engineer", room: "Computer Engineering Workshop", color: "#5c6470", open: false, about: "Choose parts and build computers on a budget." },
-    { id: "game", name: "Game Developer", room: "Game Development Department", color: "#7a3fb0", open: false, about: "Program characters and fix broken games." }
+    { id: "web", name: "Web Developer", room: "Coding Office", color: "#2457a6", open: true, boss: "Mr. Ortiz", about: "Build and repair websites for clients.", skills: "HTML, CSS, JavaScript, testing", lab: ["Coding Academy", "../coding/index.html"] },
+    { id: "art", name: "Graphic Designer", room: "Graphic Design Studio", color: "#b0326a", open: true, boss: "Miss Nair", about: "Design posters, ads, and logos.", skills: "Layout, color, photo editing, listening", lab: ["Creative Studio", "../creative/index.html"] },
+    { id: "pc", name: "Computer Engineer", room: "Computer Engineering Workshop", color: "#5c6470", open: true, boss: "Mrs. Banks", about: "Choose parts and build computers on a budget.", skills: "Matching parts, budgets, building, testing", lab: ["PC Building Lab", "../hardware/index.html"] },
+    { id: "game", name: "Game Developer", room: "Game Development Department", color: "#7a3fb0", open: true, boss: "Mr. Quinn", about: "Program characters and fix broken games.", skills: "Block coding, debugging, testing", lab: ["Coding Academy", "../coding/index.html"] }
   ];
   W.career = function (id) { return W.CAREERS.filter(function (c) { return c.id === id; })[0]; };
 

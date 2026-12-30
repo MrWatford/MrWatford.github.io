@@ -10,6 +10,7 @@
   "use strict";
   var W = window.WTC, J = W.jobs = [], TECH = "@watfordtech.example";
   function job(id, title, client, ask, level, minutes, pay, xp, skills, grade, wow, steps) { var a = id.split("-"); J.push({ id: id, dept: a[0], n: +a[1], title: title, client: client, ask: ask, level: level, minutes: minutes, pay: pay, xp: xp, skills: skills, grade: grade, wow: wow, steps: steps }); }
+  W.addJob = job;   // jobs2.js adds the other four departments
   function f(s, ref) { return /^=/.test(s.formula(ref)); }
   function is(s, ref, n) { var v = s.value(ref); return typeof v === "number" && Math.abs(v - n) < 0.006; }
   var BOOT = { text: "Prove it: open the 🖥️ Computer screen tab and see the desktop.", check: function (sim) { return sim.test("display"); } };
