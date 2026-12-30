@@ -97,7 +97,7 @@
     }).slice(0, 6);
     box.innerHTML = list.map(function (a) {
       var got = d.achievements[a.id], p = a.progress();
-      return '<div class="ac-badge ' + (got ? "" : "locked") + '"><span class="ac-medal">' + Cat.icon(a.icon) + "</span><b>" + esc(a.name) + "</b><small>" +
+      return '<div class="ac-badge ' + (got ? "" : "locked") + '">' + A.medal(a, got) + "<b>" + esc(a.name) + "</b><small>" +
         (got ? "Earned " + esc(A.fmtDate(got)) : esc(a.rule)) + "</small>" +
         (got ? "" : '<div class="ac-bar" role="img" aria-label="' + p[0] + " of " + p[1] + '"><span style="width:' + Math.min(100, p[0] / p[1] * 100) + '%"></span></div>') + "</div>";
     }).join("");

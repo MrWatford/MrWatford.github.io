@@ -299,7 +299,7 @@
 
     { id: "progress", name: "Progress & Achievements", icon: "trophy", color: "#b8860b", status: "open",
       url: "academy/progress.html", levels: null, minutes: null,
-      blurb: "Your lessons, experience points, typing records, and badges on this device.",
+      blurb: "Your lessons, XP, typing records, badges, and printable certificates.",
       lessons: [] }
   ];
 

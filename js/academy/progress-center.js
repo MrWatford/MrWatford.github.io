@@ -11,13 +11,29 @@
   function $(id) { return document.getElementById(id); }
   function msg(ok, text) { var m = $("pg-msg"); m.className = "pg-msg " + (ok ? "ok" : "no"); m.textContent = text; }
 
+  function certs(d) { return A.CERTIFICATES.filter(function (c) { return d.achievements[c.badge]; }); }
+
+  function renderCerts(d) {
+    var l = certs(d);
+    $("pg-certs").innerHTML = (l.length ? "<ul class=\"pg-certlist\">" + l.map(function (c) { return "<li><b>" + esc(c.name) + "</b><small>" + esc(A.fmtDate(d.achievements[c.badge])) + "</small></li>"; }).join("") + "</ul>" : "<p>Finish a whole department to unlock your first certificate.</p>") +
+      '<p class="pg-no-print"><a class="btn" href="certificates.html">' + (l.length ? "Print my certificates" : "See the certificates") + "</a></p>";
+  }
+
+  /* Rank and pretend pay come from the career simulator's own saved work. */
+  function renderCareer() {
+    var W = window.WTC, box = $("pg-career");
+    if (!W || !W.S || !W.S.ready) { box.innerHTML = '<p>You haven\'t started your company job yet. <a href="career/index.html">Visit the company</a></p>'; return; }
+    box.innerHTML = '<p class="pg-career"><span><small>Rank</small><b>' + esc(W.rankName()) + "</b></span><span><small>Jobs finished</small><b>" + W.finished().length + " of " + W.jobs.length + "</b></span><span><small>Pretend pay earned</small><b>$" + W.earned() + "</b></span><span><small>Final project</small><b>" + (W.isDone(W.FINAL.id) ? "Finished" : "Not finished") + "</b></span></p>";
+  }
+
   function renderTop(d) {
     var earned = Object.keys(d.achievements).length;
     $("pg-top").innerHTML =
       '<div class="pg-card"><b>' + A.doneIds().length + "</b><small>lessons completed</small></div>" +
       '<div class="pg-card"><b>' + A.totalXp() + "</b><small>experience points (XP)</small></div>" +
       '<div class="pg-card"><b>' + earned + " / " + A.ACHIEVEMENTS.length + "</b><small>achievements</small></div>" +
-      '<div class="pg-card"><b>' + (A.bestTyping(0, 80) || "–") + "</b><small>best WPM (80%+ accuracy)</small></div>";
+      '<div class="pg-card"><b>' + (A.bestTyping(0, 80) || "–") + "</b><small>best WPM (80%+ accuracy)</small></div>" +
+      '<div class="pg-card"><b>' + certs(d).length + " / " + A.CERTIFICATES.length + "</b><small>certificates</small></div>";
   }
 
   function renderDepts(d) {
@@ -55,25 +71,35 @@
       "</tbody></table>";
   }
 
-  function renderBadges(d) {
-    var cats = [];
-    A.ACHIEVEMENTS.forEach(function (a) { if (cats.indexOf(a.cat) === -1) cats.push(a.cat); });
-    $("pg-badges").innerHTML = "<p>Locked badges stay visible so you know what to work toward. Badges marked <i>department coming soon</i> unlock once that department opens.</p>" +
-      cats.map(function (c) {
-        return '<h3 class="pg-cat">' + esc(c) + '</h3><div class="ac-badges">' + A.ACHIEVEMENTS.filter(function (a) { return a.cat === c; }).map(function (a) {
-          var got = d.achievements[a.id], p = a.progress();
-          return '<div class="ac-badge ' + (got ? "" : "locked") + '"><span class="ac-medal">' + Cat.icon(a.icon) + "</span><b>" + esc(a.name) + "</b>" +
-            "<small>" + esc(a.rule) + "</small>" +
-            (got ? '<small><b style="color:var(--green-700)">✓ Earned ' + esc(A.fmtDate(got)) + "</b></small>"
-                 : '<div class="ac-bar" role="img" aria-label="' + p[0] + " of " + p[1] + '"><span style="width:' + Math.min(100, p[0] / p[1] * 100) + '%"></span></div><small>' + p[0] + " / " + p[1] + (a.soon ? " • department coming soon" : "") + "</small>") +
-            "</div>";
-        }).join("") + "</div>";
-      }).join("");
+  var show = "all";
+  function badge(d, a) {
+    var got = d.achievements[a.id], p = a.progress();
+    return '<div class="ac-badge ' + (got ? "" : "locked") + '">' + A.medal(a, got) + "<b>" + esc(a.name) + "</b><small>" + esc(a.rule) + "</small>" +
+      (got ? '<small class="pg-got">✓ Earned ' + esc(A.fmtDate(got)) + "</small>"
+           : '<div class="ac-bar" role="img" aria-label="' + p[0] + " of " + p[1] + '"><span style="width:' + Math.min(100, p[0] / p[1] * 100) + '%"></span></div><small>' + p[0] + " / " + p[1] + "</small>") + "</div>";
   }
+  function renderBadges(d) {
+    var all = A.ACHIEVEMENTS, got = all.filter(function (a) { return d.achievements[a.id]; }).length;
+    var part = function (a) { var p = a.progress(); return p[0] / p[1]; };
+    var next = all.filter(function (a) { return !d.achievements[a.id] && part(a) > 0; }).sort(function (a, b) { return part(b) - part(a); }).slice(0, 3);
+    var pick = function (a) { return show === "all" || (show === "got") === !!d.achievements[a.id]; };
+    var groups = Object.keys(A.CATEGORIES).map(function (c) {
+      var list = all.filter(function (a) { return a.cat === c; }), see = list.filter(pick).sort(function (a, b) { return a.tier - b.tier; });
+      return see.length ? '<h3 class="pg-cat">' + esc(c) + " <small>" + list.filter(function (a) { return d.achievements[a.id]; }).length + " of " + list.length + '</small></h3><div class="ac-badges">' + see.map(function (a) { return badge(d, a); }).join("") + "</div>" : "";
+    }).join("");
+    $("pg-badges").innerHTML = '<p><b>You have earned ' + got + " of " + all.length + ' badges.</b> Bronze is a first step, silver is a skill, and gold is a big finish.</p>' +
+      (next.length ? '<div class="pg-next"><h3 class="pg-cat">Almost there</h3><div class="ac-badges">' + next.map(function (a) { return badge(d, a); }).join("") + "</div></div>" : "") +
+      '<div class="pg-filter pg-no-print" role="group" aria-label="Choose which badges to see">' + [["all", "All badges"], ["got", "Earned"], ["not", "Not yet"]].map(function (x) { return '<button type="button" class="btn ghost" data-show="' + x[0] + '" aria-pressed="' + (show === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>" +
+      (groups || '<p class="pg-empty">' + (show === "got" ? "No badges yet. Finish any lesson to earn your first one." : "You earned every badge!") + "</p>");
+  }
+  $("pg-badges").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-show]"); if (!b) return;
+    show = b.dataset.show; renderBadges(A.get()); $("pg-badges").querySelector('[data-show="' + show + '"]').focus();
+  });
 
   function renderAll() {
     var d = A.get();
-    renderTop(d); renderDepts(d); renderTyping(d); renderBadges(d);
+    renderTop(d); renderDepts(d); renderTyping(d); renderCareer(); renderCerts(d); renderBadges(d);
   }
 
   $("pg-date").textContent = new Date().toLocaleDateString();

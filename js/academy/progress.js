@@ -110,6 +110,11 @@
   /* ---------- achievements ----------
      Each one has a clear, measurable rule. progress() returns [have, need] for the progress bar.
      Rules only read saved completion data, so nothing is awarded that can't be checked. */
+  /* helpers for the simple badges: a list of lesson ids, or "any N lessons that start with ..." */
+  function run(prefix, from, to, digits) { var l = []; for (var i = from; i <= to; i++) l.push(prefix + (digits === 1 ? i : String(i).padStart(2, "0"))); return l; }
+  function need(id, name, cat, rule, what, n) {
+    return { id: id, name: name, cat: cat, rule: rule, progress: function () { return typeof what === "string" ? [Math.min(n, countDone(what)), n] : [what.filter(isDone).length, what.length]; } };
+  }
   var CAREERS = ["it", "sec", "data", "adm", "web", "art", "pc", "game"];
   var ACHIEVEMENTS = [
     { id: "first-lesson", name: "First Lesson Completed", cat: "Academy", icon: "rocket",
@@ -192,8 +197,98 @@
     { id: "career-explorer", name: "Career Explorer", cat: "Technology Career", icon: "building",
       rule: "Finish a job in all 8 company departments.", progress: function () { return [CAREERS.filter(function (c) { return [1, 2, 3].some(function (n) { return isDone("career-" + c + "-" + n); }); }).length, 8]; } },
     { id: "career-master", name: "Career Master", cat: "Technology Career", icon: "building",
-      rule: "Finish the final company project.", progress: function () { return [isDone("career-final-1") ? 1 : 0, 1]; } }
+      rule: "Finish the final company project.", progress: function () { return [isDone("career-final-1") ? 1 : 0, 1]; } },
+
+    { id: "first-typing-test", name: "First Typing Test", cat: "Keyboarding",
+      rule: "Finish any typing test or timed exercise.", progress: function () { return [Math.min(1, data.typing.history.length), 1]; } },
+    { id: "wpm-45", name: "45 WPM Club", cat: "Keyboarding",
+      rule: "Type 45 WPM or faster on a 1-minute (or longer) speed test with at least 90% accuracy.",
+      progress: function () { return [Math.min(45, bestTyping(55, 90)), 45]; } },
+    { id: "wpm-60", name: "60 WPM Club", cat: "Keyboarding",
+      rule: "Type 60 WPM or faster on a 1-minute (or longer) speed test with at least 90% accuracy.",
+      progress: function () { return [Math.min(60, bestTyping(55, 90)), 60]; } },
+    need("keyboard-master", "Keyboard Master", "Keyboarding", "Finish all 12 Keyboarding Center exercises.", run("key-", 1, 12)),
+
+    need("first-line-of-code", "First Line of Code", "Coding", "Finish Coding lesson 1, What Is Coding?", ["coding-01"]),
+    need("algorithm-apprentice", "Algorithm Apprentice", "Coding", "Finish Coding lesson 2, Algorithms.", ["coding-02"]),
+    need("loop-master", "Loop Master", "Coding", "Finish Coding lesson 4, Loops, and Bug Hunt 6.", ["coding-04", "coding-bug6"]),
+    need("html-builder", "HTML Builder", "Coding", "Finish Coding lessons 7 and 8.", ["coding-07", "coding-08"]),
+    need("css-designer", "CSS Designer", "Coding", "Finish Coding lessons 10 and 11.", ["coding-10", "coding-11"]),
+    need("junior-developer", "Junior Developer", "Coding", "Finish Coding lessons 13 and 14.", ["coding-13", "coding-14"]),
+    need("web-development-specialist", "Web Development Specialist", "Coding", "Finish all 15 Coding Academy lessons.", run("coding-", 1, 15)),
+
+    need("first-repair", "First Repair", "Troubleshooting", "Close 1 Watford Tech Repair ticket.", "repair-", 1),
+    need("network-detective", "Network Detective", "Troubleshooting", "Close repair tickets 3 and 11.", ["repair-03", "repair-11"]),
+    need("peripheral-specialist", "Peripheral Specialist", "Troubleshooting", "Close repair tickets 4, 5, 6, and 7 (sound, mouse, keyboard, printer).", run("repair-", 4, 7)),
+    need("storage-specialist", "Storage Specialist", "Troubleshooting", "Close repair tickets 9 and 10.", ["repair-09", "repair-10"]),
+    need("master-troubleshooter", "Master Troubleshooter", "Troubleshooting", "Close all 15 Watford Tech Repair tickets.", run("repair-", 1, 15)),
+
+    need("desktop-organizer", "Desktop Organizer", "File Management", "Finish Watford OS missions 2 and 9.", ["desktop-02", "desktop-09"]),
+    need("file-detective", "File Detective", "File Management", "Finish Watford OS missions 4, 7, and 8.", ["desktop-04", "desktop-07", "desktop-08"]),
+    need("folder-specialist", "Folder Specialist", "File Management", "Finish Watford OS missions 3, 5, and 6.", ["desktop-03", "desktop-05", "desktop-06"]),
+    need("shortcut-expert", "Keyboard Shortcut Expert", "File Management", "Finish Watford OS mission 11 and Keyboarding exercise 9.", ["desktop-11", "key-09"]),
+
+    need("spreadsheet-specialist", "Spreadsheet Specialist", "Google Workspace", "Finish all 13 Google Sheets lessons.", run("sheets-", 0, 12)),
+    need("presentation-specialist", "Presentation Specialist", "Google Workspace", "Finish all 12 Google Slides lessons.", run("slides-", 1, 12)),
+    { id: "office-master", name: "Office Productivity Master", cat: "Google Workspace",
+      rule: "Finish 6 lessons each in Google Docs, Sheets, and Slides.",
+      progress: function () { return [["docs-", "sheets-", "slides-"].reduce(function (n, p) { return n + Math.min(6, countDone(p)); }, 0), 18]; } },
+
+    need("photo-apprentice", "Photo Editing Apprentice", "Creative Design", "Finish Creative Studio lessons 2, 3, and 4.", run("studio-", 2, 4)),
+    need("layer-specialist", "Layer Specialist", "Creative Design", "Finish Creative Studio lessons 8 and 9.", ["studio-08", "studio-09"]),
+    need("poster-designer", "Poster Designer", "Creative Design", "Finish Creative Studio lessons 10 and 11.", ["studio-10", "studio-11"]),
+    need("creative-portfolio", "Creative Portfolio", "Creative Design", "Finish Creative Studio lesson 15, Final Creative Portfolio.", ["studio-15"]),
+    need("graphic-design-specialist", "Graphic Design Specialist", "Creative Design", "Finish all 15 Creative Studio lessons.", run("studio-", 1, 15)),
+
+    { id: "career-supervisor", name: "Technology Supervisor", cat: "Technology Career",
+      rule: "Finish 15 company jobs, with every job done in 4 departments and an 80% average.",
+      progress: function () {
+        var ids = CAREERS.reduce(function (l, c) { return l.concat(run("career-" + c + "-", 1, 3, 1)); }, []).filter(isDone);
+        var full = CAREERS.filter(function (c) { return run("career-" + c + "-", 1, 3, 1).every(isDone); }).length;
+        var avg = ids.length ? ids.reduce(function (s, id) { return s + data.lessons[id].best; }, 0) / ids.length : 0;
+        var n = Math.min(15, ids.length);
+        return [n === 15 && (full < 4 || avg < 80) ? 14 : n, 15];
+      } },
+    { id: "academy-master", name: "Technology Academy Master", cat: "Academy",
+      rule: "Earn the other 11 Academy certificates.",
+      progress: function () { return [CERTIFICATES.filter(function (c) { return c.badge !== "academy-master" && data.achievements[c.badge]; }).length, CERTIFICATES.length - 1]; } }
   ];
+
+  /* Badge look: the category gives the color and picture; the tier gives the metal and shape. */
+  var CATEGORIES = {
+    "Academy": ["#a8321f", "rocket"], "Keyboarding": ["#1e7a4a", "keyboard"], "Coding": ["#6b3fd6", "code"], "Troubleshooting": ["#c25e12", "wrench"],
+    "File Management": ["#0f6c8c", "desktop"], "Google Workspace": ["#2f6fc4", "doc"], "Creative Design": ["#c2185b", "brush"], "Hardware": ["#455a64", "chip"],
+    "Cybersecurity": ["#00796b", "shield"], "Professional Communication": ["#3949ab", "mail"], "Digital Research": ["#5d4037", "search"], "Technology Career": ["#22303f", "building"]
+  };
+  var GOLD = "wpm-60 keyboard-master web-development-specialist master-troubleshooter spreadsheet-specialist presentation-specialist office-master graphic-design-specialist computer-engineering-specialist cybersecurity-specialist professional-communicator research-expert career-supervisor career-master academy-master".split(" ");
+  var BRONZE = "first-lesson keyboard-apprentice first-typing-test wpm-25 coding-beginner first-line-of-code algorithm-apprentice html-builder it-apprentice first-repair desktop-organizer spreadsheet-apprentice presentation-designer photo-apprentice hardware-apprentice first-professional-email inbox-organizer career-first-day career-first-client career-promotion".split(" ");
+  ACHIEVEMENTS.forEach(function (a) { a.tier = GOLD.indexOf(a.id) >= 0 ? 3 : BRONZE.indexOf(a.id) >= 0 ? 1 : 2; a.icon = a.icon || { "spreadsheet-specialist": "sheet", "presentation-specialist": "slides" }[a.id] || CATEGORIES[a.cat][1]; });
+
+  /* One printable certificate for each big badge, so both always follow the same rule. */
+  var CERTIFICATES = [
+    { id: "keyboarding", badge: "keyboard-master", name: "Keyboarding Achievement", did: "finishing all 12 Keyboarding Center exercises" },
+    { id: "docs", badge: "documents-specialist", name: "Google Docs Specialist", did: "finishing 6 Google Docs lessons" },
+    { id: "sheets", badge: "spreadsheet-specialist", name: "Spreadsheet Specialist", did: "finishing all 13 Google Sheets lessons" },
+    { id: "slides", badge: "presentation-specialist", name: "Presentation Design Specialist", did: "finishing all 12 Google Slides lessons" },
+    { id: "web", badge: "web-development-specialist", name: "Web Development Specialist", did: "finishing all 15 Coding Academy lessons" },
+    { id: "repair", badge: "master-troubleshooter", name: "Computer Troubleshooting Specialist", did: "closing all 15 Watford Tech Repair tickets" },
+    { id: "design", badge: "graphic-design-specialist", name: "Graphic Design Specialist", did: "finishing all 15 Creative Studio lessons" },
+    { id: "hardware", badge: "computer-engineering-specialist", name: "Computer Hardware Specialist", did: "finishing all 12 PC Building Lab missions" },
+    { id: "cyber", badge: "cybersecurity-specialist", name: "Cybersecurity Awareness", did: "finishing all 14 Cybersecurity investigations" },
+    { id: "mail", badge: "professional-communicator", name: "Professional Communication", did: "finishing all 10 Email lessons" },
+    { id: "career", badge: "career-master", name: "Technology Career Completion", did: "finishing the final company project" },
+    { id: "academy", badge: "academy-master", name: "Technology Academy Completion", did: "earning all 11 other Academy certificates" }
+  ];
+
+  /* original medal art: bronze circle, silver flower shape, gold burst */
+  function medal(a, got) {
+    var col = got ? CATEGORIES[a.cat][0] : "#8a96a3", rim = got ? [["#d08a52", "#8f5426"], ["#dfe5ea", "#8b98a5"], ["#ffd65c", "#c08a10"]][a.tier - 1] : ["#e7eaee", "#c3cbd3"], pts = "", i, r, t, n = [0, 0, 16, 32][a.tier];
+    if (a.tier > 1) for (i = 0; i < n; i++) { r = i % 2 ? (a.tier === 3 ? 31 : 32) : 37; t = Math.PI * 2 * i / n; pts += (40 + r * Math.sin(t)).toFixed(1) + "," + (39 - r * Math.cos(t)).toFixed(1) + " "; }
+    return '<svg class="ac-medal-art" viewBox="0 0 80 94" aria-hidden="true"><path d="M24 60l-7 32 13-6 8 6 4-28z" fill="' + col + '"/><path d="M56 60l7 32-13-6-8 6-4-28z" fill="' + col + '"/><path d="M24 60l-7 32 13-6 8 6 4-28zM56 60l7 32-13-6-8 6-4-28z" opacity=".22"/>' +
+      (a.tier === 1 ? '<circle cx="40" cy="39" r="35" fill="' + rim[0] + '" stroke="' + rim[1] + '" stroke-width="2"/>' : '<polygon points="' + pts + '" fill="' + rim[0] + '" stroke="' + rim[1] + '" stroke-width="2" stroke-linejoin="round"/>') +
+      '<circle cx="40" cy="39" r="26" fill="' + (got ? col : "#fff") + '" stroke="' + rim[1] + '" stroke-width="2"/><g transform="translate(24 23) scale(1.333)" fill="none" stroke="' + (got ? "#fff" : "#66727e") + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+      Cat.icon(a.icon).replace(/^<svg[^>]*>|<\/svg>$/g, "") + "</g></svg>";
+  }
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
 
   var newlyEarned = [];
@@ -354,7 +449,8 @@
   function toastSoon() { clearTimeout(toastTimer); toastTimer = setTimeout(showToasts, 300); }
   function showToasts() {
     if (!newlyEarned.length || !document.body) return;
-    var a = newlyEarned.shift();
+    // Many at once (for example, after loading a backup) become one short message.
+    var a = newlyEarned.length > 2 ? { name: newlyEarned.splice(0).length + " badges! See them in the Progress Center." } : newlyEarned.shift();
     var t = document.createElement("div");
     t.setAttribute("role", "status");
     t.className = "ac-toast";
@@ -368,7 +464,7 @@
   }
 
   window.Academy = {
-    VERSION: VERSION, ACHIEVEMENTS: ACHIEVEMENTS,
+    VERSION: VERSION, ACHIEVEMENTS: ACHIEVEMENTS, CATEGORIES: CATEGORIES, CERTIFICATES: CERTIFICATES, medal: medal,
     get: function () { return JSON.parse(JSON.stringify(data)); },
     complete: complete, attempt: attempt, bonus: bonus, hasBonus: hasBonus, recordTyping: recordTyping, visit: visit,
     isDone: isDone, totalXp: totalXp, doneIds: doneIds, bestTyping: bestTyping,
