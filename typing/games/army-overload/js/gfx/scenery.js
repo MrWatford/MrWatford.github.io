@@ -1,0 +1,57 @@
+// The land around each arena: hills, trees, rocks and buildings. Decoration only; it never touches the battle.
+import { THREE, Build } from './geo.js';
+import { solidMat } from './arena-view.js';
+import { noiser } from './textures.js';
+import { rng, clamp, smooth } from '../util.js';
+
+/** Lumpy low-detail ball for leaves, rocks and snow. Lighter on top. */
+function lump(B, x, y, z, r, seed, cols, sy = 1, rough = .22) {
+  const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position, rr = rng(seed), K = new Map(), v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], c0 = new THREE.Color(cols[0]), c1 = new THREE.Color(cols[1]), c = new THREE.Color(); B.at(x, y, z);
+  for (let i = 0; i < p.count; i += 3) { for (let j = 0; j < 3; j++) { v[j].fromBufferAttribute(p, i + j); const k = v[j].toArray().map(q => Math.round(q * 50)).join(); if (!K.has(k)) K.set(k, 1 - rough / 2 + rr() * rough); v[j].multiplyScalar(K.get(k) * r); v[j].y *= sy; } const t = clamp((v[0].y + v[1].y + v[2].y) / 3 / (r * sy) * .6 + .5 + (rr() - .5) * .2, 0, 1); c.copy(c0).lerp(c1, t); B.col = [c.r, c.g, c.b]; B.tri(v[0], v[1], v[2]); }
+  g.dispose(); return B;
+}
+const PROPS = {
+  oak: s => { const B = new Build(); B.color('#7b5a3b').at().cyl(.42, .26, 2.2, 7); lump(B, 0, 3.2, 0, 1.7, s, ['#3f7a2c', '#83bb45']); lump(B, 1, 2.6, .5, 1.1, s + 1, ['#3a7029', '#78b040']); lump(B, -.9, 2.7, -.3, 1.2, s + 2, ['#3f7a2c', '#8cc44d']); return B; },
+  poplar: s => { const B = new Build(); B.color('#80603f').at().cyl(.25, .18, 1.4, 6); lump(B, 0, 3.4, 0, 1.05, s, ['#3e7c33', '#8ac04f'], 2.3); return B; },
+  bush: s => { const B = new Build(); lump(B, 0, .4, 0, .85, s, ['#47832f', '#8bc24c'], .8); lump(B, .7, .3, .3, .6, s + 3, ['#427a2c', '#80b846'], .8); return B; },
+  rock: (s, t) => { const B = new Build(), c = { grass: ['#8b8574', '#c4bda9'], desert: ['#a35d34', '#dc9c63'], frost: ['#6b7b94', '#eef5ff'], forest: ['#666a5f', '#9aa088'], neon: ['#221c45', '#4a4286'] }[t]; lump(B, 0, .35, 0, 1.1, s, c, .8, .4); lump(B, .95, .2, .4, .6, s + 1, c, .8, .4); return B; },
+  tent: s => { const B = new Build(); B.color(s % 2 ? '#f2ead6' : '#3f77c9').at(0, 0, 0, 0, Math.PI / 4).cyl(2, 0, 2.6, 4, { caps: false }); B.color('#8a6844').at(0, 2.3, 0).cyl(.06, .05, .9, 5); B.color('#ffcf4a').at(.35, 2.98, 0).box(.7, .4, .04, 0); return B; },
+  cactus: s => { const B = new Build(); B.color('#4f8f52'); B.at().lathe([[.34, 0], [.38, 1.2], [.34, 2.6], [.16, 2.95], [0, 3]], 8); B.at(.32, 1.3, 0, 0, 0, -1.4).lathe([[.2, 0], [.2, .6], [0, .75]], 7); B.at(.95, 1.35, 0).lathe([[.2, 0], [.22, .8], [0, 1.1]], 7); B.at(-.32, 1, 0, 0, 0, 1.4).lathe([[.18, 0], [.18, .5], [0, .6]], 7); B.at(-.8, 1.05, 0).lathe([[.18, 0], [.2, 1], [0, 1.25]], 7); B.color('#f58aa8').at(0, 3, 0).ball(.18, 6, 3); return B; },
+  palm: s => { const B = new Build(); B.color('#a97c4e'); let x = 0; for (let i = 0; i < 5; i++) { B.color(i % 2 ? '#a97c4e' : '#94693f').at(x, i * .8, 0, 0, 0, -.12).cyl(.27 - i * .02, .22 - i * .02, .86, 7); x += .1; } for (let i = 0; i < 8; i++) { const a = i * .785 + (s % 3); B.color(i % 2 ? '#5f9f42' : '#78b850').at(x, 4.05, 0, 0, a).push(); for (let j = 0; j < 4; j++) B.at(.35 + j * .52, .12 + Math.sin(j * .75) * .22 - j * j * .1, 0, 0, 0, .25 - j * .32).box(.66, .06, .62 - j * .12, .02); B.pop(); } return B; },
+  mesa: s => { const B = new Build(), r = rng(s), n = 9; let R = 5; for (let i = 0; i < 4; i++) { B.color(['#b5653a', '#c97a48', '#a95a33', '#dd9560'][i]); B.at(0, i * 2.3, 0, 0, i * .4).lathe([[R, 0], [R * .93, 2.1], [R * .88, 2.32]], n, { flat: true, sx: 1 + r() * .25 }); R *= .82 + r() * .1; } return B; },
+  column: s => { const B = new Build(), h = 1.6 + (s % 3) * .9; B.color('#d79c62').at(0, .2, 0).box(1.2, .5, 1.2, .1); B.color('#e8b57c').at(0, .4, 0).cyl(.42, .36, h, 10); if (s % 2) B.color('#d79c62').at(0, h + .5, 0).box(1.1, .3, 1.1, .08); return B; },
+  pine: (s, t) => { const B = new Build(), snow = t === 'frost', r = rng(s); B.color('#6a4b32').at().cyl(.3, .2, 1.4, 6); let R = 1.7, y = .9; for (let i = 0; i < 4; i++) { B.color(snow ? '#3e6a63' : ['#2f5f34', '#38703b', '#43803f', '#52904a'][i]).at(0, y, 0, 0, i * .5).lathe([[R, 0], [R * .55, .75], [.06, 1.7]], 9, { flat: true, caps: false }); if (snow) B.color('#f4f9ff').at(0, y + .32, 0, 0, i * .5).lathe([[R * .84, 0], [R * .5, .62], [.02, 1.5]], 9, { flat: true, caps: false }); y += .95; R *= .77; } return B; },
+  crystal: s => { const B = new Build(), r = rng(s); for (let i = 0; i < 6; i++) { const a = r() * 6.3, t = .15 + r() * .4, h = 1.2 + r() * 2; B.color(['#7fd3f2', '#a9e6fb', '#5fb9e6'][i % 3]).at(Math.cos(a) * .5, -.2, Math.sin(a) * .5, Math.sin(a) * t, 0, -Math.cos(a) * t).lathe([[.22, 0], [.34, h * .6], [0, h]], 6, { flat: true, caps: false }); } return B; },
+  stump: s => { const B = new Build(); B.color('#6d5033').at().lathe([[.75, 0], [.56, .3], [.54, .9]], 9, { flat: true }); B.color('#d3b07a').at(0, .9, 0).cyl(.48, .48, .03, 9, { flat: true }); B.color('#d9483b').at(.8, 0, .3).cyl(.08, .07, .3, 5); B.at(.8, .28, .3).ball(.24, 7, 3, { from: 0 }); return B; },
+  block: s => { const B = new Build(), r = rng(s), h = 5 + r() * 9, w = 2.4 + r() * 1.8; B.color('#2b2f58').at(0, h / 2, 0).box(w, h, w, .16); B.color('#3b4175').at(0, h + .1, 0).box(w * .7, .8, w * .7, .1); B.glow = 1.15; const c = ['#34e7ff', '#ff4fd8', '#8f7bff'][s % 3]; for (let y = 1; y < h - .6; y += .85) for (let i = 0; i < 4; i++) if (r() < .62) for (const f of [0, 1, 2, 3]) if (r() < .7) { B.color(r() < .8 ? c : '#ffe9a8', .5 + r() * .5).at(0, y, 0, 0, f * Math.PI / 2).push(); B.at((i - 1.5) * w * .21, 0, w / 2 + .01).box(w * .13, .32, .03, 0); B.pop(); } B.glow = 1.6; B.color(c).at(0, h + .06, 0).box(w * 1.01, .06, w * 1.01, 0); B.glow = 0; return B; },
+  pylon: s => { const B = new Build(); B.color('#3b4175').at().lathe([[.9, 0], [.5, .5], [.3, 5]], 8, { flat: true }); B.glow = 1.6; B.color(s % 2 ? '#ff4fd8' : '#34e7ff').at(0, 5.5, 0).ball(.5, 10, 7); B.at(0, 3.4, 0).lathe([[.8, 0], [.95, .08], [.8, .16]], 14, { caps: false }); B.at(0, 2.2, 0).lathe([[1, 0], [1.15, .08], [1, .16]], 14, { caps: false }); B.glow = 0; return B; },
+};
+// [prop, how many, nearest distance, farthest distance, size range]
+const PLAN = {
+  grass: [['oak', 46, 3.5, 45, .8, 1.5], ['poplar', 30, 3.5, 40, .8, 1.4], ['bush', 60, 2.2, 26, .6, 1.3], ['rock', 30, 2.2, 32, .5, 1.5], ['tent', 9, 4, 14, .8, 1.1]],
+  desert: [['mesa', 15, 12, 55, .6, 1.7], ['cactus', 34, 3, 26, .6, 1.2], ['palm', 24, 3.2, 20, .8, 1.3], ['rock', 48, 2.2, 32, .5, 1.9], ['column', 16, 3, 14, .8, 1.3]],
+  frost: [['pine', 90, 3.2, 48, .8, 1.7], ['rock', 40, 2.2, 32, .6, 2.2], ['crystal', 26, 2.6, 20, .6, 1.4]],
+  forest: [['pine', 84, 3.2, 48, .9, 1.9], ['oak', 34, 4, 34, .8, 1.5], ['bush', 60, 2.2, 22, .6, 1.3], ['stump', 20, 2.4, 15, .7, 1.2], ['rock', 28, 2.2, 24, .5, 1.5]],
+  neon: [['block', 62, 7, 48, .8, 1.6], ['pylon', 22, 3, 18, .7, 1.2], ['rock', 24, 2.4, 26, .6, 1.8]],
+};
+
+export function buildScenery(A, th, seed, amount = 1) {
+  const g = new THREE.Group(), trash = [], N = noiser(seed + 3), poly = A.poly, R = rng(seed * 31 + 5), L = A.l;
+  const edge = (x, y) => { let d = 1e9, c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j], dx = b[0] - a[0], dy = b[1] - a[1], t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); d = Math.min(d, Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t)); if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } if (c) return -d; const ext = Math.max(0, Math.abs(x) - A.w / 2); return y > L ? Math.min(d, Math.hypot(ext, Math.max(0, y - L - 9)) + (ext ? 0 : 0)) : d; };
+  const amp = { grass: 6, desert: 8, frost: 12, forest: 7, neon: 3 }[th.id], S = 300;
+  const height = (x, y, d) => { const u = (x + 500) / S, v = (y + 500) / S, front = smooth((y + 6) / 26); let h = N.fbm(u, v, 9, 4); if (th.id === 'desert') { h = Math.floor(h * 7) / 7 * .6 + h * .4; } if (th.id === 'frost') h = Math.pow(h, 1.4) * 1.3; return -3.1 + (h - .32) * amp * 1.7 * smooth((d - 3) / 34) * front + (N.fbm(u, v, 40, 2) - .5) * .7 - (1 - front) * smooth((-y - 4) / 20) * 5; };
+  const n = 110, P = [], C = [], G = [], I = [], cs = th.ground.map(c => new THREE.Color(c)), cl = new THREE.Color(th.cliff), c = new THREE.Color(), HH = [];
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const e = q => Math.sign(q) * Math.pow(Math.abs(q), 1.5), x = e(i / n * 2 - 1) * S * .5, y = L * .5 + e(j / n * 2 - 1) * S * .5, h = height(x, y, Math.max(0, edge(x, y))); HH.push(h); P.push(x, h, -y); G.push(0, 0, 0); }
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const k = j * (n + 1) + i, o = k * 3, sl = Math.max(Math.abs(HH[k] - (HH[k + 1] ?? HH[k])), Math.abs(HH[k] - (HH[k + n + 1] ?? HH[k]))) / Math.max(1, Math.abs(P[o] - (P[o + 3] ?? P[o] + 3))), t = N.fbm((P[o] + 500) / S, (P[o + 2] + 500) / S, 22, 3); c.copy(cs[0]).lerp(t > .5 ? cs[1] : cs[2], Math.abs(t - .5) * 2.4).lerp(cl, clamp((sl - .42) * 2.6, 0, .9)); C.push(c.r, c.g, c.b); if (i < n && j < n) I.push(k, k + 1, k + n + 1, k + 1, k + n + 2, k + n + 1); }
+  const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); tg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); tg.setAttribute('aGlow', new THREE.Float32BufferAttribute(G, 3)); tg.setIndex(I); tg.computeVertexNormals();
+  const tm = solidMat({ roughness: .95, envMapIntensity: .4 }, .55), t = new THREE.Mesh(tg, tm); t.receiveShadow = true; g.add(t); trash.push(tg, tm);
+  if (th.id === 'neon') { // glowing survey grid across the plain
+    tm.emissive.set('#5b2fd0'); tm.emissiveIntensity = 0; const old = tm.onBeforeCompile; tm.onBeforeCompile = s => { old(s); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'vec2 q = abs(fract(vWP.xz / 6. - .5) - .5) / fwidth(vWP.xz / 6.); float ln = 1. - min(1., min(q.x, q.y) / 1.3); outgoingLight += vec3(.42, .16, .95) * ln * .55;\n#include <opaque_fragment>'); }; }
+  const pm = solidMat({ roughness: th.id === 'neon' ? .5 : .85, envMapIntensity: .5 }, .18); trash.push(pm); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), U = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3(), Z = new THREE.Vector3(), used = [];
+  for (const [name, count, d0, d1, s0, s1] of PLAN[th.id]) for (let v = 0; v < 2; v++) {
+    const m = Math.ceil(count * amount / 2), geo = PROPS[name](seed + v * 11 + name.length, th.id).geometry('aGlow'), im = new THREE.InstancedMesh(geo, pm, m); trash.push(geo, im); let k = 0; const big = name === 'mesa' || name === 'block';
+    for (let tries = 0; tries < m * 30 && k < m; tries++) { const x = (R() - .5) * (A.w + d1 * 2), y = -4 + R() * (L + 4 + d1); const d = edge(x, y); if (d < d0 + (big ? 3 : 0) || d > d1 || (y < 8 && d < 5) || (y > L && Math.abs(x) < A.w / 2 + 6 && y < L + 12)) continue; const s = s0 + R() * (s1 - s0), rad = (big ? 4 : name === 'bush' || name === 'rock' ? .8 : 1.7) * s; if (used.some(u => (u[0] - x) ** 2 + (u[1] - y) ** 2 < (u[2] + rad) ** 2)) continue; used.push([x, y, rad]); q.setFromAxisAngle(U, R() * 6.283); M.compose(V.set(x, height(x, y, d) - .12, -y), q, Z.set(s, s * (.9 + R() * .25), s)); im.setMatrixAt(k++, M); }
+    im.count = k; im.castShadow = im.receiveShadow = true; im.computeBoundingSphere(); g.add(im);
+  }
+  return { group: g, dispose() { g.removeFromParent(); for (const x of trash) x.dispose(); } };
+}
