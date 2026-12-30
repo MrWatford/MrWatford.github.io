@@ -155,7 +155,15 @@
     { id: "budget-builder", name: "Budget Builder", cat: "Hardware", icon: "chip",
       rule: "Finish 3 customer jobs in the PC Building Lab.", progress: function () { return [Math.min(3, Object.keys(data.xp).filter(function (k) { return k.indexOf("bonus:hardware-x-") === 0; }).length), 3]; } },
     { id: "computer-engineering-specialist", name: "Computer Engineering Specialist", cat: "Hardware", icon: "chip",
-      rule: "Finish all 12 PC Building Lab missions.", progress: function () { return [Math.min(12, countDone("hardware-")), 12]; } }
+      rule: "Finish all 12 PC Building Lab missions.", progress: function () { return [Math.min(12, countDone("hardware-")), 12]; } },
+    { id: "phishing-detective", name: "Phishing Detective", cat: "Cybersecurity", icon: "shield",
+      rule: "Finish Cybersecurity investigations 2, 3, and 6.", progress: function () { return [["cyber-02", "cyber-03", "cyber-06"].filter(isDone).length, 3]; } },
+    { id: "password-safety-specialist", name: "Password Safety Specialist", cat: "Cybersecurity", icon: "shield",
+      rule: "Finish Cybersecurity investigations 4, 5, and 13.", progress: function () { return [["cyber-04", "cyber-05", "cyber-13"].filter(isDone).length, 3]; } },
+    { id: "digital-defender", name: "Digital Defender", cat: "Cybersecurity", icon: "shield",
+      rule: "Close 3 extra case files in the Cybersecurity Academy.", progress: function () { return [Math.min(3, Object.keys(data.xp).filter(function (k) { return k.indexOf("bonus:cyber-x-") === 0; }).length), 3]; } },
+    { id: "cybersecurity-specialist", name: "Cybersecurity Specialist", cat: "Cybersecurity", icon: "shield",
+      rule: "Finish all 14 Cybersecurity investigations.", progress: function () { return [Math.min(14, countDone("cyber-")), 14]; } }
   ];
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
 
