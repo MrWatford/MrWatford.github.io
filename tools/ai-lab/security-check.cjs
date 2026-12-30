@@ -1,0 +1,8 @@
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");let mem={};let c={window:{},localStorage:{getItem:k=>mem[k]??null,setItem:(k,v)=>mem[k]=v},console};vm.createContext(c);for(const f of ["catalog","content","projects","artifacts","core","agents","tools","editor","curriculum"])vm.runInContext(fs.readFileSync("js/academy/ai/"+f+".js","utf8"),c);const K=c.window.AILabCore,G=c.window.AILabAgents;K.setPreset("portfolio");let p=JSON.parse(K.exportProject());
+for(const x of [{...p,project:{...p.project,script:"alert(1)"}},{...p,project:{...p.project,body:"<script>alert(1)</script>"}},{...p,project:{...p.project,sections:[42]}},{...p,undo:[{type:"evil"}]}])assert(!K.importProject(JSON.stringify(x)));
+assert(!K.importProject("x".repeat(1000001)));
+K.send("My password is TestPassword123");assert(!JSON.stringify(K.state.conversation).includes("TestPassword123"));
+K.send("Contact me at fictional@example.test");assert(!JSON.stringify(K.state.conversation).includes("fictional@example.test"));
+K.setPreset("portfolio");let t=G.create("developer","Add a section called Resources","sol","medium");G.advance(t.id);G.advance(t.id);let backup=K.exportProject();K.setPreset("club");assert(K.importProject(backup));assert.equal(K.state.agentTasks[0].status,"paused");assert.equal(K.state.agentTasks[0].proposal,null);
+let html=K.render();assert(html.includes("Content-Security-Policy"));assert(!html.includes("https://"));
+console.log("PASS: rejected malformed/executable imports, oversized files, unsafe project fields, credential/email redaction, paused imported agent proposals and preview CSP.");
