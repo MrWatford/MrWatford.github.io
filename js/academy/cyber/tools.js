@@ -217,7 +217,7 @@
 
   /* ---------- incident report ---------- */
   CY.report = function (el, api, o) {
-    CY.settings(el, api, { title: "Incident report", rows: o.fields.map(function (f) { var t = CY.turn(f.o, f.l); return { l: f.l, h: f.h, o: ["Choose one…"].concat(t.map(function (j) { return f.o[j]; })), start: 0, good: [1 + t.indexOf(0)], why: f.why, tip: f.tip }; }), end: o.end });
+    CY.settings(el, api, { title: o.title || "Incident report", rows: o.fields.map(function (f) { var t = CY.turn(f.o, f.l); return { l: f.l, h: f.h, o: ["Choose one…"].concat(t.map(function (j) { return f.o[j]; })), start: 0, good: [1 + t.indexOf(0)], why: f.why, tip: f.tip }; }), end: o.end });
     var ev = document.createElement("div"); ev.className = "cy-ev"; ev.innerHTML = o.evidence.map(function (x) { return "<div><b>" + esc(x[0]) + "</b>" + esc(x[1]) + "</div>"; }).join(""); el.firstChild.insertBefore(ev, el.firstChild.firstChild);
   };
 
