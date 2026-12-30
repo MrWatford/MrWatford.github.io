@@ -190,7 +190,9 @@
     { id: "career-specialist", name: "Department Specialist", cat: "Technology Career", icon: "building",
       rule: "Finish every job in one company department.", progress: function () { return [Math.max.apply(null, CAREERS.map(function (c) { return [1, 2, 3].filter(function (n) { return isDone("career-" + c + "-" + n); }).length; })), 3]; } },
     { id: "career-explorer", name: "Career Explorer", cat: "Technology Career", icon: "building",
-      rule: "Finish a job in all 8 company departments.", progress: function () { return [CAREERS.filter(function (c) { return [1, 2, 3].some(function (n) { return isDone("career-" + c + "-" + n); }); }).length, 8]; } }
+      rule: "Finish a job in all 8 company departments.", progress: function () { return [CAREERS.filter(function (c) { return [1, 2, 3].some(function (n) { return isDone("career-" + c + "-" + n); }); }).length, 8]; } },
+    { id: "career-master", name: "Career Master", cat: "Technology Career", icon: "building",
+      rule: "Finish the final company project.", progress: function () { return [isDone("career-final-1") ? 1 : 0, 1]; } }
   ];
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
 

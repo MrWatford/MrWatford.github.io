@@ -293,7 +293,8 @@
         { id: "career-pc-3", title: "The Flight School's Simulator", url: "academy/career/job.html?j=pc-3", level: 3, minutes: 35 },
         { id: "career-game-1", title: "The Museum Tour Robot", url: "academy/career/job.html?j=game-1", level: 1, minutes: 15 },
         { id: "career-game-2", title: "The Robot That Keeps Crashing", url: "academy/career/job.html?j=game-2", level: 2, minutes: 20 },
-        { id: "career-game-3", title: "Launch Comet Catcher", url: "academy/career/job.html?j=game-3", level: 3, minutes: 35 }
+        { id: "career-game-3", title: "Launch Comet Catcher", url: "academy/career/job.html?j=game-3", level: 3, minutes: 35 },
+        { id: "career-final-1", title: "Final Project: Open a Learning Center", url: "academy/career/job.html?j=final-1", level: 4, minutes: 220 }
       ] },
 
     { id: "progress", name: "Progress & Achievements", icon: "trophy", color: "#b8860b", status: "open",
