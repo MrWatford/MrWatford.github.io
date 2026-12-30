@@ -145,7 +145,17 @@
     { id: "spreadsheet-apprentice", name: "Spreadsheet Apprentice", cat: "Google Workspace", icon: "sheet",
       rule: "Finish 3 Google Sheets lessons.", progress: function () { return [Math.min(3, countDone("sheets-")), 3]; } },
     { id: "presentation-designer", name: "Presentation Designer", cat: "Google Workspace", icon: "slides",
-      rule: "Finish 3 Google Slides lessons.", progress: function () { return [Math.min(3, countDone("slides-")), 3]; } }
+      rule: "Finish 3 Google Slides lessons.", progress: function () { return [Math.min(3, countDone("slides-")), 3]; } },
+    { id: "hardware-apprentice", name: "Hardware Apprentice", cat: "Hardware", icon: "chip",
+      rule: "Finish 3 PC Building Lab missions.", progress: function () { return [Math.min(3, countDone("hardware-")), 3]; } },
+    { id: "compatibility-expert", name: "Compatibility Expert", cat: "Hardware", icon: "chip",
+      rule: "Finish PC Building Lab missions 2–5.", progress: function () { return [["hardware-02", "hardware-03", "hardware-04", "hardware-05"].filter(isDone).length, 4]; } },
+    { id: "first-pc-build", name: "First PC Build", cat: "Hardware", icon: "chip",
+      rule: "Build a whole computer in PC Building Lab mission 6.", progress: function () { return [isDone("hardware-06") ? 1 : 0, 1]; } },
+    { id: "budget-builder", name: "Budget Builder", cat: "Hardware", icon: "chip",
+      rule: "Finish 3 customer jobs in the PC Building Lab.", progress: function () { return [Math.min(3, Object.keys(data.xp).filter(function (k) { return k.indexOf("bonus:hardware-x-") === 0; }).length), 3]; } },
+    { id: "computer-engineering-specialist", name: "Computer Engineering Specialist", cat: "Hardware", icon: "chip",
+      rule: "Finish all 12 PC Building Lab missions.", progress: function () { return [Math.min(12, countDone("hardware-")), 12]; } }
   ];
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
 
@@ -191,6 +201,7 @@
   function bonus(id, points) {
     if (!ID_RE.test("bonus:" + id)) return 0;
     var got = giveXp("bonus:" + id, Math.round(num(points, 0, 100, 25)));
+    checkAchievements();
     save();
     return got;
   }
