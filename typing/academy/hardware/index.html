@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC Building Lab | Technology Academy | Mr. Watford</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css?v=sg2">
+  <link rel="stylesheet" href="../../../css/academy.css?v=3">
+  <link rel="stylesheet" href="../../../css/watford-os.css?v=1">
+  <link rel="stylesheet" href="../../../css/hardware.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../index.html">
+        <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+        <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../../../index.html">Home</a></li>
+          <li><a href="../../index.html" aria-current="page">Typing</a></li>
+          <li><a href="../../../science/index.html">Science</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Helper</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-body ls-page">
+    <div class="container">
+      <div class="panel ls-head">
+        <p class="panel-head"><span class="ic" aria-hidden="true">🛠️</span> Technology Academy</p>
+        <div class="panel-body">
+          <p class="breadcrumb"><a href="../../index.html">← Technology Academy</a></p>
+          <h1>Watford PC Building Lab</h1>
+          <p class="lead">Choose the parts, put them together, connect the cables, and press Power. Will it start?</p>
+          <p class="ls-meta"><span class="ls-chip">12 missions</span><span class="ls-chip">5 customer jobs</span><span class="ls-chip">Levels 1–5</span><span class="ls-chip" id="pb-progress"></span></p>
+          <div class="pb-find pb" id="pb-hero" style="max-width:460px;margin-top:14px"></div>
+        </div>
+      </div>
+
+      <div class="ac-section-h"><h2>Missions</h2><p>Go in order. Each one adds a new idea.</p></div>
+      <div class="om-list" id="pb-list"></div>
+
+      <div class="ac-section-h"><h2>Customer jobs</h2><p>Optional. Try them after Mission 6.</p></div>
+      <div class="om-list" id="pb-jobs"></div>
+
+      <div class="ac-section-h"><h2>Tools</h2><p>Use these any time.</p></div>
+      <div class="om-list"><a class="om-card" href="bench.html"><h3>🔧 Free Build</h3><p>Build any computer you like and test it.</p></a><a class="om-card" href="parts.html"><h3>📘 Parts Guide</h3><p>Look closely at 24 computer parts.</p></a></div>
+
+      <div class="panel" style="margin-top:30px">
+        <h2 class="panel-head">Good to know</h2>
+        <div class="panel-body">
+          <p><b>This lab is pretend.</b> The brands, models, and prices are made up for class. The rules work like real ones, but real computers vary, so always follow the maker's directions.</p>
+          <p><b>Stay safe.</b> Don't open a school computer. Never open a power supply. If a real computer smells burnt or looks damaged, unplug it and tell an adult.</p>
+        </div>
+      </div>
+      <noscript><p class="panel panel-body">The PC Building Lab needs JavaScript turned on.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="../../../index.html">
+          <span class="brand-avatar"><img src="../../../images/mr-watford/face.png" alt=""></span>
+          <span class="brand-text"><strong>Mr. Watford</strong><small>Typing • Science • Pre-Algebra</small></span>
+        </a>
+        <p class="footer-about">Typing, science, and Pre-Algebra resources for my students and their families.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="../../index.html">Technology Academy</a></li>
+          <li><a href="../../../science/index.html">Science Experiments</a></li>
+          <li><a href="../../../math/index.html">Pre-Algebra Help</a></li>
+          <li><a href="../../../arcade/index.html">Arcade</a></li>
+          <li><a href="../../../ai-helper.html">AI Study Helper</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Good to know</h2>
+        <p>No logins or accounts, and no student information collected. Academy progress is saved only in this browser on this device.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">Lighthouse Baptist Academy • Mr. Watford</div>
+  </footer>
+
+  <script src="../../../js/site.js"></script>
+  <script src="../../../js/academy/departments.js?v=8"></script>
+  <script src="../../../js/academy/progress.js?v=8"></script>
+  <script src="../../../js/academy/hardware/parts.js?v=1"></script>
+  <script src="../../../js/academy/hardware/build.js?v=1"></script>
+  <script src="../../../js/academy/hardware/art.js?v=1"></script>
+  <script src="../../../js/academy/hardware/guide.js?v=1"></script>
+  <script src="../../../js/academy/hardware/missions.js?v=1"></script>
+  <script>
+  (function () {
+    var LV = ["", "Beginner", "Apprentice", "Intermediate", "Advanced", "Master Challenge"];
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function card(href, ok, n, title, text, chips) { return '<a class="om-card' + (ok ? " done" : "") + '" href="' + href + '">' + (ok ? '<span class="badge">✓ Done</span>' : "") + '<span class="n">' + n + "</span><h3>" + esc(title) + "</h3><p>" + esc(text) + '</p><span class="ac-meta">' + chips.map(function (c) { return '<span class="ac-chip">' + c + "</span>"; }).join("") + "</span></a>"; }
+    PB.defs();
+    var hero = document.getElementById("pb-hero");
+    hero.innerHTML = PB.scene(PB.make({ case: "case-tower", board: "mb-b1", cpu: "cpu-2400", cooler: "cool-tower", ram: ["ram4-16"], storage: ["nv-1", "hdd-1"], gpu: "gpu-300", psu: "psu-650" }), { on: true });
+    hero.querySelectorAll(".pb-slot").forEach(function (x) { x.remove(); }); hero.querySelector("svg").setAttribute("role", "img"); hero.querySelector("svg").setAttribute("aria-label", "An open computer with all of its parts installed");
+    function render() {
+      var done = 0;
+      document.getElementById("pb-list").innerHTML = PB.missions.map(function (L) { var ok = window.Academy && Academy.isDone(L.id); if (ok) done++; return card("lesson.html?l=" + L.id, ok, "MISSION " + L.n, L.title, L.objectives[0], ["Level " + L.level + ": " + LV[L.level], "⏱ ~" + L.minutes + " min", "⭐ " + L.xp + " XP"]); }).join("");
+      document.getElementById("pb-jobs").innerHTML = PB.jobs.map(function (x) { return card("job.html?j=" + x.id, window.Academy && Academy.hasBonus("hardware-x-" + x.id), "CUSTOMER JOB", x.title, x.who[1], ["Budget $" + x.budget, "⭐ 25 XP"]); }).join("");
+      document.getElementById("pb-progress").textContent = done + " of 12 missions done";
+    }
+    render(); if (window.Academy) Academy.onChange(render);
+  })();
+  </script>
+</body>
+</html>
