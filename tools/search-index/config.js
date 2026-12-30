@@ -142,6 +142,7 @@ var SEARCH_CONFIG = {
     "typing/games/hoop-havoc/index.html": { note: "An original arcade basketball game", keywords: "basketball hoops dunk 1v1 2v2 sports ball" },
     "typing/games/soccer-showdown/index.html": { note: "An original big-head arcade soccer game", keywords: "soccer football big head heads goal penalty world cup sports ball 1v1 2 player" },
     "typing/games/army-overload/index.html": { note: "An original crowd-battle arcade game", keywords: "army soldiers battle crowd gates multiply multiplication troops war endless sandbox" },
+    "typing/games/mach-velocity/index.html": { note: "An original jet-flying arcade game", keywords: "jet jets plane airplane fighter flying flight simulator sky race dogfight stunt mach sonic boom sr-71 blackbird f-22" },
     "typing/games/jetpack-breakout/index.html": { note: "An original jetpack flying game", keywords: "jetpack joyride flying" },
     "typing/games/word-rain.html": { note: "Typing practice game", keywords: "typing falling words" },
     "typing/games/keyboard-kart.html": { note: "Typing practice racing game", keywords: "typing race kart racing" },
