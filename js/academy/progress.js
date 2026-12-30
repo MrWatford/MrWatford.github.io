@@ -163,7 +163,15 @@
     { id: "digital-defender", name: "Digital Defender", cat: "Cybersecurity", icon: "shield",
       rule: "Close 3 extra case files in the Cybersecurity Academy.", progress: function () { return [Math.min(3, Object.keys(data.xp).filter(function (k) { return k.indexOf("bonus:cyber-x-") === 0; }).length), 3]; } },
     { id: "cybersecurity-specialist", name: "Cybersecurity Specialist", cat: "Cybersecurity", icon: "shield",
-      rule: "Finish all 14 Cybersecurity investigations.", progress: function () { return [Math.min(14, countDone("cyber-")), 14]; } }
+      rule: "Finish all 14 Cybersecurity investigations.", progress: function () { return [Math.min(14, countDone("cyber-")), 14]; } },
+    { id: "first-professional-email", name: "First Professional Email", cat: "Professional Communication", icon: "mail",
+      rule: "Finish Email lesson 2, Write Your First Professional Email.", progress: function () { return [isDone("mail-02") ? 1 : 0, 1]; } },
+    { id: "attachment-specialist", name: "Attachment Specialist", cat: "Professional Communication", icon: "mail",
+      rule: "Finish Email lessons 4, 8, and 9.", progress: function () { return [["mail-04", "mail-08", "mail-09"].filter(isDone).length, 3]; } },
+    { id: "inbox-organizer", name: "Inbox Organizer", cat: "Professional Communication", icon: "mail",
+      rule: "Finish Email lessons 1 and 7.", progress: function () { return [["mail-01", "mail-07"].filter(isDone).length, 2]; } },
+    { id: "professional-communicator", name: "Professional Communicator", cat: "Professional Communication", icon: "mail",
+      rule: "Finish all 10 Email lessons.", progress: function () { return [Math.min(10, countDone("mail-")), 10]; } }
   ];
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
 
