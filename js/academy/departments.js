@@ -69,7 +69,9 @@
         { id: "docs-03", title: "Lost on Dauphin Island", url: "dauphin-island.html", level: 2, minutes: 45, legacy: "dc-dauphin-island" },
         { id: "docs-04", title: "Write the Principal", url: "write-the-principal.html", level: 2, minutes: 45, legacy: "dc-write-the-principal" },
         { id: "docs-05", title: "Lighthouse Science Fair Program", url: "science-fair-program.html", level: 3, minutes: 50, legacy: "dc-science-fair-program" },
-        { id: "docs-06", title: "Breaking News!", url: "breaking-news.html", level: 3, minutes: 45, legacy: "dc-breaking-news" }
+        { id: "docs-06", title: "Breaking News!", url: "breaking-news.html", level: 3, minutes: 45, legacy: "dc-breaking-news" },
+        { id: "docs-07", title: "Mystery at the Mobile Museum", url: "mobile-museum-mystery.html", level: 3, minutes: 45, legacy: "dc-mobile-museum-mystery" },
+        { id: "docs-08", title: "Seventh-Grade Survival Guide", url: "seventh-grade-survival-guide.html", level: 4, minutes: 50, legacy: "dc-seventh-grade-survival-guide" }
       ] },
 
     { id: "coding", name: "Coding Academy", icon: "code", color: "#6b3fd6", status: "open",
@@ -175,8 +177,26 @@
         { id: "desktop-11", title: "Keyboard Shortcuts", url: "academy/desktop/mission.html?m=11", level: 3, minutes: 15 },
         { id: "desktop-12", title: "Office Organization Challenge", url: "academy/desktop/mission.html?m=12", level: 5, minutes: 30 }
       ] },
-    { id: "studio", name: "Creative Studio", icon: "brush", color: "#c2185b", status: "soon", levels: [1, 5], minutes: 30, planned: 15,
-      blurb: "Photo editing and graphic design: crop, adjust colors, use layers, design posters." },
+    { id: "studio", name: "Creative Studio", icon: "brush", color: "#c2185b", status: "open",
+      url: "academy/creative/index.html", levels: [1, 5], minutes: 30,
+      blurb: "Edit photos and design posters, flyers, and magazine covers in a real picture editor.",
+      lessons: [
+        { id: "studio-01", title: "Meet the Editing Studio", url: "academy/creative/lesson.html?l=studio-01", level: 1, minutes: 20 },
+        { id: "studio-02", title: "Crop the Photograph", url: "academy/creative/lesson.html?l=studio-02", level: 1, minutes: 20 },
+        { id: "studio-03", title: "Fix the Orientation", url: "academy/creative/lesson.html?l=studio-03", level: 1, minutes: 20 },
+        { id: "studio-04", title: "Improve a Dark Photograph", url: "academy/creative/lesson.html?l=studio-04", level: 2, minutes: 25 },
+        { id: "studio-05", title: "Enhance a Nature Photograph", url: "academy/creative/lesson.html?l=studio-05", level: 2, minutes: 25 },
+        { id: "studio-06", title: "Restore an Old Photograph", url: "academy/creative/lesson.html?l=studio-06", level: 3, minutes: 30 },
+        { id: "studio-07", title: "Black and White Photography", url: "academy/creative/lesson.html?l=studio-07", level: 2, minutes: 25 },
+        { id: "studio-08", title: "Background Removal", url: "academy/creative/lesson.html?l=studio-08", level: 3, minutes: 30 },
+        { id: "studio-09", title: "Understanding Layers", url: "academy/creative/lesson.html?l=studio-09", level: 3, minutes: 25 },
+        { id: "studio-10", title: "Movie Poster Challenge", url: "academy/creative/lesson.html?l=studio-10", level: 3, minutes: 40 },
+        { id: "studio-11", title: "School Event Flyer", url: "academy/creative/lesson.html?l=studio-11", level: 3, minutes: 40 },
+        { id: "studio-12", title: "Science Video Thumbnail", url: "academy/creative/lesson.html?l=studio-12", level: 4, minutes: 35 },
+        { id: "studio-13", title: "Fictional Business Advertisement", url: "academy/creative/lesson.html?l=studio-13", level: 4, minutes: 45 },
+        { id: "studio-14", title: "Magazine Cover", url: "academy/creative/lesson.html?l=studio-14", level: 4, minutes: 45 },
+        { id: "studio-15", title: "Final Creative Portfolio", url: "academy/creative/lesson.html?l=studio-15", level: 5, minutes: 50 }
+      ] },
     { id: "hardware", name: "PC Building Lab", icon: "chip", color: "#455a64", status: "soon", levels: [1, 5], minutes: 30, planned: 12,
       blurb: "Learn every computer part, then build working computers on a budget." },
     { id: "cyber", name: "Cybersecurity Academy", icon: "shield", color: "#00796b", status: "soon", levels: [1, 4], minutes: 20, planned: 14,

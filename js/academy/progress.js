@@ -128,7 +128,7 @@
         return [ok ? 1 : 0, 1];
       } },
     { id: "documents-specialist", name: "Documents Specialist", cat: "Google Workspace", icon: "doc",
-      rule: "Check off every step in all 6 Google Docs lessons.", progress: function () { return [countDone("docs-"), 6]; } },
+      rule: "Check off every step in 6 Google Docs lessons.", progress: function () { return [Math.min(6, countDone("docs-")), 6]; } },
     { id: "coding-beginner", name: "Coding Beginner", cat: "Coding", icon: "code",
       rule: "Finish Coding Academy lessons 1–3.", progress: function () { return [["coding-01", "coding-02", "coding-03"].filter(isDone).length, 3]; } },
     { id: "junior-web-developer", name: "Junior Web Developer", cat: "Coding", icon: "code",
@@ -186,6 +186,15 @@
     save();
     return { firstTime: !wasDone, xp: xp, earned: earned, best: l.best };
   }
+
+  /* Extra challenges that are not lessons: XP one time, and hasBonus() remembers they are finished. */
+  function bonus(id, points) {
+    if (!ID_RE.test("bonus:" + id)) return 0;
+    var got = giveXp("bonus:" + id, Math.round(num(points, 0, 100, 25)));
+    save();
+    return got;
+  }
+  function hasBonus(id) { return data.xp["bonus:" + id] != null; }
 
   function attempt(id, score) {
     // A try that didn't pass: counts the try and best score, but the lesson isn't done yet.
@@ -313,7 +322,7 @@
   window.Academy = {
     VERSION: VERSION, ACHIEVEMENTS: ACHIEVEMENTS,
     get: function () { return JSON.parse(JSON.stringify(data)); },
-    complete: complete, attempt: attempt, recordTyping: recordTyping, visit: visit,
+    complete: complete, attempt: attempt, bonus: bonus, hasBonus: hasBonus, recordTyping: recordTyping, visit: visit,
     isDone: isDone, totalXp: totalXp, doneIds: doneIds, bestTyping: bestTyping,
     syncLegacy: syncLegacy, exportFile: exportFile, importText: importText, reset: reset,
     onChange: function (fn) { listeners.push(fn); },
