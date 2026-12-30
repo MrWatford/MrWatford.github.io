@@ -249,19 +249,26 @@
         var n = Math.min(15, ids.length);
         return [n === 15 && (full < 4 || avg < 80) ? 14 : n, 15];
       } },
+    need("ai-beginner", "AI Beginner", "AI Innovation", "Complete the first 5 AI Innovation Lab missions.", run("ai-", 1, 5)),
+    need("ai-prompt-engineer", "Prompt Engineer", "AI Innovation", "Complete the first 10 AI Innovation Lab missions.", run("ai-", 1, 10)),
+    need("ai-creator", "AI Creator", "AI Innovation", "Complete the first 15 AI Innovation Lab missions.", run("ai-", 1, 15)),
+    need("ai-developer", "AI Developer", "AI Innovation", "Complete the first 20 AI Innovation Lab missions.", run("ai-", 1, 20)),
+    { id: "ai-specialist", name: "AI Innovation Specialist", cat: "AI Innovation", icon: "chip",
+      rule: "Complete all 25 Innovation Lab missions, with at least 80% on the evidence-based capstone.",
+      progress: function () { var n = run("ai-", 1, 25).filter(isDone).length, s = data.lessons["ai-25"]; return [n === 25 && (!s || s.best < 80) ? 24 : n, 25]; } },
     { id: "academy-master", name: "Technology Academy Master", cat: "Academy",
       rule: "Earn the other 11 Academy certificates.",
-      progress: function () { return [CERTIFICATES.filter(function (c) { return c.badge !== "academy-master" && data.achievements[c.badge]; }).length, CERTIFICATES.length - 1]; } }
+      progress: function () { return [CERTIFICATES.filter(function (c) { return c.badge !== "academy-master" && !c.supplemental && data.achievements[c.badge]; }).length, CERTIFICATES.filter(function (c) { return c.badge !== "academy-master" && !c.supplemental; }).length]; } }
   ];
 
   /* Badge look: the category gives the color and picture; the tier gives the metal and shape. */
   var CATEGORIES = {
     "Academy": ["#a8321f", "rocket"], "Keyboarding": ["#1e7a4a", "keyboard"], "Coding": ["#6b3fd6", "code"], "Troubleshooting": ["#c25e12", "wrench"],
     "File Management": ["#0f6c8c", "desktop"], "Google Workspace": ["#2f6fc4", "doc"], "Creative Design": ["#c2185b", "brush"], "Hardware": ["#455a64", "chip"],
-    "Cybersecurity": ["#00796b", "shield"], "Professional Communication": ["#3949ab", "mail"], "Digital Research": ["#5d4037", "search"], "Technology Career": ["#22303f", "building"]
+    "Cybersecurity": ["#00796b", "shield"], "Professional Communication": ["#3949ab", "mail"], "Digital Research": ["#5d4037", "search"], "Technology Career": ["#22303f", "building"], "AI Innovation": ["#2e7d4a", "chip"]
   };
-  var GOLD = "wpm-60 keyboard-master web-development-specialist master-troubleshooter spreadsheet-specialist presentation-specialist office-master graphic-design-specialist computer-engineering-specialist cybersecurity-specialist professional-communicator research-expert career-supervisor career-master academy-master".split(" ");
-  var BRONZE = "first-lesson keyboard-apprentice first-typing-test wpm-25 coding-beginner first-line-of-code algorithm-apprentice html-builder it-apprentice first-repair desktop-organizer spreadsheet-apprentice presentation-designer photo-apprentice hardware-apprentice first-professional-email inbox-organizer career-first-day career-first-client career-promotion".split(" ");
+  var GOLD = "wpm-60 keyboard-master web-development-specialist master-troubleshooter spreadsheet-specialist presentation-specialist office-master graphic-design-specialist computer-engineering-specialist cybersecurity-specialist professional-communicator research-expert career-supervisor career-master ai-specialist academy-master".split(" ");
+  var BRONZE = "first-lesson keyboard-apprentice first-typing-test wpm-25 coding-beginner first-line-of-code algorithm-apprentice html-builder it-apprentice first-repair desktop-organizer spreadsheet-apprentice presentation-designer photo-apprentice hardware-apprentice first-professional-email inbox-organizer career-first-day career-first-client career-promotion ai-beginner".split(" ");
   ACHIEVEMENTS.forEach(function (a) { a.tier = GOLD.indexOf(a.id) >= 0 ? 3 : BRONZE.indexOf(a.id) >= 0 ? 1 : 2; a.icon = a.icon || { "spreadsheet-specialist": "sheet", "presentation-specialist": "slides" }[a.id] || CATEGORIES[a.cat][1]; });
 
   /* One printable certificate for each big badge, so both always follow the same rule. */
@@ -277,6 +284,7 @@
     { id: "cyber", badge: "cybersecurity-specialist", name: "Cybersecurity Awareness", did: "finishing all 14 Cybersecurity investigations" },
     { id: "mail", badge: "professional-communicator", name: "Professional Communication", did: "finishing all 10 Email lessons" },
     { id: "career", badge: "career-master", name: "Technology Career Completion", did: "finishing the final company project" },
+    { id: "ai-innovation", badge: "ai-specialist", name: "AI Innovation Lab Proficiency", did: "completing all 25 AI missions and demonstrating capstone proficiency", supplemental: true },
     { id: "academy", badge: "academy-master", name: "Technology Academy Completion", did: "earning all 11 other Academy certificates" }
   ];
 
@@ -444,6 +452,23 @@
     save();
   }
 
+  // A scoped classroom option: clear only Lab lesson records, Lab XP and Lab-specific badges.
+  // Re-read saved progress first, preserving work recorded in another Academy department.
+  function resetAIProgress() {
+    data = load();
+    var ids = run("ai-", 1, 25);
+    ids.forEach(function (id) {
+      delete data.lessons[id];
+      delete data.xp["lesson:" + id];
+    });
+    data.recent = data.recent.filter(function (r) { return ids.indexOf(r.id) === -1; });
+    ACHIEVEMENTS.filter(function (a) { return a.cat === "AI Innovation"; }).forEach(function (a) {
+      delete data.achievements[a.id];
+    });
+    newlyEarned = newlyEarned.filter(function(a) { return a.cat !== "AI Innovation"; });
+    save();
+  }
+
   /* ---------- small achievement pop-up (does not block the lesson) ---------- */
   var toastTimer = 0;
   function toastSoon() { clearTimeout(toastTimer); toastTimer = setTimeout(showToasts, 300); }
@@ -468,7 +493,7 @@
     get: function () { return JSON.parse(JSON.stringify(data)); },
     complete: complete, attempt: attempt, bonus: bonus, hasBonus: hasBonus, recordTyping: recordTyping, visit: visit,
     isDone: isDone, totalXp: totalXp, doneIds: doneIds, bestTyping: bestTyping,
-    syncLegacy: syncLegacy, exportFile: exportFile, importText: importText, reset: reset,
+    syncLegacy: syncLegacy, exportFile: exportFile, importText: importText, reset: reset, resetAIProgress: resetAIProgress,
     onChange: function (fn) { listeners.push(fn); },
     today: today, _clean: clean,
     // "2026-12-03" -> "Dec 3, 2026" for display
