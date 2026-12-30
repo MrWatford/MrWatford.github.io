@@ -281,7 +281,19 @@
         { id: "career-data-3", title: "The Library's Big Decision", url: "academy/career/job.html?j=data-3", level: 3, minutes: 25 },
         { id: "career-adm-1", title: "Clean Up the Shared Drive", url: "academy/career/job.html?j=adm-1", level: 1, minutes: 20 },
         { id: "career-adm-2", title: "Plan the Team Meeting", url: "academy/career/job.html?j=adm-2", level: 2, minutes: 20 },
-        { id: "career-adm-3", title: "Open House Day", url: "academy/career/job.html?j=adm-3", level: 3, minutes: 30 }
+        { id: "career-adm-3", title: "Open House Day", url: "academy/career/job.html?j=adm-3", level: 3, minutes: 30 },
+        { id: "career-web-1", title: "The Flower Shop's Wrong Hours", url: "academy/career/job.html?j=web-1", level: 1, minutes: 15 },
+        { id: "career-web-2", title: "The Page Nobody Can Read", url: "academy/career/job.html?j=web-2", level: 2, minutes: 20 },
+        { id: "career-web-3", title: "Bike Ride Sign-Up Page", url: "academy/career/job.html?j=web-3", level: 3, minutes: 30 },
+        { id: "career-art-1", title: "The Story Night Poster", url: "academy/career/job.html?j=art-1", level: 1, minutes: 25 },
+        { id: "career-art-2", title: "A Logo for Green Leaf", url: "academy/career/job.html?j=art-2", level: 2, minutes: 25 },
+        { id: "career-art-3", title: "One Train, One Great Ad", url: "academy/career/job.html?j=art-3", level: 3, minutes: 30 },
+        { id: "career-pc-1", title: "A Computer for the Animal Clinic", url: "academy/career/job.html?j=pc-1", level: 1, minutes: 25 },
+        { id: "career-pc-2", title: "It Won't Start After the Move", url: "academy/career/job.html?j=pc-2", level: 2, minutes: 20 },
+        { id: "career-pc-3", title: "The Flight School's Simulator", url: "academy/career/job.html?j=pc-3", level: 3, minutes: 35 },
+        { id: "career-game-1", title: "The Museum Tour Robot", url: "academy/career/job.html?j=game-1", level: 1, minutes: 15 },
+        { id: "career-game-2", title: "The Robot That Keeps Crashing", url: "academy/career/job.html?j=game-2", level: 2, minutes: 20 },
+        { id: "career-game-3", title: "Launch Comet Catcher", url: "academy/career/job.html?j=game-3", level: 3, minutes: 35 }
       ] },
 
     { id: "progress", name: "Progress & Achievements", icon: "trophy", color: "#b8860b", status: "open",

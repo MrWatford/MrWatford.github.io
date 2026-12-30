@@ -110,6 +110,7 @@
   /* ---------- achievements ----------
      Each one has a clear, measurable rule. progress() returns [have, need] for the progress bar.
      Rules only read saved completion data, so nothing is awarded that can't be checked. */
+  var CAREERS = ["it", "sec", "data", "adm", "web", "art", "pc", "game"];
   var ACHIEVEMENTS = [
     { id: "first-lesson", name: "First Lesson Completed", cat: "Academy", icon: "rocket",
       rule: "Finish any Academy lesson.", progress: function () { return [Math.min(1, doneIds().length), 1]; } },
@@ -187,7 +188,9 @@
     { id: "career-promotion", name: "First Promotion", cat: "Technology Career", icon: "building",
       rule: "Finish 2 jobs at Watford Technology Corporation.", progress: function () { return [Math.min(2, countDone("career-")), 2]; } },
     { id: "career-specialist", name: "Department Specialist", cat: "Technology Career", icon: "building",
-      rule: "Finish every job in one company department.", progress: function () { return [Math.max([1, 2, 3].filter(function (n) { return isDone("career-it-" + n); }).length, [1, 2, 3].filter(function (n) { return isDone("career-sec-" + n); }).length, [1, 2, 3].filter(function (n) { return isDone("career-data-" + n); }).length, [1, 2, 3].filter(function (n) { return isDone("career-adm-" + n); }).length), 3]; } }
+      rule: "Finish every job in one company department.", progress: function () { return [Math.max.apply(null, CAREERS.map(function (c) { return [1, 2, 3].filter(function (n) { return isDone("career-" + c + "-" + n); }).length; })), 3]; } },
+    { id: "career-explorer", name: "Career Explorer", cat: "Technology Career", icon: "building",
+      rule: "Finish a job in all 8 company departments.", progress: function () { return [CAREERS.filter(function (c) { return [1, 2, 3].some(function (n) { return isDone("career-" + c + "-" + n); }); }).length, 8]; } }
   ];
   function isDone(id) { return !!(data.lessons[id] && data.lessons[id].done); }
 
