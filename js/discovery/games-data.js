@@ -121,6 +121,17 @@ window.GAMES = [
     enabled: true
   },
   {
+    id: "mach-velocity",
+    title: "Mach Velocity",
+    path: "typing/games/mach-velocity/index.html",
+    teaser: "Fly ten famous jets faster than sound in races, drone dogfights, stunts, and endless flights across six worlds.",
+    category: "Action",
+    thumb: "images/games/thumbs/mach-velocity.jpg",
+    alt: "A fighter jet with both engines blazing races low over a river between tall cliffs.",
+    input: "Mouse, keyboard, or touch.",
+    enabled: true
+  },
+  {
     id: "army-overload",
     title: "Army Overload",
     path: "typing/games/army-overload/index.html",
