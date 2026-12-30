@@ -1,0 +1,74 @@
+/* Watford Technology Corporation (Technology Career Simulator). Prefix: ct- */
+.ct-badge { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; padding: 10px 14px; border-radius: 12px; background: #17375e; color: #fff; }
+.ct-badge b { display: block; font-size: 1.05rem; line-height: 1.2; } .ct-badge small { color: #d5e2f1; }
+.ct-face { flex: none; width: 48px; height: 48px; border-radius: 12px; overflow: hidden; } .ct-face svg { display: block; width: 100%; height: 100%; }
+.ct-stat { padding-left: 18px; border-left: 2px solid #4a6a92; }
+.ct-next { margin-top: 20px; } .ct-next .panel-body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; } .ct-next h2, .ct-next p { margin: 0; }
+
+/* the building */
+.ct-building { margin-top: 30px; padding: 0 16px; border-radius: 10px 10px 0 0; background: #5a6a7d; box-shadow: 0 14px 30px -14px rgba(20, 30, 50, .6); }
+.ct-roof { margin: 0 -16px 16px; padding: 15px 12px; border-radius: 10px 10px 0 0; background: #17375e; border-bottom: 6px solid #f0b429; color: #fff; text-align: center; font: 600 clamp(1rem, 2.6vw, 1.55rem)/1.2 Fredoka, sans-serif; letter-spacing: .06em; }
+.ct-rooms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.ct-room { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 6px; background: #fff; color: #22303f; text-decoration: none; border: 3px solid #e9edf2; transition: transform .15s, border-color .15s; }
+.ct-room:hover, .ct-room:focus-visible { transform: translateY(-3px); border-color: #ffcf5c; }
+.ct-art svg { display: block; width: 100%; height: auto; } .ct-room.off .ct-art { filter: grayscale(.85) brightness(.8); }
+.ct-label { flex: 1; padding: 8px 10px 10px; border-top: 5px solid var(--c); } .ct-label b { display: block; line-height: 1.2; } .ct-label small { display: block; margin-top: 3px; color: #4b5766; }
+.ct-done { position: absolute; top: 6px; right: 6px; padding: 2px 7px; border-radius: 99px; background: #fff; }
+.ct-door { display: flex; justify-content: center; gap: 4px; margin-top: 16px; } .ct-door i { width: 44px; height: 52px; background: #bfe3f2; border: 4px solid #17375e; border-bottom: 0; }
+@media (max-width: 900px) { .ct-rooms { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .ct-building { padding: 0 9px; } .ct-roof { margin: 0 -9px 10px; } .ct-rooms { gap: 8px; } .ct-label { padding: 7px 8px; font-size: .92rem; } }
+@media (prefers-reduced-motion: reduce) { .ct-room { transition: none; } .ct-room:hover { transform: none; } }
+
+/* first day */
+.ct-step { margin-top: 20px; scroll-margin-top: 90px; } .ct-step h2:focus { outline: none; }
+.ct-count { margin: 0 0 4px; color: #5b4a35; font-weight: 700; }
+.ct-hello { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 24px; align-items: center; } .ct-hello img { width: 100%; height: auto; }
+.ct-pick { margin: 0 0 14px; padding: 0; border: 0; } .ct-pick legend { margin-bottom: 6px; font-weight: 800; }
+.ct-pick button { margin: 0 8px 8px 0; min-height: 44px; padding: 8px 14px; border: 2px solid #8c7d66; border-radius: 10px; background: #fff; color: #22303f; font: inherit; font-weight: 700; cursor: pointer; }
+.ct-pick button[aria-pressed="true"] { border-color: #17375e; background: #dfe9f6; box-shadow: inset 0 0 0 1px #17375e; }
+.ct-pick.faces button { width: 76px; height: 76px; padding: 4px; } .ct-pick svg { display: block; width: 100%; height: 100%; }
+.ct-card { display: flex; align-items: center; gap: 16px; max-width: 400px; padding: 14px 16px; border-radius: 14px; background: #17375e; color: #fff; border-top: 8px solid #f0b429; } .ct-card b { display: block; font-size: 1.35rem; } .ct-card .ct-face { width: 76px; height: 76px; }
+.ct-rules, .ct-how { display: grid; gap: 12px; margin: 14px 0; padding: 0; list-style: none; } .ct-rules li { padding: 12px 16px; border-left: 6px solid #1c6b4a; border-radius: 8px; background: #eef6f0; }
+.ct-how { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } .ct-how li { display: flex; gap: 12px; padding: 14px; border: 2px solid #d9cbb2; border-radius: 12px; background: #fff; } .ct-how span { font-size: 1.8rem; } .ct-how b { display: block; }
+
+/* job cards */
+.ct-filter { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 22px 0 14px; }
+.ct-filter button { min-height: 44px; margin: 0 6px 6px 0; padding: 6px 16px; border: 2px solid #17375e; border-radius: 99px; background: #fff; color: #17375e; font: inherit; font-weight: 800; cursor: pointer; } .ct-filter button[aria-pressed="true"] { background: #17375e; color: #fff; }
+.ct-filter select { min-height: 44px; max-width: 100%; padding: 6px 10px; border: 2px solid #8c7d66; border-radius: 8px; background: #fff; color: #22303f; font: inherit; }
+.ct-jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 18px; }
+.ct-job { display: flex; flex-direction: column; padding: 16px; border-radius: 10px; background: #fffdf6; color: #22303f; border: 1px solid #d9cbb2; border-top: 8px solid var(--c); box-shadow: 0 6px 14px -8px rgba(60, 40, 10, .5); }
+.ct-job > * { margin: 0 0 8px; } .ct-job h3 { font-size: 1.2rem; line-height: 1.25; } .ct-tag { color: var(--c); font-weight: 800; font-size: .9rem; } .ct-client { color: #4b4335; } .ct-skills { font-size: .95rem; }
+.ct-job .btn { margin: auto 0 0; align-self: flex-start; } .ct-job.locked { background: #f1ece2; } .ct-lock { margin-top: auto !important; font-weight: 700; color: #54493a; } .ct-state { font-weight: 800; }
+.ct-stars { color: #b97700; letter-spacing: 2px; } .ct-stars i { color: #cfc4b0; font-style: normal; }
+.ct-all { display: flex; gap: 10px; align-items: flex-start; margin-top: 26px; padding: 12px 14px; border: 2px dashed #a8987d; border-radius: 10px; } .ct-all input { flex: none; width: 22px; height: 22px; }
+.ct-none { grid-column: 1/-1; }
+.ct-big { margin-top: 20px; max-height: 300px; overflow: hidden; border-radius: 12px; border: 5px solid var(--c); } .ct-big svg { display: block; width: 100%; height: 290px; }
+
+/* doing a job */
+.ct-brief { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; } .ct-ticket { padding: 18px 20px; background: #fff6cf; color: #2c2418; border: 1px solid #dcc675; border-left: 8px solid #e0a92e; border-radius: 6px; } .ct-ticket h2 { margin: 4px 0 8px; font-size: 1.3rem; } .ct-ticket p { margin: 0; font-size: 1.1rem; }
+.ct-review { text-align: center; } .ct-review .ls-row { justify-content: center; } .ct-stars-big { margin: 0; font-size: 3rem; line-height: 1.1; }
+.ct-pay { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0; } .ct-pay > span { min-width: 130px; padding: 12px 16px; border-radius: 12px; background: #eaf1f8; color: #17375e; text-align: center; } .ct-pay b { display: block; font-size: 1.3rem; } .ct-pay.wide { margin: 20px 0; } .ct-pay.wide > span { flex: 1 1 150px; background: #fff; border: 2px solid #c9d6e4; }
+.ct-up { margin: 12px auto; max-width: 560px; padding: 12px 16px; border-radius: 12px; background: #fff0c2; color: #3b2c06; border: 2px solid #e0a92e; }
+
+/* workstation */
+.ct-station { margin-top: 20px; overflow: hidden; border-radius: 12px; border: 5px solid #8a6238; } .ct-station svg { display: block; width: 100%; height: auto; }
+.ct-say { min-height: 1.6em; margin: 8px 0; font-weight: 700; }
+.ct-shop { margin-top: 14px; } .ct-shop h2 { margin: 0 0 6px; font-size: 1.15rem; } .ct-shop > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr)); gap: 10px; }
+.ct-shop button { min-height: 62px; padding: 8px 12px; text-align: left; border: 2px solid #17375e; border-radius: 10px; background: #fff; color: #22303f; font: inherit; cursor: pointer; } .ct-shop button b, .ct-shop button small { display: block; } .ct-shop .own { border-color: #8c7d66; } .ct-shop .on { background: #17375e; color: #fff; } .ct-shop button:disabled { background: #eee8dc; border-color: #c9bda6; color: #5e5444; cursor: default; }
+.ct-note { margin-top: 18px; }
+
+/* employee center */
+.ct-two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; } .ct-need { margin: 0; padding: 0; list-style: none; } .ct-need li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px; background: #f3ecdf; } .ct-need .ok, .ct-path .ok { color: #14532d; } .ct-need .ok { background: #e3f3e7; } .ct-path .ok { font-weight: 800; } .ct-path .ok::marker { content: "✓ "; } .ct-path { margin: 0; line-height: 1.8; }
+.ct-depts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 18px; } .ct-depts section { padding: 14px 16px; border-radius: 10px; background: #fffdf6; border: 1px solid #d9cbb2; border-left: 8px solid var(--c); } .ct-depts h3 { margin: 0 0 6px; } .ct-depts ul { margin: 0 0 10px; padding: 0; list-style: none; } .ct-depts li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; } .ct-depts p { margin: 0; }
+@media (max-width: 720px) { .ct-hello, .ct-brief, .ct-two { grid-template-columns: 1fr; } .ct-hello img { max-width: 230px; margin: 0 auto; display: block; } .ct-stat { padding-left: 0; border: 0; } }
+
+#ct-print { display: none; }
+@media print {
+  body > *:not(#ct-print) { display: none !important; } body { background: #fff; } #ct-print { display: block; }
+  .ct-cert { padding: 34px; border: 8px double #17375e; text-align: center; color: #17375e; font-size: 14pt; break-inside: avoid; } .ct-cert h1 { font-size: 30pt; margin: 10px 0; } .ct-cert h2 { font-size: 20pt; margin: 6px 0; } .ct-cert .line { height: 36px; width: 70%; margin: 0 auto 12px; border-bottom: 2px solid #17375e; } .ct-cert ul { list-style: none; padding: 0; }
+  .ct-cert .sign { display: flex; justify-content: space-around; margin: 48px 0 18px; } .ct-cert .sign span { width: 35%; border-top: 2px solid #17375e; padding-top: 4px; }
+}
+
+/* keep the spreadsheet inside a phone screen */
+.act .sp { grid-template-columns: minmax(0, 1fr); } .act .sp > *, .act .ss, .act .ss-input { min-width: 0; } .act .ss-tools { flex-wrap: wrap; } .act .ss-gridwrap { overflow-x: auto; }
+@media (min-width: 1000px) { .act .sp { grid-template-columns: 320px minmax(0, 1fr); } }
