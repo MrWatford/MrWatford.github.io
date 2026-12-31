@@ -110,12 +110,60 @@ const lessons=[
  step("Add meaningful original music or narration with controlled gain.","inspector-body","Keep an audible track between 15% and 80%; speech should be clear.",p=>audio(p).some(c=>c.props.gain>=.15&&c.props.gain<=.8&&c.duration>=60)),
  step("Review your film and save an editable project.","save-project","Check spelling, story clarity, factual accuracy and the appropriate media credits. Your teacher evaluates creative quality.",(p,s)=>event(s,"played")&&event(s,"saved"))])
 ];
-lessons.forEach((l,i)=>{l.id="L"+String(i+1).padStart(2,"0");l.time=i===19?"20–30 min":"10–20 min";l.demo="../../../images/academy/video-stock/lesson-demos/"+l.id+".mp4";});
+
+// Classroom Film Repair: deliberately flawed, editable projects with objective readiness checks.
+const gapless=p=>{const rows=main(p);return rows.length===3&&rows[0].start===0&&rows.every((c,i)=>!i||c.start===rows[i-1].start+rows[i-1].duration);};
+const ordered=p=>main(p).map(c=>c.assetId).join('|')===[A.forest,A.fern,A.water].join('|');
+const clearTitle=p=>texts(p).some(c=>c.start===0&&c.duration>=90&&c.text.trim().length>=3&&c.props.fontSize>=.05&&c.props.fontSize<=.12&&Math.abs(c.props.x)<=.22&&Math.abs(c.props.y)<=.3&&c.props.opacity>=.85);
+const balanced=p=>music(p).some(c=>c.props.gain>=.2&&c.props.gain<=.5&&c.props.fadeIn>=15&&c.props.fadeOut>=15&&p.tracks.find(t=>t.clips.includes(c))?.muted===false);
+const framed=p=>p.format==="9:16"&&main(p).length===3&&main(p).every(c=>Math.abs(c.props.x)<=.15&&Math.abs(c.props.y)<=.15&&c.props.scale>=.75&&c.props.scale<=1.2&&c.props.rotation===0&&c.props.fit==="contain");
+const repairLessons=[
+ basic("Broken Timeline","The nature story starts with a waterfall, pauses on a black gap, and ends out of order.","Restore a 12-second forest, fern, waterfall sequence with no blank gaps.","Imagine the viewer is walking through a forest.",[
+ step("Put the shots in Forest → Fern canyon → Waterfall order.","timeline-grid","Select each blue clip. Use Start (seconds). Move Waterfall temporarily to 14 seconds, Forest to 0, Fern to 4, then Waterfall to 8.",ordered),
+ step("Remove all black gaps without deleting a shot.","timeline-grid","Each clip should last 4 seconds. The next clip begins exactly where the previous clip ends.",p=>gapless(p)&&E.extent(p)===360),
+ step("Play the repaired film from the beginning.","play","Press Play and check that there are no black gaps.",(p,s)=>ordered(p)&&gapless(p)&&event(s,"played"))]),
+ basic("Bad Audio Mix","The film has a backing track, but the Music track is muted and its level is too high.","Restore gentle sound with music at 20–50% and fades at both ends.","Listen for an easy, gentle ending.",[
+ step("Unmute the Music track.","timeline-grid","Click M beside Music so the track is not muted.",p=>p.tracks.find(t=>t.name==="Music")?.muted===false),
+ step("Set music volume to 20–50%.","inspector-body","Select the green music clip. Change Volume (%) to 35.",p=>music(p).some(c=>c.props.gain>=.2&&c.props.gain<=.5)),
+ step("Add at least half a second of fade in and fade out.","inspector-body","Set Audio fade in and Audio fade out to 0.5 seconds or more.",balanced),
+ step("Play and listen to the revised film.","play","The sound should start gently and finish smoothly.",(p,s)=>balanced(p)&&event(s,"played"))]),
+ basic("Unreadable Titles","The opening text is too tiny, off-center and disappears too quickly.","Make the existing title readable without replacing the story.","Use clear, short words and a comfortable margin.",[
+ step("Change the title to a clear opening line.","inspector-body","Select the title clip; edit its text to describe the forest film.",p=>texts(p).some(c=>c.text.trim().length>=3&&c.text!=="TITLE")),
+ step("Move the title into the frame and give it a readable size.","inspector-body","Set Position X and Y near 0%. Set Text size to about 7–10% and Opacity to 100%.",p=>texts(p).some(c=>Math.abs(c.props.x)<=.22&&Math.abs(c.props.y)<=.3&&c.props.opacity>=.85&&c.props.fontSize>=.05&&c.props.fontSize<=.12)),
+ step("Keep the title visible for at least 3 seconds.","inspector-body","Set Start to 0 seconds and Length to 3–4 seconds.",clearTitle),
+ step("Play the opening and read the title aloud to yourself.","play","Make sure a viewer has enough time to read it.",(p,s)=>clearTitle(p)&&event(s,"played"))]),
+ basic("Poor Framing","The film was supposed to be vertical, but it is wide and its pictures are badly zoomed and positioned.","Make a correctly framed vertical short.","Check the full phone-shaped frame.",[
+ step("Switch the video format to 9:16 Vertical.","format","Use Video format above the preview.",p=>p.format==="9:16"),
+ step("Recenter and straighten all three visual clips.","inspector-body","For each clip set Position X and Y to 0, Rotation to 0, and Scale to 100.",p=>main(p).length===3&&main(p).every(c=>Math.abs(c.props.x)<=.15&&Math.abs(c.props.y)<=.15&&c.props.rotation===0&&c.props.scale>=.75&&c.props.scale<=1.2)),
+ step("Use Contain so the whole picture is visible.","inspector-body","Select each clip and choose Fit → Contain.",framed),
+ step("Play the vertical film and check the important subject is visible.","play","Use the preview before you export.",(p,s)=>framed(p)&&event(s,"played"))]),
+ basic("Complete Film Rescue","A short nature film has a broken shot order, a loud muted soundtrack and an unreadable opening title.","Fix all three issues and deliver a polished 12-second film.","A strong final edit combines clear visuals, readable words and gentle sound.",[
+ step("Restore Forest → Fern canyon → Waterfall without any gaps.","timeline-grid","Move Waterfall temporarily to 14 seconds, Forest to 0, Fern to 4, then Waterfall to 8.",p=>ordered(p)&&gapless(p)&&E.extent(p)===360),
+ step("Fix the music volume, unmute it and add fades.","inspector-body","Music at 20–50%, with fades of at least half a second.",balanced),
+ step("Fix the title text, position, size and display time.","inspector-body","Make it readable and centered for at least 3 seconds.",p=>clearTitle(p)&&texts(p).some(c=>c.text!=="TITLE")),
+ step("Preview the whole corrected film.","play","Play from the start. Check the sound, shot order and title.",(p,s)=>ordered(p)&&gapless(p)&&balanced(p)&&clearTitle(p)&&event(s,"played"))])
+];
+lessons.push(...repairLessons);
+function repairStarter(id,catalog){
+ const n=Number(id.slice(1)),l=lessons[n-1],e=new E.Engine(E.create(id+" · "+l.name)),mainTrack=e.project.tracks[2].id,titleTrack=e.project.tracks[3].id,musicTrack=e.project.tracks[0].id;
+ const ids=[A.forest,A.fern,A.water,...([22,25].includes(n)?[A.music]:[])];
+ for(const aid of ids){const a=catalog.find(x=>x.id===aid);if(!a)throw Error("Missing repair source: "+aid);e.addAsset(a);}
+ const badTimeline=[21,25].includes(n);
+ const seq=badTimeline?[A.water,A.forest,A.fern]:[A.forest,A.fern,A.water],starts=badTimeline?[0,180,300]:[0,120,240]; // 2-second gap deliberately present
+ seq.forEach((aid,i)=>{const cid=e.insert(mainTrack,aid,starts[i],120);if(n===24)e.updateClip(cid,{props:{x:.65,y:-.35,scale:1.9,rotation:12,fit:"cover"}});});
+ if([22,25].includes(n)){
+ const cid=e.insert(musicTrack,A.music,0,360);e.updateClip(cid,{props:{gain:1,fadeIn:0,fadeOut:0}});
+ e.edit("Prepare muted music",p=>p.tracks.find(t=>t.id===musicTrack).muted=true);
+ }
+ if([23,25].includes(n)){const cid=e.insert(titleTrack,null,0,30);e.updateClip(cid,{text:"TITLE",props:{fontSize:.02,x:.75,y:.8,opacity:.5,titleStyle:"clean",titleMotion:"fade",color:"#ffffff"}});}
+ e.undoStack=[];e.redoStack=[];return e.project;
+}
+lessons.forEach((l,i)=>{l.id="L"+String(i+1).padStart(2,"0");l.time=i===19?"20–30 min":"10–20 min";l.demo="../../../images/academy/video-stock/lesson-demos/"+(i<20?l.id:["L04","L08","L06","L18","L20"][i-20])+".mp4";});
 const mediaSeeds=[
  [A.earth],[A.yosemite,A.flower],[A.forest,A.fern,A.water],[A.earth,A.aurora],[A.yosemite,A.flower,A.lake,A.stream],[A.earth,A.aurora,A.moon],[A.forest,A.fern,A.water],[A.yosemite,A.earth,A.moon],[A.earth,A.aurora,A.music],[A.earth,A.aurora,A.narration],[A.yosemite,A.flower,A.earth],[A.flower,A.lake],[A.yosemite,A.flower],[A.earth,A.aurora,A.forest],[A.forest,A.fern,A.music],[A.yosemite],[A.earth,A.moon,A.saturn,A.mars],[A.saturn,A.moon],[A.earth,A.moon,A.music],[A.earth,A.aurora,A.moon,A.saturn,A.mars,A.forest,A.water,A.music]
 ];
 function createStarter(id,catalog,extra=[]){
- const index=lessons.findIndex(l=>l.id===id);if(index<0)throw Error("Unknown lesson");const l=lessons[index],pool=[...catalog,...extra],e=new E.Engine(E.create(l.id+" · "+l.name)),track=e.project.tracks[2].id,overlay=e.project.tracks[3].id,ids=mediaSeeds[index];
+ const index=lessons.findIndex(l=>l.id===id);if(index<0)throw Error("Unknown lesson");if(index>=20)return repairStarter(id,catalog);const l=lessons[index],pool=[...catalog,...extra],e=new E.Engine(E.create(l.id+" · "+l.name)),track=e.project.tracks[2].id,overlay=e.project.tracks[3].id,ids=mediaSeeds[index];
  for(const aId of ids){const a=pool.find(x=>x.id===aId);if(!a)throw Error("Missing lesson source: "+aId);e.addAsset(a);}
  // Lessons that teach placing media must begin with empty source tracks. All others have a targeted editable starter.
  const empty=[1,2,4,16,19].includes(index);
@@ -132,3 +180,4 @@ function createStarter(id,catalog,extra=[]){
 function check(id,p,state={events:{}}){const l=lessons.find(x=>x.id===id);if(!l)throw Error("Unknown lesson");E.validate(p);const results=l.steps.map(s=>({text:s.text,target:s.target,hint:s.hint,met:!!s.check(p,state)}));return {id,results,total:results.length,met:results.filter(x=>x.met).length,complete:results.every(x=>x.met)};}
 return {lessons,createStarter,check,A};
 });
+

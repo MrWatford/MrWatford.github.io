@@ -49,7 +49,7 @@ async function unpack(blob){
 function req(r){return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 function finished(t){return new Promise((resolve,reject)=>{t.oncomplete=resolve;t.onabort=()=>reject(t.error||new Error("Database write aborted"));t.onerror=()=>reject(t.error||new Error("Database transaction failed"));});}
 function safeSession(raw){
- const lesson=typeof raw?.lesson==="string"&&/^L(?:0[1-9]|1[0-9]|20)$/.test(raw.lesson)?raw.lesson:null,assignment=typeof raw?.assignment==="string"&&/^(?:B(?:0[1-9]|1[0-2])|I(?:0[1-9]|10)|A0[1-8])$/.test(raw.assignment)?raw.assignment:null,events={};
+ const lesson=typeof raw?.lesson==="string"&&/^L(?:0[1-9]|1[0-9]|2[0-5])$/.test(raw.lesson)?raw.lesson:null,assignment=typeof raw?.assignment==="string"&&/^(?:B(?:0[1-9]|1[0-2])|I(?:0[1-9]|10)|A0[1-8])$/.test(raw.assignment)?raw.assignment:null,events={};
  for(const k of ["selected","seeked","played","imported","zoomed","moved","undone","redone","trackReordered","saved","reopened","exported","alternate","recorded"])if(raw?.events?.[k]===true)events[k]=true;
  if(typeof raw?.events?.savedProjectId==="string"&&/^[a-z0-9_-]{1,100}$/i.test(raw.events.savedProjectId))events.savedProjectId=raw.events.savedProjectId;
  return{lesson,assignment:lesson?null:assignment,events};
@@ -73,3 +73,5 @@ class LocalStore{
 }
 return {pack,unpack,hash,signature,LocalStore,safeSession,MAX_BYTES};
 });
+
+
