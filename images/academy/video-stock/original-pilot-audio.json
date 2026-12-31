@@ -1,0 +1,13 @@
+{
+  "id": "stock-music-orbit-study-original",
+  "name": "Orbit Study",
+  "type": "audio",
+  "category": "Music",
+  "duration": 16,
+  "creator": "Original composition for Mr. Watford Video Editing Studio",
+  "license": "Original procedural instrumental, created for this educational project; no third-party recording.",
+  "src": "../../../images/academy/video-stock/audio/orbit-study-original.mp3",
+  "hash": "8a1fea419abe2d38b893c5d662c2c29c85de4140bdc49e2e56756363ad2e4d6b",
+  "hasAudio": true,
+  "original": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "lesson-audio-orbit-narration",
+  "name": "Practice narration \u2014 Earth from orbit",
+  "type": "audio",
+  "category": "Lesson audio",
+  "tags": [
+    "original narration",
+    "speech"
+  ],
+  "duration": 7.601633,
+  "mime": "audio/mpeg",
+  "hash": "f3fac8ff98cc1ddb1931581b8eac7f92a9da0f77cf95e15ade7e011e6d1f233e",
+  "size": 91577,
+  "hasAudio": true,
+  "creator": "Mr. Watford Video Editing Studio original educational script; synthesized narration using local Flite",
+  "license": "Original instructional narration; permitted for student practice and export.",
+  "src": "../../../images/academy/video-stock/lesson-extras/sample-narration.mp3",
+  "description": "Original spoken practice sample. No outside music or student voice."
+}
