@@ -471,8 +471,8 @@ var __ARGS = (typeof process !== "undefined" && process.versions && process.vers
     var slides = catalog([A + "workspace/slides-lessons.js"], "window.WS_SLIDES"); if (slides) collect(slides.lessons, "ws");
     var keys = catalog([A + "keyboarding/exercises.js"], "window.KeyEx"); if (keys) collect(keys.list, "key");
     var ICON = { start: "🚀", keyboarding: "⌨️", docs: "📄", coding: "💻", repair: "🔧", sheets: "📊", slides: "🖼️", desktop: "🖥️",
-      studio: "🎨", hardware: "🔩", cyber: "🛡️", mail: "✉️", research: "🔎", career: "🏢" };
-    var TYPE = { keyboarding: "Typing exercise", docs: "Google Docs challenge", coding: "Coding lesson", repair: "Service ticket",
+      studio: "🎨", "video-studio": "🎬", hardware: "🔩", cyber: "🛡️", mail: "✉️", research: "🔎", career: "🏢" };
+    var TYPE = { "video-studio": "Video editing lesson", keyboarding: "Typing exercise", docs: "Google Docs challenge", coding: "Coding lesson", repair: "Service ticket",
       sheets: "Sheets lesson", slides: "Slides lesson", desktop: "Mission", start: "Lesson" };
     cat.DEPARTMENTS.forEach(function (dp) {
       var open = dp.status === "open";
@@ -506,6 +506,17 @@ var __ARGS = (typeof process !== "undefined" && process.versions && process.vers
           ic: ICON[dp.id], p: 1
         });
       });
+    });
+  })();
+
+  // Video assignment routes open the complete reference-film/instructions/rubric card.
+  (function () {
+    var A = "js/academy/video/", V = catalog([A + "engine.js", A + "assignments.js"], "window.WatfordVideoAssignments");
+    if (!V || !V.assignments) return;
+    V.assignments.forEach(function (a) {
+      add({ t: a.title, u: "typing/academy/video/projects.html?assignment=" + a.id, d: a.objective,
+        s: "Video Editing Studio", c: ["technology", "assignments"], ty: "Video assignment",
+        n: a.level, k: ["video editing", "film", a.id, a.requirements], ic: "🎬", p: 1 });
     });
   })();
 

@@ -17,6 +17,7 @@
     sheet: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
     slides: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8M7 13l3-3 2 2 4-4"/>',
     desktop: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 7h3v3H6zM6 12h3"/>',
+    video: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 4l4 5M14 4l4 5M10 12l5 3-5 3z"/>',
     brush: '<path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L11 15.8l-2.8-2.8z"/><path d="M8.2 13c-2 0-3.2 1.5-3.2 3.5 0 1.3-.8 2.3-2 2.5 1 1.4 2.8 2 4.5 2 2.5 0 4.3-1.9 4.3-4.2"/>',
     chip: '<rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
     shield: '<path d="M12 2l8 3v6c0 5-3.4 9.2-8 11-4.6-1.8-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
@@ -327,6 +328,39 @@
         { id: "ai-23", title: "The Client Project Challenge", url: "academy/ai/index.html?mission=23", level: 5, minutes: 25 },
         { id: "ai-24", title: "AI Quality Control and Testing", url: "academy/ai/index.html?mission=24", level: 5, minutes: 22 },
         { id: "ai-25", title: "Independent Capstone Project", url: "academy/ai/index.html?mission=25", level: 5, minutes: 40 }
+      ] },
+
+    { id: "video-studio", name: "Video Editing Studio", icon: "video", color: "#274b62", status: "open",
+      url: "academy/video/index.html", levels: [1, 5], minutes: 15,
+      blurb: "Make real films in a browser editor, learn 20 editing skills, explore 30 film assignments and use original media on this device.",
+      links: [
+        { label: "Free Edit Studio", url: "academy/video/editor.html" },
+        { label: "Editing Academy", url: "academy/video/lessons.html" },
+        { label: "Video Project Center", url: "academy/video/projects.html" },
+        { label: "Video Template Gallery", url: "academy/video/templates.html" },
+        { label: "Video Media Library", url: "academy/video/media.html" }
+      ],
+      lessons: [
+        { id: "video-l01", title: "Meet the Studio", url: "academy/video/lessons.html?lesson=L01", level: 1, minutes: 15 },
+        { id: "video-l02", title: "Import and Organize", url: "academy/video/lessons.html?lesson=L02", level: 1, minutes: 15 },
+        { id: "video-l03", title: "Timeline Essentials", url: "academy/video/lessons.html?lesson=L03", level: 1, minutes: 15 },
+        { id: "video-l04", title: "Trim, Split and Rearrange", url: "academy/video/lessons.html?lesson=L04", level: 1, minutes: 15 },
+        { id: "video-l05", title: "Working with Photographs", url: "academy/video/lessons.html?lesson=L05", level: 1, minutes: 15 },
+        { id: "video-l06", title: "Titles, Captions and Credits", url: "academy/video/lessons.html?lesson=L06", level: 2, minutes: 15 },
+        { id: "video-l07", title: "Transitions", url: "academy/video/lessons.html?lesson=L07", level: 2, minutes: 15 },
+        { id: "video-l08", title: "Background Music", url: "academy/video/lessons.html?lesson=L08", level: 2, minutes: 15 },
+        { id: "video-l09", title: "Sound Effects and Mixing", url: "academy/video/lessons.html?lesson=L09", level: 2, minutes: 15 },
+        { id: "video-l10", title: "Voiceovers", url: "academy/video/lessons.html?lesson=L10", level: 2, minutes: 15 },
+        { id: "video-l11", title: "Crop, Frame and Transform", url: "academy/video/lessons.html?lesson=L11", level: 3, minutes: 15 },
+        { id: "video-l12", title: "Lighting and Color", url: "academy/video/lessons.html?lesson=L12", level: 3, minutes: 15 },
+        { id: "video-l13", title: "Effects and Style", url: "academy/video/lessons.html?lesson=L13", level: 3, minutes: 15 },
+        { id: "video-l14", title: "Speed and Time", url: "academy/video/lessons.html?lesson=L14", level: 3, minutes: 15 },
+        { id: "video-l15", title: "Layers and Advanced Timeline", url: "academy/video/lessons.html?lesson=L15", level: 4, minutes: 15 },
+        { id: "video-l16", title: "Motion and Keyframes", url: "academy/video/lessons.html?lesson=L16", level: 4, minutes: 15 },
+        { id: "video-l17", title: "Storyboarding and Scripts", url: "academy/video/lessons.html?lesson=L17", level: 4, minutes: 15 },
+        { id: "video-l18", title: "Editing for Different Formats", url: "academy/video/lessons.html?lesson=L18", level: 4, minutes: 15 },
+        { id: "video-l19", title: "Save, Reopen and Export", url: "academy/video/lessons.html?lesson=L19", level: 4, minutes: 15 },
+        { id: "video-l20", title: "Tell a Complete Story", url: "academy/video/lessons.html?lesson=L20", level: 5, minutes: 25 }
       ] },
 
     { id: "progress", name: "Progress & Achievements", icon: "trophy", color: "#b8860b", status: "open",

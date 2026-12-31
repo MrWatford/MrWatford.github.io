@@ -123,6 +123,13 @@ var SEARCH_CONFIG = {
     "typing/games.html": { title: "Typing Games", keywords: "typing practice games", aliases: ["typing games"], boost: 1.2 },
     "typing/academy/coding/index.html": { aliases: ["coding", "code", "programming"] },
     "typing/academy/repair/index.html": { aliases: ["computer repair", "tech repair", "repair"] },
+    "typing/academy/video/index.html": { aliases: ["video editing", "video editor", "movie maker", "film making", "video editing studio"], keywords: "film timeline clips audio transitions movie making video production", boost: 1.3 },
+    "typing/academy/video/editor.html": { aliases: ["free video editor", "film editor"], keywords: "timeline trim split audio titles export MP4 WebM local editing" },
+    "typing/academy/video/lessons.html": { aliases: ["video editing lessons", "film editing lessons"] },
+    "typing/academy/video/projects.html": { aliases: ["video assignments", "film projects"] },
+    "typing/academy/video/templates.html": { aliases: ["video templates", "film templates"] },
+    "typing/academy/video/media.html": { aliases: ["stock footage", "video media library", "stock music sound effects"] },
+
     "arcade/index.html": { keywords: "games free time fun play arcade lobby", aliases: ["arcade", "games", "free time games"], boost: 1.3 },
     "cheeto/index.html": { keywords: "Cheeto gecko leopard gecko reptile lizard class pet tank habitat", aliases: ["cheeto", "gecko", "leopard gecko"], boost: 1.4 },
     "typing/cheeto-care-chart.html": { keywords: "Cheeto gecko care chart" },

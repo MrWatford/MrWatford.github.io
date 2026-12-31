@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),E=require('../../js/academy/video/engine'),A=require('../../js/academy/video/assignments'),F=require('./assignment-fixtures.cjs');
+for(const a of A.assignments){const p=F.reference(a.id);E.validate(p);const report=A.check(a.id,p,{alternate:true,saved:true,exported:true});assert.equal(report.met,report.total,a.id+" "+JSON.stringify(report.tests.filter(x=>!x.met)));assert(E.extent(p)>=a.length[0]*30&&E.extent(p)<=a.length[1]*30);console.log("PASS",a.id,a.title,(E.extent(p)/30).toFixed(1)+"s",report.total,"measurable checks; native export/alternate evidence still requires actual output");}
+console.log("PASS 30 distinct editable reference timeline models; no finished video claim.");

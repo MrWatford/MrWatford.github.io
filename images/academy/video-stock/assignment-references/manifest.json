@@ -1,0 +1,2463 @@
+{
+  "B01": {
+    "id": "B01",
+    "title": "My First Slideshow",
+    "duration": 19.6,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1943071484565735,
+    "size": 1201998,
+    "reference": "Five scenic locations with 4 seconds per photo.",
+    "modelChecks": 7,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Landscape Arch, Utah",
+        "creator": "Annie Scott, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/arches-national-park-landscape-arch",
+        "licenseUrl": "https://www.usgs.gov/media/images/arches-national-park-landscape-arch",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Delicate Arch after rain",
+        "creator": "Annie Scott, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/delicate-arch-after-rain",
+        "licenseUrl": "https://www.usgs.gov/media/images/delicate-arch-after-rain",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Yosemite Valley and Merced River",
+        "creator": "Alex Demas, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "licenseUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Upper Yosemite Falls",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/upper-yosemite-falls-1",
+        "licenseUrl": "https://www.usgs.gov/media/images/upper-yosemite-falls-1",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Mountain lake at Mount Rainier",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "licenseUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "7b19bc384ee00894dba4786312c8cf9b3c8a3d31f5886342617afedbf845f01f",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B02": {
+    "id": "B02",
+    "title": "Nature Montage",
+    "duration": 24,
+    "width": 854,
+    "height": 480,
+    "peak": 0.18471278250217438,
+    "size": 3336705,
+    "reference": "Four different redwood scenes with a calm closing card.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Sunlit canopy in an old-growth redwood grove",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=DE96C05B-ABAD-08F8-9FBB4E3168B63587",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Gliding through Fern Canyon beneath the leafy canopy",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=EB019BE9-79CF-4449-9C13-452CC3B34A54",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Tracking shot of ferns growing on a canyon wall",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=5C2A8FF8-03F3-47C8-82C7-8375B1669AAB",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Close view of waterfall flowing over mossy rocks",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=E248DA0A-AEB5-7693-C969666B6A06E2DF",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 31.33s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "5c6e4989ac65a44e81f1a57020f6f0a02231e74d078b34f59eb1fee830bc3c41",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B03": {
+    "id": "B03",
+    "title": "Animal Showcase",
+    "duration": 24,
+    "width": 854,
+    "height": 480,
+    "peak": 0.18104608356952667,
+    "size": 1406428,
+    "reference": "Butterfly species and a coastal animal, with simple names and facts.",
+    "modelChecks": 5,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Roosevelt elk wading together beside the coast",
+        "creator": "NPS: Laim Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=4634070E-F68D-4F74-E43174448168AC8A",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 3.81s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Banana slug crawling across moss in forest",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=D7933AF2-D254-B797-FFAB8996B5AE5BFA",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 22.13s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Eastern swallowtail in a garden",
+        "creator": "Carol J. VanDyke, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/butterfly-a-garden",
+        "licenseUrl": "https://www.usgs.gov/media/images/butterfly-a-garden",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Gulf fritillary butterfly",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/gulf-fritillary-butterfly",
+        "licenseUrl": "https://www.usgs.gov/media/images/gulf-fritillary-butterfly",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "8bb3cd5a4941f776ed3d41b049671a3eb06e9e14275e302ad3f0b5864074f8ce",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B04": {
+    "id": "B04",
+    "title": "School Announcement",
+    "duration": 20,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1954953670501709,
+    "size": 709785,
+    "reference": "Fictional paper craft club with date, location and invitation.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Classroom chalkboard",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Paper craft and measuring tools",
+        "creator": "Lucia Obst (WMDE)",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assortment_of_tools.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Modern diagonal panels",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "8f4b2024f5f464d6006e9f2ec8a547b1d70900122ba169811442431566193df3",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B05": {
+    "id": "B05",
+    "title": "Weather Update",
+    "duration": 26,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1839640736579895,
+    "size": 646093,
+    "reference": "Cloud and lightning observations, clearly marked as sample weather reporting.",
+    "modelChecks": 5,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Ocean current layers",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Towering offshore thundercloud in Florida",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/towering-offshore-thundercloud",
+        "licenseUrl": "https://www.usgs.gov/media/images/towering-offshore-thundercloud",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Lightning over Indian Creek, Utah",
+        "creator": "Mike Duniway, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/thunderstorm-indian-creek-san-juan-county-utah",
+        "licenseUrl": "https://www.usgs.gov/media/images/thunderstorm-indian-creek-san-juan-county-utah",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Fog over Yosemite Valley",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/yosemite-valley-fog-panorama",
+        "licenseUrl": "https://www.usgs.gov/media/images/yosemite-valley-fog-panorama",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "c3405dc89eda360f797a5e66e3775c5aeec4923c3f72a6b445f0e322876e4cf3",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B06": {
+    "id": "B06",
+    "title": "Vacation Recap",
+    "duration": 28,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1943071484565735,
+    "size": 1260420,
+    "reference": "A photo journey through national parks and landscape scenes.",
+    "modelChecks": 5,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Landscape Arch, Utah",
+        "creator": "Annie Scott, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/arches-national-park-landscape-arch",
+        "licenseUrl": "https://www.usgs.gov/media/images/arches-national-park-landscape-arch",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Delicate Arch after rain",
+        "creator": "Annie Scott, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/delicate-arch-after-rain",
+        "licenseUrl": "https://www.usgs.gov/media/images/delicate-arch-after-rain",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Yosemite Valley and Merced River",
+        "creator": "Alex Demas, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "licenseUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Upper Yosemite Falls",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/upper-yosemite-falls-1",
+        "licenseUrl": "https://www.usgs.gov/media/images/upper-yosemite-falls-1",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Mountain lake at Mount Rainier",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "licenseUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Golden-hour studio backdrop",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "eb7fe7ab15d2a474f3a8c5accd385e1afb5444dfaf50f4b55fb0dd41750daf85",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B07": {
+    "id": "B07",
+    "title": "Title Sequence",
+    "duration": 16,
+    "width": 854,
+    "height": 480,
+    "peak": 0.18471278250217438,
+    "size": 519360,
+    "reference": "A cinematic heading, chapter card and original end slate.",
+    "modelChecks": 5,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Engineering blueprint",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Golden-hour studio backdrop",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "bd2b70fe74dfcc0c74467bd2195a7026c588d3a9484985fd0e11673573464023",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B08": {
+    "id": "B08",
+    "title": "Photo Before and After",
+    "duration": 16,
+    "width": 854,
+    "height": 480,
+    "peak": 0,
+    "size": 390669,
+    "reference": "A Yosemite image framed in an original and edited version.",
+    "modelChecks": 4,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Yosemite Valley and Merced River",
+        "creator": "Alex Demas, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "licenseUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      }
+    ],
+    "hash": "b52fc6d37660984433fe980d7f87092a14ef9a009c2f0a500615b9f0082d3d5e",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B09": {
+    "id": "B09",
+    "title": "Mini Science Fact",
+    "duration": 26,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1954953670501709,
+    "size": 655991,
+    "reference": "An explanation of Saturn’s rings using NASA imagery.",
+    "modelChecks": 5,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Saturn and rings from above the north pole",
+        "creator": "NASA/JPL/Space Science Institute",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/such-splendor/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Bright spokes in Saturn’s B ring",
+        "creator": "NASA/JPL/Space Science Institute",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/spokes-before-night/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Rings seen through Saturn’s atmosphere",
+        "creator": "NASA/JPL/Space Science Institute",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/rings-through-atmosphere/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "cba9e4663fccd55b111490d8a4960e599053993e27ead82077a846df26c7faf7",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B10": {
+    "id": "B10",
+    "title": "Birthday Greeting",
+    "duration": 19,
+    "width": 480,
+    "height": 480,
+    "peak": 0.1839640736579895,
+    "size": 503627,
+    "reference": "A fictional greeting with colorful school-supply images.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Warm terrazzo pattern",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Soft lavender studio",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Golden-hour studio backdrop",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "bef543eeaf24b2a4dbf301f5b9d9eaebba5a5698e9f8f30dfd596d70570a5e4c",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B11": {
+    "id": "B11",
+    "title": "Music and Motion",
+    "duration": 21.166666666666668,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1943071484565735,
+    "size": 2636607,
+    "reference": "Four moving nature scenes synchronized to an original cue.",
+    "modelChecks": 5,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Sunlit canopy in an old-growth redwood grove",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=DE96C05B-ABAD-08F8-9FBB4E3168B63587",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Gliding through Fern Canyon beneath the leafy canopy",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=EB019BE9-79CF-4449-9C13-452CC3B34A54",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Tracking shot of ferns growing on a canyon wall",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=5C2A8FF8-03F3-47C8-82C7-8375B1669AAB",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Forest creek and small waterfall between ferns",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=E248DA0A-AEB5-7693-C969666B6A06E2DF",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 1.19s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "beccb4ec41796361ee5f954d79d7618845193f8c9326c11e23db31a3be22e4e6",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "B12": {
+    "id": "B12",
+    "title": "Silent Story",
+    "duration": 30,
+    "width": 854,
+    "height": 480,
+    "peak": 0,
+    "size": 3167643,
+    "reference": "A journey from forest canopy to creek and mountain lake.",
+    "modelChecks": 4,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Sunlit canopy in an old-growth redwood grove",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=DE96C05B-ABAD-08F8-9FBB4E3168B63587",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Gliding through Fern Canyon beneath the leafy canopy",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=EB019BE9-79CF-4449-9C13-452CC3B34A54",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Tracking shot of ferns growing on a canyon wall",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=5C2A8FF8-03F3-47C8-82C7-8375B1669AAB",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Close view of waterfall flowing over mossy rocks",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=E248DA0A-AEB5-7693-C969666B6A06E2DF",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 31.33s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Mountain lake at Mount Rainier",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "licenseUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      }
+    ],
+    "hash": "b2fcc8fdb18e56633f1174b1ae1afd07a9b5332a53f4b389797559d7e0742109",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I01": {
+    "id": "I01",
+    "title": "Fictional Product Commercial",
+    "duration": 34,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1943071484565735,
+    "size": 1214834,
+    "reference": "An original paper craft kit commercial.",
+    "modelChecks": 7,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Soft lavender studio",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Paper craft and measuring tools",
+        "creator": "Lucia Obst (WMDE)",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assortment_of_tools.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Scissors for household and paper crafts",
+        "creator": "Albarubescens",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Different_types_of_scissors,_for_kitchen,_sewing_and_for_paper.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Making a paper collage",
+        "creator": "Luovuksissa",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Making_a_paper_collage.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Warm terrazzo pattern",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "b4c4dba3ff7479c54d0121566432cfcd51d60685a3e1f4061fcc627f9faa2a40",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I02": {
+    "id": "I02",
+    "title": "Travel Destination Ad",
+    "duration": 44,
+    "width": 854,
+    "height": 480,
+    "peak": 0.18471278250217438,
+    "size": 2041898,
+    "reference": "A US nature parks travel film.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Landscape Arch, Utah",
+        "creator": "Annie Scott, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/arches-national-park-landscape-arch",
+        "licenseUrl": "https://www.usgs.gov/media/images/arches-national-park-landscape-arch",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Delicate Arch after rain",
+        "creator": "Annie Scott, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/delicate-arch-after-rain",
+        "licenseUrl": "https://www.usgs.gov/media/images/delicate-arch-after-rain",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Yosemite Valley and Merced River",
+        "creator": "Alex Demas, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "licenseUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Upper Yosemite Falls",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/upper-yosemite-falls-1",
+        "licenseUrl": "https://www.usgs.gov/media/images/upper-yosemite-falls-1",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Mountain lake at Mount Rainier",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "licenseUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Close view of waterfall flowing over mossy rocks",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=E248DA0A-AEB5-7693-C969666B6A06E2DF",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 31.33s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "c76c6a71869b96317ec9c8ca6c1b7fab6c575ba19cd8012ff9e50a90535e6f68",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I03": {
+    "id": "I03",
+    "title": "Sports Highlights",
+    "duration": 36,
+    "width": 854,
+    "height": 480,
+    "peak": 0.24789096415042877,
+    "size": 3126352,
+    "reference": "Track and field highlights using DVIDS public-domain footage.",
+    "modelChecks": 7,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Sport broadcast speed lines",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Long jumper landing in the sand pit",
+        "creator": "Sgt. Ashley Cano / U.S. Armed Forces Sports via DVIDS",
+        "license": "Public domain as identified on DVIDS source page; comply with attribution and no endorsement restrictions.",
+        "sourceUrl": "https://www.dvidshub.net/video/426624/us-track-and-field",
+        "licenseUrl": "https://www.dvidshub.net/about/copyright",
+        "modification": "Short uninterrupted excerpt starting 4.25s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Long jumper leaping past distance markers",
+        "creator": "Sgt. Ashley Cano / U.S. Armed Forces Sports via DVIDS",
+        "license": "Public domain as identified on DVIDS source page; comply with attribution and no endorsement restrictions.",
+        "sourceUrl": "https://www.dvidshub.net/video/426624/us-track-and-field",
+        "licenseUrl": "https://www.dvidshub.net/about/copyright",
+        "modification": "Short uninterrupted excerpt starting 9.06s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Track athletes sprinting towards the finish",
+        "creator": "Sgt. Ashley Cano / U.S. Armed Forces Sports via DVIDS",
+        "license": "Public domain as identified on DVIDS source page; comply with attribution and no endorsement restrictions.",
+        "sourceUrl": "https://www.dvidshub.net/video/426624/us-track-and-field",
+        "licenseUrl": "https://www.dvidshub.net/about/copyright",
+        "modification": "Short uninterrupted excerpt starting 29.75s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Wheelchair racers approaching the camera",
+        "creator": "Sgt. Ashley Cano / U.S. Armed Forces Sports via DVIDS",
+        "license": "Public domain as identified on DVIDS source page; comply with attribution and no endorsement restrictions.",
+        "sourceUrl": "https://www.dvidshub.net/video/426624/us-track-and-field",
+        "licenseUrl": "https://www.dvidshub.net/about/copyright",
+        "modification": "Short uninterrupted excerpt starting 40.16s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Sprinter launching from starting blocks",
+        "creator": "Sgt. Ashley Cano / U.S. Armed Forces Sports via DVIDS",
+        "license": "Public domain as identified on DVIDS source page; comply with attribution and no endorsement restrictions.",
+        "sourceUrl": "https://www.dvidshub.net/video/426624/us-track-and-field",
+        "licenseUrl": "https://www.dvidshub.net/about/copyright",
+        "modification": "Short uninterrupted excerpt starting 47.50s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Runners accelerating around a track bend",
+        "creator": "Sgt. Ashley Cano / U.S. Armed Forces Sports via DVIDS",
+        "license": "Public domain as identified on DVIDS source page; comply with attribution and no endorsement restrictions.",
+        "sourceUrl": "https://www.dvidshub.net/video/426624/us-track-and-field",
+        "licenseUrl": "https://www.dvidshub.net/about/copyright",
+        "modification": "Short uninterrupted excerpt starting 61.64s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Car engine idling",
+        "creator": "Original procedural sound design for Watford Video Studio",
+        "license": "Original synthesized Foley created for educational editing; no recorded or third-party audio.",
+        "sourceUrl": "../../../images/academy/video-stock/original-effects-manifest.json"
+      },
+      {
+        "title": "Car starting",
+        "creator": "Original procedural sound design for Watford Video Studio",
+        "license": "Original synthesized Foley created for educational editing; no recorded or third-party audio.",
+        "sourceUrl": "../../../images/academy/video-stock/original-effects-manifest.json"
+      }
+    ],
+    "hash": "8a216097ed86783f724e01a359f325e2ea36643893fc90ec508852aefc224e12",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I04": {
+    "id": "I04",
+    "title": "Science Explainer",
+    "duration": 54,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1954953670501709,
+    "size": 1723163,
+    "reference": "How astronauts observe Earth from orbit.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Engineering blueprint",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Earth continents and cloud systems from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Northern lights viewed from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Earth as seen from the ISS",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/iss045e013851",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Water quality analysis instrument",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/laboratory-instrument-test-water-quality",
+        "licenseUrl": "https://www.usgs.gov/media/images/laboratory-instrument-test-water-quality",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Fine graph paper",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "1ade16e76b44f792fd86a2fadc1b977125634419d38563f539d0100146d24e45",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I05": {
+    "id": "I05",
+    "title": "How-To Tutorial",
+    "duration": 52,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1839640736579895,
+    "size": 1405002,
+    "reference": "A four-step paper collage demonstration.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Warm drawing paper",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Paper craft and measuring tools",
+        "creator": "Lucia Obst (WMDE)",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assortment_of_tools.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Scissors for household and paper crafts",
+        "creator": "Albarubescens",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Different_types_of_scissors,_for_kitchen,_sewing_and_for_paper.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Making a paper collage",
+        "creator": "Luovuksissa",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Making_a_paper_collage.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Golden-hour studio backdrop",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "890e1e9e5940b4a805b7a9b1a1d8e799e3b3fa0649675df60cc32b6c2dc545e0",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I06": {
+    "id": "I06",
+    "title": "Historical Mini Presentation",
+    "duration": 51,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1943071484565735,
+    "size": 1640157,
+    "reference": "Apollo mission history using credited NASA archival photographs.",
+    "modelChecks": 5,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Apollo 11 astronaut beside the American flag",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as11-40-5874",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Apollo 11 astronaut near the lunar module",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as11-40-5902",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Apollo 11 lunar module shadow",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as11-37-5505",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Apollo 11 scientific equipment deployment",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as11-40-5964",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Apollo 12 lunar magnetometer deployment",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as12-46-6813",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "824606848d314f3b5596991b92d9076cfeb5423bca2f808912b2a3c5e7320a5e",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I07": {
+    "id": "I07",
+    "title": "Local News Bulletin",
+    "duration": 46,
+    "width": 854,
+    "height": 480,
+    "peak": 0.18471278250217438,
+    "size": 1383699,
+    "reference": "A fictional school science desk broadcast.",
+    "modelChecks": 7,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Books stacked on a library table",
+        "creator": "Aljndrcz",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PanoramaLibros.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Water quality analysis instrument",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/laboratory-instrument-test-water-quality",
+        "licenseUrl": "https://www.usgs.gov/media/images/laboratory-instrument-test-water-quality",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Earth continents and cloud systems from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Modern diagonal panels",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "72cce9047c9af4a991ccfd24b6a8059df7e4ec779009bc2ef06c28706d1f7025",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I08": {
+    "id": "I08",
+    "title": "Vertical Short",
+    "duration": 28,
+    "width": 480,
+    "height": 854,
+    "peak": 0.18104608356952667,
+    "size": 808512,
+    "reference": "A vertical science fact story.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Earth continents and cloud systems from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Northern lights viewed from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Nearly full Moon from Apollo 8",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as08-14-2506",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Saturn and rings from above the north pole",
+        "creator": "NASA/JPL/Space Science Institute",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/such-splendor/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Ocean current layers",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "0d9bdc2725ad0702b349d208f94dc4a6eb2aeecd228662a40a77abfc63dfd2d5",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I09": {
+    "id": "I09",
+    "title": "Wildlife Feature",
+    "duration": 46,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1954953670501709,
+    "size": 2429773,
+    "reference": "Coastal elk, a banana slug and butterflies.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Roosevelt elk wading together beside the coast",
+        "creator": "NPS: Laim Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=4634070E-F68D-4F74-E43174448168AC8A",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 3.81s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Roosevelt elk resting and looking around a coastal meadow",
+        "creator": "NPS: Laim Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=4634070E-F68D-4F74-E43174448168AC8A",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 23.97s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Banana slug descending a moss-covered stump",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=D7933AF2-D254-B797-FFAB8996B5AE5BFA",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 3.68s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Banana slug crawling across moss in forest",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=D7933AF2-D254-B797-FFAB8996B5AE5BFA",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 22.13s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Eastern swallowtail in a garden",
+        "creator": "Carol J. VanDyke, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/butterfly-a-garden",
+        "licenseUrl": "https://www.usgs.gov/media/images/butterfly-a-garden",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Gulf fritillary butterfly",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/gulf-fritillary-butterfly",
+        "licenseUrl": "https://www.usgs.gov/media/images/gulf-fritillary-butterfly",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "92a1f3718db5e62eaeb3adfc30a779130bfd3b28a7dc41fe0770bb4db6e1b013",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "I10": {
+    "id": "I10",
+    "title": "Video Postcard",
+    "duration": 32,
+    "width": 480,
+    "height": 480,
+    "peak": 0.1839640736579895,
+    "size": 730875,
+    "reference": "An original Utah postcard using two distinct park photographs.",
+    "modelChecks": 6,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Warm drawing paper",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Landscape Arch, Utah",
+        "creator": "Annie Scott, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/arches-national-park-landscape-arch",
+        "licenseUrl": "https://www.usgs.gov/media/images/arches-national-park-landscape-arch",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Delicate Arch after rain",
+        "creator": "Annie Scott, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/delicate-arch-after-rain",
+        "licenseUrl": "https://www.usgs.gov/media/images/delicate-arch-after-rain",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Golden-hour studio backdrop",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "4835e63b8ea0dc1ed94c0ab2b964d32b6a28b53f68a75fff467effeb7b2f932b",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A01": {
+    "id": "A01",
+    "title": "Original Cinematic Movie Trailer",
+    "duration": 53,
+    "width": 854,
+    "height": 480,
+    "peak": 0.2692211866378784,
+    "size": 2874246,
+    "reference": "Original exploration trailer from Earth to space.",
+    "modelChecks": 8,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Space Shuttle Atlantis launch",
+        "creator": "NASA/Bill Ingalls",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/201107080028HQ",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "ISS orbital view with docked Space Shuttle Discovery",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA Johnson Space Center educational/informational use; exact credit required, embedded; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8.00s excerpt beginning at 8.00s, silent 720p H.264/30fps, exact source credit embedded."
+      },
+      {
+        "title": "Comet Lovejoy viewed from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA Johnson Space Center educational/informational use; exact credit required, embedded; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8.00s excerpt beginning at 8.00s, silent 720p H.264/30fps, exact source credit embedded."
+      },
+      {
+        "title": "Northern lights viewed from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Nearly full Moon from Apollo 8",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as08-14-2506",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Saturn and rings from above the north pole",
+        "creator": "NASA/JPL/Space Science Institute",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/such-splendor/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Sunlit canopy in an old-growth redwood grove",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=DE96C05B-ABAD-08F8-9FBB4E3168B63587",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Car engine idling",
+        "creator": "Original procedural sound design for Watford Video Studio",
+        "license": "Original synthesized Foley created for educational editing; no recorded or third-party audio.",
+        "sourceUrl": "../../../images/academy/video-stock/original-effects-manifest.json"
+      },
+      {
+        "title": "Car starting",
+        "creator": "Original procedural sound design for Watford Video Studio",
+        "license": "Original synthesized Foley created for educational editing; no recorded or third-party audio.",
+        "sourceUrl": "../../../images/academy/video-stock/original-effects-manifest.json"
+      }
+    ],
+    "hash": "2f985fc15ba45164433c6323956a4e549282e43db28f24f07ac83a65d70de94d",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A02": {
+    "id": "A02",
+    "title": "Original Short Film",
+    "duration": 67,
+    "width": 854,
+    "height": 480,
+    "peak": 0.18471278250217438,
+    "size": 4512095,
+    "reference": "A fictional story about exploring and finding a quiet place.",
+    "narrationTranscript": "",
+    "modelChecks": 9,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Yosemite Valley and Merced River",
+        "creator": "Alex Demas, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "licenseUrl": "https://www.usgs.gov/media/images/yosemite-valley-and-merced-river",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Paper craft and measuring tools",
+        "creator": "Lucia Obst (WMDE)",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assortment_of_tools.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Sunlit canopy in an old-growth redwood grove",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=DE96C05B-ABAD-08F8-9FBB4E3168B63587",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Gliding through Fern Canyon beneath the leafy canopy",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=EB019BE9-79CF-4449-9C13-452CC3B34A54",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Tracking shot of ferns growing on a canyon wall",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=5C2A8FF8-03F3-47C8-82C7-8375B1669AAB",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Close view of waterfall flowing over mossy rocks",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=E248DA0A-AEB5-7693-C969666B6A06E2DF",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 31.33s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Mountain lake at Mount Rainier",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "licenseUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Vintage film paper",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "b8017092837f868a4b17f4e286b04e7a8818e6bf5ad1ab70e7d102c664c2e449",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A03": {
+    "id": "A03",
+    "title": "Mini Documentary",
+    "duration": 99,
+    "width": 854,
+    "height": 480,
+    "peak": 0.32683104276657104,
+    "size": 4255172,
+    "reference": "A nature documentary about observable habitats.",
+    "narrationTranscript": "A habitat includes both living and nonliving things. Let us observe some animals in their surroundings. These Roosevelt elk gather in a coastal meadow. Watch the herd and compare how individual elk move. A banana slug is a soft-bodied land mollusk. Notice its slow motion across the moss. The eastern swallowtail is a butterfly. Its wings and body help us identify it. Observe this photograph carefully. This is a Gulf fritillary. Compare its color and wing markings with the swallowtail. Different animals have different observable features. This checkerspot butterfly has its own pattern. Good scientific observations describe what we can actually see. Wildflowers are another part of a habitat. Plants provide shelter, food, and other resources for many organisms. A woodland landscape includes plants, water, soil, air, and animals. Together, these parts shape the environment. The photographs and footage are credited to the United States Geological Survey and National Park Service.",
+    "modelChecks": 8,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Roosevelt elk wading together beside the coast",
+        "creator": "NPS: Laim Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=4634070E-F68D-4F74-E43174448168AC8A",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 3.81s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Roosevelt elk resting and looking around a coastal meadow",
+        "creator": "NPS: Laim Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=4634070E-F68D-4F74-E43174448168AC8A",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 23.97s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Banana slug descending a moss-covered stump",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=D7933AF2-D254-B797-FFAB8996B5AE5BFA",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 3.68s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Banana slug crawling across moss in forest",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=D7933AF2-D254-B797-FFAB8996B5AE5BFA",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 22.13s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Eastern swallowtail in a garden",
+        "creator": "Carol J. VanDyke, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/butterfly-a-garden",
+        "licenseUrl": "https://www.usgs.gov/media/images/butterfly-a-garden",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Gulf fritillary butterfly",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/gulf-fritillary-butterfly",
+        "licenseUrl": "https://www.usgs.gov/media/images/gulf-fritillary-butterfly",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Sacramento Mountains checkerspot butterflies",
+        "creator": "U.S. Fish and Wildlife Service",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/sacramento-mountains-checkerspot-butterfly-0",
+        "licenseUrl": "https://www.usgs.gov/media/images/sacramento-mountains-checkerspot-butterfly-0",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Great Basin wildflowers",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/werc-great-basin-wildflowers",
+        "licenseUrl": "https://www.usgs.gov/media/images/werc-great-basin-wildflowers",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Autumn forest and mountain lake in Canada",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/autumn-forests-lakes-and-mountains-canada",
+        "licenseUrl": "https://www.usgs.gov/media/images/autumn-forests-lakes-and-mountains-canada",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Original spoken reference narration A03",
+        "creator": "Mr. Watford Video Editing Studio original educational script; synthesized voice using Flite",
+        "license": "Original instructional narration for classroom editing and playback."
+      }
+    ],
+    "hash": "0fc1be5e3f373cf5fb22bdba0074393a921d5273e9b5578897bbcacd3aad7f42",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A04": {
+    "id": "A04",
+    "title": "Full News Broadcast",
+    "duration": 67,
+    "width": 854,
+    "height": 480,
+    "peak": 0.38074004650115967,
+    "size": 1883683,
+    "reference": "A fictional science and school news bulletin.",
+    "narrationTranscript": "Welcome to Studio News. This is a fictional classroom practice broadcast. Our first sample headline is a creative project day. Students can plan a design with paper and colored pencils. The school desk reminds us that reading helps us learn new skills. Our second headline is science observation. A laboratory instrument helps researchers test water samples. From orbit, astronauts can photograph cloud patterns and continents. This thundercloud is an example of weather imagery, not a live forecast. Thanks for watching our fictional classroom bulletin. See the source credits for the photographs and footage.",
+    "modelChecks": 8,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Modern diagonal panels",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Books stacked on a library table",
+        "creator": "Aljndrcz",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PanoramaLibros.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Engineering blueprint",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Water quality analysis instrument",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/laboratory-instrument-test-water-quality",
+        "licenseUrl": "https://www.usgs.gov/media/images/laboratory-instrument-test-water-quality",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Earth continents and cloud systems from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Towering offshore thundercloud in Florida",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/towering-offshore-thundercloud",
+        "licenseUrl": "https://www.usgs.gov/media/images/towering-offshore-thundercloud",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Original spoken reference narration A04",
+        "creator": "Mr. Watford Video Editing Studio original educational script; synthesized voice using Flite",
+        "license": "Original instructional narration for classroom editing and playback."
+      }
+    ],
+    "hash": "403a3db96b499da216f5af8d26658ebf12b913f2ede5d0d66deee241e6aeb1e3",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A05": {
+    "id": "A05",
+    "title": "Public Service Announcement",
+    "duration": 54,
+    "width": 854,
+    "height": 480,
+    "peak": 0.1839640736579895,
+    "size": 1645895,
+    "reference": "A positive paper reuse message.",
+    "modelChecks": 7,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Books during library relocation",
+        "creator": "Médiathèque de Canet-en-Roussillon",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:20171005_-_D%C3%A9m%C3%A9nagement_livres_bib_Canet.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Paper craft and measuring tools",
+        "creator": "Lucia Obst (WMDE)",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assortment_of_tools.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Making a paper collage",
+        "creator": "Luovuksissa",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Making_a_paper_collage.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Warm drawing paper",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "3622490f548c2d9aff2ccac57b1b5eb47d63aa34d6d4ba2b4e9058b7c4f53336",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A06": {
+    "id": "A06",
+    "title": "Science Expedition Film",
+    "duration": 73,
+    "width": 854,
+    "height": 480,
+    "peak": 0.33161139488220215,
+    "size": 2515919,
+    "reference": "An expedition from Earth observation to the Moon and planets.",
+    "alternate": false,
+    "narrationTranscript": "Welcome to our science expedition, where we explore what observation can teach us. From orbit, astronauts can observe continents and cloud patterns. An aurora is light in the upper atmosphere, associated with particles and magnetic fields. The Moon is Earth’s natural satellite. This photograph reveals surface details that can be studied. Saturn has a large ring system containing many particles of ice, as well as rock and dust. Mars is a rocky planet. Rover photographs show features of the terrain. This real observation shows Comet Lovejoy from orbit. On Earth, instruments such as seismometers help scientists collect evidence. What did you observe? Record evidence rather than guessing. Media credits are provided from NASA, JPL, and the United States Geological Survey.",
+    "modelChecks": 9,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Earth continents and cloud systems from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Northern lights viewed from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Nearly full Moon from Apollo 8",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as08-14-2506",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Saturn and rings from above the north pole",
+        "creator": "NASA/JPL/Space Science Institute",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/such-splendor/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Mars rock rows and Mount Sharp",
+        "creator": "NASA/JPL-Caltech",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/martian-landscape-with-rock-rows-and-mount-sharp/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Comet Lovejoy viewed from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA Johnson Space Center educational/informational use; exact credit required, embedded; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8.00s excerpt beginning at 8.00s, silent 720p H.264/30fps, exact source credit embedded."
+      },
+      {
+        "title": "Three-component field seismometer",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/three-component-seismometer",
+        "licenseUrl": "https://www.usgs.gov/media/images/three-component-seismometer",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Fine graph paper",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Original spoken reference narration A06",
+        "creator": "Mr. Watford Video Editing Studio original educational script; synthesized voice using Flite",
+        "license": "Original instructional narration for classroom editing and playback."
+      }
+    ],
+    "hash": "b9421da37e08250557982072038d8ebf234daeca38c550093dea88cbd236f95f",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A07": {
+    "id": "A07",
+    "title": "Event Promo Campaign",
+    "duration": 46,
+    "width": 854,
+    "height": 480,
+    "peak": 0.18471278250217438,
+    "size": 1278728,
+    "reference": "A fictional school creative showcase promo.",
+    "modelChecks": 8,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Modern diagonal panels",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Colored pencil arrangement",
+        "creator": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Creative-desk-pens-school-2_(24300233966).jpg",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Paper craft and measuring tools",
+        "creator": "Lucia Obst (WMDE)",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assortment_of_tools.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Making a paper collage",
+        "creator": "Luovuksissa",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Making_a_paper_collage.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Books stacked on a library table",
+        "creator": "Aljndrcz",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PanoramaLibros.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Golden-hour studio backdrop",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "b741f365a6ccb588987bb70715b78010f6f4917f86a8697c03422943b4343656",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A08": {
+    "id": "A08",
+    "title": "Creative Director Capstone",
+    "duration": 105,
+    "width": 854,
+    "height": 480,
+    "peak": 0.18104608356952667,
+    "size": 5159146,
+    "reference": "A researched nature and exploration film.",
+    "alternate": false,
+    "narrationTranscript": "",
+    "modelChecks": 11,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Forest green contours",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Earth continents and cloud systems from orbit",
+        "creator": "Video courtesy of the Earth Science and Remote Sensing Unit, NASA Johnson Space Center",
+        "license": "NASA JSC educational use; retain exact source credit; no endorsement.",
+        "sourceUrl": "https://eol.jsc.nasa.gov/videos/crewearthobservationsvideos/",
+        "licenseUrl": "https://esrs.jsc.nasa.gov/FAQ/",
+        "modification": "Selected continuous 8s excerpt starting at 6 seconds, encoded 720p H.264, 30fps, silent."
+      },
+      {
+        "title": "Nearly full Moon from Apollo 8",
+        "creator": "NASA / JSC",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://images.nasa.gov/details/as08-14-2506",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Saturn and rings from above the north pole",
+        "creator": "NASA/JPL/Space Science Institute",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/such-splendor/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Mars rock rows and Mount Sharp",
+        "creator": "NASA/JPL-Caltech",
+        "license": "NASA/JPL educational and informational image-use policy; preserve full mission credit and avoid endorsement; not for promotional use of subjects.",
+        "sourceUrl": "https://science.nasa.gov/photojournal/martian-landscape-with-rock-rows-and-mount-sharp/",
+        "licenseUrl": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+        "modification": "Resized and compressed without changing image content."
+      },
+      {
+        "title": "Sunlit canopy in an old-growth redwood grove",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=DE96C05B-ABAD-08F8-9FBB4E3168B63587",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Gliding through Fern Canyon beneath the leafy canopy",
+        "creator": "NPS / Bryan Frohbieter — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; source credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=EB019BE9-79CF-4449-9C13-452CC3B34A54",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Selected short continuous silent excerpt, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Close view of waterfall flowing over mossy rocks",
+        "creator": "NPS: Liam Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=E248DA0A-AEB5-7693-C969666B6A06E2DF",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 31.33s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Roosevelt elk wading together beside the coast",
+        "creator": "NPS: Laim Carey-Rand — Redwood National and State Parks",
+        "license": "Official NPS Redwood b-roll page expressly permits free use in any media project; creator credit embedded.",
+        "sourceUrl": "https://www.nps.gov/media/video/view.htm?id=4634070E-F68D-4F74-E43174448168AC8A",
+        "licenseUrl": "https://www.nps.gov/redw/learn/photosmultimedia/broll.htm",
+        "modification": "Short uninterrupted excerpt starting 3.81s; silent, resized and compressed, creator credit embedded."
+      },
+      {
+        "title": "Eastern swallowtail in a garden",
+        "creator": "Carol J. VanDyke, USGS",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/butterfly-a-garden",
+        "licenseUrl": "https://www.usgs.gov/media/images/butterfly-a-garden",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Great Basin wildflowers",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/werc-great-basin-wildflowers",
+        "licenseUrl": "https://www.usgs.gov/media/images/werc-great-basin-wildflowers",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Mountain lake at Mount Rainier",
+        "creator": "U.S. Geological Survey",
+        "license": "Public domain, explicitly labeled on original USGS source page; retain credit.",
+        "sourceUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "licenseUrl": "https://www.usgs.gov/media/images/unknown-lake-mt-rainier-national-park",
+        "modification": "Resized/compressed for classroom editing; original scene unchanged."
+      },
+      {
+        "title": "Charcoal woven linen",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Small Victories",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "The Way Home",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "Bright Ideas",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      },
+      {
+        "title": "A New Discovery",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "a2b5f3f96894ed6a783ee9d7cba7fdd25f3f8902da6a95da74dffe90fdb2aecf",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  },
+  "A07-portrait": {
+    "id": "A07-portrait",
+    "title": "Event Promo Campaign — portrait adaptation",
+    "duration": 15,
+    "width": 480,
+    "height": 854,
+    "peak": 0.18471278250217438,
+    "size": 587111,
+    "reference": "A fictional school creative showcase promo.",
+    "alternate": true,
+    "narrationTranscript": "",
+    "modelChecks": 3,
+    "verifiedNative": true,
+    "sources": [
+      {
+        "title": "Modern diagonal panels",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Making a paper collage",
+        "creator": "Luovuksissa",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Making_a_paper_collage.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Books stacked on a library table",
+        "creator": "Aljndrcz",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PanoramaLibros.jpg",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "modification": "Resized and compressed for classroom editing; scene content unaltered."
+      },
+      {
+        "title": "Golden-hour studio backdrop",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Midnight technical grid",
+        "creator": "Mr. Watford Video Editing Studio original artwork",
+        "license": "Original computer-drawn artwork created for this Studio; permitted student editing, project bundling and export.",
+        "sourceUrl": "",
+        "licenseUrl": "",
+        "modification": "Original procedural artwork; no third-party images."
+      },
+      {
+        "title": "Dawn Over the Valley",
+        "creator": "Original instrumental composition for Mr. Watford Video Editing Studio",
+        "license": "Original composed and synthesized instrumental, no sampled songs or third-party recording.",
+        "sourceUrl": "../../../images/academy/video-stock/original-music-manifest.json"
+      }
+    ],
+    "hash": "2f2b740fd5f4b3be7290c85675cedb373942a8880f57445e204e7a51ffcedb7e",
+    "verified": true,
+    "visualReview": "Individual actual encoded opening, midpoint and closing frames inspected; reference film independently decoded."
+  }
+}

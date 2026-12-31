@@ -1,0 +1,50 @@
+{
+  "A03": {
+    "id": "reference-narration-A03",
+    "name": "Original spoken reference narration A03",
+    "type": "audio",
+    "category": "Reference narration",
+    "duration": 99.030204,
+    "mime": "audio/mpeg",
+    "hash": "81f50310046f0c390fdee3ff60d6817000aec7403958a5b1d0d8d6d26b08334a",
+    "size": 1188719,
+    "hasAudio": true,
+    "creator": "Mr. Watford Video Editing Studio original educational script; synthesized voice using Flite",
+    "license": "Original instructional narration for classroom editing and playback.",
+    "src": "../../../images/academy/video-stock/lesson-extras/reference-narration-A03.mp3",
+    "description": "Original spoken example; no student voice or third-party recording.",
+    "transcript": "A habitat includes both living and nonliving things. Let us observe some animals in their surroundings. These Roosevelt elk gather in a coastal meadow. Watch the herd and compare how individual elk move. A banana slug is a soft-bodied land mollusk. Notice its slow motion across the moss. The eastern swallowtail is a butterfly. Its wings and body help us identify it. Observe this photograph carefully. This is a Gulf fritillary. Compare its color and wing markings with the swallowtail. Different animals have different observable features. This checkerspot butterfly has its own pattern. Good scientific observations describe what we can actually see. Wildflowers are another part of a habitat. Plants provide shelter, food, and other resources for many organisms. A woodland landscape includes plants, water, soil, air, and animals. Together, these parts shape the environment. The photographs and footage are credited to the United States Geological Survey and National Park Service."
+  },
+  "A04": {
+    "id": "reference-narration-A04",
+    "name": "Original spoken reference narration A04",
+    "type": "audio",
+    "category": "Reference narration",
+    "duration": 67.030204,
+    "mime": "audio/mpeg",
+    "hash": "987f5392dfb0da06ff62e8cad390e878bb3f34fe768010e6113c89433734f129",
+    "size": 804719,
+    "hasAudio": true,
+    "creator": "Mr. Watford Video Editing Studio original educational script; synthesized voice using Flite",
+    "license": "Original instructional narration for classroom editing and playback.",
+    "src": "../../../images/academy/video-stock/lesson-extras/reference-narration-A04.mp3",
+    "description": "Original spoken example; no student voice or third-party recording.",
+    "transcript": "Welcome to Studio News. This is a fictional classroom practice broadcast. Our first sample headline is a creative project day. Students can plan a design with paper and colored pencils. The school desk reminds us that reading helps us learn new skills. Our second headline is science observation. A laboratory instrument helps researchers test water samples. From orbit, astronauts can photograph cloud patterns and continents. This thundercloud is an example of weather imagery, not a live forecast. Thanks for watching our fictional classroom bulletin. See the source credits for the photographs and footage."
+  },
+  "A06": {
+    "id": "reference-narration-A06",
+    "name": "Original spoken reference narration A06",
+    "type": "audio",
+    "category": "Reference narration",
+    "duration": 73.038367,
+    "mime": "audio/mpeg",
+    "hash": "982d0ec66b95a0125cd0bc8d0fa9743496ebf94219f39cb30480881a99245a1a",
+    "size": 876817,
+    "hasAudio": true,
+    "creator": "Mr. Watford Video Editing Studio original educational script; synthesized voice using Flite",
+    "license": "Original instructional narration for classroom editing and playback.",
+    "src": "../../../images/academy/video-stock/lesson-extras/reference-narration-A06.mp3",
+    "description": "Original spoken example; no student voice or third-party recording.",
+    "transcript": "Welcome to our science expedition, where we explore what observation can teach us. From orbit, astronauts can observe continents and cloud patterns. An aurora is light in the upper atmosphere, associated with particles and magnetic fields. The Moon is Earth’s natural satellite. This photograph reveals surface details that can be studied. Saturn has a large ring system containing many particles of ice, as well as rock and dust. Mars is a rocky planet. Rover photographs show features of the terrain. This real observation shows Comet Lovejoy from orbit. On Earth, instruments such as seismometers help scientists collect evidence. What did you observe? Record evidence rather than guessing. Media credits are provided from NASA, JPL, and the United States Geological Survey."
+  }
+}
