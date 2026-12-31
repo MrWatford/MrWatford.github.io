@@ -7,6 +7,16 @@ const assert=(x,m)=>{if(!x)throw new Error(m);};
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function waitEvent(target,type,timeout=12000){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{clean();reject(new Error("Media did not respond in time."));},timeout);const ok=()=>{clean();resolve(target);},bad=()=>{clean();reject(new Error("This browser could not decode the media."));},clean=()=>{clearTimeout(timer);target.removeEventListener(type,ok);target.removeEventListener("error",bad);};target.addEventListener(type,ok,{once:true});target.addEventListener("error",bad,{once:true});});}
 function typeOf(file){const mime=file.type.toLowerCase();if(mime.startsWith("video/"))return "video";if(mime.startsWith("audio/"))return "audio";if(["image/jpeg","image/png","image/webp"].includes(mime))return "image";throw new Error("Choose a supported video, audio, JPG, PNG or WebP file.");}
+const STOCK_ROOT="/images/academy/video-stock/", STOCK_ARCHIVE="https://raw.githubusercontent.com/MrWatford/MrWatford.github.io/d59840d9386b457b4c97f542e9aff41dcdd78c90/";
+let retiredStock=null;
+async function retiredBlob(asset,url){
+ if(!retiredStock)retiredStock=fetch(new URL(STOCK_ROOT+"retired-stock.json",location.origin),{credentials:"same-origin"}).then(r=>{if(!r.ok)throw Error("Retired media list unavailable.");return r.json();}).catch(e=>{retiredStock=null;throw e;});
+ const records=await retiredStock, item=Object.hasOwn(records,asset.id)?records[asset.id]:null;
+ assert(item&&url.pathname==="/"+item.path&&item.hash===asset.hash&&/^images\/academy\/video-stock\/(photos|videos|audio)\/[A-Za-z0-9_.-]+$/.test(item.path),"Unable to load "+asset.name+". Import the original file or open a portable project backup.");
+ const r=await fetch(STOCK_ARCHIVE+item.path,{credentials:"omit",referrerPolicy:"no-referrer"});
+ assert(r.ok,"Archived stock media is temporarily unavailable. Your project is still saved on this device.");
+ const raw=await r.blob();return new Blob([raw],{type:item.mime});
+}
 class MediaBin{
  constructor(){this.blobs=new Map();this.urls=new Map();this.elements=new Map();this.decoded=new Map();}
  async probe(file){
@@ -19,7 +29,7 @@ class MediaBin{
   }finally{URL.revokeObjectURL(url);}
  }
  set(id,blob){assert(blob instanceof Blob,"Missing media binary");if(this.urls.has(id))URL.revokeObjectURL(this.urls.get(id));for(const [k,v] of this.elements)if(k.startsWith(id+"|")){v.pause?.();v.removeAttribute("src");this.elements.delete(k);}this.urls.delete(id);this.decoded.delete(id);this.blobs.set(id,blob);}
- async get(asset){if(this.blobs.has(asset.id))return this.blobs.get(asset.id);if(!asset.src)throw new Error("Local media is missing: "+asset.name);const url=new URL(asset.src,location.href);assert(url.origin===location.origin&&url.pathname.includes("/images/academy/video-stock/"),"Only built-in same-origin stock sources are supported.");const result=await fetch(url,{credentials:"same-origin"});assert(result.ok,"Unable to load "+asset.name);const blob=await result.blob();assert(await S.hash(blob)===asset.hash,"Stock media integrity check failed.");this.set(asset.id,blob);return blob;}
+ async get(asset){if(this.blobs.has(asset.id))return this.blobs.get(asset.id);if(!asset.src)throw new Error("Local media is missing: "+asset.name);const url=new URL(asset.src,location.href);assert(url.origin===location.origin&&url.pathname.includes("/images/academy/video-stock/"),"Only built-in same-origin stock sources are supported.");const result=await fetch(url,{credentials:"same-origin"});const blob=result.ok?await result.blob():await retiredBlob(asset,url);assert(await S.hash(blob)===asset.hash,"Stock media integrity check failed.");this.set(asset.id,blob);return blob;}
  async url(asset){if(!this.urls.has(asset.id))this.urls.set(asset.id,URL.createObjectURL(await this.get(asset)));return this.urls.get(asset.id);}
  async element(asset,clip){const k=asset.id+"|"+clip.id;if(this.elements.has(k))return this.elements.get(k);const url=await this.url(asset);const element=asset.type==="image"?new Image():document.createElement("video");if(asset.type==="image"){const done=waitEvent(element,"load");element.src=url;await done;}else{element.muted=true;element.playsInline=true;element.preload="auto";const done=waitEvent(element,"loadeddata");element.src=url;await done;}this.elements.set(k,element);return element;}
  async frame(asset,seconds,clip,playing=false){

@@ -1,0 +1,3252 @@
+{
+  "stock-sfx-whistling-wind": {
+    "path": "images/academy/video-stock/audio/sfx-whistling-wind.mp3",
+    "hash": "d47056152b572acdf2e7b733ec591a403cb1083d8460b7c67d010556979bb900",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-light-drizzle": {
+    "path": "images/academy/video-stock/audio/sfx-light-drizzle.mp3",
+    "hash": "5945e1fa70461afe66267d73794a1521babfcc290653b29deb8af60951048978",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-steady-rain": {
+    "path": "images/academy/video-stock/audio/sfx-steady-rain.mp3",
+    "hash": "01d65adf65e0310b77da53592b47dab468dfde0f75b5f9a24e21736306839d98",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-rain-on-window": {
+    "path": "images/academy/video-stock/audio/sfx-rain-on-window.mp3",
+    "hash": "e804dd561d0d7958871b71329f7e59331d086b286a2691383f540e391c22c801",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-rain-on-metal-roof": {
+    "path": "images/academy/video-stock/audio/sfx-rain-on-metal-roof.mp3",
+    "hash": "3e32806b5949e3cfb75b63c955e83e4a938d8483c14f68828afe552d58a1ae87",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-three-water-droplets": {
+    "path": "images/academy/video-stock/audio/sfx-three-water-droplets.mp3",
+    "hash": "eb8d8fa0d7bdf67aaac72397f15d32d512ddf6545dfbec1dc59cd9514c71a360",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-dripping-cave": {
+    "path": "images/academy/video-stock/audio/sfx-dripping-cave.mp3",
+    "hash": "6e84475088116b81dce59f49100ded422e1629f3764657ea32fb02ca53dd687f",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-small-stream": {
+    "path": "images/academy/video-stock/audio/sfx-small-stream.mp3",
+    "hash": "02b7fe52830e3570a6fbe3fc487292f3435d197fa4b0c2ec84f221ad5162f7e0",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-fast-creek": {
+    "path": "images/academy/video-stock/audio/sfx-fast-creek.mp3",
+    "hash": "c1dfacb84f13256076fbf8f21ae0f0691bbf1deca42c74e6c68d7451de0c7b90",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-babbling-brook": {
+    "path": "images/academy/video-stock/audio/sfx-babbling-brook.mp3",
+    "hash": "3c2f60473a9164c9a3cd41a33e8542b222ef82f90266c9d6b60b9cca91939d9f",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-rolling-ocean-surf": {
+    "path": "images/academy/video-stock/audio/sfx-rolling-ocean-surf.mp3",
+    "hash": "6c5622b0db4085520d347336c3dc9ea8c47c3368a9d8237f0a3089afbbdf6454",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-gentle-lake-ripples": {
+    "path": "images/academy/video-stock/audio/sfx-gentle-lake-ripples.mp3",
+    "hash": "07ea3a813482a79949d07001d944e8afbe2c0782453780215a5e3b1a6633065b",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-foamy-shore-retreat": {
+    "path": "images/academy/video-stock/audio/sfx-foamy-shore-retreat.mp3",
+    "hash": "9890b6b6bd22bf239795ce307dbb739e3ddb52ff6bc3a0a6351457cb548227cb",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-small-water-splash": {
+    "path": "images/academy/video-stock/audio/sfx-small-water-splash.mp3",
+    "hash": "666fc44ceb301ca1ee24e645b08990bff72c80b2fa6aa45cd7acbb2b3f0dba0a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-large-water-splash": {
+    "path": "images/academy/video-stock/audio/sfx-large-water-splash.mp3",
+    "hash": "45c67d301a4b4444fff6d7e6076ee7e0baea3ce64bf29c364e03f5f5ef72a7f8",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-distant-thunder-roll": {
+    "path": "images/academy/video-stock/audio/sfx-distant-thunder-roll.mp3",
+    "hash": "3410f221ccbd059d8cfa878fc939df873cabcb34e9af7705b6051e3a48920734",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-multiple-thunder-rumbles": {
+    "path": "images/academy/video-stock/audio/sfx-multiple-thunder-rumbles.mp3",
+    "hash": "4bb96fc617eb80ddcb7eb7b6ae58301e3a04bd8ed828badf0fbb5a9d59a271f4",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-crunching-dry-snow": {
+    "path": "images/academy/video-stock/audio/sfx-crunching-dry-snow.mp3",
+    "hash": "1669e48d6e3fd3e6ec2aa930645646271d1cc87e1be1d4755f437920a07db0d4",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-crunching-dry-leaves": {
+    "path": "images/academy/video-stock/audio/sfx-crunching-dry-leaves.mp3",
+    "hash": "32a2645f01608d43f5aee01e7b4423b649e2ba3b04632948c97c4be4b38f6aa6",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-falling-leaves-rustle": {
+    "path": "images/academy/video-stock/audio/sfx-falling-leaves-rustle.mp3",
+    "hash": "d325c03db8ba975e628475ee2f3ade0612a449f92c105a7c0cf97f282cc36d96",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bird-like-morning-chirps": {
+    "path": "images/academy/video-stock/audio/sfx-bird-like-morning-chirps.mp3",
+    "hash": "d7a9128e99ac251f7265590682fcb74d9d4c2b5792a045d3697be5d583fadfb8",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bird-like-ascending-calls": {
+    "path": "images/academy/video-stock/audio/sfx-bird-like-ascending-calls.mp3",
+    "hash": "d11fe4b4ab5e408f9aa7db11d43ff240febf41f49dc394973fb18f6a7f2b086b",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bird-like-trill": {
+    "path": "images/academy/video-stock/audio/sfx-bird-like-trill.mp3",
+    "hash": "ddee4edb3eebd9f3aeedeaa8c415f9be076a59f3c2092c01ad6d5856c977d03f",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-owl-like-soft-hoot": {
+    "path": "images/academy/video-stock/audio/sfx-owl-like-soft-hoot.mp3",
+    "hash": "f9ea072f25e6c65d18de4ca0c142218fc9b244ed16a4c23ec65bf8015652391d",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-frog-like-pond-calls": {
+    "path": "images/academy/video-stock/audio/sfx-frog-like-pond-calls.mp3",
+    "hash": "00ab8e83ad7eb0fdeac3fc2babfeed45f79a8020e0db3a28c890e3a497e9e6a3",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-cricket-like-night-pulse": {
+    "path": "images/academy/video-stock/audio/sfx-cricket-like-night-pulse.mp3",
+    "hash": "d1ac7281a2f54eddc37cc97d1f4e3143a2d19bc022d8ea48ab2510e1584d147e",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-cicada-like-buzz": {
+    "path": "images/academy/video-stock/audio/sfx-cicada-like-buzz.mp3",
+    "hash": "83537b38c73ee2f2331b34967f58297df0ae2208ee816428f0109e4c802dd0f9",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bee-like-fly-by": {
+    "path": "images/academy/video-stock/audio/sfx-bee-like-fly-by.mp3",
+    "hash": "d17ba562deb67cf745b873a7c45049c874191b84a9b620024d6a8910862070f3",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-woodpecker-like-taps": {
+    "path": "images/academy/video-stock/audio/sfx-woodpecker-like-taps.mp3",
+    "hash": "99147643462866bee8994424beb42ef1c066fed5e493c16e5fb74a7b65df4e81",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bubbling-water": {
+    "path": "images/academy/video-stock/audio/sfx-bubbling-water.mp3",
+    "hash": "2c825f107c5bda95a7ecf42002210255c49feb95d2e6c9d572ba154d85a83057",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-mouse-double-click": {
+    "path": "images/academy/video-stock/audio/sfx-mouse-double-click.mp3",
+    "hash": "8edb56b4d87d2da61c4e189d2572e2b711c2ac1d5b75f52023654899d5369501",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-toggle-off": {
+    "path": "images/academy/video-stock/audio/sfx-toggle-off.mp3",
+    "hash": "98dcea206d2a01dd70c0921e682a8a5b828a5f8b06f6de8bb090519697e473eb",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-success-notification": {
+    "path": "images/academy/video-stock/audio/sfx-success-notification.mp3",
+    "hash": "da583e822ef2c279553f99ba2d148d20fe416ca20f139599259dbd90d7617fb9",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-gentle-message-alert": {
+    "path": "images/academy/video-stock/audio/sfx-gentle-message-alert.mp3",
+    "hash": "fb64c8fd0eeefd9063e95602784848881f4087ea9bec0a70a635fb3edf321aed",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-digital-sparkle": {
+    "path": "images/academy/video-stock/audio/sfx-digital-sparkle.mp3",
+    "hash": "a363826bd5724f5eb9abaf6b14c6099f9e9076243ae47880c2645b093edba17c",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-menu-open-sweep": {
+    "path": "images/academy/video-stock/audio/sfx-menu-open-sweep.mp3",
+    "hash": "5e7ffb184632e7bc8e01bdd914f8aa95eef249549831da7cbf25d3476cb71d9f",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-keyboard-typing-slow": {
+    "path": "images/academy/video-stock/audio/sfx-keyboard-typing-slow.mp3",
+    "hash": "d5055059d483a47a253ec6e70a6439b2f4c828918b44fd6759d8432c5c5d752f",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-keyboard-typing-fast": {
+    "path": "images/academy/video-stock/audio/sfx-keyboard-typing-fast.mp3",
+    "hash": "7ad077c611a80541d74e23c57fc75a460d20198786a6b11c59de42d94153a515",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-mechanical-keyboard-burst": {
+    "path": "images/academy/video-stock/audio/sfx-mechanical-keyboard-burst.mp3",
+    "hash": "4ffb584964ab486155ac81f977843622a2b55bbe077fab9bfbf76a56732ed375",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-laptop-key-taps": {
+    "path": "images/academy/video-stock/audio/sfx-laptop-key-taps.mp3",
+    "hash": "a440d37a8d042f55a3662282ba230bb13504533752d5913ece35496bd34f3498",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-spacebar-press": {
+    "path": "images/academy/video-stock/audio/sfx-spacebar-press.mp3",
+    "hash": "b471cf02bc78a16d6dbbea38ef328329acce9849ed49156ac2626f4643e331f7",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-printer-feed": {
+    "path": "images/academy/video-stock/audio/sfx-printer-feed.mp3",
+    "hash": "98402d8f7af788cb27f281c3725fafe3926c9dc1dabbc95c9967dd0c04ebf62b",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-printer-finish": {
+    "path": "images/academy/video-stock/audio/sfx-printer-finish.mp3",
+    "hash": "706c9dbf21706e5c66600b25891bbe3c68e479ff3a45a3682c8a7cfa073abe5e",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-computer-fan-steady": {
+    "path": "images/academy/video-stock/audio/sfx-computer-fan-steady.mp3",
+    "hash": "4f2377dab079f01058ce1be736664f67a919188547f508f889a80b3109b8e800",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-computer-fan-spin-up": {
+    "path": "images/academy/video-stock/audio/sfx-computer-fan-spin-up.mp3",
+    "hash": "54fecfc4bfb27cfb24d123d45f5087a933ceecd2f3dfc60420307303d6344a7a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-disk-access-like-chatter": {
+    "path": "images/academy/video-stock/audio/sfx-disk-access-like-chatter.mp3",
+    "hash": "176bc26d5611c17d6028738946ec5be058e3893fe1c843bb7d4934fd5231747c",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-signal-interference": {
+    "path": "images/academy/video-stock/audio/sfx-signal-interference.mp3",
+    "hash": "cb84c866befbbe21eb7467549d4dfd10dec50d7972d32f8daaffe6f67fedae61",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-digital-scan": {
+    "path": "images/academy/video-stock/audio/sfx-digital-scan.mp3",
+    "hash": "d8fbc16c24544d3cc0a8c64d1c1c07ffcb776a44d1790dd623b2d143c1c727fa",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-data-transfer-pulse": {
+    "path": "images/academy/video-stock/audio/sfx-data-transfer-pulse.mp3",
+    "hash": "ed62f3ed55900c40bdf49d172dba139d12be778b12e52f9ad72d1c1fc15c216a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-connection-established": {
+    "path": "images/academy/video-stock/audio/sfx-connection-established.mp3",
+    "hash": "1303dbb215748021d10ab6125035779f85c69776978a9c4a084f2ac355be73b0",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-timer-countdown-beeps": {
+    "path": "images/academy/video-stock/audio/sfx-timer-countdown-beeps.mp3",
+    "hash": "3576bcf5d380c1a48bdea6076cb2696b8f124fe5dc03034d9411a6020eaee990",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-car-engine-idling": {
+    "path": "images/academy/video-stock/audio/sfx-car-engine-idling.mp3",
+    "hash": "21e206bd648a8f1ace363264bba44f945783a46596fe29647b0e20db424a7ed6",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-car-starting": {
+    "path": "images/academy/video-stock/audio/sfx-car-starting.mp3",
+    "hash": "d86dc736415e2eac78e6b1e5a27ae5b5a7f7a7f4e86f1572224aa724863d43f8",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-car-accelerating": {
+    "path": "images/academy/video-stock/audio/sfx-car-accelerating.mp3",
+    "hash": "0d60382b20d83acde2d32b5855b61da27f3dd0c99e98f89fefff64b3b6a4caca",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-car-passing-left-to-right": {
+    "path": "images/academy/video-stock/audio/sfx-car-passing-left-to-right.mp3",
+    "hash": "9228f2160261d3f25895bad42572ab5ebc1c5b07b5a3b66c5bfe47eb392ea7d5",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-car-receding-into-distance": {
+    "path": "images/academy/video-stock/audio/sfx-car-receding-into-distance.mp3",
+    "hash": "f71298c0529cb6fe43ba71581eb6ea165a18fac43434e098e545a38b8ec4b3b2",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-soft-car-brake": {
+    "path": "images/academy/video-stock/audio/sfx-soft-car-brake.mp3",
+    "hash": "3a08b96438c4b02be0a9979c2840fe8a59b5a375d041c750c0035589db8e76bf",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-tire-on-wet-road": {
+    "path": "images/academy/video-stock/audio/sfx-tire-on-wet-road.mp3",
+    "hash": "8ecf0b3e8303aab9eefbb7774f112d0b8f5089b0ab3704e13139c0b65709ff63",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-car-door-closing": {
+    "path": "images/academy/video-stock/audio/sfx-car-door-closing.mp3",
+    "hash": "c513281f83e153c81ee42f040041ade2715495c1af36366054cdce553a6de30d",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-car-door-opening": {
+    "path": "images/academy/video-stock/audio/sfx-car-door-opening.mp3",
+    "hash": "b1cc2a347ba5dfa1e2a411f599ed6140a6d3d7186f2911eab494f8fc10bfd26b",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-car-horn-double": {
+    "path": "images/academy/video-stock/audio/sfx-car-horn-double.mp3",
+    "hash": "b557e9658999550e1f4b2a515be7517831f10709f7df645e5761202af47782b3",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bicycle-freewheel": {
+    "path": "images/academy/video-stock/audio/sfx-bicycle-freewheel.mp3",
+    "hash": "85fa327319f5c1293e6c82a7d2edd8a48d2a5822c20b47ebc6c3d17ecb893849",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bicycle-chain-motion": {
+    "path": "images/academy/video-stock/audio/sfx-bicycle-chain-motion.mp3",
+    "hash": "16c06c6ddc340c9a277388efb8ed1057fa1caea57d6b0841bdaf956c36ab15b9",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bus-engine-idle": {
+    "path": "images/academy/video-stock/audio/sfx-bus-engine-idle.mp3",
+    "hash": "c2f066c565867357091c7e611a8f872da13dcee25207e0862d7f282efed8790d",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bus-doors-opening": {
+    "path": "images/academy/video-stock/audio/sfx-bus-doors-opening.mp3",
+    "hash": "6200095ea4853d822572947164d48645ea7bedfee2feca2153a648dc28f6cbf3",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-truck-passing": {
+    "path": "images/academy/video-stock/audio/sfx-truck-passing.mp3",
+    "hash": "ca8d62dbb745c5c88348070af092de45cc07823f5e2c2a4ad07a37a7fd93ec74",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-train-wheels-in-rhythm": {
+    "path": "images/academy/video-stock/audio/sfx-train-wheels-in-rhythm.mp3",
+    "hash": "302b7d255c872920d0965f19b15b0f5c09fb00396f4cd39e6c76be13a810a13a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-train-accelerating": {
+    "path": "images/academy/video-stock/audio/sfx-train-accelerating.mp3",
+    "hash": "36981b28fa1edbba800df834b47ea3b6668b66d25c9b4137288cd43152d72dcf",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-distant-train-horn": {
+    "path": "images/academy/video-stock/audio/sfx-distant-train-horn.mp3",
+    "hash": "0c52e1fc2d28fda849ca04bd3e92ea4ce6834a1ece8f20ef53526f32817b8d92",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-rail-crossing-warning-bell": {
+    "path": "images/academy/video-stock/audio/sfx-rail-crossing-warning-bell.mp3",
+    "hash": "4e2b494916d901a597a8ac6bbcaac75a92963cf4d93ba03382db8a0f36a64052",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-subway-arriving": {
+    "path": "images/academy/video-stock/audio/sfx-subway-arriving.mp3",
+    "hash": "88b79462f171d092ed0bda3efaa3259f20fd9f90c44e4252ff59ce7b0edfa077",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-boat-wake-passing": {
+    "path": "images/academy/video-stock/audio/sfx-boat-wake-passing.mp3",
+    "hash": "b00517ecbbbe1866365eed5059f2b566dc166c32aa5308c2642f13e496992512",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-ferry-horn": {
+    "path": "images/academy/video-stock/audio/sfx-ferry-horn.mp3",
+    "hash": "0b07526c2c3645c14d4b4d38dd08548d331ae65aa73c667a7f715ce22d031f8a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-small-airplane-propeller": {
+    "path": "images/academy/video-stock/audio/sfx-small-airplane-propeller.mp3",
+    "hash": "60e1a100e64249d787a4e34bc5a2ba9fd7dd6da6f58399e1efcd5697285e80f3",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-airplane-distant-fly-by": {
+    "path": "images/academy/video-stock/audio/sfx-airplane-distant-fly-by.mp3",
+    "hash": "a5594681445834374c1e9de17b0b67d9da92662ec7c264784e684ebc93fdf890",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-helicopter-distant-rotor": {
+    "path": "images/academy/video-stock/audio/sfx-helicopter-distant-rotor.mp3",
+    "hash": "6d7dcf0dace3d027b991bc609f7c2442151e7e909a3209192eb7afb4a3534190",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-elevator-doors-closing": {
+    "path": "images/academy/video-stock/audio/sfx-elevator-doors-closing.mp3",
+    "hash": "c23ab58e158e32068982c58f256614fd4641040003df0ea378270431fd3c45c6",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-several-pages-turning": {
+    "path": "images/academy/video-stock/audio/sfx-several-pages-turning.mp3",
+    "hash": "529b7f216968fae5d031dc9eb9cd8f6a48b6922ffc64bf1bb6b433ec13600115",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-paper-unfolding": {
+    "path": "images/academy/video-stock/audio/sfx-paper-unfolding.mp3",
+    "hash": "85d7f85c67e35b464929890451df8bd8c6d6894077556fdcc2a12a9efcfe19bf",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-pencil-writing-strokes": {
+    "path": "images/academy/video-stock/audio/sfx-pencil-writing-strokes.mp3",
+    "hash": "7cb22f6f80a62c77627c1f422e1d3e81b9937897f78b715765278cc70c325a88",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-pencil-tapping-desk": {
+    "path": "images/academy/video-stock/audio/sfx-pencil-tapping-desk.mp3",
+    "hash": "8759b5c1452157d4c513fe3b2c7650326e96cba51f08be9a904e9268d43c173a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-scissors-snipping-paper": {
+    "path": "images/academy/video-stock/audio/sfx-scissors-snipping-paper.mp3",
+    "hash": "9301b5acfc4e15c92cf8ebcf87fd7ebf91f0fe805574d4eac51bbfc52798b602",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-tape-peeling-from-roll": {
+    "path": "images/academy/video-stock/audio/sfx-tape-peeling-from-roll.mp3",
+    "hash": "67893b7f069bf23d424f30adaac2e24a28fdd4d66a36e90ff1fc0a072c8c3072",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-unzipping-backpack": {
+    "path": "images/academy/video-stock/audio/sfx-unzipping-backpack.mp3",
+    "hash": "f6ce5add29524bf6a344f91fe9b49acceb1dbc083cade1cfc9410087bc6f17e9",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-backpack-set-down": {
+    "path": "images/academy/video-stock/audio/sfx-backpack-set-down.mp3",
+    "hash": "c6e635d0a3a6e7fa08f9bed1824dee45a60a9d70a6394e16213f628a9ce024db",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-locker-closing": {
+    "path": "images/academy/video-stock/audio/sfx-locker-closing.mp3",
+    "hash": "6bbfad085c6a9428633794e8bd518ec43e974c09fdd6362053017408e181a04e",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-door-hinge-movement": {
+    "path": "images/academy/video-stock/audio/sfx-door-hinge-movement.mp3",
+    "hash": "9be7d0dc8b91c894242e8438c8ddce9051b903cd3ffcc365031bd280d80ca160",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-door-knock-three-times": {
+    "path": "images/academy/video-stock/audio/sfx-door-knock-three-times.mp3",
+    "hash": "aed3456d443c2bc95f699bbb452656b93e65fd3fa3cf1fb19f7b6fb6de899f56",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-footsteps-on-classroom-floor": {
+    "path": "images/academy/video-stock/audio/sfx-footsteps-on-classroom-floor.mp3",
+    "hash": "3c3a1c4d1de3b4c32be8d6f03ff6dd4663b921ac9108692a04d816c860757f06",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-footsteps-on-wooden-floor": {
+    "path": "images/academy/video-stock/audio/sfx-footsteps-on-wooden-floor.mp3",
+    "hash": "7371737953aa69d37b23c1fe1be44545060ab4befc397f393835de4cf0684cc2",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-footsteps-on-tile": {
+    "path": "images/academy/video-stock/audio/sfx-footsteps-on-tile.mp3",
+    "hash": "cc0a03e6fc53c9784fec45e6d000ead8477f2699c4ecc7fa920ebe23e811fade",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-footsteps-on-carpet": {
+    "path": "images/academy/video-stock/audio/sfx-footsteps-on-carpet.mp3",
+    "hash": "ad7df6655036147fd8a0da12cebd2d9b7dfacaeaed9f3ed61e62d541d13b72a8",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-chair-sliding": {
+    "path": "images/academy/video-stock/audio/sfx-chair-sliding.mp3",
+    "hash": "13ce9e5edce096306d1058556230763a5d5ecf344027be3f9f7b84fdc769d461",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-two-hand-claps": {
+    "path": "images/academy/video-stock/audio/sfx-two-hand-claps.mp3",
+    "hash": "edb4a675c0ec9d87e661be739b06b293f8073980a31f19c659372ddc1a0dc363",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-ceramic-cup-set-down": {
+    "path": "images/academy/video-stock/audio/sfx-ceramic-cup-set-down.mp3",
+    "hash": "17c079ab136296c79a1f812cf0d824847e959ca510b5d9eb4f599b7f1df9ca84",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-pouring-water-into-cup": {
+    "path": "images/academy/video-stock/audio/sfx-pouring-water-into-cup.mp3",
+    "hash": "a7145798c9cf94cd9add4afd3f6a085c208383c3450b48467b80be76041310f4",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-kitchen-whisk-movement": {
+    "path": "images/academy/video-stock/audio/sfx-kitchen-whisk-movement.mp3",
+    "hash": "0c846cebde9c282bf6148a16368f972bdd0d35d0ab729a2231a2f97116a941ac",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-mixing-bowl-stirring": {
+    "path": "images/academy/video-stock/audio/sfx-mixing-bowl-stirring.mp3",
+    "hash": "eb78fd954fff4a002957479a11011ed63cf62b2228c3731d6e3c4fffdde934ff",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-basketball-bounce-single": {
+    "path": "images/academy/video-stock/audio/sfx-basketball-bounce-single.mp3",
+    "hash": "06ab55e93e4ca74c5e9e8f3189bcddb2b75b6a5bade5c3f1be823ce7e7123c22",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-basketball-steady-dribble": {
+    "path": "images/academy/video-stock/audio/sfx-basketball-steady-dribble.mp3",
+    "hash": "0365ec31270001cf50a2d7b6319990b1e3b9ff2e0eec852ba5eec068f8c0220c",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-basketball-rapid-dribble": {
+    "path": "images/academy/video-stock/audio/sfx-basketball-rapid-dribble.mp3",
+    "hash": "b82ab719b22827bcf3c6430c1b1979dd7c337a3f5627293eff7e216d9b58668a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-basketball-rim-impact": {
+    "path": "images/academy/video-stock/audio/sfx-basketball-rim-impact.mp3",
+    "hash": "752c4d3dad7b218cdeb9919b189feec78127485d8d9d574b083b8d6a8e5dbffa",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-tennis-racket-strike": {
+    "path": "images/academy/video-stock/audio/sfx-tennis-racket-strike.mp3",
+    "hash": "199faf9f67d357c8cb5b6a6a130665e3badc586e8b065e1c1118962c9d0b19cc",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-tennis-rally-bounces": {
+    "path": "images/academy/video-stock/audio/sfx-tennis-rally-bounces.mp3",
+    "hash": "d99cc60a9d7f8e7d4a3cbc1dd8900d3d2fb44f6019a5dae1933e0e7571da5ed2",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-soccer-ball-kick": {
+    "path": "images/academy/video-stock/audio/sfx-soccer-ball-kick.mp3",
+    "hash": "5f9c595c1941e72bc5fbe0f58a9f79f1b759720e8577f88557a89acf946cccaf",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-soccer-ball-rolling": {
+    "path": "images/academy/video-stock/audio/sfx-soccer-ball-rolling.mp3",
+    "hash": "e6f2ca6f7834e606ddd51491d4e5d1d30fcffc60002d7eefecfe384ecfe7b92a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-soccer-ball-against-net": {
+    "path": "images/academy/video-stock/audio/sfx-soccer-ball-against-net.mp3",
+    "hash": "e406fc310d956ea2d775105d05c77ed06ac12176cd3eb2044bdd452cf2876077",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-baseball-bat-crack": {
+    "path": "images/academy/video-stock/audio/sfx-baseball-bat-crack.mp3",
+    "hash": "e7e333823b4d5552e044df7bc2dff41090d98e915e8183facc1a543ec9ecb954",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-volleyball-rally": {
+    "path": "images/academy/video-stock/audio/sfx-volleyball-rally.mp3",
+    "hash": "485ec181856954379d1dcb2b37c4fe2e3971312e243c1661bf1ea8668c31fffb",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-golf-club-swing-whoosh": {
+    "path": "images/academy/video-stock/audio/sfx-golf-club-swing-whoosh.mp3",
+    "hash": "421409b9dcc999181d8474e1515213fe42365574fbd07109118e8e0a178e5a9e",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-double-whistle-signal": {
+    "path": "images/academy/video-stock/audio/sfx-double-whistle-signal.mp3",
+    "hash": "14f35305f0c1c9893d0d5806c4832184eb8a9d2d20663a0355de8400354ccc75",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-crowd-like-cheer-swell": {
+    "path": "images/academy/video-stock/audio/sfx-crowd-like-cheer-swell.mp3",
+    "hash": "633fc31e3bd7dd32a6383c5523fd2fa1042cb45986a52a43070511a1a4d90392",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-soft-cinematic-whoosh": {
+    "path": "images/academy/video-stock/audio/sfx-soft-cinematic-whoosh.mp3",
+    "hash": "92f05aa15edcf6afc4f3a24f74a1566a509656798897607dd17860eb6b607b0a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-deep-bass-movement": {
+    "path": "images/academy/video-stock/audio/sfx-deep-bass-movement.mp3",
+    "hash": "a58ff24afd9e4e7f9800a866f520d02c0b643f2f76344d24c9662598db56f6c0",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-long-scene-transition": {
+    "path": "images/academy/video-stock/audio/sfx-long-scene-transition.mp3",
+    "hash": "1a1572b23c09c2757ab72841096f338b1c1b7504f3b48bd38587788e25dfcc18",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-glass-sparkle-accent": {
+    "path": "images/academy/video-stock/audio/sfx-glass-sparkle-accent.mp3",
+    "hash": "ee6f01401ed459bef7367fe081bd5a1d85e018965ddf254859c7cad4186cff8a",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-soft-documentary-accent": {
+    "path": "images/academy/video-stock/audio/sfx-soft-documentary-accent.mp3",
+    "hash": "491187e306c67c521a25d521951d8e8e12cab7b3371b20cd8f17a0112031a855",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-cinematic-low-impact": {
+    "path": "images/academy/video-stock/audio/sfx-cinematic-low-impact.mp3",
+    "hash": "1f1ab20bccc721354cf1283fb6154143bf1472c51cb00560d8adb94494b4ef76",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-air-pressure-swell": {
+    "path": "images/academy/video-stock/audio/sfx-air-pressure-swell.mp3",
+    "hash": "79999cde9e9af9f24321318dd0e552b35e9923687ab48f311de9d6c3c514d711",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-descending-transition-sweep": {
+    "path": "images/academy/video-stock/audio/sfx-descending-transition-sweep.mp3",
+    "hash": "36980cd3114d59c203e5e817c0e448ffafbe07f4f6216846ca6ed397ece97e6d",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-digital-glitch-transition": {
+    "path": "images/academy/video-stock/audio/sfx-digital-glitch-transition.mp3",
+    "hash": "aa2f329d4de84147398a0b0700fb52a826f1ab511b8422c318433204cf2767e7",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-suspense-pulse": {
+    "path": "images/academy/video-stock/audio/sfx-suspense-pulse.mp3",
+    "hash": "85b76525f54797c4bd5f3be6a3ef0dfe0bf1bc4f2c3f9056404d78c54642ce8f",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-clock-tick-transition": {
+    "path": "images/academy/video-stock/audio/sfx-clock-tick-transition.mp3",
+    "hash": "da9d9b322b5ee038ca224680d9c55ef004e6017a94b0b8a9effa2aaaf8ba3653",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-film-like-shutter-clicks": {
+    "path": "images/academy/video-stock/audio/sfx-film-like-shutter-clicks.mp3",
+    "hash": "20cc6ef837df3f8d5cd80f5c242653b0b05b76f359ed1adf2aed425f7b84491e",
+    "mime": "audio/mpeg"
+  },
+  "stock-sfx-bright-completion-accent": {
+    "path": "images/academy/video-stock/audio/sfx-bright-completion-accent.mp3",
+    "hash": "3fbac961c0e667cff35922e5a30b6f725af3f32b71f470e137661dc71520981c",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-beyond-the-horizon": {
+    "path": "images/academy/video-stock/audio/music-beyond-the-horizon.mp3",
+    "hash": "abcfb04b072365b99dbc536ecdcec926ab27a955c29fda64127a1fdeba76c9c7",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-silent-skyline": {
+    "path": "images/academy/video-stock/audio/music-silent-skyline.mp3",
+    "hash": "8ce49ecd157c1e06eadd679a26e57054b608cba05f802a51ae11759947711523",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-first-footsteps": {
+    "path": "images/academy/video-stock/audio/music-first-footsteps.mp3",
+    "hash": "42c371d904747eeaa8741b1d405cc30c7c01474b546725906307a85a2262d083",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-winds-of-discovery": {
+    "path": "images/academy/video-stock/audio/music-winds-of-discovery.mp3",
+    "hash": "f78714f496bf68ac0d946d22360dfc847e48e4be17fe40d3551646e25516a447",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-rising-earth": {
+    "path": "images/academy/video-stock/audio/music-rising-earth.mp3",
+    "hash": "b980dfd744cab9b5c3f88a60f05e525cf07b5b6d305336b73267a6ac5cb93015",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-wide-open-sky": {
+    "path": "images/academy/video-stock/audio/music-wide-open-sky.mp3",
+    "hash": "e7038f28c8fb17874768f6649b123536dc06687606cedff0686391c66c717d21",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-final-ascent": {
+    "path": "images/academy/video-stock/audio/music-the-final-ascent.mp3",
+    "hash": "0b4de85cd422ed03f4ec09246b2692650e7eefca24b0b1e44974bb1dcdf3234d",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-through-the-canyon": {
+    "path": "images/academy/video-stock/audio/music-through-the-canyon.mp3",
+    "hash": "5e0b94ce72ec56d0bb24746bd428ba2704104e998fa344a79ee6d9a581ecb8db",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-making-progress": {
+    "path": "images/academy/video-stock/audio/music-making-progress.mp3",
+    "hash": "fc3c93389426eaa24ae003c02ae7b3449ec643623b010a924429e828570ab7fb",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-stronger-together": {
+    "path": "images/academy/video-stock/audio/music-stronger-together.mp3",
+    "hash": "3b7f9d8c27a43738640eb23f1ff7256b73ae4cb89f38b392350af9ace3640e36",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-morning-sunshine": {
+    "path": "images/academy/video-stock/audio/music-morning-sunshine.mp3",
+    "hash": "668fe09d213191cb56bdd93f6bd1af051721cf7847c8e9a131bc85d4b88de6ad",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-good-things-ahead": {
+    "path": "images/academy/video-stock/audio/music-good-things-ahead.mp3",
+    "hash": "d88a385c01bc72562d3f71aeeacf1d16fb741a756d07ad51dda41e18169b28d3",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-one-more-try": {
+    "path": "images/academy/video-stock/audio/music-one-more-try.mp3",
+    "hash": "2841d25b835697e95dca185b06ab49545cb74298efe06e67d8c38c5c095ed08a",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-a-little-courage": {
+    "path": "images/academy/video-stock/audio/music-a-little-courage.mp3",
+    "hash": "4ca4e4af9e6e1320c5eb2acf6210776e10b489810660c2354b568152b29b775b",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-turning-the-page": {
+    "path": "images/academy/video-stock/audio/music-turning-the-page.mp3",
+    "hash": "abfeec2011ffe90993d1a39a03c7875cb7cd498bba1d633a7a7fa4cdd837785f",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-forward-together": {
+    "path": "images/academy/video-stock/audio/music-forward-together.mp3",
+    "hash": "4c30f998a5daa0996b659255ab85bcee206b24dd2f01bf1f839c525d37e8c623",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-summer-breeze": {
+    "path": "images/academy/video-stock/audio/music-summer-breeze.mp3",
+    "hash": "3360462b74a569ebc9c92a6084abc83a4d9e547dd406c6090b5e2f0535700a83",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-a-fresh-start": {
+    "path": "images/academy/video-stock/audio/music-a-fresh-start.mp3",
+    "hash": "36052efb5c14f20f3d317e7a6f37ef305aa09d1ef735c03ed00843133b5d6368",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-our-best-day": {
+    "path": "images/academy/video-stock/audio/music-our-best-day.mp3",
+    "hash": "24d90ae5daf348c0e010517746ffb7a91a2b544b8f217e304da632efd036d618",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-celebrate-learning": {
+    "path": "images/academy/video-stock/audio/music-celebrate-learning.mp3",
+    "hash": "8670df750205d2716a8e4eaa837b810c0d69de84cd4a721d072a8d453b05b099",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-open-the-window": {
+    "path": "images/academy/video-stock/audio/music-open-the-window.mp3",
+    "hash": "1a79b37e4b73723dbf7310be46e3777b77f2d3cd0d25edb959d7b27920c2837b",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-clear-blue-morning": {
+    "path": "images/academy/video-stock/audio/music-clear-blue-morning.mp3",
+    "hash": "a866489688e898f25056e9799bd3763bb333fb9190c9dedce85021e7b99f5675",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-hidden-trail": {
+    "path": "images/academy/video-stock/audio/music-the-hidden-trail.mp3",
+    "hash": "1a9c2d115ae17fa818f9b15fad9fa30f07897188f0d93182d12af71952dc9d97",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-forest-expedition": {
+    "path": "images/academy/video-stock/audio/music-forest-expedition.mp3",
+    "hash": "2122f09c094717ce88ee2587cfc4940dab02cf7d7bcb36dde3d97486e43b7daf",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-summit-route": {
+    "path": "images/academy/video-stock/audio/music-the-summit-route.mp3",
+    "hash": "13ce24e2cee3808373222ae092dbf4068b743c82a2362bfe507adce335fffef3",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-road-less-traveled": {
+    "path": "images/academy/video-stock/audio/music-road-less-traveled.mp3",
+    "hash": "284b6493174fd410c434aa96274946f579a3094ee2881d5735615cd85d2445a4",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-into-the-pines": {
+    "path": "images/academy/video-stock/audio/music-into-the-pines.mp3",
+    "hash": "c84376761bb4ae46b2ded06ab35a5a5ecfb20348a573da5c079dc577b2209a56",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-explorers-journal": {
+    "path": "images/academy/video-stock/audio/music-explorers-journal.mp3",
+    "hash": "d68dfc46957728ab52eb901a9a84bf041f3ba89bb4b9fe2051f21a259feac3c6",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-sunlit-rapids": {
+    "path": "images/academy/video-stock/audio/music-sunlit-rapids.mp3",
+    "hash": "6623bc259a9a6112df0903df47206790dc1409357ecd955f79314d6aa738cb39",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-trail-of-discovery": {
+    "path": "images/academy/video-stock/audio/music-trail-of-discovery.mp3",
+    "hash": "729d5fcd128e7a5c1b407c97808e8d74b810b27b41316eeaca3b133ed439ee69",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-mountain-pass": {
+    "path": "images/academy/video-stock/audio/music-the-mountain-pass.mp3",
+    "hash": "174e7ad97ac871c28da7630d1c4ed43aa1ec776b0e9723f4fcadcdfa1d639388",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-canyon-journey": {
+    "path": "images/academy/video-stock/audio/music-canyon-journey.mp3",
+    "hash": "54cc4f154a0ea4aa362a7131513e0e770a10d7bb2ea01fd84650b85d312c1f7f",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-still-waters": {
+    "path": "images/academy/video-stock/audio/music-still-waters.mp3",
+    "hash": "5f02f62870ae8510ec3cd7d7ca59f02e05c0000a684dd6a7a17ece19311b8666",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-quiet-study": {
+    "path": "images/academy/video-stock/audio/music-quiet-study.mp3",
+    "hash": "8a48eb4cdd6fd16974503e48ba37e94538ec10c1fc31ee12de3653d847538f51",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-early-light": {
+    "path": "images/academy/video-stock/audio/music-early-light.mp3",
+    "hash": "7e0c51b1c293bc5d279d8d76ba60da48474b0a70e87212ffb06ac4eab9168c6f",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-soft-horizons": {
+    "path": "images/academy/video-stock/audio/music-soft-horizons.mp3",
+    "hash": "b9a22c323feb6137660cbe3fb5fb9834ff8a627c8728a14fad338ef03a9be2e1",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-peaceful-afternoon": {
+    "path": "images/academy/video-stock/audio/music-peaceful-afternoon.mp3",
+    "hash": "fdbf57d3c0126ee45a099abc3456e386e073a74f4094003e9ce1bd633edb29dd",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-quiet-garden": {
+    "path": "images/academy/video-stock/audio/music-quiet-garden.mp3",
+    "hash": "209c27b1e216624475d673e4e9d4f9b562f70500f2c3540bfc250e5b341ae950",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-moonlit-path": {
+    "path": "images/academy/video-stock/audio/music-moonlit-path.mp3",
+    "hash": "0d1d36336c8b41d4e9f7a4a21d292d1cb53105a7fc25f516c0d5ae62007783b4",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-amber-evening": {
+    "path": "images/academy/video-stock/audio/music-amber-evening.mp3",
+    "hash": "ecbcbb796bd79c44134705a7eb4f0a12ba11afcdb41137b3a2973dbd331c9dae",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-morning-reflection": {
+    "path": "images/academy/video-stock/audio/music-morning-reflection.mp3",
+    "hash": "90fa4bf8240b6d32ba79d45a70bce34a550e27554ffe06e52176d084261b6621",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-a-restful-moment": {
+    "path": "images/academy/video-stock/audio/music-a-restful-moment.mp3",
+    "hash": "8b4225d0dced404a8bc3a3a75ece2d6da579cfb0161c1b684d69e8f936688e3a",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-research-journal": {
+    "path": "images/academy/video-stock/audio/music-research-journal.mp3",
+    "hash": "dddfe12100b4ec2069325bd8b5adaab233c016a2559942ab8a68a40494fb12a8",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-beyond-the-lens": {
+    "path": "images/academy/video-stock/audio/music-beyond-the-lens.mp3",
+    "hash": "61a2d8c496140017e90f02eab4f70d9aa667638f14b75612ad5b2d5f52f69378",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-natural-world": {
+    "path": "images/academy/video-stock/audio/music-the-natural-world.mp3",
+    "hash": "035a85a0abdb5e31955f7d7b6683e9b2776dc76fea64d65086c9a84acf77c356",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-observation-station": {
+    "path": "images/academy/video-stock/audio/music-observation-station.mp3",
+    "hash": "a6ff0874e1bd75ccf0ff5c0347c00657c3355e4bdbcce998f9c169aa31048b12",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-discover-the-details": {
+    "path": "images/academy/video-stock/audio/music-discover-the-details.mp3",
+    "hash": "febae97a99bfa132e2f3688368435599945443674cff2af684b1a5e924b45b47",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-creative-kickoff": {
+    "path": "images/academy/video-stock/audio/music-creative-kickoff.mp3",
+    "hash": "4dbc87da27da627f4ade70616c494174eb006a429dc9c9a033dee9229ef6abeb",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-ready-set-create": {
+    "path": "images/academy/video-stock/audio/music-ready-set-create.mp3",
+    "hash": "40c78250366565d7d05184d4371c3bfb239712ac33b42e57182133d71a472293",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-school-day-groove": {
+    "path": "images/academy/video-stock/audio/music-school-day-groove.mp3",
+    "hash": "18fd3a6c4b805f6f4b818a25646125033aa5540b03293f94a986c3f1c1e74edb",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-next-idea": {
+    "path": "images/academy/video-stock/audio/music-the-next-idea.mp3",
+    "hash": "27ad6de485551e02546571f5c7f5b5366dc4723b7e23b17804b51fa394be2fa7",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-making-it-happen": {
+    "path": "images/academy/video-stock/audio/music-making-it-happen.mp3",
+    "hash": "c0ecd28819012f6ec7271e273042f8785fc7925c829ac64efe421f03eb7b1d5f",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-color-in-motion": {
+    "path": "images/academy/video-stock/audio/music-color-in-motion.mp3",
+    "hash": "3d51b3e15a1f547a945fc92a6ae939c68af98d4e57603ba904a48e095b4ed542",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-first-clue": {
+    "path": "images/academy/video-stock/audio/music-the-first-clue.mp3",
+    "hash": "907a987484628a14c330ba4b6b8a82d4a3a86efa5ccc5f1a592a39b5d5d91c7d",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-behind-the-door": {
+    "path": "images/academy/video-stock/audio/music-behind-the-door.mp3",
+    "hash": "08595c3bbdeab8e059e9bf2f20d199c73b7cab45c092c84ee3ac653f04771f96",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-mystery-of-the-map": {
+    "path": "images/academy/video-stock/audio/music-mystery-of-the-map.mp3",
+    "hash": "d67f58bd3b6ac4741623a61ef014af8fb4595e29a5af06e82cfd14c879798c71",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-follow-the-signal": {
+    "path": "images/academy/video-stock/audio/music-follow-the-signal.mp3",
+    "hash": "1eb26e356044f3ef308cd8ed47085659b70780bfc37490e71a1006c59ead8834",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-shadows-in-the-lab": {
+    "path": "images/academy/video-stock/audio/music-shadows-in-the-lab.mp3",
+    "hash": "f3248077041462cdd58273ecdfd35fe6120745a5e95369fc13c4157cff40e104",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-quiet-question": {
+    "path": "images/academy/video-stock/audio/music-the-quiet-question.mp3",
+    "hash": "a45e26e578790006330000f6e62870b7d3e110480492b9714e97d4096878d22e",
+    "mime": "audio/mpeg"
+  },
+  "stock-music-the-missing-piece": {
+    "path": "images/academy/video-stock/audio/music-the-missing-piece.mp3",
+    "hash": "81f06e41dc1c9c68f8ec5651be1aec0d10b0459e51eb5c192e9d371f76413f31",
+    "mime": "audio/mpeg"
+  },
+  "stock-photo-usgs-usgs-seismometer": {
+    "path": "images/academy/video-stock/photos/usgs-usgs-seismometer.jpg",
+    "hash": "6b7e471bafe9ce0f84544bb6459d9b858d6457f620ccffd91aefa384aca6c195",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-new-york-water-science-center-soils-and-water-laboratory-equipment": {
+    "path": "images/academy/video-stock/photos/usgs-new-york-water-science-center-soils-and-water-laboratory-equipment.jpg",
+    "hash": "dd2f08332e81006954e0d258b3abd270f86894ef0bb6ef9722e9d9c3f9d622d4",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-isotope-ratio-mass-spectrometer-geology-geophysics-and-geochemistry-stable-isotope": {
+    "path": "images/academy/video-stock/photos/usgs-isotope-ratio-mass-spectrometer-geology-geophysics-and-geochemistry-stable-isotope.jpg",
+    "hash": "a74a4ad48209509d6a5daf92e6af34408a02d16ef296ad99ed72580a06f6a662",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-woods-hole-coastal-and-marine-science-center-sediment-analysis-lab-coulometer": {
+    "path": "images/academy/video-stock/photos/usgs-woods-hole-coastal-and-marine-science-center-sediment-analysis-lab-coulometer.jpg",
+    "hash": "9925c087eefdc671cda9b44d304fd626450aff96a6b5f16108624e04c69aa134",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-arch-cave-zion-national-park": {
+    "path": "images/academy/video-stock/photos/usgs-arch-cave-zion-national-park.jpg",
+    "hash": "fbd4042c47147e289f09e5f680f856a336d9e8c79fc04f53bf39167b13f1ca1a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-mountain-and-mojave-desert": {
+    "path": "images/academy/video-stock/photos/usgs-mountain-and-mojave-desert.jpg",
+    "hash": "35224818168e8d135c62816e7d7f5b91ee4a8490db6459f2a3f2dc1aa02ed542",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-native-vegetation-craters-moon-national-monument-and-preserve": {
+    "path": "images/academy/video-stock/photos/usgs-native-vegetation-craters-moon-national-monument-and-preserve.jpg",
+    "hash": "19f921a9b6c7acba76343a49da1344878aa91f87605fbaca3a54036f45591b79",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-prickly-pear-cactus-and-junipers": {
+    "path": "images/academy/video-stock/photos/usgs-prickly-pear-cactus-and-junipers.jpg",
+    "hash": "dd35da8d85cd379488fcf13c58cf47db0cde64b9d501812c2fe9aef826c67353",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-a-close-sonoran-desert-native-wildflowersforbs-including-california-poppy-lupines-and": {
+    "path": "images/academy/video-stock/photos/usgs-a-close-sonoran-desert-native-wildflowersforbs-including-california-poppy-lupines-and.jpg",
+    "hash": "2b50bc51a7281da6f52ecace2d984e4183b79c2763d9f7525c910fcb9818abee",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-waterfall": {
+    "path": "images/academy/video-stock/photos/usgs-waterfall.jpg",
+    "hash": "57954bdc8266bb1beb4f34dca060dbd4b6477b8b1edc0c139d7ca4699795faf0",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-waterfall-appalachian-forest": {
+    "path": "images/academy/video-stock/photos/usgs-waterfall-appalachian-forest.jpg",
+    "hash": "290209387c963dc05a84905fee5e044d551c7d7008fee023045c1fd28fd89603",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-a-convective-storm-coastal-plain-alaska": {
+    "path": "images/academy/video-stock/photos/usgs-a-convective-storm-coastal-plain-alaska.jpg",
+    "hash": "28d43245379863b0599e3c3ffc5f9587f246cde8340b4ea7ab8102cb5d690012",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-storm-over-cheney-reservoir": {
+    "path": "images/academy/video-stock/photos/usgs-storm-over-cheney-reservoir.jpg",
+    "hash": "2171cc975a0026c730cb04c77c828aa53045b07288b1a43d98db50fdde8d97c1",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-quaternary-paleobotany-laboratory-microscope-equipment": {
+    "path": "images/academy/video-stock/photos/usgs-quaternary-paleobotany-laboratory-microscope-equipment.jpg",
+    "hash": "303179187b1c043fa8cbedd2eec74eb8c48111ab039d6585ff9a7c4cd38507e5",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-drone-gamma-ray-spectrometer": {
+    "path": "images/academy/video-stock/photos/usgs-drone-gamma-ray-spectrometer.jpg",
+    "hash": "3fb8f56899e1ee8b83b27ee9e7970b59dd6a6ea89e5ef0a1be7d4a84b4b70855",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-uncrewed-aircraft-systems-fieldwork-site-moab-utah": {
+    "path": "images/academy/video-stock/photos/usgs-uncrewed-aircraft-systems-fieldwork-site-moab-utah.jpg",
+    "hash": "f3d3d06cb3c405e7f4e7104cc61958f45f2313d01be376bad6e1302572feffe7",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-setting-equipment-drone-mapping-flight-near-moab-utah": {
+    "path": "images/academy/video-stock/photos/usgs-setting-equipment-drone-mapping-flight-near-moab-utah.jpg",
+    "hash": "efa34b23740fdfb5433aac5b3af9422f42955194bdcc026469919298996df657",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-usgs-drone-remote-sensing": {
+    "path": "images/academy/video-stock/photos/usgs-usgs-drone-remote-sensing.jpg",
+    "hash": "0327d9f09ec37e2f098415388ea8f07920e4bdb31866a82bf117fed51f83d8d5",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-hyperspectral-data-collection-drone-aircraft": {
+    "path": "images/academy/video-stock/photos/usgs-hyperspectral-data-collection-drone-aircraft.jpg",
+    "hash": "0ced1e3465ec8079994d573f6fda03eba9907e5b43c3964523c3dbd715823dbd",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-denver-display-0": {
+    "path": "images/academy/video-stock/photos/usgs-denver-display-0.jpg",
+    "hash": "52d1b7d46d5322676363bbe78dffde41ece6d9cff148a10b444a782a45c2a234",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-testing-drone-technology": {
+    "path": "images/academy/video-stock/photos/usgs-testing-drone-technology.jpg",
+    "hash": "8fef59abf6ec4fafeba741d654d94e632135f7014ee5eb0b935e8c47cb98eea8",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-157936278": {
+    "path": "images/academy/video-stock/photos/commons-157936278.jpg",
+    "hash": "f7fe2aac8f6c4a7bd1b6919db889ce2fc8e41b6a862be9668b59b743f580f5f7",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-151882488": {
+    "path": "images/academy/video-stock/photos/commons-151882488.jpg",
+    "hash": "09f69c108783469e2ec204f3ae5886b1e5f73482c7d6d4928bc40885efce042b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-110269695": {
+    "path": "images/academy/video-stock/photos/commons-110269695.jpg",
+    "hash": "ae4185cdf53e641703d7fd8e2da9c0be98121eeb1891693f6ae356e07fe88a34",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-57992405": {
+    "path": "images/academy/video-stock/photos/commons-57992405.jpg",
+    "hash": "ab3c7accf8590bb713815625a1313c690397d6ce5ff226540f92e7e3a0c1cca3",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-50771163": {
+    "path": "images/academy/video-stock/photos/commons-50771163.jpg",
+    "hash": "fa5409c461c4a211200ba9ead7d58b08a2d424bed49d6cd5fbef6330b1ea57b3",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-79022493": {
+    "path": "images/academy/video-stock/photos/commons-79022493.jpg",
+    "hash": "dcaf633f5072f4635a094254cec6ee72e91f4d5ef8fb88384c9a9a27afd91139",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-102436886": {
+    "path": "images/academy/video-stock/photos/commons-102436886.jpg",
+    "hash": "679e8ead1b9c767da200934941be4e9abaccb42440a77763fb7eabe5ed7f0f2d",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-35735812": {
+    "path": "images/academy/video-stock/photos/commons-35735812.jpg",
+    "hash": "7cde57e52a6312d760853e0be04d5e8a0050463c63f36d107671d6d7510668e7",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-166370116": {
+    "path": "images/academy/video-stock/photos/commons-166370116.jpg",
+    "hash": "8e02da52231901d6d52b2f74578bb61f3d70334fdf5e6cae398e7f782277da7e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-196910235": {
+    "path": "images/academy/video-stock/photos/commons-196910235.jpg",
+    "hash": "36c5585696bb99e10ed7b07cd8f47dcf4b8c4c5602c3615389c816b8d8995065",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-58496983": {
+    "path": "images/academy/video-stock/photos/commons-58496983.jpg",
+    "hash": "5f04c43ac94783d5cb2099a886ede330c3f3465ad7c7b96a3faf1179cc8523b2",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-104898941": {
+    "path": "images/academy/video-stock/photos/commons-104898941.jpg",
+    "hash": "8f169180e8fec418517e469eee5fd53eb209c6a4346adcaed92a226a03db3ca1",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-49624633": {
+    "path": "images/academy/video-stock/photos/commons-49624633.jpg",
+    "hash": "f104fb606e45bbc45f5259ea8cd2f2ba206d220dd2d824dc9547382aee236d84",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-112651171": {
+    "path": "images/academy/video-stock/photos/commons-112651171.jpg",
+    "hash": "e87752e2336ea7d1b7cd56fa57e5e184789d13d14246146abc3b6189b56e70f9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-107029094": {
+    "path": "images/academy/video-stock/photos/commons-107029094.jpg",
+    "hash": "11e385a2247c4538c8cb4dde2b75d5a3276eaef1ac1ef323baf66b9ecb81cf10",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-37504425": {
+    "path": "images/academy/video-stock/photos/commons-37504425.jpg",
+    "hash": "b5fdd491a0ca2eefdadd10443ad224b4e0a2f76f81ee3141f44f417f240a594d",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-as08-12-2193": {
+    "path": "images/academy/video-stock/photos/nasa-as08-12-2193.jpg",
+    "hash": "efbacafbce8692d0848c5659c3c5458fe27d29c640e190b25efb716befcb45da",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia26489": {
+    "path": "images/academy/video-stock/photos/nasa-pia26489.jpg",
+    "hash": "16cb5e446fe6da0f2bcf29b78778a8d0d479cfd3331a48e158ec703d22340a2e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia12639": {
+    "path": "images/academy/video-stock/photos/nasa-pia12639.jpg",
+    "hash": "c557ed17df43968ada1620bc0028827441fa0cfb0c2aaa9142499afdce031bdf",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia11640": {
+    "path": "images/academy/video-stock/photos/nasa-pia11640.jpg",
+    "hash": "dd1c87c78294a365d830417c09af9405ac5844c37e5e7774ece7b62d8b72fb96",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia11657": {
+    "path": "images/academy/video-stock/photos/nasa-pia11657.jpg",
+    "hash": "123625e3188397bc596223cbf862fc20cc21f7298ec8721c3c9fa44517fead14",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia17162": {
+    "path": "images/academy/video-stock/photos/nasa-pia17162.jpg",
+    "hash": "1f87cdd3712dcfe9ebdf8427a44eeebbd7b88a01c32bb5a1742a26f7fc5cc39b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia12590": {
+    "path": "images/academy/video-stock/photos/nasa-pia12590.jpg",
+    "hash": "a5aff7e9ac16de6cb705916af48e98594ec2bc045e61c6d6fb1ad7b0e1928298",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia12641": {
+    "path": "images/academy/video-stock/photos/nasa-pia12641.jpg",
+    "hash": "1eae748411f0719a9c682b0dbb7a34bab1947502a67332e32ed3b0a78a156af6",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia12737": {
+    "path": "images/academy/video-stock/photos/nasa-pia12737.jpg",
+    "hash": "b5e01f62977d86f15eeb03fa83c1e952facd61b7acdeb1a392e721173716200b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia14608": {
+    "path": "images/academy/video-stock/photos/nasa-pia14608.jpg",
+    "hash": "2b6d5e23619ffe604e4d781968a74a125b974fb714ac5c7423ffe117ed64d4b2",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia08712": {
+    "path": "images/academy/video-stock/photos/nasa-pia08712.jpg",
+    "hash": "ca66756fdced26ce6efa58edb5eb63abe4fd92de640dbab5fdde9564d44bfe57",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia02157": {
+    "path": "images/academy/video-stock/photos/nasa-pia02157.jpg",
+    "hash": "c7c9507835f69b944a06fcde3e5e51a112356df56ad6e69c5948815a0b3dfb50",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia20852": {
+    "path": "images/academy/video-stock/photos/nasa-pia20852.jpg",
+    "hash": "ab06a7ed431cb4a48531d17f52bbcf19777c970fe0aab877f2fba4e1c21a131a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss045e013851": {
+    "path": "images/academy/video-stock/photos/nasa-iss045e013851.jpg",
+    "hash": "54e75a38c3af52aed52df0c4df9283dcdb6f5a11c7c1420257b5f97ce595ec44",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss071e456772": {
+    "path": "images/academy/video-stock/photos/nasa-iss071e456772.jpg",
+    "hash": "6cdcd680b50f019255bc17186afef8d0be78bbb6182a2d77ff2c10b92f938242",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss071e439624": {
+    "path": "images/academy/video-stock/photos/nasa-iss071e439624.jpg",
+    "hash": "6e2fa7ad60310f28ad91cf4035664f7752ef4e411dd985a46904468a48f1682d",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia17914": {
+    "path": "images/academy/video-stock/photos/nasa-pia17914.jpg",
+    "hash": "877a4f78d228d1672786499a76b549066c380a571c62f10e63cbedf6566ef7b0",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia11237": {
+    "path": "images/academy/video-stock/photos/nasa-pia11237.jpg",
+    "hash": "4c161b8e44b2a2752aa4f6dfd7f56cdebf77864278dab1b07b830de522faeb51",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia21592": {
+    "path": "images/academy/video-stock/photos/nasa-pia21592.jpg",
+    "hash": "b3fcb06b534afd087a267058acf8317ab20127e06a7232dff49a4321d6a4e426",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia22645": {
+    "path": "images/academy/video-stock/photos/nasa-pia22645.jpg",
+    "hash": "8e32fd2a1257985a866a2e334cc81574de9b43bf9f66cb37b7728ecf742c55b1",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia21461": {
+    "path": "images/academy/video-stock/photos/nasa-pia21461.jpg",
+    "hash": "1470382844196d5d163d23844f57fcefddaf989e9c4617b97c5c74a59965cdc3",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia21028": {
+    "path": "images/academy/video-stock/photos/nasa-pia21028.jpg",
+    "hash": "c698cdda7923ae232a3bb81f8e79e301e680479c7a2618cc589c1161ea891865",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia22723": {
+    "path": "images/academy/video-stock/photos/nasa-pia22723.jpg",
+    "hash": "f94ee353a0eefe2b5046373f80abbefecce59285eb22873066a75ca5bdb3aa9e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia21958": {
+    "path": "images/academy/video-stock/photos/nasa-pia21958.jpg",
+    "hash": "bdd6e274c8d914d9f5681f2f45414f8dde18f52d74ad84e80cb8659628dcc9b7",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss044e011632": {
+    "path": "images/academy/video-stock/photos/nasa-iss044e011632.jpg",
+    "hash": "f1662b3fb083c605e344a454d80c161746abe2f22f8bfa217a82d9882613db1f",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss038e013587": {
+    "path": "images/academy/video-stock/photos/nasa-iss038e013587.jpg",
+    "hash": "aea6a076e57c67efcb2cbac31f83e1df51c4a8db36dfd892d4e05417c0854734",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss028e016227": {
+    "path": "images/academy/video-stock/photos/nasa-iss028e016227.jpg",
+    "hash": "963f9e453e4230b604c28d43de831d966e21c9c44994868bed6470b2ec5cae94",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss073e0118086": {
+    "path": "images/academy/video-stock/photos/nasa-iss073e0118086.jpg",
+    "hash": "6850e1c9898a01554ed831c59a101f1a50281ceae29b7aba9560c156d1b62699",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss073e0134904": {
+    "path": "images/academy/video-stock/photos/nasa-iss073e0134904.jpg",
+    "hash": "8244ef450e025eebaed64dc6fffd406c6f8403b9079b2e0d569a13910ad7f471",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia23916": {
+    "path": "images/academy/video-stock/photos/nasa-pia23916.jpg",
+    "hash": "c448db4cc17b546949928ea60174cda98bcd7ca6b8b2a7627b5cfc3eedf57560",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-a-25998": {
+    "path": "images/academy/video-stock/photos/nasa-a-25998.jpg",
+    "hash": "9dfa8416756414ea1833c745860b8b1d863097bacbd62a580ad50d9d99145cdb",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-arc-1942-aal-1813": {
+    "path": "images/academy/video-stock/photos/nasa-arc-1942-aal-1813.jpg",
+    "hash": "1f140e7bdf5608b04c8384fe4f16d092eec6a83ceeb33e07406e6bacb1262c82",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-gsfc_20171208_archive_e001493": {
+    "path": "images/academy/video-stock/photos/nasa-gsfc_20171208_archive_e001493.jpg",
+    "hash": "02195e83cea75f7c020aa9f3a3c17a48d6df3794dadbb93d39f4f9c6a16eb6ff",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-gsfc_20171208_archive_e000881": {
+    "path": "images/academy/video-stock/photos/nasa-gsfc_20171208_archive_e000881.jpg",
+    "hash": "95a8391ad272dff39547d7f9399ba2d5a888a2225e30732ee744c2defbdbe5ae",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-gsfc_20171208_archive_e000522": {
+    "path": "images/academy/video-stock/photos/nasa-gsfc_20171208_archive_e000522.jpg",
+    "hash": "2b7952eedf640d087466853c00490fc1d8d34962859a4f72098a14797d2dcbcf",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-gsfc_20171208_archive_e000590": {
+    "path": "images/academy/video-stock/photos/nasa-gsfc_20171208_archive_e000590.jpg",
+    "hash": "7af274ad5999a55e4fa6a232a632cc95b1cd6a057c7063b41fcbd556f6fe234b",
+    "mime": "image/jpeg"
+  },
+  "stock-video-jsc-middle-east-australia": {
+    "path": "images/academy/video-stock/videos/jsc-middle-east-australia.mp4",
+    "hash": "62ba1b1d08a78785faf3a7c93f4930882955da4a5c0053c2d5bcc08aeb9a1eca",
+    "mime": "video/mp4"
+  },
+  "stock-video-jsc-cupola-earth": {
+    "path": "images/academy/video-stock/videos/jsc-cupola-earth.mp4",
+    "hash": "8f0a70e0dc7fdbe6db0dbed0fde3fbad1d25d7c84ffcba1d0ba9a7980c00dd75",
+    "mime": "video/mp4"
+  },
+  "stock-video-jsc-sun-from-iss": {
+    "path": "images/academy/video-stock/videos/jsc-sun-from-iss.mp4",
+    "hash": "2145024e47f0f11e4f36edd30b924a5800d77d3ab6b01e0b6f105d9471bc1404",
+    "mime": "video/mp4"
+  },
+  "stock-video-jsc-nile-night": {
+    "path": "images/academy/video-stock/videos/jsc-nile-night.mp4",
+    "hash": "8a3dd68b49c7d2193c9cafd9c61fc0ca28cc3c1f9239d170bec722d5b5a6a8af",
+    "mime": "video/mp4"
+  },
+  "stock-video-jsc-europe-sudan": {
+    "path": "images/academy/video-stock/videos/jsc-europe-sudan.mp4",
+    "hash": "65de381ae853c2818e0c9e0ac88eb17428d86911ae71fb0e1c77cd41e06bf9e4",
+    "mime": "video/mp4"
+  },
+  "stock-photo-bg-notebook": {
+    "path": "images/academy/video-stock/photos/notebook.jpg",
+    "hash": "8e2ff4f1002169f65cf9a11f4b68468730029a70519cf9144859a8847354b96c",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-bg-kraft-paper": {
+    "path": "images/academy/video-stock/photos/kraft-paper.jpg",
+    "hash": "3bc0885398dcc1a0a3061aaf11d24b115b6f4d00efd779c6ca80a7feba5975bc",
+    "mime": "image/jpeg"
+  },
+  "stock-video-dvids-track-11": {
+    "path": "images/academy/video-stock/videos/dvids-track-11.mp4",
+    "hash": "f72ac5dcdd13bb901fe6a6ba5c0c3d6d6f604beed1511db0afdc9b218c9939f4",
+    "mime": "video/mp4"
+  },
+  "stock-photo-commons-broad-162961137": {
+    "path": "images/academy/video-stock/photos/commons-broad-162961137.jpg",
+    "hash": "4611442fc3d3be641e9afcc14da6ce6188eebb9ea7d82a7f60228933439e0a6d",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-broad-108269136": {
+    "path": "images/academy/video-stock/photos/commons-broad-108269136.jpg",
+    "hash": "2addad6bced6a78911b10ed2e1dd8fec6d289cf0ae62f15d0bfcf825f5e3b027",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-broad-85063306": {
+    "path": "images/academy/video-stock/photos/commons-broad-85063306.jpg",
+    "hash": "d7257f1be3fb79e37106aa56bbf224bea652f37b07bcc3c51a0c00ca71729375",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-broad-28065984": {
+    "path": "images/academy/video-stock/photos/commons-broad-28065984.jpg",
+    "hash": "b5414395fa223e69556c5802a4ff1c60dc7d8661bfa986f2d2dc6011774b7114",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-broad-93530388": {
+    "path": "images/academy/video-stock/photos/commons-broad-93530388.jpg",
+    "hash": "3c70c33d880995b9525bd8f742bf041c246921a9be2979f33e5290f760af3b6c",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-broad-175937776": {
+    "path": "images/academy/video-stock/photos/commons-broad-175937776.jpg",
+    "hash": "dd9006c041c7333b2207d33160b2d9e0b82fda6cae808da72c0e53176007c92e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-broad-119451104": {
+    "path": "images/academy/video-stock/photos/commons-broad-119451104.jpg",
+    "hash": "565c97d3069fc0c04d3d54a41521b945e1742db0af0be9b20e9054b2aeb7c63b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-broad-164330084": {
+    "path": "images/academy/video-stock/photos/commons-broad-164330084.jpg",
+    "hash": "94bf39064fd054cf30ca65243a73d480393aedbc7a65ae5908689b88acf3718b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-broad-194910845": {
+    "path": "images/academy/video-stock/photos/commons-broad-194910845.jpg",
+    "hash": "58a0f2f629c178d0e633700c9410a8931d76611ebbecba18dff87b810a1ade8c",
+    "mime": "image/jpeg"
+  },
+  "stock-video-grca-north-rim-bison-in-meadow-b-roll-video-1": {
+    "path": "images/academy/video-stock/videos/grca-north-rim-bison-in-meadow-b-roll-video-1.mp4",
+    "hash": "0c2c5a32daee76ebfb3e99a9f5be8e8225a9dc3043c56d50ca25d4f771dd0e9c",
+    "mime": "video/mp4"
+  },
+  "stock-video-grca-north-rim-bison-in-meadow-b-roll-video-2": {
+    "path": "images/academy/video-stock/videos/grca-north-rim-bison-in-meadow-b-roll-video-2.mp4",
+    "hash": "1820c4f165d66eee9d43df7b45325103519410e2196e28b5a6ed15c84bad1698",
+    "mime": "video/mp4"
+  },
+  "stock-video-grca-north-rim-bison-in-meadow-b-roll-video-3": {
+    "path": "images/academy/video-stock/videos/grca-north-rim-bison-in-meadow-b-roll-video-3.mp4",
+    "hash": "65720b45db3b8b8db79641d29c5ff6fd8ad79f6769800fc3c8f71b23410d7b4b",
+    "mime": "video/mp4"
+  },
+  "stock-video-grca-north-rim-bison-in-meadow-b-roll-video-4": {
+    "path": "images/academy/video-stock/videos/grca-north-rim-bison-in-meadow-b-roll-video-4.mp4",
+    "hash": "2007d21d2b6ae7f9ad37089e509b59894d33ca1c621119bb3a09fa8194db8970",
+    "mime": "video/mp4"
+  },
+  "stock-video-cuyahoga-1-5": {
+    "path": "images/academy/video-stock/videos/cuyahoga-1-5.mp4",
+    "hash": "7aa38de63200ee688f656f0163043a65a592779334decd947423238ef2eab953",
+    "mime": "video/mp4"
+  },
+  "stock-video-cuyahoga-2-4": {
+    "path": "images/academy/video-stock/videos/cuyahoga-2-4.mp4",
+    "hash": "f8337ebc68c8cfaefaf4d0c5c1abb69b77283be2759d4326a5eda0881f484f35",
+    "mime": "video/mp4"
+  },
+  "stock-video-cuyahoga-3-3": {
+    "path": "images/academy/video-stock/videos/cuyahoga-3-3.mp4",
+    "hash": "0018f93dd71d1c46e37e376b4b789816644cf6e8b2e7e0a78e145c472264dfaf",
+    "mime": "video/mp4"
+  },
+  "stock-video-cuyahoga-5-2": {
+    "path": "images/academy/video-stock/videos/cuyahoga-5-2.mp4",
+    "hash": "8f559ecaee7a30e11a5a1f19cb7de0c3257ef6d4d36b329d5c96fbe7ce0bcde1",
+    "mime": "video/mp4"
+  },
+  "stock-video-cuyahoga-5-3": {
+    "path": "images/academy/video-stock/videos/cuyahoga-5-3.mp4",
+    "hash": "cc4bd3f27060ff170d20b47fd40709b87438c1eceba43ce7a163e7512d7d266c",
+    "mime": "video/mp4"
+  },
+  "stock-video-cuyahoga-5-4": {
+    "path": "images/academy/video-stock/videos/cuyahoga-5-4.mp4",
+    "hash": "19e2b6ad814dc240ffd432dc1079f2328f82c74ee99d0672d6ed920e81c1048d",
+    "mime": "video/mp4"
+  },
+  "stock-video-cuyahoga-5-5": {
+    "path": "images/academy/video-stock/videos/cuyahoga-5-5.mp4",
+    "hash": "0fb330d47001bb2f38fdbac3d5c6487c500a891957090994c54c0ee6ce9d36bd",
+    "mime": "video/mp4"
+  },
+  "stock-photo-fws-herd-white-tailed-deer-2": {
+    "path": "images/academy/video-stock/photos/fws-herd-white-tailed-deer-2.jpg",
+    "hash": "fb460b9951731eda1436e912a36af6ebbd8af3864e9984e4b72bc7861465cf5f",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-white-tailed-deer-3": {
+    "path": "images/academy/video-stock/photos/fws-white-tailed-deer-3.jpg",
+    "hash": "a336be3ce0ba8548621b1a4332a262021811ac071a8838baef98d7ee6b4cb8e8",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-killdeer-1": {
+    "path": "images/academy/video-stock/photos/fws-killdeer-1.jpg",
+    "hash": "042d809e6fd8eb5d8de33eecb5086033e28993b46b7bb653a1d77152f0379aca",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-american-alligator-laying-swamp-water": {
+    "path": "images/academy/video-stock/photos/fws-american-alligator-laying-swamp-water.jpg",
+    "hash": "2291e916dde10ddacac5dd86b4986e2caeea2fc79a125996f10459236705ced5",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-bald-eagle": {
+    "path": "images/academy/video-stock/photos/fws-bald-eagle.jpg",
+    "hash": "0896bff087ea53e869be6dee927538abe7efaba90f16c58cb7965812b60de6a9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-bald-eagle-28": {
+    "path": "images/academy/video-stock/photos/fws-bald-eagle-28.jpg",
+    "hash": "2018fe3a232865bbefac3361824035b7acd3ab05e93b08f2c586347731442449",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-bald-eagle-13": {
+    "path": "images/academy/video-stock/photos/fws-bald-eagle-13.jpg",
+    "hash": "95f9af7b3a2b46ef6fe42df53de17f050ac431402b7b57a5e9105118e2102c9a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-great-horned-owl-0": {
+    "path": "images/academy/video-stock/photos/fws-great-horned-owl-0.jpg",
+    "hash": "b269f3250076a07252ab80fa3434da29ecb7145c9515de295cf38b4ec6985f90",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-great-horned-owlets": {
+    "path": "images/academy/video-stock/photos/fws-great-horned-owlets.jpg",
+    "hash": "ebf1b2fa8e410f7c9de30df59c37a750706b5075e4da4b7a09adb9b9b8a80604",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-great-horned-owl-16": {
+    "path": "images/academy/video-stock/photos/fws-great-horned-owl-16.jpg",
+    "hash": "bd90a50d3feaedfbfcbfe22c603f5bdd01510f9347ae65ffd49850b5bc68a506",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-great-horned-owl-5": {
+    "path": "images/academy/video-stock/photos/fws-great-horned-owl-5.jpg",
+    "hash": "d09518a1737f412b8ce939a3bdfe33f44b6c9ca906a26ce6a772a3f28df9c317",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-red-fox-10": {
+    "path": "images/academy/video-stock/photos/fws-red-fox-10.jpg",
+    "hash": "b913b66f3ae49e4fb2c89e312a3d7b50477f676b72141c7005a8c28f49c64144",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-red-fox-yawning": {
+    "path": "images/academy/video-stock/photos/fws-red-fox-yawning.jpg",
+    "hash": "f5ffcfdf9231343ed927cdb3ab06ddf9b3cd27e59cceec939aae99c54743bc61",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-red-fox-20": {
+    "path": "images/academy/video-stock/photos/fws-red-fox-20.jpg",
+    "hash": "8b8a1a2a50ace2bd4504fc6cffa7a67038bbe5eb779b4fd2d1cdee9157cbd5e9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-hungry-red-fox-kit": {
+    "path": "images/academy/video-stock/photos/fws-hungry-red-fox-kit.jpg",
+    "hash": "fba4e863f04f0fe38b3a555fa29e565ad916e9aa242b112daaf9653f57360208",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-red-fox-kits-2": {
+    "path": "images/academy/video-stock/photos/fws-red-fox-kits-2.jpg",
+    "hash": "ea45c7974f0a5436f90b6594eccf1454ec25d6035f92f6d23fa1176fbae4255e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-young-red-fox-digging-burrow": {
+    "path": "images/academy/video-stock/photos/fws-young-red-fox-digging-burrow.jpg",
+    "hash": "cbecf6b4800460d65dcff410881fdf43a79d73153e081b91b18cf963b27e7037",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-sea-turtle": {
+    "path": "images/academy/video-stock/photos/fws-sea-turtle.jpg",
+    "hash": "0b4c7949238ac891305e60b40ea0363b928d0a5920cb50b43540dcc6f83f85af",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-sea-turtle-hatchling": {
+    "path": "images/academy/video-stock/photos/fws-sea-turtle-hatchling.jpg",
+    "hash": "2bf46a4fbf616c2228232426e90a7ddef528d095dae57b7484e2360c6790a78b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-hawksbill-sea-turtle-0": {
+    "path": "images/academy/video-stock/photos/fws-hawksbill-sea-turtle-0.jpg",
+    "hash": "f15b11f69faff526035f9fa62d0f879d8957858d9880b33863882d94853d0c06",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-pacific-chorus-frog": {
+    "path": "images/academy/video-stock/photos/usgs-pacific-chorus-frog.jpg",
+    "hash": "76c52a419c13b9f3427243f992ed157102fc5ebbcac6c7d6ce40345fca59e195",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-a-leopard-frog-wetlands": {
+    "path": "images/academy/video-stock/photos/usgs-a-leopard-frog-wetlands.jpg",
+    "hash": "95e6761c7e65e0421f484955d068af1102f82874fedcbf200735698431b5d43c",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-big-brown-bat": {
+    "path": "images/academy/video-stock/photos/usgs-big-brown-bat.jpg",
+    "hash": "0436aac0478c089757ea41b2c5af83911ae1f3df1a106a323b9cb29ed57602d7",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-great-gray-owl-peace-river-alberta-canada": {
+    "path": "images/academy/video-stock/photos/usgs-great-gray-owl-peace-river-alberta-canada.jpg",
+    "hash": "5465d590f7f85bf200c58429767a3f4b0bab66a86094fc30063347516872a4e5",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-desert-landscape": {
+    "path": "images/academy/video-stock/photos/usgs-desert-landscape.jpg",
+    "hash": "2534463b5a9b9155b425f74451fddaea47f9bb1516450a501969cd49e5476a77",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-arid-landscape": {
+    "path": "images/academy/video-stock/photos/usgs-arid-landscape.jpg",
+    "hash": "d2f569ef718b87188ee6080ed466039bccb0c0818b04a5c6fb71b3c27aea5a34",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-colorado-river-near-canyonlands-national-park": {
+    "path": "images/academy/video-stock/photos/usgs-colorado-river-near-canyonlands-national-park.jpg",
+    "hash": "89317d59c590e53db083e9e370b82760666d6989d6d61d848ac85a2477f8db7a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-mount-st-helens-eruption": {
+    "path": "images/academy/video-stock/photos/usgs-mount-st-helens-eruption.jpg",
+    "hash": "b31f2bc8a6dc5bde85017a9f36586d88aa7e18f5ff862a731e51eb4d284099f8",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-water-sampling-equipment": {
+    "path": "images/academy/video-stock/photos/usgs-water-sampling-equipment.jpg",
+    "hash": "db222d07aa4c62ab25538efbb0df87116af59b22916ecb7635ada647add95f24",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-azwsc-mobile-water-quality-lab-used-sampling": {
+    "path": "images/academy/video-stock/photos/usgs-azwsc-mobile-water-quality-lab-used-sampling.jpg",
+    "hash": "fa17b639fdd861fa47035ab307a6563baee6acff3d367e31ed27a8b33c39d675",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-equipment-groundwater-quality-sampling": {
+    "path": "images/academy/video-stock/photos/usgs-equipment-groundwater-quality-sampling.jpg",
+    "hash": "d28b77e47ce4e40c543fafd403ca0a528cebc38efc7f398f474fed2d16d9b402",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-wildflowers-restored-meadow-detroit": {
+    "path": "images/academy/video-stock/photos/fws-wildflowers-restored-meadow-detroit.jpg",
+    "hash": "7c07e008c2d73f39c5c78a061a3cfdb4f87bb54357aa1ffaa6478a96675fe4f4",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-wetland-scenic-lower-klamath-national-wildlife-refuge": {
+    "path": "images/academy/video-stock/photos/fws-wetland-scenic-lower-klamath-national-wildlife-refuge.jpg",
+    "hash": "ff541c030a730e291ecd10c579c2aa7ca0012256d118b06e4e92b652fa8e90ef",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-purple-camas-william-l-finley-refuge": {
+    "path": "images/academy/video-stock/photos/fws-purple-camas-william-l-finley-refuge.jpg",
+    "hash": "b8483ce7632b278aec589de582b429dbb1a44f67f90891d98474923821245fe8",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-wildflowers-scenic-landscape": {
+    "path": "images/academy/video-stock/photos/fws-wildflowers-scenic-landscape.jpg",
+    "hash": "79d24254ab2e9b604b0d35aec3e3273381827ced37a14b8f32fad3529d699b02",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-kirwin-prairie-flowers": {
+    "path": "images/academy/video-stock/photos/fws-kirwin-prairie-flowers.jpg",
+    "hash": "d333ee4090551ee3942e156fc37fc902e2544a2630dc291b58a81080f99380ae",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-sierra-nevada-high-alpine-meadow": {
+    "path": "images/academy/video-stock/photos/fws-sierra-nevada-high-alpine-meadow.jpg",
+    "hash": "9b998cb6721c2b1a19ed0ee25f939af29dcdd036434beec971651d47444537cf",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-coastal-wetlands-parker-river-refuge": {
+    "path": "images/academy/video-stock/photos/fws-coastal-wetlands-parker-river-refuge.jpg",
+    "hash": "8bb87b097b38dedb6883349851d920c228624c4e53dc5136bbfd6afc1b24ad32",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-culver-pond-and-centennial-mountains": {
+    "path": "images/academy/video-stock/photos/fws-culver-pond-and-centennial-mountains.jpg",
+    "hash": "5ecd602a9edced59123db2bb1a8846064267f03502266cab31ab5c8af5244aa4",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-landscape-view-mountains": {
+    "path": "images/academy/video-stock/photos/fws-landscape-view-mountains.jpg",
+    "hash": "95b96f711fbb3d3ccc91e7d2824a5da9545d7c1023309bedb4a5a7e24212e3d9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-sunrise-mississippi-river": {
+    "path": "images/academy/video-stock/photos/fws-sunrise-mississippi-river.jpg",
+    "hash": "3558470c989ac8efe38ba38bf6b31e600b1e955ab331f699fd3da82273e6f624",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-winter-boardwalk": {
+    "path": "images/academy/video-stock/photos/fws-winter-boardwalk.jpg",
+    "hash": "229fac48f0e587faf3144b2465dfa6717ad41f87d057e4b8d447a582f7568e56",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-marsh-sunrise": {
+    "path": "images/academy/video-stock/photos/fws-marsh-sunrise.jpg",
+    "hash": "c1111ed2e00963861d8d9f7e6c2475be0bfc0a1fb391071ad3c5e1e74d7f56f1",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-sunrise-saint-catherine-creek-national-wildlife-refuge": {
+    "path": "images/academy/video-stock/photos/fws-sunrise-saint-catherine-creek-national-wildlife-refuge.jpg",
+    "hash": "626939f4f8c3a1764432f0408ea6313b2412eb98fe2f5842f92513359c6ae403",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-ice-blackwater-nwrs-wildlife-drive": {
+    "path": "images/academy/video-stock/photos/fws-ice-blackwater-nwrs-wildlife-drive.jpg",
+    "hash": "d77ab43be6a3922d5993df63c2ae5f57602ea2e18b33ed2b7f2d13a05f2cc4b9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-storm-approaching-oregon-coastal-refuges": {
+    "path": "images/academy/video-stock/photos/fws-storm-approaching-oregon-coastal-refuges.jpg",
+    "hash": "b393dd23787ab9e5a5c0de3120108dde46bdc4348f6c4805d54f9692b7307c4e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-fws-snowy-clearing-canaan-valley-nwr": {
+    "path": "images/academy/video-stock/photos/fws-snowy-clearing-canaan-valley-nwr.jpg",
+    "hash": "89300b0e611733cd7f42e74121453e4214130b3daa799d6a6c55da4a827f8511",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-school-128058422": {
+    "path": "images/academy/video-stock/photos/commons-school-128058422.jpg",
+    "hash": "02b6596ce9cb3b1ba93f6a3eec5cd1d92d634a65b452d79f0bccbc93d5d100db",
+    "mime": "image/jpeg"
+  },
+  "stock-video-bakery-dough-folding": {
+    "path": "images/academy/video-stock/videos/bakery-dough-folding.mp4",
+    "hash": "7b499a539ce4b1e2e144f39382c50497f9bc0db54ffcad86e65cc9ecc2e93690",
+    "mime": "video/mp4"
+  },
+  "stock-video-bakery-dough-portion": {
+    "path": "images/academy/video-stock/videos/bakery-dough-portion.mp4",
+    "hash": "774739f39440be9579169b4daf790a2071ffb00b2cfedc5a22f1874fa9dbfd90",
+    "mime": "video/mp4"
+  },
+  "stock-video-bakery-bread-rolls": {
+    "path": "images/academy/video-stock/videos/bakery-bread-rolls.mp4",
+    "hash": "4978c0dbf932ab58edd4fbc8d1a700877e38eaa68e1474acc58b8732ab01d2e8",
+    "mime": "video/mp4"
+  },
+  "stock-video-bakery-pastry-filling": {
+    "path": "images/academy/video-stock/videos/bakery-pastry-filling.mp4",
+    "hash": "a18644fa9a6034d49b1ab3b54f68e48263addb1dd65d49bc5a5af2dd5aed08ec",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-redwood-trees-snag-and-trail-2": {
+    "path": "images/academy/video-stock/videos/redwood-redwood-trees-snag-and-trail-2.mp4",
+    "hash": "a673eaea4504af97d28ebc5d500367d7fb2550fb69658c47d235d7370913db94",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-woody-debris-in-creek-1": {
+    "path": "images/academy/video-stock/videos/redwood-woody-debris-in-creek-1.mp4",
+    "hash": "81a927def4b5e90b28da5e77d6475440178713210ecd743e13ce04eb37258ca2",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-woody-debris-in-creek-2": {
+    "path": "images/academy/video-stock/videos/redwood-woody-debris-in-creek-2.mp4",
+    "hash": "6c732fc98d70439eae6b6d45a25596796a6d6db9cbd39033beed3f81398dcb78",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-redwood-tree-1": {
+    "path": "images/academy/video-stock/videos/redwood-redwood-tree-1.mp4",
+    "hash": "4f8fab30946117bad102c6eb6194a74751807b8f01c7a2b80023f93911c70150",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-creek-to-canopy-1": {
+    "path": "images/academy/video-stock/videos/redwood-creek-to-canopy-1.mp4",
+    "hash": "3ebe847babdf37ffcc1b60dee4637d42c30b0cc865867bb92f27eab233369b53",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-redwood-trunk-1": {
+    "path": "images/academy/video-stock/videos/redwood-redwood-trunk-1.mp4",
+    "hash": "afa3d6f13470e409711e6353ddf9a269e69387fd98bc591ba50de1a9ecf3fbcb",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-prairie-creek-and-redwood-1": {
+    "path": "images/academy/video-stock/videos/redwood-prairie-creek-and-redwood-1.mp4",
+    "hash": "d984c496763b051894020305303665da06cae245072e896e9c4a4fb6152612dc",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-prairie-creek-montage-1": {
+    "path": "images/academy/video-stock/videos/redwood-prairie-creek-montage-1.mp4",
+    "hash": "072313a9bf47ec9cba55fd306e9c9b457fde46f1a3a9fdc928ddbb16f5ec9baa",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-revelation-trail-part-1-1": {
+    "path": "images/academy/video-stock/videos/redwood-revelation-trail-part-1-1.mp4",
+    "hash": "3fac3383c9049ebdb10b27900576f482a0b0d077b5c96955a4932947c2f9dfe1",
+    "mime": "video/mp4"
+  },
+  "stock-video-redwood-revelation-trail-part-2-1": {
+    "path": "images/academy/video-stock/videos/redwood-revelation-trail-part-2-1.mp4",
+    "hash": "392049e98a6f40806ed56942c0436ec78069686d8bf82d31347450a2ee37ad3d",
+    "mime": "video/mp4"
+  },
+  "stock-video-nasa-tech-roman-halves": {
+    "path": "images/academy/video-stock/videos/nasa-tech-roman-halves.mp4",
+    "hash": "ec8bb492abe8e4f811be2f38b72167a4edd245ffc03c1dc998479649efcf3358",
+    "mime": "video/mp4"
+  },
+  "stock-photo-usgs-usgs-equipment": {
+    "path": "images/academy/video-stock/photos/usgs-usgs-equipment.jpg",
+    "hash": "021d92be0e166c5862e8988e800519efc4895b237a10a60e5e99f622da2672ea",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-tools-trade-0": {
+    "path": "images/academy/video-stock/photos/usgs-tools-trade-0.jpg",
+    "hash": "b24815f31fb171884f4b576f4dcec9666dea7143e3086401925a1351eb8e092a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-work-station-fish-species-identification": {
+    "path": "images/academy/video-stock/photos/usgs-work-station-fish-species-identification.jpg",
+    "hash": "d9c61047a967d59188ddca98a5c2314e418c59d8e6b8a3c26cda005826ee5cdc",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-high-resolution-mass-spectrometer-used-chemical-analyses": {
+    "path": "images/academy/video-stock/photos/usgs-high-resolution-mass-spectrometer-used-chemical-analyses.jpg",
+    "hash": "6ddb0733886d210f0f8957d3c5f03b6a04868624eb76b2ad1e70e31c57d3dd8b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-ftir-microscope": {
+    "path": "images/academy/video-stock/photos/usgs-ftir-microscope.jpg",
+    "hash": "aee872ebc9387715fd029907ed2547ed5358632821fec15d3f45693d1faeaad5",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-woods-hole-coastal-and-marine-science-center-sediment-analysis-lab": {
+    "path": "images/academy/video-stock/photos/usgs-woods-hole-coastal-and-marine-science-center-sediment-analysis-lab.jpg",
+    "hash": "e7eb0acf2a8c93d7a3a5c5519998e0af36369dbe9394e309a7c27b41bc06011e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usgs-collecting-usgs-imaging-spectrometer-data-yellowstone-national-park": {
+    "path": "images/academy/video-stock/photos/usgs-collecting-usgs-imaging-spectrometer-data-yellowstone-national-park.jpg",
+    "hash": "4d70a09cc01e4486e0f11a9db910fd7be93e876e293ebef0567da891898c8029",
+    "mime": "image/jpeg"
+  },
+  "stock-video-death-valley-mosaic-canyon-1": {
+    "path": "images/academy/video-stock/videos/death-valley-mosaic-canyon-1.mp4",
+    "hash": "d396cd692f09ec1ae2860d9821f959acfbdaec932e4ecf51599e507977ab9701",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-mosaic-canyon-2": {
+    "path": "images/academy/video-stock/videos/death-valley-mosaic-canyon-2.mp4",
+    "hash": "86b5ee9e7dcb1d6bedd13f01d3940651d49da112a5e5aad99eade5f1bd4e5af9",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-mosaic-canyon-4": {
+    "path": "images/academy/video-stock/videos/death-valley-mosaic-canyon-4.mp4",
+    "hash": "3e3f3e88f5fe195021a2b786288e7271797245ba2dca2012b43f7493242b90a7",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-mosaic-canyon-6": {
+    "path": "images/academy/video-stock/videos/death-valley-mosaic-canyon-6.mp4",
+    "hash": "ea57edf3e6f0bccf5c30d21e0d72add399c4b7b0c6bbab622fad095946845e2a",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-badwater-basin-3": {
+    "path": "images/academy/video-stock/videos/death-valley-badwater-basin-3.mp4",
+    "hash": "84dec48e9f8d2009cd740f2eca6db15d55c39e447cfc4ec65e47f12b2a71b34e",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-badwater-basin-4": {
+    "path": "images/academy/video-stock/videos/death-valley-badwater-basin-4.mp4",
+    "hash": "32e59fa1a8d43638d9b564eb93394217dd44836c7f7bda615eb271f72df73d98",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-panamint-mountains-1": {
+    "path": "images/academy/video-stock/videos/death-valley-panamint-mountains-1.mp4",
+    "hash": "137b22daf4329f19218445d40e333a388a72f627237e0563261fb0c2e09c836c",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-panamint-mountains-2": {
+    "path": "images/academy/video-stock/videos/death-valley-panamint-mountains-2.mp4",
+    "hash": "d19f55966cc7a95ab2f86481f59db4c5b9bd3c335e2ac6ef1fa4a26626bd4798",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-panamint-mountains-5": {
+    "path": "images/academy/video-stock/videos/death-valley-panamint-mountains-5.mp4",
+    "hash": "06d053e93535a72ac30b657d8131f5de35db8b46403d5876331e02d1268e45a0",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-racetrack-6": {
+    "path": "images/academy/video-stock/videos/death-valley-racetrack-6.mp4",
+    "hash": "c775216b7a34a22670506342157dd855cb7fd995239724608fe6b4921d93b4a9",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-salt-creek-1": {
+    "path": "images/academy/video-stock/videos/death-valley-salt-creek-1.mp4",
+    "hash": "ff0c6c0566da714904454cb2a3feecce7c5162b90e178e458974471f7a636b5b",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-salt-creek-2": {
+    "path": "images/academy/video-stock/videos/death-valley-salt-creek-2.mp4",
+    "hash": "ae6b35f82c3c6c4d1a0915aae1f98d6115cdd90c9725f42b433dd0bd43e8f5a3",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-salt-creek-3": {
+    "path": "images/academy/video-stock/videos/death-valley-salt-creek-3.mp4",
+    "hash": "1b8cc666562f28aba4019d3948b54d4693680c89a70a70005706b5da210b1b6a",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-salt-creek-4": {
+    "path": "images/academy/video-stock/videos/death-valley-salt-creek-4.mp4",
+    "hash": "e909a2baa0e274a9bebe065c4c0d1a00412ea1daf3ff7e23a3b8ac4c669fd035",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-sand-dunes-4": {
+    "path": "images/academy/video-stock/videos/death-valley-sand-dunes-4.mp4",
+    "hash": "f5e691ecdc093caf256a4d1ac51add880c5242840937957ddb2ec6952898f499",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-sand-dunes-5": {
+    "path": "images/academy/video-stock/videos/death-valley-sand-dunes-5.mp4",
+    "hash": "93ec55b31bec5b91df4619d611eecff38490b9ed50b7cc10a2b3359251ad5f00",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-scottys-castle-1": {
+    "path": "images/academy/video-stock/videos/death-valley-scottys-castle-1.mp4",
+    "hash": "dc02e72daed8c76d4c817a9194bb503f40c22d29e0085eea0977ee397fe1df9b",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-scottys-castle-2": {
+    "path": "images/academy/video-stock/videos/death-valley-scottys-castle-2.mp4",
+    "hash": "89317c24cfeafef9aac0e647c99d4f4a43b0bae12fed1378a0f39cb6c9f0c68d",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-scottys-castle-3": {
+    "path": "images/academy/video-stock/videos/death-valley-scottys-castle-3.mp4",
+    "hash": "730f56f0d8a6aa5b774d50531dc07e534cec8b33e1bbf946c8ac6a03cf32af2b",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-scottys-castle-5": {
+    "path": "images/academy/video-stock/videos/death-valley-scottys-castle-5.mp4",
+    "hash": "fc485f6ee8fbe2f32d00c3a35cfdefd9548f46bee03fbc0240079be49afc1e30",
+    "mime": "video/mp4"
+  },
+  "stock-video-death-valley-scottys-castle-6": {
+    "path": "images/academy/video-stock/videos/death-valley-scottys-castle-6.mp4",
+    "hash": "9bad2550d9e6a390f86c49b6059f7b066a4dd1df9b0aaea9937c5eb1ec7e4f84",
+    "mime": "video/mp4"
+  },
+  "stock-photo-usda-jul24-assortedfruits": {
+    "path": "images/academy/video-stock/photos/usda-jul24-assortedfruits.jpg",
+    "hash": "bbebfb08f076c02781974abe337c2c140bacc5be4161d0ca3c5c651c67b5df98",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usda-oct19-asianpears": {
+    "path": "images/academy/video-stock/photos/usda-oct19-asianpears.jpg",
+    "hash": "3efeb7ed176c743bff08df9d3ad1e84008e80ae559f7b61e04a43bfeea55ff90",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usda-aug20-produce": {
+    "path": "images/academy/video-stock/photos/usda-aug20-produce.jpg",
+    "hash": "ff147ac08ef7892b8cce0ae806ebd94dac70eb34387d72072a42af4a84e64df6",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usda-mar24-drybeans": {
+    "path": "images/academy/video-stock/photos/usda-mar24-drybeans.jpg",
+    "hash": "e46297b42fdd1b467fbf0aaaf63c539f90e2b155b201068fc19715686ae4fa65",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usda-jul19-guava": {
+    "path": "images/academy/video-stock/photos/usda-jul19-guava.jpg",
+    "hash": "1e323f9745dc7280018cc1e586b013751275f2936416852e8a41abadffeaa8c8",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usda-jun20-ediblewraps": {
+    "path": "images/academy/video-stock/photos/usda-jun20-ediblewraps.jpg",
+    "hash": "7cfc5b7f72ba24270b268d0155029639b29d17d0601750b14effa960c8de5d2c",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usda-mar19-freshproduce": {
+    "path": "images/academy/video-stock/photos/usda-mar19-freshproduce.jpg",
+    "hash": "70aaed8aa0d8be4883ace17060985d61580fcd8d64afaf0001a81c7055b334f6",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-usda-aug23-freshstrawberries": {
+    "path": "images/academy/video-stock/photos/usda-aug23-freshstrawberries.jpg",
+    "hash": "f6ba48994434e3d7dab9f2c417e3d76a8d50f3774e0d3d21093d8225c4f4a6fc",
+    "mime": "image/jpeg"
+  },
+  "stock-video-yellowstone-00451mts-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-00451mts-1.mp4",
+    "hash": "1d26e8008234e40c19627d4a3633b8ed7a0a38b275b3a5d82ac6ff6cc77ea27b",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-00697mts-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-00697mts-1.mp4",
+    "hash": "d7db522ae9962c9a83eeb7b1039128ded34be73575c348d3f2e43766addb147b",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-bisoncalves-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-bisoncalves-1.mp4",
+    "hash": "960fa1cafdd99b89386a437d7a2469f03c045f292a604c92176edca3c8036429",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-blackbears-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-blackbears-1.mp4",
+    "hash": "f9b07e23513567999d811ea384438b8fcbea36fcb35da6450998d4c846821d5b",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-blackbears-2": {
+    "path": "images/academy/video-stock/videos/yellowstone-blackbears-2.mp4",
+    "hash": "e7769b808a7189ca948e22c2ed289ee1524e8ec25918616edc4c7d95303aa1fe",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-chorusfrogs-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-chorusfrogs-1.mp4",
+    "hash": "d97598f9ccdce48beca547f820b8541fe7bc08205a3d5f2665e6e300d10744d8",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-cutthroattrout-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-cutthroattrout-1.mp4",
+    "hash": "a9a25e650677d6461d37d2324a440b86315f5c864a35591dd15f6f114570fe2f",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-elkbugling-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-elkbugling-1.mp4",
+    "hash": "3a8f14489aaf2fa532aeaf6ce48ea055d68f85ab09ad931ee1833cdff40906e5",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-elkbugling-2": {
+    "path": "images/academy/video-stock/videos/yellowstone-elkbugling-2.mp4",
+    "hash": "7c10bc39b8698f50dd958e58c4e274468c0add60943727e10f70c1f7933d9130",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-castlegeyser-2": {
+    "path": "images/academy/video-stock/videos/yellowstone-castlegeyser-2.mp4",
+    "hash": "93371c9d7ef2e8c37fcae894d5262fc9f95fa4e3be04d059dd0517382ae0dab3",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-clepsydra-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-clepsydra-1.mp4",
+    "hash": "db82b27727c20fcd686fb467b33039515df4b395c144ad01e0275cb99df60042",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-fireholewinter-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-fireholewinter-1.mp4",
+    "hash": "848564612cac39012290faa9aa64cd9c3b2c1accb17a71bb01367f6771d7c047",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-fireholewinter-2": {
+    "path": "images/academy/video-stock/videos/yellowstone-fireholewinter-2.mp4",
+    "hash": "1be44c706324af3482aa2871e9cf276fce51e8835f0753fef4a75aa8853db523",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-gallatinswinter-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-gallatinswinter-1.mp4",
+    "hash": "e35291ab947f80fd0a296727e4234302dc76e6b1e827b96ce578d6bd637a73b6",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-gibbonriverwinter-2": {
+    "path": "images/academy/video-stock/videos/yellowstone-gibbonriverwinter-2.mp4",
+    "hash": "b01a239888e80356e0b4ee2879874bdeefd3238879b36c2e1de1be28872deae0",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-lowergeyserbasin-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-lowergeyserbasin-1.mp4",
+    "hash": "03771074613c530ed225abad6dfdaa48e1aaa6ca42d0d04c8d1d18b0265d268c",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-mudpots-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-mudpots-1.mp4",
+    "hash": "c7399103fb6bba638549a672df00486a91388af14f5a1f7d23a5597ef4cba728",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-norris1-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-norris1-1.mp4",
+    "hash": "54a8656fcf0ffbe754f65fe4f5013f8fc291874e392aeca17254749746ed109a",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-plowing-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-plowing-1.mp4",
+    "hash": "068279537e8fff5bbaeb50f79897ee30a91269a6308c0ac568e6e87b66763f4f",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-plowing-2": {
+    "path": "images/academy/video-stock/videos/yellowstone-plowing-2.mp4",
+    "hash": "b8e93c30d7a361aecd2de50bb7cd5427f795822769004fe88fde138fa193e140",
+    "mime": "video/mp4"
+  },
+  "stock-video-yellowstone-sawmillgeyser-1": {
+    "path": "images/academy/video-stock/videos/yellowstone-sawmillgeyser-1.mp4",
+    "hash": "5d6f269a2b4f84ccf5812d7c0be9821c39560b802157e3c04bfa1809d7b4fc2f",
+    "mime": "video/mp4"
+  },
+  "stock-photo-nps-travel-d9316936-46c6-47fc-acd4-a5c2aea735eb": {
+    "path": "images/academy/video-stock/photos/nps-travel-d9316936-46c6-47fc-acd4-a5c2aea735eb.jpg",
+    "hash": "b73186d23313f60b44b9782e9cfe11624806d1529bcf448b5f5d12418456283a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nps-travel-e625851b-62eb-462d-be77-755bf4345880": {
+    "path": "images/academy/video-stock/photos/nps-travel-e625851b-62eb-462d-be77-755bf4345880.jpg",
+    "hash": "73f9815dc6cb4e43c0e842ea30d93d0f8b527bbf49b3b56253658debf17727cd",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nps-travel-85c3577e-8876-467e-9102-73c370fb07b6": {
+    "path": "images/academy/video-stock/photos/nps-travel-85c3577e-8876-467e-9102-73c370fb07b6.jpg",
+    "hash": "050bd44df7624ec167de28697140eba6d707a5b1f8ade75902b17090d2834831",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nps-travel-cc7afab9-c612-44a7-a1bf-b9d73ff3ce19": {
+    "path": "images/academy/video-stock/photos/nps-travel-cc7afab9-c612-44a7-a1bf-b9d73ff3ce19.jpg",
+    "hash": "bb860d8829fdee4155deb2f0444c959780aad23af7952d71722dbc6a977f5953",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nps-travel-83d40fd6-1800-49c3-b275-6e155130dd9c": {
+    "path": "images/academy/video-stock/photos/nps-travel-83d40fd6-1800-49c3-b275-6e155130dd9c.jpg",
+    "hash": "8f5c2635293eedd795c3a7ccbe6c8a67bfbfb4906080b0b9b9d04c6d491710ab",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nps-travel-48f9394d-a0b7-41b4-917d-44d7d7b1257d": {
+    "path": "images/academy/video-stock/photos/nps-travel-48f9394d-a0b7-41b4-917d-44d7d7b1257d.jpg",
+    "hash": "4b3ad922ee21258937eea8c29242c2db1594999307ca32e736372d025afc9bb9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nps-travel-984b1ad7-155d-451f-678407719eceb6b9": {
+    "path": "images/academy/video-stock/photos/nps-travel-984b1ad7-155d-451f-678407719eceb6b9.jpg",
+    "hash": "15425dc00063a794ab40fb87c579aab878c0164f703a6f6cebf3276b11ff1131",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nps-travel-b8e8dc45-410a-4534-9262-fb5513920ea0": {
+    "path": "images/academy/video-stock/photos/nps-travel-b8e8dc45-410a-4534-9262-fb5513920ea0.jpg",
+    "hash": "9a097e1149da9c63082fa04a9973cd3cdd358fe49e652bc1cbcb86da00c93f5c",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-34928663": {
+    "path": "images/academy/video-stock/photos/commons-34928663.jpg",
+    "hash": "fbac32fc32a836fda92a7acf3835aff4ccf1ee47eb0d94ea749820cde542ab88",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-131816465": {
+    "path": "images/academy/video-stock/photos/commons-131816465.jpg",
+    "hash": "fe6a50ef74d3c9275793b915e3d891542941c077399b4dd14abb7812ca06d24f",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-143561528": {
+    "path": "images/academy/video-stock/photos/commons-143561528.jpg",
+    "hash": "a13549d1d7aeb054b52d7e0726be7e3f6b6b88dbbbadd79a470fd79a866acffd",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-121526961": {
+    "path": "images/academy/video-stock/photos/commons-121526961.jpg",
+    "hash": "e2625475db8daa554314b3221f270a110ec557196dd3c2f98810c7d1ed7c1292",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-123054317": {
+    "path": "images/academy/video-stock/photos/commons-123054317.jpg",
+    "hash": "45262c40d8d7e335f879d3aa55b59730890a1798618b1fe212110789179796b6",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-70074117": {
+    "path": "images/academy/video-stock/photos/commons-70074117.jpg",
+    "hash": "0df301aa0c11c4b4284ea4aec148616ab4b5359fb3e06ec02ec3d12cfc8e2265",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-163050448": {
+    "path": "images/academy/video-stock/photos/commons-163050448.jpg",
+    "hash": "d550e8ebfe3978f6d6223c93b424872b5af5d82d9e428997f4fd3ebaad6d7f42",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-101575724": {
+    "path": "images/academy/video-stock/photos/commons-101575724.jpg",
+    "hash": "ed23025227c2b62e14d664fab0f34a4dbc7c2114b567c9e1ca8d25077c16e551",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-200742502": {
+    "path": "images/academy/video-stock/photos/commons-200742502.jpg",
+    "hash": "14b5b3ab0fee018a693c056ce4c5c594023e52cb355b55826bd5ae4852c7618d",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-130583801": {
+    "path": "images/academy/video-stock/photos/commons-130583801.jpg",
+    "hash": "686287c182fb57ac378471ad6755d3027d16a16ce6e37d585a04cf366afd4b0b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-18653316": {
+    "path": "images/academy/video-stock/photos/commons-18653316.jpg",
+    "hash": "1593daa2bbd568fa13e0d5f31e7f0e2b5d76eb08c2a914e8745fd78c5e476e55",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-ac-39666": {
+    "path": "images/academy/video-stock/photos/nasa-ac-39666.jpg",
+    "hash": "51d3f8251491894e8880bf0f52d0c2c4398432a45c5929cb4773002da4ee66a4",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-arc-1961-a-27748": {
+    "path": "images/academy/video-stock/photos/nasa-arc-1961-a-27748.jpg",
+    "hash": "11b409481271bc8a6d6417e5fe23b3a32eb76f97c7a4789bf04a162abd8e189a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-a76-0636": {
+    "path": "images/academy/video-stock/photos/nasa-a76-0636.jpg",
+    "hash": "3f89648438e4ec0f31a0d99e16ac2e8be4d2632acb8b478d9c92d25434414fc4",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia04425": {
+    "path": "images/academy/video-stock/photos/nasa-pia04425.jpg",
+    "hash": "03352210fe270b7b3218aa1b8fb62d8078f3515d576c2f14bf0394596af5208b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia23164": {
+    "path": "images/academy/video-stock/photos/nasa-pia23164.jpg",
+    "hash": "fab8f3e932657bca7bcf19e843efc2809045381bb4d524389c9b3aaef44e9d8e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia25242": {
+    "path": "images/academy/video-stock/photos/nasa-pia25242.jpg",
+    "hash": "4f38478cdaa6dce450ebfbffa16839b99680e16d63f9fd48299bfe22e3ffb539",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-grc-2005-c-01237": {
+    "path": "images/academy/video-stock/photos/nasa-grc-2005-c-01237.jpg",
+    "hash": "1ec08b5db8d73dd98d515e41a9a085c7cfcef7569c682b26727d8ef3e6e865e2",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-ksc-20210707-ph-fmx01-0090": {
+    "path": "images/academy/video-stock/photos/nasa-ksc-20210707-ph-fmx01-0090.jpg",
+    "hash": "e11b8dc3c12044066d5cf6d1eb27d53484b45d59d1bfc868c7686a195b8aa5a8",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-jsc2022e083574": {
+    "path": "images/academy/video-stock/photos/nasa-jsc2022e083574.jpg",
+    "hash": "dd1d4272c5efe1c8f86a36fd0b97394fbd994b406f70c5b7831340c591ccccc9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-s69-19190": {
+    "path": "images/academy/video-stock/photos/nasa-s69-19190.jpg",
+    "hash": "8744cf2293447ed7d01e294a427f70419649acf6ef022ac9439e5f84128b7611",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-ksc-20230622-ph-csh01-0021": {
+    "path": "images/academy/video-stock/photos/nasa-ksc-20230622-ph-csh01-0021.jpg",
+    "hash": "75a9d05261b884415c3ff9aa6752ee1fe1a58f4dac2fb2173051c27865632cd9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-jsc2025e016295": {
+    "path": "images/academy/video-stock/photos/nasa-jsc2025e016295.jpg",
+    "hash": "a73b3fb1cf7b6b7b3f611ee3e71ba62aaed762e5a6948c972d174fa1a1611edb",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia04850": {
+    "path": "images/academy/video-stock/photos/nasa-pia04850.jpg",
+    "hash": "72e7c38a77d3cf67414918fa0985cbc40d1aa3a55faffd27cf81302884e2384d",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia04849": {
+    "path": "images/academy/video-stock/photos/nasa-pia04849.jpg",
+    "hash": "1caad2af27087f637abb01d103072812844e454ac5377821228db80b8034189a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-grc-2020-c-01432": {
+    "path": "images/academy/video-stock/photos/nasa-grc-2020-c-01432.jpg",
+    "hash": "93f1a239e580e50282d2b356e9395261d2c59239213ec8be32ed0512f9f4f8d6",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-as16-113-18334": {
+    "path": "images/academy/video-stock/photos/nasa-as16-113-18334.jpg",
+    "hash": "859413c5abf679e2a650fb19b8706c24e4858e58021356b056f33652824704af",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-as11-40-5917": {
+    "path": "images/academy/video-stock/photos/nasa-as11-40-5917.jpg",
+    "hash": "a49afe70d7df9fb4a3d08d10c6ed3e0ef2169d49ee72371daa382ac0b26d1fcb",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-as17-145-22224": {
+    "path": "images/academy/video-stock/photos/nasa-as17-145-22224.jpg",
+    "hash": "7e6d3767c65759e32f28b7a2c5aa530123bc1f4c568af15a9e319b82e4c3fe6e",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-as11-40-5927": {
+    "path": "images/academy/video-stock/photos/nasa-as11-40-5927.jpg",
+    "hash": "7e951ca2fa42660ef6dd8d023697fb91e9e580092ae1c62269d3b3cea1fb448c",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia20840": {
+    "path": "images/academy/video-stock/photos/nasa-pia20840.jpg",
+    "hash": "af2b29e03bf9a8e7c0e1cd6452bae916e0ef248c408522bb1310fe430edfd3fb",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia18337": {
+    "path": "images/academy/video-stock/photos/nasa-pia18337.jpg",
+    "hash": "dfeda38379f7a3f9931950106ab62f8f601838ab620aae51dcc0247836605807",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia09805": {
+    "path": "images/academy/video-stock/photos/nasa-pia09805.jpg",
+    "hash": "cd4b7697fb752435654d0a4822eb6f791107b6634339190c2fbf4a2786cd8592",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss074e0521578": {
+    "path": "images/academy/video-stock/photos/nasa-iss074e0521578.jpg",
+    "hash": "3a763eaaea8c7099107f52e18d6265e225f152454f6422c9ddc129805994c7af",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss058e002245": {
+    "path": "images/academy/video-stock/photos/nasa-iss058e002245.jpg",
+    "hash": "b1a143a2bf2f3c4e26b901b38c45e96e6e2d600e684adae7a3de0705da97b8ca",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss071e581260-alt": {
+    "path": "images/academy/video-stock/photos/nasa-iss071e581260-alt.jpg",
+    "hash": "3d26970d7c23af2d34cd10ec4958a24ffef13b7603d826bbb15396d79b229c21",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-as10-27-3890": {
+    "path": "images/academy/video-stock/photos/nasa-as10-27-3890.jpg",
+    "hash": "cd9e47efd2b9358f063157619f852647f8fa08b3776016a1a389a52c4b273590",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-s114e6076": {
+    "path": "images/academy/video-stock/photos/nasa-s114e6076.jpg",
+    "hash": "9eca612032daf5f9894156030a65edd7995b05c43cb39fafa36e811e92f400a0",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-gsfc-20171208-archive-e000015": {
+    "path": "images/academy/video-stock/photos/nasa-gsfc-20171208-archive-e000015.jpg",
+    "hash": "bed59baeacbcd302a23c75d80c9a0391329d6034603b3809d3bf32cecc7dabdf",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss072e001649": {
+    "path": "images/academy/video-stock/photos/nasa-iss072e001649.jpg",
+    "hash": "da694cf08707a95db9aab6b7f72ee41a202ca9f68ced2eed04290edcabeec737",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-41g-121-099": {
+    "path": "images/academy/video-stock/photos/nasa-41g-121-099.jpg",
+    "hash": "854c30ec2b9744dea366651799c7722d2457275fee8b2d1a31b335923c115698",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-gsfc-20171208-archive-e002000": {
+    "path": "images/academy/video-stock/photos/nasa-gsfc-20171208-archive-e002000.jpg",
+    "hash": "979f30fa7c2f9d3e223442409306c17fe73b96064c83949c842bce18d4299741",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-gsfc-20171208-archive-e002161": {
+    "path": "images/academy/video-stock/photos/nasa-gsfc-20171208-archive-e002161.jpg",
+    "hash": "6ff1a1679ebbc683e8ba687940d72673772c1a36f5443e64ab1768910780e1da",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia11419": {
+    "path": "images/academy/video-stock/photos/nasa-pia11419.jpg",
+    "hash": "90c742250b052470fcb2124bf1003e00e59355247b93d3379ee822cd911cb728",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-gsfc-20171208-archive-e002041": {
+    "path": "images/academy/video-stock/photos/nasa-gsfc-20171208-archive-e002041.jpg",
+    "hash": "7522f263463fad03052250b094d0bb43715a1c1c9ef0f736317c97e24ceb3cb9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-sts41g-120-175": {
+    "path": "images/academy/video-stock/photos/nasa-sts41g-120-175.jpg",
+    "hash": "ec11eadf734c15ebe95faa29c089c3383a874e69a45acf7b3c56936abb1af2f2",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-sts066-92-013": {
+    "path": "images/academy/video-stock/photos/nasa-sts066-92-013.jpg",
+    "hash": "9c5686bc4935f4aa8b0833d0c27e4d4f38dab5790ef762846937d3e267e61071",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-sts062-85-021": {
+    "path": "images/academy/video-stock/photos/nasa-sts062-85-021.jpg",
+    "hash": "cd47a0257cd68470ba9c4898bac087cdd3e3c42bab6f6f7219fab545e5bc2e13",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-pia11158": {
+    "path": "images/academy/video-stock/photos/nasa-pia11158.jpg",
+    "hash": "b24f81c14d0d10e51f4401903e8d310966c9b9de279ee967d056164337e07d21",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-201008170005hq": {
+    "path": "images/academy/video-stock/photos/nasa-201008170005hq.jpg",
+    "hash": "11e5a56697e9689fe8e2c97d299ce245413227237223e24b05ba4b03297e9c05",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-nasa-iss058e000188": {
+    "path": "images/academy/video-stock/photos/nasa-iss058e000188.jpg",
+    "hash": "38f98a4bd2af486bc48ab9c2b98cb20238007228e462a8bf7f3a2ba6675d43da",
+    "mime": "image/jpeg"
+  },
+  "stock-video-jsc-expansion-nightstars-iss061-2020-01": {
+    "path": "images/academy/video-stock/videos/jsc-expansion-nightstars-iss061-2020-01.mp4",
+    "hash": "405af556a89294457fca9ec0e1c4e24b9abc762d43002db92fbc4f73fbf4235b",
+    "mime": "video/mp4"
+  },
+  "stock-video-jsc-expansion-northernlights-iss061-2019-11": {
+    "path": "images/academy/video-stock/videos/jsc-expansion-northernlights-iss061-2019-11.mp4",
+    "hash": "7185a02ef99702a3edd11c20811e9e7d8681977aa8dad152ad59c57ef7504610",
+    "mime": "video/mp4"
+  },
+  "stock-photo-commons-83675790": {
+    "path": "images/academy/video-stock/photos/commons-83675790.jpg",
+    "hash": "d4c01647666afde5517536c881d073c502a098bc709d5c768a3ac72fb9954b06",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-15440222": {
+    "path": "images/academy/video-stock/photos/commons-15440222.jpg",
+    "hash": "545a530c8ba0dff10cbf2511ac3be640d3888800dd50b85047c472cd8d8f78eb",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-158230838": {
+    "path": "images/academy/video-stock/photos/commons-158230838.jpg",
+    "hash": "09c7d282480493fca1f600089bf8d03d8e490b0064a518aa26fb5804f774f890",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-129176897": {
+    "path": "images/academy/video-stock/photos/commons-129176897.jpg",
+    "hash": "f678c2b2741d7568b52119991da78ef4fb7860e7320027d4283042a479b82ccb",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-108110844": {
+    "path": "images/academy/video-stock/photos/commons-108110844.jpg",
+    "hash": "60506cc59db09e2a67746f1e145b2b1725e17d876cd64b6d58f354c975c7628d",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-40254356": {
+    "path": "images/academy/video-stock/photos/commons-40254356.jpg",
+    "hash": "ece25b1be3b497a73511139f951e7ab8f21dba43e67fac0f68026b7b7605ab95",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-157936292": {
+    "path": "images/academy/video-stock/photos/commons-157936292.jpg",
+    "hash": "99bfcb14734d56dc92856ad5c7bd40befd58750efcea1134cd8bd6171ec5eff2",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-42901783": {
+    "path": "images/academy/video-stock/photos/commons-42901783.jpg",
+    "hash": "5bcba18d60e41b0abd6659acf611af5f6de91f3223391f781a520b9759ec47c7",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-51296913": {
+    "path": "images/academy/video-stock/photos/commons-51296913.jpg",
+    "hash": "e8903251caf73e4fc27441b7c95ae3143bd936ff3e88ce887be4f863b51bc349",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-34863861": {
+    "path": "images/academy/video-stock/photos/commons-34863861.jpg",
+    "hash": "3d69b1ef5776621af2718a8627d7b17ed86c6793f957f633af2864510a0512c2",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-152034764": {
+    "path": "images/academy/video-stock/photos/commons-152034764.jpg",
+    "hash": "c06aad733a563635ac00a792f3554e87faa24f83d58754257ebfd37b773a7866",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-205514784": {
+    "path": "images/academy/video-stock/photos/commons-205514784.jpg",
+    "hash": "36fc85ca932e8cfac5fb6fbc78e46f1266516cbc0537d5b318a515bf66cd5a9d",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-66116390": {
+    "path": "images/academy/video-stock/photos/commons-66116390.jpg",
+    "hash": "653ae50197b2cf071f28084f9103aadc1b550b5f6572f4044b99682538cc4575",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-49018677": {
+    "path": "images/academy/video-stock/photos/commons-49018677.jpg",
+    "hash": "4a9954a30dcb1cb71743246032edfedcd1e733aa6b8675f7be1f535d5eb39ea0",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-109924099": {
+    "path": "images/academy/video-stock/photos/commons-109924099.jpg",
+    "hash": "3616e5225bd7296b15079ccc58fbe3e759725ad88819ae7a463a8e774c779cfb",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-115132091": {
+    "path": "images/academy/video-stock/photos/commons-115132091.jpg",
+    "hash": "c620e99b41d71f43ce37004ed78dab6fd1ef475834e5a2b4c641af9072af8ba8",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-86118021": {
+    "path": "images/academy/video-stock/photos/commons-86118021.jpg",
+    "hash": "030077d635faeb4a3d1efeb8e3cbb5f99dfa5b7bae45aa5c83c609259a7a22fd",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-115238953": {
+    "path": "images/academy/video-stock/photos/commons-115238953.jpg",
+    "hash": "e811c7577077b5c0f351208f0ee67cd2c1faa26a14042a7e7f85909306e04081",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-92480629": {
+    "path": "images/academy/video-stock/photos/commons-92480629.jpg",
+    "hash": "823fe30a5a3fbc82b3973d7310c5d08ab6bb4b705a83e154d31f854e1e5ccab3",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-74644692": {
+    "path": "images/academy/video-stock/photos/commons-74644692.jpg",
+    "hash": "3835a4fb46ff835289de03a3271393f6fddb557c4e4cd78b86d2c0ccaeaa2def",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-87674072": {
+    "path": "images/academy/video-stock/photos/commons-87674072.jpg",
+    "hash": "a5ddf8f490d133970486fef45ddfe0ac6569f62c3ad963c58616cf593111b9a7",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-48537570": {
+    "path": "images/academy/video-stock/photos/commons-48537570.jpg",
+    "hash": "26fa0644f9dfd6072e7ff9ee91af69a7bf4c52898a3bf9e4f27f1350a61682ab",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-51595533": {
+    "path": "images/academy/video-stock/photos/commons-51595533.jpg",
+    "hash": "460e7b188c607bc64d3557187ee79667b052621fcf06f6c83f0876155965484a",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-11178128": {
+    "path": "images/academy/video-stock/photos/commons-11178128.jpg",
+    "hash": "cc57d9eea040e9e593ba7ee6468790f1f38077c72781dcccddce8f203393b469",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-81361239": {
+    "path": "images/academy/video-stock/photos/commons-81361239.jpg",
+    "hash": "786555150bfac3ea658c836e23f696d2b62470d58d8aae277aa57eaa4191d86b",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-61758815": {
+    "path": "images/academy/video-stock/photos/commons-61758815.jpg",
+    "hash": "5b7b5b424a63425d7c05048e2f7228730e5358365a20696794ecff6568573e09",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-61490826": {
+    "path": "images/academy/video-stock/photos/commons-61490826.jpg",
+    "hash": "afee8cbdefc952ae2aeec10b9f793cff0ce8054315fff090d9a7a3ed80c07586",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-150694560": {
+    "path": "images/academy/video-stock/photos/commons-150694560.jpg",
+    "hash": "ba725badd5510bb33204f9a7b1f3ca44f7893e9eb9f245548076b81434a3a3a8",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-112874642": {
+    "path": "images/academy/video-stock/photos/commons-112874642.jpg",
+    "hash": "1e0a04d131be1ecdb268f8aa4c13da5727e3598626828ce2924f1aeaaf15ce78",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-106671532": {
+    "path": "images/academy/video-stock/photos/commons-106671532.jpg",
+    "hash": "c5495ac3c20d9b380a1235fd8e8cbc8cee73a0f94e17b5e1787a02a59632eef5",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-71443757": {
+    "path": "images/academy/video-stock/photos/commons-71443757.jpg",
+    "hash": "3d3b3ffd45256e90c9fdc27fddff97c08bcfd5f46e265fd00b947ea3e5f07aa9",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-199456758": {
+    "path": "images/academy/video-stock/photos/commons-199456758.jpg",
+    "hash": "c8020d6fa47c4ba7cd88f9bf9e96ab92e93ecc1c368573ca2aaf74bcf0c07d29",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-195419594": {
+    "path": "images/academy/video-stock/photos/commons-195419594.jpg",
+    "hash": "a0a34edff5b1193715937a67ce6422a03ce907a09ae2168b3062209f52a2bb7c",
+    "mime": "image/jpeg"
+  },
+  "stock-photo-commons-193206149": {
+    "path": "images/academy/video-stock/photos/commons-193206149.jpg",
+    "hash": "64c6f2f1d4f980fdbd6ab1d0a5ade3941a9e1be242ff6d8d40788b5ae25b0db5",
+    "mime": "image/jpeg"
+  },
+  "stock-video-nps-gc-58f06021-155d-451f-67fe51c28b5004aa": {
+    "path": "images/academy/video-stock/videos/nps-gc-58f06021-155d-451f-67fe51c28b5004aa.mp4",
+    "hash": "e861d445249c696edb41bfa35b4b14e0dd2dfe98df5d18db53e46470a0bd12ae",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-59e0fffa-155d-451f-67b7c132cdbd7dec": {
+    "path": "images/academy/video-stock/videos/nps-gc-59e0fffa-155d-451f-67b7c132cdbd7dec.mp4",
+    "hash": "971b46185cd4a4c70d7321c2fb238ecf0bfaedfa6dafeb39ed049b4767851e35",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-06e16fc7-155d-451f-677fbc6c6188ee99-shot1": {
+    "path": "images/academy/video-stock/videos/nps-gc-06e16fc7-155d-451f-677fbc6c6188ee99-shot1.mp4",
+    "hash": "29980c91a3752fec5c4add991d406fe091c025cba48f3aa361455ede298740ed",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-06e16fc7-155d-451f-677fbc6c6188ee99-shot2": {
+    "path": "images/academy/video-stock/videos/nps-gc-06e16fc7-155d-451f-677fbc6c6188ee99-shot2.mp4",
+    "hash": "897370948ad55004833473617e6b5ff594ee845d0b1bb98395f418534f91eb37",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-0a2179fe-155d-451f-67dc52ac4a72bb09-shot1": {
+    "path": "images/academy/video-stock/videos/nps-gc-0a2179fe-155d-451f-67dc52ac4a72bb09-shot1.mp4",
+    "hash": "10a86927fe55ea69295ed108f3ee5907105e3c04879f91907fe07466f6833498",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-5d697069-155d-451f-67b3f6d91c9eab9b": {
+    "path": "images/academy/video-stock/videos/nps-gc-5d697069-155d-451f-67b3f6d91c9eab9b.mp4",
+    "hash": "1c4db9341505c360597d1c95988fec18b8e16ba086fcfe98fa85820279cc4cca",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-ea0c8229-155d-451f-67aba8511b9e63ca": {
+    "path": "images/academy/video-stock/videos/nps-gc-ea0c8229-155d-451f-67aba8511b9e63ca.mp4",
+    "hash": "2ae9ac8e19625353c9cf10e81e37ec6279468c104c1edbd4447c9e81fc4c9efb",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-c24867c4-155d-451f-67a1c0efdf4da8cb-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-c24867c4-155d-451f-67a1c0efdf4da8cb-shot3.mp4",
+    "hash": "432281e313e6235bea96d69298e8f07692524b54949fe4db96c96f2cfa69c479",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-d9a07f64-155d-451f-674a30ba3bf4693c-shot1": {
+    "path": "images/academy/video-stock/videos/nps-gc-d9a07f64-155d-451f-674a30ba3bf4693c-shot1.mp4",
+    "hash": "201d0d261edbc3a69943ac18fafc55d5a60e42989f67542227ac42a6f0c4ae1a",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-d9a07f64-155d-451f-674a30ba3bf4693c-shot2": {
+    "path": "images/academy/video-stock/videos/nps-gc-d9a07f64-155d-451f-674a30ba3bf4693c-shot2.mp4",
+    "hash": "f2554a4ea68a731833dcc672017f3e31d38e14ccb05a37e5391f77a8a3d712c9",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-b6d01994-155d-451f-679c4406f71d1006-shot1": {
+    "path": "images/academy/video-stock/videos/nps-gc-b6d01994-155d-451f-679c4406f71d1006-shot1.mp4",
+    "hash": "254ee0f8417cd078b1de334738aba3f6f4406aa154588f55640628a1cab5227a",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-e019b864-155d-451f-679de5de5f5a8eb5-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-e019b864-155d-451f-679de5de5f5a8eb5-shot3.mp4",
+    "hash": "619dc9917548fd6640a38259f0ac78db1fcabf3538fa45c8ae9446b434ff45f4",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-e019b864-155d-451f-679de5de5f5a8eb5-shot4": {
+    "path": "images/academy/video-stock/videos/nps-gc-e019b864-155d-451f-679de5de5f5a8eb5-shot4.mp4",
+    "hash": "6600e851f6da63b4a6a013830d6a61204dcf694f75097f3b1ea7f60eb35c70ee",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-b9399051-155d-451f-67c9b1a142fad67f-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-b9399051-155d-451f-67c9b1a142fad67f-shot3.mp4",
+    "hash": "1e661dbec778197d01a2e1bb9aa79b1bb9e1cc403c49ee27f7c1044961973490",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-e8a97d0e-155d-451f-67d96df7571f24dd": {
+    "path": "images/academy/video-stock/videos/nps-gc-e8a97d0e-155d-451f-67d96df7571f24dd.mp4",
+    "hash": "f177b1f1b2ddec27446ae6bab23ff44ca29610427f9be5260643cde7010652b9",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-ed254bb7-155d-451f-67b12e38646dae7e": {
+    "path": "images/academy/video-stock/videos/nps-gc-ed254bb7-155d-451f-67b12e38646dae7e.mp4",
+    "hash": "3fd21e40515020ca2cf62649d09b7c32cfb2c0fa10408e9ffdb2f3f23d64b2fd",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-c08e8681-155d-451f-67db9f7fd8594406-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-c08e8681-155d-451f-67db9f7fd8594406-shot3.mp4",
+    "hash": "32b96ca2e759abe108af37e32591c696bfa0d8e1c431990e4ec60a000dd74ab3",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-c2a43648-155d-451f-6722a3eafe93e679-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-c2a43648-155d-451f-6722a3eafe93e679-shot3.mp4",
+    "hash": "c3273d61b33f0d644de7bea10f28cdd218e3d764a0b335c8a125f6820b218e7a",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-c4d62356-155d-451f-671284967daaf12c-shot2": {
+    "path": "images/academy/video-stock/videos/nps-gc-c4d62356-155d-451f-671284967daaf12c-shot2.mp4",
+    "hash": "3b9986de7bdf4cf3b5d4993efe3ea5c43c81da187947a5b5705fcb40ecb53e9d",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-ee9c970e-155d-451f-67de52612e9e3d2c": {
+    "path": "images/academy/video-stock/videos/nps-gc-ee9c970e-155d-451f-67de52612e9e3d2c.mp4",
+    "hash": "3cc6fee26a8a1248be53bb94bbd9aaab9f6167962d9392403cc6c5beb62739e5",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-e914ccbb-155d-451f-67145502215368ad-shot1": {
+    "path": "images/academy/video-stock/videos/nps-gc-e914ccbb-155d-451f-67145502215368ad-shot1.mp4",
+    "hash": "4c7544310dec26b2fe8db362ed36ed56b043918b7d136bfbcd237c7e877101c2",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-6bde824f-155d-451f-671ef66fd5b0a7e6-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-6bde824f-155d-451f-671ef66fd5b0a7e6-shot3.mp4",
+    "hash": "b87f021a01ef4462fbae5178c4d5f0e6cc693d884b3b6e093cbd48ff66aedd3e",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-6c9928ec-155d-451f-679039518a7714cd-shot1": {
+    "path": "images/academy/video-stock/videos/nps-gc-6c9928ec-155d-451f-679039518a7714cd-shot1.mp4",
+    "hash": "ae6bd2bc1535b3c6448986ae1e09df09bba8fe5a60521332c12b93f65122cde0",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-6c9928ec-155d-451f-679039518a7714cd-shot4": {
+    "path": "images/academy/video-stock/videos/nps-gc-6c9928ec-155d-451f-679039518a7714cd-shot4.mp4",
+    "hash": "68c2b63be821188bacb41747993f274bc6676c88b29a3d72c77c73e879f5e6ff",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-41b36395-155d-451f-678a557d507f070b": {
+    "path": "images/academy/video-stock/videos/nps-gc-41b36395-155d-451f-678a557d507f070b.mp4",
+    "hash": "a2913a9b4324f912e44fb2710428cf45e2a9a2c7afba6558b99931fbb687cce1",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-88665716-155d-451f-67501f148b1740b6-shot2": {
+    "path": "images/academy/video-stock/videos/nps-gc-88665716-155d-451f-67501f148b1740b6-shot2.mp4",
+    "hash": "a58434efb173d330de996d1da2a62ed08cd4e19919e35c247e2b8cb06231400a",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-88665716-155d-451f-67501f148b1740b6-shot4": {
+    "path": "images/academy/video-stock/videos/nps-gc-88665716-155d-451f-67501f148b1740b6-shot4.mp4",
+    "hash": "ca6b77de9ca705c46d1797f4d34285fa69d0eb15bd940cffad254e36d788c266",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-6da4b1b8-155d-451f-675c8f8a5a39ed0f": {
+    "path": "images/academy/video-stock/videos/nps-gc-6da4b1b8-155d-451f-675c8f8a5a39ed0f.mp4",
+    "hash": "feec02c4550b03cfdd1ef4cab8f77730d3e7cb2215f56ce71e37621fa34351c4",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-liberty-crown-1-mts": {
+    "path": "images/academy/video-stock/videos/nps-liberty-crown-1-mts.mp4",
+    "hash": "47e2567b0ba4555efdeefdb83fda7f4078e69d32b265c0be50d82b512f6acc79",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-3ffa927f-155d-451f-67c5ec9472ef9852-shot1": {
+    "path": "images/academy/video-stock/videos/nps-gc-3ffa927f-155d-451f-67c5ec9472ef9852-shot1.mp4",
+    "hash": "ca0d53143a17b39d02aa1fc764ac8814f18a3321f37a5bb66b01e5ca7c0eab87",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-3ffa927f-155d-451f-67c5ec9472ef9852-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-3ffa927f-155d-451f-67c5ec9472ef9852-shot3.mp4",
+    "hash": "0ef9632128e1def9cd287b73f63ff4d2424f78292f77e95e0d6ae983d08b9c85",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-liberty-crown-5-mts": {
+    "path": "images/academy/video-stock/videos/nps-liberty-crown-5-mts.mp4",
+    "hash": "1cb0e5108959c4d75ade5503ffe7d857f00be95238da04db186fbbf0ab0282e0",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-e81f140e-155d-451f-67b7567f9cd394ba-shot4": {
+    "path": "images/academy/video-stock/videos/nps-gc-e81f140e-155d-451f-67b7567f9cd394ba-shot4.mp4",
+    "hash": "58662b423fcab0c784b170b3f08d586fca342de5ee3ec213ee21a9ddb886febd",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-liberty-exterior-statue-from-pedestal-1-mts": {
+    "path": "images/academy/video-stock/videos/nps-liberty-exterior-statue-from-pedestal-1-mts.mp4",
+    "hash": "e76a04315c7801ca7b371ee17e49167d9b0da8ac0d176f9abf429ed8b0f47ba7",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-dcf62cdd-853e-483a-affd-5c42a4f79268-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-dcf62cdd-853e-483a-affd-5c42a4f79268-shot3.mp4",
+    "hash": "32812f44a40046475c14675427951c0241219f753f537c563eb21ad0735fad33",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-6563a676-5b08-4e1e-9b1b-fba67179c79d-shot3": {
+    "path": "images/academy/video-stock/videos/nps-gc-6563a676-5b08-4e1e-9b1b-fba67179c79d-shot3.mp4",
+    "hash": "db4c30d7a971bc1fc2ff07acfd7df8f5c8e4aa435314e302e86328dcacaf7113",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-gc-6563a676-5b08-4e1e-9b1b-fba67179c79d-shot4": {
+    "path": "images/academy/video-stock/videos/nps-gc-6563a676-5b08-4e1e-9b1b-fba67179c79d-shot4.mp4",
+    "hash": "23c06c26642143263bf1652c43531a5c0a0a54db9a3bb2e05aa8854a6415204f",
+    "mime": "video/mp4"
+  },
+  "stock-video-nps-liberty-torch-in-lobby-1-mts": {
+    "path": "images/academy/video-stock/videos/nps-liberty-torch-in-lobby-1-mts.mp4",
+    "hash": "d4beb9304b070bdefa02993a32017e3ea2299e84c27e7122f99f1e0c343ca19a",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-dolphin-shot3": {
+    "path": "images/academy/video-stock/videos/noaa-dolphin-shot3.mp4",
+    "hash": "73740b0babb781dedce30c54be91cf8f14ec5c69a92b98898d3dc69961506898",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-octopus-shot2": {
+    "path": "images/academy/video-stock/videos/noaa-octopus-shot2.mp4",
+    "hash": "93e7f1761121a428cf75d3e1326939f19a27272996097501634f4b32bf7bb883",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-octopus-shot3": {
+    "path": "images/academy/video-stock/videos/noaa-octopus-shot3.mp4",
+    "hash": "431b041d6d3b0381391446382a733593deafd467bb1c922b679b3894e3a84b72",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5800444465001-23-03": {
+    "path": "images/academy/video-stock/videos/noaa-5800444465001-23-03.mp4",
+    "hash": "be02d568c9886fcd7bcc4733e0b450abfd829bc0cdda610f9d46b5c5db5a69c7",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6338006737112-13-f00": {
+    "path": "images/academy/video-stock/videos/noaa-6338006737112-13-f00.mp4",
+    "hash": "ca44faafdd3d9c93ed356aa759bd15d1fd12e5be3255bd206dc5af2abeaa7fb8",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6338006737112-13-f03": {
+    "path": "images/academy/video-stock/videos/noaa-6338006737112-13-f03.mp4",
+    "hash": "aa2e065a4cebc96e7b8a69d5808672a2f624ee661a3bc9d426812a23cd1d701c",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6338006737112-13-f06": {
+    "path": "images/academy/video-stock/videos/noaa-6338006737112-13-f06.mp4",
+    "hash": "178687156a6844c08ba39a6d4eb38d91f3c961756d49b4eb08bfd18ffa83ea8d",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4690128955001-63-f00": {
+    "path": "images/academy/video-stock/videos/noaa-4690128955001-63-f00.mp4",
+    "hash": "342a0cb6a3d82a704d2812b3aac33ad8f574afeeafcc96cd4c181e88ff77066a",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4690128955001-63-f03": {
+    "path": "images/academy/video-stock/videos/noaa-4690128955001-63-f03.mp4",
+    "hash": "886287800b965a6932b57ce20e74805163ea336de9ac525df9eee55d76a8c7bc",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4690128955001-63-f06": {
+    "path": "images/academy/video-stock/videos/noaa-4690128955001-63-f06.mp4",
+    "hash": "a8546fdb71943cfb2f6d4b157cb3aff0a13d8d7d5a3a5cb7a22bb0640e331a73",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6338006737112-13-00": {
+    "path": "images/academy/video-stock/videos/noaa-6338006737112-13-00.mp4",
+    "hash": "cd29fad25cd138b5301718a8536f788fe29616d864c6da928c9ac8fc90f28744",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6338006737112-13-03": {
+    "path": "images/academy/video-stock/videos/noaa-6338006737112-13-03.mp4",
+    "hash": "fd0cfc6b026330c42d19bea5ffd1a7f39b83a957514d3b326e933fd00c6dab75",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6338006737112-13-11": {
+    "path": "images/academy/video-stock/videos/noaa-6338006737112-13-11.mp4",
+    "hash": "934e041e5f4f1e3b50ef514446a57ddf33dcc179f01b5697d90573e208e7cc72",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4690128955001-63-01": {
+    "path": "images/academy/video-stock/videos/noaa-4690128955001-63-01.mp4",
+    "hash": "d831876bdd590cc0b209b151672dd4b31d240414135dbf730de1f0b7e8b1112c",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4690128955001-63-07": {
+    "path": "images/academy/video-stock/videos/noaa-4690128955001-63-07.mp4",
+    "hash": "cab7ce5aabdd356d0d22f32b570f08781f19133b003d04e9afcfb9e1048868a9",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4690128955001-63-11": {
+    "path": "images/academy/video-stock/videos/noaa-4690128955001-63-11.mp4",
+    "hash": "78b565c5999abfa81db0f74631b586271670df4f7fd7b7f8eb40ef703a8e1b3d",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309583217112-15-f00": {
+    "path": "images/academy/video-stock/videos/noaa-6309583217112-15-f00.mp4",
+    "hash": "4050ed1853bd501c6e7e59dcc28c2cb1cbf3eb459fe3d5d61b8f7bee11417082",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309583217112-15-f02": {
+    "path": "images/academy/video-stock/videos/noaa-6309583217112-15-f02.mp4",
+    "hash": "eb355a93ef1c19a4b96a20d2f69937fef2a4e4ac96f05340bd90ee2f6ac7eaa7",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309583217112-15-f05": {
+    "path": "images/academy/video-stock/videos/noaa-6309583217112-15-f05.mp4",
+    "hash": "dd6a4fccec8582b4eaea2f80d9db132a98b81fb63ca686cc2eb8d64406f25502",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309583217112-15-f06": {
+    "path": "images/academy/video-stock/videos/noaa-6309583217112-15-f06.mp4",
+    "hash": "ee9f0da64652a0d2d64e53dcd1bbcf590f0b5a927604d9ab25ab788bd20de63d",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309582910112-16-f00": {
+    "path": "images/academy/video-stock/videos/noaa-6309582910112-16-f00.mp4",
+    "hash": "66aef21334d234b1293b3b346833c42c8c7d33f49d681b277744a5f46539068d",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309582910112-16-f01": {
+    "path": "images/academy/video-stock/videos/noaa-6309582910112-16-f01.mp4",
+    "hash": "03972196df4b3f8d88865b0f25d647c9613e4f354097e3ff91ba7afcc8cef62c",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309582910112-16-f02": {
+    "path": "images/academy/video-stock/videos/noaa-6309582910112-16-f02.mp4",
+    "hash": "840ceeb69188e90aec98bf85b89d70f3c09756dc5d594959d32ac352050f6355",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309582910112-16-f05": {
+    "path": "images/academy/video-stock/videos/noaa-6309582910112-16-f05.mp4",
+    "hash": "c3b46a0effc58e526efe12a6f73b5b4d93dda61c39f657f60b3b97af000a94d3",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309582910112-16-f06": {
+    "path": "images/academy/video-stock/videos/noaa-6309582910112-16-f06.mp4",
+    "hash": "645d66c668cdc99ea4d076a37540bfdd75063221d8e330f71cd2217e39dbf3e3",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309582910112-16-f07": {
+    "path": "images/academy/video-stock/videos/noaa-6309582910112-16-f07.mp4",
+    "hash": "806d8d17b7529e5fa47d46bba86a94a9b4998386840ba4d9bc570e10f56cf5dd",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309582910112-16-f09": {
+    "path": "images/academy/video-stock/videos/noaa-6309582910112-16-f09.mp4",
+    "hash": "ef53253f6a801563a3755b2094d373e6fcf2d7b7c0507f2750df5e1b5757f606",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309585717112-17-f00": {
+    "path": "images/academy/video-stock/videos/noaa-6309585717112-17-f00.mp4",
+    "hash": "50fca8185362ffe65bebba87a5340bb0849a57bce3d90fdbbae24983f5a54510",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309585717112-17-f01": {
+    "path": "images/academy/video-stock/videos/noaa-6309585717112-17-f01.mp4",
+    "hash": "4ec7a12020bf02001fda96f9441fae9a14b1e3700226743bd1c2697bc400d903",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309585717112-17-f04": {
+    "path": "images/academy/video-stock/videos/noaa-6309585717112-17-f04.mp4",
+    "hash": "3a30875aae8f1b58e1da3496f4ee594755e7f6d8753ac0a5aa34b4d779d6f055",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309585717112-17-f06": {
+    "path": "images/academy/video-stock/videos/noaa-6309585717112-17-f06.mp4",
+    "hash": "51e0c8986ef86e8d619049790771bb40438f6848ac93d67989098ee060ac55ca",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309585717112-17-f07": {
+    "path": "images/academy/video-stock/videos/noaa-6309585717112-17-f07.mp4",
+    "hash": "f5087f88ccfc386d075b87a027b75ca9c546b81483f79873515c060f66951ef3",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2451927045001-64-f03": {
+    "path": "images/academy/video-stock/videos/noaa-2451927045001-64-f03.mp4",
+    "hash": "77dbf0be8609c9b28cad98775416696e754c08a797ac5cdaced844f16c652fae",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2245475725001-66-01": {
+    "path": "images/academy/video-stock/videos/noaa-2245475725001-66-01.mp4",
+    "hash": "029d563266ebbc9909048de090e7184a7a99035404e065ef9a66c2db95ad8b30",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2245475725001-66-05": {
+    "path": "images/academy/video-stock/videos/noaa-2245475725001-66-05.mp4",
+    "hash": "10a3eeaa6ce11be7271b512242df5031722160251ab51dead6e5dc546ea7f947",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2245475725001-66-08": {
+    "path": "images/academy/video-stock/videos/noaa-2245475725001-66-08.mp4",
+    "hash": "61e3da6d18ed7cfd7efcd9bd6e774b90e3a016b7aa6ec966428e5435a0179c2b",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2245475725001-66-10": {
+    "path": "images/academy/video-stock/videos/noaa-2245475725001-66-10.mp4",
+    "hash": "a2a0a003adfa27f480d9b031182590ad5d0c11fbbe0b4472a06ce896d17df081",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5231464663001-01-f00": {
+    "path": "images/academy/video-stock/videos/noaa-5231464663001-01-f00.mp4",
+    "hash": "782e77cabf71b74a0c55c7187e16e2cfa86bd73ae3e02f07cadd4f12bdcb65b4",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5231464663001-01-f01": {
+    "path": "images/academy/video-stock/videos/noaa-5231464663001-01-f01.mp4",
+    "hash": "8417449fca461e4d9ae2f3fe18583cb21f1ffce18c5e6689ade7b665c1a141eb",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5231464663001-01-f04": {
+    "path": "images/academy/video-stock/videos/noaa-5231464663001-01-f04.mp4",
+    "hash": "d3361c2903ecb9f4ecc944e6cedd8a4ec88e6e9aa5875ea5daf3c4a263a5bd47",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-1741901755001-65-f00": {
+    "path": "images/academy/video-stock/videos/noaa-1741901755001-65-f00.mp4",
+    "hash": "8820fc6c4e1e5fc3597c42507b14cde81ae10b41c4f69a40d6dd6fb1f55fa2ed",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-1741901755001-65-f06": {
+    "path": "images/academy/video-stock/videos/noaa-1741901755001-65-f06.mp4",
+    "hash": "0bcad26f4951333b1cf27396b3dba95da45662ec1a2393ca407a04b023bab25b",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-1741901755001-65-f07": {
+    "path": "images/academy/video-stock/videos/noaa-1741901755001-65-f07.mp4",
+    "hash": "5ea5c3f8fa800eeb0c3dd7cdce8fc3212d5675e6b28eadc42cf56cf102a1543b",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-1741901755001-65-f08": {
+    "path": "images/academy/video-stock/videos/noaa-1741901755001-65-f08.mp4",
+    "hash": "42f44c6b1bc0e90f08408ec2f3128749a20d982f33b08e7ecdb4e9fb68bf155c",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309586010112-18-f01": {
+    "path": "images/academy/video-stock/videos/noaa-6309586010112-18-f01.mp4",
+    "hash": "db0a06cfae58f05fde9ac3361154142b0c594195024faf47e1a2019702ee4697",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309586010112-18-f03": {
+    "path": "images/academy/video-stock/videos/noaa-6309586010112-18-f03.mp4",
+    "hash": "51743de40a27733936202b49b3dad827e2312327aabf39ed4ea14e8a50fda575",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309586010112-18-f07": {
+    "path": "images/academy/video-stock/videos/noaa-6309586010112-18-f07.mp4",
+    "hash": "124f0da0b2ddb569cff712356b4d5fac3a4c8cb4316409734fde6d49faa618fc",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309587060112-14-f03": {
+    "path": "images/academy/video-stock/videos/noaa-6309587060112-14-f03.mp4",
+    "hash": "0f87f2c4c5cc419fd43b393172016d85ee78f6bff443aa1abb42c446f49c7321",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309587060112-14-f04": {
+    "path": "images/academy/video-stock/videos/noaa-6309587060112-14-f04.mp4",
+    "hash": "36d39e8ba8fc3265983a5a4edbb1623702f4f24f593b6f73c11df74ecb6d0879",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309587060112-14-f05": {
+    "path": "images/academy/video-stock/videos/noaa-6309587060112-14-f05.mp4",
+    "hash": "edbc41dfdfc259f96655f172896192d280ad6c6c65889267cf2ef0dd57b56ab0",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309587060112-14-f06": {
+    "path": "images/academy/video-stock/videos/noaa-6309587060112-14-f06.mp4",
+    "hash": "5cf6b8f97ae329bc0d7bc0e8d96c91f5cae6e3ff3b9a51ec087f1a8360b8143a",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6309587060112-14-f08": {
+    "path": "images/academy/video-stock/videos/noaa-6309587060112-14-f08.mp4",
+    "hash": "ce2210f40e2cf2252c7f638acd5559407f1001e54c8ffa8864637d77e785de4f",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5522266097001-49-f03": {
+    "path": "images/academy/video-stock/videos/noaa-5522266097001-49-f03.mp4",
+    "hash": "b6a70e24213052063666578252457e7115982951e6a11451d1858a7f4bc320ff",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5522266097001-49-f05": {
+    "path": "images/academy/video-stock/videos/noaa-5522266097001-49-f05.mp4",
+    "hash": "bd1c6af7280842f869c6db1eb8ed6d03acb70f9896fa75f3d12344ffa567d098",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5522266097001-49-f08": {
+    "path": "images/academy/video-stock/videos/noaa-5522266097001-49-f08.mp4",
+    "hash": "b3aac4b08f045c85ce1ec7d16921deb158457b6008700ab18e467e98f63d2253",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6306476509112-20-f06": {
+    "path": "images/academy/video-stock/videos/noaa-6306476509112-20-f06.mp4",
+    "hash": "bfd7a5514bdf45a127cb54439d5f0c406d1d692d13fd6ad513fb76882f4c67cf",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6306476509112-20-f08": {
+    "path": "images/academy/video-stock/videos/noaa-6306476509112-20-f08.mp4",
+    "hash": "0440878a2eca42757adadb01693f852fca90cdaa6715afc41168674e16b2783a",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6306476509112-20-f09": {
+    "path": "images/academy/video-stock/videos/noaa-6306476509112-20-f09.mp4",
+    "hash": "765c12703cf2e5cf7c1bc08b0690a52623367380261d67c4828bb100f8bb9d44",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-3863054329001-46-f01": {
+    "path": "images/academy/video-stock/videos/noaa-3863054329001-46-f01.mp4",
+    "hash": "9d6e4bf34da76ce00a6dc2c39a097f89c85acaa1401c775c92cb35d71984596c",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-3863054329001-46-f02": {
+    "path": "images/academy/video-stock/videos/noaa-3863054329001-46-f02.mp4",
+    "hash": "1e08a7ca711dc79430fae7794bf760f0a0b0191eea8975c4cda2e7f8cb53f966",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-3863054329001-46-f03": {
+    "path": "images/academy/video-stock/videos/noaa-3863054329001-46-f03.mp4",
+    "hash": "b8ddd48b85a7c1fdb446605faea05aa36532b2bebbf05a291ef09278415d7924",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-3863054329001-46-f04": {
+    "path": "images/academy/video-stock/videos/noaa-3863054329001-46-f04.mp4",
+    "hash": "9a5e5accb0c7eb5942386eaa42973dd3b527fd515eb672657bb8776846b899f7",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-3863054329001-46-f05": {
+    "path": "images/academy/video-stock/videos/noaa-3863054329001-46-f05.mp4",
+    "hash": "24e2d05c323bd4b8bc90911451755a6500f2bb2c988e26b68c9a258504f773c0",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-3863054329001-46-f06": {
+    "path": "images/academy/video-stock/videos/noaa-3863054329001-46-f06.mp4",
+    "hash": "912391cc099131e3e26b77a83a7f0b83e202f2baec867cc812f6d48b050ec0c3",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-3863054329001-46-f07": {
+    "path": "images/academy/video-stock/videos/noaa-3863054329001-46-f07.mp4",
+    "hash": "5429f474c2fe24e04aabd04685cfda9c0ccaa7ce30fdc28e9cb622326f6d22f2",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-3863054329001-46-f08": {
+    "path": "images/academy/video-stock/videos/noaa-3863054329001-46-f08.mp4",
+    "hash": "cbb6bd8600b609a86e88150ffa473cab691ec1ee018610e48b3b3ba959514d4a",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4651707268001-06-01": {
+    "path": "images/academy/video-stock/videos/noaa-4651707268001-06-01.mp4",
+    "hash": "db6f18e387161c1f24cd9a938801ab4acbd967eb6f723a2cac592c502af7b072",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4651707268001-06-03": {
+    "path": "images/academy/video-stock/videos/noaa-4651707268001-06-03.mp4",
+    "hash": "2301dfc3fc506342eb6f67f815baf18c36a2f0e4bdc4e7aa5c010747fbf82581",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4651707268001-06-06": {
+    "path": "images/academy/video-stock/videos/noaa-4651707268001-06-06.mp4",
+    "hash": "37b54bbb5e980cd02ce76f72b0c9119793cb223fd0f11268e1552a6696f45bcc",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4651707268001-06-10": {
+    "path": "images/academy/video-stock/videos/noaa-4651707268001-06-10.mp4",
+    "hash": "f878754b023d7f7d8140070ad2903943d4858d2a831f6e3b1e8b105c2f46e376",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4651707268001-06-11": {
+    "path": "images/academy/video-stock/videos/noaa-4651707268001-06-11.mp4",
+    "hash": "ac23a518c8bd47db097da09b993666a90204daa163a0996d0d851172dfea93b7",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5231418011001-02-06": {
+    "path": "images/academy/video-stock/videos/noaa-5231418011001-02-06.mp4",
+    "hash": "807ee9138b64524d0ea7aa4312c99fb8e94fc42f71f77cb22a51b1bd9a0f130d",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5722562725001-10-02": {
+    "path": "images/academy/video-stock/videos/noaa-5722562725001-10-02.mp4",
+    "hash": "3a93d77af6b6aa757759f758485c70385ff36d219f3a65fb71fe71db5e9daa53",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5722562725001-10-05": {
+    "path": "images/academy/video-stock/videos/noaa-5722562725001-10-05.mp4",
+    "hash": "2ac9a7b5d7ecd57480113118cd3ac971273e5c80d5aa6c156125661d7fd39b43",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4088881464001-11-01": {
+    "path": "images/academy/video-stock/videos/noaa-4088881464001-11-01.mp4",
+    "hash": "4f3dd86b7d8d5a40a86f6b3fe5fec656ae1bc2126122cfc62ca6551dfb656223",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-897671496001-24-00": {
+    "path": "images/academy/video-stock/videos/noaa-897671496001-24-00.mp4",
+    "hash": "ff9915d3aeb0156074a97dbaae170002de7f95cecffe6cabd24c5687f503459f",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-897660927001-25-00": {
+    "path": "images/academy/video-stock/videos/noaa-897660927001-25-00.mp4",
+    "hash": "65233bc42f07a19d92cbcf1965ff5fdd6469f5fadf6ab1f3f5f9acd21f219f5d",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-897660927001-25-01": {
+    "path": "images/academy/video-stock/videos/noaa-897660927001-25-01.mp4",
+    "hash": "b87866836dc1e7464edb2648fa91ff7e634554e687ebcfd17b3d6a10fd162318",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2916355609001-31-00": {
+    "path": "images/academy/video-stock/videos/noaa-2916355609001-31-00.mp4",
+    "hash": "f82ba9da6f1a3e6e679853ebdbdda17bcf1ac052a7b937a3a8e6de0a29a8efe2",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2916355609001-31-02": {
+    "path": "images/academy/video-stock/videos/noaa-2916355609001-31-02.mp4",
+    "hash": "d792e621e411f586c020772a9b74484156a3daa18cfb7844461b8d042cae7b46",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2916355609001-31-03": {
+    "path": "images/academy/video-stock/videos/noaa-2916355609001-31-03.mp4",
+    "hash": "9a94808f8f699bae386b346c6e8f530d40591d58be6a7b5eb4f6b89f34dbc7bd",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4084488077001-38-00": {
+    "path": "images/academy/video-stock/videos/noaa-4084488077001-38-00.mp4",
+    "hash": "a5d881b23995ef01724a8d3c1aea5ef89834d162ae9e27708a8451ecac2e71af",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4084488077001-38-03": {
+    "path": "images/academy/video-stock/videos/noaa-4084488077001-38-03.mp4",
+    "hash": "d5649bf328a590b954806d1152ff7d0431ac32670aaeb13f9ffbd531a0f02695",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4084488077001-38-05": {
+    "path": "images/academy/video-stock/videos/noaa-4084488077001-38-05.mp4",
+    "hash": "0d110c034bc4ea7d642501636d5a0e7a05442166c7ef125ce880f3db6302210b",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5352712499001-34-00": {
+    "path": "images/academy/video-stock/videos/noaa-5352712499001-34-00.mp4",
+    "hash": "330e687a5a5c78132e2e682038bcc3fbdbd4fa700d91c2e7f5b8707e4c98894a",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5352712499001-34-02": {
+    "path": "images/academy/video-stock/videos/noaa-5352712499001-34-02.mp4",
+    "hash": "f88710663072750269eaada7d29e6ec7f904935307e6672136641c4ab4387af5",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5352712499001-34-04": {
+    "path": "images/academy/video-stock/videos/noaa-5352712499001-34-04.mp4",
+    "hash": "ca02f760c8341c0daf77dfecc5305a214e031a0872328acc8bd5ab7e26bc6b8c",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4419966618001-35-00": {
+    "path": "images/academy/video-stock/videos/noaa-4419966618001-35-00.mp4",
+    "hash": "81cd7b9c3f5bd02339b6e96da883b0796b768de39d27a0d3c475d660dc72380b",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4419966618001-35-01": {
+    "path": "images/academy/video-stock/videos/noaa-4419966618001-35-01.mp4",
+    "hash": "3424bb930ecb6f3eead6c500ea88948a8e0dbb8b1555f6afaffb88f0b3eb43ee",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4419966618001-35-04": {
+    "path": "images/academy/video-stock/videos/noaa-4419966618001-35-04.mp4",
+    "hash": "5c11d9880cb09ff57051a59d9c444b0009501708b1450aaab0ff94b859f9d1b9",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4419966618001-35-06": {
+    "path": "images/academy/video-stock/videos/noaa-4419966618001-35-06.mp4",
+    "hash": "cd8a159641cc4851cf20f370514d07da4f585180622f68bd154583cb20051e93",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2229132133001-43-00": {
+    "path": "images/academy/video-stock/videos/noaa-2229132133001-43-00.mp4",
+    "hash": "45830177e4a6415fbfd1f6d89fba9398f8b2536cef07b8a91892febacc0f2ad2",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-2229132133001-43-01": {
+    "path": "images/academy/video-stock/videos/noaa-2229132133001-43-01.mp4",
+    "hash": "a293bb0960a011e14d384592a9b0f18dc3a0af200bcc7d6d731affda6bbf2035",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4768156052001-47-01": {
+    "path": "images/academy/video-stock/videos/noaa-4768156052001-47-01.mp4",
+    "hash": "26c24967a8488a878bb4612ee45d2543f139c36903cb495eeaf5e09f804e6033",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4768156052001-47-02": {
+    "path": "images/academy/video-stock/videos/noaa-4768156052001-47-02.mp4",
+    "hash": "688be4760191b96e540ea5fd2bae3b274488254b18f1ad791d76cd3586aecb93",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4768156052001-47-03": {
+    "path": "images/academy/video-stock/videos/noaa-4768156052001-47-03.mp4",
+    "hash": "5f2c0b591a7912331495ef12ac9305d5a70c9266097fa37934565efb4569e11d",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6039896460001-04-f03": {
+    "path": "images/academy/video-stock/videos/noaa-6039896460001-04-f03.mp4",
+    "hash": "4ea0fc3282b1ee6396e4b8565a585f7f94c75f36ca97efb5b23830d41fa74be4",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6039896460001-04-f06": {
+    "path": "images/academy/video-stock/videos/noaa-6039896460001-04-f06.mp4",
+    "hash": "fc906065cdc82ab5b0185167d527835aa603301ef3cebb00191215e81c1d7d68",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6039896460001-04-f08": {
+    "path": "images/academy/video-stock/videos/noaa-6039896460001-04-f08.mp4",
+    "hash": "901d1e366a8935a0c8475ae0f0b203ecbac833867aad6addae48a8a9f5d3e99c",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4084857759001-30-f00": {
+    "path": "images/academy/video-stock/videos/noaa-4084857759001-30-f00.mp4",
+    "hash": "664e7c6467599f9967b1442cf95dbbb11bd920778c97b03685dcd50c403458d1",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4084857759001-30-f03": {
+    "path": "images/academy/video-stock/videos/noaa-4084857759001-30-f03.mp4",
+    "hash": "4d945a525bf5f6be522819b4574b8456dac5d727803ac0f9c2dcb94efa3615cc",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-4084857759001-30-f09": {
+    "path": "images/academy/video-stock/videos/noaa-4084857759001-30-f09.mp4",
+    "hash": "22e25d2c5765c082b235f7cf68afdafea7b68c156eda82e26b237318bb057d25",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6313425635112-40-f01": {
+    "path": "images/academy/video-stock/videos/noaa-6313425635112-40-f01.mp4",
+    "hash": "e4eae22f648def8d249fe5631df532c0476324d08c3141921e7a2cc16bfd78c8",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6313425635112-40-f03": {
+    "path": "images/academy/video-stock/videos/noaa-6313425635112-40-f03.mp4",
+    "hash": "198c7dd122b402c041cfab5f8e02e62d516272d4ef8b55113f590e44678b5542",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6313425635112-40-f06": {
+    "path": "images/academy/video-stock/videos/noaa-6313425635112-40-f06.mp4",
+    "hash": "0cff8e5bd9af616f5f55ae27c882ffd9f02c9f7e179f6f2b79f7042f7aa7ec58",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5305427942001-09-00": {
+    "path": "images/academy/video-stock/videos/noaa-5305427942001-09-00.mp4",
+    "hash": "d5d0f483909e24854fdc7979163cce5d413cafe0c5a74360cbd61333091c7db2",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5742584310001-42-f00": {
+    "path": "images/academy/video-stock/videos/noaa-5742584310001-42-f00.mp4",
+    "hash": "bf2e7a0cf31bd4c9694d92e6a70831c7ec628d0ca06c03c92f4bc606e3e66696",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5742584310001-42-f07": {
+    "path": "images/academy/video-stock/videos/noaa-5742584310001-42-f07.mp4",
+    "hash": "bd8a996bf2c2f0c676424744e19c511857e9b94744dc831feae9535b19367ed3",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5742584310001-42-f08": {
+    "path": "images/academy/video-stock/videos/noaa-5742584310001-42-f08.mp4",
+    "hash": "4031abd27bee9b2fef12d6d3d164f28f5f9cd79ffda780391d501d79ef268cbc",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-5362501596001-50-f08": {
+    "path": "images/academy/video-stock/videos/noaa-5362501596001-50-f08.mp4",
+    "hash": "cbdfa644f595ed0d5eb5f37bd6c271ab575703067b3ccd626c6b5214b829a010",
+    "mime": "video/mp4"
+  },
+  "stock-video-noaa-6271577886001-56-f03": {
+    "path": "images/academy/video-stock/videos/noaa-6271577886001-56-f03.mp4",
+    "hash": "051db71442830abefe9c054e4717eac68d97bf83d8f96739b61bdd0f0af947e8",
+    "mime": "video/mp4"
+  }
+}
