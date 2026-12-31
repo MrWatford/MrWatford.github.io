@@ -96,13 +96,14 @@ function detail(r){
  if(r.id==="05")steps.append(how("When your music sounds right, click Export video, choose MP4 if available (WebM works too), then Render & download.","L19"));
  const other=make("details","vc-how");other.append(make("summary","","More help for this lesson"));r.demos.forEach(id=>{const d=lesson(id);if(d)other.append(make("p","",d.name),video(d.demo,d.name,window.WatfordClassroomDemoPosters[d.id]));});other.addEventListener("toggle",()=>{if(!other.open)other.querySelectorAll("video").forEach(v=>v.pause());});steps.append(other);
  const act=make("div","vc-actions");act.append(go());steps.append(act);const checkArea=make("div");while(steps.children.length>1)checkArea.append(steps.children[1]);steps.append(checkArea);localChecks(checkArea,r,stepRows.length);root.append(steps);
- const submit=make("section","vc-panel vc-submit");submit.append(make("h2","","3. Check and email your work"));const ol=make("ol");[
+ const submit=make("section","vc-panel vc-submit");submit.append(make("h2","","3. Grade and email your work"));const ol=make("ol");[
  "In the editor, click Play and watch the entire film. Use "+(isCreate?"Check project":"Check work")+" for feedback. These checks are not your grade.",
  "Change Project title to Lesson "+r.id+" - Your Name (use your own name).",
  "Click Export video → MP4 if available, otherwise WebM. Use 480p / Fast / 24 fps for a smaller classroom file, then Render & download. Keep the tab open until it finishes. Check the video file plays.",
- "Open your school email. Attach your finished video to a new message to Mr. Watford (he will give you the address in class). Subject: Video Lesson "+r.id+" - Your Name.",
+ "Click Check & grade my video below. Select this lesson and choose the exported file. Review the score and download the score report.",
+ "Open your school email. Attach your finished video and score report to a new message to Mr. Watford (he will give you the address in class). Subject: Video Lesson "+r.id+" - Your Name.",
  "Keep a backup with Save file. Only attach the editable .watfordvideo project or media credits file if your teacher requests it; include any required source credits."
- ].forEach(x=>ol.append(make("li","",x)));submit.append(ol,make("p","vc-detail-note","If the video is too large to attach, try 480p at export or ask your teacher for another turn-in method. Nothing is sent until you send the email yourself. Check marks only stay in this browser and are for your own reference."));root.append(submit);
+ ].forEach(x=>ol.append(make("li","",x)));submit.append(ol,link("Check & grade my video →","grade.html?lesson="+r.id,"vc-primary"),make("p","vc-detail-note","If the video is too large to attach, try 480p at export or ask your teacher for another turn-in method. Nothing is sent until you send the email yourself. Check marks only stay in this browser and are for your own reference."));root.append(submit);
  const nav=make("nav","vc-nav");nav.setAttribute("aria-label","Lesson navigation");const i=rows.indexOf(r);if(i>0)nav.append(link("← Lesson "+Number(rows[i-1].id),"classroom.html?lesson="+rows[i-1].id,"vc-secondary"));if(i<rows.length-1)nav.append(link("Lesson "+Number(rows[i+1].id)+" →","classroom.html?lesson="+rows[i+1].id,"vc-secondary"));root.append(nav);
 }
 list();const q=new URLSearchParams(location.search).get("lesson");const r=rows.find(x=>x.id===q);if(r)detail(r);
