@@ -8,6 +8,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700;800&family=Patrick+Hand+SC&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    #chapter-5 .mission-theater { margin: 0; }
+    #chapter-5 .mission-theater summary {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: 12px; border: 2px solid var(--line);
+      color: var(--ink); font-weight: 700; cursor: pointer; list-style: none;
+    }
+    #chapter-5 .mission-theater summary::-webkit-details-marker { display: none; }
+    #chapter-5 .mission-theater summary:hover,
+    #chapter-5 .mission-theater[open] summary { border-color: var(--green-600); background: var(--green-50); }
+    #chapter-5 .mission-theater summary:focus-visible { outline: 3px solid var(--green-600); outline-offset: 3px; }
+    #chapter-5 .mission-theater .mission-label { min-width: 0; flex: 1; }
+    #chapter-5 .mission-theater .ic { font-size: 1.3rem; flex-shrink: 0; }
+    #chapter-5 .mission-theater .mission-arrow { margin-left: auto; flex-shrink: 0; color: var(--green-700); }
+    #chapter-5 .mission-theater .mission-arrow::before { content: "▾"; }
+    #chapter-5 .mission-theater[open] .mission-arrow::before { content: "▴"; }
+    #chapter-5 .mission-theater .mini-list { margin-top: 10px; }
+    #chapter-5 .mission-theater .mini-list a > span:last-child { min-width: 0; overflow-wrap: break-word; }
+  </style>
 </head>
 <body data-tips="Watch the chapter preview before we start each new chapter.|Use the chapter buttons at the top to jump to your chapter.">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -247,6 +266,23 @@
                 <li><span class="soon"><span class="ic" aria-hidden="true">🧪</span> Labs coming soon</span></li>
                 <li><a href="kit-guide.html#g6-ch5"><span class="ic" aria-hidden="true">🧰</span> Science kits for this chapter</a></li>
               </ul>
+              <h3>Lesson videos</h3>
+              <details class="mission-theater" id="space-mission-theater">
+                <summary><span class="ic" aria-hidden="true">🎬</span><span class="mission-label"><strong>Space Mission Theater</strong><br><small>11 short videos • real launches, astronauts &amp; space discoveries</small></span><span class="mission-arrow" aria-hidden="true"></span></summary>
+                <ul class="mini-list">
+                  <li><a href="https://www.youtube.com/watch?v=1rbdKjPS-lA" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🔭</span> <span><strong>Hubble Space Telescope Repair Mission</strong><br><small>NASA · YouTube · 1:00 · Astronauts repair an orbiting telescope.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=7aKYeRSYLB0" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🚀</span> <span><strong>Atlantis: The Final Shuttle Launch</strong><br><small>NASA · YouTube · 2:33 · See the countdown and liftoff.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=ToHhQUhdyBY" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌎</span> <span><strong>Apollo 8: Christmas Eve 1968</strong><br><small>NASA · YouTube · 2:01 · Hear the crew read Genesis from lunar orbit.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=xSdHina-fTk" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌕</span> <span><strong>Apollo 11: One Small Step</strong><br><small>NASA · YouTube · 0:56 · Watch the first human steps on the Moon.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=ZVfhztmK9zI" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🪶</span> <span><strong>Apollo 15: Hammer and Feather</strong><br><small>NASA · YouTube · 0:48 · See how objects fall in a vacuum.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=AOdesbDyk6I" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🛰️</span> <span><strong>Soyuz: Journey to the Space Station</strong><br><small>ESA · YouTube · 1:56 · Follow the trip from launch to docking.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=o8TssbmY-GM" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💧</span> <span><strong>Wringing Out Water in Space</strong><br><small>CSA · YouTube · 3:18 · Explore surface tension aboard the ISS.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=ur8csYJMpMI" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🛬</span> <span><strong>Atlantis: The Final Shuttle Landing</strong><br><small>NASA · YouTube · 2:34 · Watch the shuttle touch down on a runway.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=-m4iNiNFFto" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🛰️</span> <span><strong>Satellites Released from the ISS</strong><br><small>ESA · YouTube · 1:10 · Watch two tiny satellites enter orbit.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=L1taqzNovbk" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🔴</span> <span><strong>Perseverance: Landing on Mars</strong><br><small>NASA · YouTube · 2:42 · See the descent and touchdown from an onboard camera.</small></span></a></li>
+                  <li><a href="https://www.youtube.com/watch?v=wMnOo2zcjXA" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🚁</span> <span><strong>First Helicopter Flight on Mars</strong><br><small>NASA · YouTube · 0:57 · See Ingenuity take off and land.</small></span></a></li>
+                </ul>
+              </details>
             </div>
           </div>
         </section>
