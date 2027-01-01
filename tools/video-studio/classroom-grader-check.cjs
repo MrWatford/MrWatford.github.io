@@ -31,3 +31,27 @@ assert.equal(G.grade("21",meta).full,false);
 assert(!storage.getItem(G.KEY).includes(e.project.name),"no project name or media");
 assert.throws(()=>G.register("21",h,{...meta,duration:120},e.project,{played:true},storage));
 console.log("PASS 25 per-lesson point totals, video-only pending, exact export receipts, wrong file rejection, and perfect repaired timeline.");
+for(const id of ["10","14"]){
+ const r=R.find(x=>x.id===id),e=new E.Engine(A.starter(r.source,C)),p=e.project;
+ const images=p.assets.filter(a=>a.type==="image").slice(0,id==="10"?3:2);
+ images.forEach((a,i)=>e.insert(p.tracks[2].id,a.id,Math.round(i*750/images.length),Math.round((i+1)*750/images.length)-Math.round(i*750/images.length)));
+ const label=e.insert(p.tracks[3].id,null,0,150);e.updateClip(label,{text:"Sample location or source",props:{titleStyle:id==="10"?"location":"sources"}});
+ const hash="1".repeat(64),meta={width:854,height:480,duration:25};
+ const check=(expected,score)=>{
+  assert.equal(A.check(r.source,e.project).tests.find(c=>c.label.includes("recorded narration")).met,expected);
+  G.register(id,hash,meta,e.project,{},storage);
+  const g=G.grade(id,meta,G.findReceipt(id,hash,meta,storage));
+  assert.equal(g.rows.find(c=>c.label.includes("recorded narration")).status,expected===null?"pending":expected?"pass":"fix");
+  assert.equal(g.earned,score);
+  assert.equal(g.pending,expected===null?22:0);
+ };
+ check(false,78);
+ const a=e.addAsset({id:"narration-"+id,type:"audio",name:"Voiceover",duration:12,recorded:true,hasAudio:true});e.insert(p.tracks[1].id,a,0,300);check(true,100);
+ e.updateTrack(p.tracks[1].id,{muted:true});check(false,78);e.updateTrack(p.tracks[1].id,{muted:false});
+ e.edit("unidentified audio",p=>{delete p.assets.find(a=>a.id==="narration-"+id).recorded;});check(null,78);
+ e.edit("music only",p=>{p.assets.find(a=>a.id==="narration-"+id).category="Music";});check(false,78);
+ const cap=e.insert(p.tracks[3].id,null,150,150);e.updateClip(cap,{text:"A factual explanation",props:{titleStyle:"fact"}});check(true,100);
+ const legacy=G.grade(id,meta,{...G.findReceipt(id,hash,meta,storage),version:1});
+ assert.equal(legacy.pending,22);assert.equal(legacy.earned,78);
+}
+console.log("PASS weather and science narration alternatives, music/mute exclusions, teacher-review pending, caption alternatives and legacy records.");
