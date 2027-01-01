@@ -35,10 +35,10 @@ async function inspectVideo(file,token){
  }finally{v.pause();v.removeAttribute("src");v.load();}
 }
 function render(g,matched,alternate){
- current=g;$("vg-score").textContent=g.earned+" / "+g.checked;$("vg-score-label").textContent=g.full?"technical points":"verified points";$("vg-summary").textContent=g.full?"Technical practice grade: "+g.earned+"%":"Some checks need your original Studio export";
- $("vg-pending").textContent=g.full?"Your finished file was matched to your lesson editing checks.":g.pending+" of 100 points are not automatically graded because the matching lesson export record is unavailable. They are not counted as incorrect."+(alternate?" This file was exported for Lesson "+Number(alternate)+"; choose the matching lesson.":"");
+ current=g;$("vg-score").textContent=g.earned+" / "+g.checked;$("vg-score-label").textContent=g.full?"technical points":"verified points";$("vg-summary").textContent=g.full?"Technical practice grade: "+g.earned+"%":matched?"Some checks need teacher review":"Some checks need your original Studio export";
+ $("vg-pending").textContent=g.full?"Your finished file was matched to your lesson editing checks.":g.pending+" of 100 points are not automatically graded "+(matched?"and need your teacher’s review.":"because the matching lesson export record is unavailable.")+" They are not counted as incorrect."+(alternate?" This file was exported for Lesson "+Number(alternate)+"; choose the matching lesson.":"");
  $("vg-details").textContent="Lesson "+Number(g.id)+" • "+g.title+" • "+G.round(g.meta.duration)+" seconds • "+g.meta.width+" × "+g.meta.height;
- $("vg-checks").replaceChildren(...g.rows.map(x=>{const li=make("li"),head=make("div","vg-row-head");head.append(make("strong","",x.label),make("span","vg-mark "+x.status,x.status==="pending"?"Not checked":x.points+" / "+x.max));li.append(head,make("p","vg-tip",x.status==="pending"?"Export this lesson on this device to verify this check.":x.status==="fix"?x.tip:"Verified."));return li;}));
+ $("vg-checks").replaceChildren(...g.rows.map(x=>{const li=make("li"),head=make("div","vg-row-head");head.append(make("strong","",x.label),make("span","vg-mark "+x.status,x.status==="pending"?"Not checked":x.points+" / "+x.max));li.append(head,make("p","vg-tip",x.status==="pending"?(matched?x.tip:"Export this lesson on this device to verify this check."):x.status==="fix"?x.tip:"Verified."));return li;}));
  $("vg-teacher").textContent=g.teacher;result.hidden=false;result.focus();
 }
 form.addEventListener("submit",async event=>{
