@@ -16,13 +16,14 @@
     if(!data||typeof data!=='object'||Object.keys(data).length!==expected.length)throw Error('Incomplete class notes');
     for(const id of expected){
       const section=data[id];
-      if(!section||typeof section.title!=='string'||!Array.isArray(section.groups)||!section.groups.length||section.groups.some(g=>typeof g.heading!=='string'||!Array.isArray(g.points)||!g.points.length||g.points.some(p=>typeof p!=='string'||!p.trim())))throw Error('Invalid section '+id);
+      if(!section||typeof section.title!=='string'||!Array.isArray(section.groups)||section.groups.some(g=>typeof g.heading!=='string'||!Array.isArray(g.points)||!g.points.length||g.points.some(p=>typeof p!=='string'||!p.trim())))throw Error('Invalid section '+id);
     }
     const fragment=document.createDocumentFragment();
     for(let chapter=1;chapter<=5;chapter++){
       const body=el('div',undefined,'cn-chapter-list');
       for(const id of expected.filter(id=>id.startsWith(chapter+'.'))){
         const section=data[id], notes=el('div',undefined,'cn-section-body');
+        if(!section.groups.length){const pending=el('p','Class notes for this section will be added here. If you missed class, check with Mr. Watford in the meantime.','cn-pending');notes.append(pending);}
         for(const group of section.groups){
           const article=el('article',undefined,'cn-group'), ul=el('ul');
           article.append(el('h4',group.heading));
@@ -34,7 +35,7 @@
           }
           article.append(ul);notes.append(article);
         }
-        body.append(disclosure(id+' · '+section.title,'cn-section','cn-sections-'+chapter,notes));
+        body.append(disclosure(id+' · '+section.title+(section.groups.length?'':' · Coming soon'),'cn-section','cn-sections-'+chapter,notes));
       }
       fragment.append(disclosure('Chapter '+chapter+' · '+chapterTitles[chapter-1],'cn-chapter','cn-chapters',body));
     }
@@ -45,7 +46,7 @@
     try{
       const response=await fetch('grade-6-class-notes.json?v=1',{credentials:'same-origin'});
       if(!response.ok)throw Error('Notes unavailable');
-      render(await response.json());loaded=true;status.textContent='48 sections available. Choose a chapter to begin.';
+      const data=await response.json();render(data);loaded=true;const ready=expected.filter(id=>data[id].groups.length).length;status.textContent=ready===0?'48 sections listed. Class notes will be added soon.':ready===48?'48 sections available. Choose a chapter to begin.':ready+' of 48 sections have notes available. More notes are coming soon.';
     }catch(error){status.textContent='The notes could not load. Check your connection and try again.';status.className='cn-status-error';const retry=el('button','Retry');retry.type='button';retry.addEventListener('click',load);status.append(document.createTextNode(' '),retry);}
     finally{loading=false;}
   }
