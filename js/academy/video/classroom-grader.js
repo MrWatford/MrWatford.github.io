@@ -3,7 +3,7 @@
    No student name, video bytes, remote submissions or final teacher grade. */
 (function(root,factory){const api=factory(root.WatfordVideoEngine,root.WatfordVideoLessons,root.WatfordVideoAssignments,root.WatfordClassroomLessons);if(typeof module==="object"&&module.exports)module.exports=api;else root.WatfordVideoGrade=api;})(globalThis,function(E,L,A,rows){
 "use strict";
-const KEY="watford-video-classroom-grade-v1",LIMIT=40,VERSION=1;
+const KEY="watford-video-classroom-grade-v1",LIMIT=40,VERSION=2;
 const lesson=id=>rows.find(r=>r.id===id);
 const near=(v,target,tolerance)=>Math.abs(v-target)<=tolerance;
 const validHash=s=>typeof s==="string"&&/^[a-f0-9]{64}$/i.test(s);
@@ -29,7 +29,7 @@ function checksFor(id,p,events={}){
  E.validate(p);
  if(r.stage==="Create"){
   const filtered=visibleProject(p),result=A.check(r.source,filtered,events);
-  return result.tests.slice(2).map(c=>({label:c.label,met:!!c.met}));
+  return result.tests.slice(2).map(c=>({label:c.label,met:c.met===null?null:!!c.met}));
  }
  const technical=L.check(r.source,p,{events}).results.map(c=>({label:c.text,met:!!c.met,tip:c.hint}));
  // Grade the independently demonstrated skills. Playback is not a second deduction
@@ -49,7 +49,7 @@ function rules(id){
  return {r,duration,ratio,fixed,model:model.map((c,i)=>({...c,max:weights[i]}))};
 }
 function validMeta(v){return v&&Number.isFinite(v.duration)&&v.duration>0&&v.duration<=901&&Number.isInteger(v.width)&&v.width>0&&v.width<=16384&&Number.isInteger(v.height)&&v.height>0&&v.height<=16384;}
-function read(storage){try{const v=JSON.parse(storage?.getItem(KEY)||"[]");return Array.isArray(v)?v.filter(x=>x&&x.version===VERSION&&validHash(x.hash)&&lesson(x.lessonId)&&validMeta(x.meta)&&Array.isArray(x.results)&&x.results.every(y=>typeof y==="boolean")&&Number.isFinite(x.created)).slice(0,LIMIT):[];}catch{return [];}}
+function read(storage){try{const v=JSON.parse(storage?.getItem(KEY)||"[]");return Array.isArray(v)?v.filter(x=>x&&[1,VERSION].includes(x.version)&&validHash(x.hash)&&lesson(x.lessonId)&&validMeta(x.meta)&&Array.isArray(x.results)&&x.results.every(y=>typeof y==="boolean"||y===null)&&Number.isFinite(x.created)).slice(0,LIMIT):[];}catch{return [];}}
 function register(id,hash,meta,project,events,storage){
  const {r}=spec(id);if(!validHash(hash)||!validMeta(meta))throw Error("The export could not be verified.");
  const p=E.validate(project),expected=rules(id);
@@ -80,8 +80,8 @@ function grade(id,meta,receipt=null){
  if(duration){const tolerance=duration[0]===duration[1]?0.45:0.35,met=meta.duration>=duration[0]-tolerance&&meta.duration<=duration[1]+tolerance;add("Required video length",15,met,"Target "+(duration[0]===duration[1]?duration[0]:duration.join("–"))+" seconds; your export is "+round(meta.duration)+" seconds.");}
  if(ratio){const [w,h]=ratio.split(":").map(Number),met=Math.abs(meta.width/meta.height-w/h)/(w/h)<=.025;add("Required video format",10,met,"Target "+ratio+"; your export is "+meta.width+" × "+meta.height+".");}
  // A receipt is only passed by findReceipt after SHA-256 and the decoded metadata match.
- const matched=receipt&&receipt.lessonId===id&&receipt.results?.length===model.length&&receipt.results.every(v=>typeof v==="boolean");
- for(let i=0;i<model.length;i++){const c=model[i];add(c.label,c.max,matched?receipt.results[i]:null,c.tip||"Review this requirement in the assignment instructions or editor's Check project panel.");}
+ const matched=receipt&&receipt.lessonId===id&&receipt.results?.length===model.length&&receipt.results.every(v=>typeof v==="boolean"||v===null);
+ for(let i=0;i<model.length;i++){const c=model[i],alternate=/recorded narration/.test(c.label),met=matched?(alternate&&receipt.version===1?null:receipt.results[i]):null;add(c.label,c.max,met,alternate&&met===null&&matched?"Have your teacher listen to the narration and review the explanation; these points are not deducted.":c.tip||"Review this requirement in the assignment instructions or editor's Check project panel.");}
  const checked=out.filter(x=>x.points!==null).reduce((n,x)=>n+x.max,0),earned=out.reduce((n,x)=>n+(x.points??0),0);
  return {id,title:r.name,checked,earned,pending:100-checked,full:checked===100,rows:out,meta,teacher:"Your teacher separately reviews creativity, accuracy, source credits, storytelling, visual clarity and overall quality. This is a technical practice score, not an official course grade."};
 }
