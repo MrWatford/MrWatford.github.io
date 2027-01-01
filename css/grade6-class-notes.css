@@ -1,0 +1,29 @@
+/* Sixth-grade slide notes: compact disclosure, with nested chapter/section panels. */
+.class-notes{margin:14px 0 0;background:var(--bg,#fbf8f1);border:1px solid #a7b9a7;border-left:4px solid #c39a42;border-radius:12px;color:var(--ink,#222a24);min-width:0}
+.cn-summary,.cn-chapter>summary,.cn-section>summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;min-height:44px;padding:12px 14px;line-height:1.35}
+.cn-summary::-webkit-details-marker,.cn-chapter>summary::-webkit-details-marker,.cn-section>summary::-webkit-details-marker{display:none}
+.cn-summary:hover,.cn-chapter>summary:hover,.cn-section>summary:hover{background:var(--green-50,#f3f8f4)}
+.cn-summary:focus-visible,.cn-chapter>summary:focus-visible,.cn-section>summary:focus-visible{outline:3px solid #c39a42;outline-offset:2px}
+.cn-icon{width:43px;height:43px;flex:none}
+.cn-summary-label{display:flex;flex-direction:column;min-width:0;flex:1}
+.cn-summary-label strong{font:600 1.2rem/1.3 Fredoka,"Nunito Sans",sans-serif}
+.cn-summary-label small{font-size:.86rem;color:var(--muted,#5c6a60);margin-top:3px}
+.cn-chevron{height:9px;width:9px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px auto;flex:none}
+details[open]>summary>.cn-chevron{transform:rotate(225deg);margin-bottom:-4px}
+.cn-content{padding:0 14px 16px;border-top:1px solid #bccbb9}
+.cn-content>p{font-size:.94rem;margin:12px 0;max-width:85ch}
+.cn-chapter,.cn-section{border:1px solid #b9cab8;border-radius:9px;margin:8px 0;background:var(--bg,#fbf8f1);min-width:0}
+.cn-chapter>summary{font-weight:800;color:var(--green-900,#163d24)}
+.cn-chapter>summary>span:first-child,.cn-section>summary>span:first-child{min-width:0;overflow-wrap:anywhere}
+.cn-chapter-list{padding:0 10px 8px}
+.cn-section{margin:5px 0}
+.cn-section>summary{font-size:.94rem;font-weight:700;padding:9px 12px}
+.cn-section-body{padding:10px 14px 15px;background:var(--green-50,#f3f8f4);border-radius:0 0 8px 8px;border-top:1px solid #c7d6c7}
+.cn-group{padding:13px 0;border-bottom:1px solid #becdbe}
+.cn-group:last-child{border-bottom:0}
+.cn-group h4{margin:0 0 6px;font-size:1.07rem;line-height:1.35;overflow-wrap:anywhere}
+.cn-group ul{margin:0;padding-inline-start:1.45rem;font-size:.98rem;line-height:1.55}
+.cn-group li{margin:4px 0;overflow-wrap:anywhere}
+.cn-group strong{font-weight:800}
+.cn-status-error button{border:1px solid #a7b9a7;background:var(--green-50,#f3f8f4);color:var(--ink,#222a24);border-radius:7px;font:inherit;padding:8px 12px;cursor:pointer}
+@media(max-width:500px){.cn-content{padding-inline:8px}.cn-summary{gap:8px;padding:11px}.cn-icon{width:35px;height:35px}.cn-summary-label strong{font-size:1.08rem}.cn-chapter-list{padding-inline:5px}.cn-section-body{padding-inline:11px}}
