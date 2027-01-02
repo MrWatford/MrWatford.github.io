@@ -7,243 +7,620 @@
         "label": "Part 1",
         "slides": 11,
         "start": 1
+      },
+      {
+        "file": "1-1-part2.pdf",
+        "label": "Part 2",
+        "slides": 10,
+        "start": 1
       }
     ],
     "expectedDecks": 2
   },
   "1.2": {
     "title": "Roots and Stems",
-    "decks": [],
+    "decks": [
+      {
+        "file": "1-2.pdf",
+        "label": "Lesson",
+        "slides": 12,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "1.3": {
     "title": "Flower, Fruit, and Seed",
-    "decks": [],
+    "decks": [
+      {
+        "file": "1-3.pdf",
+        "label": "Lesson",
+        "slides": 14,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "1.4": {
     "title": "Plant Families You Should Know",
-    "decks": [],
+    "decks": [
+      {
+        "file": "1-4-part1.pdf",
+        "label": "Part 1",
+        "slides": 10,
+        "start": 1
+      },
+      {
+        "file": "1-4-part2.pdf",
+        "label": "Part 2",
+        "slides": 11,
+        "start": 1
+      }
+    ],
     "expectedDecks": 2
   },
   "1.5": {
     "title": "The World of Trees",
-    "decks": [],
+    "decks": [
+      {
+        "file": "1-5.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "1.6": {
     "title": "Broadleaf Trees",
-    "decks": [],
+    "decks": [
+      {
+        "file": "1-6.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "1.7": {
     "title": "Conifers, Redwoods, Cypresses, and Palms",
-    "decks": [],
+    "decks": [
+      {
+        "file": "1-7-part1.pdf",
+        "label": "Part 1",
+        "slides": 11,
+        "start": 1
+      },
+      {
+        "file": "1-7-part2.pdf",
+        "label": "Part 2",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 2
   },
   "1.8": {
     "title": "Plant Surprises: Ferns, Mosses, Algae, Fungi, and Lichens",
-    "decks": [],
+    "decks": [
+      {
+        "file": "1-8-part1.pdf",
+        "label": "Part 1",
+        "slides": 12,
+        "start": 1
+      },
+      {
+        "file": "1-8-part2.pdf",
+        "label": "Part 2",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 2
   },
   "2.1": {
     "title": "Classification",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-1.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.2": {
     "title": "Insects",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-2.pdf",
+        "label": "Lesson",
+        "slides": 14,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.3": {
     "title": "Familiar Orders of Insects",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-3.pdf",
+        "label": "Lesson",
+        "slides": 11,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.4": {
     "title": "Spiders: Arthropod Engineers",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-4.pdf",
+        "label": "Lesson",
+        "slides": 11,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.5": {
     "title": "A Selection of Spiders",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-5.pdf",
+        "label": "Lesson",
+        "slides": 11,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.6": {
     "title": "Spiders’ Classmates",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-6.pdf",
+        "label": "Lesson",
+        "slides": 8,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.7": {
     "title": "Crustaceans",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-7-part1.pdf",
+        "label": "Part 1",
+        "slides": 8,
+        "start": 1
+      },
+      {
+        "file": "2-7-part2.pdf",
+        "label": "Part 2",
+        "slides": 8,
+        "start": 1
+      }
+    ],
     "expectedDecks": 2
   },
   "2.8": {
     "title": "Centipedes and Millipedes",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-8.pdf",
+        "label": "Lesson",
+        "slides": 8,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.9": {
     "title": "Worms and Mollusks",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-9.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.10": {
     "title": "Strange Sea Specimens",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-10.pdf",
+        "label": "Lesson",
+        "slides": 11,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "2.11": {
     "title": "Protozoans",
-    "decks": [],
+    "decks": [
+      {
+        "file": "2-11.pdf",
+        "label": "Lesson",
+        "slides": 14,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.1": {
     "title": "Earth’s Structure and Weathering",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-1-part1.pdf",
+        "label": "Part 1",
+        "slides": 13,
+        "start": 1
+      },
+      {
+        "file": "3-1-part2.pdf",
+        "label": "Part 2",
+        "slides": 13,
+        "start": 1
+      }
+    ],
     "expectedDecks": 2
   },
   "3.2": {
     "title": "Earthquakes",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-2.pdf",
+        "label": "Lesson",
+        "slides": 17,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.3": {
     "title": "Volcanoes",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-3.pdf",
+        "label": "Lesson",
+        "slides": 12,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.4": {
     "title": "Classification of Volcanoes",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-4.pdf",
+        "label": "Lesson",
+        "slides": 13,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.5": {
     "title": "Fiery Rocks",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-5.pdf",
+        "label": "Lesson",
+        "slides": 11,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.6": {
     "title": "Layered Rocks and Changed Rocks",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-6.pdf",
+        "label": "Lesson",
+        "slides": 12,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.7": {
     "title": "Hidden Treasures: Gems and Metals",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-7.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.8": {
     "title": "Important Fuels",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-8.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.9": {
     "title": "Caves",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-9.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "3.10": {
     "title": "A Giant Magnet",
-    "decks": [],
+    "decks": [
+      {
+        "file": "3-10.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "4.1": {
     "title": "What Is Space Like?",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-1.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "4.2": {
     "title": "Galaxies: Giant Groups",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-2.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "4.3": {
     "title": "Constellations",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-3-part1.pdf",
+        "label": "Part 1",
+        "slides": 10,
+        "start": 1
+      },
+      {
+        "file": "4-3-part2.pdf",
+        "label": "Part 2",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 2
   },
   "4.4": {
     "title": "Stars: Distant Wonders",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-4-part1.pdf",
+        "label": "Part 1",
+        "slides": 10,
+        "start": 1
+      },
+      {
+        "file": "4-4-part2.pdf",
+        "label": "Part 2",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 2
   },
   "4.5": {
     "title": "Early Ideas in Astronomy",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-5.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "4.6": {
     "title": "Exploring the Solar System",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-6-4-7.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "4.7": {
     "title": "Our Earth",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-6-4-7.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 6
+      }
+    ],
     "expectedDecks": 1
   },
   "4.8": {
     "title": "The Mysterious Moon",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-8.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "4.9": {
     "title": "Smaller Space Travelers",
-    "decks": [],
+    "decks": [
+      {
+        "file": "4-9.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.1": {
     "title": "Understanding Light",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-1.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.2": {
     "title": "Instruments of Astronomy",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-2.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.3": {
     "title": "Principles of Space Flight",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-3.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.4": {
     "title": "Race to the Moon",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-4.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.5": {
     "title": "Space Stations",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-5-5-6.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.6": {
     "title": "The Space Shuttle",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-5-5-6.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 6
+      }
+    ],
     "expectedDecks": 1
   },
   "5.7": {
     "title": "Satellites and Space Probes",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-7.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.8": {
     "title": "Exploring the Inner Planets",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-8.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.9": {
     "title": "Exploring the Outer Planets",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-9.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   },
   "5.10": {
     "title": "The Origin of the Universe",
-    "decks": [],
+    "decks": [
+      {
+        "file": "5-10.pdf",
+        "label": "Lesson",
+        "slides": 10,
+        "start": 1
+      }
+    ],
     "expectedDecks": 1
   }
 }
