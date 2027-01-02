@@ -44,7 +44,7 @@
   async function load(){
     if(!root.open||loading||loaded)return;loading=true;status.className='';status.textContent='Loading class notes…';
     try{
-      const response=await fetch('grade-6-class-notes.json?v=1',{credentials:'same-origin'});
+      const response=await fetch('grade-6-class-notes.json?v=2',{credentials:'same-origin'});
       if(!response.ok)throw Error('Notes unavailable');
       const data=await response.json();render(data);loaded=true;const ready=expected.filter(id=>data[id].groups.length).length;status.textContent=ready===0?'48 sections listed. Class notes will be added soon.':ready===48?'48 sections available. Choose a chapter to begin.':ready+' of 48 sections have notes available. More notes are coming soon.';
     }catch(error){status.textContent='The notes could not load. Check your connection and try again.';status.className='cn-status-error';const retry=el('button','Retry');retry.type='button';retry.addEventListener('click',load);status.append(document.createTextNode(' '),retry);}
