@@ -24,8 +24,8 @@
           function show(){const d=s.decks[active],url=urlFor(d);link.href=url;count.textContent=d.slides+' slides'+(d.start>1?' · opens at this section':'')+(s.decks.length<s.expectedDecks?' · More lesson parts coming soon':'');buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)));if(!root.open||!section.open||!section.parentElement?.parentElement?.open)return;const frame=el('iframe',undefined,'cn-slide-frame');frame.src=url;frame.title=id+' '+s.title+' — '+d.label;frameSlot.replaceChildren(frame);}
           function sync(){if(root.open&&section.open&&section.parentElement?.parentElement?.open)show();else frameSlot.replaceChildren()}
           section.addEventListener('toggle',sync);root.addEventListener('toggle',sync);show();
-          body.append(section);
         }
+        body.append(section);
       }
       const ch=disclosure('Chapter '+chapter+' · '+chapterTitles[chapter-1],'cn-chapter','cn-chapters',body);
       ch.addEventListener('toggle',()=>{for(const section of body.querySelectorAll('.cn-section[open]'))section.dispatchEvent(new Event('toggle'))});
